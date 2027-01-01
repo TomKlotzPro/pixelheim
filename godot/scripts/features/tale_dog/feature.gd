@@ -21,14 +21,15 @@ func flags_after() -> String:
 
 
 func every_second(world: World) -> void:
-	if _world != world.view.get_instance_id():
+	var come := _world != world.view.get_instance_id()
+	if come:
 		_world = world.view.get_instance_id()
 		_drawn.clear()
 	if world.map.id != "town" or not Tales.begun(ID, GameState):
 		return
 	var told := Tales.told(ID, GameState)
 	# Filled in again once it is told.
-	for i in 0 if told else _count("dug"):
+	for i in 0 if told else _up():
 		_lay(world, "hole", _cell(_tale()["things"][i]["cell"]))
 	if told or _stands() in ["den", "tell"]:
 		_make_den(world)
@@ -36,11 +37,11 @@ func every_second(world: World) -> void:
 	if dog == null or is_instance_valid(_run):
 		return
 	if _stands() == "den":
-		_wait_at(dog, _den() + Vector2i.LEFT)
+		_wait_at(dog, _den() + Vector2i.LEFT, come)
 	elif told:
 		var fresh := int(Tales.kept(ID, "shown", GameState, -1)) != _today()
 		if fresh:
-			_wait_at(dog, _spot() + Vector2i.LEFT)
+			_wait_at(dog, _spot() + Vector2i.LEFT, come)
 		if not is_instance_valid(_heap):
 			_heap = _put(world, "heap" if fresh else "hole", _spot())
 
@@ -57,8 +58,9 @@ static func _today() -> int:
 	return Gathering.day_of(GameState.world.steps)
 
 
-static func _count(what: String) -> int:
-	return int(Tales.kept(ID, what, GameState, 0))
+## How many he has dug up: all of them once he is past it.
+func _up() -> int:
+	return int(Tales.kept(ID, "dug", GameState, 0)) if _stands() == "nose" else (_tale()["things"] as Array).size()
 
 
 static func _cell(pair: Array) -> Vector2i:
@@ -82,13 +84,13 @@ static func _dog(world: World) -> Npc:
 	return null
 
 
-## He goes there and stays; straight there while nobody sees.
-static func _wait_at(dog: Npc, at: Vector2i) -> void:
+## He goes there and stays; he is there already for a hero just `come`, or while nobody sees.
+static func _wait_at(dog: Npc, at: Vector2i, come: bool) -> void:
 	if dog.gather_at == at:
 		return
 	dog.gather_at = at
 	dog.rest_face = "right"
-	if not dog.world.camera_rig.in_view(dog.position, 32.0) and not dog.world.camera_rig.in_view(MapView.center(at), 32.0):
+	if come or not dog.world.camera_rig.in_view(dog.position, 32.0) and not dog.world.camera_rig.in_view(MapView.center(at), 32.0):
 		dog.place_at(at)
 
 
@@ -96,8 +98,9 @@ static func _wait_at(dog: Npc, at: Vector2i) -> void:
 
 func _put(world: World, piece: String, at: Vector2i) -> Sprite2D:
 	var out := WorldArt.sprite(FAMILY, piece)
-	out.position = Vector2(at * MapView.TILE) + Vector2(8, 13)
-	out.z_index = -1
+	# Drawn from the top of its cell, so whoever stands in it stands on it.
+	out.position = Vector2(at * MapView.TILE) + Vector2(8, 1)
+	out.offset.y += 12.0
 	world.actors.add_child(out)
 	return out
 
@@ -114,12 +117,11 @@ func _make_den(world: World) -> void:
 		return
 	_drawn.append("den")
 	var coats := _put(world, "coats", _den())
-	coats.z_index = 0
 	var figure := Pets.sheet("cat", 0, "ginger")
 	var kitten := AnimatedSprite2D.new()
 	kitten.sprite_frames = Figures.frames(figure)
 	kitten.offset = Vector2(0, Figures.lift(figure))
-	kitten.position = Vector2(0, -5)
+	kitten.position = Vector2(0, 7)
 	coats.add_child(kitten)
 	kitten.play(Figures.pick(kitten.sprite_frames, "sleep", "down"))
 	MapLayer.block(world.view, _den())
@@ -156,7 +158,7 @@ func _follow(world: World, dog: Npc) -> bool:
 
 
 func _next_thing(world: World, dog: Npc) -> void:
-	var thing: Dictionary = _tale()["things"][_count("dug")]
+	var thing: Dictionary = _tale()["things"][_up()]
 	_run = DogRun.new()
 	_run.world = world
 	_run.dog = dog
@@ -167,11 +169,11 @@ func _next_thing(world: World, dog: Npc) -> void:
 
 
 func _dug(world: World, dog: Npc, thing: Dictionary) -> void:
-	Tales.keep(ID, "dug", _count("dug") + 1, GameState)
+	Tales.keep(ID, "dug", _up() + 1, GameState)
 	_lay(world, "hole", _cell(thing["cell"]))
 	_come_up(world, thing["id"], _cell(thing["cell"]))
 	world.messages.flash(thing["line"])
-	if _count("dug") < (_tale()["things"] as Array).size():
+	if _up() < (_tale()["things"] as Array).size():
 		# He is off again once it has been looked at.
 		world.get_tree().create_timer(1.7, false).timeout.connect(func() -> void:
 			if is_instance_valid(dog) and _stands() == "nose" and not is_instance_valid(_run):
@@ -202,7 +204,7 @@ func _give_back(world: World, by: Dictionary) -> bool:
 		return false
 	var things: Array = _tale()["things"]
 	var home: Array = Tales.kept(ID, "home", GameState, [])
-	for i in _count("dug"):
+	for i in _up():
 		if things[i]["owner"] != by["npc"]["id"] or things[i]["id"] in home:
 			continue
 		world.player.face(Vector2(by["side"]))
@@ -238,16 +240,21 @@ func _show(world: World, dog: Npc) -> bool:
 
 # --- The harness ----------------------------------------------------------------------
 
-## `--dog-nose 3`: after him till so many are dug up, the hero on his heels.
+## `--dog-nose 3`: after him till so many are dug up, the hero on his heels;
+## `last`: all but the sixth dug up before.
 func step_dog_nose(h: Harness) -> void:
 	var world := h.world
+	var count := int(h.flags.value("--dog-nose"))
+	if h.flags.value("--dog-nose") == "last":
+		count = (_tale()["things"] as Array).size()
+		Tales.keep(ID, "dug", count - 1, GameState)
 	var dog := _dog(world)
 	if dog == null:
 		return
 	world.player.position = dog.position + Vector2(0, 20)
 	_follow(world, dog)
 	var until := GameClock.seconds() + 170.0
-	while _count("dug") < int(h.flags.value("--dog-nose")) and GameClock.seconds() < until:
+	while _up() < count and GameClock.seconds() < until:
 		await h.get_tree().physics_frame
 		if is_instance_valid(_run) and is_instance_valid(_run.dog):
 			world.player.position = _run.dog.position + Vector2(0, 20)
@@ -257,5 +264,5 @@ func step_dog_nose(h: Harness) -> void:
 func field_nose(report: HarnessReport) -> String:
 	if report.world.map == null or not Tales.begun(ID, GameState):
 		return ""
-	return "dug %d; home %s; %s" % [_count("dug"), ",".join(Tales.kept(ID, "home", GameState, [])),
+	return "dug %d; home %s; %s" % [_up(), ",".join(Tales.kept(ID, "home", GameState, [])),
 		"running" if is_instance_valid(_run) else "shown" if int(Tales.kept(ID, "shown", GameState, -1)) == _today() else "still"]

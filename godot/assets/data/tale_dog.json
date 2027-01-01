@@ -73,14 +73,7 @@
       "cell": [52, 29],
       "line": "A whistle, with some of a biscuit in it.",
       "owner": "villager_bram",
-      "said": "My whistle! I've been shouting « peep » since spring. Nobody salutes a peep."
-    },
-    {
-      "id": "glasses",
-      "cell": [51, 24],
-      "line": "A pair of spectacles, looking up at you.",
-      "owner": "settler_tomas",
-      "said": "So THAT'S it. I thought they'd been building everything further away."
+      "said": "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
     },
     {
       "id": "receipt",
@@ -95,6 +88,13 @@
       "line": "A boot, a very good one. The left.",
       "owner": "mayor",
       "said": "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+    },
+    {
+      "id": "glasses",
+      "cell": [84, 24],
+      "line": "A pair of spectacles, looking up at you.",
+      "owner": "settler_tomas",
+      "said": "So THAT'S it. I thought they'd been building everything further away."
     },
     {
       "id": "towel",
@@ -120,11 +120,10 @@
   },
   "words": {
     "smells": "He smells the sleeve. You can see him think.",
-    "waits": "He sits down, looks back at you, and sighs.",
-    "all": "He looks at the six holes, and at you. The rest is carrying.",
-    "shown": "He has shown you today's. Tomorrow he'll have thought of another."
+    "waits": "He stops, looks back at you, and sighs.",
+    "all": "He looks at the six holes, and at you. The rest is carrying."
   },
-  "spots": [[29, 24], [84, 24], [64, 23], [51, 24]],
+  "spots": [[65, 28], [84, 24], [64, 23]],
   "shows": [
     "A bone. It's last year's. He is astonished.",
     "A very good stick. He'd like it put back.",
