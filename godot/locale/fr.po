@@ -3533,6 +3533,10 @@ msgid "Fresh Fish"
 msgstr "Poisson frais"
 
 #: assets/data/catalog.json
+msgid "From a kettle on the night market. Drunk by day, it's evening. Drunk by night, it's morning."
+msgstr "D'une bouilloire du marché de nuit. Bu le jour, c'est le soir. Bu la nuit, c'est le matin."
+
+#: assets/data/catalog.json
 msgid "Frontline bruiser. High health and defence, hits hard with steel."
 msgstr "Cogneur de première ligne. Beaucoup de vie et de défense, frappe fort, l'acier à la main."
 
@@ -3845,6 +3849,10 @@ msgid "It has sewn up curtains, sails and, twice, Bram. She says the trick is to
 msgstr "Il a recousu des rideaux, des voiles et, deux fois, Bram. Le secret, dit-elle, c'est de faire vite."
 
 #: assets/data/catalog.json
+msgid "It has weather in it. The label came off. Open it under the sky, and stand back a little."
+msgstr "Il y a du temps qu'il fait dedans. L'étiquette est tombée. À ouvrir sous le ciel, en reculant un peu."
+
+#: assets/data/catalog.json
 msgid "It only grows where something is buried. The Mirefen is full of it."
 msgstr "Elle ne pousse que là où quelque chose est enterré. Les Marais de Fange en sont pleins."
 
@@ -3867,6 +3875,10 @@ msgstr "Il était déjà rond. Hilda n'a fait qu'en convenir. Fait main, jamais 
 #: assets/data/catalog.json
 msgid "Its first owner breathes fire, and would like it back."
 msgstr "Son premier propriétaire crache le feu, et voudrait le récupérer."
+
+#: assets/data/catalog.json
+msgid "Jar of Weather"
+msgstr "Bocal de temps"
 
 #: assets/data/catalog.json
 msgid "Keeps the cleric away."
@@ -4131,6 +4143,10 @@ msgstr "Anguille de Fange"
 #: assets/data/catalog.json
 msgid "Moon Pendant"
 msgstr "Pendentif lunaire"
+
+#: assets/data/catalog.json
+msgid "Moon Tea"
+msgstr "Thé de lune"
 
 #: assets/data/catalog.json
 msgid "Moon Wand"
@@ -21451,6 +21467,654 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 #: assets/data/homes_wilds.json
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
+
+#: assets/data/isle_lanterns.json
+msgid "\"...Thank you. That was a good one.\""
+msgstr "« …Merci. C'était un bon. »"
+
+#: assets/data/isle_lanterns.json
+msgid "\"That's the moon going. Mind the gap, there's about to be a lot of it.\""
+msgstr "« La lune s'en va. Attention à la marche, il va y en avoir beaucoup. »"
+
+#: assets/data/isle_lanterns.json
+msgid "%s. You had to be there. I was."
+msgstr "%s. Il fallait y être. J'y étais."
+
+#: assets/data/isle_lanterns.json
+msgid "(A hat comes off, is looked at, goes back on.) You still carry your own bag? Good."
+msgstr "(Un chapeau s'enlève, se fait regarder, se remet.) Vous portez encore votre sacoche ? Bien."
+
+#: assets/data/isle_lanterns.json
+msgid "(He puts a finger to his lips, and moves over to make room.)"
+msgstr "(Il met un doigt sur ses lèvres, et se pousse pour faire de la place.)"
+
+#: assets/data/isle_lanterns.json
+msgid "(He winces. You start again.)"
+msgstr "(Il grimace. On recommence.)"
+
+#: assets/data/isle_lanterns.json
+msgid "(Neither of you says anything. It's going very well.)"
+msgstr "(Personne ne dit rien. Ça se passe très bien.)"
+
+#: assets/data/isle_lanterns.json
+msgid "(Nobody says anything for a while.) How long had they... No. Don't tell me."
+msgstr "(Personne ne dit rien pendant un moment.) Depuis combien de temps ils… Non. Ne me dites pas."
+
+#: assets/data/isle_lanterns.json
+msgid "(She laughs until the kettle does.) On the house. On the boat."
+msgstr "(Elle rit jusqu'à ce que la bouilloire s'y mette.) C'est la maison qui offre. Le bateau."
+
+#: assets/data/isle_lanterns.json
+msgid "A canary was lost under a mountain. I found her by the singing. She was cross."
+msgstr "Un canari s'était perdu sous une montagne. Je l'ai trouvé au chant. Il était vexé."
+
+#: assets/data/isle_lanterns.json
+msgid "A cat wouldn't eat. I stood in a river half a day for her opinion."
+msgstr "Une chatte ne mangeait plus. J'ai passé une demi-journée dans une rivière pour avoir son avis."
+
+#: assets/data/isle_lanterns.json
+msgid "A deserter asked me for his wife's locket, and I had to decide what he was."
+msgstr "Un déserteur m'a demandé le médaillon de sa femme, et j'ai dû décider ce qu'il était."
+
+#: assets/data/isle_lanterns.json
+msgid "A flask for your pack. Drunk by day, it's evening. Drunk by night, it's morning. Don't drink two."
+msgstr "Une fiole pour votre sac. Bu le jour, c'est le soir. Bu la nuit, c'est le matin. N'en buvez pas deux."
+
+#: assets/data/isle_lanterns.json
+msgid "A heron for the bow"
+msgstr "Un héron pour la proue"
+
+#: assets/data/isle_lanterns.json
+msgid "A hill got up in the Deepwood and fought me. It had trees on."
+msgstr "Une colline s'est levée dans les Bois-Profonds et m'a fait la guerre. Il y avait des arbres dessus."
+
+#: assets/data/isle_lanterns.json
+msgid "A hound for the bow"
+msgstr "Un chien pour la proue"
+
+#: assets/data/isle_lanterns.json
+msgid "A jar with weather in it"
+msgstr "Un bocal avec du temps dedans"
+
+#: assets/data/isle_lanterns.json
+msgid "A lamp on the water. Then another one."
+msgstr "Une lampe sur l'eau. Puis une autre."
+
+#: assets/data/isle_lanterns.json
+msgid "A lantern with moths in it"
+msgstr "Une lanterne à papillons de nuit"
+
+#: assets/data/isle_lanterns.json
+msgid "A moon for the bow"
+msgstr "Une lune pour la proue"
+
+#: assets/data/isle_lanterns.json
+msgid "A pair! You see, that's skill. Anybody can catch one."
+msgstr "Une paire ! Vous voyez, ça, c'est du métier. Une seule, tout le monde y arrive."
+
+#: assets/data/isle_lanterns.json
+msgid "A proper storm tomorrow. Bring in the washing, and anybody you like."
+msgstr "Un vrai orage demain. Rentrez le linge, et les gens que vous aimez bien."
+
+#: assets/data/isle_lanterns.json
+msgid "A ring of old posts, worn smooth by ropes. A great many ropes. There's nothing tied here now."
+msgstr "Un cercle de vieux poteaux, polis par les cordes. Beaucoup de cordes. Rien n'est amarré ici."
+
+#: assets/data/isle_lanterns.json
+msgid "A sail the colour of evening"
+msgstr "Une voile couleur du soir"
+
+#: assets/data/isle_lanterns.json
+msgid "A sail the colour of lamps"
+msgstr "Une voile couleur de lampe"
+
+#: assets/data/isle_lanterns.json
+msgid "A straw hat, with ear room"
+msgstr "Un chapeau de paille, avec place pour les oreilles"
+
+#: assets/data/isle_lanterns.json
+msgid "A tall hat, very small"
+msgstr "Un haut-de-forme, très petit"
+
+#: assets/data/isle_lanterns.json
+msgid "A wizard's hat, small"
+msgstr "Un chapeau de sorcier, petit"
+
+#: assets/data/isle_lanterns.json
+msgid "A wolf that old, he was counting on somebody asking."
+msgstr "Un loup de cet âge-là, il attendait qu'on lui demande."
+
+#: assets/data/isle_lanterns.json
+msgid "All that ice, for one small light. I'd have done the same. Slower."
+msgstr "Toute cette glace pour une petite lumière. J'aurais fait pareil. En moins vite."
+
+#: assets/data/isle_lanterns.json
+msgid "An old man"
+msgstr "Un vieil homme"
+
+#: assets/data/isle_lanterns.json
+msgid "And her opinion was? ...Yes. It would be."
+msgstr "Et son avis était ? …Oui. Forcément."
+
+#: assets/data/isle_lanterns.json
+msgid "And the post? ...Not even singed? Well, then. Well."
+msgstr "Et le courrier ? …Même pas roussi ? Eh bien. Eh bien."
+
+#: assets/data/isle_lanterns.json
+msgid "And then? ...Oh. Well, it's true. Half a carpet."
+msgstr "Et après ? …Ah. Enfin, c'est vrai. Un demi-tapis."
+
+#: assets/data/isle_lanterns.json
+msgid "And there'll be strangers' stalls on your square. They're cousins of ours. They take gold, poor things."
+msgstr "Et il y aura des étals d'ailleurs sur votre place. Ce sont nos cousins. Ils prennent de l'or, les pauvres."
+
+#: assets/data/isle_lanterns.json
+msgid "And what size was its head? ...No, go on, go on."
+msgstr "Et il faisait quoi, comme tour de tête ? …Non, continuez, continuez."
+
+#: assets/data/isle_lanterns.json
+msgid "And what was for breakfast? You can't leave that out."
+msgstr "Et il y avait quoi, au petit déjeuner ? Ça ne se saute pas, ça."
+
+#: assets/data/isle_lanterns.json
+msgid "And who answered? ...No, don't. I've to sleep on this boat."
+msgstr "Et qui a répondu ? …Non, rien. Je dors sur ce bateau, moi."
+
+#: assets/data/isle_lanterns.json
+msgid "And you didn't tell the cook. Quite right. The cook always knows."
+msgstr "Et vous n'avez rien dit en cuisine. Très bien. En cuisine, on sait toujours."
+
+#: assets/data/isle_lanterns.json
+msgid "And you went back. That's the part. Most people stop at the fire."
+msgstr "Et vous avez repris le chemin. C'est ça, l'histoire. La plupart des gens s'arrêtent au feu."
+
+#: assets/data/isle_lanterns.json
+msgid "Auberon's again. The moon tells it differently. It comes here too."
+msgstr "Encore Auberon. La lune ne la raconte pas comme ça. Elle vient ici aussi."
+
+#: assets/data/isle_lanterns.json
+msgid "Aunt Nimbus"
+msgstr "Tante Nimbus"
+
+#: assets/data/isle_lanterns.json
+msgid "Brim"
+msgstr "Lebord"
+
+#: assets/data/isle_lanterns.json
+msgid "Changed your mind? So did it. There, it's on."
+msgstr "On a changé d'avis ? Lui aussi. Voilà, c'est mis."
+
+#: assets/data/isle_lanterns.json
+msgid "Cinderjaw breathed fire at me. I carry paper for a living."
+msgstr "Mâchebraise m'a soufflé du feu dessus. Mon métier, c'est de porter du papier."
+
+#: assets/data/isle_lanterns.json
+msgid "Corm, who carves"
+msgstr "Corm, qui sculpte"
+
+#: assets/data/isle_lanterns.json
+msgid "Don't stand in front of them, they think you're a cupboard."
+msgstr "Ne restez pas devant, ils vous prennent pour une armoire."
+
+#: assets/data/isle_lanterns.json
+msgid "Dry tomorrow. All day. I know, I was disappointed too."
+msgstr "Sec demain. Toute la journée. Je sais, ça m'a déçu aussi."
+
+#: assets/data/isle_lanterns.json
+msgid "Echoes. Fresh ones. ...Fresh ones. ...Ones."
+msgstr "Des échos. Tout frais. …Tout frais. …Frais."
+
+#: assets/data/isle_lanterns.json
+msgid "Everybody has that one. I sold it to a gull. Half."
+msgstr "Tout le monde l'a, celle-là. Je l'ai vendue à une mouette. La moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "Ferouz the Unroller"
+msgstr "Ferouz qui déroule"
+
+#: assets/data/isle_lanterns.json
+msgid "Fifty years. And they let you have the second-class bag."
+msgstr "Cinquante ans. Et on vous a laissé la sacoche de deuxième classe."
+
+#: assets/data/isle_lanterns.json
+msgid "Five floors under the ground there's a king with nobody in his armour. I knocked."
+msgstr "Cinq étages sous terre, il y a un roi, et personne dans son armure. J'ai frappé."
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It has started to walk differently."
+msgstr "Pour votre animal. Il s'est mis à marcher autrement."
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It now expects to be asked things."
+msgstr "Pour votre animal. Il attend maintenant qu'on lui pose des questions."
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It pretends not to like it."
+msgstr "Pour votre animal. Il fait semblant de ne pas aimer."
+
+#: assets/data/isle_lanterns.json
+msgid "For your pack. Open it under the sky, and stand back a little."
+msgstr "Pour votre sac. À ouvrir sous le ciel, en reculant un peu."
+
+#: assets/data/isle_lanterns.json
+msgid "Gold? What would I do with it, it sinks. We take stories here. True ones."
+msgstr "De l'or ? Qu'est-ce que j'en ferais, ça coule. Ici, on prend les histoires. Les vraies."
+
+#: assets/data/isle_lanterns.json
+msgid "Good. Good. I'll tell it at home tonight."
+msgstr "Bien. Bien. Je la raconterai chez moi ce soir."
+
+#: assets/data/isle_lanterns.json
+msgid "Grandmother Gulp is a frog the size of a barn. I went and stood in front of her mouth."
+msgstr "Grand-mère Glouglou est une grenouille grosse comme une grange. J'ai été me mettre devant sa bouche."
+
+#: assets/data/isle_lanterns.json
+msgid "He has never caught a wave. He is not discouraged."
+msgstr "Il n'a jamais attrapé une vague. Il ne se décourage pas."
+
+#: assets/data/isle_lanterns.json
+msgid "He says nothing about it. It's the nicest thing anybody's said all night."
+msgstr "Il n'en dit rien. C'est ce qu'on a dit de plus gentil de toute la nuit."
+
+#: assets/data/isle_lanterns.json
+msgid "I beat the Tidecaller in its own cave, between two of its own tides."
+msgstr "J'ai battu l'Appelle-Marée dans sa grotte, entre deux de ses marées."
+
+#: assets/data/isle_lanterns.json
+msgid "I carried a letter that was fifty years late. She read it standing up."
+msgstr "J'ai porté une lettre qui avait cinquante ans de retard. Elle l'a lue debout."
+
+#: assets/data/isle_lanterns.json
+msgid "I could feel my feet hurt. That's a road."
+msgstr "J'en avais mal aux pieds. Ça, c'est une route."
+
+#: assets/data/isle_lanterns.json
+msgid "I had a cousin who bought a house on a hill like that. Cheap. He sees the country now."
+msgstr "J'ai un cousin qui a acheté une maison sur une colline comme ça. Pas cher. Il voit du pays, maintenant."
+
+#: assets/data/isle_lanterns.json
+msgid "I had to run a cheese across the Reach. By the end it was slightly ahead."
+msgstr "J'ai dû traverser le pays en courant avec un fromage. À la fin, il avait un peu d'avance."
+
+#: assets/data/isle_lanterns.json
+msgid "I heard that one. I was in the next country."
+msgstr "Celle-là, je l'ai entendue. J'étais dans le pays d'à côté."
+
+#: assets/data/isle_lanterns.json
+msgid "I know what tomorrow's like. I've had it from somebody who's been."
+msgstr "Je sais comment est demain. Je le tiens de quelqu'un qui y est allé."
+
+#: assets/data/isle_lanterns.json
+msgid "I like one with carpentry in it. You don't get many."
+msgstr "J'aime bien quand il y a de la charpente. C'est rare."
+
+#: assets/data/isle_lanterns.json
+msgid "I once beat the moon at cards and it had to walk home."
+msgstr "J'ai battu la lune aux cartes, et elle a dû rentrer à pied."
+
+#: assets/data/isle_lanterns.json
+msgid "I sailed out to see what's behind the haze. My own boat turned round and took me home."
+msgstr "J'ai pris la mer pour voir derrière la brume. Mon propre bateau a fait demi-tour, et moi avec."
+
+#: assets/data/isle_lanterns.json
+msgid "I sat up for a mermaid. She had a beard, and somebody else's comb."
+msgstr "J'ai veillé pour voir une sirène. Elle avait une barbe, et le peigne de quelqu'un d'autre."
+
+#: assets/data/isle_lanterns.json
+msgid "I sell him every night. He comes back. It's a good business."
+msgstr "Je le vends tous les soirs. Il revient. C'est une bonne affaire."
+
+#: assets/data/isle_lanterns.json
+msgid "I slew the kraken with a spoon. It was a soup spoon, mark you."
+msgstr "J'ai tué le kraken à la cuillère. Une cuillère à soupe, notez bien."
+
+#: assets/data/isle_lanterns.json
+msgid "I took a letter up a burning mountain, to the one who lit it. He read it twice."
+msgstr "J'ai monté une lettre sur une montagne en feu, à celui qui l'avait allumée. Il l'a lue deux fois."
+
+#: assets/data/isle_lanterns.json
+msgid "I was born at sea, in a storm, on a horse."
+msgstr "J'ai vu le jour en mer, dans une tempête, sur un cheval."
+
+#: assets/data/isle_lanterns.json
+msgid "I went fishing for two days and caught two boots. They were a pair."
+msgstr "J'ai pêché deux jours et j'ai pris deux bottes. C'était une paire."
+
+#: assets/data/isle_lanterns.json
+msgid "I'll tell nobody. That means everybody, by Thursday."
+msgstr "Je ne le dirai à personne. Donc à tout le monde, d'ici jeudi."
+
+#: assets/data/isle_lanterns.json
+msgid "I've been ashore at %s, and come back."
+msgstr "J'ai mis le pied sur cette île, et puis je suis ici : %s."
+
+#: assets/data/isle_lanterns.json
+msgid "I've been over this very water on a dragon. All your lamps looked like spilt sugar."
+msgstr "J'ai survolé cette eau à dos de dragon. Vos lampes, on aurait dit du sucre renversé."
+
+#: assets/data/isle_lanterns.json
+msgid "If you ever meet her, tell her nothing. But tell her I asked."
+msgstr "Si vous la croisez, ne lui dites rien. Mais dites-lui que j'ai demandé."
+
+#: assets/data/isle_lanterns.json
+msgid "In front. Of the mouth. And nobody had told you about the back?"
+msgstr "Devant. La bouche. Et personne ne vous avait parlé de l'arrière ?"
+
+#: assets/data/isle_lanterns.json
+msgid "It comes out after dark and follows you. It has nowhere else to be."
+msgstr "Elle sort à la nuit et vous suit. Personne ne l'attend ailleurs."
+
+#: assets/data/isle_lanterns.json
+msgid "It doesn't fly. Everybody asks. It lies down. It's better at it than you are."
+msgstr "Il ne vole pas. Tout le monde demande. Il se couche. Il fait ça mieux que vous."
+
+#: assets/data/isle_lanterns.json
+msgid "It happened in one place, dear. That's half a yard."
+msgstr "Tout se passe au même endroit, mon petit cœur. Ça fait un demi-mètre."
+
+#: assets/data/isle_lanterns.json
+msgid "It looks at you as if you were early."
+msgstr "Il vous regarde comme si c'était trop tôt."
+
+#: assets/data/isle_lanterns.json
+msgid "It looks where you're going. Somebody should."
+msgstr "Il regarde où vous allez. Il faut bien que quelqu'un le fasse."
+
+#: assets/data/isle_lanterns.json
+msgid "It tastes of a window at night. The sun remembers it had something to do."
+msgstr "Ça a un goût de fenêtre la nuit. Le soleil se rappelle qu'il avait quelque chose à faire."
+
+#: assets/data/isle_lanterns.json
+msgid "It tastes of toast. The night makes its excuses and goes."
+msgstr "Ça a un goût de pain grillé. La nuit s'excuse et s'en va."
+
+#: assets/data/isle_lanterns.json
+msgid "It's gone ahead to your great hall. If you've no great hall, it will wait. It's good at lying down."
+msgstr "Il est parti devant, dans votre grande salle. Si vous n'en avez pas, il attendra. Se coucher, il sait faire."
+
+#: assets/data/isle_lanterns.json
+msgid "It's never the sword that's heavy, is it. Here. Sit a minute."
+msgstr "Ce n'est jamais l'épée qui est lourde, hein. Tenez. Asseyez-vous une minute."
+
+#: assets/data/isle_lanterns.json
+msgid "It's on your mast already. Nobody saw who did it."
+msgstr "Elle est déjà sur votre mât. Personne n'a vu qui l'a mise."
+
+#: assets/data/isle_lanterns.json
+msgid "Last week he came back with a smaller crab. We're expanding."
+msgstr "La semaine dernière, il est revenu avec un crabe plus petit. On s'agrandit."
+
+#: assets/data/isle_lanterns.json
+msgid "Last week it was a goat. Tell Auberon we like the goat better."
+msgstr "La semaine dernière, c'était une chèvre. Dites à Auberon qu'on préfère la chèvre."
+
+#: assets/data/isle_lanterns.json
+msgid "Left gloves. My sister sells the right ones. We don't speak."
+msgstr "Gants gauches. Ma sœur vend les droits. On ne se parle plus."
+
+#: assets/data/isle_lanterns.json
+msgid "Look at them. They've come round to listen."
+msgstr "Regardez-les. Ils se sont approchés pour écouter."
+
+#: assets/data/isle_lanterns.json
+msgid "Lumen"
+msgstr "Lumen"
+
+#: assets/data/isle_lanterns.json
+msgid "Moon tea"
+msgstr "Du thé de lune"
+
+#: assets/data/isle_lanterns.json
+msgid "Mother Selvedge"
+msgstr "Mère Lisière"
+
+#: assets/data/isle_lanterns.json
+msgid "My village burnt in one night. We were still passing buckets at breakfast."
+msgstr "Mon village a brûlé en une nuit. Au petit déjeuner, on se passait encore des seaux."
+
+#: assets/data/isle_lanterns.json
+msgid "Nobody in it had ears worth speaking of. Half."
+msgstr "Personne n'avait d'oreilles dignes de ce nom. La moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "Nobody was hit with anything, and I let my tea go cold. Tell your neighbours they're good."
+msgstr "Personne n'a tapé sur personne, et j'ai laissé refroidir mon thé. Dites à vos voisins qu'ils sont bien."
+
+#: assets/data/isle_lanterns.json
+msgid "Not for you. You've a head like anybody. Who's that with you?"
+msgstr "Pas pour vous. Vous avez une tête comme tout le monde. Qui est-ce, avec vous ?"
+
+#: assets/data/isle_lanterns.json
+msgid "Not under a roof. You've met the roof."
+msgstr "Pas sous un toit. Vous connaissez le toit."
+
+#: assets/data/isle_lanterns.json
+msgid "Oh, HIM. He tried it here. We gave him a left glove and sent him home."
+msgstr "Ah, LUI. Il a essayé ici. On lui a donné un gant gauche et on l'a renvoyé chez lui."
+
+#: assets/data/isle_lanterns.json
+msgid "Old Greymaw had the road to himself. I asked for half, and then for the rest."
+msgstr "Vieille-Gueule-Grise avait la route pour lui. J'en ai demandé la moitié, et puis le reste."
+
+#: assets/data/isle_lanterns.json
+msgid "Ondine, who sells echoes"
+msgstr "Ondine, qui vend des échos"
+
+#: assets/data/isle_lanterns.json
+msgid "One about somebody small, or with a tail."
+msgstr "Une avec quelqu'un de petit, ou quelqu'un qui a une queue."
+
+#: assets/data/isle_lanterns.json
+msgid "One crab. Best crab. He's called Gerald."
+msgstr "Un crabe. Le meilleur. Il s'appelle Gérald."
+
+#: assets/data/isle_lanterns.json
+msgid "One that ends well."
+msgstr "Une qui finit bien."
+
+#: assets/data/isle_lanterns.json
+msgid "One they heard from far off."
+msgstr "Une qu'on a entendue de loin."
+
+#: assets/data/isle_lanterns.json
+msgid "One where you were a fool."
+msgstr "Une où vous avez fait l'andouille."
+
+#: assets/data/isle_lanterns.json
+msgid "One with a light in it."
+msgstr "Une avec une lumière dedans."
+
+#: assets/data/isle_lanterns.json
+msgid "One with a long way in it."
+msgstr "Une avec beaucoup de chemin dedans."
+
+#: assets/data/isle_lanterns.json
+msgid "Pinch"
+msgstr "Pince"
+
+#: assets/data/isle_lanterns.json
+msgid "Quiet, isn't it? I like it. But it won't fill a jar. Half."
+msgstr "Elle est calme, hein ? Elle me plaît. Mais ça ne remplit pas un bocal. La moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "Rain tomorrow. Everybody will say nobody told them."
+msgstr "Pluie demain. Tout le monde dira qu'on ne l'avait pas prévenu."
+
+#: assets/data/isle_lanterns.json
+msgid "Rimefang slept on a lantern that wasn't his. I brought it back to those who'd lit it."
+msgstr "Crocgivre dormait sur une lanterne qui n'était pas à lui. Je l'ai rapportée à ceux qui l'avaient allumée."
+
+#: assets/data/isle_lanterns.json
+msgid "Sensible boat. Keep her. I'd have a word with the sailor."
+msgstr "Un bateau raisonnable. Gardez-le. C'est à l'équipage que je dirais deux mots."
+
+#: assets/data/isle_lanterns.json
+msgid "She's in another market, on another sea. Same night. Same gloves."
+msgstr "Elle est à un autre marché, sur une autre mer. Même nuit. Mêmes gants."
+
+#: assets/data/isle_lanterns.json
+msgid "Sinister Pell-Mell"
+msgstr "Senestre Pêle-Mêle"
+
+#: assets/data/isle_lanterns.json
+msgid "Sit. There's no chair. Sit in spirit."
+msgstr "Asseyez-vous. Il n'y a pas de chaise. Asseyez-vous en pensée."
+
+#: assets/data/isle_lanterns.json
+msgid "Snow tomorrow. It's been practising up north."
+msgstr "Neige demain. Elle s'entraîne dans le nord."
+
+#: assets/data/isle_lanterns.json
+msgid "Snow, a rainbow, a bit of thunder. The labels came off. So did the roof."
+msgstr "De la neige, un arc-en-ciel, un peu de tonnerre. Les étiquettes sont parties. Le toit aussi."
+
+#: assets/data/isle_lanterns.json
+msgid "So it was you who shouted. We waved! You won't have seen. We waved."
+msgstr "C'est donc vous qui avez crié. On a fait signe ! Vous n'avez pas dû voir. On a fait signe."
+
+#: assets/data/isle_lanterns.json
+msgid "So that was the noise. My cups walked off the shelf."
+msgstr "C'était donc ça, le bruit. Mes tasses sont parties de l'étagère à pied."
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody had to. We always dipped a lamp when we went over him."
+msgstr "Il fallait que quelqu'un le fasse. Nous, on baissait toujours une lampe en passant au-dessus."
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody has cut a small moon in the wood, and under it, an eight."
+msgstr "Quelqu'un a gravé une petite lune dans le bois, et dessous, un vingt."
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody very small stole a sausage every night. I followed the crumbs to a cart."
+msgstr "Quelqu'un de tout petit volait une saucisse chaque nuit. J'ai suivi les miettes jusqu'à une charrette."
+
+#: assets/data/isle_lanterns.json
+msgid "Something not many people know."
+msgstr "Quelque chose que peu de gens savent."
+
+#: assets/data/isle_lanterns.json
+msgid "Something with teeth."
+msgstr "Quelque chose avec des dents."
+
+#: assets/data/isle_lanterns.json
+msgid "That was you? We had to tie up for a week. The sea kept apologising."
+msgstr "C'était vous ? On est restés une semaine à quai. La mer n'arrêtait pas de s'excuser."
+
+#: assets/data/isle_lanterns.json
+msgid "That's Auberon's. He paid with it last week."
+msgstr "Elle est à Auberon. Il a payé avec la semaine dernière."
+
+#: assets/data/isle_lanterns.json
+msgid "That's him that goes over on clear nights, isn't it? He sings flat. Don't change him."
+msgstr "C'est lui qui passe les nuits claires, non ? Il chante faux. Ne le changez pas."
+
+#: assets/data/isle_lanterns.json
+msgid "That's teeth. That's very good teeth."
+msgstr "Ça, c'est des dents. De très bonnes dents."
+
+#: assets/data/isle_lanterns.json
+msgid "The Man Who Was Told"
+msgstr "L'Homme à qui on a dit"
+
+#: assets/data/isle_lanterns.json
+msgid "The Seam Warden held a mine shut for years. He's stopped."
+msgstr "Le Gardien du Filon fermait une mine depuis des années. Il a arrêté."
+
+#: assets/data/isle_lanterns.json
+msgid "The carpet with the market on it"
+msgstr "Le tapis avec le marché dessus"
+
+#: assets/data/isle_lanterns.json
+msgid "The last lamp goes off between two waves. Somebody has left you exactly where you were."
+msgstr "La dernière lampe s'en va entre deux vagues. Vous êtes exactement là où vous étiez."
+
+#: assets/data/isle_lanterns.json
+msgid "The last watch at Greyhold didn't know the war was over. I went down and said so."
+msgstr "La dernière garde de Greyhold ne savait pas que la guerre était finie. J'ai fait la descente pour le leur dire."
+
+#: assets/data/isle_lanterns.json
+msgid "The lid was the only thing holding it."
+msgstr "Il n'y avait que le couvercle qui le retenait."
+
+#: assets/data/isle_lanterns.json
+msgid "The moths went to sleep. It's true, though. Half."
+msgstr "Les papillons se sont endormis. Mais c'est vrai. La moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "There was a dragon on our square, crying. We took his collar off."
+msgstr "Il y avait un dragon sur notre place, qui pleurait. On lui a retiré son collier."
+
+#: assets/data/isle_lanterns.json
+msgid "There was a knight at the bottom of the water, still on duty. I relieved him."
+msgstr "Il y avait un chevalier au fond de l'eau, toujours de garde. Je l'ai relevé."
+
+#: assets/data/isle_lanterns.json
+msgid "They are. It's what keeps the lamps lit down there, I've always said so."
+msgstr "Ils le sont toujours. C'est ce qui tient les lampes allumées là‑dessous, je l'ai toujours dit."
+
+#: assets/data/isle_lanterns.json
+msgid "They put a crown on me. I'd come about the post."
+msgstr "On m'a mis une couronne sur la tête. Je venais pour le courrier."
+
+#: assets/data/isle_lanterns.json
+msgid "They'll know you from a long way off. So will the gulls."
+msgstr "On vous reconnaîtra de loin. Les mouettes aussi."
+
+#: assets/data/isle_lanterns.json
+msgid "This one's from a well. This one's from a marriage."
+msgstr "Celui-ci vient d'un puits. Celui-là, d'un mariage."
+
+#: assets/data/isle_lanterns.json
+msgid "Tomorrow's rumour"
+msgstr "La rumeur de demain"
+
+#: assets/data/isle_lanterns.json
+msgid "True, I grant you. But nobody was nearly eaten. That's half."
+msgstr "C'est vrai, je vous l'accorde. Mais personne n'a failli être mangé. Ça fait la moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "Twice? Then it was a good letter. You don't read a bad one twice. I've had some."
+msgstr "Deux fois ? Alors c'était une bonne lettre. Une mauvaise, on ne la relit pas. J'en ai eu."
+
+#: assets/data/isle_lanterns.json
+msgid "We freed a camp at dawn. Half of them asked whether they could stay for breakfast."
+msgstr "On a libéré un camp à l'aube. La moitié a demandé si on pouvait rester pour le petit déjeuner."
+
+#: assets/data/isle_lanterns.json
+msgid "We get that with the soft ones."
+msgstr "Ça arrive avec les pâtes molles."
+
+#: assets/data/isle_lanterns.json
+msgid "We go by there. We put the lamps low so as not to wake it."
+msgstr "On passe devant. On baisse les lampes pour ne pas la réveiller."
+
+#: assets/data/isle_lanterns.json
+msgid "We had nine chimneys and no houses. We put houses under them, one at a time."
+msgstr "On avait neuf cheminées et pas de maisons. On a mis des maisons dessous, une par une."
+
+#: assets/data/isle_lanterns.json
+msgid "Wick, at the kettle"
+msgstr "Mèche, à la bouilloire"
+
+#: assets/data/isle_lanterns.json
+msgid "You come out of it very well. That's the trouble with it. Half."
+msgstr "Vous y avez le beau rôle. C'est bien le problème. La moitié."
+
+#: assets/data/isle_lanterns.json
+msgid "You don't buy them. You say something nice and come back for it. ...Back for it."
+msgstr "Ça ne s'achète pas. Vous dites une gentillesse et vous revenez la chercher. …La chercher."
+
+#: assets/data/isle_lanterns.json
+msgid "You've had all I make. I'd still like the story."
+msgstr "Vous avez tout ce que je fabrique. L'histoire, je la prends quand même."
+
+#: assets/data/isle_lanterns.json
+msgid "You've told me everything you've ever done. Go and do something, and come back."
+msgstr "Vous m'avez raconté tout ce que vous avez fait. Allez faire quelque chose, et revenez."
+
+#: assets/data/isle_lanterns.json
+msgid "Yours is a good plain sail. I say nothing. I only look at it."
+msgstr "Vous avez une bonne voile toute simple. Je ne dis rien. Je la regarde, c'est tout."
 
 #: assets/data/isle_pirates.json
 msgid "A cheese would have gone straight."
@@ -42520,6 +43184,14 @@ msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept nom
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
 
+#: scripts/features/isle_lanterns/story_cards.gd
+msgid "go on"
+msgstr "continuer"
+
+#: scripts/features/isle_lanterns/story_cards.gd
+msgid "tell it"
+msgstr "raconter"
+
 #: scripts/features/isle_letters/feature.gd
 msgid "(On the front:) \"%s.\""
 msgstr "(Sur l'enveloppe :) « %s. »"
@@ -42999,10 +43671,6 @@ msgstr "Fournée %d sur 3"
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "Five o'clock, nine orders, %d out of %d."
 msgstr "Cinq heures, neuf commandes, %d sur %d."
-
-#: scripts/features/tale_bakery/oven_screen.gd
-msgid "go on"
-msgstr "continuer"
 
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "push"
