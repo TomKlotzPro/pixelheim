@@ -1,7 +1,7 @@
 extends Feature
 ## areas: travel
 ## The glass island, off the coast (Offing's `smoke`): its place (SmokeLayer), what moves
-## there (SmokingIsle), E at the mountain's mouth (GlassBench) and at the stone one reads
+## there (SmokingIsle), E at the mountain's mouth (GlassBenchScreen) and at the stone one reads
 ## to her from, and the hero's glass hung about the world (HungGlass).
 
 const WORDS := "isle_smoke"
@@ -33,7 +33,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	match _faced(world, cell):
 		"mouth":
-			world.add_child(GlassBench.before(world))
+			world.add_child(GlassBenchScreen.before(world))
 		"stone":
 			_read(world)
 		_:
@@ -68,9 +68,9 @@ func _read(world: World) -> void:
 
 # --- The harness ----------------------------------------------------------------
 
-## `--glass have:mast`: a piece hung there already (have:tree, have:hat...).
+## `--blown have:mast`: a piece hung there already (have:tree, have:hat...).
 func before_first_map(flags: HarnessFlags) -> void:
-	for leg in flags.list("--glass"):
+	for leg in flags.list("--blown"):
 		if leg.begins_with("have:"):
 			var place := leg.get_slice(":", 1)
 			var row := {"c": leg.length() % 6, "r": 19, "l": 34, "d": 20, "b": 3}
@@ -81,19 +81,19 @@ func before_first_map(flags: HarnessFlags) -> void:
 			Glass.put(GameState.settlement.glass, row, "tree" if place == "hat" else place, 0)
 
 
-## `--glass start,gather:0.8,grain:2,turn:4,breath+turn:2,down:3,up:1,cold,place:0`: those
+## `--blown start,gather:0.8,grain:2,turn:4,breath+turn:2,down:3,up:1,cold,place:0`: those
 ## hands at the bench, so many seconds each; `read` the right thing at the stone;
 ## `sparks:5`, so long into them.
-func step_glass(h: Harness) -> void:
-	var bench: GlassBench = null
-	for leg in h.flags.list("--glass"):
+func step_blown(h: Harness) -> void:
+	var bench: GlassBenchScreen = null
+	for leg in h.flags.list("--blown"):
 		var what := leg.get_slice(":", 0)
 		var much := float(leg.get_slice(":", 1)) if ":" in leg else 1.0
 		match what:
 			"have":
 				pass
 			"start":
-				bench = GlassBench.before(h.world)
+				bench = GlassBenchScreen.before(h.world)
 				bench.hands = {"turn": 0.0}
 				h.world.add_child(bench)
 				await _held(h, 0.4)
@@ -106,7 +106,7 @@ func step_glass(h: Harness) -> void:
 				bench.pick(int(much))
 			"cold":
 				bench.hands = {"interact": false, "turn": 1.0}
-				while bench.phase != GlassBench.COLD:
+				while bench.phase != GlassBenchScreen.COLD:
 					await h.get_tree().process_frame
 				await _held(h, 0.8)
 			"place":
@@ -128,7 +128,7 @@ func _held(h: Harness, seconds: float) -> void:
 
 ## What the hero made: how many, where they hang, what the last kept on the tree is, and
 ## what she does: 2 at mast,door tree crooked rings.
-func field_glass(report: HarnessReport) -> String:
+func field_blown(report: HarnessReport) -> String:
 	var shelf := GameState.settlement.glass
 	if report.world.map.id != Offing.MAP and shelf.is_empty():
 		return ""

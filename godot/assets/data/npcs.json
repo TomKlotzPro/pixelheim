@@ -1479,6 +1479,10 @@
         },
         {"when": {"kind": "owed", "placeId": "saltmere"}, "lines": ["One bell, when you've a moment. No hurry. It's only fog."]},
         {
+          "when": {"kind": "seen", "sceneId": "smoke:mast"},
+          "lines": ["There's a coloured light coming in off the sea at night. My book has no column for that. I've put \"festive\"."]
+        },
+        {
           "when": {"kind": "hub", "place": "saltmere", "step": 3},
           "lines": ["She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."]
         },
@@ -1561,6 +1565,13 @@
           "when": {"kind": "chosen"},
           "lines": [
             "A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:ola"},
+          "lines": [
+            "A glass float, off the jetty! It isn't for fishing, now. I just like knowing where it is.",
             "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
           ]
         },

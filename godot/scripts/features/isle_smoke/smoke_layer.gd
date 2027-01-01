@@ -12,18 +12,18 @@ const ISLE := "smoke"
 const CONE := Vector2i(17, 13)
 const SPREAD := [4, 6, 7, 7, 6, 5]
 const MOUTH := Vector2i(17, 13)
-const TREE := Vector2i(25, 19)
+const TREE := Vector2i(25, 18)
 ## What she is read to on: a warm flat stone by the mouth.
 const STONE := Vector2i(14, 14)
 ## The piece on each cell it blocks.
 const THINGS := {
 	Vector2i(20, 14): "bench", Vector2i(12, 14): "rack", Vector2i(14, 14): "stone",
-	Vector2i(15, 19): "pole_0", Vector2i(19, 20): "pole_1", Vector2i(13, 17): "pole_2", Vector2i(20, 16): "pole_3",
+	Vector2i(15, 19): "pole_0", Vector2i(20, 19): "pole_1", Vector2i(13, 17): "pole_2",
 	Vector2i(7, 18): "pole_1", Vector2i(10, 19): "pole_3", Vector2i(5, 16): "pole_2", Vector2i(26, 11): "pole_2",
-	Vector2i(6, 10): "rock_0", Vector2i(28, 16): "rock_1", Vector2i(11, 20): "rock_2", Vector2i(21, 5): "rock_1", Vector2i(12, 5): "rock_2",
+	Vector2i(7, 9): "rock_0", Vector2i(11, 20): "rock_2", Vector2i(21, 5): "rock_1", Vector2i(12, 5): "rock_2",
 }
 ## The pools, by the half sizes of their water, in cells (tools/hand/isle_smoke.py's POOLS).
-const POOLS: Array[Rect2] = [Rect2(4.3, 11.6, 6.6, 4.0), Rect2(9.3, 15.3, 4.0, 2.6), Rect2(23.7, 12.4, 5.0, 3.2), Rect2(25.5, 7.8, 3.4, 2.2)]
+const POOLS: Array[Rect2] = [Rect2(5.3, 11.6, 5.4, 3.6), Rect2(9.6, 15.5, 3.8, 2.4), Rect2(25.2, 7.8, 3.4, 2.2)]
 
 
 static func at(cell: Vector2i) -> Vector2i:
@@ -35,15 +35,20 @@ static func foot(cell: Vector2i) -> Vector2:
 	return Vector2(at(cell) * TILE) + Vector2(TILE / 2.0, TILE - 2.0)
 
 
-func plan(view: MapView, _slices: Slicer) -> void:
+func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id != Offing.MAP:
 		return
-	for cell in blocked():
-		view.data.covered[cell] = true
-	var size: Vector2i = Offing.ISLES[ISLE]["size"]
-	for y in size.y:
-		for x in size.x:
-			view.bare[at(Vector2i(x, y))] = true
+	slices.add("plan_isle_smoke", func() -> void:
+		# Nothing grows on it: what the ash's scatter put there goes again.
+		var size: Vector2i = Offing.ISLES[ISLE]["size"]
+		for i in size.x * size.y:
+			var cell := at(Vector2i(i % size.x, i / size.x))
+			view.bare[cell] = true
+			view.patches.erase(cell)
+			if view.solid_scatter.erase(cell):
+				view.data.covered.erase(cell)
+		for cell in blocked():
+			view.data.covered[cell] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -77,7 +82,7 @@ static func blocked() -> Array[Vector2i]:
 	for pool in POOLS:
 		for y in range(floori(pool.position.y), ceili(pool.end.y)):
 			for x in range(floori(pool.position.x), ceili(pool.end.x)):
-				if ((Vector2(x + 0.5, y + 0.5) - pool.get_center()) / (pool.size / 2.0)).length() < 1.08 and at(Vector2i(x, y)) not in out:
+				if ((Vector2(x + 0.5, y + 0.5) - pool.get_center()) / (pool.size / 2.0)).length() < 1.0 and at(Vector2i(x, y)) not in out:
 					out.append(at(Vector2i(x, y)))
 	return out
 

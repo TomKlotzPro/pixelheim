@@ -3,7 +3,7 @@ extends RefCounted
 ## areas: travel save
 ## Blown glass (the glass island): one piece while it is soft, `step` by `step` of what
 ## hands, breath and its own weight do to it, and what a hero has made. Pure rules: the
-## screen is GlassBench's, the picture GlassArt's. Saved in the settlement's `glass`:
+## screen is GlassBenchScreen's, the picture GlassArt's. Saved in the settlement's `glass`:
 ## {made, kept: the crooked tree's, at: {place: piece}, read: the day the mountain was last
 ## read to, hat: the day one went too far}. A piece is {c: its grain, r: how wide, l: how
 ## long, d: how far its weight has gone to its foot (0 to 100), b: how crooked, hat?}.
@@ -23,6 +23,7 @@ const THIN := 31.0
 const LONGEST := 88.0
 const SAGS := 9.0
 const MOST_SAG := 27.0
+const HAT_SAG := 5.0
 const TURNS := 5.2
 const CROOKED := 9.0
 
@@ -63,11 +64,15 @@ func step(delta: float, turn: float, breath: bool, hung: bool, fire: bool, stead
 	var give := soft() * delta
 	if hung and not fire:
 		long = minf(LONGEST, long + 17.0 * give)
-		wide = maxf(6.0, wide - 2.2 * give)
+		wide = maxf(8.0, wide - 1.3 * give)
 		drop = minf(1.0, drop + 0.3 * give)
 		sag *= exp(-1.5 * give)
 	else:
-		sag = (sag + Vector2.DOWN.rotated(-angle) * SAGS * give).limit_length(MOST_SAG)
+		sag = (sag + Vector2.DOWN.rotated(-angle) * SAGS * give).limit_length(MOST_SAG if not hat else HAT_SAG)
+		# Turned on and on, it comes back to the pipe's line, a cough's crook too.
+		sag *= exp(-0.25 * absf(turn) * give)
+		# What sags runs on a little too.
+		long = minf(LONGEST, long + 7.0 * give * sag.length() / MOST_SAG)
 	if breath and not fire and not hat:
 		wide += 9.5 * give
 		long = minf(LONGEST, long + 6.5 * give)

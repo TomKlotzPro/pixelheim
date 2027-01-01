@@ -8,6 +8,9 @@ const NAME := "hung_glass"
 ## Ola's, on the water by the jetty: the middle of it, in Saltmere's cells.
 const FLOAT := Vector2(34.4, 33.1)
 
+## How near one hears it, in pixels.
+const HEARD := 130.0
+
 
 ## Put up on the hero's map as they have it, asked each second.
 static func keep(world: World) -> void:
@@ -16,6 +19,7 @@ static func keep(world: World) -> void:
 	var row := Glass.at(GameState.settlement.glass, place) if place != "" else {}
 	var at := _spot(place)
 	if old != null and old.get_meta("row") == [row, at]:
+		_sing(world, row, at)
 		return
 	if old != null:
 		old.free()
@@ -43,6 +47,14 @@ static func keep(world: World) -> void:
 		var bobs := piece.create_tween().set_loops()
 		bobs.tween_property(piece, "position:y", -5.0, 1.3).set_trans(Tween.TRANS_SINE)
 		bobs.tween_property(piece, "position:y", -7.0, 1.3).set_trans(Tween.TRANS_SINE)
+
+
+## On a windy night it rings, for whoever is near: one note, its own, low for a wide one.
+static func _sing(world: World, row: Dictionary, at: Vector2) -> void:
+	var steps: float = GameState.world.steps
+	var blows := Weather.season_wind(world.map) > 0.2 or Weather.rain_at(steps) > 0.0
+	if blows and DayNight.is_night(steps) and int(GameClock.played()) % 7 == 0 and world.player.position.distance_to(at) < HEARD:
+		Sound.play("crystal", false, clampf(1.9 - float(row["r"]) / 28.0, 0.7, 1.7), -16.0)
 
 
 ## The ground under it, in the map's pixels: left of the door, on the wall's foot.

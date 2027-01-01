@@ -1,4 +1,4 @@
-class_name GlassBench
+class_name GlassBenchScreen
 extends Screen
 ## areas: travel screen
 ## Blowing glass at Vesna's bench, the mountain's mouth on the left and the pipe in the
@@ -14,8 +14,8 @@ const ON_BENCH := Vector2(252, 126)
 const IN_FIRE := Vector2(104, 122)
 const HUNG := Vector2(236, 74)
 const BOX := Vector2(200, 200)
-const JARS := Vector2(160.5, 166)
-const JAR_STEP := 25.0
+const JARS := Vector2(138.5, 166)
+const JAR_STEP := 21.0
 const GATHERS := 1.5
 const WORDS_AT := Vector2(0, 26)
 
@@ -37,13 +37,16 @@ var _since := 0.0
 var _coughs := 0.0
 var _rolled := 0.0
 var _mouse := 0.0
+## The mouse has the pipe: rolled as it goes from side to side, in the fire over the
+## mouth, let hang along the bench.
+var _by_mouse := false
 var _turned := 0.0
 var _puffing := false
 var _flicker := 0.0
 
 
-static func before(in_world: World) -> GlassBench:
-	var out := GlassBench.new()
+static func before(in_world: World) -> GlassBenchScreen:
+	var out := GlassBenchScreen.new()
 	out.world = in_world
 	return out
 
@@ -61,7 +64,6 @@ func _open() -> void:
 	add_child(hearth)
 	_over.scale = Vector2.ONE * ART_PX
 	_over.draw.connect(_draw_pipe)
-	hearth.add_child(Node2D.new())
 	add_child(_over)
 	_piece = GlassArt.blank(BOX)
 	hearth.add_child(_piece)
@@ -106,6 +108,10 @@ func _hands_changed() -> void:
 
 func _command(event: InputEvent) -> Callable:
 	var motion := event as InputEventMouseMotion
+	if motion != null:
+		_by_mouse = true
+	elif event is InputEventKey or event is InputEventJoypadButton:
+		_by_mouse = false
 	if motion != null and phase == BLOW:
 		_mouse = clampf(motion.relative.x / 7.0, -1.0, 1.0)
 	var click := event as InputEventMouseButton
@@ -188,14 +194,16 @@ func _process(delta: float) -> void:
 			_mouse = move_toward(_mouse, 0.0, delta * 2.5)
 			if absf(_mouse) > absf(turn):
 				turn = _mouse
-			var low := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) == false and get_viewport().get_mouse_position().y - offset.y > 640.0 and absf(_mouse) > 0.05
-			var hung := _held("move_down") or (low and hands.is_empty())
-			var fire := _held("move_up") and not hung
+			var spot := (get_viewport().get_mouse_position() - offset) / ART_PX if _by_mouse and hands.is_empty() else ON_BENCH
+			var hung := _held("move_down") or spot.y > 196.0
+			var fire := not hung and (_held("move_up") or spot.x < 100.0)
 			_blow(delta, turn, pressed, hung, fire)
 			to = IN_FIRE if fire else HUNG if hung else ON_BENCH
 			ahead = Vector2.DOWN if hung else Vector2.LEFT
 		COLD:
 			glass.heat = maxf(0.0, glass.heat - delta * 0.2)
+			# Its crook shown from the side it is best seen from.
+			glass.angle = lerp_angle(glass.angle, PI / 2.0 - glass.sag.angle(), 1.0 - exp(-4.0 * delta))
 	_at = _at.lerp(to, 1.0 - exp(-9.0 * delta))
 	_ahead = Vector2.from_angle(lerp_angle(_ahead.angle(), ahead.angle(), 1.0 - exp(-8.0 * delta)))
 	_show()
@@ -249,14 +257,15 @@ func hang_up() -> void:
 	box.npc = box.npc.merged({"id": "glass", "lines": [Text.doc("isle_smoke")["where"]]}, true)
 	box.choices = places.map(func(place: String) -> String: return said[place]["label"])
 	box.replies = places.map(func(place: String) -> String: return said[place]["line"])
-	box.must_hear = true
-	box.on_choice = func(index: int) -> void:
-		Glass.put(shelf, row, places[index], SmokingIsle.day())
-		GameState.mark_seen("smoke:made")
-		GameState.mark_seen("smoke:" + String(places[index]))
-		GameState.mark_dirty()
+	# Walked out on, she hangs it on the tree herself.
+	var chosen := ["tree"]
+	box.on_choice = func(index: int) -> void: chosen[0] = places[index]
 	box.tree_exited.connect(func() -> void:
 		if is_inside_tree():
+			Glass.put(shelf, row, chosen[0], SmokingIsle.day())
+			GameState.mark_seen("smoke:made")
+			GameState.mark_seen("smoke:" + String(chosen[0]))
+			GameState.mark_dirty()
 			close())
 	open_over(box)
 
@@ -267,7 +276,7 @@ func _show() -> void:
 	_piece.position = (_at - hold).round() + _over.position / ART_PX
 	look.set_shader_parameter("from", hold)
 	look.set_shader_parameter("ahead", _ahead)
-	look.set_shader_parameter("shape", Vector4(glass.wide, glass.long, glass.drop, glass.bend() if phase < COLD else glass.sag.length()))
+	look.set_shader_parameter("shape", Vector4(glass.wide, glass.long, glass.drop, glass.bend()))
 	look.set_shader_parameter("hat", float(glass.hat))
 	look.set_shader_parameter("spin", glass.angle)
 	look.set_shader_parameter("heat", 1.0 if phase < BLOW else glass.heat)

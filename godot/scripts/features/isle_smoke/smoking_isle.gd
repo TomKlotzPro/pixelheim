@@ -9,14 +9,18 @@ extends Node2D
 const NAME := "smoking_isle"
 const ART := SmokeLayer.ART
 ## Who sits where, in the isle's cells; the eldest first, in the cove.
-const BATHERS: Array[Vector2] = [Vector2(27.2, 8.9), Vector2(6.2, 13.2), Vector2(8.9, 12.9), Vector2(7.4, 14.6), Vector2(11.3, 16.6), Vector2(25.5, 13.6), Vector2(27.0, 14.3)]
+const BATHERS: Array[Vector2] = [Vector2(27.0, 9.2), Vector2(6.6, 13.5), Vector2(9.2, 13.1), Vector2(8.0, 14.8), Vector2(11.6, 17.1)]
 ## Seconds between two puffs, and how long one lasts.
 const PUFFS := 2.6
 const LASTS := 6.5
 const SHOW := 11.0
+const SPARKS := 260
 ## The notes of the poles, a scale nobody can play wrong.
 const NOTES: Array[float] = [1.0, 1.125, 1.25, 1.5, 1.6875, 2.0]
 const NEAR := 20.0
+## A pole's light, and the tree's.
+const GLOWS := 0.3
+const TREE_GLOWS := 0.4
 ## How far off it still lives, in cells.
 const AWAKE := 30.0
 
@@ -27,11 +31,17 @@ var _time := 0.0
 var _poles: Array[Dictionary] = []
 var _bathers: Array[Sprite2D] = []
 var _tree := Node2D.new()
+## Every globe there is, [where, how wide, its light], the nearest the mouth first; then
+## the hero's own.
+var _globes: Array[Array] = []
+var _mine: Array[Array] = []
 var _shown := -1
 var _fire: PointLight2D
 var _crown: PointLight2D
 var _tree_light: PointLight2D
 var _air := Node2D.new()
+## The sparks, which no night darkens.
+var _embers := Node2D.new()
 var _played := 0
 
 
@@ -54,20 +64,34 @@ func _ready() -> void:
 		_bathers.append(one)
 	for cell: Vector2i in SmokeLayer.THINGS:
 		if SmokeLayer.THINGS[cell].begins_with("pole"):
-			_poles.append({"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true})
-			add_child(Lights.make(SmokeLayer.foot(cell) - Vector2(0, 30), 46.0, Lights.LAMP, 0.3, false))
+			var light := Lights.make(SmokeLayer.foot(cell) - Vector2(0, 30), 46.0, Lights.LAMP, GLOWS, false)
+			add_child(light)
+			_poles.append({"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true, "light": light})
+		if WorldArt.about(ART, SmokeLayer.THINGS[cell]).has("globes"):
+			_lit_by(SmokeLayer.THINGS[cell], cell)
+	_lit_by("tree", SmokeLayer.TREE)
+	var mouth := SmokeLayer.foot(SmokeLayer.MOUTH)
+	_globes.sort_custom(func(a: Array, b: Array) -> bool: return mouth.distance_to(a[0]) < mouth.distance_to(b[0]))
 	# In front of the tree they hang on.
 	_tree.position = SmokeLayer.foot(SmokeLayer.TREE) + Vector2(0, 3)
 	add_child(_tree)
 	_fire = Lights.make(SmokeLayer.foot(SmokeLayer.MOUTH) + Vector2(0, 4), 120.0, Lights.FIRE, Lights.FIRE_ENERGY, true)
 	_crown = Lights.make(lip(), 90.0, Lights.FIRE, Lights.FIRE_ENERGY, true)
-	_tree_light = Lights.make(SmokeLayer.foot(SmokeLayer.TREE) - Vector2(0, 62), 110.0, Lights.LAMP, 0.4, false)
+	_tree_light = Lights.make(SmokeLayer.foot(SmokeLayer.TREE) - Vector2(0, 62), 110.0, Lights.LAMP, TREE_GLOWS, false)
 	for light: PointLight2D in [_fire, _crown, _tree_light]:
 		add_child(light)
-	_air.z_index = Boat.Z_GULLS
-	_air.light_mask = 0
-	add_child(_air)
+	for part: Node2D in [_air, _embers]:
+		part.z_index = Boat.Z_GULLS
+		part.light_mask = 0
+		add_child(part)
+	_embers.material = Lights.unshaded()
 	_air.draw.connect(_draw_air)
+	_embers.draw.connect(_draw_embers)
+
+
+func _lit_by(piece: String, cell: Vector2i) -> void:
+	for said: Array in WorldArt.about(ART, piece)["globes"]:
+		_globes.append([SmokeLayer.foot(cell) - WorldArt.foot(ART, piece) + Vector2(said[0], said[1]), float(said[2]), Glass.LIGHTS[int(said[3])]])
 
 
 ## The crater's, in the map's pixels.
@@ -97,14 +121,15 @@ func _process(delta: float) -> void:
 	for i in _bathers.size():
 		# One at a time opens an eye.
 		var beat := int(_time * 0.7 + i * 1.7) % 9
-		var frame := 0 if beat < 4 else 1 if beat < 7 else 2 if beat == 7 else 3
-		_bathers[i].texture = WorldArt.texture(ART, eldest if i == 0 else "bather", 0 if GameState.settings.reduce_motion else frame)
+		var frame := 0 if beat < 4 else 1 if beat < 7 else 2 if (i + int(_time / 13.0)) % 3 > 0 else 3
+		_bathers[i].texture = WorldArt.texture(ART, eldest if i == 0 else "towel" if i % 3 == 2 else "bather", 0 if GameState.settings.reduce_motion else frame)
 	if not world.player.aloft:
 		for pole in _poles:
 			_ring(pole)
 	if sparks >= 0.0:
 		_burn(delta)
 	_air.queue_redraw()
+	_embers.queue_redraw()
 
 
 ## The globe one goes by rings, until they have gone from it.
@@ -127,10 +152,12 @@ func _hang() -> void:
 		old.queue_free()
 	var slots: Array = WorldArt.about(ART, "tree")["slots"]
 	var kept: Array = GameState.settlement.glass.get("kept", [])
+	_mine.clear()
 	for i in kept.size():
 		var piece := GlassArt.hung(kept[i], 3, 0.34)
 		piece.position = Vector2(slots[i % slots.size()][0], slots[i % slots.size()][1]) - WorldArt.foot(ART, "tree") - Vector2(0, 3)
 		_tree.add_child(piece)
+		_mine.append([_tree.position + piece.position + Vector2(0, 7), 4.0, Glass.light(kept[i])])
 
 
 # --- The sparks -----------------------------------------------------------------
@@ -143,21 +170,36 @@ func erupt() -> void:
 	GameState.mark_seen("smoke:sparks")
 	if not GameState.settings.reduce_motion:
 		world.camera_rig.shake(1.5, 0.5)
-	world.camera_rig.ahead = (lip() + Vector2(20, 76) - world.player.position).limit_length(110.0)
+	world.camera_rig.stands_off = true
+	world.camera_rig.ahead = (lip() + Vector2(24, 80) - world.player.position).limit_length(180.0)
 
 
 func _burn(delta: float) -> void:
 	sparks += delta
 	var up := smoothstep(0.6, 2.0, sparks) * (1.0 - smoothstep(SHOW - 3.0, SHOW, sparks))
 	_crown.energy = Lights.FIRE_ENERGY * (1.0 + up)
-	_tree_light.energy = 0.4 + 0.7 * up
+	_tree_light.energy = TREE_GLOWS + 0.7 * up
+	for i in _poles.size():
+		(_poles[i]["light"] as PointLight2D).energy = GLOWS + up * 0.45 * (0.6 + 0.4 * sin(sparks * 5.0 - i * 0.9))
 	# Each globe on its note, from the nearest the mouth outwards.
 	if sparks > 1.2 + _played * 0.34 and _played < 20:
 		Sound.play("crystal", false, NOTES[(_played * 2 + _played / 6) % NOTES.size()] * (1.0 if _played % 4 else 0.5), -11.0)
 		_played += 1
 	if sparks >= SHOW:
-		sparks = -1.0
+		_settle()
+
+
+## Over, or the hero gone elsewhere in the middle of it: the view is theirs again.
+func _settle() -> void:
+	sparks = -1.0
+	if is_instance_valid(world):
+		world.camera_rig.stands_off = false
 		world.camera_rig.ahead = Vector2.ZERO
+
+
+func _exit_tree() -> void:
+	if sparks >= 0.0:
+		_settle()
 
 
 # --- The air --------------------------------------------------------------------
@@ -177,13 +219,11 @@ func _draw_air() -> void:
 			_puff(lip(), age / LASTS, int(n), glad, dark)
 	for i in SmokeLayer.POOLS.size():
 		_steam(i, time, dark)
-	if sparks >= 0.0:
-		_fountain(lip())
 
 
 ## One puff: a ring that widens as it goes, or a cough, thrown out crooked.
 func _puff(mouth: Vector2, by: float, n: int, glad: bool, dark: float) -> void:
-	var fade := (1.0 - by) * 0.85 * (1.0 - 0.45 * dark)
+	var fade := (1.0 - by) * 0.9 * (1.0 - 0.25 * dark)
 	var at := mouth + Vector2(by * by * 46.0, -6.0 - by * 66.0)
 	if glad:
 		var wide := 5.0 + by * 15.0
@@ -197,16 +237,16 @@ func _puff(mouth: Vector2, by: float, n: int, glad: bool, dark: float) -> void:
 		var odd := fposmod(n * 7.3 + i * 3.1, 1.7) - 0.85
 		var spot := at + Vector2(odd * (8.0 + by * 26.0), (i - 2) * (2.5 + by * 4.0))
 		var wide := 3.0 + by * 7.0 + float(i % 3)
-		_blot(spot, wide, Color(SMOKE[2], fade))
-		_blot(spot - Vector2(1, 2), wide - 2.0, Color(SMOKE[1], fade))
+		_blot(_air, spot, wide, Color(SMOKE[2], fade))
+		_blot(_air, spot - Vector2(1, 2), wide - 2.0, Color(SMOKE[1], fade))
 
 
 ## A round of whole pixels.
-func _blot(at: Vector2, wide: float, colour: Color) -> void:
+func _blot(on: Node2D, at: Vector2, wide: float, colour: Color) -> void:
 	var r := roundi(wide)
 	for y in range(-r, r + 1, 2):
 		var half := roundf(sqrt(maxf(0.0, r * r - y * y)))
-		_air.draw_rect(Rect2((at + Vector2(-half, y)).round(), Vector2(half * 2.0, 2.0)), colour)
+		on.draw_rect(Rect2((at + Vector2(-half, y)).round(), Vector2(half * 2.0, 2.0)), colour)
 
 
 func _steam(i: int, time: float, dark: float) -> void:
@@ -216,21 +256,31 @@ func _steam(i: int, time: float, dark: float) -> void:
 		var by := fposmod(time * 0.16 + k * 0.37 + i * 0.2, 1.0)
 		var spot := origin + (pool.position + Vector2(0.6 + k * 0.95, pool.size.y * (0.35 + 0.3 * float(k % 2)))) * MapView.TILE
 		spot += Vector2(sin(by * 5.0 + k) * 3.0 + by * 7.0, -by * 24.0)
-		_blot(spot, 2.0 + by * 5.0, Color(0.93, 0.97, 0.95, 0.3 * sin(by * PI) * (1.0 - 0.6 * dark)))
+		_blot(_air, spot, 2.0 + by * 5.0, Color(0.93, 0.97, 0.95, 0.3 * sin(by * PI) * (1.0 - 0.6 * dark)))
 
 
-func _fountain(mouth: Vector2) -> void:
+## All the glass there is taking light from her, one globe after the other; and the
+## sparks thrown up, each falling in its own curve, gold to red.
+func _draw_embers() -> void:
+	if sparks < 0.0:
+		return
+	var ends := 1.0 - smoothstep(SHOW - 3.0, SHOW, sparks)
+	var all := _globes + _mine
+	for i in all.size():
+		var lit := clampf((sparks - 1.2) * 2.0 - i * 0.05, 0.0, 1.0) * ends * (0.8 + 0.2 * sin(sparks * 4.0 + i * 1.9))
+		for ring in 3:
+			_blot(_embers, all[i][0], float(all[i][1]) + 2.0 + ring * 4.0, Color(all[i][2] as Color, 0.15 * lit))
+	var mouth := lip()
 	var strong := smoothstep(0.0, 1.0, sparks) * (1.0 - smoothstep(SHOW - 3.0, SHOW - 1.0, sparks))
-	for i in 150:
-		var life := 1.5 + fposmod(i * 0.618, 1.0) * 1.3
-		var age := fposmod(sparks + i * 0.271, life)
-		if sparks - age < 0.0 or fposmod(i * 0.377, 1.0) > strong:
+	for i in SPARKS:
+		var life := 1.7 + fposmod(i * 0.618, 1.0) * 1.5
+		var since := sparks + i * 0.271
+		var age := fposmod(since, life)
+		if sparks < age or fposmod(i * 0.377, 1.0) > strong:
 			continue
-		var aside := (fposmod(i * 0.754 + floorf((sparks + i * 0.271) / life) * 0.31, 1.0) - 0.5) * 92.0
-		var up := 78.0 + fposmod(i * 0.419, 1.0) * 62.0
-		var at := mouth + Vector2(aside * age, -up * age + 58.0 * age * age)
+		var dice := fposmod(i * 0.754 + floorf(since / life) * 0.31, 1.0)
+		var thrown := Vector2((dice - 0.5) * 118.0 * (0.4 + fposmod(i * 0.291, 1.0)), -88.0 - fposmod(i * 0.419, 1.0) * 58.0)
 		var tone := clampi(int(age / life * 5.0), 0, 4)
-		_air.draw_rect(Rect2(at.round(), Vector2.ONE * (2.0 if tone < 3 else 1.0)), SPARK[tone])
-		if tone < 3:
-			var was := maxf(0.0, age - 0.05)
-			_air.draw_rect(Rect2((mouth + Vector2(aside * was, -up * was + 58.0 * was * was)).round(), Vector2.ONE), SPARK[tone + 1])
+		for back in 3:
+			var was := maxf(0.0, age - back * 0.035)
+			_embers.draw_rect(Rect2((mouth + thrown * was + Vector2(0, 56.0 * was * was)).round(), Vector2.ONE * (2.0 if back == 0 and tone < 3 else 1.0)), SPARK[mini(tone + back, 4)])

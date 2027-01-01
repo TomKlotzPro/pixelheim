@@ -1,0 +1,17 @@
+# The glass island (features/isle_smoke): its flows, as in tools/flows.txt.
+# Ashore by the pier, from the boat.
+smoke-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:141,80,sail:u:1.2,rest:3,land | boat=offing:\d+,\d+:moored:.* save=offing.* blown=0.at.-.tree.-.coughs | travel
+# E at the mountain's mouth is the bench; a piece blown there and hung where it is asked.
+smoke-bench | --map offing --at 141,64 --day 3 --hour 11:00 --walk u --keys e,wait | open=glass_bench_screen | travel
+smoke-mast | --map offing --at 141,64 --day 3 --hour 11:00 --blown start,gather:1,grain:0,breath+turn:1,cold,place --keys wait,1,wait,e,wait | blown=1.at.mast.tree.-.coughs open=none | travel
+smoke-crooked | --map offing --at 141,64 --day 3 --hour 11:00 --blown start,gather:1,grain:3,still:8,cold,place --keys wait,1,wait,e,wait | blown=1.at.-.tree.crooked.coughs open=none | travel
+# Walked out on at the question, she keeps it on the tree.
+smoke-not-yet | --map offing --at 141,64 --day 3 --hour 11:00 --blown start,gather:1,grain:0,breath+turn:1,cold,place --keys wait,esc,wait | blown=1.at.-.tree.bulb.coughs open=none | travel
+# Left in the middle, it was never blown.
+smoke-leaves | --map offing --at 141,64 --day 3 --hour 11:00 --blown start,gather:1,grain:0 --keys esc,wait | blown=0.at.-.tree.-.coughs open=none | travel
+# The right thing read her on day 3 is the first: rings by day, sparks after dark; the wrong one, a yawn.
+smoke-rings | --map offing --at 138,65 --day 3 --hour 11:00 --walk u --keys e,wait,1,wait | blown=.*rings open=none | travel
+smoke-sparks | --map offing --at 138,65 --day 3 --hour 22:00 --walk u --keys e,wait,1,wait | blown=.*sparks open=none | travel
+smoke-yawns | --map offing --at 138,65 --day 3 --hour 22:00 --walk u --keys e,wait,down,down,wait,e,wait | blown=.*coughs open=none | travel
+# What was brought home hangs there.
+smoke-home | --map saltmere --at 32,30 --day 3 --hour 21:00 --blown have:ola | blown=1.at.ola.tree.-.coughs | travel

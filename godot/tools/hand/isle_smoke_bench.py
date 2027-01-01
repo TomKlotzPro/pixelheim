@@ -60,7 +60,7 @@ def bench_view():
     for x, y, rx in ((212, 198, 13), (300, 212, 9), (96, 205, 10)):
         burn = ellipse(h, w, x, y, rx, 3); c.shade(burn, -1)
     for i, ramp in enumerate(GLASS):
-        x = 152 + i * 25
+        x = 130 + i * 21
         jar = (xx >= x) & (xx < x + 17) & (yy >= 171) & (yy < 190) & ~((yy > 187) & ((xx < x + 1) | (xx > x + 15)))
         c.fill(jar, 'slate', 3); c.fill(jar & (xx < x + 2), 'slate', 5); c.fill(jar & (xx > x + 14), 'slate', 2)
         full = (xx >= x + 2) & (xx < x + 15) & (yy >= 177 + (i * 3 % 4)) & (yy < 188)

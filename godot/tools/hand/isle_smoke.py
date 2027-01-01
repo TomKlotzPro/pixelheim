@@ -9,7 +9,7 @@ K = 'basalt'
 GLASS = ('soul', 'gold', 'jelly', 'scorched', 'umbra', 'ice')
 CONE = (17, 12.6)                                                    # the middle of its foot, in cells
 # Each pool: its middle and its two halves, in cells.
-POOLS = ((7.6, 13.6, 3.3, 2.0), (11.3, 16.6, 2.0, 1.3), (26.2, 14.0, 2.5, 1.6), (27.2, 8.9, 1.7, 1.1))
+POOLS = ((8.0, 13.4, 2.7, 1.8), (11.5, 16.7, 1.9, 1.2), (26.9, 8.9, 1.7, 1.1))
 
 
 def land():
@@ -66,7 +66,7 @@ def ground():
     return c, {'foot': [0, 0], 'lies': [0, 0]}
 
 
-PATHS = ([(17, 21.4), (17, 18.6), (16.4, 16.4), (17, 14.2)], [(16.6, 16.6), (13.6, 15.2), (11.6, 13.6)], [(17, 18.4), (20, 17.6), (22.6, 18.4)], [(17.2, 15), (21, 15.6), (24, 15.6), (28, 12.6), (28, 10.4)], [(16.8, 17.2), (13.6, 18.4), (8.6, 17.6), (4.6, 14.6)])
+PATHS = ([(17, 21.4), (17, 18.6), (16.4, 16.4), (17, 14.2)], [(16.6, 16.6), (13.6, 15.2), (11.6, 13.6)], [(17, 18.4), (20, 17.8), (23.4, 18.6)], [(16.8, 17.2), (13.6, 18.4), (8.6, 17.6), (4.6, 14.6)])
 
 
 def path(c, dry):
@@ -175,6 +175,10 @@ def mouth(c, cx, foot):
     c.fill(sill, K, np.where(yy == foot + 1, 4, 2))
 
 
+# Where each globe of the piece under way hangs: [x, y, how wide, its grain], for its light when the mountain throws sparks.
+HUNG = []
+
+
 def globe(c, x, y, r, ramp, cord=4):
     """Blown, not bought: a skin of colour, thick at its foot, the day caught in its shoulder; lit, it is all light."""
     yy, xx = np.mgrid[0:c.h, 0:c.w]
@@ -187,10 +191,12 @@ def globe(c, x, y, r, ramp, cord=4):
     if r > 2:
         c.dot(x - r * .45, y - r * .5, C('plaster', 5)); c.glow[int(y - r * .5), int(x - r * .45)] = C('plaster', 5)
     c.rect(round(x) - (r > 3), round(y - r), round(x) + (r > 3), round(y - r), C('copper', 3))
+    HUNG.append([round(x), round(y), round(r), GLASS.index(ramp)])
 
 
 def pole(k):
     """Driftwood, and on it what she made that week."""
+    HUNG.clear()
     c, yy, xx = canvas(48, 60)
     g, m = 54, 23
     rod(c, [(m + 1, g), (m - 1, 30), (m, 10)], 1.6, 'drift', 3)
@@ -203,11 +209,12 @@ def pole(k):
         hang.append(((arms[1][0][0] * .5 + arms[1][1][0] * .5, arms[1][1][1] + 2), 2.6, 10))
     for i, ((x, y), r, cord) in enumerate(hang):
         globe(c, x, y + cord + r, r, GLASS[(k * 2 + i) % len(GLASS)], cord)
-    return done(c, m, sway=[2, 2, 44, 34])
+    return done(c, m, sway=[2, 2, 44, 34], globes=list(HUNG))
 
 
 def tree():
     """The crooked tree: nothing has grown on it since the mountain, so she hangs there what came out wrong. Her favourites."""
+    HUNG.clear()
     c, yy, xx = canvas(150, 128)
     g, m = 120, 72
     limbs = [([(m - 2, g), (m - 7, g - 26), (m + 4, g - 50), (m - 2, g - 72)], 5), ([(m - 4, g - 34), (m - 30, g - 52), (m - 52, g - 56), (m - 62, g - 68)], 2.6),
@@ -227,7 +234,7 @@ def tree():
         odd = ellipse(c.h, c.w, x + (1.8 if i % 2 else -2), y + cord + r * 2.1, r * .62, r * .9)   # and it sagged
         if i % 3 != 2:
             c.fill(odd, ramp, 2); c.fill(odd & ~move(odd, 1, 1), ramp, 3); c.glow = np.where(odd, C(ramp, 3), c.glow)
-    return done(c, m, sway=[8, 6, 136, 84], slots=[[m - 46, g - 54], [m + 52, g - 64], [m - 30, g - 92], [m + 20, g - 90], [m + 36, g - 59], [m - 15, g - 42]])
+    return done(c, m, sway=[8, 6, 136, 84], globes=list(HUNG), slots=[[m - 46, g - 54], [m + 52, g - 64], [m - 30, g - 92], [m + 20, g - 90], [m + 36, g - 59], [m - 15, g - 42]])
 
 
 def bench():
@@ -264,37 +271,48 @@ def rack():
 
 
 FACE = '''
-..ffffff..
-.fFFfffff.
-fFffffffgg
-fFrrffrrgg
-frRrrrrrrg
-frkrrrkrrg
-.rrrrrrrg.
-.grRrrrgg.
-.ggrnnrgg.
-..gggggg..
-..gGGGgg..'''.split()
-SHUT = {5: 'frqrrrqrrg'}
-SIDE = {3: 'fFffrrrrgg', 4: 'fFfrRrrrrg', 5: 'fffrkrrkrg', 6: '.ffrrrrrg.', 7: '.ggrRrrrg.', 8: '.gggrnnrg.'}
-FUR = {'f': C('pelt', 3), 'F': C('pelt', 4), 'g': C('pelt', 2), 'G': C('pelt', 1), 'r': C('ember', 3), 'R': C('ember', 4), 'k': INK, 'q': C('ember', 1), 'n': C('ember', 1)}
+.....gffffg.....
+...gffFFFfffg...
+..gfFFFffffffg..
+.gfFffffffffffg.
+.gffrrRffRrrffg.
+gffrRRrrrrRrrffG
+gffrrrrrrrrrrfgG
+gffrkkkrrkkkrfgG
+.gfrrrrrrrrrrgG.
+.gffrrRRrrrrfgG.
+..gffrnrrnrfgG..
+..gfffrnnrffgG..
+.gffFffffffffgG.
+gfFFffffffffffgG
+fFFffffffffffggG
+fFfffffffffffggG'''.split()
+# One eye, then the other: he has seen you, and would rather not discuss it.
+AWAKE = {7: 'gffrwkrrrwkrrfgG'}
+SIDE = {7: 'gffrkkkrrrwkrfgG'}
+TOWEL = ['..TTTTt.', '.TTTTttt', '.tttttts']
 
 
-def bather(frame, old=False, hat=False):
-    """Up to the neck, and not to be disturbed: eyes open, shut, looking aside, shut."""
-    c, yy, xx = canvas(26, 30)
+def bather(frame, old=False, hat=False, towel=False):
+    """Up to the shoulders, eyes shut, and not to be disturbed; now and then one eye opens."""
+    c, yy, xx = canvas(32, 34)
     rows = list(FACE)
-    for i, row in (SHUT if frame in (1, 3) else SIDE if frame == 2 else {}).items():
+    for i, row in (AWAKE if frame == 3 else SIDE if frame == 2 else {}).items():
         rows[i] = row
-    c.map(7, 10, rows, {**FUR, **({'f': C('hoar', 3), 'F': C('hoar', 4), 'g': C('hoar', 2)} if old else {})})
-    if not hat:
-        c.map(9, 8, ['.ssss.', 'ssssss'] if not old else ['.tttt.', 'tTttts'], {'s': C('pelt', 3), 't': C('plaster', 4), 'T': C('plaster', 5)})   # a folded towel, on the eldest
-    ink(c)
-    for dx, t in ((-9, 5), (8, 5)):
-        c.rect(12 + dx - 2, 21, 12 + dx + 1, 21, C('water', t))
-    c.rect(5, 22, 18, 22, C('water', 4)); c.rect(7, 23, 16, 23, C('water', 3))
+    fur = ('pelt', 1) if old else ('canvas', 0)
+    c.map(8, 10 + frame % 2, rows, {'g': C(fur[0], 2 + fur[1]), 'f': C(fur[0], 3 + fur[1]), 'F': C(fur[0], 4 + fur[1]), 'G': C(fur[0], 1 + fur[1]),
+                                   'r': C('madder', 3), 'R': C('madder', 4), 'k': C('madder', 0), 'n': C('madder', 1), 'w': C('plaster', 4)})
+    y = 10 + frame % 2
+    if towel:
+        c.map(12, y - 2, TOWEL, {'T': C('plaster', 5), 't': C('plaster', 4), 's': C('woad', 3)})
     if hat:                                                           # somebody's glass, which went too far
-        c.map(4, 4, '.....ssss.... ....sSsssd... ....sSsssd... ....sssssd... .ssSSssssssd. ..ddddddddd..'.split(), {'s': C('ice', 3), 'S': C('ice', 5), 'd': C('ice', 1)})
+        c.map(8, y - 7, '....ssssss.... ...ssSsssdd... ...sSSsssdd... ...sSssssdd... ...sssssddd... ..aaaaaaaaaa.. .ssSSSsssssdd. ..dddddddddd..'.split(),
+              {'s': C('ice', 3), 'S': C('ice', 5), 'd': C('ice', 1), 'a': C('umbra', 2)})
+    c.c[26:] = -1                                                     # the water's edge takes the rest
+    ink(c)
+    c.c[26:] = -1
+    for x0, x1, yw, t in ((6, 25, 26, 5), (4, 9, 27, 4), (22, 28, 27, 4), (10, 21, 28, 4)):
+        c.rect(x0, yw, x1, yw, C('water', t))
     return c
 
 
@@ -326,8 +344,8 @@ def pieces():
     out = {'ground': ground(), 'cone': cone(), 'tree': tree(), 'bench': bench(), 'rack': rack(), 'stone': stone()}
     out.update({'pole_%d' % k: pole(k) for k in range(4)})
     out.update({'rock_%d' % k: rock(k) for k in range(3)})
-    for name, how in (('bather', {}), ('elder', {'old': True}), ('elder_hat', {'old': True, 'hat': True})):
-        out[name] = done([bather(f, **how) for f in range(4)], 12)
+    for name, how in (('bather', {}), ('towel', {'towel': True}), ('elder', {'old': True}), ('elder_hat', {'old': True, 'hat': True})):
+        out[name] = ([bather(f, **how) for f in range(4)], {'foot': [16, 27]})
     return out
 
 

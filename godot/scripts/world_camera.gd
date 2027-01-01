@@ -63,6 +63,8 @@ var _leans := 0.0
 ## How far from the hero it stands while they fly (Ride): up to where they are
 ## drawn, and on the way they go.
 var ahead := Vector2.ZERO
+## Held far back while something too tall for the near view goes on (SmokingIsle).
+var stands_off := false
 ## The top of something tall that is worth looking up at (Blackiron's great
 ## wheel), INF for none: the view goes up for it too, at most so far, whole
 ## within SIGHT_NEAR pixels of it and no more past SIGHT_FAR.
@@ -269,7 +271,7 @@ func before_castle() -> bool:
 ## How far back it should stand: before the castle, and over the land from the
 ## air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+	return float(before_castle() or stands_off or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
 
 
 func _stand_back(by: float) -> void:
