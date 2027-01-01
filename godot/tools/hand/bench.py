@@ -182,11 +182,11 @@ def further(way):
     return l.image()
 
 
-def ring():
+def ring(w=38, h=38):
     """The chalk run round the place one's hand is at, by somebody in no hurry: it doesn't quite close."""
-    l = Layer(38, 38); c = 18.5
+    l = Layer(w, h); cx, cy = w / 2 - .5, h / 2 - .5
     for a in range(0, 345, 2):
-        t = math.radians(a - 60); r = 16.6 + math.sin(t * 3) * .7 + a / 345 * 1.2; q = {(round(c + math.cos(t) * r), round(c + math.sin(t) * r * .98))}; l.put(q, 'ffe2a0' if noise(a / 21, 1, 5) > .3 else 'd9a860')
+        t = math.radians(a - 60); r = .9 + math.sin(t * 3) * .03 + a / 345 * .06; l.put({(round(cx + math.cos(t) * r * cx), round(cy + math.sin(t) * r * cy))}, 'ffe2a0' if noise(a / 21, 1, 5) > .3 else 'd9a860')
     return l.image()
 
 
@@ -205,17 +205,17 @@ oaabbbbco
 
 
 def light():
-    """Where the lamp falls: four flat rings, laid over by adding."""
-    im = Image.new('RGBA', (150, 120)); d = im.load()
-    for y in range(120):
-        for x in range(150):
-            q = math.hypot((x - 74.5) / 74, (y - 59.5) / 59); n = 4 - int(q * 4) if q < 1 else 0
-            if n: d[x, y] = (255, 168, 84, (0, 12, 24, 38, 54)[n])
+    """Where the lamp falls on the wall: seven flat rings, laid over by adding."""
+    im = Image.new('RGBA', (170, 130)); d = im.load()
+    for y in range(130):
+        for x in range(170):
+            q = math.hypot((x - 84.5) / 84, (y - 64.5) / 64); n = 7 - int(q * 7) if q < 1 else 0
+            if n: d[x, y] = (255, 158, 74, (0, 6, 13, 21, 31, 43, 56, 68)[n])
     return im
 
 
 def pieces():
-    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'mark': ([mark()], (4, 4)), 'light': ([light()], (75, 60)), 'hers': ([hers()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
+    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
     for i, kind in enumerate(('strength', 'intelligence', 'dexterity', 'defense', 'endurance')): out['grip_' + kind] = ([grip(kind)], (14, 10))
     for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12))
     return out

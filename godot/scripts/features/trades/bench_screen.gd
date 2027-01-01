@@ -40,6 +40,7 @@ var at := 0
 var row := WALL
 var made := {}
 var field: LineEdit
+var stones: Stones
 var picture: Picture
 var lamp: Sprite2D
 var words: Control
@@ -51,14 +52,20 @@ var _slid: Tween
 func _open() -> void:
 	on_done = func(_grade: int) -> void: pass
 	_lay(SIZE, Rect2())
+	stones = Stones.new()
+	stones.of = self
 	picture = Picture.new()
 	picture.of = self
-	_put_on(picture)
+	# The lamp falls on the stones, behind what hangs there and no lower than the bench.
+	var lit := Control.new()
+	lit.clip_contents = true
 	lamp = Sprite2D.new()
 	lamp.texture = WorldArt.texture(ART, "light")
 	lamp.material = Lights.glow()
-	stage.add_child(lamp)
-	stage.move_child(lamp, 1)
+	lit.add_child(lamp)
+	for part: Control in [stones, lit, picture]:
+		_put_on(part)
+	lit.size.y = HIGH
 	words = Control.new()
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(words)
@@ -244,6 +251,7 @@ func _look_along() -> void:
 func _walk(to: float) -> void:
 	far = roundf(to)
 	lamp.position = hooks[at]["at"] + Vector2(14 - far, 14)
+	stones.queue_redraw()
 	picture.queue_redraw()
 
 
@@ -424,23 +432,21 @@ func _refresh(said := "") -> void:
 	if row == HELD:
 		_card()
 		return
-	var wide := 176.0 * PX
-	_word(Catalog.item_name(recipe()["itemId"]), SLIP + Vector2(7, 3), wide, [26, 24, 22, 20], UiStyle.INK, true)
+	_word(Catalog.item_name(recipe()["itemId"]), SLIP + Vector2(7, 9), 176, [26, 24, 22, 20], UiStyle.INK, true)
 	var stats := InventoryScreen.stat_line(item(), 0)
 	if stats != "":
-		_word(stats, SLIP + Vector2(7, 14), wide, [20, 18, 16], UiStyle.FADED)
+		_word(stats, SLIP + Vector2(7, 19), 176, [20, 18, 16], UiStyle.FADED)
 	var line := said if said != "" else _line()
-	_lines(line, Rect2(SLIP + Vector2(7, 22 if stats != "" else 14), Vector2(176, 25 if stats != "" else 33)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
+	_lines(line, Rect2(SLIP + Vector2(7, 24 if stats != "" else 15), Vector2(176, 24 if stats != "" else 33)), UiStyle.LAMP if said != "" or not can() else UiStyle.INK)
 	for of: int in [GRIP, BATH]:
 		if not choices(of).is_empty():
 			var label := _lines(_gives(of), Rect2(spot(of, 0) + Vector2(-14, 10 if of == GRIP else 13), Vector2(140, 17)), UiStyle.CREAM)
 			TitleScreen.written(label)
 
 
-func _word(text: String, where: Vector2, room: float, sizes: Array, color: Color, bold := false) -> Label:
-	var label := Book.line(text, where * PX, Book.fitting(text, room, sizes, bold), color, bold)
-	words.add_child(label)
-	return label
+## One line, its left end or its middle at `where`, in the picture's pixels.
+func _word(text: String, where: Vector2, room: float, sizes: Array, color: Color, bold := false, align := "left") -> void:
+	words.add_child(Book.line(text, where, Book.fitting(text, room * PX, sizes, bold), color, bold, align))
 
 
 func _lines(text: String, box: Rect2, color: Color) -> Label:
@@ -460,20 +466,18 @@ func _lines(text: String, box: Rect2, color: Color) -> Label:
 func _card() -> void:
 	var piece: Dictionary = made["piece"]
 	var middle := func(text: String, y: float, sizes: Array, color: Color, bold := false) -> void:
-		var label := _word(text, Vector2(119, y), 188.0 * PX, sizes, color, bold)
-		label.size.x = 188.0 * PX
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_word(text, Vector2(213, y), 176, sizes, color, bold, "center")
 	var id: String = made["entry"]["itemId"]
 	if piece.is_empty():
-		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 128, [26, 24, 22, 20], UiStyle.INK, true)
-		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 141, [20, 18, 16], UiStyle.FADED)
+		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 133, [26, 24, 22, 20], UiStyle.INK, true)
+		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 146, [20, 18, 16], UiStyle.FADED)
 		return
-	middle.call(GameState.pack.gear_name(piece), 128, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
-	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 139, [20, 18, 16], UiStyle.INK)
+	middle.call(GameState.pack.gear_name(piece), 133, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
+	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 144, [20, 18, 16], UiStyle.INK)
 	var quirk := InventoryState.quirk_line(id, piece)
 	if quirk != "":
-		middle.call(quirk, 147, [20, 18, 16], UiStyle.EPIC)
-	middle.call(Text.t("Forged by you"), 155 if quirk != "" else 149, [20, 18, 16], UiStyle.FADED)
+		middle.call(quirk, 152, [20, 18, 16], UiStyle.EPIC)
+	middle.call(Text.t("Forged by you"), 160 if quirk != "" else 154, [20, 18, 16], UiStyle.FADED)
 
 
 func _keys_now() -> String:
@@ -530,7 +534,20 @@ static func twice(icon: Texture2D) -> Texture2D:
 	return _twice[icon]
 
 
-## All of it but the lamp's light and the words.
+## The wall itself, its stones or its boards.
+class Stones:
+	extends Control
+
+	var of: BenchScreen
+
+
+	func _draw() -> void:
+		var wall: Texture2D = PLANKS if of.at_home else STONE
+		for x in range(int(-of.far) % wall.get_width(), int(SIZE.x), wall.get_width()):
+			draw_texture(wall, Vector2(x, 0))
+
+
+## All that is before it but the words.
 class Picture:
 	extends Control
 
@@ -542,9 +559,6 @@ class Picture:
 
 
 	func _draw() -> void:
-		var wall: Texture2D = PLANKS if of.at_home else STONE
-		for x in range(int(-of.far) % wall.get_width(), int(SIZE.x), wall.get_width()):
-			draw_texture(wall, Vector2(x, 0))
 		_wall()
 		draw_texture(TOP, Vector2(0, HIGH))
 		_bench()
@@ -553,11 +567,11 @@ class Picture:
 	func _wall() -> void:
 		var bays := int(of.hooks[-1]["bay"]) + 1
 		for bay in range(1, bays):
-			_put("post", Vector2(bay * BenchWall.BAY + 2 - of.far, HIGH - 1))
+			_put("post", Vector2(bay * BenchWall.BAY - of.far, HIGH - 1))
 		if bays % BenchWall.SEEN != 0:
-			_put("post", Vector2(bays * BenchWall.BAY + 2 - of.far, HIGH - 1))
+			_put("post", Vector2(bays * BenchWall.BAY - of.far, HIGH - 1))
 			if not of.at_home:
-				_put("hers", Vector2((bays + 0.5) * BenchWall.BAY + 2 - of.far, 12))
+				_put("hers", Vector2((bays + 0.5) * BenchWall.BAY - of.far, 12))
 		for i in of.hooks.size():
 			var hook := of.hooks[i]
 			var corner: Vector2 = hook["at"] - Vector2(of.far, 0)
@@ -597,8 +611,8 @@ class Picture:
 			var all := of.choices(row)
 			for i in all.size():
 				var on: bool = all[i]["id"] == of.chosen(row)
-				if on:
-					_put("ring", BenchScreen.spot(row, i), Color(1, 1, 1, 1.0 if of.row == row else 0.45))
+				if on and of.row == row:
+					_put("ring_low", BenchScreen.spot(row, i) - Vector2(0, 1))
 				_put(("grip_" if row == GRIP else "bath_") + String(all[i]["id"]), BenchScreen.spot(row, i) - Vector2(0, 2 if on else 0), Color.WHITE if on else Color(0.72, 0.68, 0.74))
 
 
