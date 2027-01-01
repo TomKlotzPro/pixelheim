@@ -33,6 +33,7 @@ var _struck := 0
 var _played := 0.0
 var _in := true
 var _afloat := false
+var _sailed_over := false
 var _panes: Array[Sprite2D] = []
 var _skiffs: Array[Node2D] = []
 
@@ -172,12 +173,15 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
-## Whether the hero is where they would see it go: on the green, or aboard beside the
-## streets but not over them.
+## Whether the hero is where they would see it go: on the green, or aboard, once they
+## have sailed over the roofs and are off them again.
 func _seen() -> bool:
 	var cell := Undertow.own(Packs.cell_of(world.player.position))
+	if not world.player.aloft:
+		return Rect2i(Vector2i.ZERO, Offing.ISLES[Undertow.ISLE]["size"]).has_point(cell)
 	var whole := Undertow.STREETS.merge(Undertow.CAUSEWAY)
-	return whole.grow(SEEN_FROM).has_point(cell) and not whole.grow(2).has_point(cell) if world.player.aloft else Rect2i(Vector2i.ZERO, Vector2i(34, 26)).has_point(cell)
+	_sailed_over = _sailed_over and whole.grow(SEEN_FROM).has_point(cell) or whole.has_point(cell)
+	return _sailed_over and not whole.grow(2).has_point(cell)
 
 
 func _stand_at(high: float) -> void:

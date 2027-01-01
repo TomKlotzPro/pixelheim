@@ -122,7 +122,7 @@ def ground():
     seen = np.clip(1.25 - (far + (noise(GH, GW, 20, 41) - .5) * 30) / 46, 0, 1)
     # the belfry's green is the land's own: nothing of this lies on it, nor ends on a ruled line before it
     green = np.hypot((xx - 26.5 * CELL) / 92, (yy - 11 * CELL) / 92) + (noise(GH, GW, 20, 43) - .5) * .3
-    seen = np.minimum(seen, np.clip((green - .86) * 5, 0, 1))
+    seen = np.minimum(seen, np.clip((green - .98) * 5, 0, 1))
     seen = np.where(xx > 23.4 * CELL + 5 * np.sin(yy * .4), 0, seen)
     seen = np.floor(seen * 5) / 5
     # whole wherever the map is sand under it, and a ragged bit past that
