@@ -234,6 +234,126 @@
         "line": "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
       }
     },
+    "purse:ola:back": {
+      "weighs": 1,
+      "who": "saltmere_ola",
+      "for": "for a purse that came back",
+      "said": "You could have said you'd found a boot. That's what the sea always says."
+    },
+    "purse:ola:kept": {
+      "weighs": -2,
+      "who": "saltmere_ola",
+      "for": "for her empty purse",
+      "said": "I asked every gull on the point. One of them looked guilty. I owe him a herring, I think.",
+      "seen": {"saltmere_brin": "Ola's lost her purse. She's been asking the gulls. Very loudly. You've not seen it, by the road?"},
+      "right": {
+        "how": "Ola fishes off the jetty at Saltmere. There were sixty gold in it, and a hook.",
+        "asks": "That gull says it wasn't him. I've known him six years. I believe him.",
+        "say": "Give the purse back",
+        "gold": 60,
+        "line": "(She counts it.) I owe a gull an apology. ...I'll say it with a herring."
+      }
+    },
+    "purse:brann:back": {
+      "weighs": 1,
+      "who": "mines_brann",
+      "for": "for wages on the day",
+      "said": "Paid on the day! Nobody's ever been paid on the day. They thought somebody had died."
+    },
+    "purse:brann:kept": {
+      "weighs": -2,
+      "who": "mines_brann",
+      "for": "for eleven men's wages",
+      "said": "They say they like the biscuits. They've stopped looking at me when they say it.",
+      "seen": {"mines_garrick": "Brann's lost the wages on the road. It's biscuits till spring. ...You came up by the road, didn't you?"},
+      "right": {
+        "how": "Brann keeps the stores at Blackiron. It was eighty gold, and it was eleven men's.",
+        "asks": "I can do sums, you know. One purse, one road, one courier. I've done it three times. It's always you.",
+        "say": "Give the purse back",
+        "gold": 80,
+        "line": "(He counts it into the tin, and hands you a biscuit.) They'll be sorry. ...They won't. I will."
+      }
+    },
+    "purse:pike:back": {
+      "weighs": 1,
+      "who": "mire_pike",
+      "for": "for a purse, by the road",
+      "said": "You brought it round by the road. I'm forty years a ferryman. I didn't say a word."
+    },
+    "purse:pike:kept": {
+      "weighs": -2,
+      "who": "mire_pike",
+      "for": "for his only crossing",
+      "said": "I rowed up and down for it all night. It was nice to get out. I'd still like it back.",
+      "seen": {"alchemist_vex": "I was in the Mirefen for mushrooms. Old Pike's rowing up and down after his purse. That boat's never been so busy."},
+      "right": {
+        "how": "Old Pike waits by his ferry, in the Mirefen. Nobody takes it. Somebody took his ninety gold.",
+        "asks": "You'll have come by the road. Everybody does. You'd have seen a purse. A wet one.",
+        "say": "Give the purse back",
+        "gold": 90,
+        "line": "(He ties it to the oar.) There. If it goes over again, I'm going with it."
+      }
+    },
+    "purse:bertil:back": {
+      "weighs": 1,
+      "who": "deep_bertil",
+      "for": "for a purse out of a tree",
+      "said": "It lives in my boot now. I've never once cut down my boot."
+    },
+    "purse:bertil:kept": {
+      "weighs": -2,
+      "who": "deep_bertil",
+      "for": "for what was in the tree",
+      "said": "I've looked under every tree in this wood. It takes longer when they're standing up.",
+      "seen": {"villager_bram": "Bertil brought the beams, and no purse. He's looked under every tree. He's looked under the ones he's cut down."},
+      "right": {
+        "how": "Bertil fells trees in the Deepwood. His hundred and ten gold were in one of them.",
+        "asks": "I've looked under the trees. I've looked under my hat. That only leaves your pockets.",
+        "say": "Give the purse back",
+        "gold": 110,
+        "line": "(He looks round for a tree to put it in.) ...No. No, I'm learning."
+      }
+    },
+    "purse:fenwick:back": {
+      "weighs": 1,
+      "who": "greyhold_fenwick",
+      "for": "for his pay, all of it",
+      "said": "Somebody found my pay, and brought it to me. I've told everyone. They keep waiting for the sad bit."
+    },
+    "purse:fenwick:kept": {
+      "weighs": -2,
+      "who": "greyhold_fenwick",
+      "for": "for where the pay went",
+      "said": "I've asked again where the pay went. Nobody locked me up this time. Nobody answered me, either.",
+      "seen": {"greyhold_mabel": "Fenwick's pay has gone again. He hasn't asked where. He just looks at people, and they walk faster."},
+      "right": {
+        "how": "Fenwick fetches the water at Greyhold. A hundred and thirty gold, and he would still like to know.",
+        "asks": "I'll ask you, then. It went badly the last time I asked. Where did the pay go?",
+        "say": "Give the purse back",
+        "gold": 130,
+        "line": "(He holds it in both hands.) I've asked that all over the Reach. You're the first who ever answered."
+      }
+    },
+    "purse:gunnar:back": {
+      "weighs": 1,
+      "who": "frost_gunnar",
+      "for": "for a warm seat",
+      "said": "I sit on it every evening, and then I get up and check. It's been there every time."
+    },
+    "purse:gunnar:kept": {
+      "weighs": -2,
+      "who": "frost_gunnar",
+      "for": "for what he sat on",
+      "said": "Three wagons up, one wagon down, and no purse. I could have lived with the wagons.",
+      "seen": {"frost_linnea": "Gunnar's digging for his purse. He's found two gloves, and a lunch. It was a good lunch. It must be three winters old."},
+      "right": {
+        "how": "Gunnar waits with his wagons at the Frostgate. A hundred and sixty gold, and somewhere to sit.",
+        "asks": "I've dug up half the pass. I found a boot. I found the other boot. I haven't found my purse.",
+        "say": "Give the purse back",
+        "gold": 160,
+        "line": "(He sits down on it.) There. ...That's how I lost it, isn't it?"
+      }
+    },
     "mercy:crumb:go": {
       "weighs": 1,
       "who": "mercy_crumb",

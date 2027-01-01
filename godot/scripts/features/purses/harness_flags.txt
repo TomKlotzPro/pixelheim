@@ -1,0 +1,3 @@
+# The purses' harness flags: `flag | takes | does [| step | order]`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--lost-purse | <id[:carried],...> | the purse of that name (purses.json) lies by its road whatever the day, or is in the hero's satchel already; the report's purse=

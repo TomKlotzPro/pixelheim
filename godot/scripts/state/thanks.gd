@@ -105,6 +105,9 @@ static func _told(key: String) -> Dictionary:
 		"want":
 			row = Wants.place(id.get_slice(":", 0))
 			return {} if row.is_empty() else _note(kind, row["keeper"], Catalog.item_name(id.get_slice(":", 1)))
+		"purse":
+			row = Purses.one(id)
+			return {} if row.is_empty() else _note(kind, row["of"])
 		"hand":
 			row = Hands.job(id)
 			return {} if row.is_empty() else _note(kind, row["who"])
