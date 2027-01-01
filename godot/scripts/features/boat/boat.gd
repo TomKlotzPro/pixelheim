@@ -44,9 +44,6 @@ const BUMPS := 0.35
 ## How long she takes to drift out and back without a sail, and how far.
 const DRIFTS_S := 6.0
 const DRIFTS_TO := Vector2(6, 46)
-## From half so wide, an animal in her bow hid whoever steers as she came toward us: it
-## lies down then.
-const HIDES_HELM := 26.0
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
 const REACH := 66.0
@@ -748,7 +745,7 @@ var bowed := ""
 
 ## `frames` in her bow from now on, a figure of its own each time: what shines of `pet`
 ## and what lives about it (Pet.adorn) come and go with it.
-func _seat(frames: SpriteFrames, pet: Pet = null) -> void:
+func _sits_in_bow(frames: SpriteFrames, pet: Pet = null) -> void:
 	if _beast != null:
 		if _beast.sprite_frames == frames:
 			return
@@ -773,7 +770,7 @@ func _seat(frames: SpriteFrames, pet: Pet = null) -> void:
 func _lay_in_bow(at: Vector2) -> void:
 	if passenger != null:
 		_bow.visible = phase != MOORED
-		_seat(passenger)
+		_sits_in_bow(passenger)
 		_beast.play(Figures.pick(passenger, "idle", "left" if cos(heading) < -0.1 else "right") if bowed == "" else bowed)
 		if GameState.settings.reduce_motion and bowed == "":
 			_beast.pause()
@@ -785,9 +782,9 @@ func _lay_in_bow(at: Vector2) -> void:
 	_bow.visible = phase == SAILS and is_instance_valid(pet) and not pet.down() and pet.sprite.sprite_frames != null
 	if not _bow.visible:
 		return
-	_seat(pet.sprite.sprite_frames, pet)
+	_sits_in_bow(pet.sprite.sprite_frames, pet)
 	var dir := "left" if cos(heading) < -0.1 else "right"
-	for act: String in ["sleep_" if pet.half > HIDES_HELM and sin(heading) > 0.5 else "sit_", "idle_"]:
+	for act: String in ["sit_", "idle_"]:
 		if _beast.sprite_frames.has_animation(act + dir):
 			_beast.play(act + dir)
 			break
