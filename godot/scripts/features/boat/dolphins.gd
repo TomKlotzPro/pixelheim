@@ -11,12 +11,13 @@ const LANES: Array[Vector3] = [Vector3(40, -46, 0.0), Vector3(4, 52, 0.62), Vect
 ## Her pace that brings them, and the one that loses them, in pixels a second.
 const BRISK := 120.0
 const SLACK := 60.0
-## How long she runs before they come, in seconds, the first time and after; how long
-## they stay, and how long their coming up and their going ahead take.
-const FIRST := 8.0
-const AGAIN := Vector2(35.0, 80.0)
+## How long she runs before they come, in seconds (isle to isle is five or six of them),
+## and how long they are elsewhere once they have been; how long they stay, and how long
+## their coming up and their going ahead take.
+const RUNS := 1.8
+const ELSEWHERE := Vector2(70.0, 160.0)
 const STAYS := 14.0
-const COMES := 2.6
+const COMES := 1.3
 const GOES := 2.0
 ## A leap and the swim to the next, in seconds, the share of it in the air, and how high.
 const LEAP := 1.9
@@ -30,7 +31,7 @@ const SEEN := "sea:dolphins"
 
 var boat: Boat
 var _ran := 0.0
-var _next := FIRST
+var _away := 0.0
 ## How long they have been by her, under none for nobody.
 var _since := -1.0
 var _course := 0.0
@@ -72,8 +73,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var pace := boat.velocity.length() if boat.phase == Boat.SAILS and boat.world.map.id == Offing.MAP else 0.0
 	if not here():
-		_ran = _ran + delta if pace > BRISK else maxf(0.0, _ran - delta * 2.0)
-		if _ran > _next and not boat.world.harness and _open(boat.position):
+		_away -= delta
+		_ran = _ran + delta if pace > BRISK else 0.0
+		if _ran > RUNS and _away <= 0.0 and (not boat.world.harness or HarnessFlags.given().has("play")) and _open(boat.position):
 			come()
 	else:
 		_since += delta
@@ -84,8 +86,7 @@ func _physics_process(delta: float) -> void:
 			boat.world.messages.flash(Text.t("They race you. They let you think it is close."))
 		if _since > STAYS:
 			_since = -1.0
-			_ran = 0.0
-			_next = randf_range(AGAIN.x, AGAIN.y)
+			_away = randf_range(ELSEWHERE.x, ELSEWHERE.y)
 		_course = lerp_angle(_course, boat.heading, 1.0 - exp(-1.8 * delta))
 	for i in _pod.size():
 		_swim(i)
