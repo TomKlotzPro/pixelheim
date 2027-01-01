@@ -1,0 +1,3 @@
+# Fenwick's tale's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+envelopes | once Fenwick's tale is begun: how many envelopes are in the bag, whose were handed over, the lamps on the stone in Greyhold's yard, and how many have answered while the roll is called

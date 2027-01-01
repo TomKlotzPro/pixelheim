@@ -32,6 +32,8 @@ func _begin() -> void:
 
 
 func _hands_free() -> void:
+	if not is_instance_valid(bowl):
+		return
 	bowl.queue_free()
 	world.player.carrying = null
 	world.player.carry_pace = 1.0
@@ -60,8 +62,9 @@ func _tick(delta: float) -> void:
 		_spill()
 	# From whichever side they come to him.
 	var bram := one("villager_bram")
-	if not _given and hero().distance_to(at(TO.x, TO.y) if bram == null else bram.position) < 30.0:
+	if not _given and hero().distance_to(at(TO.x, TO.y) if bram == null else bram.position) < 38.0:
 		_given = true
+		_hands_free()
 		Sound.play("item_use")
 		hurrah()
 		end(Afternoons.SUPERB if left == FULL else Afternoons.GOOD if left >= 4 else Afternoons.POOR)

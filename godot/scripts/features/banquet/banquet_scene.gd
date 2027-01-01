@@ -493,13 +493,16 @@ func _say_at(at: Vector2, line: String, who: Npc = null) -> void:
 
 ## `words` on as few lines as it takes, none much longer than WIDE letters.
 static func in_lines(words: String) -> String:
-	var lines := ceili(words.length() / float(WIDE))
+	# Each break where that share of the whole is said: counted from the last one
+	# instead, « au mur ! » had its « mur ! » on a line of its own.
+	var share := words.length() / float(maxi(1, ceili(words.length() / float(WIDE))))
+	var breaks := 1
 	var out := ""
 	var on := 0
 	for word in words.split(" "):
-		if on > 0 and on + word.length() / 2.0 > words.length() / float(lines):
+		if on > 0 and on + word.length() / 2.0 > share * breaks:
 			out += "\n"
-			on = 0
+			breaks += 1
 		elif on > 0:
 			out += " "
 		out += word

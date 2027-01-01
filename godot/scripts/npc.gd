@@ -389,7 +389,10 @@ func _process(delta: float) -> void:
 		_mark_left = MARK_SECONDS
 		_refresh_mark()
 	if gather_at != NOWHERE:
-		_walk_to_square()
+		# On their way somewhere too; and one with something to ask as the hero comes
+		# up (Tilly lit her next lamp, and the one after, with them at her heels).
+		if not prompted and not (mark_rank == OFFERS and world.player != null and position.distance_to(world.player.position) < WAITS_PX):
+			_walk_to_square()
 		return
 	# Whoever has E over them waits for the hero (walked up to, Bram strolled
 	# off before the key was pressed).
@@ -439,6 +442,9 @@ var may_mark := false:
 ## How much the mark they have matters, as Folk ranks it: 0 the main
 ## story's, 1 a quest to hand in, 2 one to take, 3 one under way; -1 none.
 var mark_rank := -1
+## The rank of one with something to ask, and how near a hero they stop for.
+const OFFERS := 2
+const WAITS_PX := 44.0
 
 
 ## Their quest mark as things stand: the right one, or none with the marks

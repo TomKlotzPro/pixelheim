@@ -12,6 +12,7 @@ const TURN := TAU * 9.6 / 8.0
 var up := 0.0
 var sheeted := false
 var _rolled := 0.0
+var _count: Label
 var _sprite := WorldArt.sprite(ART, "wheel_0")
 
 
@@ -64,6 +65,37 @@ func hop(high: float, seconds := 0.3) -> void:
 	var tween := create_tween()
 	tween.tween_method(lift, 0.0, high, seconds * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tween.tween_method(lift, high, 0.0, seconds * 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+
+
+## Under a hand: white a moment, flattened, and round again.
+func gives() -> void:
+	if GameState.settings.reduce_motion:
+		return
+	Juice.flash(_sprite)
+	scale = Vector2(1.28, 0.74)
+	create_tween().tween_property(self, "scale", Vector2.ONE, 0.28).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+
+
+## The hands laid on it so far, over it as it runs on.
+func counts(hands: int) -> void:
+	if is_instance_valid(_count):
+		_count.queue_free()
+	_count = UiStyle.strong(str(hands), 84, Color("fdee94"))
+	_count.add_theme_constant_override("outline_size", 18)
+	_count.add_theme_color_override("font_outline_color", Color("241a30"))
+	_count.scale = Vector2.ONE * CameraRig.LABEL_SCALE
+	_count.z_index = Foes.OVER_TAGS
+	add_child(_count)
+	_count.reset_size()
+	_count.pivot_offset = _count.size / 2.0
+	_count.position = Vector2(0, -44) - _count.pivot_offset
+	var goes := _count.create_tween()
+	if not GameState.settings.reduce_motion:
+		_count.scale *= 1.9
+		goes.tween_property(_count, "scale", Vector2.ONE * CameraRig.LABEL_SCALE, 0.22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	goes.tween_interval(0.9)
+	goes.tween_property(_count, "modulate:a", 0.0, 0.3)
+	goes.tween_callback(_count.queue_free)
 
 
 ## Round and round on its edge, faster and lower, and flat on its side.

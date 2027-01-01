@@ -13,11 +13,12 @@ const BESIDE := Vector2i(97, 32)
 ## The red house's picture, and the step she goes in by.
 const HOUSE := "tall_house_red"
 const STEP := Vector2i(102, 30)
-## The baker's cart, whose dark one waits in.
+## The baker's cart, and its dark, which one waits in.
 const CART := Rect2i(92, 28, 3, 2)
-## Minutes of the day: when one may hide, when it goes out, when she has come and
+const DARK := Vector2i(95, 29)
+## Minutes of the day: from when one may hide (the watch has it nine at once), when it goes out, when she has come and
 ## gone for whoever walks up later, and when they are done at table.
-const HIDE := 20 * 60
+const HIDE := 17 * 60 + 30
 const OUT := 21 * 60 + 10
 const LATE := 22 * 60
 const BEDTIME := 23 * 60
@@ -47,9 +48,13 @@ static func _minute(state: GameStateScript) -> int:
 	return DayNight.minute_of(state.world.steps)
 
 
-## `folk` of the village with Tilly as the tale left her: home for supper, a foot off
-## her pole, and in the cold half of the year a coat that fits.
+## `folk` of the village with Tilly as the tale has her: under that lamp while she waits
+## for a word of it; once it is told home for supper, a foot off her pole, and in the cold
+## half of the year a coat that fits.
 static func placed(folk: Array, state: GameStateScript) -> Array:
+	if Tales.beat(ID, state).get("id", "") in ["climb", "tell"] and _minute(state) >= OUT:
+		return folk.map(func(npc: Dictionary) -> Dictionary:
+			return npc.merged({"x": BESIDE.x, "y": BESIDE.y, "face": "up"}, true) if npc["id"] == "tilly" else npc)
 	if not Tales.told(ID, state):
 		return folk
 	return folk.map(func(npc: Dictionary) -> Dictionary:

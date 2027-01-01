@@ -154,7 +154,7 @@ func _soundscape() -> Array[String]:
 			out.append("chatter")
 	if Sound.place == "market" and Sound.takes_of("amb_town").is_empty():
 		out.append("chatter")
-	if burning or world.map.id == "town_smith" or _near_camp_fire():
+	if burning or world.map.id in ["town_smith", "town_bakery"] or _near_camp_fire():
 		out.append("fire")
 	return out
 

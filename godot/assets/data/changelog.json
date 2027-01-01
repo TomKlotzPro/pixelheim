@@ -1,6 +1,21 @@
 {
   "releases": [
     {
+      "version": "0.533.0",
+      "date": "2027-01-01",
+      "codename": "Thirteen Stories",
+      "notes": [
+        "Thirteen stories to live with the people of Pixelheim and beyond, each over a few days and each something else to do: run after a cheese, push four hundred and one geraniums, keep the bakery one night, have a goblin to dinner, play in a tragedy, call the roll of seven soldiers. Whoever has one for you has a mark over their head, one a morning at most",
+        "Nothing in them can be lost, and each leaves something in the village for good, and something to go back to",
+        "What you answer at court in the morning is going on somewhere in the village that afternoon, and the crown is wanted there: thirty-two scenes, to play or to settle with a word",
+        "The Statue of the Five stands on the square in bronze, Liane's lantern lit at dusk, for whoever has paid for it already too",
+        "On the sledge, Rimefang gains on whoever brakes, hits something or dawdles, and may have you; on the climb each red rag flies where the way goes, and a gust is a wall of snow you see coming",
+        "The paladin and the cleric earn mana by striking, the Oracle's path strikes harder, and the Nightblade and the Crusader hold against the strongest foes",
+        "A fallen ruler wakes in their own castle bed; the grown dragon lies by the hearth while the court or a feast sits, and lets you speak to whoever stands near",
+        "The Menu's book counts the better finds in your pack, and the pack opens on the best"
+      ]
+    },
+    {
       "version": "0.532.0",
       "date": "2027-01-01",
       "codename": "Happy New Year",

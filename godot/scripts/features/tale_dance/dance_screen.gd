@@ -42,7 +42,17 @@ const LANE := Rect2(-70, -90, 184, 152)
 ## And for two alone, round the middle.
 const ROOM := Rect2(-72, -48, 144, 100)
 ## For two alone the camera comes this much closer.
-const CLOSER := 4.0 / 3.0
+const CLOSER := 5.0 / 3.0
+## Her lantern from the wall, put down out of their steps.
+const LAMP := Vector2(14, 47)
+const LAMP_REACH := 104.0
+## And before the whole square, little ones along the fountain's rim, two more
+## lit after each figure (Tilly lit the square for that dance, she says): the
+## floor is the warmer for everybody who comes. They burn till one leaves the map.
+const RIM: Array[Vector2] = [Vector2(-7, -65), Vector2(3, -65), Vector2(-17, -68), Vector2(13, -68), Vector2(-27, -75), Vector2(23, -75)]
+## The fountain's foot: what stands on its rim is drawn over it from there.
+const RIM_FOOT := -42.0
+const RIM_REACH := 168.0
 const GLOW := Color("ffcf7a")
 
 ## One frame of this screen: what its script waits on, so that nothing of it
@@ -73,6 +83,8 @@ var _brought: Array[Npc] = []
 var _ringers: Array[Npc] = []
 var _set_down: Array[Vector2] = []
 var _left: Array[Node] = []
+var _pool: PointLight2D
+var _burning := 0
 var _chalk: Node2D
 var _ring: Sprite2D
 var _call: Label
@@ -175,6 +187,36 @@ func _part(one: Npc, by: Array, look: Vector2i) -> void:
 	one.look_to(look)
 
 
+func _lamp(at: Vector2, up := 0.0) -> Sprite2D:
+	var lamp := Sprite2D.new()
+	lamp.texture = WorldArt.texture("garrison", "lamp_lit")
+	lamp.material = Lights.unshaded()
+	lamp.centered = false
+	lamp.offset = Vector2(-4, -12 + up)
+	lamp.position = at
+	world.actors.add_child(lamp)
+	return lamp
+
+
+func _set_lamp() -> void:
+	var lamp := _lamp(AXIS + LAMP)
+	lamp.add_child(Lights.make(Vector2(0, -6), LAMP_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	_left.append(lamp)
+
+
+## Two more along the rim, and the one pool they all make a little warmer.
+func _light_up() -> void:
+	if _pool == null:
+		_pool = Lights.make(AXIS + Vector2(0, -24), RIM_REACH, Lights.LAMP, 0.0, true)
+		_pool.add_to_group("decor")
+		world.actors.add_child(_pool)
+	for i in range(_burning, mini(_burning + 2, RIM.size())):
+		_lamp(AXIS + Vector2(RIM[i].x, RIM_FOOT), RIM[i].y - RIM_FOOT).add_to_group("decor")
+		_burning += 1
+	_pool.set_meta("energy", Lights.LAMP_ENERGY * 1.4 * _burning / RIM.size())
+	Sound.play("lamp_lit", false, 1.0 + 0.05 * _burning, -8.0)
+
+
 func _stand(villager: Npc, at: Vector2) -> void:
 	villager.position = at
 	villager.reset_physics_interpolation()
@@ -186,8 +228,9 @@ func _lesson() -> void:
 	var lesson: Dictionary = DanceSteps.words()["lessons"][part]
 	var ulla := _call_in(TaleDanceFeature.ULLA, AXIS + Vector2(NEAR, 0))
 	var loras := _call_in(TaleDanceFeature.LORAS, AXIS + Vector2(-82, -32))
-	_look_at(AXIS + Vector2(0, -14), _near() * CLOSER)
+	_look_at(AXIS + Vector2(0, -14), world.camera_rig.near(CLOSER))
 	_dance_with(ulla)
+	_set_lamp()
 	loras.look_to(Vector2i.RIGHT)
 	var aside := 0
 	for one: Npc in _people:
@@ -267,8 +310,8 @@ func _feast() -> void:
 	_hero = _add(null, AXIS + Vector2(-NEAR - 26, 0), 1)
 	await _with_the_square(words["feast"], 2.0, [ulla, fenwick, loras])
 	_cheer()
-	await _wait(1.2)
-	_look_at(AXIS + Vector2(0, -14), _near() * CLOSER)
+	await _wait(3.0)
+	_look_at(AXIS + Vector2(0, -14), world.camera_rig.near(CLOSER))
 	await _say(ulla, scene["water"])
 	await _say(fenwick, scene["thirsty"])
 	await _wait(0.5)
@@ -289,7 +332,7 @@ func _again() -> void:
 		_unburden(partner)
 	await _with_the_square(variant["figures"], variant["pace"], [partner, loras])
 	_cheer()
-	await _wait(1.0)
+	await _wait(2.6)
 	var steps := worths.size()
 	var good := worths.filter(func(one: int) -> bool: return one > 0).size()
 	var praise: Array = words["praise"]
@@ -313,6 +356,8 @@ func _with_the_square(figures: Array, pace: float, busy: Array) -> void:
 	for i in figures.size():
 		await _dance(figures[i], pace)
 		var how := DanceSteps.share(_marks)
+		if _burning < RIM.size():
+			_light_up()
 		if i == figures.size() - 1 or waiting.is_empty() or places.is_empty():
 			continue
 		if i == 1 or i == figures.size() - 2:
@@ -331,7 +376,7 @@ func _with_the_square(figures: Array, pace: float, busy: Array) -> void:
 			joined += 1
 			_join(comes, place[0], place[1])
 		if i > 0:
-			_look_at(AXIS + Vector2(0, -24), world.camera_rig.far(), 2.0)
+			_look_at(AXIS + Vector2(0, -24), _near(), 2.0)
 		await _say(first, scene["well" if how > 0.6 else "badly"][i % 2])
 		while _people.any(func(one: Npc) -> bool: return one.has_meta("joins")):
 			await frame
@@ -508,7 +553,7 @@ func _light(at: Vector2, worth: int) -> void:
 	var glow := Sprite2D.new()
 	glow.texture = Lights.glow_texture(20, GLOW, 0.7 if worth == 2 else 0.4, 6)
 	glow.scale = Vector2(1.0, 0.7)
-	glow.material = Lights.additive()
+	glow.material = Lights.glow()
 	glow.position = at
 	world.view.ground.add_child(glow)
 	_left.append(glow)
@@ -599,9 +644,10 @@ func _hero_to(at: Vector2, way: Vector2) -> void:
 	_hero_faces(way)
 
 
-## Everybody for joy, and a basket of petals over them.
+## Everybody for joy, the whole square of them seen, and a basket of petals over them.
 func _cheer() -> void:
 	Sound.play("ring_prize", false)
+	_look_at(AXIS + Vector2(0, -24), world.camera_rig.far(), 1.2)
 	if GameState.settings.reduce_motion:
 		return
 	for dancer in _dancers:
@@ -724,7 +770,13 @@ func close() -> void:
 		villager.fete = false
 		villager.unmarked = false
 		villager.gait.halt()
-		if villager.position.distance_to(MapView.center(villager.cell)) > MapView.TILE:
+		if Vector2(villager.cell - Packs.cell_of(world.player.position)).length() < 2.0:
+			# The hero has ended up in their place.
+			villager.place_at(Packs.cell_of(villager.position))
+			villager.gather_at = villager.cell
+			villager.set_process(true)
+			villager.set_physics_process(true)
+		elif villager.position.distance_to(MapView.center(villager.cell)) > MapView.TILE:
 			# Back to where they were, on foot.
 			villager.head_back()
 		elif villager.data.has("line"):
@@ -735,6 +787,8 @@ func close() -> void:
 			villager.set_physics_process(true)
 		villager.force_update_transform()
 		villager.sync_to_physics = true
+	if Tales.told(TaleDanceFeature.ID, GameState) and part == "feast":
+		TaleDanceFeature.leave_chalk(world.view)
 	_hero_faces(world.player.facing)
 	world.player.force_update_transform()
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT

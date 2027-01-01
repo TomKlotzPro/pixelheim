@@ -18,6 +18,7 @@ const HERO := Vector2i(85, 38)
 const GUDRUN := Vector2i(91, 40)
 const LADY := Vector2i(89, 39)
 const VIEW := Vector2(1412, 566)
+const NEXT_DOOR_VIEW := Vector2(1520, 566)
 ## Nobody of the village's is left standing here but them.
 const CLEARED := Rect2(1300, 530, 240, 130)
 ## Between two of Bram's words, in seconds; how long after « three » one may still press.
@@ -52,6 +53,7 @@ var _lady: Npc
 var _hero_was := Vector2.ZERO
 var _string: PlumbLine
 var _dark: ColorRect
+var _keys: Control
 var _said: Label
 var _tilt: Tween
 var _done := false
@@ -67,7 +69,8 @@ func _open() -> void:
 	_dark.color.a = 0.0
 	_dark.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_dark)
-	add_child(UiStyle.plated_footer("{key:interact}  push, on three      Esc  later", Vector2(1256, 34)))
+	_keys = UiStyle.plated_footer("{key:interact}  push, on three      Esc  later", Vector2(1256, 34))
+	add_child(_keys)
 	_play()
 
 
@@ -123,7 +126,8 @@ func _play() -> void:
 		await _say(bram, line)
 	while straight < Geraniums.ENOUGH:
 		await _heave(bram, words)
-	# Seen for a long time.
+	# Seen for a long time, with nothing over it.
+	_keys.hide()
 	Sound.play("reveal_built", false, 1.0, -6.0)
 	_string.stir()
 	await _wait(1.6)
@@ -143,8 +147,12 @@ func _play() -> void:
 	else:
 		# Then at the house next door.
 		_gudrun.look_to(Vector2i.RIGHT)
-		await _wait(1.1)
+		_slide(NEXT_DOOR_VIEW)
+		await _wait(1.3)
+		_next_door_leans()
+		await _wait(1.9)
 		await _say(_gudrun, ends[1])
+		_slide(VIEW)
 	await _say(_lady, words["lady"])
 	_done = true
 	Tales.keep(Geraniums.ID, "lean", Geraniums.PAST if over else 0.0, GameState)
@@ -195,7 +203,11 @@ func _until(at: float) -> void:
 func _give_way() -> void:
 	_lean_to(1.0 - straight)
 	_string.stir()
+	if is_instance_valid(_said):
+		_said.queue_free()
 	var good := last == "good"
+	# Its timbers, the slower the better.
+	Sound.play("door", false, 0.5 if good else 0.7, 2.0 if good else -3.0)
 	Sound.play("rumble", true, 1.2 if good else 0.9, 0.0 if good else -5.0)
 	Sound.play("cart_tips", true, 0.9, -6.0)
 	var foot := Sills.blue(world.view).position
@@ -215,6 +227,21 @@ func _lean_to(lean: float) -> void:
 	_tilt = create_tween()
 	var from := Sills.blue(world.view).skew / -Sills.LEANS
 	_tilt.tween_method(func(now: float) -> void: Sills.tilt(world.view, now), from, lean, 1.3).set_trans(Tween.TRANS_SINE if GameState.settings.reduce_motion else Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+
+
+## The green one, which nobody has touched, at its leisure.
+func _next_door_leans() -> void:
+	Sound.play("door", false, 0.45, -2.0)
+	var leans := create_tween()
+	leans.tween_method(func(now: float) -> void: Sills.tilt(world.view, now, Sills.NEXT_DOOR), 0.0, Sills.NEXT_LEANS, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _slide(to: Vector2) -> void:
+	var camera := world.camera_rig.camera
+	if GameState.settings.reduce_motion:
+		camera.global_position = to
+		return
+	create_tween().tween_property(camera, "global_position", to, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _shed(at: Vector2) -> void:

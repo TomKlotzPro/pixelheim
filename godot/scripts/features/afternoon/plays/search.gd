@@ -58,7 +58,10 @@ func press() -> bool:
 	var tween := egg.create_tween()
 	tween.tween_property(egg, "position:y", egg.position.y - 14.0, 0.25).set_ease(Tween.EASE_OUT)
 	tween.tween_property(egg, "modulate:a", 0.0, 0.25)
-	cheer(found == 1)
+	if found == 1:
+		cheer(0)
+	elif found % 2 == 1:
+		cheer((found + 1) / 2 - 1)
 	if eggs.is_empty():
 		hurrah()
 		end(Afternoons.SUPERB if clock < 40.0 else Afternoons.GOOD if clock < 90.0 else Afternoons.POOR)

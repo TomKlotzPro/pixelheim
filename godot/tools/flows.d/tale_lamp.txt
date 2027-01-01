@@ -1,6 +1,6 @@
 # « Ten Past Nine » (features/tale_lamp): its flows, as in tools/flows.txt.
 # Asked by Tilly and answered yes: the watch is next, once it is dark enough to hide.
-lamp-asked | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to tilly --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=lamp:watch.waits open=none | town story
+lamp-asked | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to tilly --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=lamp:watch.due open=none | town story
 # Put off: nothing is begun.
 lamp-put-off | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp --talk-to tilly --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
 # Watched to its end: the window seen at ten past, the lamp out, and the widow next.

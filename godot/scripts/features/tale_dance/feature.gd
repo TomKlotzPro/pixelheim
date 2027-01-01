@@ -171,6 +171,17 @@ static func _open(world: World, what: String, variant: Dictionary) -> void:
 	world.add_child(screen)
 
 
+## The chalk before the fountain, once it has been danced on: nobody will wash it off.
+static func leave_chalk(view: MapView) -> void:
+	var chalk := WorldArt.sprite("tale_dance", "left_over")
+	chalk.position = DanceScreen.AXIS + Vector2(0, 6)
+	# White at night too, among the lamps.
+	chalk.material = Lights.unshaded()
+	chalk.modulate.a = 0.75
+	chalk.add_to_group("decor")
+	view.ground.add_child(chalk)
+
+
 # --- The report's field ------------------------------------------------------------
 
 ## The dance on, or the last one: its part, the steps in time, who joined; else
@@ -182,14 +193,9 @@ func field_dance(report: HarnessReport) -> String:
 	return last if last != "" else part()
 
 
-## The chalk before the fountain, once the tale is told: nobody will wash it off.
 class ChalkLayer:
 	extends MapLayer
 
 	func build(view: MapView, slices: Slicer) -> void:
 		if view.data.id == "town" and Tales.told(ID, GameState):
-			slices.add("tale_dance", func() -> void:
-				var chalk := WorldArt.sprite("tale_dance", "left_over")
-				chalk.position = DanceScreen.AXIS + Vector2(0, 6)
-				chalk.add_to_group("decor")
-				view.ground.add_child(chalk))
+			slices.add("tale_dance", TaleDanceFeature.leave_chalk.bind(view))

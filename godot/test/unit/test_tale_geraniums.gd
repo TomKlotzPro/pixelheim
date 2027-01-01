@@ -120,3 +120,8 @@ func test_another_one_every_few_mornings_once_it_is_told() -> void:
 	assert_eq(Geraniums.another(state), "", "not the same morning")
 	state.world.steps += Geraniums.EVERY * 1440
 	assert_eq(Geraniums.another(state), "greta")
+
+
+func test_words_over_a_head_leave_no_word_alone_under_them() -> void:
+	assert_eq(BanquetScene.in_lines("Elle est plus légère. Je l'entends. Tout le monde au mur\u202f!"), "Elle est plus légère. Je\nl'entends. Tout le monde au mur\u202f!")
+	assert_eq(BanquetScene.in_lines("Three!"), "Three!")

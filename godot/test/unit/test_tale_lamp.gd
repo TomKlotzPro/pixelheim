@@ -45,12 +45,12 @@ func test_the_first_night_has_its_own_and_the_next_ones_what_is_left() -> void:
 	assert_eq(seen.size(), all.size(), "a few nights show the whole street")
 
 
-func test_one_hides_from_eight_until_it_is_too_late() -> void:
+func test_one_hides_from_dusk_until_it_is_too_late() -> void:
 	_at(20.5)
 	assert_false(TaleLamp.hides(state), "nothing to hide for yet")
 	Tales.go_on("lamp", state, "watch")
 	assert_true(TaleLamp.hides(state))
-	_at(19.0)
+	_at(17.0)
 	assert_false(TaleLamp.hides(state))
 	_at(21.5)
 	assert_false(TaleLamp.hides(state))
@@ -87,3 +87,13 @@ func test_the_snuffer_comes_down_on_the_flame_and_waits_to_be_seen() -> void:
 		if not snuffer.is_queued_for_deletion():
 			snuffer.advance(0.05)
 	assert_signal_emitted(snuffer, "gone")
+
+
+## While she waits for a word of it, Tilly is under the lamp, out of whatever door the hero comes.
+func test_tilly_waits_under_the_lamp_for_a_word_of_it() -> void:
+	var folk := Npcs.townsfolk().filter(func(npc: Dictionary) -> bool: return npc["id"] == "tilly")
+	Tales.go_on("lamp", state, "tell")
+	_at(18.0)
+	assert_eq(TaleLamp.placed(folk, state), folk, "not before it goes out")
+	_at(21.5)
+	assert_eq(Vector2i(TaleLamp.placed(folk, state)[0]["x"], TaleLamp.placed(folk, state)[0]["y"]), TaleLamp.BESIDE)

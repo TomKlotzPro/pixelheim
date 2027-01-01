@@ -6,18 +6,41 @@ extends Feature
 ## that the one thing he has to show, every day. Its flows are in
 ## tools/flows.d/tale_dog.txt.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 const ID := "dog"
 const FAMILY := "tale_dog"
+## How long one of them is in the air from hand to hand, and how high it goes.
+const PASS_S := 0.45
+const PASS_UP := 14.0
 ## The day's hole drawn so far, and the map it all stands on (`_world`): a feature
 ## outlives a game.
 var _world := 0
 var _drawn: Array[String] = []
 var _heap: Sprite2D
 var _run: DogRun
+var _heel: DogHeel
+
+
+func _init() -> void:
+	Tales.tells[ID] = _step
 
 
 func flags_after() -> String:
 	return "--tale"
+
+
+## While they are carried home: to whom next, over whose heads the « ? » is, and how
+## many are back.
+static func _step(now: Dictionary, state: GameStateScript) -> Dictionary:
+	if now["id"] != "home":
+		return {}
+	var owners: Array = Tales.by_id(ID)["people"]
+	var left := owners.filter(func(who: String) -> bool:
+		return Catalog.one(Tales.by_id(ID)["things"], who, "owner")["id"] not in Tales.kept(ID, "home", state, []))
+	var out := {"asks": {}, "progress": "%d/%d" % [owners.size() - left.size(), owners.size()]}
+	for who: String in left:
+		out["asks"][who] = {"id": now["id"]}
+	return out if left.is_empty() else out.merged({"with": left[0]})
 
 
 func every_second(world: World) -> void:
@@ -31,12 +54,20 @@ func every_second(world: World) -> void:
 	# Filled in again once it is told.
 	for i in 0 if told else _up():
 		_lay(world, "hole", _cell(_tale()["things"][i]["cell"]))
-	if told or _stands() in ["den", "tell"]:
+	if told or _stands() in ["den", "coats", "tell"]:
 		_make_den(world)
 	var dog := _dog(world)
 	if dog == null or is_instance_valid(_run):
 		return
-	if _stands() == "den":
+	if _stands() == "home" and not is_instance_valid(_heel):
+		# Out of a house he was left before, he is by the door.
+		if come:
+			dog.place_at(world.player_cell + (Vector2i.RIGHT if world.map.is_walkable(world.player_cell + Vector2i.RIGHT) else Vector2i.DOWN))
+		_heel = DogHeel.new()
+		_heel.world = world
+		_heel.dog = dog
+		world.add_child(_heel)
+	elif _stands() == "den":
 		_wait_at(dog, _den() + Vector2i.LEFT, come)
 	elif told:
 		var fresh := int(Tales.kept(ID, "shown", GameState, -1)) != _today()
@@ -142,19 +173,33 @@ func interact(world: World, cell: Vector2i) -> bool:
 		world.messages.flash(lines[_today() % lines.size()])
 		return true
 	var by := world.folk.beside()
-	if by.is_empty():
+	# His last hole is the tale's to read, though he stands over it.
+	if by.is_empty() or Tales.looked_at(world.map.id, cell, GameState) != "":
 		return false
 	if by["npc"]["id"] == "town_dog":
-		return _show(world, by["who"]) if told else _stands() == "nose" and _follow(world, by["who"])
+		if told:
+			return _show(world, by["who"])
+		if _stands() == "nose" and not is_instance_valid(_run) and not by["who"].unmarked:
+			_follow(world, by["who"])
+		else:
+			_stroke(world, by["who"])
+		return true
 	return _give_back(world, by)
 
 
-## The sleeve under his nose, and off he goes; E again while he runs does nothing.
-func _follow(world: World, dog: Npc) -> bool:
-	if not is_instance_valid(_run):
-		world.messages.flash(_tale()["words"]["smells"])
-		_next_thing(world, dog)
-	return true
+## The sleeve under his nose, and off he goes.
+func _follow(world: World, dog: Npc) -> void:
+	dog.unmarked = true
+	world.messages.flash(_tale()["words"]["smells"])
+	_next_thing(world, dog)
+
+
+## E on him while he is at it: a hand on his head, as on the hero's own beast.
+static func _stroke(world: World, dog: Npc) -> void:
+	world.player.face(dog.position - world.player.position)
+	world.player.drawing.reach()
+	PetLight.heart(dog, Vector2(0, -24))
+	Sound.play("skill_docked", true, 1.0, Pet.VOICE_DB)
 
 
 func _next_thing(world: World, dog: Npc) -> void:
@@ -180,22 +225,42 @@ func _dug(world: World, dog: Npc, thing: Dictionary) -> void:
 				_next_thing(world, dog))
 		return
 	world.messages.flash(_tale()["words"]["all"])
-	dog.set_deferred("gather_at", Npc.NOWHERE)
+	dog.look_to(DogRun.side(world.player.position - dog.position))
 	Tales.go_on(ID, GameState)
 	_all_home()
 
 
-## Up out of the earth, over the hole, and into the hero's bag.
+## Up out of the earth, over the hole while it is looked at, and into the hero's bag.
 func _come_up(world: World, piece: String, at: Vector2i) -> void:
 	Sound.play("pickup", true)
-	var thing := _put(world, piece, at)
+	var thing := _held(world, piece, Vector2(at * MapView.TILE) + Vector2(8, 1))
+	var up := thing.create_tween()
+	up.tween_property(thing, "position:y", thing.position.y - 22.0, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	up.tween_interval(1.0)
+	up.tween_callback(_pass.bind(thing, world.player))
+
+
+## One of them in the air at `at`, before everybody.
+static func _held(world: World, piece: String, at: Vector2) -> Sprite2D:
+	var thing := WorldArt.sprite(FAMILY, piece)
+	thing.position = at
+	thing.offset.y += 12.0
 	thing.z_index = 20
 	thing.material = Lights.unshaded()
-	var up := thing.create_tween()
-	up.tween_property(thing, "position:y", thing.position.y - 18.0, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	up.tween_interval(1.4)
-	up.tween_property(thing, "modulate:a", 0.0, 0.25)
-	up.tween_callback(thing.queue_free)
+	# It passes from hand to hand while a talk holds the world.
+	thing.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	world.actors.add_child(thing)
+	return thing
+
+
+## Over to `who`, in an arc, and gone into their hands.
+static func _pass(thing: Sprite2D, who: Node2D) -> void:
+	var from := thing.position
+	var way := thing.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	way.tween_method(func(share: float) -> void:
+		if is_instance_valid(who):
+			thing.position = (from.lerp(who.position + Vector2(0, -16), share) - Vector2(0, sin(share * PI) * PASS_UP)).round(), 0.0, 1.0, PASS_S)
+	way.tween_callback(thing.queue_free)
 
 
 ## What was dug up of theirs, back in their hands.
@@ -209,6 +274,9 @@ func _give_back(world: World, by: Dictionary) -> bool:
 			continue
 		world.player.face(Vector2(by["side"]))
 		(by["who"] as Npc).look_to(-(by["side"] as Vector2i))
+		_pass(_held(world, things[i]["id"], world.player.position + Vector2(0, -16)), by["who"])
+		if is_instance_valid(_heel):
+			_heel.look_off()
 		var box := DialogueBox.new()
 		box.npc = {"id": "tale", "name": by["npc"]["name"], "sprite": by["npc"]["sprite"], "lines": [things[i]["said"]]}
 		world.interaction.talks.once_heard(func() -> void:
@@ -222,6 +290,8 @@ func _give_back(world: World, by: Dictionary) -> bool:
 func _all_home() -> void:
 	if _stands() == "home" and (Tales.kept(ID, "home", GameState, []) as Array).size() == (_tale()["things"] as Array).size():
 		Tales.go_on(ID, GameState)
+		if is_instance_valid(_heel):
+			_heel.leave()
 
 
 ## The day's one thing: there, or nothing more before tomorrow (his own line then).
@@ -234,7 +304,9 @@ func _show(world: World, dog: Npc) -> bool:
 	Sound.play("pickup", true)
 	var shows: Array = _tale()["shows"]
 	world.messages.flash(shows[_today() % shows.size()])
+	# Home on his own feet: let go of where he stood, his next pace was across the village.
 	dog.gather_at = Npc.NOWHERE
+	dog.head_back()
 	return true
 
 

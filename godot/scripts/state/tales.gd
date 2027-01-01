@@ -95,6 +95,10 @@ static func told(id: String, state: GameStateScript) -> bool:
 	return state.has_seen(KEY + id)
 
 
+static func told_today(id: String, state: GameStateScript) -> bool:
+	return told(id, state) and int(_record(id, state).get("day", -1)) == _today(state)
+
+
 ## Whether tale `id` stands at beat `beat_id` and it can be done now.
 static func at(id: String, beat_id: String, state: GameStateScript) -> bool:
 	return due(id, state).get("id", "") == beat_id
@@ -147,6 +151,17 @@ static func offered(state: GameStateScript, to := "") -> String:
 	return waiting[0]["id"] if not waiting.is_empty() else ""
 
 
+## Whoever a tale under way may have need of today: those its beat is with, its
+## teller and its people. Nothing else has them stand elsewhere (Afternoons).
+static func wanted(state: GameStateScript) -> Array:
+	var out: Array = []
+	for tale: Dictionary in all():
+		var now := beat(tale["id"], state)
+		if not now.is_empty() and mornings(tale["id"], state) == 0:
+			out.append_array([now.get("with", ""), tale.get("who", "")] + now.get("asks", {}).keys() + tale.get("people", []))
+	return out
+
+
 # --- What changes it -----------------------------------------------------------
 
 ## On to the next beat, or to the one `to` names, past those whose `needs` don't
@@ -170,6 +185,9 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 	if not tale.has("beat"):
 		tale["begun"] = _today(state)
 		state.mark_seen(KEY + id + ":begun")
+		# Said yes to, the Next line leads there: a quest the hero follows keeps it.
+		if state.progression.tracked == "" or state.progression.tracked.begins_with(KEY):
+			state.progression.tracked = KEY + id
 	tale.erase("asked")
 	tale["day"] = _today(state)
 	tale["beat"] = beats[next]["id"] if next < beats.size() else ""
@@ -233,6 +251,9 @@ static func word(npc_id: String, state: GameStateScript) -> Dictionary:
 	for tale: Dictionary in own:
 		var now: Dictionary = tale["beats"][0] if tale["id"] == fresh else _with_them(due(tale["id"], state), npc_id)
 		if now["do"] in ["talk", "give"]:
+			# Asked once more after an answer that led nowhere, in fewer words.
+			if now.has("again") and answer(tale["id"], now["id"], state) != "":
+				now = now.merged({"lines": now["again"]}, true)
 			return now.merged({"tale": tale["id"], "kind": "beat", "fresh": tale["id"] == fresh})
 	for tale: Dictionary in all():
 		var lines: Array = tale.get("talk", {}).get(beat(tale["id"], state).get("id", ""), {}).get(npc_id, [])
@@ -283,7 +304,17 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		out = Bearing.at_person(title, step, now.get("with", kept(id, "seek", state, "")), state.progression, state.settlement)
 	else:
 		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now))
-	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": now.get("hint", "")})
+	# How far along it is, for a beat that counts (`progress`, as Bearing's).
+	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": " ".join([now.get("hint", ""), _left(id, now, state)]).strip_edges()}).merged({"progress": now.get("progress", out["progress"])}, true)
+
+
+## Of a beat with `left`, whose envelopes are still to be handed over (the tale's
+## `letters`, less those its `done` keeps), for the journal.
+static func _left(id: String, beat: Dictionary, state: GameStateScript) -> String:
+	if not beat.get("left", false):
+		return ""
+	var still: Array = by_id(id)["letters"].filter(func(one: Dictionary) -> bool: return one["id"] not in kept(id, "done", state, []))
+	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return "\"%s\"" % one["nick"]))
 
 
 ## Every tale under way, as the journal lists them: their leads.
@@ -305,7 +336,8 @@ static func cell(beat: Dictionary) -> Vector2i:
 static func looked_at(map_id: String, at: Vector2i, state: GameStateScript) -> String:
 	for tale: Dictionary in all():
 		var now := due(tale["id"], state)
-		if now.get("do", "") == "look" and now["at"]["mapId"] == map_id and cell(now) == at:
+		if now.get("do", "") == "look" and now["at"]["mapId"] == map_id \
+				and (cell(now) == at or now["at"].get("cells", []).any(func(pair: Array) -> bool: return Vector2i(int(pair[0]), int(pair[1])) == at)):
 			return tale["id"]
 	return ""
 

@@ -88,9 +88,9 @@ static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array
 	if not (map_id == "town" or map_id.begins_with("town_")) or not on(state):
 		return folk
 	var sitting := house(state)
-	var gone := sitting + cast(state).values() + ["auberon", "tilly"]
 	if map_id != ROOM:
 		var keeper: String = Npcs.keeper_of(map_id).get("id", "")
+		var gone := goes(state)
 		return folk.filter(func(who: Dictionary) -> bool: return who["id"] == keeper or who["id"] not in gone)
 	var out := folk.filter(func(who: Dictionary) -> bool: return who["id"] in ["home_play_prompter", "home_play_drizzle"])
 	for i in sitting.size():
@@ -98,6 +98,11 @@ static func placed(folk: Array, map_id: String, state: GameStateScript) -> Array
 		out.append(_one(sitting[i], state).merged({"x": seat[3], "y": seat[4], "seat": [seat[0], seat[1]], "rise": seat[2], "face": "up", "pose": "sit"}))
 	out.append(_one("auberon", state).merged({"x": 11, "y": 5, "face": "down"}))
 	return out
+
+
+## Everybody who is in the playhouse on such an evening, by their id.
+static func goes(state: GameStateScript) -> Array:
+	return house(state) + cast(state).values() + ["auberon", "tilly"]
 
 
 static func _one(id: String, state: GameStateScript) -> Dictionary:

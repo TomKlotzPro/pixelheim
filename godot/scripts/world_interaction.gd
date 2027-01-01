@@ -31,6 +31,9 @@ func _init() -> void:
 func interact() -> void:
 	prompt.look_again()
 	var faced := facing_cell()
+	if world.player.chasing != null:
+		world.player.chasing.use()
+		return
 	var water := water_beside()
 	if not water.is_empty():
 		_carry_water(water)

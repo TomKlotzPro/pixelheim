@@ -21,6 +21,10 @@ var _sent := 0
 var wheels: Array[AnimatedSprite2D] = []
 
 
+func _begin() -> void:
+	cheer()
+
+
 func _tick(delta: float) -> void:
 	while _sent < COMES.size() and clock > COMES[_sent][0]:
 		var wheel := beast(["wheel"], at(EAST, ROWS[COMES[_sent][1]]), 12.0)

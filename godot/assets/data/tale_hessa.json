@@ -1,5 +1,5 @@
 {
-  "about": "As tale_last_bucket.json says. `cross`, in the three beats the feature plays (Hessa, scripts/state/hessa.gd): who is out of temper, the one the grudge sits on (`carries`) among them, each with what they say (`lines`), what they answer to « that isn't yours » (`told`) and to a nod (`nodded`). `jar`: the jar the hero may fill in the cellar once it is told.",
+  "about": "As tale_last_bucket.json says. `cross`, in the three beats the feature plays (Hessa, scripts/state/hessa.gd): who is out of temper, the one the grudge sits on (`carries`) among them, each with what they say (`lines`), what they answer to « that is somebody else's » (`told`) and to a nod (`nodded`). `grumbles`: what the hero says with it over them. `jar`: the jar the hero may fill in the cellar once it is told.",
   "id": "hessa",
   "title": "Something Got Out",
   "who": "shrine_keeper",
@@ -28,8 +28,8 @@
     {
       "id": "first",
       "do": "own",
-      "text": "Hear out whoever is cross, and tell the one whose grudge isn't theirs",
-      "hint": "Three people are cross, a grey sulk on each. Two have their reasons. The third is cross about what can't be theirs.",
+      "text": "Find who's cross for somebody else",
+      "hint": "Three people are cross, a small grey cloud over each. Two have their reasons. The third is cross about what can't be theirs.",
       "cross": [
         {
           "id": "villager_ana",
@@ -55,7 +55,7 @@
     {
       "id": "second",
       "do": "own",
-      "text": "It has flown to somebody else: find who is cross about what can't be theirs",
+      "text": "Find it again, in the street of shops",
       "hint": "Heard so far: \"Fifty years I've been waiting!\" It went off over the roofs, towards the street of shops.",
       "cross": [
         {
@@ -72,9 +72,9 @@
         },
         {
           "id": "innkeeper",
-          "lines": ["And nobody ever gave me back my bucket! (All her buckets are on their hooks behind her.)"],
+          "lines": ["And nobody ever gave me back my BUCKET! (She has never lent one. She isn't the lending sort.)"],
           "carries": true,
-          "told": "(She turns round. She counts the buckets.) ...They're all there. Then why am I shouting?",
+          "told": "...I've never lent a bucket in my life. I charge for the water. Then why am I shouting?",
           "nodded": "EXACTLY! A bucket is a bucket! (She looks less sure than she sounds.)"
         }
       ]
@@ -82,7 +82,7 @@
     {
       "id": "third",
       "do": "own",
-      "text": "It has flown again: find who is cross about what can't be theirs",
+      "text": "Find it again, back up by the shrine",
       "hint": "Heard so far: \"Fifty years I've been waiting!\" and \"Nobody ever gave me back my bucket!\" It went back up towards the shrine.",
       "cross": [
         {
@@ -110,9 +110,10 @@
       "id": "name",
       "do": "talk",
       "with": "shrine_keeper",
-      "text": "It sits on you now: tell Old Hessa whose grudge it is",
+      "text": "Tell Old Hessa whose grudge it is",
       "hint": "\"Fifty years I've been waiting!\", \"Nobody ever gave me back my bucket!\" and \"It was RED!\" Somebody old, then.",
       "lines": ["There it is. On you. It suits nobody. ...Somebody's red bucket, fifty years ago. Now, whose?"],
+      "again": ["So not that one. A red bucket, fifty years ago. Whose?"],
       "choices": [
         {"id": "mayor", "label": "The mayor's", "line": "He has nineteen down there. They're all about the hedge. Not one is about a bucket.", "to": "name"},
         {
@@ -138,7 +139,7 @@
     {
       "id": "cloth",
       "do": "look",
-      "text": "Go down under Hessa's rug, and look behind the last shelf",
+      "text": "Look behind the last shelf, under the rug",
       "hint": "The rug by the shrine is rolled back, and there's a ladder. Mind the goose's shelf.",
       "at": {"mapId": "town_cellar", "cell": [13, 2]},
       "lines": ["A red bucket. The label is in Hessa's own hand, very young: \"Borrowed. Give back tomorrow.\""]
@@ -182,6 +183,7 @@
     "kid_pip": ["When I'm fifty I'm going to be cross about something REALLY good."],
     "settler_mira": ["I've dyed some wool red. I couldn't say why. I'd a feeling I owed it to somebody."]
   },
+  "grumbles": ["It was RED.", "ONE bucket.", "Hmph.", "Fifty years.", "And not so much as a sorry.", "People LEND things."],
   "jar": {
     "name": "An empty jar",
     "ask": "An empty jar, a slip of paper, a pen. What would you like to put down?",

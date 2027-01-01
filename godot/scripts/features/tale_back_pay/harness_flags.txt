@@ -1,0 +1,3 @@
+# Fenwick's tale of the seven envelopes: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--envelopes | <id.id> | with --tale back_pay:letters, the envelopes handed over already, by the soldier's id (garrison.json); the report adds envelopes=

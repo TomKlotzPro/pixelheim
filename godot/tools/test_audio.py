@@ -77,6 +77,8 @@ class AudioTest(unittest.TestCase):
         chosen |= {one["event"] for ones in DOC["ambience"].values() for one in ones if "event" in one}
         # PIX-585: a piece's loop, heard where it stands (Sound.near).
         chosen |= {one["event"] for one in DOC["near"].values()}
+        # The duet's two voices, each who hums (Bather.HUMS).
+        chosen |= {"hum", "hum_low"}
         self.assertEqual(sorted(set(DOC["events"]) - named - chosen), [], "events no moment asks for")
 
     def test_every_theme_a_cutscene_plays_exists(self):

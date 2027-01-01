@@ -309,8 +309,14 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 	if empty:
 		return root
 	var smoke := "forge" if piece in FORGES else "cottage"
+	var threads: Array[Sprite2D] = []
 	for chimney: Array in facts.get("chimneys", []):
-		SettlementsLayer.add_smoke_thread(view, point(piece, at, chimney), smoke)
+		var mouth := point(piece, at, chimney)
+		threads.append(SettlementsLayer.add_smoke_thread(view, mouth, smoke))
+		threads[-1].set_meta("mouth", mouth - at)
+		threads[-1].set_meta("x", threads[-1].position.x)
+	# (One that leans takes them along: Sills.tilt.)
+	root.set_meta("smoke", threads)
 	for lamp: Array in facts.get("lamps", []):
 		LightsLayer.add_halo(view, point(piece, at, lamp), LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 	if FIRES.has(piece):

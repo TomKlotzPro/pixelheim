@@ -19,6 +19,12 @@ var _supper: AnimatedSprite2D
 var _how := ""
 
 
+func _init() -> void:
+	# The « ? » over the widow, at her stove or at her table.
+	Tales.tells[TaleLamp.ID] = func(now: Dictionary, _state: Node) -> Dictionary:
+		return {"asks": {"home_red_widow": {"id": "climb"}, "home_red_widow_supper": {"id": "climb"}}} if now["id"] == "climb" else {}
+
+
 func flags_after() -> String:
 	return "--tale"
 
@@ -109,6 +115,9 @@ static func _tilly(world: World) -> Npc:
 func _lay_table(world: World, tonight: bool) -> void:
 	var day := Gathering.day_of(GameState.world.steps)
 	var shown := tonight and Tales.told(TaleLamp.ID, GameState) and (_in == day or _lit == day and _tilly(world) == null)
+	if shown and not Tales.kept(TaleLamp.ID, "supper", GameState, false) and world.camera_rig.in_view(TaleLamp.house() + Snuffer.PANE):
+		Tales.keep(TaleLamp.ID, "supper", true, GameState)
+		world.messages.flash(_words()["supper"])
 	if is_instance_valid(_supper):
 		_supper.visible = shown
 	elif shown:
@@ -132,7 +141,17 @@ static func _watching(world: World) -> LampWatch:
 
 # --- E ------------------------------------------------------------------------------
 
+## The cart's cell E is at: the one faced or, for whoever stands in its dark, whichever
+## way they look, its last.
+static func _cart(world: World, cell: Vector2i) -> Vector2i:
+	if world.map.id != "town" or TaleLamp.CART.has_point(cell):
+		return cell
+	var off := (world.player_cell - TaleLamp.DARK).abs()
+	return TaleLamp.CART.end - Vector2i.ONE if maxi(off.x, off.y) <= 1 and world.folk.beside().is_empty() else cell
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
+	cell = _cart(world, cell)
 	if world.map.id != "town" or not TaleLamp.CART.has_point(cell) or _watching(world) != null or not (TaleLamp.hides(GameState) or TaleLamp.too_late(GameState)):
 		return null
 	return world.interaction.things.as_drawn(cell)
@@ -141,6 +160,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if world.map.id == "town_tall_red":
 		return _hear_the_widow(world)
+	cell = _cart(world, cell)
 	if world.map.id != "town" or not TaleLamp.CART.has_point(cell):
 		return false
 	if TaleLamp.hides(GameState) and not TaleLamp.lamp_of(world.view).is_empty():
