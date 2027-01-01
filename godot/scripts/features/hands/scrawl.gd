@@ -22,7 +22,7 @@ const HANDS := {
 ## `text` in `hand` on `onto`, in `room`: as large as that hand writes, smaller if it must.
 static func write(onto: CanvasItem, text: String, hand: String, room: Rect2) -> void:
 	var how: Dictionary = HANDS[hand]
-	var font := Book._face(how["size"], how.get("bold", false))
+	var font := Book.font_of(how["size"], how.get("bold", false))
 	var px: int = how["size"]
 	var lines := _lines(font, text, px, how.get("gap", 0.0), room.size.x)
 	while lines.size() * px * 1.12 > room.size.y and px > 20:

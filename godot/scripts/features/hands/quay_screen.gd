@@ -262,7 +262,8 @@ func _breaks(crate: RigidBody2D) -> void:
 	var what := Unloading.inside(day, _broken)
 	_broken += 1
 	Sound.play("hit_blocked", true, 0.7, -2.0)
-	Sound.play("crystal" if what in ["spoon", "clock"] else "item_drop", true, 0.8, -8.0)
+	var rings := what in ["spoon", "clock"]
+	Sound.play("crystal" if rings else "item_drop", true, 0.8, -8.0)
 	yard.opens(what, Vector2(crate.position.x, FLOOR - 6.0), crate.linear_velocity.x)
 	if _broken <= Unloading.INSIDE.size():
 		say(row["words"][what])
