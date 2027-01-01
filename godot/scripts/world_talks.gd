@@ -309,7 +309,7 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		word = {}
 	elif not offer.is_empty() and npc["id"] == "elder":
 		# Her small talk waits for a day with nothing to ask.
-		npc = _saying(npc, [offer["accepted"]])
+		npc = _saying(npc, ([] if word.is_empty() else [word["line"]]) + [offer["accepted"]])
 	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = _saying(npc, npc["lines"] + [offer["accepted"]])
 	# One handed their quest says their thanks, and only that (Sela
