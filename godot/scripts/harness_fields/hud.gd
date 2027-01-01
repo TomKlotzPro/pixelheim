@@ -72,6 +72,8 @@ func field_hudclash() -> String:
 		shown.append(["log", chip.get_global_rect()])
 	if hud.arrow != null and hud.arrow.visible:
 		shown.append(["arrow", hud.arrow.rect()])
+	if hud.root.has_node("waiting"):
+		shown.append(["lantern", (hud.root.get_node("waiting") as Loading).rect()])
 	# The E prompt counts against what rises, the hero and the Next line.
 	var prompt: Control = world.interaction.prompt.prompt_label
 	if prompt != null and prompt.visible:

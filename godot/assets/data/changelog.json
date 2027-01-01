@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "version": "0.534.1",
+      "date": "2027-01-02",
+      "codename": "Everything in Its Place",
+      "notes": [
+        "Your home makes sense, in every size: a corner to sleep and dress in, with the jewel case and the armour stands, the fire, the table, the larder, the workbench; and nothing by the door but the mat and your boots",
+        "The cooking pot hangs in the hearth, where it belongs: nobody will take it for a second armchair any more",
+        "In Skills, the number of the key a skill is on takes it off that key: press it again, and the key is free",
+        "When a new rank has only one way on, it waits in the middle of the page, under your new title",
+        "Your bed asks when to wake you: in the morning, at noon, in the evening or at nightfall. So do the inn's",
+        "The barrel has your pack's own tabs, and gives back as it takes: everything in one go, or one kind at a time",
+        "The « +1 » on the Menu is counted again as you leave a page, and a click on it takes you where something waits",
+        "Less to lug about: foes leave a third of the materials they used to, ore and furs weigh less, and what somebody has asked you for falls every time",
+        "Your trophy cabinet has four bays of the same size, and each trophy stands in the middle of its own",
+        "The lantern that says wait hangs clear of your skills and of your animal",
+        "The arrow through the Airy Hat reads as an arrow: on a snowy night it passed for a pair of ears"
+      ]
+    },
+    {
       "version": "0.534.0",
       "date": "2027-01-01",
       "codename": "At Your Side",

@@ -3,21 +3,25 @@
 # worn stays on; then up to the last row, and that piece is back in the pack.
 barrel-gear | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e overflow --lang en | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield,leather_cap; spare 0 | rooms
 barrel-gear-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys s,s,e,w,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel iron_sword,steel_shield; spare 1 | rooms lang
+# The barrel's tabs are the pack's: under the second, the weapons alone go in, and
+# under the third the armour, of which one piece is taken back by its own row.
+barrel-tab | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys d,e overflow --lang fr | open=home_screen overflow=0 kept=barrel iron_sword; spare 2 | rooms lang
+barrel-tab-back | --map town_house --house-tier 1 --day 3 --hour 12:00 --spare iron_sword,steel_shield,leather_cap home --mode storage --keys d,d,e,w,e overflow --lang fr large | open=home_screen overflow=0 kept=barrel steel_shield; spare 2 | rooms lang
 # E on a stand opens its page, bare or dressed; the first E there only chooses,
 # and the next hangs up all one wears.
-stand-opens | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor --at 7,8 --walk d --keys e,wait,e overflow --lang en | open=stand_screen overflow=0 stands=bare; 0 dressed | rooms
-stand-hang | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor,iron_sword,steel_shield --at 7,8 --walk d --keys e,wait,e,e overflow --lang fr large | open=stand_screen overflow=0 stands=iron_helm,iron_armor,steel_shield,iron_sword; 1 dressed | rooms lang
+stand-opens | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor --at 3,6 --walk u --keys e,wait,e overflow --lang en | open=stand_screen overflow=0 stands=bare; 0 dressed | rooms
+stand-hang | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear iron_helm,iron_armor,iron_sword,steel_shield --at 3,6 --walk u --keys e,wait,e,e overflow --lang fr large | open=stand_screen overflow=0 stands=iron_helm,iron_armor,steel_shield,iron_sword; 1 dressed | rooms lang
 # One piece by the keys, across the fold and down the list; and one taken down.
-stand-piece | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear leather_cap --spare iron_armor,iron_helm --hung mage_robe --at 7,8 --walk d --keys e,wait,d,s,e overflow --lang en | open=stand_screen overflow=0 stands=mage_robe,iron_helm; 1 dressed | rooms
-stand-off | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --hung iron_helm,iron_armor --at 7,8 --walk d --keys e,wait,e,w,e overflow --lang fr | open=stand_screen overflow=0 stands=iron_helm; 1 dressed | rooms lang
+stand-piece | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear leather_cap --spare iron_armor,iron_helm --hung mage_robe --at 3,6 --walk u --keys e,wait,d,s,e overflow --lang en | open=stand_screen overflow=0 stands=mage_robe,iron_helm; 1 dressed | rooms
+stand-off | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --hung iron_helm,iron_armor --at 3,6 --walk u --keys e,wait,e,w,e overflow --lang fr | open=stand_screen overflow=0 stands=iron_helm; 1 dressed | rooms lang
 # By the mouse: the first row's picture carried onto the stand, and the helmet
 # off it into the pack.
-stand-drag-on | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear leather_cap --spare iron_armor --hung iron_helm --at 7,8 --walk d --keys e,wait --drag 690,153/500,200/340,300 overflow --lang en | open=stand_screen overflow=0 stands=iron_helm,iron_armor; 1 dressed | rooms
-stand-drag-off | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --hung iron_helm,iron_armor --at 7,8 --walk d --keys e,wait --drag 84,126/500,200/900,300 overflow --lang en | open=stand_screen overflow=0 stands=iron_armor; 1 dressed | rooms
+stand-drag-on | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --wear leather_cap --spare iron_armor --hung iron_helm --at 3,6 --walk u --keys e,wait --drag 690,153/500,200/340,300 overflow --lang en | open=stand_screen overflow=0 stands=iron_helm,iron_armor; 1 dressed | rooms
+stand-drag-off | --map town_house --house-tier 1 --day 3 --hour 12:00 --improved stands:1 --hung iron_helm,iron_armor --at 3,6 --walk u --keys e,wait --drag 84,126/500,200/900,300 overflow --lang en | open=stand_screen overflow=0 stands=iron_armor; 1 dressed | rooms
 # The two outfits changed at once, in the castle's armoury as in the hut, and
 # all of it taken down.
 stand-swap | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved stands:4 --seen crowned,crown:king --wear leather_cap,ranger_jerkin --hung iron_helm,iron_armor,iron_sword,steel_shield --at 6,6 --walk u --keys e,wait,e,e overflow --lang en | open=stand_screen overflow=0 stands=leather_cap,ranger_jerkin,rusty_sword bare bare bare bare bare bare bare; 1 dressed | rooms
-stand-down | --map town_house --house-tier 2 --day 3 --hour 12:00 --improved stands:2 --hung iron_helm,iron_armor/mage_robe --at 10,8 --walk d --keys e,wait,e,s,e overflow --lang fr large | open=stand_screen overflow=0 stands=iron_helm,iron_armor bare; 1 dressed | rooms lang
+stand-down | --map town_house --house-tier 2 --day 3 --hour 12:00 --improved stands:2 --hung iron_helm,iron_armor/mage_robe --at 5,8 --walk u --keys e,wait,e,s,e overflow --lang fr large | open=stand_screen overflow=0 stands=iron_helm,iron_armor bare; 1 dressed | rooms lang
 # The straw dummy has a word said of it, and only that.
 stand-dummy | --map castle_armoury --town-tier 4 --house-tier 4 --day 3 --hour 12:00 --improved none --seen crowned,crown:king --at 25,6 --walk r --keys e --lang en | open=none plate=Straw, and full of holes. Every one of them was going to be the last. | rooms
 # A bare base of the armoury's says where its stand is to be had.

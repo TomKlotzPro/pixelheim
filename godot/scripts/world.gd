@@ -369,7 +369,7 @@ func plane_px() -> Vector2:
 
 
 ## The objective line hides while the world is paused (menus,
-## conversations, cutscenes).
+## conversations, cutscenes), and what waits on the Menu is counted again after.
 func _notification(what: int) -> void:
 	if hud == null or hud.next.objective_box == null:
 		return
@@ -377,6 +377,8 @@ func _notification(what: int) -> void:
 		hud.next.objective_box.visible = false
 	elif what == NOTIFICATION_UNPAUSED:
 		hud.next.objective_box.visible = true
+		# What was spent or given on the page just left is no longer waiting.
+		hud.dock.refresh()
 
 
 func _spawn_player() -> void:

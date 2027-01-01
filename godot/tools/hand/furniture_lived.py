@@ -98,31 +98,34 @@ def boots():
     return stand(c, 1, 1)
 
 
-def wall_map():
-    """The valley as the post walks it: a road inked each time it opened, a pin in every door, and the letters nobody has claimed."""
-    c = Cel(50, 34)
-    yy, xx = np.mgrid[0:34, 0:50]
-    m = (xx >= 3) & (xx <= 40) & (yy >= 6) & (yy <= 28) & ~((xx < 6) & (yy > 32 - xx)) & ~((xx > 38) & (yy < 8))
-    edge = np.minimum(np.minimum(xx - 3, 40 - xx), np.minimum(yy - 6, 28 - yy))
-    c.fill(m, 'ivory', 2); c.fill(m & (edge + noise(34, 50, 9, 7) * 5 > 5.2), 'ivory', 3)
+def wall_map(small=False):
+    """The valley as the post walks it: a road inked each time it opened, a pin in every door, and the letters nobody has claimed.
+    The `small` one is as far as anybody had walked when the cottage was all there was."""
+    w, r = (34, 31) if small else (50, 40)
+    c = Cel(w, 34)
+    yy, xx = np.mgrid[0:34, 0:w]
+    m = (xx >= 3) & (xx <= r) & (yy >= 6) & (yy <= 28) & ~((xx < 6) & (yy > 32 - xx)) & ~((xx > r - 2) & (yy < 8))
+    edge = np.minimum(np.minimum(xx - 3, r - xx), np.minimum(yy - 6, 28 - yy))
+    c.fill(m, 'ivory', 2); c.fill(m & (edge + noise(34, w, 9, 7) * 5 > 5.2), 'ivory', 3)
     sea = m & (xx + yy * .55 < 14 + 2.2 * np.sin(yy * .55))
     c.fill(sea, 'tar', 4); c.fill(sea & ~move(sea, -1, 0), 'tar', 3); c.map(5, 10, ['x.x', '.x.'], K); c.map(5, 17, ['x.x', '.x.'], K)
-    for x, y in ((27, 8), (32, 9), (35, 13)):                                 # hills, as a child draws them and a surveyor too
+    for x, y in ((21, 8), (25, 11)) if small else ((27, 8), (32, 9), (35, 13)):  # hills, as a child draws them and a surveyor too
         c.map(x, y, ['..3..', '.332.', '33221'], {q: C('hide', int(q)) for q in '1234'})
     for x, y in ((19, 24), (23, 24), (8, 21)):
         c.map(x, y, ['.m.', 'mmn', '.n.'], {'m': C('moss', 2), 'n': C('moss', 1)})
-    for a, b in zip(*(lambda p: (p, p[1:]))([(27, 11), (24, 13), (20, 14), (16, 17), (11, 18)])):
+    brook = [(22, 11), (20, 14), (16, 17), (11, 18)] if small else [(27, 11), (24, 13), (20, 14), (16, 17), (11, 18)]
+    for a, b in zip(brook, brook[1:]):
         c.line(*a, *b, C('tar', 3))
-    for a, b in (((13, 23), (18, 20)), ((18, 20), (25, 19)), ((25, 19), (35, 22)), ((25, 19), (30, 15))):
+    for a, b in (((13, 23), (18, 20)), ((18, 20), (25, 19))) + (() if small else (((25, 19), (35, 22)), ((25, 19), (30, 15)))):
         c.line(*a, *b, C('wine', 2))
-    for x, y in ((13, 23), (25, 19), (35, 22), (30, 15)):
+    for x, y in ((13, 23), (25, 19)) + (() if small else ((35, 22), (30, 15))):
         c.rect(x, y - 1, x + 1, y, C('gilt', 3)); c.dot(x + 1, y, C('gilt', 1))
-    c.fill(m & ((yy == 28) | (xx == 40)), 'ivory', 1); c.fill(m & ((yy == 6) | (xx == 3)), 'ivory', 4); c.shade(m & (xx == 21), -1)              # where it was folded in a satchel
-    for x, y in ((4, 6), (37, 6), (39, 27)):
+    c.fill(m & ((yy == 28) | (xx == r)), 'ivory', 1); c.fill(m & ((yy == 6) | (xx == 3)), 'ivory', 4); c.shade(m & (xx == (3 + r) // 2), -1)  # where it was folded in a satchel
+    for x, y in ((4, 6), (r - 3, 6), (r - 1, 27)):
         c.dot(x, y + 1, C(IRON, 1)); c.dot(x, y, C(IRON, 4))
-    for x, y, t in ((42, 7, 3), (41, 15, 2), (43, 22, 3)):                    # letters, their seals still whole
+    for x, y, t in () if small else ((42, 7, 3), (41, 15, 2), (43, 22, 3)):   # letters, their seals still whole
         lay(c, lambda q: (q.rect(x, y, x + 5, y + 4, C('ivory', t)), q.rect(x, y, x + 5, y, C('ivory', t + 1)), q.rect(x, y + 4, x + 5, y + 4, C('ivory', t - 1)), q.map(x + 2, y + 1, ['ww', 'wv'], {'w': C('wine', 2), 'v': C('wine', 1)})))
-    return hang(c, 3)
+    return hang(c, 2 if small else 3)
 
 
 def shelf_plates():
@@ -284,4 +287,5 @@ def lived():
     return {'post_lamp': stand([c for c, _ in posts], 1, 1, flame=posts[0][1]), 'post_lamp_2': stand([c for c, _ in fellows], 1, 1, flame=fellows[0][1]),
             'table_brew': stand([c for c, _ in tables], 3, 2, flame=tables[0][1]),
             'books_pile': stand([c for c, _ in piles], 1, 1, flame=piles[0][1]), 'counter_bench': bench_top(3), 'counter_bench_2': bench_top(2),
+            'wall_map_small': wall_map(True),
             **{f.__name__: f() for f in (armchair, boots, wall_map, shelf_plates, larder, wares, counter_cloth, herbs_line, tapestry)}}

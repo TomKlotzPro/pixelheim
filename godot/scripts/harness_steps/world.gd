@@ -146,9 +146,11 @@ func step_sleep() -> void:
 	world.player_cell = stand
 	world.player.face(Vector2(bed - stand))
 	world.interaction.interact()
-	# An inn's bed asks its price first (PIX-687): the first answer, sleep.
+	# A bed asks when to wake them first, an inn's with its price (PIX-687):
+	# the first answer is the morning, `--wake N` the Nth.
 	if Screen.holds() > 0:
-		await h.tap(KEY_S)
+		for down in int(flags.value("--wake", "1")):
+			await h.tap(KEY_S)
 		await h.tap(KEY_E)
 	await step_sleep_at()
 	await h.get_tree().create_timer(0.3).timeout

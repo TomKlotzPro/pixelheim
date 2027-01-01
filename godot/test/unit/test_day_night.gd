@@ -47,6 +47,19 @@ func test_a_night_sleeps_till_the_next_morning() -> void:
 	assert_eq(DayNight.next_morning(DayNight.DAY_CYCLE_STEPS * 3.0), DayNight.DAY_CYCLE_STEPS * 4.0)
 
 
+## A bed wakes the hero when they ask it to: the next time the clock shows it,
+## today if it is still to come, tomorrow if not.
+func test_a_sleeper_wakes_at_the_hour_they_asked_for() -> void:
+	assert_eq(Upkeep.WAKES.map(func(until: int) -> Vector2i: return DayNight.clock(until)), [Vector2i(6, 0), Vector2i(12, 0), Vector2i(18, 0), Vector2i(22, 0)])
+	var ten := 4.0 * 60.0
+	var midnight := 18.0 * 60.0
+	assert_eq(DayNight.next_at(ten, 360), 360.0, "a nap till noon")
+	assert_eq(DayNight.next_at(360.0, 360), 1800.0, "at noon, till noon: tomorrow's")
+	assert_eq(DayNight.next_at(midnight, 360), 1800.0, "the night, and the morning after it")
+	assert_eq(DayNight.next_at(midnight, 960), 1440.0 + 960.0, "past ten already: tomorrow's night")
+	assert_eq(DayNight.next_at(midnight, 0), DayNight.next_morning(midnight))
+
+
 ## The sun of the scenery's shadows (PIX-449): highest at noon, low and
 ## faint at dawn and dusk, gone through the lamps' night.
 func test_the_sun_is_highest_at_noon_and_gone_at_night() -> void:

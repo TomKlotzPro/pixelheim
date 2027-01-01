@@ -8545,6 +8545,10 @@ msgid "In Saves from the title, E plays the hero at once, and the last one playe
 msgstr "Dans les sauvegardes depuis le titre, E lance le héros aussitôt, et le dernier joué est indiqué comme tel"
 
 #: assets/data/changelog.json
+msgid "In Skills, the number of the key a skill is on takes it off that key: press it again, and the key is free"
+msgstr "Dans Compétences, le chiffre de la touche où se trouve une compétence l'en retire : appuyez une deuxième fois, et la touche est libre"
+
+#: assets/data/changelog.json
 msgid "In Their Moment"
 msgstr "À point nommé"
 
@@ -8907,6 +8911,10 @@ msgstr "Laissé derrière"
 #: assets/data/changelog.json
 msgid "Less text at once in a fight: the battle log shows a few lines at a time and folds repeats (+3 gold four times reads +12 gold), a fight's gold, XP and loot rise once when it's over, on one line, blows on one foe add up into one number, and the log no longer repeats what the screen already shows (Tom's playtest)"
 msgstr "Moins de texte d'un coup en combat : le journal affiche quelques lignes à la fois et regroupe les répétitions (quatre fois +3 or deviennent +12 or), l'or, l'XP et le butin d'un combat montent une seule fois à la fin, sur une ligne, les coups sur un même ennemi s'additionnent en un seul nombre, et le journal ne répète plus ce que l'écran montre déjà (test de jeu de Tom)"
+
+#: assets/data/changelog.json
+msgid "Less to lug about: foes leave a third of the materials they used to, ore and furs weigh less, and what somebody has asked you for falls every time"
+msgstr "Moins d'encombrement : les monstres laissent trois fois moins de matériaux, minerais et fourrures sont plus légers, et ce qu'on vous a demandé tombe à tous les coups"
 
 #: assets/data/changelog.json
 msgid "Let Me Go"
@@ -12249,6 +12257,10 @@ msgid "The arrow leads round foes that are a match for you, wherever there is an
 msgstr "La flèche contourne les ennemis de votre taille, partout où il y a un autre chemin"
 
 #: assets/data/changelog.json
+msgid "The arrow through the Airy Hat reads as an arrow: on a snowy night it passed for a pair of ears"
+msgstr "La flèche qui traverse le Chapeau aéré se voit enfin : par une nuit de neige, on la prenait pour deux oreilles"
+
+#: assets/data/changelog.json
 msgid "The arrow toward your goal keeps clear of the line over the dock"
 msgstr "La flèche vers votre but ne passe plus sur la ligne au-dessus de la barre"
 
@@ -12271,6 +12283,10 @@ msgstr "Les bandits de la route de la grotte, à Saltmere, ont déplacé leur ca
 #: assets/data/changelog.json
 msgid "The bar at the bottom is new: the portrait framed with its rank in gold, framed health and energy bars, the XP as a notched strip along its top, the skills in wooden slots with their keys on little tabs and a veil that draws back as they recharge; and Menu opens a real game menu, each screen with its icon, its name and its key"
 msgstr "La barre du bas fait peau neuve : le portrait encadré avec son rang en or, des barres de vie et d'énergie encadrées, l'XP en bande crantée sur le dessus, les compétences dans des cases en bois avec leur touche sur un petit onglet et un voile qui se retire pendant la recharge ; et Menu ouvre un vrai menu de jeu, chaque écran avec son icône, son nom et sa touche"
+
+#: assets/data/changelog.json
+msgid "The barrel has your pack's own tabs, and gives back as it takes: everything in one go, or one kind at a time"
+msgstr "Le tonneau a les mêmes onglets que votre sac, et rend comme il prend : tout d'un coup, ou une catégorie à la fois"
 
 #: assets/data/changelog.json
 msgid "The barrels and crates by the doors are drawn where they block, so the gap west of the square reads as it walks"
@@ -12371,6 +12387,10 @@ msgstr "Le bestiaire du codex tourne ses pages au lieu de déborder de l'écran,
 #: assets/data/changelog.json
 msgid "The controls moved into a legend at the side - every key at a glance, rebindable in Options"
 msgstr "Les commandes passent dans une légende sur le côté - toutes les touches d'un coup d'œil, réassignables dans les Options"
+
+#: assets/data/changelog.json
+msgid "The cooking pot hangs in the hearth, where it belongs: nobody will take it for a second armchair any more"
+msgstr "La marmite pend dans la cheminée, à sa place : personne ne la prendra plus pour un deuxième fauteuil"
 
 #: assets/data/changelog.json
 msgid "The corner buttons speak pixel now: a proper gold speaker and gear instead of emoji"
@@ -12735,6 +12755,10 @@ msgstr "Le conseil de la lanterne se tait pendant les nuits de l'histoire et ne 
 #: assets/data/changelog.json
 msgid "The lantern hint waits until the street lamps are lit"
 msgstr "Le conseil de la lanterne attend que les réverbères soient allumés"
+
+#: assets/data/changelog.json
+msgid "The lantern that says wait hangs clear of your skills and of your animal"
+msgstr "La lanterne qui fait patienter pend à l'écart de vos compétences et de votre animal"
 
 #: assets/data/changelog.json
 msgid "The last five homes are furnished: the round playhouse with its stage, the blue house and its geraniums, Dagny's house in Blackiron, and Greyhold's two watch rooms, where time stopped"
@@ -13553,6 +13577,10 @@ msgid "The wyverns keep to the far end of the Ash Fields, the journal only point
 msgstr "Les wyvernes restent au bout des Champs de Cendres, le journal ne désigne les étages qu'une fois la porte de la montagne ouverte, et une meute dispersée vous dit quand une autre reviendra"
 
 #: assets/data/changelog.json
+msgid "The « +1 » on the Menu is counted again as you leave a page, and a click on it takes you where something waits"
+msgstr "Le « +1 » sur le Menu est recompté dès qu'on quitte une page, et un clic dessus mène là où quelque chose attend"
+
+#: assets/data/changelog.json
 msgid "Their rocks and ridges are scorched with dead trees instead of green mesas with pines, and grey ash drifts on the wind over the Ash, the mines and the mountain road"
 msgstr "Leurs rochers et leurs crêtes sont calcinés, avec des arbres morts au lieu de plateaux verts à pins, et une cendre grise flotte au vent sur la Cendre, les mines et la route de la montagne"
 
@@ -14085,6 +14113,10 @@ msgid "When a boss falls, the level-up rises once and its plate waits until the 
 msgstr "Quand un boss tombe, la montée de niveau s'élève une seule fois et son panneau attend que la carte de victoire soit partie, et la barre d'un boss n'affiche jamais 0 % tant qu'il tient debout"
 
 #: assets/data/changelog.json
+msgid "When a new rank has only one way on, it waits in the middle of the page, under your new title"
+msgstr "Quand un nouveau rang n'ouvre qu'une seule voie, elle attend au milieu de la page, sous votre nouveau titre"
+
+#: assets/data/changelog.json
 msgid "When a scene plays at the inn's door, you stand beside those who speak, no longer in front of them."
 msgstr "Quand une scène se joue à la porte de l'auberge, vous vous tenez à côté de celles qui parlent, et non plus devant."
 
@@ -14409,6 +14441,10 @@ msgid "Your animal has a page of its own: V, or its medallion beside yours. Its 
 msgstr "Votre animal a sa page : V, ou son médaillon à côté du vôtre. On y voit son niveau, ce qu'il reste avant le suivant, ses coups, son pelage, son souffle, ses tours, et l'on peut y changer son nom"
 
 #: assets/data/changelog.json
+msgid "Your bed asks when to wake you: in the morning, at noon, in the evening or at nightfall. So do the inn's"
+msgstr "Votre lit vous demande quand vous réveiller : au matin, à midi, au soir ou à la nuit tombée. Ceux de l'auberge aussi"
+
+#: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
 msgstr "Vos coups comptent de nouveau sur un ennemi que votre chat a fait saigner"
 
@@ -14473,6 +14509,10 @@ msgid "Your hero, the villagers and every foe now stand on a soft shadow at thei
 msgstr "Votre héros, les villageois et tous les ennemis ont désormais une ombre douce à leurs pieds, au lieu de sembler collés sur le sol"
 
 #: assets/data/changelog.json
+msgid "Your home makes sense, in every size: a corner to sleep and dress in, with the jewel case and the armour stands, the fire, the table, the larder, the workbench; and nothing by the door but the mat and your boots"
+msgstr "Votre maison a du sens, à toutes ses tailles : un coin pour dormir et s'habiller, avec l'écrin et les mannequins, le feu, la table, le garde-manger, l'établi ; et rien près de la porte que le paillasson et vos bottes"
+
+#: assets/data/changelog.json
 msgid "Your house announces itself: a FOR SALE sign hangs over the door, and turns to HOME once the deed is yours"
 msgstr "Votre maison s'annonce : un écriteau À VENDRE pend au-dessus de la porte, et devient MAISON une fois le titre de propriété à vous"
 
@@ -14499,6 +14539,10 @@ msgstr "Votre ombre a cessé de vous suivre comme une malédiction : les perso
 #: assets/data/changelog.json
 msgid "Your title lives on the HUD and the stat sheet - you are not 'Lv 12 Warrior', you are a Champion"
 msgstr "Votre titre s'affiche dans l'interface et sur la fiche de caractéristiques - vous n'êtes pas « Niv. 12 Guerrier », vous êtes Champion"
+
+#: assets/data/changelog.json
+msgid "Your trophy cabinet has four bays of the same size, and each trophy stands in the middle of its own"
+msgstr "Votre vitrine à trophées a quatre cases égales, et chaque trophée y tient au milieu de la sienne"
 
 #: assets/data/combat.json
 msgid "%s calls - the tide pools answer!"
@@ -43325,6 +43369,10 @@ msgid "All my spare gear"
 msgstr "Tout mon équipement de rechange"
 
 #: scripts/home_screen.gd
+msgid "All the gear in the barrel"
+msgstr "Tout l'équipement du tonneau"
+
+#: scripts/home_screen.gd
 msgid "Armour %d"
 msgstr "Armure %d"
 
@@ -43349,8 +43397,16 @@ msgid "Display %s"
 msgstr "Exposer %s"
 
 #: scripts/home_screen.gd
+msgid "Done: %d back in the pack."
+msgstr "C'est fait : %d de retour dans le sac."
+
+#: scripts/home_screen.gd
 msgid "Done: %d more in the barrel."
 msgstr "C'est rangé : %d de plus dans le tonneau."
+
+#: scripts/home_screen.gd
+msgid "Every weapon and piece of armour the barrel keeps."
+msgstr "Toutes les armes et les armures que garde le tonneau."
 
 #: scripts/home_screen.gd
 msgid "Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."
@@ -43359,6 +43415,22 @@ msgstr "Toutes les armes et les pièces d'armure que vous ne portez pas. Elles r
 #: scripts/home_screen.gd
 msgid "Everything but your potions, your food and what a quest is waiting for."
 msgstr "Tout, sauf vos potions, vos vivres et ce qu'une quête attend."
+
+#: scripts/home_screen.gd
+msgid "Everything the barrel keeps but the gear."
+msgstr "Tout ce que garde le tonneau, sauf l'équipement."
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab that you aren't wearing."
+msgstr "Tout ce qui est sous cet onglet et que vous ne portez pas."
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab, but what a quest is waiting for."
+msgstr "Tout ce qui est sous cet onglet, sauf ce qu'une quête attend."
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab."
+msgstr "Tout ce qui est sous cet onglet."
 
 #: scripts/home_screen.gd
 msgid "In your pack:"
@@ -43433,16 +43505,16 @@ msgid "Stored."
 msgstr "Rangé."
 
 #: scripts/home_screen.gd
-msgid "Stored:\n"
-msgstr "En réserve :\n"
-
-#: scripts/home_screen.gd
 msgid "Take %s"
 msgstr "Prendre %s"
 
 #: scripts/home_screen.gd
 msgid "Take down %s"
 msgstr "Décrocher %s"
+
+#: scripts/home_screen.gd
+msgid "Take it all back"
+msgstr "Tout récupérer"
 
 #: scripts/home_screen.gd
 msgid "Taken."
@@ -43463,6 +43535,14 @@ msgstr "Ce que garde la maison, à l'abri et sans poids."
 #: scripts/home_screen.gd
 msgid "Workbench"
 msgstr "Établi"
+
+#: scripts/home_screen.gd
+msgid "You carry"
+msgstr "Vous portez"
+
+#: scripts/home_screen.gd
+msgid "You would carry %d, and can carry %d."
+msgstr "Vous porteriez %d, et pouvez porter %d."
 
 #: scripts/home_screen.gd
 msgid "You: %s"
@@ -45389,8 +45469,8 @@ msgid "Not on the dock - press 1-6 to put it on that key."
 msgstr "Pas sur la barre - appuyez sur 1-6 pour la placer sur cette touche."
 
 #: scripts/skills_screen.gd
-msgid "On key %d - press 1-6 to move it."
-msgstr "Sur la touche %d - appuyez sur 1-6 pour la déplacer."
+msgid "On key %d: 1-6 moves it, %d takes it off."
+msgstr "Sur la touche %d : 1-6 la déplace, %d l'en retire."
 
 #: scripts/skills_screen.gd
 msgid "Only a skill you know can go on a key."
@@ -46105,6 +46185,10 @@ msgid "For sale: this house. The deed costs %d gold."
 msgstr "À vendre : cette maison. Le titre de propriété coûte %d or."
 
 #: scripts/state/household.gd
+msgid "Fully restored, and well rested: +%d%% XP for your next %d fights."
+msgstr "Pleine forme, et un bon repos : +%d %% d'XP pour vos %d prochains combats."
+
+#: scripts/state/household.gd
 msgid "Somebody is knocking, in the hall. Somebody small."
 msgstr "On frappe, dans la grande salle. Quelqu'un de petit."
 
@@ -46153,8 +46237,20 @@ msgid "You need a house to improve first."
 msgstr "Il vous faut d'abord une maison à aménager."
 
 #: scripts/state/household.gd
-msgid "You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights."
-msgstr "Vous dormez dans votre lit jusqu'à l'aube. Pleine forme, et un bon repos : +%d %% d'XP pour vos %d prochains combats."
+msgid "You sleep in your own bed till dawn."
+msgstr "Vous dormez dans votre lit jusqu'à l'aube."
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till evening."
+msgstr "Vous dormez dans votre lit jusqu'au soir."
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till nightfall."
+msgstr "Vous dormez dans votre lit jusqu'à la nuit tombée."
+
+#: scripts/state/household.gd
+msgid "You sleep in your own bed till noon."
+msgstr "Vous dormez dans votre lit jusqu'à midi."
 
 #: scripts/state/household.gd
 msgid "Your joiner's bench. Every tool on its hook, every job for tomorrow."
@@ -46611,10 +46707,6 @@ msgstr "Ceux que vous appelez"
 #: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
 msgstr "%s : vos PV ne suffisent pas à en payer le prix."
-
-#: scripts/state/skills.gd
-msgid "You carry"
-msgstr "Vous portez"
 
 #: scripts/state/skills.gd
 msgid "You rise with"
@@ -47361,8 +47453,32 @@ msgid "Sleep"
 msgstr "Dormir"
 
 #: scripts/world_things.gd
+msgid "Sleep till evening"
+msgstr "Dormir jusqu'au soir"
+
+#: scripts/world_things.gd
+msgid "Sleep till morning"
+msgstr "Dormir jusqu'au matin"
+
+#: scripts/world_things.gd
+msgid "Sleep till nightfall"
+msgstr "Dormir jusqu'à la nuit"
+
+#: scripts/world_things.gd
+msgid "Sleep till noon"
+msgstr "Dormir jusqu'à midi"
+
+#: scripts/world_things.gd
 msgid "The deed costs %d gold. Press {key:interact} again to sign it."
 msgstr "Le titre de propriété coûte %d or. Appuyez à nouveau sur {key:interact} pour le signer."
+
+#: scripts/world_things.gd
+msgid "When would you like to wake?"
+msgstr "Quand voulez-vous vous réveiller ?"
+
+#: scripts/world_things.gd
+msgid "Your bed"
+msgstr "Votre lit"
 
 #: tools/i18n.py
 msgid "%dg"

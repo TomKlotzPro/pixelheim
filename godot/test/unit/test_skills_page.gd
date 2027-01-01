@@ -233,6 +233,26 @@ func test_the_foot_holds_whatever_it_says() -> void:
 			page.free()
 
 
+## The key a skill is on, pressed again, takes it off the dock; a finger's "Set
+## key" goes round the six and off.
+func test_a_skill_comes_off_its_key() -> void:
+	var page := _page("mage", 5)
+	var born := Skills.dock_keys(GameState.hero)[0]
+	page._choose(page.cells.find_key(page.cells.values().filter(func(cell: Dictionary) -> bool: return cell["entry"]["id"] == born)[0]))
+	page._bind(3)
+	assert_eq(page._key_of(born), 4)
+	page._bind(3)
+	assert_eq(page._key_of(born), 0, "off it")
+	assert_string_contains(page.status.text, "comes off key 4.")
+	assert_eq(HeroState.from_dict(GameState.hero.to_dict()).skill_dock, GameState.hero.skill_dock, "and stays off, loaded")
+	assert_true(Skills.docked(GameState.hero).all(func(skill: Dictionary) -> bool: return skill.is_empty()), "nothing takes its place")
+	var went: Array[int] = []
+	for _turn in Skills.DOCK_SIZE + 1:
+		page._bind_next()
+		went.append(page._key_of(born))
+	assert_eq(went, [1, 2, 3, 4, 5, 6, 0] as Array[int])
+
+
 ## No one undoes a path: E on a lit one asks, and only the next E walks it;
 ## another place looked at, it asks afresh.
 func test_a_path_is_asked_about_before_it_is_walked() -> void:
