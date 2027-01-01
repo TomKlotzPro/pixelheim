@@ -81,3 +81,12 @@ func pose(lean: float, up: float, seconds: float) -> void:
 	if _pet != null:
 		_pet.rotation = 0.0
 		_pet.offset = Vector2(-turn, shivers)
+
+
+## Thrown over, `by` 0..1 of the way: once round and on, to lie with its runners
+## in the air. By eighths of a turn, or its pixels smear.
+func tumble(by: float) -> void:
+	var turned := roundf(by * 12.0) * TAU / 8.0
+	_seat.rotation = turned
+	var middle := Vector2(0, -14)
+	_seat.position = middle - middle.rotated(turned) - Vector2(0, 30.0 * absf(sin(by * PI * 2.0)) * (1.0 - by))

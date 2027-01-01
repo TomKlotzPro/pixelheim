@@ -31,8 +31,22 @@ const RUN_FPS := 12.0
 ## Leaning how far it is heard, and how often at the most.
 const CARVES := 0.55
 const CARVES_S := 0.26
-const BAR := Vector2(26, 3)
-const BAR_S := 2.2
+## Rimefang over them: its shadow on the sledge, and how often it breathes
+## down their necks.
+const LOOMING := Vector2(132, 72)
+const PANTS_S := 0.42
+## It has them: its leap, the tumble, and it standing there; then its line, over
+## the snow that covers the picture. And what is said, by how often.
+const POUNCE_S := 0.45
+const TUMBLE_S := 0.95
+const STANDS_S := 0.7
+const LINE_S := 2.4
+const LINES: Array[String] = [
+	"He sits on the sledge. You were using it.",
+	"Snow down your neck. He looks sorry. Crystals trip him, you recall.",
+	"He waits while you turn it the right way up, then counts to three.",
+	"He is getting tired. He would like you to know it was a draw.",
+]
 ## How long the first run says its keys.
 const KEYS_S := 7.0
 
@@ -58,7 +72,8 @@ var _pool: Array[Sprite2D] = []
 var _was := Vector2.ZERO
 var _beast_was := Vector2.ZERO
 var _camera := Vector2.INF
-var _bar_left := 0.0
+var _loom: Sprite2D
+var _panted := 0.0
 var _carved := 0.0
 static var _frames := {}
 
@@ -124,12 +139,12 @@ func _plan() -> void:
 func set_off(in_world: World, company: String) -> void:
 	world = in_world
 	run = SledgeRun.new(view.data, company)
-	run.life = maxf(0.5, float(GameState.hero.hp) / float(GameState.hero.stats["maxHp"]))
 	var hero := world.player
 	if hero.position.distance_to(run.at) > 40.0:
 		run.at = hero.position
 		run.speed = SledgeRun.CRUISE
-		run.beast = run.at - Vector2(0, SledgeRun.BEHIND)
+		run.stride = run.speed
+		run.beast = run.at - Vector2(0, run.gap)
 		run._acted = int(run.at.y / SledgeRun.CELL)
 		while run.gate + 1 < run.gates.size() and run.at.y > run.gates[run.gate + 1] * SledgeRun.CELL:
 			run.gate += 1
@@ -157,15 +172,19 @@ func set_off(in_world: World, company: String) -> void:
 ## What steers it, on a plate, while the first stretch goes by: the HUD that
 ## gives hints is down.
 func _say_keys() -> void:
+	_tell(UiStyle.plated_footer("{key:move_left}/{key:move_right}  steer      {key:move_down}  go faster      {key:move_up}  hold back", Vector2.ZERO), 640.0, KEYS_S)
+
+
+## `plate` in the middle of the picture at `y` for `seconds`.
+func _tell(plate: Control, y: float, seconds: float) -> void:
 	var over := CanvasLayer.new()
-	over.layer = 3
+	over.layer = 4
 	add_child(over)
-	var keys := UiStyle.plated_footer("{key:move_left}/{key:move_right}  steer      {key:move_down}  go faster      {key:move_up}  hold back", Vector2(1256, 34))
-	keys.resized.connect(func() -> void: keys.position = Vector2(roundf(640.0 - keys.size.x / 2.0), 640.0))
-	over.add_child(keys)
+	plate.resized.connect(func() -> void: plate.position = Vector2(roundf(640.0 - plate.size.x / 2.0), y))
+	over.add_child(plate)
 	var goes := over.create_tween()
-	goes.tween_interval(KEYS_S)
-	goes.tween_property(keys, "modulate:a", 0.0, 0.5)
+	goes.tween_interval(seconds)
+	goes.tween_property(plate, "modulate:a", 0.0, 0.5)
 	goes.tween_callback(over.queue_free)
 
 
@@ -175,6 +194,11 @@ func _wake_beast() -> void:
 	_beast.add_child(_beast_shade)
 	_beast.move_child(_beast_shade, 0)
 	view.actors.add_child(_beast)
+	_loom = shadow_of(LOOMING)
+	_loom.position = Vector2(0, -12)
+	_loom.z_index = 1
+	_loom.modulate.a = 0.0
+	_rider.add_child(_loom)
 
 
 ## A soft-edged nothing: the dark a thing in the air leaves on the snow.
@@ -215,7 +239,7 @@ static func frame_of(piece: String, frame: int, lit := false) -> Texture2D:
 # --- Going down ---------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
-	if not going or driven or run.done:
+	if not going or driven:
 		return
 	var way := world.player.heading()
 	tick(delta, way.x, way.y)
@@ -231,11 +255,22 @@ func tick(delta: float, steer: float, push: float) -> void:
 		return
 	if run.with == "chase":
 		SledgeWay.hunted(world)
+		_breathes(delta)
 	# The runners biting as it carves.
 	_carved += delta
 	if absf(run.lean) > CARVES and run.height() == 0.0 and _carved > CARVES_S:
 		_carved = 0.0
 		Sound.play("step_ice" if run.ground(run.at) in ["ice", "glaze"] else "step_snow")
+
+
+## It is at their backs: its breath comes past them, the oftener the nearer.
+func _breathes(delta: float) -> void:
+	_panted += delta * (0.6 + run.near())
+	if run.near() <= 0.0 or _panted < PANTS_S:
+		return
+	_panted = 0.0
+	_snow.puff(run.beast + Vector2(0, -14), run.at + Vector2(0, -14), run.speed)
+	Sound.play("step_snow", false, 0.6, -4.0 + 6.0 * run.near())
 
 
 func _process(delta: float) -> void:
@@ -259,7 +294,8 @@ func _frame(share: float, delta: float) -> void:
 	_strips()
 	_stand(seen)
 	_snow.frame(seen, share, run)
-	_show_life(at, delta)
+	if _loom != null:
+		_loom.modulate.a = run.near()
 
 
 func _frame_beast(at: Vector2) -> void:
@@ -273,7 +309,7 @@ func _frame_beast(at: Vector2) -> void:
 			piece = "leap"
 			frame = 0 if flown < 0.0 else (1 if flown < 0.55 else 2)
 			up = LEAPS * 4.0 * clampf(flown, 0.0, 1.0) * (1.0 - clampf(flown, 0.0, 1.0))
-		"landed":
+		"landed", "skids":
 			piece = "leap"
 			frame = 3
 		"breath":
@@ -362,19 +398,11 @@ func _dress(i: int) -> void:
 		sprite.offset = -WorldArt.foot(one[1], one[2])
 
 
-## The hero's life over them for a moment, each time it changes: nothing else
-## of the HUD is up.
-func _show_life(at: Vector2, delta: float) -> void:
-	_bar_left = maxf(0.0, _bar_left - delta)
-	_snow.life = [at + Vector2(0, -44.0 - run.height()), run.life] if _bar_left > 0.0 else []
-
-
 # --- What it meets ------------------------------------------------------------
 
 func _met(what: String, where: Vector2, how: String) -> void:
 	match what:
 		"knock":
-			_hurt()
 			_snow.burst(where, 22, 90.0)
 			if not driven:
 				var hits := "bigbeast_attack" if how == "rimefang" else "hit_blunt"
@@ -387,6 +415,8 @@ func _met(what: String, where: Vector2, how: String) -> void:
 				if MapView.center(_stands[i][3]) == where:
 					_dress(i)
 			_snow.shards(where, 14)
+			if run.with == "chase":
+				_snow.shards(run.beast, 20)
 			if not driven:
 				Sound.play("impact_ice")
 				world.camera_rig.shake(2.5, 0.15)
@@ -416,17 +446,28 @@ func _met(what: String, where: Vector2, how: String) -> void:
 		"crack":
 			if not driven:
 				Sound.play("ruin_falls")
-		"lost":
-			_up_again()
+		"caught":
+			_caught()
 		"down":
 			if not driven:
-				SledgeWay.arrives(world, run)
+				_arrives()
 
 
-func _hurt() -> void:
-	_bar_left = BAR_S
-	GameState.hero.hp = maxi(1, roundi(run.life * float(GameState.hero.stats["maxHp"])))
-	GameState.hp_changed.emit(GameState.hero.hp, int(GameState.hero.stats["maxHp"]))
+## The foot of the slope: in a run for the pleasure of it, how long it took and
+## who was first, while the sledge runs out.
+func _arrives() -> void:
+	if run.with != "chase":
+		var time := SledgeWay.watch(run.seconds)
+		var words := time
+		if run.with == "race":
+			words = (Text.t("%s. You were first!") if run.won else Text.t("%s. Rimefang was first!")) % time
+		var plate := PanelContainer.new()
+		plate.add_theme_stylebox_override("panel", UiStyle.plate(18))
+		plate.add_child(UiStyle.strong(words, 24, UiStyle.INK))
+		_tell(plate, 150.0, SledgeWay.TOLD_S)
+		Sound.play("quest_done" if run.won else "stood_down")
+		await get_tree().create_timer(SledgeWay.TOLD_S, false).timeout
+	SledgeWay.arrives(world, run)
 
 
 ## The two lamps of a gate lit as Liane's goes by.
@@ -439,33 +480,76 @@ func _light_gate(i: int) -> void:
 		Sound.play("lamp_lit")
 
 
-## Out of life: the snow comes over the picture, and it clears on the last
-## gate passed.
-func _up_again() -> void:
+## It has the sledge: over it goes, they and the lantern in the snow, and it
+## stands there. Then the snow over the picture and a line, and it clears on
+## the last gate passed.
+func _caught() -> void:
 	if driven:
 		run.again()
 		return
 	going = false
-	var over := CanvasLayer.new()
-	over.layer = 3
-	add_child(over)
-	var white := ColorRect.new()
-	white.color = Color(0.9, 0.94, 0.97, 0.0)
-	white.set_anchors_preset(Control.PRESET_FULL_RECT)
-	over.add_child(white)
-	var fade := white.create_tween()
-	fade.tween_property(white, "color:a", 1.0, 0.45)
-	fade.tween_interval(0.2)
-	fade.tween_callback(func() -> void:
-		run.again()
-		_hurt()
-		_was = run.at
-		_beast_was = run.beast
-		_camera = Vector2.INF
-		going = true)
-	fade.tween_property(white, "color:a", 0.0, 0.6)
-	fade.tween_callback(over.queue_free)
+	_loom.modulate.a = 0.0
+	run.does = "run"
+	var beast_from := run.beast
+	var sledge_from := run.at
+	var side := 1.0 if run.at.x < view.data.size.x * SledgeRun.CELL / 2.0 else -1.0
+	var goes := create_tween()
+	goes.tween_method(func(by: float) -> void:
+		run.beast = beast_from.lerp(sledge_from + Vector2(0, -6), by)
+		run.at = sledge_from + Vector2(0, 30.0 * by)
+		_beast.pose("leap", 1 if by < 0.5 else 2)
+		_beast.turn(_beast.turned(), 26.0 * 4.0 * by * (1.0 - by))
+		_tumbles(0.0), 0.0, 1.0, POUNCE_S)
+	goes.tween_callback(func() -> void:
+		Sound.play("bigbeast_attack")
+		Sound.play("hit_blunt")
+		world.camera_rig.shake(5.0, 0.3)
+		_snow.burst(run.at, 40, 130.0)
+		_beast.turn(side < 0.0)
+		_beast.pose("leap", 3)
+		sledge_from = run.at)
+	goes.tween_method(func(by: float) -> void:
+		run.at.y = sledge_from.y + 46.0 * by
+		if not run.walled(run.at + Vector2(side, 0)):
+			run.at.x = sledge_from.x + side * 40.0 * by
+		_tumbles(by), 0.0, 1.0, TUMBLE_S).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	goes.tween_callback(func() -> void:
+		_snow.burst(run.at, 30, 80.0)
+		Sound.play("step_snow")
+		_beast.pose("look", 0))
+	goes.tween_method(func(_by: float) -> void: _tumbles(1.0), 0.0, 1.0, STANDS_S)
+	await goes.finished
+	var veil := SledgeWay.veiled(world, false)
+	var plate := PanelContainer.new()
+	plate.add_theme_stylebox_override("panel", UiStyle.plate(18))
+	plate.add_child(UiStyle.label(Text.t(LINES[mini(run.falls, LINES.size()) - 1]), UiStyle.reading(16), UiStyle.INK))
+	_tell(plate, 340.0, LINE_S)
+	await get_tree().create_timer(LINE_S, false).timeout
+	run.again()
+	_was = run.at
+	_beast_was = run.beast
+	_camera = Vector2.INF
+	_rider.tumble(0.0)
+	going = true
+	SledgeWay.lift(veil)
+
+
+## A frame of it, the sledge `by` of the way over.
+func _tumbles(by: float) -> void:
+	var delta := get_process_delta_time()
+	SledgeWay.hunted(world)
+	_rider.position = run.at.round()
+	_rider.tumble(by)
+	_beast.position = run.beast.round()
+	_snow.drift(delta)
+	if by > 0.0 and by < 1.0:
+		_snow.burst(run.at, 2, 70.0)
+	_aim(run.at, delta)
+	var seen := world.camera_rig.view_rect()
+	_ground.position = seen.position.floor() - Vector2(8, 8)
+	_stand(seen)
+	_snow.frame(seen, 1.0, run)
 
 
 func describe() -> String:
-	return "%d/%d gate %d knocks %d falls %d life %d%% %s %.1fs%s" % [int(run.at.y), run.ends, run.gate + 1, run.knocks, run.falls, roundi(run.life * 100.0), run.with if run.with != "" else "alone", run.seconds, " down" if run.done else ""] if run != null else "waiting"
+	return "%d/%d gate %d knocks %d falls %d near %d %s %.1fs%s" % [int(run.at.y), run.ends, run.gate + 1, run.knocks, run.falls, roundi(run.gap), run.with if run.with != "" else "alone", run.seconds, " down" if run.done else ""] if run != null else "waiting"

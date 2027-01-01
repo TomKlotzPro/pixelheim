@@ -8,8 +8,8 @@ extends RefCounted
 ## Something has happened at `where` (SledgeSlope shows it and it is heard):
 ## "knock" (`how` tells of what), "scrape", "broke", "jump", "land", "gate",
 ## "mark" and "strike" (Rimefang's leap told and landed), "breathes" and
-## "frozen" (its breath told, and the snow turned), "lost" (out of life),
-## "crack" (the river going) and "down" (the slope's end).
+## "frozen" (its breath told, and the snow turned), "caught" (it has the
+## sledge), "crack" (the river going) and "down" (the slope's end).
 signal met(what: String, where: Vector2, how: String)
 
 const MAP := "glass_slope"
@@ -33,22 +33,39 @@ const GROUNDS := {
 const STANDS := {"rock": 11.0, "pine": 10.0, "ice_column": 12.0}
 ## Half the sledge, against a wall.
 const HALF := 8.0
-## A knock: the life it costs (a share of all of it), and how long before the
-## next can. And the speed it leaves.
-const KNOCKS := {"rock": 0.13, "pine": 0.1, "wall": 0.07, "crevasse": 0.15, "rimefang": 0.17, "river": 0.1}
+## A knock costs speed, and so ground to what gallops behind: how long before
+## the next can, and the share of the speed it leaves.
 const GRACE := 1.3
 const LEFT := 0.42
 ## A jump: this long over one row of crevasse, and so much more for each.
 const JUMP := 0.62
 const JUMP_ROW := 0.13
 const HIGH := 26.0
-## Back at a gate with at least so much life, every knock from then on costing
-## this share of what it did: whoever falls twice gets down the third time.
-const AGAIN := 0.65
-const SPARES := 0.7
-## Rimefang: how far behind it keeps, how long its leap is told, how wide it
-## lands; how long its breath is told, and the strip it leaves.
-const BEHIND := 92.0
+## Rimefang: how far behind it starts, and keeps to at the most; how near it has
+## the sledge; from how near it is over it (`near`).
+const BEHIND := 118.0
+const STARTS := 150.0
+const CATCHES := 20.0
+const LOOMS := 76.0
+## How fast it gallops, a little under what the sledge does left alone: who
+## brakes, hits or dawdles is gained on. A sledge that goes faster it follows
+## at this share of its speed, slow to find it and slow to lose it, so a knock
+## taken at full speed costs the most. And each time it has caught them it is
+## this much slower, four times at the most.
+const GALLOPS := 158.0
+const KEEPS_UP := 0.95
+const FINDS := 0.45
+const TIRES := 6.0
+## Ground won by its leap landing on them, lost by one that lands on snow.
+const POUNCES := 30.0
+const SPRAWLS := 26.0
+## A crystal broken through: the speed it gives the sledge, the ground the
+## beast loses on its shards, and how long it slides on them.
+const SPURS := 248.0
+const SKIDS := 34.0
+const SKIDS_S := 0.75
+## How long its leap is told, how wide it lands; how long its breath is told,
+## and the strip it leaves.
 const TOLD := 1.15
 const LANDS := Vector2(30.0, 19.0)
 const BREATH := Rect2(-27.0, 96.0, 54.0, 270.0)
@@ -71,12 +88,13 @@ var lean := 0.0
 ## Seconds left in the air, of how many.
 var air := 0.0
 var airs := 0.0
-## 0..1; and what it was at the last gate.
-var life := 1.0
 var knocks := 0
+## How often it has caught them.
 var falls := 0
 var seconds := 0.0
 var done := false
+## Down before the beast, or level with it, in a race.
+var won := true
 var gate := -1
 ## The rows of the three gates, and the slope's end.
 var gates: Array[int] = []
@@ -85,6 +103,10 @@ var ends := 0
 ## not there ("").
 var with := "chase"
 var beast := Vector2.ZERO
+## How far behind it is, in pixels.
+var gap := STARTS
+## How fast it gallops now: it sets off as the sledge does.
+var stride := 40.0
 var does := "run"
 ## How far into what it does, in seconds.
 var into := 0.0
@@ -105,7 +127,7 @@ func _init(map: MapData, company := "chase") -> void:
 	data = map
 	with = company
 	at = MapView.center(map.spawn)
-	beast = at - Vector2(0, BEHIND * 1.6)
+	beast = at - Vector2(0, gap)
 	for y in map.size.y:
 		for x in map.size.x:
 			var tile: String = map.grid[Vector2i(x, y)]
@@ -131,6 +153,7 @@ func ground(where: Vector2) -> String:
 ## the same way at any number of ticks.
 func step(delta: float, steer: float, push: float) -> void:
 	if done:
+		_runs_out(delta)
 		return
 	seconds += delta
 	_grace = maxf(0.0, _grace - delta)
@@ -235,8 +258,9 @@ func _meet() -> void:
 				continue
 			if tile == "ice_column":
 				gone[cell] = true
-				speed *= 0.8
+				speed = maxf(speed, SPURS)
 				met.emit("broke", MapView.center(cell), "")
+				_skids()
 			elif _grace <= 0.0:
 				knock(tile, MapView.center(cell))
 				drift = (90.0 if off.x >= 0.0 else -90.0)
@@ -247,18 +271,13 @@ func knock(how: String, where: Vector2) -> void:
 		return
 	_grace = GRACE
 	knocks += 1
-	life = maxf(0.0, life - float(KNOCKS[how]) * pow(SPARES, falls))
 	speed *= LEFT
 	met.emit("knock", where, how)
-	if life <= 0.0:
-		falls += 1
-		met.emit("lost", at, how)
 
 
 ## Up again at the last gate passed (or the top), the snow as it was.
 func again() -> void:
 	at = MapView.center(data.spawn) if gate < 0 else MapView.center(Vector2i(_gate_x(gates[gate]), gates[gate] + 1))
-	life = maxf(life, AGAIN)
 	speed = 60.0
 	drift = 0.0
 	air = 0.0
@@ -268,7 +287,9 @@ func again() -> void:
 	broken = INF
 	does = "run"
 	into = 0.0
-	beast = at - Vector2(0, BEHIND * 2.2)
+	gap = STARTS
+	stride = speed
+	beast = at - Vector2(0, gap)
 	_acted = int(at.y / CELL)
 
 
@@ -284,7 +305,19 @@ func _pass() -> void:
 		met.emit("gate", Vector2(at.x, gates[gate] * CELL), str(gate))
 	if at.y >= ends:
 		done = true
+		won = beast.y <= at.y
 		met.emit("down", at, "")
+
+
+## The slope's end passed: the sledge and the beast slow on the flat.
+func _runs_out(delta: float) -> void:
+	var left := exp(-2.4 * delta)
+	speed *= left
+	drift *= left
+	lean *= left
+	at.y += speed * delta
+	beast.y += speed * delta
+	air = maxf(0.0, air - delta)
 
 
 # --- What comes behind --------------------------------------------------------
@@ -298,7 +331,13 @@ func _chase(delta: float) -> void:
 		if row > _acted and at.y >= row * CELL and does in ["run", "beside", "away"]:
 			_acted = row
 			_begin(ACTS[row])
-	var keeps := Vector2(at.x + 26.0 * sin(seconds * 0.9), at.y - BEHIND - 16.0 * sin(seconds * 0.6))
+	_gains(delta)
+	if gap <= CATCHES and air <= 0.0:
+		falls += 1
+		met.emit("caught", at, "")
+		return
+	var sways := 1.0 - near()
+	var keeps := Vector2(at.x + 26.0 * sin(seconds * 0.9) * sways, at.y - gap - 10.0 * sin(seconds * 0.6) * sways)
 	# It gallops as fast as the sledge goes, and closes from there.
 	if not (does == "leap" and into >= TOLD * 0.42) and does != "landed":
 		beast.y += speed * delta
@@ -315,13 +354,16 @@ func _chase(delta: float) -> void:
 				into = 0.0
 				if air <= 0.0 and ((at - mark) / LANDS).length() < 1.0:
 					knock("rimefang", mark)
+					gap -= POUNCES
+				else:
+					gap = minf(gap + SPRAWLS, BEHIND)
 				met.emit("strike", mark, "")
 				mark = Vector2.INF
 		"landed":
 			if into > 0.55:
 				does = "run"
 		"breath":
-			beast = beast.lerp(Vector2(strip.get_center().x, at.y - BEHIND + 22.0), 1.0 - exp(-4.0 * delta))
+			beast = beast.lerp(Vector2(strip.get_center().x, at.y - gap), 1.0 - exp(-4.0 * delta))
 			if into > TOLD:
 				strips.append(strip)
 				if strips.size() > 4:
@@ -333,11 +375,41 @@ func _chase(delta: float) -> void:
 			beast = beast.lerp(at + Vector2(74.0 * side, -20.0 + 14.0 * sin(into * 1.7)), 1.0 - exp(-2.2 * delta))
 			if into > 4.5:
 				does = "run"
+		"skids":
+			beast = beast.lerp(keeps - Vector2(0, 16), 1.0 - exp(-5.0 * delta))
+			if into > SKIDS_S:
+				does = "run"
 		"away":
 			beast = beast.lerp(keeps - Vector2(0, 150), 1.0 - exp(-1.2 * delta))
 		_:
 			beast = beast.lerp(keeps, 1.0 - exp(-2.6 * delta))
 	beast.x = _held(beast)
+
+
+## The ground it wins or loses, by how fast the sledge goes. Fallen back, it
+## gains none.
+func _gains(delta: float) -> void:
+	stride = lerpf(stride, maxf(GALLOPS, speed * KEEPS_UP), 1.0 - exp(-FINDS * delta))
+	# Deep snow holds its legs as it does the runners.
+	var pace := (stride - TIRES * mini(falls, 4)) * (float(GROUNDS["powder"]["pace"]) if ground(at) == "powder" else 1.0)
+	gap = minf(gap + (speed - pace) * delta, maxf(gap, BEHIND))
+	if does == "away":
+		gap = maxf(gap, BEHIND)
+
+
+## How much it is over them, 0..1: its shadow, its breath.
+func near() -> float:
+	return clampf((LOOMS - gap) / (LOOMS - CATCHES), 0.0, 1.0) if with == "chase" else 0.0
+
+
+## The shards of what the sledge broke, under its paws.
+func _skids() -> void:
+	if with != "chase":
+		return
+	gap = minf(gap + SKIDS, maxf(gap, BEHIND))
+	if does in ["run", "beside"]:
+		does = "skids"
+		into = 0.0
 
 
 func _begin(what: String) -> void:

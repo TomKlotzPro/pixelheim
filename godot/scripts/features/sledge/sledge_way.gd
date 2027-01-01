@@ -8,6 +8,8 @@ const WHO := "rimefang"
 const HALL := "icecave_glass"
 const FOOT := "frostgate"
 const WHITE := Color(0.9, 0.94, 0.97)
+## How long the time and the winner stand at the foot of the slope.
+const TOLD_S := 2.8
 ## Under how many seconds each of Gunnar's medals is won, what he says, and
 ## what goes with the best, for the hero's shelf.
 const PRIZE := "gunnars_tooth"
@@ -130,6 +132,8 @@ static func told(world: World, run: SledgeRun) -> void:
 	if before > 0.0:
 		lines = [Text.t("%s! That's your best yet. My hat came off, and I was only watching.") % watch(seconds) if better
 			else Text.t("%s. You've done it in %s. I wrote it down. Sorry.") % [watch(seconds), watch(before)]]
+	if run.with == "race":
+		lines.append(Text.t("You had him by a whisker. His. He has plenty.") if run.won else Text.t("He was down first. He is trying not to look pleased."))
 	if run.knocks == 0:
 		lines.append(Text.t("And you never touched a rock. The rocks are a bit hurt."))
 	var won := medal(seconds)

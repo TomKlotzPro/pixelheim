@@ -3,7 +3,7 @@ extends Node2D
 ## areas: dungeon travel +icecave*
 ## What flies and what is left behind on the glass mountain: the runners'
 ## tracks, the snow they throw, shards of ice, the wind at full speed, and
-## the hero's life for a moment after a knock. One node, a list of numbers.
+## what Rimefang breathes on whoever it is near. One node, a list of numbers.
 
 const MOST := 220
 const TRACK := 150
@@ -17,8 +17,6 @@ const GROOVE := Color(0.51, 0.588, 0.769, 0.75)
 const WIND_FROM := 178.0
 const WIND := 16
 
-## [where, 0..1] the life over the hero, or nothing.
-var life := []
 var _at := PackedVector2Array()
 var _way := PackedVector2Array()
 var _left := PackedFloat32Array()
@@ -39,7 +37,8 @@ func _ready() -> void:
 	add_child(_over)
 
 
-func tick(delta: float, run: SledgeRun) -> void:
+## What flies, on by `delta`.
+func drift(delta: float) -> void:
 	for i in range(_at.size() - 1, -1, -1):
 		_left[i] -= delta
 		if _left[i] <= 0.0:
@@ -57,6 +56,10 @@ func tick(delta: float, run: SledgeRun) -> void:
 			continue
 		_way[i] = _way[i] * exp(-3.2 * delta) + Vector2(0, 26.0 * delta)
 		_at[i] += _way[i] * delta
+
+
+func tick(delta: float, run: SledgeRun) -> void:
+	drift(delta)
 	if run.air > 0.0:
 		_last = Vector2.INF
 		return
@@ -86,6 +89,12 @@ func _throw(at: Vector2, way: Vector2, seconds: float, big: int, inks: Array[Col
 	_left.append(seconds)
 	_big.append(big)
 	_ink.append(inks[_dice.randi() % inks.size()])
+
+
+## A breath from `at` over `onto`, which goes at `speed`.
+func puff(at: Vector2, onto: Vector2, speed: float) -> void:
+	for n in 12:
+		_throw(at + Vector2(_dice.randf_range(-9, 9), _dice.randf_range(-5, 5)), (onto - at) * 2.6 + Vector2(_dice.randf_range(-34, 34), speed * 1.5 + _dice.randf_range(-20, 40)), _dice.randf_range(0.3, 0.6), 2 + int(_dice.randf() * 3.0), WHITE)
 
 
 func burst(at: Vector2, many: int, hard: float) -> void:
@@ -133,8 +142,3 @@ func _draw_over() -> void:
 			var x := _seen.position.x + _seen.size.x * (lane * 0.36 if n % 2 == 0 else 1.0 - lane * 0.36)
 			var y := _seen.end.y - fposmod(_run.seconds * (520.0 + n * 23.0) + n * 137.0, _seen.size.y + 80.0)
 			_over.draw_rect(Rect2(floorf(x), floorf(y), 1, 26 + 30 * hard), Color(0.96, 0.98, 1.0, 0.34 * hard))
-	if not life.is_empty():
-		var at: Vector2 = (life[0] as Vector2).floor() - Vector2(SledgeSlope.BAR.x / 2.0, 0)
-		_over.draw_rect(Rect2(at - Vector2.ONE, SledgeSlope.BAR + Vector2(2, 2)), Color(0.18, 0.13, 0.21))
-		_over.draw_rect(Rect2(at, SledgeSlope.BAR), Color(0.35, 0.1, 0.25))
-		_over.draw_rect(Rect2(at, Vector2(roundf(SledgeSlope.BAR.x * float(life[1])), SledgeSlope.BAR.y)), Color(0.84, 0.23, 0.28))

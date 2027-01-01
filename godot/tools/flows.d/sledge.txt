@@ -8,8 +8,11 @@ sledge-taken | --map icecave_glass --level 13 --at 26,16 --keys e --wait 6.5 --l
 sledge-reached | --map icecave_glass --level 13 --at 18,15 --sledge taken --keys wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e --wait 4 | map=glass_slope sledge=.* chase .* | dungeon story
 # Out through the glass gate, and down, Rimefang behind.
 sledge-off | --map icecave_glass --level 13 --at 26,16 --sledge off --wait 2 | map=glass_slope sledge=\d+/\d+ gate 0 .* chase .* | dungeon story
-# Nobody steering, it runs into things, and goes on.
-sledge-knock | --map glass_slope --level 13 --wait 14 | map=glass_slope sledge=\d+/\d+ gate \d knocks [1-9]\d* falls \d+ .* | dungeon travel
+# Nobody steering, it runs into things, is caught up, and goes on from the last
+# gate, the hero as whole as they were.
+sledge-caught | --map glass_slope --level 13 --wait 22 | map=glass_slope hp=188 sledge=\d+/\d+ gate \d knocks [1-9]\d* falls [1-9] .* | dungeon travel
+# Braked all the way, it is over them.
+sledge-held | --map glass_slope --level 13 --sledge 44 --sledge-with held | sledge=\d+/\d+ gate 0 knocks 0 falls 0 near [2-7]\d chase .* | dungeon travel
 # Past the second gate for who knows the slope; and all the way to the lake.
 sledge-gate | --map glass_slope --level 13 --sledge 320 | sledge=\d+/\d+ gate 2 knocks \d falls 0 .* | dungeon travel
 sledge-end | --map glass_slope --level 13 --sledge end | sledge=\d+/\d+ gate 3 knocks \d falls 0 .* down | dungeon travel
