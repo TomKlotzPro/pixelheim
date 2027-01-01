@@ -25533,10 +25533,6 @@ msgid "There's a right side of a wall in summer, and it moves. People think I'm 
 msgstr "En été, un mur a un bon côté, et il change de place. Les gens croient que je ne fais rien."
 
 #: assets/data/npcs.json
-msgid "There's a small boat at the end of the jetty, with your post's seal on the sail. Return to Sender, she's called. She always has."
-msgstr "Il y a un petit bateau au bout du ponton, avec le sceau de votre poste sur la voile. Il s'appelle Retour à l'envoyeur. Il est toujours revenu."
-
-#: assets/data/npcs.json
 msgid "There's a table coming, I told them. They've washed their hands. They've held them up ever since."
 msgstr "Je leur ai dit qu'une table arrivait. Ils se sont lavé les mains. Depuis, ils les tiennent en l'air."
 
@@ -34904,6 +34900,454 @@ msgstr "Vous l'avez trempé. Du pain ! Je veux bien la recette du feu."
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr "Vous. (Son menton tombe sur sa poitrine et y reste. Dans votre dos, Odette dit que c'est un oui.)"
 
+#: assets/data/tale_boat.json
+msgid "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her."
+msgstr "« Divers : néant. » Je n'arrête pas de la regarder. … Une si belle ligne. Il me manque."
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers."
+msgstr "%d bonjours. C'est une journée calme, pour moi. Et vous vous baissez. Vous devez avoir des frères."
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. Was that your head, before? It had a nice sound."
+msgstr "%d bonjours. C'est une journée calme, pour moi. C'était votre tête, tout à l'heure ? Elle sonnait bien."
+
+#: assets/data/tale_boat.json
+msgid "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare."
+msgstr "%d coups de perche, trois tours. Personne n'a fait mieux. Personne ne l'a fait. Tenez, un sou. C'est le prix du passage."
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. That's your best. I had to count with both hands. Here. A penny, for the fare."
+msgstr "%d coups de perche. C'est votre record. J'ai dû compter à deux mains. Tenez. Un sou, pour le passage."
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. You've done it in %d. She was looking at the view. So was I."
+msgstr "%d coups de perche. Vous l'avez fait en %d. Il regardait la vue. Moi aussi."
+
+#: assets/data/tale_boat.json
+msgid "(He has been looking at it since four.) ...It's a lot of river."
+msgstr "(Il la regarde depuis quatre heures.) … Ça fait beaucoup de rivière."
+
+#: assets/data/tale_boat.json
+msgid "(He nods. So does the fish.)"
+msgstr "(Il hoche la tête. Le poisson aussi.)"
+
+#: assets/data/tale_boat.json
+msgid "(He'll miss it. All right.)"
+msgstr "(Ça va lui manquer. Bon.)"
+
+#: assets/data/tale_boat.json
+msgid "(She salutes. Silently.)"
+msgstr "(Un salut militaire. Muet.)"
+
+#: assets/data/tale_boat.json
+msgid "(She writes it down instead.)"
+msgstr "(Elle le note, à la place.)"
+
+#: assets/data/tale_boat.json
+msgid "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold."
+msgstr "(Il est revenu. J'ai levé les yeux, il était revenu.) … Avec vous dedans. Ça, c'est nouveau. Ça compte comme vendu."
+
+#: assets/data/tale_boat.json
+msgid "(You were never here.)"
+msgstr "(Je ne vous ai jamais vu ici.)"
+
+#: assets/data/tale_boat.json
+msgid "A SAIL? For her? ...Sorry. (Quietly.) A sail. I've a good one. It has a hole. Something went through it. We don't say who."
+msgstr "Une VOILE ? Pour lui ? … Pardon. (Tout bas.) Une voile. J'en ai une bonne. Elle a un trou. Quelque chose est passé au travers. On ne dit pas qui."
+
+#: assets/data/tale_boat.json
+msgid "A ferryman. On the sea. I've left him a line in the ledger. A short one, in pencil."
+msgstr "Un passeur. En mer. Je lui ai laissé une ligne dans le registre. Une petite, au crayon."
+
+#: assets/data/tale_boat.json
+msgid "And home. I'll count. In strokes, mind. It's all I know how to count in."
+msgstr "Et retour. Je compte. En coups de perche, hein. Je ne sais compter que comme ça."
+
+#: assets/data/tale_boat.json
+msgid "Another day"
+msgstr "Un autre jour"
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail"
+msgstr "Demandez une voile à Ola"
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail. If you can't find her, stand still and listen."
+msgstr "Demandez une voile à Ola. Si vous ne la trouvez pas, arrêtez-vous et écoutez."
+
+#: assets/data/tale_boat.json
+msgid "Ask Old Pike, in the Mirefen, for a lesson"
+msgstr "Demandez une leçon au vieux Pike, dans le marais"
+
+#: assets/data/tale_boat.json
+msgid "Back already? I'd only just stopped holding on. ...Again, then. When you like."
+msgstr "Déjà ? Je venais juste d'arrêter de me tenir. … On recommence, alors. Quand vous voulez."
+
+#: assets/data/tale_boat.json
+msgid "Blue, off a Sunday shirt"
+msgstr "Du bleu, d'une chemise du dimanche"
+
+#: assets/data/tale_boat.json
+msgid "Brin will part with her for nothing, if she stays sold. Nobody has told her what that means."
+msgstr "Brin le laisse pour rien, s'il reste vendu. Personne ne lui a dit ce que ça voulait dire."
+
+#: assets/data/tale_boat.json
+msgid "Bring her home: to the jetty, and %s"
+msgstr "Ramenez-le : au ponton, puis %s"
+
+#: assets/data/tale_boat.json
+msgid "Bring her right round, a whole turn"
+msgstr "Faites-lui faire un tour complet"
+
+#: assets/data/tale_boat.json
+msgid "Dad's spare mast is under my bed. Well, my feet are on it. When you've a sail, come and find me."
+msgstr "Le mât de Papa est sous mon lit. Enfin, j'ai les pieds dessus. Quand vous aurez une voile, venez me voir."
+
+#: assets/data/tale_boat.json
+msgid "Dawn, I said. I'm practising. (He is looking at a puddle.) They say it's like this, with less edge."
+msgstr "À l'aube, j'ai dit. Je m'entraîne. (Il regarde une flaque.) Il paraît que c'est pareil, avec moins de bord."
+
+#: assets/data/tale_boat.json
+msgid "Dawn, then. I'll walk down. I'd offer to take the ferry, but it doesn't go."
+msgstr "À l'aube, alors. Je descendrai à pied. Je proposerais bien le bac, mais il n'y va pas."
+
+#: assets/data/tale_boat.json
+msgid "Direct hit! Again!"
+msgstr "En plein dans le mille ! Encore !"
+
+#: assets/data/tale_boat.json
+msgid "End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."
+msgstr "Au bout du ponton. C'est celui qui a l'air content de vous voir. Asseyez-vous, c'est tout. Ne promettez rien."
+
+#: assets/data/tale_boat.json
+msgid "Everybody said good morning! Every one. What a lovely town. ...Why is everyone sitting down?"
+msgstr "Tout le monde a dit bonjour ! Tout le monde. Quelle ville charmante. … Pourquoi sont-ils tous assis ?"
+
+#: assets/data/tale_boat.json
+msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
+msgstr "Pour rien, s'il reste vendu. Allez vous asseoir dedans. Voyez s'il veut de vous."
+
+#: assets/data/tale_boat.json
+msgid "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off."
+msgstr "Quarante ans que je croyais la traverser. (Il se retourne vers l'eau.) Je ne faisais que la raccompagner."
+
+#: assets/data/tale_boat.json
+msgid "Forty years a ferryman, by the bridge that took his trade. He has never seen the sea."
+msgstr "Quarante ans passeur, près du pont qui lui a pris son métier. Il n'a jamais vu la mer."
+
+#: assets/data/tale_boat.json
+msgid "GOOD MORNING!"
+msgstr "BONJOUR !"
+
+#: assets/data/tale_boat.json
+msgid "Good morning. 9:14."
+msgstr "Bonjour. 9 h 14."
+
+#: assets/data/tale_boat.json
+msgid "Good. Mind the gull. That's his side."
+msgstr "Bien. Attention à la mouette. C'est son côté."
+
+#: assets/data/tale_boat.json
+msgid "He'll be on Saltmere's jetty from five till eleven in the morning. He'll have been there since four."
+msgstr "Il sera sur le ponton de Saltmere de cinq à onze heures du matin. Il y sera depuis quatre heures."
+
+#: assets/data/tale_boat.json
+msgid "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea."
+msgstr "Il ne parle plus. Il ôte un chapeau qu'il ne porte pas. C'est pour la mer."
+
+#: assets/data/tale_boat.json
+msgid "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight."
+msgstr "Sa mère a retourné le bateau de son père pour y vivre. Il lui reste un mât. Il le porte en plein jour."
+
+#: assets/data/tale_boat.json
+msgid "Hob carried a ladder through here once. We had to redraw the town."
+msgstr "Hob a passé une échelle par ici, un jour. Il a fallu redessiner la ville."
+
+#: assets/data/tale_boat.json
+msgid "Hob's away. I'll carry it. I've moved bigger things than this, and nobody ever saw me do it."
+msgstr "Hob n'est pas là. Je le porte. J'ai déplacé plus gros, et personne ne m'a jamais vu faire."
+
+#: assets/data/tale_boat.json
+msgid "Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."
+msgstr "Hob descend le mât ? En pleine VILLE ? … Je rentre mon beau chapeau."
+
+#: assets/data/tale_boat.json
+msgid "Hold this end. I sew, you choose. What do we patch her with?"
+msgstr "Tenez ce bout. Je couds, vous choisissez. On la rapièce avec quoi ?"
+
+#: assets/data/tale_boat.json
+msgid "I can tell that patch from the point. I shout at it. It's good manners."
+msgstr "Je reconnais cette pièce depuis la pointe. Je crie dans sa direction. C'est la politesse."
+
+#: assets/data/tale_boat.json
+msgid "I come and sit by it. It does the same thing every evening. I've not seen it do it twice."
+msgstr "Je viens m'asseoir à côté. Elle fait la même chose tous les soirs. Je ne l'ai jamais vue la faire deux fois."
+
+#: assets/data/tale_boat.json
+msgid "I go down and sit by it, evenings. I had a passenger. They only wanted to sit too. I charged them half."
+msgstr "Je descends m'asseoir à côté, le soir. J'ai eu un passager. Il voulait juste s'asseoir aussi. Demi-tarif."
+
+#: assets/data/tale_boat.json
+msgid "I saw nothing."
+msgstr "Je n'ai rien vu."
+
+#: assets/data/tale_boat.json
+msgid "I'll sit a while too"
+msgstr "Je m'assois un peu aussi"
+
+#: assets/data/tale_boat.json
+msgid "I'll take her"
+msgstr "Je le prends"
+
+#: assets/data/tale_boat.json
+msgid "It IS a fine mast."
+msgstr "C'est VRAIMENT un beau mât."
+
+#: assets/data/tale_boat.json
+msgid "It saw one Sunday. It rained. There. That'll hold longer than he did."
+msgstr "Elle a vu un seul dimanche. Il a plu. Voilà. Ça tiendra plus longtemps que lui."
+
+#: assets/data/tale_boat.json
+msgid "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
+msgstr "Laissez-le où vous voulez. Il sera revenu à ce ponton pour le petit déjeuner. Il l'a toujours fait. … Il me manque déjà."
+
+#: assets/data/tale_boat.json
+msgid "Let her run: hold %s as you sail"
+msgstr "Laissez-le filer : maintenez %s en naviguant"
+
+#: assets/data/tale_boat.json
+msgid "MORNING, OLA!"
+msgstr "BONJOUR, OLA !"
+
+#: assets/data/tale_boat.json
+msgid "Morning! Fine mast!"
+msgstr "Bonjour ! Beau mât !"
+
+#: assets/data/tale_boat.json
+msgid "Morning! It's Dad's!"
+msgstr "Bonjour ! C'est celui de Papa !"
+
+#: assets/data/tale_boat.json
+msgid "Morning! Whose mast?"
+msgstr "Bonjour ! Il est à qui, ce mât ?"
+
+#: assets/data/tale_boat.json
+msgid "Morning, Captain!"
+msgstr "Bonjour, capitaine !"
+
+#: assets/data/tale_boat.json
+msgid "Morning, Harbourmaster!"
+msgstr "Bonjour, le port !"
+
+#: assets/data/tale_boat.json
+msgid "Morning, Hob!"
+msgstr "Bonjour, Hob !"
+
+#: assets/data/tale_boat.json
+msgid "Morning, Marta!"
+msgstr "Bonjour, Marta !"
+
+#: assets/data/tale_boat.json
+msgid "Morning, Rook!"
+msgstr "Bonjour, Rook !"
+
+#: assets/data/tale_boat.json
+msgid "Morning, my love!"
+msgstr "Bonjour, mon grand !"
+
+#: assets/data/tale_boat.json
+msgid "Mum's spare mast. Twelve foot. I don't feel it. Other people feel it."
+msgstr "Le mât de rechange de Maman. Douze pieds. Moi, je ne le sens pas. Les autres le sentent."
+
+#: assets/data/tale_boat.json
+msgid "My FISH!"
+msgstr "Mes POISSONS !"
+
+#: assets/data/tale_boat.json
+msgid "No mast, no sail, one oar. She rocks a little, as if you'd said something."
+msgstr "Ni mât, ni voile, une seule rame. Il se balance un peu, comme si vous aviez dit quelque chose."
+
+#: assets/data/tale_boat.json
+msgid "Not one. Nobody's ever got me through without one. Mum'll want to know who you are."
+msgstr "Pas un seul. Personne ne m'avait jamais fait passer sans un bonjour. Maman voudra savoir qui vous êtes."
+
+#: assets/data/tale_boat.json
+msgid "Noted."
+msgstr "C'est noté."
+
+#: assets/data/tale_boat.json
+msgid "Now into the wind: sail west"
+msgstr "Maintenant, face au vent : cap à l'ouest"
+
+#: assets/data/tale_boat.json
+msgid "Off my own back. It's kept out rain, fish and Rook. There. She'll never be wet again. Well."
+msgstr "Le mien. Il a arrêté la pluie, le poisson et Rook. Voilà. Elle ne sera plus jamais mouillée. Enfin."
+
+#: assets/data/tale_boat.json
+msgid "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\"."
+msgstr "Sur sa poupe, à la craie, d'une écriture de capitaine de port : « Retour à l'envoyeur »."
+
+#: assets/data/tale_boat.json
+msgid "Only, if somebody says good morning, I turn round and say it back. All of me. It's how I was raised."
+msgstr "Seulement, si on me dit bonjour, je me retourne et je réponds. En entier. On m'a élevé comme ça."
+
+#: assets/data/tale_boat.json
+msgid "People duck when they see me now. Even without the mast. It's nice to be noticed."
+msgstr "Les gens se baissent en me voyant, maintenant. Même sans le mât. C'est agréable d'être remarqué."
+
+#: assets/data/tale_boat.json
+msgid "Put the wind behind her: sail east"
+msgstr "Prenez le vent dans le dos : cap à l'est"
+
+#: assets/data/tale_boat.json
+msgid "Red check, off the tablecloth"
+msgstr "Des carreaux rouges, de la nappe"
+
+#: assets/data/tale_boat.json
+msgid "Return to Sender"
+msgstr "Retour à l'envoyeur"
+
+#: assets/data/tale_boat.json
+msgid "Right round. Mine only ever\nwent there and back."
+msgstr "Un tour complet. Le mien ne faisait\nque l'aller et le retour."
+
+#: assets/data/tale_boat.json
+msgid "See Hob and his mast down to the jetty"
+msgstr "Accompagnez Hob et son mât jusqu'au ponton"
+
+#: assets/data/tale_boat.json
+msgid "See this? \"Sundries: one boat.\" I've sold her four times and given her away twice. Once I pushed her out to sea myself."
+msgstr "Vous voyez ? « Divers : un bateau. » Je l'ai vendu quatre fois, donné deux fois. Une fois, je l'ai poussé au large moi-même."
+
+#: assets/data/tale_boat.json
+msgid "She has no mast and no sail. Ola mends nets, and can be heard from most places."
+msgstr "Il n'a ni mât ni voile. Ola répare les filets, et s'entend d'à peu près partout."
+
+#: assets/data/tale_boat.json
+msgid "She looks grand. My patch is the best of her. I TOLD Brin so. They heard it in Blackiron."
+msgstr "Il est superbe. Ma pièce est ce qu'il a de mieux. Je l'ai DIT à Brin. On l'a entendu à Blackiron."
+
+#: assets/data/tale_boat.json
+msgid "She slips her rope and comes back. By breakfast, usually. I chalked \"Return to Sender\" on her. She thinks it's her name."
+msgstr "Il défait sa corde et il revient. Pour le petit déjeuner. J'ai écrit « Retour à l'envoyeur » dessus. Il croit que c'est son nom."
+
+#: assets/data/tale_boat.json
+msgid "She was here at breakfast. I didn't wave. I may have nodded."
+msgstr "Il était là au petit déjeuner. Je ne lui ai pas fait signe. J'ai peut-être hoché la tête."
+
+#: assets/data/tale_boat.json
+msgid "She was sold four times and given away twice. She's yours now, and back at the jetty by breakfast."
+msgstr "Vendu quatre fois, donné deux fois. Il est à vous maintenant, et au ponton pour le petit déjeuner."
+
+#: assets/data/tale_boat.json
+msgid "She'll be here. That's the trouble with her."
+msgstr "Il sera là. C'est bien le problème."
+
+#: assets/data/tale_boat.json
+msgid "She'll want a sail. Ask Ola. Don't ask her loudly. She'll think it's a contest."
+msgstr "Il lui faudra une voile. Demandez à Ola. Pas trop fort. Elle croirait à un concours."
+
+#: assets/data/tale_boat.json
+msgid "Sit in the boat at the end of the jetty"
+msgstr "Asseyez-vous dans le bateau au bout du ponton"
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. I always duck."
+msgstr "Alors courez devant leur glisser un mot. Ou baissez-vous. Moi, je me baisse toujours."
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. Most people learn to duck."
+msgstr "Alors courez devant leur glisser un mot. Ou baissez-vous. La plupart des gens apprennent à se baisser."
+
+#: assets/data/tale_boat.json
+msgid "Sold, then. (A very straight line.) \"Sundries: none.\" First time in six years. Clean as a plate."
+msgstr "Vendu, donc. (Un trait bien droit.) « Divers : néant. » Une première en six ans. Propre comme une assiette."
+
+#: assets/data/tale_boat.json
+msgid "Take Old Pike out for the first sail"
+msgstr "Emmenez le vieux Pike pour la première sortie"
+
+#: assets/data/tale_boat.json
+msgid "Teach you to SAIL? I pole. There's a bank, and then there's the other bank. ...How far is the other bank, on yours?"
+msgstr "Vous apprendre la VOILE ? Moi, je pousse. Il y a une rive, puis l'autre rive. … Elle est loin, l'autre rive, chez vous ?"
+
+#: assets/data/tale_boat.json
+msgid "Tell Brin she's sold"
+msgstr "Dites à Brin qu'il est vendu"
+
+#: assets/data/tale_boat.json
+msgid "That bit's soup. Leave it, it's waterproof. There. Mother would be furious. Good."
+msgstr "Ça, c'est de la soupe. Laissez, c'est étanche. Voilà. Maman serait furieuse. Bien."
+
+#: assets/data/tale_boat.json
+msgid "That wasn't three. I do notice. Counting's most of ferrying."
+msgstr "Ça ne faisait pas trois. Je le remarque. Passeur, c'est surtout compter."
+
+#: assets/data/tale_boat.json
+msgid "That's fast. ...\nDo that again when I've sat down."
+msgstr "Ça va vite. …\nRecommencez quand je serai assis."
+
+#: assets/data/tale_boat.json
+msgid "That's one."
+msgstr "Et d'un."
+
+#: assets/data/tale_boat.json
+msgid "That's sailing. I've nothing to add. I'll come and sit by it, evenings, if nobody minds. Go and tell your harbourmaster."
+msgstr "C'est ça, naviguer. Rien à ajouter. Je viendrai m'asseoir là, le soir, si ça ne gêne pas. Allez le dire à Brin."
+
+#: assets/data/tale_boat.json
+msgid "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it."
+msgstr "Il y a une ligne à barrer dans le registre du port. Brin a taillé un crayon exprès."
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell buoy, and home"
+msgstr "Trois tours de la bouée à cloche, et retour"
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell?"
+msgstr "Trois tours de la cloche ?"
+
+#: assets/data/tale_boat.json
+msgid "Three! Home!"
+msgstr "Trois ! On rentre !"
+
+#: assets/data/tale_boat.json
+msgid "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all."
+msgstr "L'ennui, c'est que le jour, on me dit bonjour. Et je me retourne pour voir qui m'a vu. Avec le mât."
+
+#: assets/data/tale_boat.json
+msgid "Two. Mind the bell."
+msgstr "Deux. Attention à la cloche."
+
+#: assets/data/tale_boat.json
+msgid "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+msgstr "Et hop, debout. Avec la voile d'Ola. Il vous faut quelqu'un qui connaît l'eau. Le vieux Pike, dans le marais."
+
+#: assets/data/tale_boat.json
+msgid "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
+msgstr "On les prend de quel côté ? … Non. Bon. Vous barrez. Je dirai quand c'est faux."
+
+#: assets/data/tale_boat.json
+msgid "Wind ahead. She leans on it\nand goes anyway. Like my mule."
+msgstr "Vent debout. Il s'appuie dessus\net il y va quand même. Comme ma mule."
+
+#: assets/data/tale_boat.json
+msgid "Wind behind you, and no pole.\nI've been doing it wrong."
+msgstr "Le vent dans le dos, et pas de perche.\nJe m'y prenais mal."
+
+#: assets/data/tale_boat.json
+msgid "Yellow, off an old oilskin"
+msgstr "Du jaune, d'un vieux ciré"
+
+#: assets/data/tale_boat.json
+msgid "You can't see it? (He is quiet for a bit.) Every drop I ever crossed went down there. I never asked where it got to."
+msgstr "On ne la voit pas ? (Il se tait un peu.) Chaque goutte que j'ai traversée est partie là‑bas. Je n'ai jamais demandé où."
+
+#: assets/data/tale_boat.json
+msgid "Your ferryman comes at dawn. I've told the sea to behave."
+msgstr "Votre passeur vient à l'aube. J'ai dit à la mer de bien se tenir."
+
 #: assets/data/tale_cheese.json
 msgid "...Bring your back. And the other one, if you've a spare."
 msgstr "…Venez avec votre dos. Et avec l'autre, si vous en avez un de rechange."
@@ -34911,10 +35355,6 @@ msgstr "…Venez avec votre dos. Et avec l'autre, si vous en avez un de rechange
 #: assets/data/tale_cheese.json
 msgid "A year, that's taken. It's ready. I only want somebody to help me stand it up."
 msgstr "Il y a mis un an. Il est prêt. Il me faut juste quelqu'un pour m'aider à le mettre debout."
-
-#: assets/data/tale_cheese.json
-msgid "Another day"
-msgstr "Un autre jour"
 
 #: assets/data/tale_cheese.json
 msgid "Bram's cheese was stood up, briefly. It had a bit of dragon in it."
@@ -43687,6 +44127,18 @@ msgstr "{key:move_left} {key:move_right}  four    {key:interact}  sortir le pain
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
 msgstr "{key:move_left} {key:move_right}  forme    {key:interact}  au four    {key:move_up}  les fours"
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Bonk."
+msgstr "Bonk."
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Run ahead and hush them, or duck"
+msgstr "Courez devant les faire taire, ou baissez-vous"
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "See the mast to the jetty"
+msgstr "Accompagnez le mât jusqu'au ponton"
 
 #: scripts/features/tale_cheese/cheese_chase.gd
 msgid "-feet."

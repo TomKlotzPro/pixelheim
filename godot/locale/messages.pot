@@ -25533,10 +25533,6 @@ msgid "There's a right side of a wall in summer, and it moves. People think I'm 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "There's a small boat at the end of the jetty, with your post's seal on the sail. Return to Sender, she's called. She always has."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "There's a table coming, I told them. They've washed their hands. They've held them up ever since."
 msgstr ""
 
@@ -34904,16 +34900,460 @@ msgstr ""
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr ""
 
+#: assets/data/tale_boat.json
+msgid "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. Was that your head, before? It had a nice sound."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. That's your best. I had to count with both hands. Here. A penny, for the fare."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. You've done it in %d. She was looking at the view. So was I."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He has been looking at it since four.) ...It's a lot of river."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He nods. So does the fish.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He'll miss it. All right.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(She salutes. Silently.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(She writes it down instead.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(You were never here.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "A SAIL? For her? ...Sorry. (Quietly.) A sail. I've a good one. It has a hole. Something went through it. We don't say who."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "A ferryman. On the sea. I've left him a line in the ledger. A short one, in pencil."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "And home. I'll count. In strokes, mind. It's all I know how to count in."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Another day"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail. If you can't find her, stand still and listen."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Old Pike, in the Mirefen, for a lesson"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Back already? I'd only just stopped holding on. ...Again, then. When you like."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Blue, off a Sunday shirt"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Brin will part with her for nothing, if she stays sold. Nobody has told her what that means."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Bring her home: to the jetty, and %s"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Bring her right round, a whole turn"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dad's spare mast is under my bed. Well, my feet are on it. When you've a sail, come and find me."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dawn, I said. I'm practising. (He is looking at a puddle.) They say it's like this, with less edge."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dawn, then. I'll walk down. I'd offer to take the ferry, but it doesn't go."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Direct hit! Again!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Everybody said good morning! Every one. What a lovely town. ...Why is everyone sitting down?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Forty years a ferryman, by the bridge that took his trade. He has never seen the sea."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "GOOD MORNING!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Good morning. 9:14."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Good. Mind the gull. That's his side."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "He'll be on Saltmere's jetty from five till eleven in the morning. He'll have been there since four."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob carried a ladder through here once. We had to redraw the town."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob's away. I'll carry it. I've moved bigger things than this, and nobody ever saw me do it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hold this end. I sew, you choose. What do we patch her with?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I can tell that patch from the point. I shout at it. It's good manners."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I come and sit by it. It does the same thing every evening. I've not seen it do it twice."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I go down and sit by it, evenings. I had a passenger. They only wanted to sit too. I charged them half."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I saw nothing."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I'll sit a while too"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I'll take her"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It IS a fine mast."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It saw one Sunday. It rained. There. That'll hold longer than he did."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Let her run: hold %s as you sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "MORNING, OLA!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! Fine mast!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! It's Dad's!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! Whose mast?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Captain!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Harbourmaster!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Hob!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Marta!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Rook!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, my love!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Mum's spare mast. Twelve foot. I don't feel it. Other people feel it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "My FISH!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "No mast, no sail, one oar. She rocks a little, as if you'd said something."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Not one. Nobody's ever got me through without one. Mum'll want to know who you are."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Noted."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Now into the wind: sail west"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Off my own back. It's kept out rain, fish and Rook. There. She'll never be wet again. Well."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\"."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only, if somebody says good morning, I turn round and say it back. All of me. It's how I was raised."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "People duck when they see me now. Even without the mast. It's nice to be noticed."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Put the wind behind her: sail east"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Red check, off the tablecloth"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Return to Sender"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Right round. Mine only ever\nwent there and back."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "See Hob and his mast down to the jetty"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "See this? \"Sundries: one boat.\" I've sold her four times and given her away twice. Once I pushed her out to sea myself."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She has no mast and no sail. Ola mends nets, and can be heard from most places."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She looks grand. My patch is the best of her. I TOLD Brin so. They heard it in Blackiron."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She slips her rope and comes back. By breakfast, usually. I chalked \"Return to Sender\" on her. She thinks it's her name."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She was here at breakfast. I didn't wave. I may have nodded."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She was sold four times and given away twice. She's yours now, and back at the jetty by breakfast."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She'll be here. That's the trouble with her."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She'll want a sail. Ask Ola. Don't ask her loudly. She'll think it's a contest."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Sit in the boat at the end of the jetty"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. I always duck."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. Most people learn to duck."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Sold, then. (A very straight line.) \"Sundries: none.\" First time in six years. Clean as a plate."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Take Old Pike out for the first sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Teach you to SAIL? I pole. There's a bank, and then there's the other bank. ...How far is the other bank, on yours?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Tell Brin she's sold"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That bit's soup. Leave it, it's waterproof. There. Mother would be furious. Good."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That wasn't three. I do notice. Counting's most of ferrying."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's fast. ...\nDo that again when I've sat down."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's one."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's sailing. I've nothing to add. I'll come and sit by it, evenings, if nobody minds. Go and tell your harbourmaster."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell buoy, and home"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three! Home!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Two. Mind the bell."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Wind ahead. She leans on it\nand goes anyway. Like my mule."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Wind behind you, and no pole.\nI've been doing it wrong."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Yellow, off an old oilskin"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "You can't see it? (He is quiet for a bit.) Every drop I ever crossed went down there. I never asked where it got to."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Your ferryman comes at dawn. I've told the sea to behave."
+msgstr ""
+
 #: assets/data/tale_cheese.json
 msgid "...Bring your back. And the other one, if you've a spare."
 msgstr ""
 
 #: assets/data/tale_cheese.json
 msgid "A year, that's taken. It's ready. I only want somebody to help me stand it up."
-msgstr ""
-
-#: assets/data/tale_cheese.json
-msgid "Another day"
 msgstr ""
 
 #: assets/data/tale_cheese.json
@@ -43686,6 +44126,18 @@ msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Bonk."
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Run ahead and hush them, or duck"
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "See the mast to the jetty"
 msgstr ""
 
 #: scripts/features/tale_cheese/cheese_chase.gd
