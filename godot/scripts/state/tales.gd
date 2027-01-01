@@ -151,7 +151,7 @@ static func offered(state: GameStateScript) -> String:
 static func lesson(npc_id: String, state: GameStateScript) -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
-	for tale: Dictionary in all():
+	for tale: Dictionary in all().filter(func(one: Dictionary) -> bool: return held in ["", one["id"]]):
 		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
 				and Trades.is_open(tale["trade"]["id"]) and _met(tale["id"], tale.get("when", []), state):
 			return tale["id"]

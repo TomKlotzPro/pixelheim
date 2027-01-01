@@ -220,6 +220,7 @@ func _saw(world: World, row: Dictionary) -> void:
 	hero.set_physics_process(true)
 	Felling.saw(row["id"], GameState.world.timber, GameState.world.steps)
 	FelledLayer.raise(world.view, row)
+	FelledLayer.raise_about(world.view)
 	_seen.erase(row["id"])
 	Sound.play("gather")
 	GameState.save_now()
