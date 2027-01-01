@@ -629,7 +629,7 @@
       "x": 37,
       "y": 20,
       "face": "up",
-      "pose": "stand",
+      "pose": "idle",
       "hours": [8, 9.5],
       "line": "Hyacinthe is running things beautifully. I told him the others say so. They don't. They will."
     },
@@ -643,7 +643,7 @@
       "x": 52,
       "y": 11,
       "face": "up",
-      "pose": "stand",
+      "pose": "idle",
       "hours": [9.5, 11],
       "line": "I asked Leopold for something quiet. He gave me all nine verses of it."
     },
@@ -657,7 +657,7 @@
       "x": 53,
       "y": 19,
       "face": "up",
-      "pose": "stand",
+      "pose": "idle",
       "hours": [11, 12.5],
       "line": "Bertha's doing very well. I've asked the forge to be careful."
     }
