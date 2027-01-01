@@ -36244,10 +36244,6 @@ msgstr ""
 msgid "That's a medal. It's tin. It was a tin."
 msgstr ""
 
-#: scripts/features/tale_geraniums/feature.gd
-msgid "; string"
-msgstr ""
-
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "later"
 msgstr ""

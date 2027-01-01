@@ -17066,7 +17066,7 @@ msgstr "Ah, on a le droit d'esquiver ? Personne ne m'avait prévenu."
 
 #: assets/data/crowd.json
 msgid "Bertha's doing very well. I've asked the forge to be careful."
-msgstr ""
+msgstr "Bertha va très bien. J'ai demandé à la forge de faire attention."
 
 #: assets/data/crowd.json
 msgid "Every morning I count the buckets. There's always one more than I can carry."
@@ -17090,11 +17090,11 @@ msgstr "Frais ? Hier encore, il nageait. Et il n'avait aucune envie de venir."
 
 #: assets/data/crowd.json
 msgid "Hyacinthe is running things beautifully. I told him the others say so. They don't. They will."
-msgstr ""
+msgstr "Hyacinthe dirige tout à merveille. Je lui ai dit que les autres le disent. Ce n'est pas vrai. Ça viendra."
 
 #: assets/data/crowd.json
 msgid "I asked Leopold for something quiet. He gave me all nine verses of it."
-msgstr ""
+msgstr "J'ai demandé à Léopold quelque chose de calme. J'en ai eu les neuf couplets."
 
 #: assets/data/crowd.json
 msgid "I asked for seconds. She looked at me until I'd had enough."
@@ -31486,43 +31486,43 @@ msgstr "{hero} a apporté à Pixelheim une lettre qui disait que personne ne vie
 
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
-msgstr ""
+msgstr "%s ne voyage pas. Retour sur la charrette, donc. C'est une charrette très digne."
 
 #: assets/data/tale_geraniums.json
 msgid "%s! Mind the step."
-msgstr ""
+msgstr "%s ! Attention à la marche."
 
 #: assets/data/tale_geraniums.json
 msgid "%s, dear. The letter's under the pot."
-msgstr ""
+msgstr "%s, mon petit cœur. La lettre est sous le pot."
 
 #: assets/data/tale_geraniums.json
 msgid "%s. Out at last."
-msgstr ""
+msgstr "%s. Enfin de sortie."
 
 #: assets/data/tale_geraniums.json
 msgid "...It leans the other way."
-msgstr ""
+msgstr "…Elle penche de l'autre côté."
 
 #: assets/data/tale_geraniums.json
 msgid "...It's straight."
-msgstr ""
+msgstr "…Elle est droite."
 
 #: assets/data/tale_geraniums.json
 msgid "...The green one. That never used to do that."
-msgstr ""
+msgstr "…La verte. Elle ne faisait pas ça, avant."
 
 #: assets/data/tale_geraniums.json
 msgid "After eight and before six, at the wall of the blue house. Bram is giving the lesson."
-msgstr ""
+msgstr "Entre huit et dix-huit heures, au mur de la maison bleue. C'est Bram qui donne la leçon."
 
 #: assets/data/tale_geraniums.json
 msgid "Again! It's nearly polite!"
-msgstr ""
+msgstr "Encore ! Elle est presque polie !"
 
 #: assets/data/tale_geraniums.json
 msgid "All four hundred?"
-msgstr ""
+msgstr "Tous les quatre cents ?"
 
 #: assets/data/tale_geraniums.json
 msgid "Another day"
@@ -31530,539 +31530,539 @@ msgstr "Un autre jour"
 
 #: assets/data/tale_geraniums.json
 msgid "Another spark landed on Bertha. We've stopped feeling sorry for the sparks."
-msgstr ""
+msgstr "Encore une étincelle sur Bertha. On ne plaint même plus les étincelles."
 
 #: assets/data/tale_geraniums.json
 msgid "Ask in the blue house what weighs so much"
-msgstr ""
+msgstr "Demander dans la maison bleue ce qui pèse si lourd"
 
 #: assets/data/tale_geraniums.json
 msgid "At the foot of the new street. Hang it by the blue door, then stand very still: it can tell."
-msgstr ""
+msgstr "Au bas de la rue neuve. Accrochez-la près de la porte bleue, puis ne bougez plus : elle le sent."
 
 #: assets/data/tale_geraniums.json
 msgid "Auberon: A part? For that? No. Too much leaf. Next!"
-msgstr ""
+msgstr "Auberon : Un rôle ? Pour ça ? Non. Trop de feuilles. Au suivant !"
 
 #: assets/data/tale_geraniums.json
 msgid "Auberon: She fainted in act two. On her cue! Nobody in my company has ever been on cue!"
-msgstr ""
+msgstr "Auberon : Elle s'est évanouie à l'acte deux. Pile au bon moment ! Personne n'y arrive, dans ma troupe !"
 
 #: assets/data/tale_geraniums.json
 msgid "Auberon: We have books! We read them at the top of our voices! ...Where has she gone?"
-msgstr ""
+msgstr "Auberon : Mais nous avons des livres ! Nous les lisons à tue‑tête ! …Où est-elle passée ?"
 
 #: assets/data/tale_geraniums.json
 msgid "Aunt Rosalind"
-msgstr ""
+msgstr "Tante Rosalinde"
 
 #: assets/data/tale_geraniums.json
 msgid "Beatrix"
-msgstr ""
+msgstr "Béatrix"
 
 #: assets/data/tale_geraniums.json
 msgid "Believes he is in charge. It is kinder not to argue."
-msgstr ""
+msgstr "Se croit le chef. Il est plus charitable de ne pas discuter."
 
 #: assets/data/tale_geraniums.json
 msgid "Bertha"
-msgstr ""
+msgstr "Bertha"
 
 #: assets/data/tale_geraniums.json
 msgid "By day, at the blue house. Wear something you don't mind."
-msgstr ""
+msgstr "De jour, à la maison bleue. Mettez quelque chose qui ne craint rien."
 
 #: assets/data/tale_geraniums.json
 msgid "By the blue door, at the end of the new street. And don't breathe on it."
-msgstr ""
+msgstr "Près de la porte bleue, au bout de la rue neuve. Et ne respirez pas dessus."
 
 #: assets/data/tale_geraniums.json
 msgid "By the blue door. Hang it, and stand still. It can tell."
-msgstr ""
+msgstr "Près de la porte bleue. Accrochez-la, et ne bougez plus. Elle le sent."
 
 #: assets/data/tale_geraniums.json
 msgid "Chin up, %s."
-msgstr ""
+msgstr "Courage, %s."
 
 #: assets/data/tale_geraniums.json
 msgid "Counts everything. Would so like to know what he is worth."
-msgstr ""
+msgstr "Compte tout. Aimerait tant savoir combien il vaut."
 
 #: assets/data/tale_geraniums.json
 msgid "Curious. Will drink anything. Please don't leave her with labels."
-msgstr ""
+msgstr "Curieuse. Boit de tout. Ne pas la laisser seule avec des étiquettes."
 
 #: assets/data/tale_geraniums.json
 msgid "Each of them asks after the others. I go round and tell them. I leave out what Leopold sings."
-msgstr ""
+msgstr "Chacun demande des nouvelles des autres. Je fais le tour pour en donner. Je passe sur ce que chante Léopold."
 
 #: assets/data/tale_geraniums.json
 msgid "Eight, to begin with. Gudrun has lent her carts. Read the letter first. You'd want somebody to."
-msgstr ""
+msgstr "Huit, pour commencer. Gudrun prête ses charrettes. Lisez d'abord la lettre. Vous aimeriez qu'on lise la vôtre."
 
 #: assets/data/tale_geraniums.json
 msgid "Ernest"
-msgstr ""
+msgstr "Ernest"
 
 #: assets/data/tale_geraniums.json
 msgid "Feels the cold. Would rather nobody mentioned it."
-msgstr ""
+msgstr "Frileuse. Préférerait qu'on n'en parle pas."
 
 #: assets/data/tale_geraniums.json
 msgid "Find eight geraniums a home"
-msgstr ""
+msgstr "Trouver un foyer à huit géraniums"
 
 #: assets/data/tale_geraniums.json
 msgid "Four Hundred and One"
-msgstr ""
+msgstr "Quatre cent un"
 
 #: assets/data/tale_geraniums.json
 msgid "Four hundred, dear, and all one family. They like the south side. So would you."
-msgstr ""
+msgstr "Quatre cents, mon petit cœur, et tous de la même famille. Ils aiment le côté sud. Vous aussi, à leur place."
 
 #: assets/data/tale_geraniums.json
 msgid "Four on a cart on the avenue, four on the square. Each has a letter: read it, then think of somebody."
-msgstr ""
+msgstr "Quatre sur une charrette dans l'avenue, quatre sur la place. Chacun a sa lettre : lisez-la, puis pensez à quelqu'un."
 
 #: assets/data/tale_geraniums.json
 msgid "Good day, %s. ...And you."
-msgstr ""
+msgstr "Mes respects, %s. …Et vous aussi."
 
 #: assets/data/tale_geraniums.json
 msgid "Greta"
-msgstr ""
+msgstr "Greta"
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: ...Somebody who understands. I'll turn her away from the street."
-msgstr ""
+msgstr "Gudrun : … Enfin quelqu'un qui comprend. Je la tournerai dos à la rue."
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: Not on my own sill. It's just been levelled."
-msgstr ""
+msgstr "Gudrun : Pas sur ma fenêtre à moi. Je viens de la mettre de niveau."
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: Stand still. You're leaning on the air."
-msgstr ""
+msgstr "Gudrun : Ne bougez plus. Vous vous appuyez sur l'air."
 
 #: assets/data/tale_geraniums.json
 msgid "Gudrun: There. The string's straight. It's never the string."
-msgstr ""
+msgstr "Gudrun : Voilà. La ficelle est droite. Ce n'est jamais la ficelle."
 
 #: assets/data/tale_geraniums.json
 msgid "Hang Gudrun's string on the blue house"
-msgstr ""
+msgstr "Accrocher la ficelle de Gudrun à la maison bleue"
 
 #: assets/data/tale_geraniums.json
 msgid "Hilda: A spark landed on her. The spark went out. She can stay."
-msgstr ""
+msgstr "Hilda : Une étincelle lui est tombée dessus. L'étincelle s'est éteinte. Elle peut rester."
 
 #: assets/data/tale_geraniums.json
 msgid "Hilda: I fry my eggs on that sill. Your friend won't thank you."
-msgstr ""
+msgstr "Hilda : Je fais cuire mes œufs sur ce rebord. Votre ami ne vous remerciera pas."
 
 #: assets/data/tale_geraniums.json
 msgid "Hilda: I hit iron all day for a bit of peace. I can hear him over the hammer."
-msgstr ""
+msgstr "Hilda : Je tape sur du fer toute la journée pour avoir la paix. Je l'entends par-dessus le marteau."
 
 #: assets/data/tale_geraniums.json
 msgid "Hold this. (It's a string with a lead weight on it.) No, you hold it. I can't look."
-msgstr ""
+msgstr "Tenez-moi ça. (C'est une ficelle, avec un plomb au bout.) Non, vous. Moi, je ne peux pas regarder."
 
 #: assets/data/tale_geraniums.json
 msgid "Hyacinthe"
-msgstr ""
+msgstr "Hyacinthe"
 
 #: assets/data/tale_geraniums.json
 msgid "Hyacinthe and I have come to a decision. He told me which."
-msgstr ""
+msgstr "Hyacinthe et moi avons pris une décision. Il m'a dit laquelle."
 
 #: assets/data/tale_geraniums.json
 msgid "I had %s in mind for %s. I didn't like to say."
-msgstr ""
+msgstr "Je pensais à ceci : %s, pour %s. Je n'osais pas le dire."
 
 #: assets/data/tale_geraniums.json
 msgid "I said good morning to one of them. It didn't say anything. You could tell it had been nicely brought up."
-msgstr ""
+msgstr "J'ai dit bonjour à l'un d'eux. Il n'a rien répondu. On voyait qu'il était bien élevé."
 
 #: assets/data/tale_geraniums.json
 msgid "I thought YOU were pushing."
-msgstr ""
+msgstr "Je croyais que c'était VOUS qui poussiez."
 
 #: assets/data/tale_geraniums.json
 msgid "I'll find them good homes"
-msgstr ""
+msgstr "Je leur trouverai de bonnes maisons"
 
 #: assets/data/tale_geraniums.json
 msgid "I'll hold the string"
-msgstr ""
+msgstr "Je tiens la ficelle"
 
 #: assets/data/tale_geraniums.json
 msgid "I'm giving a lesson at the blue house. Me. I've leant for thirty years and nobody ever took notes."
-msgstr ""
+msgstr "Je donne une leçon à la maison bleue. Moi. Trente ans que je m'appuie, et personne n'avait jamais pris de notes."
 
 #: assets/data/tale_geraniums.json
 msgid "I've finished. Have you started?"
-msgstr ""
+msgstr "J'ai fini. Vous avez commencé ?"
 
 #: assets/data/tale_geraniums.json
 msgid "Is that %s? How you've grown."
-msgstr ""
+msgstr "C'est %s ? Comme ça pousse."
 
 #: assets/data/tale_geraniums.json
 msgid "It isn't the beams. Gudrun has asked the beams."
-msgstr ""
+msgstr "Ce ne sont pas les poutres. Gudrun a demandé aux poutres."
 
 #: assets/data/tale_geraniums.json
 msgid "It isn't the beams. I've asked the beams. Ask HER."
-msgstr ""
+msgstr "Ce ne sont pas les poutres. J'ai demandé aux poutres. Demandez-lui, à ELLE."
 
 #: assets/data/tale_geraniums.json
 msgid "It moved! I felt it look at me!"
-msgstr ""
+msgstr "Elle a bougé ! J'ai senti qu'elle me regardait !"
 
 #: assets/data/tale_geraniums.json
 msgid "It'll be the wind."
-msgstr ""
+msgstr "C'est le vent."
 
 #: assets/data/tale_geraniums.json
 msgid "It'll keep. It's leaning on something. I hope it's leaning on something."
-msgstr ""
+msgstr "Ça peut attendre. Elle s'appuie sur quelque chose. J'espère qu'elle s'appuie sur quelque chose."
 
 #: assets/data/tale_geraniums.json
 msgid "It's lighter. I can hear it. Everybody to the wall!"
-msgstr ""
+msgstr "Elle est plus légère. Je l'entends. Tout le monde au mur !"
 
 #: assets/data/tale_geraniums.json
 msgid "It's straight. I go past twice a day. Not to check. (She's checking.)"
-msgstr ""
+msgstr "Elle est droite. Je passe deux fois par jour. Pas pour vérifier. (Elle vérifie.)"
 
 #: assets/data/tale_geraniums.json
 msgid "Leopold did forty verses last night. Somebody asked for more. I've barred them."
-msgstr ""
+msgstr "Léopold a fait quarante couplets hier soir. Quelqu'un en a redemandé. Je l'ai mis dehors."
 
 #: assets/data/tale_geraniums.json
 msgid "Little Felix"
-msgstr ""
+msgstr "Petit Félix"
 
 #: assets/data/tale_geraniums.json
 msgid "Loves to be looked at. Faints when she isn't."
-msgstr ""
+msgstr "Adore qu'on la regarde. S'évanouit sinon."
 
 #: assets/data/tale_geraniums.json
 msgid "Mathilde"
-msgstr ""
+msgstr "Mathilde"
 
 #: assets/data/tale_geraniums.json
 msgid "Morning, %s."
-msgstr ""
+msgstr "Bonjour, %s."
 
 #: assets/data/tale_geraniums.json
 msgid "Needs an enemy. A worthy one."
-msgstr ""
+msgstr "Il lui faut un ennemi. À sa hauteur."
 
 #: assets/data/tale_geraniums.json
 msgid "Now they all want lessons. Tuesdays, by the fence. Bring your own shoulder."
-msgstr ""
+msgstr "Maintenant, tout le monde veut des leçons. Le mardi, à la clôture. Apportez votre épaule."
 
 #: assets/data/tale_geraniums.json
 msgid "Odo's shop"
-msgstr ""
+msgstr "le bazar d'Odo"
 
 #: assets/data/tale_geraniums.json
 msgid "Odo: I could sell it by noon. ...You don't look as if you'd like that."
-msgstr ""
+msgstr "Odo : Je peux le vendre avant midi. …Ça n'a pas l'air de vous plaire."
 
 #: assets/data/tale_geraniums.json
 msgid "Odo: I've put a price on him that nobody will ever pay. He's never been so happy."
-msgstr ""
+msgstr "Odo : Je lui ai mis un prix que personne ne paiera jamais. Il n'a jamais été aussi heureux."
 
 #: assets/data/tale_geraniums.json
 msgid "Odo: In charge? In here, that's the customer. I told him so. He's asked for a discount."
-msgstr ""
+msgstr "Odo : Le chef ? Ici, c'est le client. Je le lui ai dit. Il a demandé une remise."
 
 #: assets/data/tale_geraniums.json
 msgid "On three!"
-msgstr ""
+msgstr "À trois !"
 
 #: assets/data/tale_geraniums.json
 msgid "One cart on the avenue, one on the square. I've read the letters. I'm trying not to have favourites."
-msgstr ""
+msgstr "Une charrette dans l'avenue, une sur la place. J'ai lu les lettres. J'essaie de ne pas avoir de préféré."
 
 #: assets/data/tale_geraniums.json
 msgid "One..."
-msgstr ""
+msgstr "Un…"
 
 #: assets/data/tale_geraniums.json
 msgid "Osmund: Early, yes. News, all of it. But they sing it, you see. Oh. He's gone limp."
-msgstr ""
+msgstr "Osmund : Tôt, oui. Les nouvelles, toutes. Mais ici, on les chante. Oh. Il est tout mou."
 
 #: assets/data/tale_geraniums.json
 msgid "Osmund: Steam from dawn to midnight. I'm not saying why. I'm just saying it's here."
-msgstr ""
+msgstr "Osmund : De la vapeur de l'aube à minuit. Je ne dis pas pourquoi. Je dis juste qu'il y en a."
 
 #: assets/data/tale_geraniums.json
 msgid "Osmund: Too much steam for this one. Listen. That's wilting, that is."
-msgstr ""
+msgstr "Osmund : Trop de vapeur pour celui-là. Écoutez. Ça, c'est le bruit de quelqu'un qui fane."
 
 #: assets/data/tale_geraniums.json
 msgid "Perrine: Four in the morning, and somebody to talk to! The queue will tell him the rest."
-msgstr ""
+msgstr "Perrine : Quatre heures du matin, et quelqu'un à qui parler ! La file lui racontera le reste."
 
 #: assets/data/tale_geraniums.json
 msgid "Perrine: Lovely and warm, till ten. Then the oven's out, and she looks at me."
-msgstr ""
+msgstr "Perrine : Bien au chaud, jusqu'à dix heures. Après, le four est éteint, et elle me regarde."
 
 #: assets/data/tale_geraniums.json
 msgid "Perrine: Not by the loaves, love. People would try a slice."
-msgstr ""
+msgstr "Perrine : Pas à côté des miches. Les gens en demanderaient une tranche."
 
 #: assets/data/tale_geraniums.json
 msgid "Prosper"
-msgstr ""
+msgstr "Prosper"
 
 #: assets/data/tale_geraniums.json
 msgid "Prudence: Behind the ledger. Nobody ever looks behind the ledger. I'd like it there myself."
-msgstr ""
+msgstr "Prudence : Derrière le registre. Personne ne regarde jamais derrière. Je m'y plairais bien aussi."
 
 #: assets/data/tale_geraniums.json
 msgid "Prudence: He's counted my coins. He says it's two short. It's ONE short. Take him away."
-msgstr ""
+msgstr "Prudence : Il a compté mes pièces. Il dit qu'il en manque deux. Il en manque UNE. Remportez-le."
 
 #: assets/data/tale_geraniums.json
 msgid "Prudence: I have an enemy already. It's one coin. He says it's beneath him."
-msgstr ""
+msgstr "Prudence : J'ai déjà un ennemi. C'est une pièce. Il dit que ce n'est pas de son rang."
 
 #: assets/data/tale_geraniums.json
 msgid "Prudence: I looked at her once. It took a minute. I haven't got another one until Thursday."
-msgstr ""
+msgstr "Prudence : Je l'ai regardée une fois. Ça m'a pris une minute. Je n'en ai plus avant jeudi."
 
 #: assets/data/tale_geraniums.json
 msgid "Prudence: I've entered it under Not Ours."
-msgstr ""
+msgstr "Prudence : Je l'ai noté dans la colonne Pas à nous."
 
 #: assets/data/tale_geraniums.json
 msgid "Push the blue house straight, with everybody"
-msgstr ""
+msgstr "Redresser la maison bleue, tous ensemble"
 
 #: assets/data/tale_geraniums.json
 msgid "Sela: Asleep at noon, up all night? He'd have to pay like the others."
-msgstr ""
+msgstr "Sela : Couché à midi, debout toute la nuit ? Il paierait comme les autres."
 
 #: assets/data/tale_geraniums.json
 msgid "Sela: Drinks anything? I've a room full of those. They only set each other off."
-msgstr ""
+msgstr "Sela : Elle boit de tout ? J'en ai une salle pleine. Ils s'encouragent entre eux."
 
 #: assets/data/tale_geraniums.json
 msgid "Sela: He knows ALL the verses? Nobody knows them all. Put him by the window. Outside the window."
-msgstr ""
+msgstr "Sela : Il connaît TOUS les couplets ? Personne ne les connaît tous. À la fenêtre. Du côté dehors."
 
 #: assets/data/tale_geraniums.json
 msgid "Sela: My sills are full. One pie, one cat. The cat isn't ours."
-msgstr ""
+msgstr "Sela : Mes fenêtres sont prises. Une tarte, un chat. Le chat n'est pas à nous."
 
 #: assets/data/tale_geraniums.json
 msgid "Shoulder first."
-msgstr ""
+msgstr "D'abord l'épaule."
 
 #: assets/data/tale_geraniums.json
 msgid "Shy. Would be happy behind a very large book."
-msgstr ""
+msgstr "Timide. Serait heureuse derrière un très gros livre."
 
 #: assets/data/tale_geraniums.json
 msgid "Sidonie"
-msgstr ""
+msgstr "Sidonie"
 
 #: assets/data/tale_geraniums.json
 msgid "Sings. All night, every verse. Has never once been asked to."
-msgstr ""
+msgstr "Chante. Toute la nuit, tous les couplets. Personne ne le lui a jamais demandé."
 
 #: assets/data/tale_geraniums.json
 msgid "Sleeps all day. Wakes up when the lamps do."
-msgstr ""
+msgstr "Dort toute la journée. Se réveille avec les lanternes."
 
 #: assets/data/tale_geraniums.json
 msgid "Somebody's keen."
-msgstr ""
+msgstr "Il y en a que ça démange."
 
 #: assets/data/tale_geraniums.json
 msgid "Sorry, that was my back."
-msgstr ""
+msgstr "Pardon, c'était mon dos."
 
 #: assets/data/tale_geraniums.json
 msgid "Stands very straight. Can't look at those who don't."
-msgstr ""
+msgstr "Se tient très droite. Ne peut pas regarder ceux qui penchent."
 
 #: assets/data/tale_geraniums.json
 msgid "That was four. Four's for pianos."
-msgstr ""
+msgstr "Ça, c'était quatre. Quatre, c'est pour les pianos."
 
 #: assets/data/tale_geraniums.json
 msgid "That was two and a half."
-msgstr ""
+msgstr "Ça, c'était deux et demi."
 
 #: assets/data/tale_geraniums.json
 msgid "The Colonel"
-msgstr ""
+msgstr "Le Colonel"
 
 #: assets/data/tale_geraniums.json
 msgid "The blue house is straight. Eight geraniums have a sill each, and opinions."
-msgstr ""
+msgstr "La maison bleue est droite. Huit géraniums ont chacun leur rebord de fenêtre, et un avis."
 
 #: assets/data/tale_geraniums.json
 msgid "The blue house. I've put it straight twice. It goes back towards the sun, like a cat."
-msgstr ""
+msgstr "La maison bleue. Je l'ai redressée deux fois. Elle retourne vers le soleil, comme un chat."
 
 #: assets/data/tale_geraniums.json
 msgid "The courier's supervising."
-msgstr ""
+msgstr "La Poste supervise."
 
 #: assets/data/tale_geraniums.json
 msgid "The goose has said no. You don't ask a goose twice."
-msgstr ""
+msgstr "L'oie a dit non. On ne demande pas deux fois à une oie."
 
 #: assets/data/tale_geraniums.json
 msgid "The goose looks at him. He looks at the goose. Neither has blinked since."
-msgstr ""
+msgstr "L'oie le regarde. Il regarde l'oie. Personne n'a cligné depuis."
 
 #: assets/data/tale_geraniums.json
 msgid "The green one next to it. Have you noticed? ...No. Nor have I."
-msgstr ""
+msgstr "La verte, à côté. Vous avez remarqué ? …Non. Moi non plus."
 
 #: assets/data/tale_geraniums.json
 msgid "The lady of the blue house"
-msgstr ""
+msgstr "La dame de la maison bleue"
 
 #: assets/data/tale_geraniums.json
 msgid "The mayor: She looked at me. Then at my back. Then at me. I've sat up ever since."
-msgstr ""
+msgstr "Le maire : Elle m'a regardé. Puis mon dos. Puis moi. Depuis, je me tiens droit."
 
 #: assets/data/tale_geraniums.json
 msgid "The mayor: There's a form for that. Nobody knows where. There's a form for that, too."
-msgstr ""
+msgstr "Le maire : Il y a un formulaire pour ça. Personne ne sait où. Il y a un formulaire pour ça aussi."
 
 #: assets/data/tale_geraniums.json
 msgid "The mayor: We've had a word. I'm to be his deputy. It's a weight off, frankly."
-msgstr ""
+msgstr "Le maire : Nous avons parlé. Je serai son adjoint. Franchement, ça me soulage."
 
 #: assets/data/tale_geraniums.json
 msgid "The mayor: We've only just had this floor done."
-msgstr ""
+msgstr "Le maire : Nous venons tout juste de refaire le sol."
 
 #: assets/data/tale_geraniums.json
 msgid "The widow: He and Tilly come down together at dusk. They yawn. It's nearly a conversation."
-msgstr ""
+msgstr "La veuve : Tilly et lui descendent ensemble à la brune. Ils bâillent. C'est presque une conversation."
 
 #: assets/data/tale_geraniums.json
 msgid "The widow: There's soup on that sill. There's always soup on that sill."
-msgstr ""
+msgstr "La veuve : Il y a de la soupe sur ce rebord. Il y a toujours de la soupe sur ce rebord."
 
 #: assets/data/tale_geraniums.json
 msgid "Then forget about it."
-msgstr ""
+msgstr "Ensuite, on n'y pense plus."
 
 #: assets/data/tale_geraniums.json
 msgid "There's another one who ought to see the world. Nobody has said so yet. I hoped you might."
-msgstr ""
+msgstr "Il y en a encore un qui devrait voir le monde. Personne ne le lui a dit. J'espérais que ce serait vous."
 
 #: assets/data/tale_geraniums.json
 msgid "They didn't feel a thing. Ernest would have said."
-msgstr ""
+msgstr "Ils n'ont rien senti. Ernest l'aurait dit."
 
 #: assets/data/tale_geraniums.json
 msgid "They do weigh. But I couldn't ask them to move. Ernest would go first, and tell everybody why."
-msgstr ""
+msgstr "Ils pèsent, c'est vrai. Mais leur demander de bouger… Ernest partirait devant, et dirait à tout le monde pourquoi."
 
 #: assets/data/tale_geraniums.json
 msgid "They might, however, be placed. In good families. I've written letters."
-msgstr ""
+msgstr "On pourrait, en revanche, les placer. Dans de bonnes familles. J'ai écrit des lettres."
 
 #: assets/data/tale_geraniums.json
 msgid "They've never spent a night away. I've told them it's a holiday. They asked whose."
-msgstr ""
+msgstr "Ils n'ont jamais dormi ailleurs. Je leur ai dit que c'étaient des vacances. Ils ont demandé pour qui."
 
 #: assets/data/tale_geraniums.json
 msgid "Two..."
-msgstr ""
+msgstr "Deux…"
 
 #: assets/data/tale_geraniums.json
 msgid "Uncle Leopold"
-msgstr ""
+msgstr "Oncle Léopold"
 
 #: assets/data/tale_geraniums.json
 msgid "Up early. Likes to be told the news. Can't bear singing."
-msgstr ""
+msgstr "Se lève tôt. Aime qu'on lui donne les nouvelles. Ne supporte pas qu'on chante."
 
 #: assets/data/tale_geraniums.json
 msgid "Vex's workshop"
-msgstr ""
+msgstr "l'atelier de Vex"
 
 #: assets/data/tale_geraniums.json
 msgid "Vex: On THAT sill? The last one came back as a newt. It writes, sometimes."
-msgstr ""
+msgstr "Vex : Sur CE rebord ? Le dernier est revenu en triton. Il écrit, parfois."
 
 #: assets/data/tale_geraniums.json
 msgid "Vex: She's had the blue one, the green one and the label. Remarkable. I'm taking notes."
-msgstr ""
+msgstr "Vex : Elle a bu la bleue, la verte et l'étiquette. Remarquable. Je prends des notes."
 
 #: assets/data/tale_geraniums.json
 msgid "Was dropped once. It was the floor that cracked."
-msgstr ""
+msgstr "Est tombée une fois. C'est le carrelage qui s'est fendu."
 
 #: assets/data/tale_geraniums.json
 msgid "Was that it?"
-msgstr ""
+msgstr "C'était ça ?"
 
 #: assets/data/tale_geraniums.json
 msgid "We're on the next one, dear."
-msgstr ""
+msgstr "Nous en sommes au suivant."
 
 #: assets/data/tale_geraniums.json
 msgid "Who counts like that?"
-msgstr ""
+msgstr "Qui compte comme ça ?"
 
 #: assets/data/tale_geraniums.json
 msgid "You're quite right. Let's see how eight of them take it."
-msgstr ""
+msgstr "Vous avez bien raison. Voyons comment huit d'entre eux le prennent."
 
 #: assets/data/tale_geraniums.json
 msgid "the bakery"
-msgstr ""
+msgstr "la boulangerie"
 
 #: assets/data/tale_geraniums.json
 msgid "the baths"
-msgstr ""
+msgstr "les bains"
 
 #: assets/data/tale_geraniums.json
 msgid "the counting house"
-msgstr ""
+msgstr "la chambre des comptes"
 
 #: assets/data/tale_geraniums.json
 msgid "the farm"
-msgstr ""
+msgstr "la ferme"
 
 #: assets/data/tale_geraniums.json
 msgid "the forge"
-msgstr ""
+msgstr "la forge"
 
 #: assets/data/tale_geraniums.json
 msgid "the guildhall"
-msgstr ""
+msgstr "la maison des métiers"
 
 #: assets/data/tale_geraniums.json
 msgid "the inn"
-msgstr ""
+msgstr "l'auberge"
 
 #: assets/data/tale_geraniums.json
 msgid "the playhouse"
-msgstr ""
+msgstr "le théâtre"
 
 #: assets/data/tale_geraniums.json
 msgid "the red house"
-msgstr ""
+msgstr "la maison rouge"
 
 #: assets/data/tale_geraniums.json
 msgid "the town hall"
-msgstr ""
+msgstr "la mairie"
 
 #: assets/data/tale_last_bucket.json
 msgid "Find the spring on the mountain road and look at it properly"
@@ -36244,17 +36244,13 @@ msgstr "De l'argent ! C'était ma cuillère. J'en ai une autre."
 msgid "That's a medal. It's tin. It was a tin."
 msgstr "Ça, c'est une médaille. En fer-blanc. C'était une boîte."
 
-#: scripts/features/tale_geraniums/feature.gd
-msgid "; string"
-msgstr ""
-
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "later"
-msgstr ""
+msgstr "plus tard"
 
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "push, on three"
-msgstr ""
+msgstr "pousser, à trois"
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."

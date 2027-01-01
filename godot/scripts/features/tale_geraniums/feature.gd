@@ -308,4 +308,4 @@ func field_geraniums(report: HarnessReport) -> String:
 	var scene: Array = report.world.get_children().filter(func(node: Node) -> bool: return node is PushScene)
 	var laid := report.world.view.actors.get_children().filter(func(node: Node) -> bool: return String(node.name).begins_with("geranium_") and not node.is_queued_for_deletion()).size() if report.world.view != null else 0
 	return "hand %s; placed %d; laid %d; lean %.2f%s%s" % [hand if hand != "" else "none", Geraniums.placed(GameState).size(), laid, Geraniums.lean(GameState),
-		"; pushed %d" % scene[0].heaves if not scene.is_empty() else "", "; string" if _string(report.world) != null else ""]
+		"; pushed %d" % scene[0].heaves if not scene.is_empty() else "", ";hung" if _string(report.world) != null else ""]
