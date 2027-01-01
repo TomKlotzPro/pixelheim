@@ -80,6 +80,8 @@ func _say(world: World, what: String) -> void:
 	for who: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if who.data["id"] == "meadow_hortense" and not who.away:
 			at = Vector2(who.figure().get_center().x, who.figure().position.y - 6.0)
+	if what in [Drill.TIRED, Drill.KNOWS]:
+		Exercise.look_on(world, SAYS_S)
 	var said := world.fx.over(Tracks.words()["drill"][what], at)
 	var gone := said.create_tween()
 	gone.tween_interval(SAYS_S)

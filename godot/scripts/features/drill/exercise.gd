@@ -22,6 +22,8 @@ const VIEW_EASE := 3.0
 const LEAPS := 14.0
 const LEAP_S := 0.24
 
+static var _look: Tween
+
 var world: World
 var pet: Pet
 ## What the whole of it teaches, fixed as it begins; its passes, those done and
@@ -38,12 +40,24 @@ var _up := 0.0
 var _mouths := {}
 
 
+## The view on the meadow for so many seconds more, then back on the hero.
+static func look_on(world: World, seconds: float) -> void:
+	var move := 0.0 if GameState.settings.reduce_motion else 0.7
+	_look = world.create_tween().set_trans(Tween.TRANS_SINE)
+	if seconds > 0.0:
+		_look.tween_property(world.camera_rig, "ahead", VIEW - world.player.position, move)
+		_look.tween_interval(seconds)
+	_look.tween_property(world.camera_rig, "ahead", Vector2.ZERO, move)
+
+
 static func of(world: World) -> Exercise:
 	return world.get_tree().get_first_node_in_group(GROUP) as Exercise
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	if _look != null:
+		_look.kill()
 	still = GameState.settings.reduce_motion
 	_began_at = world.player.global_position
 	_rest = pet.sprite.position.y
@@ -59,8 +73,8 @@ func _exit_tree() -> void:
 		_lift(0.0)
 		pet._held = 0.0
 		pet.set_physics_process(true)
-	if world.is_inside_tree():
-		world.create_tween().tween_property(world.camera_rig, "ahead", Vector2.ZERO, 0.0 if still else 0.7).set_trans(Tween.TRANS_SINE)
+	if world.is_inside_tree() and (_look == null or not _look.is_running()):
+		look_on(world, 0.0)
 	_free_hero()
 
 
