@@ -593,7 +593,7 @@
     },
     "roles": {
       "paladin": {"sword": "smite", "axe": "smite", "hammer": "smite", "greatsword": "smite", "spear": "smite", "mace": "smite"},
-      "cleric": {"staff": "pierce", "wand": "pierce", "scythe": "pierce"},
+      "cleric": {"staff": "pierce", "wand": "pierce", "scythe": "pierce", "mace": "smite"},
       "necromancer": {"staff": "leap", "wand": "leap", "scythe": "leap"}
     },
     "rhythms": {

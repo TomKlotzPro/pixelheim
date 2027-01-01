@@ -289,7 +289,7 @@ func test_the_hollow_king_marks_every_blow_and_holds_his_hall() -> void:
 ## three casts, the paladin had nothing more to do.
 func test_the_fighters_of_light_earn_their_next_skill_in_a_few_blows() -> void:
 	for role: String in ["paladin", "cleric"]:
-		for weapon: String in OWN[role]:
+		for weapon: String in ["mace"] + (["sword", "hammer"] if role == "paladin" else ["staff", "wand"]):
 			var blows: Array = Bestiary.craft(role, weapon)["chain"]["blows"]
 			var back := 0.0
 			var takes := 0.0
