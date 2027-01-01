@@ -40,7 +40,7 @@ func _intro() -> String:
 
 
 func _view() -> String:
-	return "realm"
+	return "realm" if Crowning.lives_in_castle(GameState.settlement) else "realm_village"
 
 
 func _words_at() -> String:
