@@ -15,7 +15,7 @@ func flags_after() -> String:
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new()}
+	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new(), "quay_pile": QuayPile.new()}
 
 
 static func playing(world: World) -> HandJob:
