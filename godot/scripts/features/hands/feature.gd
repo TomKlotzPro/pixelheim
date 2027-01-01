@@ -15,7 +15,7 @@ func flags_after() -> String:
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"hands": HandsThings.new()}
+	return {"hands": HandsThings.new(), "forge_made": ForgeMade.new()}
 
 
 static func playing(world: World) -> HandJob:
@@ -64,7 +64,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if Hands.lent(id, GameState):
 		box.npc = _whose(row, row["enough"])
 	else:
-		box.npc = _whose(row, row["again"] if GameState.settlement.hands.has(id) else row["asks"])
+		var order: String = load(Hands.JOBS % id).order(row)
+		box.npc = _whose(row, row["asks"] if not GameState.settlement.hands.has(id) else order if order != "" else row["again"])
 		box.choices = [Text.t("Lend a hand"), Text.t("Not now")]
 		box.on_choice = func(index: int) -> void:
 			if index == 0:
@@ -124,18 +125,21 @@ func before_first_map(flags: HarnessFlags) -> void:
 			GameState.settlement.hands[said.get_slice(":", 0)] = Gathering.day_of(GameState.world.steps)
 
 
-## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end.
+## `--hand forge:play`: begun at once, for the keys; `:bot`, played by itself to its end,
+## `:bot:9` for the nine first seconds.
 func step_hand(h: Harness) -> void:
 	var said := h.flags.value("--hand")
 	if said.get_slice(":", 1) not in ["play", "bot"]:
 		return
 	await h.get_tree().create_timer(1.2).timeout
-	var job := start(h.world, said.get_slice(":", 0), said.ends_with(":bot"))
+	var job := start(h.world, said.get_slice(":", 0), said.get_slice(":", 1) == "bot")
 	if job.bot:
-		var till := GameClock.played() + 150.0
-		while is_instance_valid(job) and not job.over and GameClock.played() < till:
+		var whole := said.get_slice_count(":") < 3
+		var till := GameClock.seconds() + (150.0 if whole else float(said.get_slice(":", 2)))
+		while is_instance_valid(job) and not job.over and GameClock.seconds() < till:
 			await h.get_tree().physics_frame
-		await h.get_tree().create_timer(2.0).timeout
+		if whole:
+			await h.get_tree().create_timer(2.0).timeout
 
 
 # --- The report's fields, by name ---------------------------------------------

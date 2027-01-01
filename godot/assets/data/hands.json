@@ -1,5 +1,5 @@
 {
-  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. How it is played: features/hands/jobs/<id>.gd.",
+  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil. How it is played: features/hands/jobs/<id>.gd.",
   "jobs": [
     {
       "id": "forge",
@@ -9,7 +9,27 @@
       "when": [{"kind": "project", "projectId": "hildas_forge"}],
       "asks": "You've got arms. I've got iron. Iron won't wait, arms can.",
       "again": "More iron. There's always more iron.",
+      "orders": {
+        "hinge": "A hinge. The cellar door's been complaining for a month, and it's right.",
+        "horseshoe": "A horseshoe. The horse has three. It's noticed.",
+        "scythe": "A scythe. The old one's more of a saw by now.",
+        "clapper": "A clapper, for the small bell. They've been hitting it with a ladle.",
+        "weathercock": "A weathercock. They want to know where the wind is. I said outside."
+      },
       "how": "Watch the iron's colour.",
+      "words": {
+        "right": "That's the colour.",
+        "soon": "Early. Be quick, then.",
+        "late": "A bit white. Quick.",
+        "burnt": "That's burnt. We'll call it rustic.",
+        "cold": "Hear that? That's cold. Back in.",
+        "again": "It's gone off. Back in.",
+        "shaped": "That's it. Once more in the fire, for the water.",
+        "water": "Wait for cherry.",
+        "drowned": "There.",
+        "cracked": "Too hot. That was a crack, that noise.",
+        "plop": "Cold already. Well. It's clean now."
+      },
       "ends": ["It's a shape. I'll find somebody who needs that shape.", "That'll hold. Here.", "I'd sign that. I don't sign things."],
       "enough": "That's the iron done for today. Tomorrow there's more. There's always more.",
       "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
