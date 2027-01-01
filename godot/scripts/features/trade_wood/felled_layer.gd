@@ -77,6 +77,14 @@ static func raise(view: MapView, row: Dictionary) -> void:
 		_put(view, row, "%s_young_%d" % ["oak" if kind == "burnt" else kind, age], at + YOUNG, at.y + YOUNG.y).material = Woods.material()
 
 
+## The tree of `row` that stands on `view`.
+static func standing(view: MapView, row: Dictionary) -> Sprite2D:
+	for node: Node in view.actors.get_children():
+		if node.is_in_group(group(row)) and node.has_meta("trunk"):
+			return node as Sprite2D
+	return null
+
+
 ## Where the crown of what lies that `way` sorts among those who walk.
 static func sorts_at(row: Dictionary, way: String) -> float:
 	var long := int(Felling.kind(row)["long"]) * TILE

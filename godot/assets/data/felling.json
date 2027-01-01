@@ -10,7 +10,7 @@
   "trees": [
     {"id": "deep_lake_ash", "mapId": "deepwood", "x": 7, "y": 16, "kind": "ash", "lies": {"e": "clear", "s": "clear"}, "leans": "s"},
     {"id": "deep_islet", "mapId": "deepwood", "x": 10, "y": 14, "kind": "oak", "lies": {"n": "stream", "s": "clear"}, "leans": "s"},
-    {"id": "deep_mast", "mapId": "deepwood", "x": 11, "y": 5, "kind": "fir", "lies": {"s": "water", "w": "fence"}, "leans": "w"},
+    {"id": "deep_mast", "mapId": "deepwood", "x": 5, "y": 8, "kind": "fir", "lies": {"e": "water", "s": "clear"}, "leans": "s"},
     {"id": "deep_road_oak", "mapId": "deepwood", "x": 20, "y": 22, "kind": "oak", "lies": {"e": "clear", "s": "path"}, "leans": "s"},
     {"id": "deep_west_oak", "mapId": "deepwood", "x": 23, "y": 18, "kind": "oak", "lies": {"e": "clear", "s": "clear"}, "leans": "e"},
     {"id": "deep_east_fir", "mapId": "deepwood", "x": 38, "y": 18, "kind": "fir", "lies": {"s": "path", "w": "clear"}, "leans": "s"},
