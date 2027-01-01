@@ -1,7 +1,7 @@
 """What doesn't fit in the satchel: what a courier is paid to carry, `python loads.py` packs it as `loads`. Each thing as it stands
 on the ground, by its name; on the hero's back as `<name>_back`, five pictures, one a way of the rig (EIGHT), on the same small
 frame of ash wood; and `straps`, what of that frame passes over the hero's own shoulders. A thing that breaks has both again, hurt;
-one that is alive, looking the other way; one that is shut, opened. `straps` says too how the back they hang on moves, a place a
+one that is alive, looking the other way, then gone from its basket; one that is shut, opened. `straps` says too how the back they hang on moves, a place a
 column of the hero's sheet (`bob`: along, down, quarters turned)."""
 import sys
 
@@ -97,7 +97,8 @@ def hen(c, cx, g, side, look):
         n.map(cx - 5, g - 14, HEN['breast'], key)
         n.map(cx - 1 if not left else cx - 4, g - 20, HEN['head'], key, flip=left)
         n.map(cx - 7 if not left else cx + 5, g - 15, ['Wv', 'wW', 'vW'] if not left else ['vW', 'Wv', 'Wv'], key)   # its tail
-    lay(c, bird)
+    if look < 2:
+        lay(c, bird)
     lay(c, lambda n: wicker(n, cx, g - 9, g, 9))
     c.map(cx - 6, g - 10, ['.a..b.a', 'a.ba.b.'], {'a': C('straw', 3), 'b': C('straw', 2)})
 
@@ -319,7 +320,8 @@ def piglet(c, cx, g, side, look):
     c.fill(m & ~move(m, 1, 1), 'madder', 3)
     key = {'2': C('petal', 1), '3': C('petal', 2), '4': C('petal', 3), 'P': C('petal', 0), 'q': C('petal', 0), 'k': INK}
     rows = PIG['up' if look == 1 else 'shut']
-    lay(c, lambda n: n.map(cx - 6, g - 9 - len(rows) + 1, rows, key))
+    if look < 2:
+        lay(c, lambda n: n.map(cx - 6, g - 9 - len(rows) + 1, rows, key))
     lay(c, lambda n: n.map(cx - 10, g - 9, ['wwW............wwW.', 'wWWwwwW....wwwwWWWv', '.wWWWWWwwwwWWWWWWv.', '...vWWWvvvvvvWWv...'], {'w': C('madder', 4), 'W': C('madder', 3), 'v': C('madder', 1)}), line=('madder', 0))
     c.map(cx + 5, g - 7, ['aB', 'Bb', '.b'], {'a': C('gilt', 4), 'B': C('gilt', 3), 'b': C('gilt', 1)})      # the brooch that holds it
 
@@ -332,7 +334,8 @@ def goose(c, cx, g, side, look):
         n.map(cx - 7, g - 14, ['.....wwWW.....', '..wwwwwwWWWv..', '.wwwwwWWWWWWv.', 'wwwWWwwwWWWWvv', 'wwwwwWWWWWWvvv', '.wwwWWWWWWvvv.'], key)
         neck = ['..wwW...', '.wwwwW..', '.wkwWoo.', '.wwwWOOo', '.wwW....', '.wwW....', '..wwW...', '..wwW...', '..wwW...', '.wwwW...', '.wwWW...', 'wwwWWv..']
         n.map(cx - 2 if not left else cx - 6, g - 25, neck, key, flip=left)
-    lay(c, bird)
+    if look < 2:
+        lay(c, bird)
     lay(c, lambda n: wicker(n, cx, g - 9, g, 10))
     def lidded(n):                                                  # a lid would have been a good idea
         n.rect(cx - 10, g - 10, cx + 9, g - 9, C('hide', 4)); n.rect(cx - 10, g - 10, cx - 3, g - 10, C('hide', 5)); n.rect(cx + 4, g - 9, cx + 9, g - 9, C('hide', 2))
@@ -443,6 +446,43 @@ def bust(c, cx, g, side, look):
             c.rect(cx - 2, g - 18, cx - 1, g - 17, C('boulder', 2)); c.dot(cx - 2, g - 18, C('boulder', 1))
 
 
+AUNT = {
+    'head': ['....bbbbB...', '...bbbbBBrR.', '..bbbbbbBBB.', '...hsssSSH..', '...hksskSH..', '...ssssSS...', '....sPPS....'],
+    'down': ['..wwwwWWWv..', '.wwwwwWWWWv.', '.wwWWWWWWWv.', 'wwWsyyyosWvv', 'wwWnyyyonWvv', '.wWWyyyoWWv.', '..WWyyyoWv..', '....yyyo....', '....YYYO....', '....yyyo....', '....YYYO....', '....yyyo....', '....yy.o....'],
+    'aside': ['..bbbb....', '.bbbbbBr..', 'bbbbbbBBB.', '.ssssShH..', '.kssssHH..', 'sssssSH...', '.PssSS....', '..wwwWW...', '.wwwwWWv..', '.wwwWWWWv.', 'nswwWWWWv.', 'yyswwWWWv.', 'yyo.wWWWv.', 'YYO..WWv..', 'yyo.......', 'YYO.......', 'yyo.......', 'YYO.......', 'y.o.......'],
+}
+
+
+def aunt(c, cx, g, side, look):
+    """Somebody's aunt in her own armchair, going backwards, with her knitting. She'd rather see where she has been."""
+    cloth = 'moss'
+    key = {'b': C('midnight', 3), 'B': C('midnight', 2), 'r': C('red', 4), 'R': C('red', 2), 'h': C('silver', 4), 'H': C('silver', 3), 's': C('skin', 4), 'S': C('skin', 3), 'P': C('skin', 2), 'k': INK,
+           'w': C('wine', 4), 'W': C('wine', 3), 'v': C('wine', 2), 'y': C('amber', 4), 'o': C('amber', 3), 'Y': C('amber', 3), 'O': C('amber', 2), 'n': C('silver', 4)}
+    if side == 'edge':
+        for x in (cx - 6, cx + 4):
+            c.rect(x, g - 1, x + 1, g, C('timber', 2))
+        slab(c, cx - 7, g - 8, cx + 6, g - 2, cloth, (4, 3, 2, 1))
+        solid(c, box(c, cx + 2, g - 26, cx + 7, g - 4) | ellipse(c.h, c.w, cx + 4.5, g - 26, 3, 2.4), cloth, 3, 2)
+        lay(c, lambda n: n.map(cx - 6, g - 26, AUNT['aside'][:14], key))
+        lay(c, lambda n: (n.rect(cx - 5, g - 13, cx + 4, g - 11, C(cloth, 3)), n.rect(cx - 5, g - 13, cx + 4, g - 13, C(cloth, 5)), n.rect(cx - 5, g - 11, cx + 4, g - 11, C(cloth, 1))), line=(cloth, 0))
+        lay(c, lambda n: n.map(cx - 7, g - 14, AUNT['aside'][12:], key))
+        return
+    if side == 'in':
+        lay(c, lambda n: n.map(cx - 6, g - 31, AUNT['head'][:3], key, flip=look == 1))
+    for x in (cx - 9, cx + 7):
+        c.rect(x, g - 1, x + 1, g, C('timber', 2))
+    m = box(c, cx - 9, g - 24, cx + 8, g - 2) | ellipse(c.h, c.w, cx - .5, g - 24, 9, 4)
+    lay(c, lambda n: solid(n, m, cloth, 3, 2))
+    if side == 'in':
+        for x, y in ((cx - 5, g - 21), (cx, g - 21), (cx + 4, g - 21), (cx - 3, g - 15), (cx + 2, g - 15)):
+            c.rect(x, y, x + 1, y, C(cloth, 1)); c.dot(x, y + 1, C(cloth, 5))
+        return
+    c.fill(box(c, cx - 6, g - 22, cx + 5, g - 9), cloth, 2)
+    for x, t in ((cx - 11, 4), (cx + 7, 2)):
+        lay(c, lambda n: (n.rect(x, g - 12, x + 3, g - 3, C(cloth, t - 1)), n.rect(x, g - 12, x + 3, g - 11, C(cloth, t + 1)), n.rect(x, g - 3, x + 3, g - 3, C(cloth, 1))), line=(cloth, 0))
+    lay(c, lambda n: (n.map(cx - 6, g - 21, AUNT['down'], key, flip=look == 1), n.map(cx - 6, g - 28, AUNT['head'], key, flip=look == 1)), line=(cloth, 0))
+
+
 # --- what is longer than they are goes over a shoulder, along the way they walk: (x, y) of its two ends, a way, from MID and GROUND
 ALONG = {'front': ((8, -46), (9, -6)), 'side': (((-34, -17), (26, -19))), 'back': ((-9, -2), (-8, -42)), 'quarter': ((-20, -40), (22, -5)), 'away': ((-22, -6), (20, -41))}
 
@@ -508,8 +548,8 @@ def carpet_out(c, cx, g, side, look):
 
 
 THINGS = {  # what it is, how many looks it has, how deep it is from the side where it is square
-    'cake': (cake, 2, 0), 'hen': (hen, 2, 0), 'clock': (clock, 2, 4), 'stove': (stove, 1, 0), 'mattress': (mattress, 1, 5), 'mirror': (mirror, 2, 2), 'bell': (bell, 1, 0),
-    'cello': (cello, 2, 3), 'pies': (pies, 1, 4), 'locked': (locked, 2, 4), 'piglet': (piglet, 2, 0), 'goose': (goose, 2, 0), 'pot': (pot, 1, 0), 'hive': (hive, 2, 0),
+    'cake': (cake, 2, 0), 'hen': (hen, 3, 0), 'clock': (clock, 2, 4), 'stove': (stove, 1, 0), 'mattress': (mattress, 1, 5), 'mirror': (mirror, 2, 2), 'bell': (bell, 1, 0),
+    'cello': (cello, 2, 3), 'pies': (pies, 1, 4), 'locked': (locked, 2, 4), 'piglet': (piglet, 3, 0), 'goose': (goose, 3, 0), 'aunt': (aunt, 2, 0), 'pot': (pot, 1, 0), 'hive': (hive, 2, 0),
     'bottles': (bottles, 2, 0), 'tub': (tub, 1, 0), 'door': (door, 1, 2), 'bust': (bust, 2, 0), 'ladder': (ladder_out, 1, 0), 'carpet': (carpet_out, 1, 0),
 }
 LONG = {'ladder': ladder_along, 'carpet': carpet_along}
@@ -615,12 +655,41 @@ def bob():
     return out
 
 
+# The three that get down, on their own feet and seen from the side: standing, its nose to what it likes, and two of running.
+ON_FOOT = {
+    'hen': (['.........rr..', '........rwwr.', '........wkwoo', 'Wv......wwrr.', 'wWv..wwwwwr..', '.wWwwwwwwwW..', '.WwwwWWwwWW..', '..WWWWWwWWv..', '...vWWWWvv...', '....vvvvv....', '.....o..o....', '.....o..o....', '....oO.oO....'],
+            ['.............', '.............', 'Wv...........', 'wWv..www.....', '.wWwwwwwww...', '.WwwwWWwwwW..', '..WWWWWwWWwr.', '...vWWWWvvwwr', '....vvvvv.wkw', '.....o..o..wo', '.....o..o...o', '....oO.oO....', '.............'],
+            ['.........rr..', 'Wv......rwwr.', 'wWv.....wkwoo', '.wW..www.wrr.', '..Wwwwwwwwr..', '..wwWWwwwwW..', '..WWWWWwWWW..', '...vWWWWWvv..', '....vvvvv....', '....o...oo...', '...oo.....o..', '..oO......oO.', '.............'],
+            ['.............', '.........rr..', 'Wv..ww..rwwr.', 'wWv.wwW.wkwoo', '.wWwwwwwwwrr.', '.WwwwWWwwwr..', '..WWWWWwWWW..', '...vWWWWWvv..', '....vvvvv....', '......oo.....', '......oo.....', '.....oOoO....', '.............']),
+    'piglet': (['............2.2.', '...........2332.', '.2..33333333332.', '2.233333333k33P4', '.2333333333334P4', '..33333333334444', '..3333333333222.', '..222333322222..', '..22.22..22.22..', '..2P.2P..2P.2P..'],
+               ['................', '................', '.2..33333333....', '2.2333333333322.', '.23333333333332.', '..3333333333332.', '..33333333333k3.', '..22233332223334', '..22.22..22.2P4P', '..2P.2P..2P.2P..'],
+               ['............2.2.', '.2.........2332.', '2...33333333332.', '.233333333333k3.', '..333333333334P4', '..33333333334P4.', '.2333333333222..', '.22.222222..222.', '22..........2P..', 'P...............'],
+               ['................', '............2.2.', '2..........2332.', '.2..33333333332.', '..2333333333k34.', '..333333333334P4', '..33333333334P4.', '...33333332222..', '...222222222....', '....2P2P2P......']),
+    'goose': (['............wwW.', '...........wwwWW', '...........wkwoO', '...........wwooO', '............wW..', '............wW..', '...........wwW..', '..........wwWW..', 'WW...wwwwwwwW...', '.WwwwwwwWWWWWv..', '..wwwWWWwwwWWv..', '..WwwwwwWWWWv...', '...vWWWWWWvv....', '.....vvvvv......', '......o..o......', '......o..o......', '.....oO.oO......'],
+              ['................', '................', '................', '................', '................', '................', 'WW...wwwww......', '.Wwwwwwwwwwww...', '..wwwWWWwwwwwwW.', '..WwwwwwWWWWWwwW', '...vWWWWWWvv.wwW', '.....vvvvv....wW', '......o..o....wW', '......o..o...wkw', '.....oO.oO...woo', '..............OO', '................'],
+              ['................', '................', '...........wwW..', '..........wwwkwo', '..........wwwoOO', '.........wwW....', '.WW.....wwW.....', '..Wwwwwwww......', '.wwwwWWWWWwv....', 'wwwwwwwwWWWv....', '.wwwWWWWWWv.....', '..vWWWWWvv......', '....vvvvo.......', '....o....oo.....', '...oo.....o.....', '..oO......oO....', '................'],
+              ['................', '...........wwW..', '..........wwwkwo', '..........wwwoOO', '..w......wwW....', '.www....wwW.....', '.wwwww.wwW......', '..wwwwwwww......', '..WwwwwwWWwv....', '.WWwWWWWWWWv....', '..WWWWWWWWv.....', '...vvWWWvv......', '.....vvoo.......', '......oo........', '......oo........', '.....oOoO.......', '................']),
+}
+FEATHERS = {'w': C('plaster', 5), 'W': C('plaster', 4), 'v': C('plaster', 2), 'r': C('red', 3), 'k': INK}
+COATS = {'hen': dict(FEATHERS, o=C('amber', 3), O=C('amber', 2)), 'goose': dict(FEATHERS, o=C('hair', 2), O=C('hair', 1)),
+         'piglet': {'2': C('petal', 1), '3': C('petal', 2), '4': C('petal', 3), 'P': C('petal', 0), 'k': INK}}
+
+
+def on_foot(name, rows):
+    c = Cel(24, 24)
+    c.map(4, 22 - len(rows), rows, COATS[name])
+    ink(c)
+    return c
+
+
 def pieces():
     out = {}
     for name, (_, looks, _) in THINGS.items():
         out[name] = done([standing(name, look) for look in range(looks)], 31.5)
         cels, facts = trimmed([carried(name, way, look) for look in range(looks) for way in WAYS])
         out[name + '_back'] = cels, dict(facts, **({'shoulder': True} if name in LONG else {}))
+    for name, each in ON_FOOT.items():
+        out[name + '_runs'] = [on_foot(name, rows) for rows in each], dict(foot=[12, 22], frames=len(each))
     cels, facts = trimmed([straps(way) for way in WAYS])
     for c in cels:
         if not c.a.any():

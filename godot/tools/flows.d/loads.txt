@@ -1,0 +1,5 @@
+# What doesn't fit in the satchel (features/loads): its flows, as in tools/flows.txt.
+# The day's three by the post box, and the word of whoever sends the one they face.
+loads-word | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,22 --loads cake,ladder,bust --keys w,e,wait --wait 0.4 overflow --lang en | open=dialogue_box said=It's a wedding cake.* answers=Take it / Not now loads=waits cake@41,21, waits ladder@45,21, waits bust@48,21 overflow=0 | town
+# Taken, it is on their back and its place by the box empty; the arrow leads to whom it is for.
+loads-taken | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,22 --loads cake,ladder,bust --keys w,e,1,wait --wait 0.4 --lang en | open=none loads=carried cake 39, waits ladder@45,21, waits bust@48,21 nextsays=Carry Sela's cake.* | town

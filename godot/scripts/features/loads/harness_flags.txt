@@ -1,0 +1,3 @@
+# The loads' harness flags: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--loads | <load[:carried[:hurt]],...> | those of loads.json on the square in the day's stead (Loads), or on the hero's back, the worse for the road; the report's loads=
