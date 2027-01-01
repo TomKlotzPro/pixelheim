@@ -24,13 +24,14 @@ static func who(summary: Dictionary) -> String:
 
 
 ## A chapter as the card names it: the Night of Ash before the first (0),
-## "After the story" past the last.
-static func chapter(number: int) -> String:
+## "After the story" past the last. `told`: the number it is told by, if that is
+## another (MainQuest.told_as).
+static func chapter(number: int, told := 0) -> String:
 	if number <= 0:
 		return Text.t("The Night of Ash")
 	if number > MainQuest.chapters().size():
 		return Text.t("After the story")
-	return Text.t("Chapter %d: %s") % [number, MainQuest.title_of(number)]
+	return Text.t("Chapter %d: %s") % [told if told > 0 else number, MainQuest.title_of(number)]
 
 
 ## "4 h 12 min played, yesterday"

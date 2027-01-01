@@ -247,7 +247,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 ## what they wear (the portrait as they left, PIX-175), level, where, the
 ## chapter and the time played. `chapter` is the one the main quest's next
 ## step is in: 0 on the Night of Ash, past the last (the chapters' count +
-## 1) once the story is told.
+## 1) once the story is told; `told`, the number it is told by.
 static func card(state: Dictionary) -> Dictionary:
 	var hero: Dictionary = state["hero"]
 	return {
@@ -258,6 +258,7 @@ static func card(state: Dictionary) -> Dictionary:
 		"level": hero["level"],
 		"place": state["world"]["position"]["mapId"],
 		"chapter": chapter_of(state),
+		"told": MainQuest.told_as(chapter_of(state), ProgressionState.from_dict(state), SettlementState.from_dict(state)),
 		"playSeconds": int(state.get("playSeconds", 0)),
 	}
 

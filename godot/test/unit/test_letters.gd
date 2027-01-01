@@ -217,7 +217,7 @@ func test_a_letter_leads_to_its_recipient() -> void:
 	assert_eq(lead["title"], "The Letter to Saltmere")
 	assert_eq(Bearing.line(lead), "Deliver Maren's letter to Old Wenna in Saltmere")
 	assert_eq([lead["map_id"], lead["who"]], ["saltmere", "saltmere_wenna"])
-	assert_eq(Journal.chapter_title(MainQuest.next_step(state.progression, state.settlement)), "Chapter 2: The Letter to Saltmere")
+	assert_eq(Journal.chapter_title(MainQuest.next_step(state.progression, state.settlement), state.progression, state.settlement), "Chapter 2: The Letter to Saltmere")
 	assert_string_contains(MainQuest.hint(state.progression, state.settlement, "mayor"), "Take the cliff road to Saltmere with Maren's letter")
 
 
