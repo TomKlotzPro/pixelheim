@@ -31,9 +31,9 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var entry: Dictionary = progression.quests.get(progression.tracked, {})
 		if not quest.is_empty() and not entry.is_empty() and not entry.get("done", false):
 			return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
-		# A villager's tale (Tales).
+		# A villager's tale (Tales); one that waits for its morning gives way till then.
 		var tale := Tales.lead(progression.tracked.trim_prefix(Tales.KEY), GameState)
-		if not tale.is_empty():
+		if not tale.is_empty() and tale["map_id"] != "":
 			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
 		# A notice on the bounty board, followed while its quarry lives.
 		var named := Hunts.named(progression.tracked)

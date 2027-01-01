@@ -161,6 +161,9 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 	if not tale.has("beat"):
 		tale["begun"] = _today(state)
 		state.mark_seen(KEY + id + ":begun")
+		# Said yes to, the Next line leads there: a quest the hero follows keeps it.
+		if state.progression.tracked == "" or state.progression.tracked.begins_with(KEY):
+			state.progression.tracked = KEY + id
 	tale.erase("asked")
 	tale["day"] = _today(state)
 	tale["beat"] = beats[next]["id"] if next < beats.size() else ""

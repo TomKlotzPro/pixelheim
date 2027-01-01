@@ -310,6 +310,16 @@ func test_an_answer_leads_where_it_says_and_a_beat_it_does_not_need_is_stepped_o
 	assert_eq(Tales.beat("last_bucket", state)["id"], "bring", "no need to wait")
 
 
+func test_said_yes_to_it_is_followed_but_for_a_quest_the_hero_follows() -> void:
+	_made_up()
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "tale:last_bucket", "the Next line leads there")
+	state.settlement.tales = {}
+	state.progression.tracked = "cheese_run"
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "cheese_run", "theirs to let go of")
+
+
 func test_what_is_given_leaves_the_pack_and_the_reward_is_paid_once() -> void:
 	_made_up()
 	watch_signals(state)
