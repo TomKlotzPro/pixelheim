@@ -13,3 +13,5 @@ lost-delivered | --map saltmere --at 30,20 --day 3 --hour 11:00 --tale isle_lett
 lost-told | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:yours --walk u --keys e,wait,e,wait,e,wait,wait,e,wait,e,wait,wait,e,wait,wait | tale=isle_letters:told lost=told:.* | travel story
 # A second time, once a day: six more, for the shoes.
 lost-again | --map offing --at 100,27 --day 3 --hour 11:00 --tale isle_letters:told --lost arms:6 --walk u --keys e,wait,e,wait,wait | lost=told:arms\.0:.* open=none | travel story
+# The bottom row of pigeonholes, which nobody mentions.
+lost-hole | --map offing --at 97,25 --day 3 --hour 11:00 --tale isle_letters:round --walk u --keys e,wait | said=.*twelve storeys.* open=dialogue_box | travel story

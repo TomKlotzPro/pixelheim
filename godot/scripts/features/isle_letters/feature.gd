@@ -27,7 +27,11 @@ func stepped(world: World) -> void:
 	every_second(world)
 
 
-func interact(world: World, _cell: Vector2i) -> bool:
+func interact(world: World, cell: Vector2i) -> bool:
+	if world.map.id == Offing.MAP and absi(cell.x - IsleLettersLayer.at(IsleLettersLayer.OFFICE).x) <= 1 and cell.y == IsleLettersLayer.at(IsleLettersLayer.OFFICE).y:
+		# What nobody points out: the bottom row of the office has the hero's name on it, long before she says so.
+		_say(world, {"id": "letter", "name": ""}, LostLetters.doc()["says"]["hole_after" if Tales.told(LostLetters.TALE, GameState) else "hole"])
+		return true
 	var beside := world.folk.beside()
 	if beside.is_empty() or beside["npc"]["id"] != LostLetters.WHO:
 		return false

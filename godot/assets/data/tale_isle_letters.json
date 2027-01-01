@@ -215,6 +215,11 @@
       "\"I delivered it. It said no help was coming. That's out of date now. I think I'll stay.\""
     ],
     "stamp": ["No, don't tell me. I only weigh them. (She stamps your bag. Then, while she's at it, your sail.) Better late."],
+    "hole": [
+      "(Pigeonholes, twelve storeys of them. Bottom row, last on the left: the only one with no dust.)",
+      "(It has your name on. Constance is looking at the sea, very hard.)"
+    ],
+    "hole_after": ["(Your pigeonhole. Empty now. No: there's a biscuit in it, and a slip of paper. \"Two ounces.\")"],
     "again": ["(She weighs all six, twice.) Two sorry, three in love, and a laundry list. That's a good day. Here, for the shoes."]
   }
 }
