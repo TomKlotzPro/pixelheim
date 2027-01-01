@@ -42,7 +42,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 ## The one that lies where the hero stands or faces.
 func _by(world: World, cell: Vector2i) -> Dictionary:
-	if world.view == null or not world.view.actors.has_node(PurseByRoad.NODE):
+	if world.view == null or world.view.actors == null or not world.view.actors.has_node(PurseByRoad.NODE):
 		return {}
 	var purse := Purses.lies(world.map.id, GameState, PurseByRoad.asked)
 	return purse if not purse.is_empty() and PurseByRoad.cell_of(purse) in [cell, world.player_cell] else {}

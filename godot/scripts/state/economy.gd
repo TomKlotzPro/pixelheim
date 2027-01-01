@@ -424,7 +424,7 @@ static func _quest_stage(quest: Dictionary) -> float:
 ## (a monster's own) and loot (what a region's kills drop: the old
 ## mountain's floors, their patches and hoards left play with PIX-257). A
 ## shop counts only with it on its shelves at `stock_stage` and the town's
-## age `town_tier`.
+## age `town_tier`, and never one nobody is to hear of (`secret`, Rook's back room).
 static func material_sources(item_id: String, town_tier := 4, stock_stage := 99, with_quests := true) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var shop_maps := {}
@@ -434,7 +434,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 		if npc.has("shop"):
 			shop_maps[npc["shop"]] = npc["mapId"]
 	for shop_id: String in _data()["shops"]:
-		if item_id in shop_stock(shop_id, stock_stage, town_tier):
+		if not shop(shop_id).get("secret", false) and item_id in shop_stock(shop_id, stock_stage, town_tier):
 			out.append(_lead("shop", Text.t("sold by %s") % Text.mid(String(shop(shop_id)["keeper"])), place_stage(shop_maps.get(shop_id, ""))))
 	# A region's own material grows in its patches and turns up after its fights.
 	var materials := Bestiary.region_materials()

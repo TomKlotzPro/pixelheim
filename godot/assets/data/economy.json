@@ -246,6 +246,7 @@
     },
     "back_room": {
       "id": "back_room",
+      "secret": true,
       "keeper": "Rook",
       "sprite": "smuggler",
       "greeting": "No questions. That goes for me too. ...What do you want it for? Sorry. Habit.",
