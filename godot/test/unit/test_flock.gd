@@ -66,3 +66,11 @@ func test_the_odd_one_comes_along_behind() -> void:
 	for i in 60 * 4:
 		flock.step(1.0 / 60.0, hero)
 	assert_lt(flock.at[0].distance_to(hero), Flock.HEEL + 6.0)
+
+
+func test_one_that_begins_shut_in_steps_out() -> void:
+	var flock := Flock.new(PackedVector2Array([Vector2(810, 430), Vector2(880, 470)]), 0, FIELD, PEN, Vector2(PEN.position.x, 554), 30.0,
+		func(spot: Vector2) -> bool: return not Rect2(872, 462, 16, 16).has_point(spot))
+	for i in 60 * 2:
+		flock.step(1.0 / 60.0, flock.at[1] + Vector2(-30, 0))
+	assert_gt(flock.at[1].x, 888.0, "off the scarecrow's feet")

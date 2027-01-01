@@ -35,6 +35,8 @@ var fear := PackedFloat32Array()
 var home := PackedByteArray()
 ## The one that follows.
 var odd := 0
+## Where whoever herds them by `shepherded` is bound.
+var wanted: Vector2
 ## How many were run at.
 var ran := 0
 var pen: Rect2
@@ -107,7 +109,8 @@ func loose() -> Array[int]:
 func shepherded(from: Vector2) -> Vector2:
 	var out := loose()
 	if out.is_empty():
-		return from.direction_to(gate + Vector2(-20.0, 0.0) if from.x < gate.x - 4.0 and absf(from.y - gate.y) > 5.0 else pen.get_center())
+		wanted = gate + Vector2(-20.0, 0.0) if from.x < gate.x - 4.0 and absf(from.y - gate.y) > 5.0 else pen.get_center()
+		return from.direction_to(wanted)
 	var mid := Vector2.ZERO
 	for i in out:
 		mid += at[i] / out.size()
@@ -132,7 +135,8 @@ func shepherded(from: Vector2) -> Vector2:
 	var off := from - hub
 	var turn := off.angle_to(behind)
 	var near := from.distance_to(at[nearest])
-	var goes := from.direction_to(hub + behind * (girth + 36.0))
+	wanted = hub + behind * (girth + 36.0)
+	var goes := from.direction_to(wanted)
 	if off.length() < girth + 70.0:
 		if absf(turn) > 0.4:
 			goes = off.normalized().rotated(signf(turn) * PI / 2.0) + off.normalized() * clampf((girth + 42.0 - off.length()) / 16.0, -1.0, 1.0)
@@ -244,13 +248,13 @@ func _settles(i: int) -> Vector2:
 
 func _moves(i: int, by: Vector2) -> void:
 	for how: Vector2 in [by, Vector2(by.x, 0.0), Vector2(0.0, by.y)]:
-		if how.length() > 0.001 and _passes(at[i], at[i] + how + how.normalized() * 3.0) and (home[i] or open.call(at[i] + how)):
+		if how.length() > 0.001 and passes(at[i], at[i] + how + how.normalized() * 3.0) and (home[i] or open.call(at[i] + how) or not open.call(at[i])):
 			at[i] += how
 			return
 	way[i] *= 0.5
 
 
-func _passes(from: Vector2, to: Vector2) -> bool:
+func passes(from: Vector2, to: Vector2) -> bool:
 	for fence in fences:
 		if Geometry2D.segment_intersects_segment(from, to, fence[0], fence[1]) != null:
 			return false
