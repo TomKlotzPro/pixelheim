@@ -1,5 +1,5 @@
 """Who lives in Blackiron's houses and is met nowhere else (indoors_blackiron.py draws the rooms)."""
-from folk_looks import FLAME, HANGS, PIT_LAMP, R
+from folk_looks import BRACES, FLAME, HANGS, PIT_LAMP, R
 from kit import C
 
 HOMES = {}
@@ -53,3 +53,43 @@ HOMES['home_lampman'] = dict(
           {'l': [(18, 30), (18, 34), (24, 33)], 'r': [(28, 30), (31, 33), (28, 30)], 'front': 'l', 'things': [('lamp', 'r', 0), ('rag', 'l', 1)]},
           {'l': [(18, 30), (18, 34), (25, 32)], 'r': [(28, 30), (31, 33), (28, 30)], 'front': 'l', 'things': [('lamp', 'r', 0), ('rag', 'l', 1)]},
           {'l': [(18, 30), (18, 34), (22, 34)], 'r': [(28, 30), (32, 32), (29, 26)], 'front': 'r', 'things': [('lamp', 'r', 0)], 'head': (1, 0)}])
+
+# Dagny's father, who stood at the winding engine for thirty years and has never been down himself: big hands, a clean collar.
+HOMES['home_winder'] = dict(
+    build='stout', skin='tan', H=('mist', 5), A=('slate', 4), C=('umber', 2), X=('hide', 3), bare=.5, sit='talk', over=BRACES, bowed=1,
+    head=((0, R('''...XXXxxx....
+                   .XXXXxxxxxz..
+                   XXXxxxxxxxzz.
+                   .zzzzzzzzzzz.
+                   HhffffffffshJ
+                   HhWWWffWWWshj
+                   .hf^fff^fsjj.
+                   .sfefffefsSj.
+                   ..fffFffffs..
+                   ..HHHhHhhhj..
+                   .HHhhmmhhhjj.
+                   ..j.sffs..j..
+                   ....ssss.....''')),
+          (0, R('''..XXXXxx....
+                   .XXXXxxxx...
+                   XXXxxxxxxxx.
+                   ..zzzzzzzzzz
+                   .HHhhfffff..
+                   .HhhhFfWWW..
+                   ..hhsfff^ff.
+                   ..hjsffefff.
+                   ...jsfffffFf
+                   ....ssHHHHf.
+                   ....sHHhhhh.
+                   ....sssffj..''')),
+          (0, R('''...XXXxxx....
+                   .XXXXxxxxxz..
+                   XXXxxxxxxxzz.
+                   .XXxxxxxxxz..
+                   .zzzzzzzzzzz.
+                   .HHhHhhhhhhj.
+                   .HhhhhhhhhjJ.
+                   ..fhhhjhhjs..
+                   ...jhhhjjj...
+                   ...ssssssS...
+                   ....sssss....'''))))

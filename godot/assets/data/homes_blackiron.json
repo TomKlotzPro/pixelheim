@@ -244,34 +244,91 @@
     },
     {
       "id": "home_wheel",
-      "bare": true,
       "mapId": "blackiron",
       "door": [32, 25],
       "name": "Dagny's house",
-      "shell": "alchemist",
-      "yard": {"land": "mine", "things": []},
+      "shell": "wheel",
+      "yard": {
+        "land": "mine",
+        "things": [
+          ["rock_burnt_1", -1.6, 4.6],
+          ["dead_small_1", -3.0, 7.4],
+          ["barrel", 0.2, 9.6],
+          ["ash_stone_2", -2.4, 12.2],
+          ["ash_stone_1", 19.6, 4.0],
+          ["dead_2", 21.4, 8.6],
+          ["handcart", 19.9, 11.6],
+          ["rock_burnt_2", 13.4, 13.6]
+        ]
+      },
       "pieces": [
-        ["window", 3, 0, 6],
-        ["wall_lamp", 5, 0, 2],
-        ["wall_lamp", 10, 0, -4],
-        ["window", 14, 0, 12],
-        ["rug_green", 5, 3, 8],
-        ["door_mat", 8, 9],
-        ["bed_straw", 2, 2],
-        ["books_pile", 3, 2, 3],
-        ["hearth_home", 7, 2],
-        ["log_basket", 9, 2, 6],
-        ["armchair", 9, 4, 2, 4],
-        ["shelf_books", 16, 2, 3],
-        ["plant_1", 17, 8],
-        ["chair_right", 11, 7, 5, 2],
-        ["table_round_2", 12, 7],
-        ["chair_left", 14, 7, -5, 2],
-        ["barrel", 2, 9],
-        ["crate", 3, 9, 3],
-        ["shelf_jars", 15, 5]
+        ["range_dagny", 2, 2],
+        ["bell_winder", 5, 0],
+        ["chair_winder", 5, 2, 0, 10],
+        ["wheel_peas", 6, 2, 0, 0],
+        ["window_peas", 9, 0],
+        ["helmets_peas", 9, 2, 8],
+        ["slate_smiles", 12, 0],
+        ["shelf_ores", 13, 0],
+        ["crate_hilda", 13, 2, 4],
+        ["bed_dagny", 15, 2],
+        ["bed_winder", 2, 6],
+        ["table_deal", 11, 5, 4],
+        ["stool_deal", 10, 5, 2, 0],
+        ["stool_deal", 13, 5, 6, 0],
+        ["bucket_suds", 14, 8, 4],
+        ["slippers_row", 11, 9, 8],
+        ["black_line", 6, 9],
+        ["footprint", 9, 7, 6, 2]
       ],
-      "folk": [{"who": "mines_dagny", "hours": [19, 6], "bed": [2, 2], "line": "Asleep."}]
+      "folk": [
+        {
+          "who": "mines_dagny",
+          "hours": [19, 22.5],
+          "x": 12,
+          "y": 7,
+          "face": "left",
+          "lines": ["Boots. No, further back. There's a line.", "The mine has me from six to six. It doesn't get the floor."]
+        },
+        {"who": "mines_dagny", "hours": [22.5, 6], "bed": [15, 2], "line": "Asleep, and clean to the elbows. Beyond that, she says, it's a matter of opinion."},
+        {
+          "id": "home_wheel_winder",
+          "sprite": "home_winder",
+          "hours": [6, 19],
+          "x": 7,
+          "y": 3,
+          "face": "up",
+          "line": "Thirty years I wound the men up and down. Now it's the sweet peas. A quarter turn an hour, so each gets the window."
+        },
+        {
+          "id": "home_wheel_winder",
+          "sprite": "home_winder",
+          "hours": [19, 22.5],
+          "x": 5,
+          "y": 3,
+          "face": "left",
+          "seat": [86, 60],
+          "pose": "sit",
+          "line": "I've never been down there myself. I just let everybody else go, very slowly."
+        },
+        {
+          "id": "home_wheel_winder",
+          "sprite": "home_winder",
+          "hours": [22.5, 6],
+          "bed": [2, 6],
+          "line": "Asleep. His right hand hasn't let go of the lever yet."
+        }
+      ],
+      "sheet": "indoors_blackiron",
+      "size": [18, 12],
+      "reads": {
+        "range_dagny": "Where others hang a sword, she has hung the good pick. It has settled more arguments.",
+        "shelf_ores": "Her finds, from best to worst. The last one is a pebble. She hadn't the heart to tell it.",
+        "slate_smiles": "Hilda's smiles, one stroke a year. The fourth is drawn lightly. It may have been a sneeze.",
+        "crate_hilda": "For Hilda, at the forge in Pixelheim. The card says: no need to smile. But tell me if you do.",
+        "slippers_row": "Felt slippers, for whoever calls. One pair is your size. It has been waiting for some time.",
+        "footprint": "One footprint, past the line. A left one, and Brann's. She hasn't scrubbed it out: it's evidence."
+      }
     }
   ]
 }
