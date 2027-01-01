@@ -161,7 +161,7 @@ func next_hint() -> void:
 ## as long as it hunts them. Once it falls, the hero gets away or the fight
 ## has gone on a while, the hint shows, if its moment lasts (hint_there).
 func hints_wait() -> bool:
-	if hud.world.messages.hint_up() != "" or hud.cards.card_up():
+	if hud.world.messages.hint_up() != "" or hud.cards.card_up() or hud.world.player.chasing != null:
 		return true
 	return hud.world.foes.boss_hunting() != null and GameClock.played() - hud.world.foes.boss_noticed_at < BOSS_HINT_S
 

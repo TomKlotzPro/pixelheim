@@ -265,6 +265,16 @@ func test_one_is_offered_a_morning_by_order_and_any_number_go_on() -> void:
 	assert_eq(Tales.offered(state), "")
 
 
+func test_one_begun_is_followed_unless_something_else_is() -> void:
+	_made_up()
+	state.progression.tracked = "slime_trouble"
+	Tales.go_on("leaning_house", state)
+	assert_eq(state.progression.tracked, "slime_trouble", "what they follow stays")
+	state.progression.tracked = ""
+	Tales.choose("last_bucket", "ask", "yes", state)
+	assert_eq(state.progression.tracked, "tale:last_bucket", "they said yes: it leads them")
+
+
 func test_not_now_keeps_nothing_and_is_asked_again_behind_the_others() -> void:
 	_made_up()
 	Tales.choose("last_bucket", "ask", "later", state)

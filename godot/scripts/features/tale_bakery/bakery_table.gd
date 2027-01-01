@@ -8,6 +8,7 @@ extends MapLayer
 
 const ART := "tale_bakery"
 const GROUP := &"bakery_table"
+const PARASOL := "parasol"
 const CELL := Vector2i(93, 33)
 const WINDOW := Vector2(1390, 456)
 ## One day in so many, and the hour they get up from it.
@@ -52,6 +53,13 @@ func build(view: MapView, slices: Slicer) -> void:
 		slices.add("bakery_table", func() -> void: lay(view))
 
 
+## The parasol somebody puts up over the table when it rains.
+static func shelter(view: MapView) -> void:
+	var over := view.actors.get_node_or_null(PARASOL) as Sprite2D
+	if over != null:
+		over.visible = Weather.rain_at(GameState.world.steps) > 0.0
+
+
 ## The table as it is now, in place of what stood there.
 static func lay(view: MapView) -> void:
 	for node in view.actors.get_children():
@@ -66,6 +74,14 @@ static func lay(view: MapView) -> void:
 	stand_on(view, sprite, CELL, Vector2(12, 15) - WorldArt.foot(ART, piece)).add_to_group(GROUP)
 	if not GameState.settings.reduce_motion:
 		sprite.play()
+	# Behind them, and open while it rains (`shelter`).
+	var over := WorldArt.sprite(ART, PARASOL)
+	over.name = PARASOL
+	over.material = MapLayer.see_through_material()
+	over.position = (Vector2(CELL) * TILE + Vector2(12, 11)).round()
+	over.add_to_group(GROUP)
+	view.actors.add_child(over)
+	shelter(view)
 	var goose := Sprite2D.new()
 	goose.texture = WorldArt.texture(ART, "goose")
 	goose.centered = false

@@ -418,6 +418,11 @@ func _fighting() -> bool:
 	return world.foes.in_fight(Foes.CALM_S) or _card_up()
 
 
+## Running after something, they read nothing (Player.chasing): it all waits.
+func _chasing() -> bool:
+	return world != null and world.player != null and world.player.chasing != null
+
+
 func _card_up() -> bool:
 	return world != null and world.hud != null and world.hud.cards.card_up()
 
@@ -598,6 +603,9 @@ func update() -> void:
 	_drop_past()
 	_hold_hint_for_card()
 	_old_news()
+	if _chasing():
+		_step_aside()
+		return
 	var fighting := _fighting()
 	if fighting:
 		# What can wait and stands there as one starts waits it out: Wenna's
