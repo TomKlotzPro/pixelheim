@@ -169,6 +169,27 @@ func test_every_age_of_every_kind_has_room_round_it() -> void:
 			await get_tree().process_frame
 
 
+## Where the five have no room at their size they are all drawn smaller, and
+## still stand on one line.
+func test_a_wide_kind_s_ages_stand_on_one_line() -> void:
+	_with("owl", 12)
+	var page := _page()
+	var heights := []
+	for wide: int in [400, 50]:
+		page.marks = page.marks.duplicate(true)
+		page.marks["ages"].merge({"wide": wide, "top": 0}, true)
+		page._draw()
+		var feet := {}
+		for age in Pets.AGES:
+			var drawn := page.page.get_node("age_%d" % age) as Control
+			feet[drawn.get_rect().end.y] = true
+			if age == 0:
+				heights.append(drawn.size.y)
+		assert_eq(feet.size(), 1, "%d wide: one line" % wide)
+	assert_almost_eq(heights[1] / heights[0], AnimalScreen.SMALLER / AnimalScreen.SMALL, 0.001)
+	page.close()
+
+
 func _press(code: Key, letter := "") -> void:
 	var key := InputEventKey.new()
 	key.keycode = code
