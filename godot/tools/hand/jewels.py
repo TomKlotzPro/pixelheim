@@ -3,6 +3,7 @@ mirror, a case of glass on carved feet. Every jewel has its own place in each (`
 small drawing, in its metal and its stone, lit by night.
 
 python -B jewels.py [folder]: draws them all again from nothing: jewels.png, jewels_lit.png, jewels.json."""
+import colorsys
 import sys
 from things_shapes import *
 from furniture import candle, leg, panel, piece, stand, top, worn
@@ -248,12 +249,12 @@ PIECES = (jewel_table, jewel_mirror, jewel_case)
 # away from the case (WAYS, a half turn of them), larger the further it fell, white here: the game gives it the colour of its jewel (THROWS)
 GLINTS = (['o'], ['.o.', 'oWo', '.o.'], ['..o..', '..W..', 'oWWWo', '..W..', '..o..'])
 SPOTS, WAYS = ((4, 1.8), (6, 2.6), (8.5, 3.4)), 8
-THROWS = {
-    'band_of_grit': ('slate', 4), 'ring_of_clarity': ('ice', 3), 'quickstep_ring': ('gilt', 4), 'garnet_ring': ('red', 2), 'sapphire_ring': ('blue', 2),
-    'bone_charm': ('ivory', 3), 'inkwell_charm': ('blue', 1), 'rabbit_foot': ('gilt', 3), 'lodestone_charm': ('ember', 4), 'moon_pendant': ('hoar', 3),
-    'fang_necklace': ('ivory', 3), 'wolfstooth_collar': ('ember', 3), 'hawk_brooch': ('copper', 3), 'owl_brooch': ('red', 2), 'lion_brooch': ('gilt', 3),
-    'refill_ring': ('water', 3), 'skaters_ring': ('ice', 3), 'drowned_signet': ('moss', 4), 'ferrymans_coin': ('gilt', 3), 'smugglers_compass': ('red', 3),
-    'duelists_ring': ('gilt', 2), 'miras_thimble': ('silver', 4), 'spoon_on_a_string': ('red', 2), 'gulp_tooth': ('gold', 3), 'kings_signet': ('gold', 4),
+THROWS = {                                                                     # by its stone, or else by its story: no two alike in a row
+    'band_of_grit': ('umbra', 2), 'ring_of_clarity': ('water', 3), 'quickstep_ring': ('gold', 3), 'garnet_ring': ('red', 2), 'sapphire_ring': ('soul', 1),
+    'bone_charm': ('flame', 2), 'inkwell_charm': ('blue', 1), 'rabbit_foot': ('grass', 1), 'lodestone_charm': ('flame', 1), 'moon_pendant': ('soul', 2),
+    'fang_necklace': ('gold', 4), 'wolfstooth_collar': ('ember', 3), 'hawk_brooch': ('flame', 1), 'owl_brooch': ('umbra', 2), 'lion_brooch': ('gold', 3),
+    'refill_ring': ('water', 3), 'skaters_ring': ('soul', 1), 'drowned_signet': ('grass', 1), 'ferrymans_coin': ('gold', 3), 'smugglers_compass': ('red', 2),
+    'duelists_ring': ('umbra', 2), 'miras_thimble': ('soul', 2), 'spoon_on_a_string': ('red', 2), 'gulp_tooth': ('gold', 3), 'kings_signet': ('ember', 4),
 }
 
 
@@ -279,7 +280,13 @@ def jewel(name, cel, foot):
     y, x = np.argwhere(cel.glow >= 0)[0] if (cel.glow >= 0).any() else np.argwhere(cel.a)[0]
     cel.glow = np.where(cel.a, cel.c, cel.glow)                                # their own candle lights them whole
     ramp, tone = THROWS[name]
-    return cel, {'foot': foot, 'catches': [int(x), int(y)], 'throws': PAINTBOX[ramp][tone]}
+    return cel, {'foot': foot, 'catches': [int(x), int(y)], 'throws': lamplight(PAINTBOX[ramp][tone])}
+
+
+def lamplight(paint):
+    """A paint as a light: its hue, deeper and at its brightest. Thrown as it is on a warm floor, a paint looks like a scrap of paper."""
+    hue, deep, _ = colorsys.rgb_to_hsv(*(int(paint[i:i + 2], 16) / 255 for i in (0, 2, 4)))
+    return '%02x%02x%02x' % tuple(round(v * 255) for v in colorsys.hsv_to_rgb(hue, min(deep * 1.35, 1), 1))
 
 
 def everything():

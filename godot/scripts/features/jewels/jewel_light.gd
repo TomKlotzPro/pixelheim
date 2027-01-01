@@ -26,7 +26,7 @@ const OUT_S := 1.4
 const LASTS_S := 7.5
 const FADES_S := 1.8
 const TURNS := 0.07
-const BRIGHT := 0.62
+const BRIGHT := 0.5
 const SQUASHED := 0.62
 
 var _spots: Array[Dictionary] = []

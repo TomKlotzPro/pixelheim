@@ -99,7 +99,7 @@ func _piece_card(piece: Dictionary, verb: String, line: String) -> Dictionary:
 
 func _chosen_card() -> Dictionary:
 	if resting:
-		return {"words": "%s %s" % [Text.t("A bed for every jewel there is, and nobody sells one by mistake."), Text.t("Drag jewels in and out.")]}
+		return {"words": "%s %s" % [Text.t("A bed for every jewel, and nobody sells one by mistake."), Text.t("Drag jewels in and out.")]}
 	if spot == "":
 		return _piece_card(rows[selected]["piece"], Text.t("lay it down"), "")
 	if _hung().has(spot):
