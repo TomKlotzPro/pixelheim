@@ -24,3 +24,5 @@ geraniums-push | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale
 geraniums-push-left | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:push --walk u --keys e,wait,wait,wait,esc,wait | tale=geraniums:push.due geraniums=.*lean.1.00 open=none | town story
 # Told: each on its sill; the lady has another one to place.
 geraniums-again | --map town_tall_blue --town-tier 4 --at 6,6 --day 3 --hour 14:00 --tale geraniums:told --walk u --keys e,wait,e,wait,e,wait | geraniums=hand.felix;.* open=none | town story rooms
+# Pushed far too hard, it leans the other way, for good.
+geraniums-over | --map town --town-tier 4 --at 86,39 --day 3 --hour 11:00 --tale geraniums:push --walk u --keys e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e,e --wait 30 | tale=geraniums:told geraniums=.*lean.-0.35 open=none | town story
