@@ -409,3 +409,18 @@ func test_the_forge_says_what_a_tempering_makes() -> void:
 	var after := int(Catalog.item("iron_sword")["damage"]) + 3
 	assert_eq(forge.card({"cost": 10}, Catalog.item("iron_sword"), sword)["numbers"], [{"label": "Damage", "now": str(after - 1), "then": str(after), "better": true}])
 	assert_eq(forge.card({"cost": 10}, Catalog.item("bread"), {"itemId": "bread", "bonus": 0})["numbers"], [], "nothing for what the forge raises no number of")
+
+
+## What the Menu's book counts: a find for an empty place, once a place, until
+## it's worn; never against a set's piece.
+func test_what_would_serve_better_waits_to_be_worn() -> void:
+	state.pack.gear.clear()
+	state.pack.equipped.clear()
+	_wear("iron_sword")
+	assert_eq(state.trade.better_waiting(), [] as Array[String])
+	_carry("rusty_sword")
+	var cap := _carry("leather_cap")
+	_carry("leather_cap")
+	assert_eq(state.trade.better_waiting(), [cap["uid"]] as Array[String], "one a place, and no worse sword")
+	state.upkeep.equip(cap["uid"])
+	assert_eq(state.trade.better_waiting(), [] as Array[String], "the second is the same")

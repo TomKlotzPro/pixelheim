@@ -91,3 +91,6 @@ reed-arrow | --map overworld --town-tier 0 --seen maren_tin --delivered slime_tr
 # level when it is well over the hero's.
 pelt-arrow | --map overworld --seen maren_tin --taken wren_leather --follow wren_leather --level 2 --at 62,44 --wait 0.5 --zoom play --lang en | nextsays=Wolf pelts brought \(0/2\).- The Whispering Forest, level 4 | gathering quest hud field
 trophy-cap | --map town_house --house-tier 2 --at 12,3 --keys w | cell=\(12, 3\) prompt=shown | rooms
+# A find better than what is worn is never left unseen: counted on the Menu's
+# book, told once, and the pack opens on it, so E wears it.
+better-told | --map town --town-tier 4 --at 30,24 --spare leather_cap inventory | open=inventory_screen hint=wear verdict=better 2 | screen

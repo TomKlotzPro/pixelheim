@@ -297,6 +297,7 @@ class StillNpc:
 func test_e_reaches_whoever_stands_in_a_cell_that_touches() -> void:
 	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 	world.map = MapData.new()
+	world.view = autofree(MapView.new(world.map, null))
 	world.player = preload("res://test/bare_hero.gd").new()
 	world.folk = Folk.new()
 	world.folk.world = world

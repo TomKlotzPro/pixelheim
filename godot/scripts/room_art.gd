@@ -213,8 +213,5 @@ static func plan(room_key: String, grid: Dictionary, steps := {}, shut: Array[Re
 				continue
 			if fixture != "":
 				out["over"][cell] = fixture
-			# A bed's foot stays walkable: the inn wakes its guests there. The
-			# chamber's great bed is as wide as a room, one goes round it.
-			if fixture != "bed" or set_down["cells"].size.x > 1:
-				out["blocked"].append(cell)
+			out["blocked"].append(cell)
 	return out

@@ -157,3 +157,17 @@ func test_vex_talks_before_his_counter_only_while_his_quest_waits() -> void:
 	assert_eq(state.pack.items.get("greater_potion", 0), 1)
 	assert_false(waits.call(), "done: the counter")
 	assert_false(Quests.awaits_word("shopkeeper", state.progression.quests, state.pack.items), "Odo gives no quest")
+
+
+## Vex and Hilda hand over the reeds their errands take: one walk to the marsh
+## is the inn's, not three. Made before it was asked, nothing is given.
+func test_a_giver_hands_over_what_their_errand_takes() -> void:
+	state.pack.items.erase("marsh_reed")
+	state.questing.resolve_quests("alchemist_vex")
+	assert_eq(int(state.pack.items.get("marsh_reed", 0)), 1)
+	state.questing.resolve_quests("alchemist_vex")
+	assert_eq(int(state.pack.items.get("marsh_reed", 0)), 1, "once")
+	state.progression.quests.erase("herbs_for_vex")
+	state.progression.crafted["potion_hp"] = 1
+	state.questing.resolve_quests("alchemist_vex")
+	assert_eq(int(state.pack.items.get("marsh_reed", 0)), 1, "already brewed")

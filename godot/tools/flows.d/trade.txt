@@ -19,7 +19,7 @@ shop-put-on | --map town --at 46,23 --town-tier 0 --role mage --level 3 --day 2 
 # A night at the inn: paid for, and woken at six (PIX-246).
 # The night's dream plays on a place of its own (PIX-577): passed, the hero is
 # back by the bed, the inn drawn again round them, the world running.
-sleep | --map town_inn night sleep | map=town_inn cell=\(2, 3\) gold=20 paused=false open=none clock=06:00 | rooms night story
+sleep | --map town_inn night sleep | map=town_inn cell=\(2, 4\) gold=20 paused=false open=none clock=06:00 | rooms night story
 # PIX-687: one E on an inn bed took the night's 10 gold, no price asked. It
 # asks first, as the tent and the deed do: a question with no face, sleep
 # or not tonight; not tonight and Esc leave the gold where it is. A fallen

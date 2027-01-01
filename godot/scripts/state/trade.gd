@@ -323,6 +323,25 @@ func waiting(item_id: String) -> Dictionary:
 	return {}
 
 
+## The gear in the pack that would serve the hero better than what they wear, a
+## piece a place, by uid: counted on the Menu's book until it's worn. What a
+## set, a named piece or a quirk gives isn't weighed, so nothing is said
+## against one worn.
+func better_waiting() -> Array[String]:
+	var places: Array[String] = []
+	var out: Array[String] = []
+	for piece in owner.pack.gear:
+		var place := String(Catalog.item(piece["itemId"]).get("slot", ""))
+		if place in places or verdict(piece) != "better":
+			continue
+		var worn := worn_against(piece["itemId"])
+		if not worn.is_empty() and (Catalog.item(worn["itemId"]).has("set") or Catalog.is_unique(worn["itemId"]) or InventoryState.quirk_of(worn) != ""):
+			continue
+		places.append(place)
+		out.append(piece["uid"])
+	return out
+
+
 ## Whether two pieces' damage grows with the same stat (armour with none).
 static func same_scaling(piece: Dictionary, worn: Dictionary) -> bool:
 	return Catalog.item(piece["itemId"]).get("scaling", "") == Catalog.item(worn["itemId"]).get("scaling", "")

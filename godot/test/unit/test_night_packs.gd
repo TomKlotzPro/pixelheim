@@ -304,3 +304,12 @@ func test_the_nights_homes_stand_on_open_ground() -> void:
 			if other["id"] != spawn["id"]:
 				var gap := maxi(absi(int(other["x"]) - home.x), absi(int(other["y"]) - home.y))
 				assert_gte(gap, 6, "%s keeps apart from %s" % [spawn["id"], other["id"]])
+
+
+## Nobody who lives out there has a pack for a neighbour: two skeletons walked
+## Saltmere's street by night, a cell from Wenna's smile.
+func test_no_pack_lives_by_a_hamlets_folk() -> void:
+	for spawn: Dictionary in Bestiary._data()["spawns"]:
+		for npc: Dictionary in Npcs.on_map(spawn["mapId"], 4, []):
+			var off := Vector2(float(spawn["x"]) - float(npc["x"]), float(spawn["y"]) - float(npc["y"])).length()
+			assert_gt(off, 6.5, "%s is %.1f cells from %s" % [spawn["id"], off, npc["id"]])

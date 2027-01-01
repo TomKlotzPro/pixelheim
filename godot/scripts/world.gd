@@ -417,6 +417,7 @@ func _build_hud() -> void:
 	)
 	GameState.gold_changed.connect(func(_gold: int) -> void: hud.dock.refresh())
 	GameState.inventory_changed.connect(hud.dock.refresh)
+	GameState.inventory_changed.connect(hud.hints.hint_wear)
 	GameState.healed.connect(hud.dock.refresh)
 	GameState.message.connect(messages.flash)
 	# A quest's count, the Post's words: they wait out a fight (PIX-334).

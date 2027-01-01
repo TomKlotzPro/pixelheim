@@ -47,6 +47,8 @@ func test_the_cap_stands_over_what_e_takes_first() -> void:
 	var kept: ProgressionState = GameState.progression
 	GameState.progression = ProgressionState.new()
 	GameState.progression.prologue = Prologue.DONE
+	# The bounty board has something on it: bare, it leaves E to the folk.
+	GameState.progression.hunted.append("greymaw")
 	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
 	world.map = MapData.new()
 	world.map.id = "town"
@@ -133,6 +135,8 @@ class SaidMessages extends Messages:
 func test_the_cap_and_e_take_the_same_target() -> void:
 	var kept: ProgressionState = GameState.progression
 	GameState.progression = ProgressionState.new()
+	# A bare bounty board leaves E to the folk.
+	GameState.progression.hunted.append("greymaw")
 	var signs: Dictionary = GameState.post.signs.duplicate()
 	GameState.post.signs["gate"] = "Bram"
 	var targets: Array[Dictionary] = [
@@ -753,3 +757,28 @@ func test_a_hoards_cap_waits_out_the_boss() -> void:
 	world.hud.boss_bar.modulate.a = 1.0
 	assert_false(interaction.things.cap_over(&"chest", Vector2i(5, 5)).has_area(), "none while a boss has the bar")
 	assert_true(interaction.things.cap_over(&"gate", Vector2i(5, 5)).has_area(), "what a fight is won with keeps its own")
+
+
+## Sela's rum, found before she spoke of it, was thanked and paid for in one
+## word: she says what it is first.
+func test_a_thing_found_unasked_is_asked_for_before_its_thanks() -> void:
+	var kept: ProgressionState = GameState.progression
+	var items: Dictionary = GameState.pack.items.duplicate()
+	GameState.progression = ProgressionState.new()
+	GameState.progression.prologue = Prologue.DONE
+	GameState.progression.quests = {"slime_trouble": {"progress": 3, "done": true}, "maren_relics": {"progress": 0, "done": false}}
+	GameState.pack.items["smugglers_rum"] = 1
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.map = MapData.new()
+	var interaction: Interaction = autofree(Interaction.new())
+	interaction.world = world
+	var rum := Quests.by_id("sela_rum")
+	for taken: bool in [false, true]:
+		if taken:
+			GameState.progression.quests["sela_rum"] = {"progress": 0, "done": false}
+		interaction.talks.talk(Npcs.by_id("innkeeper", []))
+		var box: DialogueBox = world.get_child(-1)
+		assert_eq(box.npc["lines"], [rum["completed"]] if taken else [rum["accepted"], rum["completed"]])
+		box.free()
+	GameState.progression = kept
+	GameState.pack.items.assign(items)

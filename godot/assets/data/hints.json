@@ -14,6 +14,10 @@
   "last_instant": {"text": "Roll just as a blow lands: your next blow hits much harder."},
   "fright": {"text": "Monsters far below your level run from you."},
   "skill": {"text": "{skill}: press {slot} to use it.", "touch": "{skill}: tap its button to use it."},
+  "wear": {
+    "text": "Better than what you wear: press {key:inventory}, then {key:interact} to put it on.",
+    "touch": "Better than what you wear: it's in your pack, from the Menu."
+  },
   "journal": {"text": "Press {key:journal} to open your journal.", "touch": "Open your journal from the Menu."},
   "forget": {"text": "Old Hessa at the shrine gives your points back: free once, then for gold."},
   "skill_full": {

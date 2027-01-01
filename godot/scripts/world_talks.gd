@@ -6,6 +6,9 @@ extends Node
 ## word (`talk`) - the night's, the story's, a question of theirs, else their
 ## own lines with the day's news round them - and what hearing it out leads to.
 
+## The bed a guest of the inn sleeps in.
+const INN_BED := Vector2i(2, 2)
+
 var interaction: Interaction
 var world: World:
 	get:
@@ -332,6 +335,9 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		# talks before a first thing to do. The rest waits for the next word.
 		npc = _saying(npc, offer["ask"])
 		word = {}
+	elif not offer.is_empty() and npc["id"] == "elder":
+		# Her small talk waits for a day with nothing to ask.
+		npc = _saying(npc, ([] if word.is_empty() else [word["line"]]) + [offer["accepted"]])
 	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = _saying(npc, npc["lines"] + [offer["accepted"]])
 	# One handed their quest says their thanks, and only that (Sela
@@ -339,12 +345,18 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 	# the wolf's tale, the thanks left to the plate).
 	var handed := GameState.questing.quest_to_hand_in(npc["id"])
 	if not handed.is_empty():
-		npc = _saying(npc, [Quests.thanks(handed, GameState.progression.hunted)])
+		# A thing found before it was asked for: the ask first, or their thanks
+		# and the pay came for an errand nobody had heard of (Sela's rum).
+		var ask: Array = [handed["accepted"]] if handed["objective"]["kind"] == "deliver" and not GameState.progression.quests.has(handed["id"]) else []
+		npc = _saying(npc, ask + [Quests.thanks(handed, GameState.progression.hunted)])
 		GameState.questing.thanked = handed["id"]
 	elif not word.is_empty():
 		word["heard"].call()
 	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):
 		return
+	if npc["id"] == "innkeeper" and world.map.id == "town_inn" and offer.is_empty() and handed.is_empty() and GameState.pack.gold >= GameState.upkeep.night_cost():
+		# Heard out, the bed she names is offered, as her tent's is.
+		once_heard(func() -> void: interaction.things.ask_night(Text.t("The bed"), INN_BED))
 	_open(box, npc)
 
 
@@ -371,12 +383,13 @@ func _todays(npc: Dictionary) -> Dictionary:
 	# waking, it made the night's plate three lines over the room).
 	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""
 	if room != "":
-		npc = _saying(npc, npc["lines"] + [room])
+		npc = _saying(npc, Array(npc["lines"]).slice(0, -1) + [room])
 	# The elder and the mayor always know what comes next.
 	if npc["id"] in ["elder", "mayor"]:
 		var next := MainQuest.hint(GameState.progression, GameState.settlement, npc["id"])
 		if next != "":
-			npc = _saying(npc, npc["lines"] + [next])
+			# Maren's news before her small talk: it came last, every time.
+			npc = _saying(npc, [next] + npc["lines"] if npc["id"] == "elder" else npc["lines"] + [next])
 	# The mayor says when market day is coming, or a feast, and when it has.
 	var market := MarketDay.mayor_word(GameState.progression, GameState.settlement, day) if npc["id"] == "mayor" else ""
 	if market == "" and npc["id"] == "mayor":
