@@ -125,3 +125,46 @@ func test_the_guard_stands_about_the_village_until_there_is_a_castle() -> void:
 	var there := Npcs.on_map("town", 3, [], Town.projects_through(3), true, false, func(when: Dictionary) -> bool: return Npcs.beat_met(when, GameState.progression, GameState.settlement, GameState.post)).map(func(npc: Dictionary) -> String: return npc["id"])
 	for id: String in ["greyhold_fenwick", "guard_odd", "guard_even", "guard_nan"]:
 		assert_has(there, id)
+
+
+# ---- the share --------------------------------------------------------------------
+
+func _morning(day: int) -> bool:
+	GameState.world.steps = day * DayNight.DAY_CYCLE_STEPS + 30
+	return Share.note(GameState)
+
+
+func test_a_purse_waits_the_morning_after_a_day_somebody_was_thankful() -> void:
+	_called(1)
+	Thanks.give("load", GameState)
+	assert_false(_morning(4) or _morning(5))
+	assert_eq(GameState.settlement.share, {}, "nobody's right hand yet")
+	_called(2)
+	_morning(6)
+	assert_eq(Share.waits(GameState), 0, "what was done before is not owed")
+	Thanks.give("load", GameState)
+	assert_false(Share.note(GameState), "not before the morning")
+	assert_true(_morning(7))
+	assert_eq(Share.waits(GameState), 10)
+	assert_false(_morning(8), "a day nobody was the better for")
+	assert_false(_morning(20), "nor the ones slept through")
+	assert_eq(Share.waits(GameState), 10, "what lies there waits")
+	for day in range(21, 27):
+		Thanks.give("load", GameState)
+		_morning(day)
+	assert_eq(Share.waits(GameState), 30, "three days' worth, no more")
+	var gold := GameState.pack.gold
+	assert_eq([Share.take(GameState), GameState.pack.gold, Share.waits(GameState)], [30, gold + 30, 0])
+	assert_eq(Share.take(GameState), 0)
+
+
+func test_the_share_grows_with_the_name_and_with_the_places() -> void:
+	var worth: Array[int] = []
+	for step: int in [1, 2, 3, 4]:
+		_called(step)
+		worth.append(Share.pays(GameState))
+	GameState.mark_seen(Crowning.CROWNED)
+	worth.append(Share.pays(GameState))
+	assert_eq(worth, [0, 10, 60, 150, 300] as Array[int])
+	Realm.join("saltmere", true, GameState)
+	assert_gt(Share.pays(GameState), 300)

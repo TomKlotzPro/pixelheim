@@ -1007,6 +1007,20 @@
       }
     ]
   },
+  "share": {
+    "about": "The hero's part of the village's purse (Share): the morning after a day somebody thanked them, a purse on their doormat. `by_rank`: what a day is worth at each of the standings' ranks (5 the crown, 6 a country), `place` more for each place that joined; `most`: how many days' worth can lie there. `labels`: what is written on it.",
+    "by_rank": [0, 0, 10, 60, 150, 300, 500],
+    "place": 25,
+    "most": 3,
+    "labels": [
+      "On the label: \"Your share. I counted it four times.\"",
+      "On the label: \"With thanks from Pixelheim. Please return the string.\"",
+      "On the label: \"For yesterday. One of them is a button. Keep the button.\"",
+      "On the label: \"The council voted. The goat abstained.\"",
+      "On the label: \"Signed for in your absence, by me, twice.\"",
+      "On the label: \"If you find this at the goat's, it was yours.\""
+    ]
+  },
   "guard": {
     "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
     "each": 40,
@@ -1018,7 +1032,7 @@
         "name": "Fenwick, captain",
         "post": "By the castle's door",
         "village": "By the town hall's door",
-        "cost": 1500,
+        "cost": 600,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
         "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
         "leans": ["fair"]
@@ -1029,7 +1043,7 @@
         "name": "Odd and Even",
         "post": "Either side of the castle's door",
         "village": "At the foot of the market street",
-        "cost": 2400,
+        "cost": 1200,
         "words": "Two guards for the price of two. One starts the sentence, the other ends it.",
         "line": "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."
       },
@@ -1038,7 +1052,7 @@
         "who": ["guard_nan"],
         "name": "Nan",
         "post": "At the well",
-        "cost": 900,
+        "cost": 500,
         "words": "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back.",
         "line": "Nan has taken the well. She brought her knitting.",
         "leans": ["goose"]
@@ -1049,7 +1063,7 @@
         "name": "Little John",
         "needs": "company",
         "post": "At the village's gate",
-        "cost": 2200,
+        "cost": 1800,
         "words": "Told to hold the gate, he took it off its hinges to hold it properly.",
         "line": "Little John is holding the gate. He'd like to know until when."
       },
@@ -1059,7 +1073,7 @@
         "name": "Young Wick",
         "needs": "company",
         "post": "The night's round",
-        "cost": 1200,
+        "cost": 900,
         "words": "Never once on time of a morning, like his grandfather. So he gets the night, and a lantern.",
         "line": "Young Wick starts tonight. He's already late."
       }
