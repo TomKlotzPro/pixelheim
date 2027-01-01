@@ -519,6 +519,62 @@
         "gold": 80,
         "line": "(Silk counts it. Silk gives you your ring back.) Habit."
       }
+    },
+    "parcel:bet": {
+      "weighs": -2,
+      "who": "alchemist_vex",
+      "for": "for a box with a joke in it",
+      "said": "It was a box with a joke in it. Who steals a joke? ...Did you laugh, at least?",
+      "seen": {"mayor": "There's a box on its way from Vex. I've put my good coat on for it three mornings running."},
+      "right": {
+        "how": "Vex is still short of one joke, in the shop on the square. Fifty gold would pay for it.",
+        "asks": "You opened it. I'd bet on that. Then you SOLD it. I hadn't bet on that. I'd have made a fortune.",
+        "say": "Pay for the joke",
+        "gold": 50,
+        "line": "(Vex writes it down under « Surprises ».) Nobody's ever paid for one of my jokes before. I'm quite moved."
+      }
+    },
+    "parcel:keys": {
+      "weighs": -2,
+      "who": "mayor",
+      "for": "for nineteen keys",
+      "said": "Greyhold has written to ask where the box is. I've written to ask where the box is. We're both waiting to hear.",
+      "seen": {"greyhold_fenwick": "There's a box coming, with the keys in it. So I wait outside. I have to. It's locked."},
+      "right": {
+        "how": "The Mayor needs nineteen keys cut again. That's two hundred gold, at Hilda's prices.",
+        "asks": "Lost? I said it couldn't be. I said I'd given it to OUR courier. ...It was a very long silence.",
+        "say": "Pay for nineteen new keys",
+        "gold": 200,
+        "line": "(He tries one on the box on his desk. It opens.) ...Good heavens. I'd wondered what was in that."
+      }
+    },
+    "parcel:fares": {
+      "weighs": -2,
+      "who": "innkeeper",
+      "for": "for eleven fares, paid ahead",
+      "said": "Eleven fares over that water, I'd paid. Nobody else was going to. So that's Pike with none. Again.",
+      "seen": {"mire_pike": "Sela says there's a box coming for me. I've swept the landing. Nobody's sent me a box before."},
+      "right": {
+        "how": "Sela packed that box for Old Pike. She'd pack another, for ninety gold, and tie it twice.",
+        "asks": "Pike's written. He thanks me for the box. He says he's sure it's only late. ...Look at me while I read it.",
+        "say": "Pay for another box",
+        "gold": 90,
+        "line": "(She ties it twice, and keeps hold of it.) This one goes on Bram's cart. I'll say the road was bad. So will you."
+      }
+    },
+    "parcel:boots": {
+      "weighs": -2,
+      "who": "smith",
+      "for": "for a pair of boots",
+      "said": "I don't give presents. I gave one. There. That's why.",
+      "seen": {"mines_garrick": "Hilda says there's a box on its way. She wrote it very small, for her. It's wet down here. I can wait."},
+      "right": {
+        "how": "Hilda would make the boots again, at the forge. A hundred and twenty gold, and no remarks.",
+        "asks": "He's written. He asks if the road's been bad. He's stood in water, and he asks about the ROAD.",
+        "say": "Pay for another pair",
+        "gold": 120,
+        "line": "(She's already cutting the leather.) Size eleven. Nobody's asked me how I know. Keep it that way."
+      }
     }
   }
 }

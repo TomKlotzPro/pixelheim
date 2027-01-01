@@ -26,3 +26,9 @@ loads-clock | --map home_nets --town-tier 2 --day 3 --hour 11:00 --loads clock:b
 loads-felled | --map overworld --town-tier 2 --day 3 --hour 11:00 --loads cake:carried die --lang en | loads=carried cake 33 hurt.* | combat
 # On their dragon it rides along.
 loads-aloft | --map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly l:4,hover:2 --day 3 --hour 11:00 --loads clock:carried --lang en | loads=carried clock 90.* | travel field
+# Opened already, a third thing can be done with it: kept, and the arrow leads to Rook.
+loads-kept | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,23 --loads bet:carried:hurt --keys d,e,wait,e,s,s,e,wait --wait 0.4 --lang en | open=none loads=carried bet \d+ kept.* plate=.*buys a box and never asks.* | town story
+# Rook buys it, at twice the carriage, and it is a black pebble.
+loads-fence | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 13,20 --loads keys:kept --keys w,e,1,wait --wait 0.5 --lang en | open=none gold=316 loads=paid keys \+286 pebbles=.*last parcel:keys:black | travel story
+# And whoever it was for is waiting for it.
+loads-waited | --map mirefen --town-tier 2 --day 3 --hour 11:00 --at 27,27 --pebbles parcel:fares --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box said=Sela says there's a box coming for me\..* | travel story

@@ -181,3 +181,40 @@ func test_the_three_have_their_places_by_the_box() -> void:
 			assert_true(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.is_walkable(at + side)), "age %d: %s, from beside it" % [age, at])
 			assert_ne(at, Post.box_cell())
 			assert_false(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.portals.has(at + side)), "age %d: %s is no doorstep" % [age, at])
+
+
+## One that says not to open it can be opened, kept, and sold to Rook for twice its carriage:
+## nobody is robbed twice of the same one, and it can be put right.
+func test_an_opened_one_can_be_kept_and_sold() -> void:
+	for each: Dictionary in Loads.all():
+		assert_eq(each.has("fence"), each.has("inside"), "%s: what Rook says of it" % each["id"])
+		assert_eq(Pebbles.deed(Loads.PARCEL + String(each["id"])).is_empty(), not each.has("inside"), "%s: what people say of it" % each["id"])
+	var state := _state()
+	var carriage := Loads.pays("bet", state)
+	Loads.take("bet", state)
+	Loads.mark("bet", state)
+	Loads.set_down("bet", "town", Vector2i(41, 24), state)
+	Loads.keep("bet", state)
+	assert_eq([Loads.on_back(state.post), Loads.pays("bet", state)], ["bet", carriage * Loads.FENCED])
+	var need: Dictionary = Loads.needs(state)[0]
+	assert_eq([need["who"], need["says"], need["taken"]], [Loads.FENCE, Loads.doc()["fenced"], true], "the book leads to Rook")
+	assert_true(Loads.kept("bet", _again(state).post), "and is saved so")
+	var gold: int = state.pack.gold
+	Loads.sell("bet", state)
+	assert_eq([state.pack.gold - gold, Loads.on_back(state.post), Pebbles.colour("parcel:bet", state)], [carriage * Loads.FENCED, "", Pebbles.BLACK])
+	assert_false(Loads.ready(Loads.row("bet"), state), "nobody trusts them with another")
+	state.pack.gold = 500
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	Pebbles.right("parcel:bet", state)
+	assert_true(Loads.ready(Loads.row("bet"), state), "till it is paid for")
+
+
+## Kept, and brought all the same: an opened box, at an opened box's price.
+func test_kept_and_then_brought_is_only_opened() -> void:
+	var state := _state()
+	Loads.take("bet", state)
+	Loads.mark("bet", state)
+	var opened := Loads.pays("bet", state)
+	Loads.keep("bet", state)
+	assert_eq(Loads.bring("bet", "town_hall", Vector2i(3, 3), state), opened)
+	assert_false(state.progression.pebbles.has("parcel:bet"))

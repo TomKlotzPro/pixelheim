@@ -11,7 +11,7 @@ extends RefCounted
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## What is kept: a load carried, a thing somebody wanted, a hand lent.
-const KEPT: Array[String] = ["load", "want", "hand"]
+const KEPT: Array[String] = ["load", "want", "hand", "purse"]
 ## How many of the last thanks the book remembers.
 const LAST := 5
 
