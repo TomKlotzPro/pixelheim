@@ -404,7 +404,7 @@ func _rock_rows(from: int) -> void:
 				rock_image.set_pixel(x + _ring, y + _ring, Color.GREEN)
 				# Under a pier, as deep as west of it.
 				var off := x
-				while off > -_ring and _tiles[_index(Vector2i(off, y))] == "dock":
+				while off > -_ring and _tiles[_index(Vector2i(off, y))] in PunyTerrain.SPANS:
 					off -= 1
 				deep = PunyTerrain.SEAS.find(_terrain[_index(Vector2i(off, y))])
 				bed_image.set_pixel(x + _ring, y + _ring, Color(deep / float(PunyTerrain.SEAS.size() - 1), 0.0, 0.0))

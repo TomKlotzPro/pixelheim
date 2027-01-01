@@ -110,7 +110,7 @@ func _exit_tree() -> void:
 		if _guest != null and is_instance_valid(_guest):
 			# Off the way they came, and gone once out of sight.
 			_guest.gather_at = Packs.cell_of(ground.position) + Vector2i(-COMES, -1)
-			_guest.get_tree().create_timer(9.0).timeout.connect(_guest.queue_free)
+			_guest.get_tree().create_timer(9.0, false).timeout.connect(_guest.queue_free)
 
 
 ## Left in the middle, or over.

@@ -8,6 +8,11 @@ extends Node
 
 const SAYS_S := 4.0
 const LOOKS_S := 3.5
+## His words over her mast; under her where she is so high in the view that they would
+## lie behind the HUD's plates.
+const OVER := 92.0
+const UNDER := 34.0
+const PLATES := 44.0
 
 var boat: Boat
 var lesson := SailLesson.new()
@@ -15,6 +20,7 @@ var lesson := SailLesson.new()
 var race: BellRound
 var _said: Label
 var _since := 0.0
+var _under := false
 
 
 func _ready() -> void:
@@ -35,7 +41,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_since += delta
 	if is_instance_valid(_said):
-		_said.position = (boat.position + Vector2(0, -92) - Vector2(_said.size.x / 2.0, _said.size.y) * CameraRig.LABEL_SCALE).round()
+		_said.position = (boat.position + Vector2(-_said.size.x / 2.0 * CameraRig.LABEL_SCALE, UNDER if _under else -OVER - _said.size.y * CameraRig.LABEL_SCALE)).round()
 		if _since > SAYS_S:
 			_said.queue_free()
 	if boat.bowed != "" and _since > LOOKS_S:
@@ -66,6 +72,7 @@ func _say(text: String) -> void:
 		_said.queue_free()
 	_said = boat.world.fx.over(text, boat.position)
 	_since = 0.0
+	_under = boat.position.y - OVER < boat.world.camera_rig.view_rect().position.y + PLATES
 
 
 static func step_words(step: String) -> Dictionary:

@@ -25725,8 +25725,8 @@ msgid "There's a hook by the door with nothing on it. That's yours now. For your
 msgstr "Il y a un crochet vide, près de la porte. Il est à vous, maintenant. Pour le manteau."
 
 #: assets/data/npcs.json
-msgid "There's a market on the water! Far out, south-west, from eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
-msgstr "Il y a un marché sur l'eau ! Très loin, au sud-ouest, de huit heures à minuit ! Ils ne veulent pas d'or ! Ils veulent des histoires ! (Il doit s'asseoir.) Moi, je n'ai que de l'or."
+msgid "There's a market on the water! South-west, eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
+msgstr "Il y a un marché sur l'eau ! Au sud-ouest, de huit heures à minuit ! Ils ne veulent pas d'or, mais des histoires ! (Il s'assoit.) Moi, je n'ai que de l'or."
 
 #: assets/data/npcs.json
 msgid "There's a right side of a wall in summer, and it moves. People think I'm doing nothing."

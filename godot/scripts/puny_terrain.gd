@@ -167,7 +167,8 @@ static func ground_of(tile: String) -> String:
 ## around it: the coast's piers over their pale shallows, but one built out
 ## into a river (the village's had one, PIX-236, till it read as half a
 ## bridge, PIX-287) over the river, or a pale square of sea would show round
-## its planks. A gate in a rampart stands on the road
+## its planks; and a bridge from rock to rock over the sea (the Puffin Stacks)
+## over the sea. A gate in a rampart stands on the road
 ## that runs through it (PIX-248), not on a strip of grass across it.
 static func ground_at(grid: Dictionary, cell: Vector2i) -> String:
 	var tile: String = grid.get(cell, "")
@@ -175,6 +176,10 @@ static func ground_at(grid: Dictionary, cell: Vector2i) -> String:
 		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if grid.get(span_end(grid, cell, step), "") == "water":
 				return ground_of("water")
+	if tile == "bridge":
+		for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if grid.get(span_end(grid, cell, step), "") in Offing.WATER:
+				return ground_of("shore")
 	if tile == "door" and Rampart.on_road(grid, cell):
 		return ground_of("path")
 	return ground_of(tile)
@@ -404,7 +409,7 @@ static func water_rows(image: Image, grid: Dictionary, from: int, to: int, above
 			var cell := Vector2i(x, y)
 			var depth := 0.0
 			var code := 0
-			if tile == "water" or tile == "bridge" or (tile == "dock" and ground_at(grid, cell) == "river"):
+			if tile == "water" or (tile in SPANS and ground_at(grid, cell) == "river"):
 				# Water up to the map's top edge runs on past it.
 				var north := RUN_CELLS if above[x] >= y else mini(above[x], RUN_CELLS)
 				var south := _run_down(grid, cell, size)
@@ -416,7 +421,7 @@ static func water_rows(image: Image, grid: Dictionary, from: int, to: int, above
 			else:
 				# The sea (its depth is KeptGround.bed_image's): a pier's own cell
 				# a span (tone 0) for its posts.
-				code = SPAN_BIT if tile == "dock" else 0
+				code = SPAN_BIT if tile in SPANS else 0
 			image.set_pixelv(cell, Color(1.0, mini(above[x], 255) / 255.0, depth, code / 255.0))
 			above[x] += 1
 

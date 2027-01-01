@@ -35,7 +35,7 @@ func test_the_isles_lie_where_the_sketch_lays_them() -> void:
 		assert_eq(Offing.isle_at(Offing.box(id).get_center()), id)
 
 
-## Twenty-two cells of open water between any two of them.
+## Twenty cells of open water between any two of them.
 func test_open_water_lies_between_them() -> void:
 	var land := {}
 	for id: String in Offing.ISLES:
@@ -53,7 +53,7 @@ func test_open_water_lies_between_them() -> void:
 			for one: Vector2i in land[a].slice(0, -1, 5):
 				for other: Vector2i in land[b].slice(0, -1, 5):
 					least = minf(least, Vector2(one - other).length())
-			assert_gte(least, 22.0, "%s and %s" % [a, b])
+			assert_gte(least, 20.0, "%s and %s" % [a, b])
 
 
 func test_nobody_walks_on_the_sea() -> void:

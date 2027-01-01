@@ -222,9 +222,9 @@ func test_no_inland_water_meets_the_sea() -> void:
 		for cell: Vector2i in data.grid:
 			var tile: String = data.grid[cell]
 			var ground := PunyTerrain.ground_at(data.grid, cell)
-			if tile in ["water", "bridge"] or (tile == "dock" and ground == "river"):
+			if tile == "water" or (tile in PunyTerrain.SPANS and ground == "river"):
 				inland.append(cell)
-			elif tile in ["shore", "sea", "deep_sea", "dock"]:
+			elif tile in PunyTerrain.SPANS or tile in Offing.WATER:
 				seas.append(cell)
 		coasts += int(not seas.is_empty())
 		var nearest := 1 << 20

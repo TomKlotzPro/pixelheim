@@ -106,6 +106,6 @@ func field_tale(report: HarnessReport) -> String:
 			said.append(id + ":told")
 		elif Tales.begun(id, GameState):
 			said.append("%s:%s %s" % [id, Tales.beat(id, GameState)["id"], "due" if not Tales.due(id, GameState).is_empty() else "waits"])
-		elif Tales.offered(GameState) == id:
+		elif Tales.offered(GameState, tale["who"]) == id:
 			said.append(id + ":offered")
 	return "; ".join(said)

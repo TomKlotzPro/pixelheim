@@ -41,13 +41,16 @@ func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id != Offing.MAP:
 		return
 	slices.add("plan_isle_letters", func() -> void:
-		for cell in _taken():
-			view.data.covered[cell] = true
-			view.bare[cell] = true
 		# Nothing grows through the washing, nor before the scale.
 		for x in range(6, 27):
 			for y in [11, 12]:
-				view.bare[at(Vector2i(x, y))] = true)
+				var open := at(Vector2i(x, y))
+				view.bare[open] = true
+				if view.solid_scatter.erase(open):
+					view.data.covered.erase(open)
+		for cell in _taken():
+			view.data.covered[cell] = true
+			view.bare[cell] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:

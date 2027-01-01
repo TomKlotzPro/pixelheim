@@ -128,15 +128,20 @@ static func kept(id: String, key: String, state: GameStateScript, default: Varia
 
 ## The one tale offered today, "" for none: of those not begun whose `when` holds,
 ## the first by `order`, the ones already put off behind the others. None on the
-## day one was begun or put off, nor on the story's two nights.
-static func offered(state: GameStateScript) -> String:
+## day one was begun or put off, nor on the story's two nights. Whoever lives out at
+## sea (`afar`) has no turn to wait for: once sailed to, and spoken `to`, they ask.
+static func offered(state: GameStateScript, to := "") -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
+	var waiting := all().filter(func(tale: Dictionary) -> bool:
+		return held in ["", tale["id"]] and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
+	for tale: Dictionary in waiting:
+		if tale.get("afar", false) and tale["who"] == to and int(_record(tale["id"], state).get("asked", -1)) < _today(state):
+			return tale["id"]
 	for tale: Dictionary in state.settlement.tales.values():
 		if int(tale.get("begun", tale.get("asked", -1))) >= _today(state):
 			return ""
-	var waiting := all().filter(func(tale: Dictionary) -> bool:
-		return held in ["", tale["id"]] and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
+	waiting = waiting.filter(func(tale: Dictionary) -> bool: return not tale.get("afar", false))
 	var turn := func(tale: Dictionary) -> Array: return [_record(tale["id"], state).get("asked", -1), tale["order"], tale["id"]]
 	waiting.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return turn.call(a) < turn.call(b))
 	return waiting[0]["id"] if not waiting.is_empty() else ""
@@ -221,7 +226,7 @@ static func keep(id: String, key: String, value: Variant, state: GameStateScript
 ## only offered), else "talk" (what they say of one meanwhile), else "after" (of one
 ## that is told: one of its lines a day, in turn).
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
-	var fresh := offered(state)
+	var fresh := offered(state, npc_id)
 	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
 	if fresh != "" and by_id(fresh)["beats"][0]["with"] == npc_id and _open(fresh, by_id(fresh)["beats"][0], state):
 		own.append(by_id(fresh))

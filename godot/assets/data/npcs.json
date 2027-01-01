@@ -410,7 +410,7 @@
           "id": "market_shopkeeper",
           "when": [{"kind": "seen", "sceneId": "tale:boat"}],
           "until": {"kind": "seen", "sceneId": "isle:lanterns"},
-          "line": "There's a market on the water! Far out, south-west, from eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
+          "line": "There's a market on the water! South-west, eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
         },
         {
           "id": "pelts_shopkeeper",

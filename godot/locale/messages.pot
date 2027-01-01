@@ -25725,7 +25725,7 @@ msgid "There's a hook by the door with nothing on it. That's yours now. For your
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "There's a market on the water! Far out, south-west, from eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
+msgid "There's a market on the water! South-west, eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
 msgstr ""
 
 #: assets/data/npcs.json

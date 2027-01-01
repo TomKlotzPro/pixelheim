@@ -70,6 +70,9 @@ var full := false
 var _since := 0.0
 var _from := Vector2.ZERO
 var _to := Vector2.ZERO
+var _lands_s := LANDS_S
+## How far down she swings on her way in.
+var _round := 0.0
 var _layer := 0
 var _bumped := 0.0
 var _swell := Node2D.new()
@@ -307,8 +310,9 @@ func _physics_process(delta: float) -> void:
 		SAILS:
 			_sail(delta)
 		LANDS:
-			position = _from.lerp(_to, smoothstep(0.0, 1.0, clampf(_since / LANDS_S, 0.0, 1.0)))
-			if _since >= LANDS_S:
+			var by := smoothstep(0.0, 1.0, clampf(_since / _lands_s, 0.0, 1.0))
+			position = _from.lerp(_to, by) + Vector2(0, _round * sin(PI * by))
+			if _since >= _lands_s:
 				_step_out()
 	if phase != MOORED:
 		_go_with()
@@ -498,7 +502,8 @@ func landing() -> Vector2i:
 		return Offing.NOWHERE
 	var cell := Packs.cell_of(position)
 	if world.map.id == Offing.BAY:
-		return Offing.JETTY if Vector2(cell - Offing.MOORED).length() <= 6.0 else Offing.NOWHERE
+		# Either side of the jetty's end.
+		return Offing.JETTY if minf(Vector2(cell - Offing.MOORED).length(), Vector2(cell - Offing.JETTY).length()) <= 6.0 else Offing.NOWHERE
 	if home_alone:
 		return Offing.NOWHERE
 	return Offing.ashore(world.map, cell, Vector2.from_angle(heading)) if world.map.id == Offing.MAP else Offing.NOWHERE
@@ -511,6 +516,9 @@ func land() -> void:
 		return
 	_from = position
 	_to = Packs.middle(Offing.MOORED) if world.map.id == Offing.BAY else position
+	# From its other side, round the jetty's end.
+	_round = maxf(0.0, (Offing.JETTY.y + 2.5) * MapView.TILE - _from.y) if _from.x < _to.x - 4.0 * MapView.TILE else 0.0
+	_lands_s = maxf(LANDS_S, _from.distance_to(_to) / SPEED)
 	velocity = Vector2.ZERO
 	_begin(LANDS)
 
@@ -730,7 +738,7 @@ func _seat(seat: Vector2) -> void:
 		var by := smoothstep(0.0, 1.0, _since / BOARDS_S)
 		seat = (_from - position).lerp(seat, by) + Vector2(0, -12.0 * sin(PI * by))
 	elif phase == LANDS:
-		var by := smoothstep(0.3, 1.0, _since / LANDS_S)
+		var by := smoothstep(0.3, 1.0, _since / _lands_s)
 		seat = seat.lerp(Packs.middle(_ashore) - position, by) + Vector2(0, -12.0 * sin(PI * by))
 	var row: Array = FigureArt.HERO[Gait.steer_eight("", Vector2.from_angle(heading))]
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])

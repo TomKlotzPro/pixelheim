@@ -4,7 +4,7 @@
   "title": "Better Late",
   "who": "constance",
   "when": {"kind": "seen", "sceneId": "isle:letters"},
-  "order": 90,
+  "order": 90, "afar": true,
   "beats": [
     {
       "id": "ask",

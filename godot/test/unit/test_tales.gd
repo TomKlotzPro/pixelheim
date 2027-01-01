@@ -278,6 +278,19 @@ func test_not_now_keeps_nothing_and_is_asked_again_behind_the_others() -> void:
 	assert_eq(Tales.offered(state), "last_bucket")
 
 
+## Out at sea nobody waits for the village's tales to have had their turn.
+func test_who_lives_at_sea_asks_whoever_has_sailed_there() -> void:
+	_made_up()
+	Tales._rows[1]["afar"] = true
+	assert_eq(Tales.offered(state), "last_bucket", "the village's own, in turn")
+	assert_eq(_marks(), ["offer", "", "offer"])
+	Tales.go_on("last_bucket", state)
+	assert_eq(Tales.offered(state), "", "no other today")
+	assert_eq(Tales.word("elder", state).get("tale", ""), "leaning_house", "but hers")
+	state.settlement.tales["leaning_house"] = {"asked": Tales._today(state)}
+	assert_eq(Tales.word("elder", state).get("tale", ""), "", "put off, not twice in a day")
+
+
 func test_a_beat_waits_for_its_morning_its_hours_and_its_condition() -> void:
 	_made_up()
 	Tales.choose("last_bucket", "ask", "yes", state)
