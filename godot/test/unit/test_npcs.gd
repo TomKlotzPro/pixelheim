@@ -241,6 +241,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty(), "%s: a waystation, or a work of the crown's" % npc["id"])
 				"seen":
 					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
+					if String(when["sceneId"]).begins_with(Tales.KEY):
+						assert_false(Tales.by_id(String(when["sceneId"]).trim_prefix(Tales.KEY)).is_empty(), "%s: a tale told" % npc["id"])
+						continue
 					assert_has(hired + told + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, one of the guard hired, or a word said" % npc["id"])
 				"settler":
 					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])

@@ -16,7 +16,7 @@ const SIDES: Array[Vector2] = [Vector2(-62, -8), Vector2(62, -8), Vector2(-70, 2
 const POOL := Vector2(184, 104)
 const KEEPER := Vector2i(16, 9)
 ## His shut eyes, from the middle of his feet: open, they are these.
-const EYES: Array[Vector2] = [Vector2(-4, -18), Vector2(0, -18)]
+const EYES: Array[Vector2] = [Vector2(-3, -18), Vector2(1, -18)]
 ## The stage: its middle, where the two stand on it and before it, its left foot.
 const BOARDS := Vector2(192, 104)
 const WEEPS := Vector2(220, 90)
@@ -103,7 +103,7 @@ func _street() -> Array[Dictionary]:
 		var words: String = said[i][1]
 		if "%s" in words:
 			words = words % Duet.untrue(who, GameState)
-		out.append({"at": middle, "line": line(who, words), "sound": "shutter" if ending == "cross" and i < 3 else "ui_page", "play": _in_the_road.bind(ending, i, who), "seconds": 0.35})
+		out.append({"at": middle, "line": line(who, words), "sound": "shutter" if ending == "cross" and i < 3 else "ui_page", "play": _in_the_road.bind(ending, i, who), "seconds": 0.35, "travel": 0.3})
 	return out
 
 
@@ -152,16 +152,17 @@ func _in_the_road(ending: String, index: int, who: String) -> void:
 func _bath() -> Array[Dictionary]:
 	var said: Dictionary = Duet.tale()["bath"]
 	var song := Bather.NOTE_S * 4
-	var pool := {"at": POOL, "low": true, "sound": "ui_page"}
+	var pool := {"at": POOL, "low": true, "sound": "ui_page", "travel": 0.3}
 	var keeper := MapView.center(KEEPER)
+	# The words stand while it's sung: E on the way reads them, and skips no line.
 	var out: Array[Dictionary] = [
 		pool.merged({"line": said["opens"], "play": _all_still, "seconds": 0.6}),
-		pool.merged({"line": said["hers"], "play": _sing.bind(["gudrun"]), "seconds": song}),
-		pool.merged({"line": said["comes"], "play": _slip_in, "seconds": 2.4}),
-		pool.merged({"line": said["his"], "play": _sing.bind(["auberon"]), "seconds": song + 0.6}),
+		pool.merged({"line": said["hers"], "play": _sing.bind(["gudrun"]), "seconds": 0.4, "reads": maxf(song, 5.0)}),
+		pool.merged({"line": said["comes"], "play": _slip_in, "seconds": 0.4, "reads": 4.5}),
+		pool.merged({"line": said["his"], "play": _sing.bind(["auberon"]), "seconds": 0.4, "reads": maxf(song + 0.6, 4.0)}),
 		pool.merged({"line": "", "play": _sing.bind(["gudrun", "auberon"]), "seconds": song + 0.8}),
-		pool.merged({"at": keeper, "line": said["eyes"], "travel": 1.4, "play": _open_eyes, "seconds": 0.9}),
-		pool.merged({"at": keeper, "line": said["sees"], "play": _sing.bind([]), "seconds": 0.0}),
+		pool.merged({"at": keeper, "line": said["eyes"], "travel": 1.4, "play": _open_eyes, "seconds": 0.9}, true),
+		pool.merged({"at": keeper, "line": said["sees"], "play": _sing.bind([]), "seconds": 0.0}, true),
 		pool.merged({"line": said["flat"], "detail": said["moved"], "play": _sing.bind([]), "seconds": 0.0}),
 	]
 	return out
@@ -219,11 +220,11 @@ func _open_eyes() -> void:
 
 func _stage() -> Array[Dictionary]:
 	var said: Dictionary = Duet.tale()["stage"]
-	var at := {"at": BOARDS, "low": true, "sound": "ui_page"}
+	var at := {"at": BOARDS, "low": true, "sound": "ui_page", "travel": 0.3}
 	var out: Array[Dictionary] = [
 		at.merged({"line": said["rolls"], "play": _weep.bind(true), "seconds": 2.6}),
 		at.merged({"line": said["lifts"], "play": _speaks.bind("gudrun"), "seconds": 0.2,
-			"asks": [{"label": said["pull"], "then": func() -> Dictionary: return at.merged({"line": said["coin"], "sound": "coin_gain", "play": _pull, "seconds": 0.9})}]}),
+			"asks": [{"label": said["pull"], "verb": said["pulls"], "then": func() -> Dictionary: return at.merged({"line": said["coin"], "sound": "coin_gain", "play": _pull, "seconds": 0.9})}]}),
 		at.merged({"line": said["sets"], "play": _set_wedge, "seconds": 1.0}),
 		at.merged({"line": said["stays"], "play": _weep.bind(false), "seconds": 1.4}),
 		at.merged({"line": said["misses"], "play": _speaks.bind("auberon"), "seconds": 0.2}),
