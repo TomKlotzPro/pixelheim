@@ -16,8 +16,6 @@ const KEY := "load:"
 ## The age of the village it begins at, and the chips after which it is no worse.
 const OPENS := 1
 const MOST := 3
-## Where on the square stands what was left where there is no going back.
-const LOST := Vector2i(43, 22)
 ## What is hot pays this much more, straight there, than it says, and this much less
 ## once it is cold: by the shortest walk's cells, so many times over.
 const HOT := 1.25
@@ -123,9 +121,11 @@ static func waiting(state: GameStateScript) -> Array[String]:
 	return today(state).filter(func(id: String) -> bool: return int(state.post.loads.get("gone", {}).get(id, -1)) != day)
 
 
-static func spot(place: int) -> Vector2i:
-	var at: Array = doc()["spots"][place]
-	return Vector2i(int(at[0]), int(at[1]))
+## The cells by the post box they stand on, one each.
+static func spots() -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	cells.assign(doc()["spots"].map(func(at: Array) -> Vector2i: return Vector2i(int(at[0]), int(at[1]))))
+	return cells
 
 
 # --- Under way ---------------------------------------------------------------------
@@ -192,7 +192,7 @@ static func pays(id: String, state: GameStateScript) -> int:
 	return roundi(whole * (1.0 - float(kind(id)["loses"]) * mini(int(out(state.post).get(id, {}).get("hurt", 0)), MOST)))
 
 
-## The pace what is on their back leaves the hero, and whether it lets them roll.
+## The pace what is on their back leaves the hero: under 1 they don't roll either.
 static func pace(post: PostState) -> float:
 	var id := on_back(post)
 	return float(kind(id).get("pace", 1.0)) if id != "" else 1.0
@@ -210,7 +210,7 @@ static func bring(id: String, map_id: String, cell: Vector2i, state: GameStateSc
 	return gold
 
 
-## What there is to see of them on `map_id`, by cell: {id, what, look}: `waits` for
+## What there is to see of them on `map_id`, by cell: {id, what, hurt}: `waits` for
 ## somebody to take it, `down` where the hero set it, or `brought`: where it was handed
 ## over that day, and from then on where it has its place, if it has one.
 static func on_map(map_id: String, state: GameStateScript) -> Dictionary[Vector2i, Dictionary]:
@@ -227,7 +227,7 @@ static func on_map(map_id: String, state: GameStateScript) -> Dictionary[Vector2
 	if map_id == Post.box_map():
 		var three := today(state)
 		for id in waiting(state):
-			found[spot(three.find(id))] = {"id": id, "what": "waits", "hurt": 0}
+			found[spots()[three.find(id)]] = {"id": id, "what": "waits", "hurt": 0}
 	return found
 
 
@@ -247,7 +247,7 @@ static func needs(state: GameStateScript) -> Array[Dictionary]:
 		found.append(need)
 	var three := today(state)
 	for id in waiting(state):
-		found.append(_need(id, "from", false, state).merged({"mapId": Post.box_map(), "cell": spot(three.find(id))}))
+		found.append(_need(id, "from", false, state).merged({"mapId": Post.box_map(), "cell": spots()[three.find(id)]}))
 	return found
 
 

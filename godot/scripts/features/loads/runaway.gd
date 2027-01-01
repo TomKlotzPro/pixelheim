@@ -36,7 +36,7 @@ static func off(at_world: World, what: String, to: Vector2i) -> Runaway:
 	out.thing = what + "_runs"
 	out.centered = false
 	out.offset = -WorldArt.foot(OnBack.FAMILY, out.thing)
-	out.position = at_world.player.position + Vector2(0, OnBack.GROUND - 2.0)
+	out.position = feet(at_world.player)
 	out._to = LoadsLayer.foot(to)
 	var shade := Sprite2D.new()
 	shade.texture = EnemyDrawing.shadow_texture(12)
@@ -50,8 +50,7 @@ static func off(at_world: World, what: String, to: Vector2i) -> Runaway:
 
 func _physics_process(delta: float) -> void:
 	var hero := world.player
-	var feet := hero.position + Vector2(0, OnBack.GROUND - 2.0)
-	var near := position.distance_to(feet)
+	var near := position.distance_to(feet(hero))
 	if near > LOST or hero.aloft or (near < HELD and _ran > AWAY):
 		hold()
 		return
@@ -68,13 +67,17 @@ func _physics_process(delta: float) -> void:
 	_breath = maxf(_breath - delta, 0.0)
 	_draw_as(int(GameClock.played() * 1.6) % 2)
 	if near < SHY and _dashes < DASHES and _breath <= 0.0:
-		var next := _away(feet)
+		var next := _away(feet(hero))
 		if next != position:
 			_dashes += 1
 			_to = next
 			_pace = DASH
 			Sound.play(Loads.row(Loads.on_back(GameState.post)).get("sound", ""))
 			world.fx.dust(position)
+
+
+static func feet(hero: Player) -> Vector2:
+	return hero.position + Vector2(0, FigureArt.GROUND)
 
 
 ## In the hero's arms, and back in its basket.
@@ -85,14 +88,14 @@ func hold() -> void:
 
 ## Somewhere two to four cells off and clear all the way, as far from the hero as it
 ## can; where it is when there is none (a corner: that is how one catches it).
-func _away(feet: Vector2) -> Vector2:
+func _away(from: Vector2) -> Vector2:
 	var best := position
 	var here := Packs.cell_of(position)
 	for turn in 16:
 		for cells in [4, 3, 2]:
 			var cell := here + Vector2i((Vector2.RIGHT.rotated(TAU * turn / 16.0) * cells).round())
 			var at := LoadsLayer.foot(cell)
-			if at.distance_to(feet) > maxf(best.distance_to(feet), SHY) and clear(world.map, position, at):
+			if at.distance_to(from) > maxf(best.distance_to(from), SHY) and clear(world.map, position, at):
 				best = at
 	return best
 

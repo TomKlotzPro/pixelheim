@@ -17,6 +17,8 @@ var _wood: Array[Sprite2D] = []
 var _halves: Array[Sprite2D] = []
 var _stood: Array[Vector2] = []
 var _pet: AnimatedSprite2D
+## What they carry on their back (Loads).
+var _load: OnBack
 
 
 func _ready() -> void:
@@ -26,6 +28,7 @@ func _ready() -> void:
 	add_child(_seat)
 	_wood.append(_part("sledge_back"))
 	_take_pet()
+	_load = OnBack.hang(_seat)
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
 	for half: Vector2i in [Vector2i(0, ThroneSeat.HIPS), Vector2i(ThroneSeat.HIPS + ThroneSeat.THIGHS, HeroArt.CELL)]:
 		var part := Sprite2D.new()
@@ -37,6 +40,7 @@ func _ready() -> void:
 		_seat.add_child(part)
 		_halves.append(part)
 		_stood.append(Vector2(-HeroArt.CELL / 2.0, half.x - ground - SEAT + (ThroneSeat.THIGHS if half.x == 0 else 0)))
+	_seat.move_child(_load.straps, -1)
 	_wood.append(_part("sledge_front"))
 	var lantern := SledgeWay.lantern(6.0, Lights.LANTERN_ENERGY)
 	lantern.position = LANTERN_AT
@@ -78,6 +82,7 @@ func pose(lean: float, up: float, seconds: float) -> void:
 	var shivers := 1.0 if seconds > 0.0 and up == 0.0 and fmod(seconds * 9.0, 2.0) < 1.0 else 0.0
 	for i in _halves.size():
 		_halves[i].position = (_stood[i] + Vector2(turn * (2 - i), absf(turn) * 0.5 + shivers)).round()
+	_load.wear(Loads.on_back(GameState.post), "down", FigureArt.drawn("idle", 0), _halves[0].position + Vector2.ONE * HeroArt.CELL / 2.0)
 	if _pet != null:
 		_pet.rotation = 0.0
 		_pet.offset = Vector2(-turn, shivers)

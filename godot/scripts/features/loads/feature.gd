@@ -37,17 +37,13 @@ func stepped(world: World) -> void:
 
 
 ## What was left on a floor of the deep, which is dug anew behind them, is on their
-## back again; or on the square, their back being taken.
+## back again, once it is free.
 func _back_up(world: World) -> void:
 	for id: String in Loads.out(GameState.post):
-		var at: Dictionary = Loads.out(GameState.post)[id].get("at", {})
-		if at.is_empty() or at["mapId"] == world.map.id or Depths.number(at["mapId"]) <= 0:
-			continue
-		if Loads.on_back(GameState.post) == "":
+		var left := String(Loads.out(GameState.post)[id].get("at", {}).get("mapId", ""))
+		if Depths.number(left) > 0 and left != world.map.id and Loads.on_back(GameState.post) == "":
 			Loads.take_up(id, GameState)
 			world.messages.flash(Loads.doc()["lost"])
-		else:
-			Loads.set_down(id, Post.box_map(), Loads.LOST, GameState)
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -56,7 +52,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 
 func interact(world: World, cell: Vector2i) -> bool:
-	if OnBack.gone and LoadRoad.of(world).runaway.position.distance_to(world.player.position) < Runaway.SHY:
+	if OnBack.gone and LoadRoad.of(world).runaway.position.distance_to(Runaway.feet(world.player)) < Runaway.SHY:
 		LoadRoad.of(world).runaway.hold()
 		return true
 	var there := LoadsLayer.at(world.view, cell)
@@ -84,9 +80,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## Nothing and nobody on `cell`, and room for a hero to walk there.
+## Nothing and nobody on `cell`, nor tomorrow's loads, and room for a hero there.
 static func _room(world: World, cell: Vector2i) -> bool:
 	return Ways.open_ground(world.map, cell) and LoadsLayer.at(world.view, cell).is_empty() and cell != world.player_cell \
+		and not (world.map.id == Post.box_map() and cell in Loads.spots()) \
 		and not world.get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and villager.cell == cell) \
 		and not world.player.test_move(Transform2D(0.0, MapView.center(cell)), Vector2.ZERO)
 
@@ -95,6 +92,7 @@ static func _room(world: World, cell: Vector2i) -> bool:
 static func _moved(world: World, id: String, cell: Vector2i) -> void:
 	Sound.play(Loads.row(id)["sound"])
 	LoadsLayer.refresh(world.view)
+	(world.player.sprite.get_node("on_back") as OnBack).follow()
 	world.fx.dust(LoadsLayer.foot(cell))
 	world.interaction.prompt.look_again()
 
@@ -158,7 +156,8 @@ func _bring(world: World, id: String, beside: Dictionary) -> void:
 	world.player.drawing.hold_out()
 	var at: Vector2i = beside["cell"]
 	for side in BESIDE:
-		if _room(world, at + side):
+		# Never so as to shut the hero in.
+		if _room(world, at + side) and Npcs.SIDES.any(func(way: Vector2i) -> bool: return world.player_cell + way != at + side and Ways.open_ground(world.map, world.player_cell + way)):
 			at += side
 			break
 	var hurt := Loads.hurt(id, GameState)
@@ -180,7 +179,8 @@ var _went := ""
 
 
 ## `--loads clock,hen_goose,ladder`: these on the square instead of the day's;
-## `cake:carried`, on the hero's back, `cake:carried:hurt`, the worse for the road.
+## `cake:carried`, on the hero's back, `cake:carried:hurt`, the worse for the road;
+## `clock:brought`, handed over the day before.
 func before_first_map(flags: HarnessFlags) -> void:
 	_went = ""
 	Loads.asked.clear()
@@ -192,6 +192,9 @@ func before_first_map(flags: HarnessFlags) -> void:
 		Loads.take(parts[0], GameState)
 		if parts.size() > 2:
 			Loads.mark(parts[0], GameState)
+		if parts[1] == "brought":
+			Loads.bring(parts[0], "", Vector2i.ZERO, GameState)
+			GameState.post.loads["stands"][parts[0]]["day"] -= 1
 
 
 # --- The report's fields, by name ---------------------------------------------
@@ -200,6 +203,8 @@ func field_loads(report: HarnessReport) -> String:
 	if report.world.map == null:
 		return ""
 	var out: PackedStringArray = []
+	if OnBack.gone:
+		out.append("out of its basket")
 	var id := Loads.on_back(GameState.post)
 	if id != "":
 		out.append("carried %s %d%s" % [id, Loads.pays(id, GameState), " hurt" if Loads.hurt(id, GameState) else ""])

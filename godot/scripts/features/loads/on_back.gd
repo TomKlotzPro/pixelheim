@@ -45,17 +45,20 @@ func _init() -> void:
 func _ready() -> void:
 	var hero := get_parent() as AnimatedSprite2D
 	if hero != null:
-		hero.frame_changed.connect(_follow.bind(hero))
-		hero.animation_changed.connect(_follow.bind(hero))
+		hero.frame_changed.connect(follow)
+		hero.animation_changed.connect(follow)
 
 
 func _physics_process(_delta: float) -> void:
+	follow()
+
+
+## As the hero stands now (on their dragon, Ride says how): asked too as it changes
+## hands, the world held by what is said of it.
+func follow() -> void:
 	var hero := get_parent() as AnimatedSprite2D
-	if hero != null:
-		_follow(hero)
-
-
-func _follow(hero: AnimatedSprite2D) -> void:
+	if hero == null:
+		return
 	var id := Loads.on_back(GameState.post)
 	var action := String(hero.animation).get_slice("_", 0)
 	if id != "" and action == "death":
@@ -81,16 +84,16 @@ func wear(id: String, way: String, column: int, at: Vector2) -> void:
 	var mirrored := way.ends_with("left")
 	over = facing in said["over"] or WorldArt.about(FAMILY, piece).has("shoulder")
 	straps.visible = not over
-	_lay(self, piece, look(id, Loads.hurt(id, GameState)) * WAYS.size() + WAYS.find(facing), moved, mirrored, at - Vector2(0, roundf(knocked)))
+	_lay(self, piece, (2 if gone else look(id, Loads.hurt(id, GameState))) * WAYS.size() + WAYS.find(facing), moved, mirrored, at - Vector2(0, roundf(knocked)))
 	_lay(straps, "straps", WAYS.find(facing), moved, mirrored, at)
 	_steam.rises(Loads.heat(id, GameState), offset.y)
 
 
-## Which of its pictures load `id` shows, `hurt` or not: broken, opened, out of its
-## basket, looking about it.
+## Which of its pictures load `id` shows, `hurt` or not: broken, opened, or looking
+## about it. The last of one that breathes is its empty basket (`gone`).
 static func look(id: String, hurt: bool) -> int:
 	if Loads.row(id)["kind"] in ["alive", "somebody"]:
-		return 2 if gone else int(GameClock.played() / LOOKS_S) % 2
+		return int(GameClock.played() / LOOKS_S) % 2
 	return mini(int(hurt), int(WorldArt.about(FAMILY, Loads.row(id)["thing"])["frames"]) - 1)
 
 

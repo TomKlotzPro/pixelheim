@@ -164,8 +164,8 @@ func test_the_three_have_their_places_by_the_box() -> void:
 	for age in range(1, Town.MAX_TIER + 1):
 		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
 		var taken := Npcs.on_map("town", age, []).map(func(npc: Dictionary) -> Vector2i: return Vector2i(int(npc["x"]), int(npc["y"])))
-		for place in range(-1, int(Loads.doc()["count"])):
-			var at := Loads.spot(place) if place >= 0 else Loads.LOST
+		assert_eq(Loads.spots().size(), int(Loads.doc()["count"]))
+		for at in Loads.spots():
 			assert_true(Ways.open_ground(map, at), "age %d: %s is open" % [age, at])
 			assert_false(at in taken, "age %d: %s is somebody's" % [age, at])
 			assert_true(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.is_walkable(at + side)), "age %d: %s, from beside it" % [age, at])

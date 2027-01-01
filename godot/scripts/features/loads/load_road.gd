@@ -99,8 +99,7 @@ func _swing(from: Vector2, to: Vector2) -> void:
 				world.fx.say(Text.t("Mind the corners!"), villager.global_position + Player.OVER)
 				_jolt("swing", at)
 				return
-		var cell := Packs.cell_of(at)
-		if not world.map.is_walkable(cell) and world.map.tile_at(cell) not in PunyTerrain.WATERS:
+		if world.player.test_move(Transform2D(0.0, at), Vector2.ZERO) and world.map.tile_at(Packs.cell_of(at)) not in PunyTerrain.WATERS:
 			_jolt("swing", at)
 			return
 
@@ -149,6 +148,6 @@ func _liked(likes: Array) -> Vector2i:
 			if cell.distance_squared_to(here) < 4 or (best != Things.NOWHERE and cell.distance_squared_to(here) >= best.distance_squared_to(here)):
 				continue
 			var liked := ([Vector2i.ZERO] + Npcs.SIDES).any(func(side: Vector2i) -> bool: return world.map.tile_at(cell + side) in likes)
-			if liked and Runaway.clear(world.map, world.player.position + Vector2(0, OnBack.GROUND - 2.0), LoadsLayer.foot(cell)):
+			if liked and Runaway.clear(world.map, Runaway.feet(world.player), LoadsLayer.foot(cell)):
 				best = cell
 	return best
