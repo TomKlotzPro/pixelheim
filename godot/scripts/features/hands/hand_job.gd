@@ -31,5 +31,10 @@ func centre() -> Vector2:
 	return at(from.x, from.y)
 
 
+## Paid, and over: gone with all it set out, unless its kind leaves some of it to be seen.
+func done() -> void:
+	queue_free()
+
+
 func folk() -> Array:
 	return world.get_tree().get_nodes_in_group("npcs").filter(func(who: Npc) -> bool: return not who.away)

@@ -206,6 +206,9 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.actors.add_child(flocks)
 			view.set_meta("sparrows", flocks)
 		var herd := plan_herd(view.data, GameState.town_tier(), kept, GameState.settlement.settlers)
+		# Put in by the hero today (the hand lent to Bram), they stay in.
+		if view.data.id == "town" and Hands.lent("flock", GameState):
+			herd = herd.filter(func(one: Dictionary) -> bool: return one["kind"] != "sheep")
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)
