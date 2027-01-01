@@ -113,6 +113,10 @@ func test_the_name_typed_is_the_name_it_has() -> void:
 	pad.pressed = true
 	get_viewport().push_input(pad)
 	assert_eq([page.called, page.field], ["desqz", null], "nothing written leaves the one it had")
+	page._write()
+	_press(KEY_Z, "z".unicode_at(0))
+	_press(KEY_ESCAPE)
+	assert_eq([page.called, page.field, page.step], ["desqz", null, PetsScreen.NAME], "and so does Esc, pressed once")
 	assert_eq(GameState.settlement.pets, {}, "and nobody is adopted yet")
 	GameState.settlement.pets = before
 

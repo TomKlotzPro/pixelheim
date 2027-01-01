@@ -5,6 +5,13 @@ extends "res://test/pet_case.gd"
 ## each of its tricks. A kind's own are in test_pet_<kind>.gd.
 
 
+class HeardFx extends QuietFx:
+	var said: Array[String] = []
+
+	func float_text(text: String, _at: Vector2, _color: Color, _big := false, _who: Node2D = null, _rise := -1.0) -> void:
+		said.append(text)
+
+
 func test_it_fights_as_its_age_says_and_never_worse_as_it_grows() -> void:
 	for row: Dictionary in Pets.data()["kinds"]:
 		var was := {"health": 0.0, "blow": 0.0, "draws": 0}
@@ -157,3 +164,73 @@ func test_e_is_for_somebody_near_before_their_animal() -> void:
 	_hero.add_sibling(by)
 	by.position = _hero.position + Vector2(0, 2.0 * MapView.TILE)
 	assert_false(e.for_pet(), "somebody two steps off")
+
+
+func _open_ground() -> void:
+	_world.map = MapData.new()
+	for y in 20:
+		for x in 20:
+			_world.map.grid[Vector2i(x, y)] = "grass"
+	_hero.global_position = Packs.middle(Vector2i(10, 10))
+
+
+## What is asked of it on its page (AnimalScreen). To keep back: it is at nobody
+## and nobody is at it, and it holds itself behind the hero.
+func test_asked_to_keep_back_it_is_out_of_the_fight() -> void:
+	var pet := _beside("dog", 4)
+	_open_ground()
+	var foe := _foe(Vector2(20, 0))
+	pet.hero_fights(1, foe)
+	assert_eq(pet._pick_foe(), foe, "its nature")
+	Pets.ask(GameState.settlement, "dog", Pets.BACK)
+	assert_null(pet._pick_foe())
+	assert_false(Fought.up(pet), "nobody's to strike")
+	assert_false(pet.minded())
+	GameState.hero.hp = 1
+	assert_false(pet.steps_in(50), "not even then")
+	var post := pet._asked_to(_hero.global_position)
+	assert_lt(post.x, _hero.global_position.x, "behind them")
+	assert_gt(post.distance_to(_hero.global_position), pet.near)
+	pet._bristle()
+	assert_eq(pet.doing(), "sit")
+
+
+## To stay close: only those about the hero, and between the two.
+func test_asked_to_stay_close_it_fights_who_comes_near() -> void:
+	var pet := _beside("cat", 2)
+	_open_ground()
+	Pets.ask(GameState.settlement, "cat", Pets.CLOSE)
+	var foe := _foe(Vector2(Pet.RING + 20.0, 0))
+	pet.hero_fights(1, foe)
+	assert_null(pet._pick_foe(), "too far off for it")
+	assert_between(pet._asked_to(_hero.global_position).x, _hero.global_position.x + 1.0, foe.global_position.x - 1.0, "in between")
+	foe.global_position = _hero.global_position + Vector2(20, 0)
+	assert_eq(pet._pick_foe(), foe)
+
+
+## A treat given on its page is in the one that walks: as hale as it was.
+func test_what_it_is_given_it_has_at_once() -> void:
+	var pet := _beside("dog", 2)
+	var most := pet.most()
+	pet.hp = most / 2
+	for nth in Pets.MOST:
+		Pets.give(GameState.settlement, "dog", "coat")
+	pet.heed()
+	assert_almost_eq(float(pet.most()), most * 1.24, 1.0)
+	assert_almost_eq(pet.share(), 0.5, 0.05)
+
+
+## Said over its head; the one it grows with has a scene to itself.
+func test_a_level_it_gains_is_said_once() -> void:
+	var pet := _beside("dog")
+	var heard: HeardFx = autofree(HeardFx.new())
+	_world.fx = heard
+	pet._tell_level()
+	assert_eq(heard.said.size(), 0)
+	Pets.earn(GameState.settlement, HeroState.xp_to_next_for(1))
+	pet._tell_level()
+	pet._tell_level()
+	assert_eq(heard.said, ["Biscuit, level 2"] as Array[String])
+	Pets.earn(GameState.settlement, _xp_of(1))
+	pet._tell_level()
+	assert_eq(heard.said.size(), 1)

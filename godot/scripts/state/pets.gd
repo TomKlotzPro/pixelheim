@@ -3,14 +3,25 @@ class_name Pets
 ## The hero's animals (assets/data/pets.json): bought little, their coat
 ## chosen and their name given then. One walks beside the hero and learns from
 ## every fight as they do; those who stay home learn half as fast. Every five
-## levels one grows into the next of its five ages. Pure rules over the
-## save's `settlement.pets`: {own: {kind: {name, coat, xp}}, with: kind}.
+## levels one grows into the next of its five ages; every level leaves a treat to
+## give it, to one of its three qualities. Pure rules over the save's
+## `settlement.pets`: {own: {kind: {name, coat, xp, given? (treats, by quality),
+## asked? (CLOSE or BACK)}}, with: kind}.
 
 const AGES := 5
 ## How one fights whose row doesn't say (`fights`).
 const FIGHTS := {"kind": "guards", "health": 0.8, "blow": 0.75, "every": 2.0, "draws": 1}
 ## `saddlebags`: how much more the hero carries.
 const BAGS := 15
+## Its qualities, what a treat given to one adds to it (harder blows, more
+## health, quicker blows), and the most each takes: at its 25th level all three
+## are full, whatever was chosen first.
+const QUALITIES: Array[String] = ["bite", "coat", "breath"]
+const TREAT := 0.03
+const MOST := 8
+## What may be asked of it; "", its own nature.
+const CLOSE := "close"
+const BACK := "back"
 
 
 static func data() -> Dictionary:
@@ -85,16 +96,73 @@ static func level(town: SettlementState, id: String) -> int:
 
 
 static func level_at(xp: int) -> int:
+	return learnt(xp)["level"]
+
+
+## Where `xp` in all leaves one: its `level`, what it has of the next (`has`) and
+## what that takes (`of`).
+static func learnt(xp: int) -> Dictionary:
 	var at := 1
 	while xp >= HeroState.xp_to_next_for(at):
 		xp -= HeroState.xp_to_next_for(at)
 		at += 1
-	return at
+	return {"level": at, "has": xp, "of": HeroState.xp_to_next_for(at)}
 
 
 ## Which of its five ages one is at, 0 to 4.
 static func age(town: SettlementState, id: String) -> int:
 	return mini(level(town, id) / int(data()["every"]), AGES - 1)
+
+
+# --- What is given to one of theirs, and asked of it ------------------------------
+
+## How many treats `id` was given for `quality`.
+static func given(town: SettlementState, id: String, quality: String) -> int:
+	return int(kept(town, id).get("given", {}).get(quality, 0))
+
+
+## The treats its levels have brought and nobody has given it yet.
+static func treats(town: SettlementState, id: String) -> int:
+	var eaten := 0
+	for quality in QUALITIES:
+		eaten += given(town, id, quality)
+	return maxi(0, mini(level(town, id) - 1, MOST * QUALITIES.size()) - eaten)
+
+
+## Those waiting for the one beside the hero: what the menu counts.
+static func waiting(town: SettlementState) -> int:
+	return treats(town, beside(town)) if owns(town, beside(town)) else 0
+
+
+static func can_give(town: SettlementState, id: String, quality: String) -> bool:
+	return quality in QUALITIES and treats(town, id) > 0 and given(town, id, quality) < MOST
+
+
+static func give(town: SettlementState, id: String, quality: String) -> bool:
+	if not can_give(town, id, quality):
+		return false
+	var all: Dictionary = kept(town, id).get_or_add("given", {})
+	all[quality] = given(town, id, quality) + 1
+	return true
+
+
+static func asked(town: SettlementState, id: String) -> String:
+	return town.pets.get("own", {}).get(id, {}).get("asked", "")
+
+
+static func ask(town: SettlementState, id: String, what: String) -> void:
+	kept(town, id)["asked"] = what
+
+
+## How one of theirs fights: as its kind does at `of_age` (the one it is drawn at),
+## and by what it was given, and would be with so many `more` treats.
+static func fed(town: SettlementState, id: String, of_age: int, more := {}) -> Dictionary:
+	var out := fights(id, of_age)
+	var grown := func(quality: String) -> float: return 1.0 + TREAT * (given(town, id, quality) + int(more.get(quality, 0)))
+	out["blow"] = float(out["blow"]) * grown.call("bite")
+	out["health"] = float(out["health"]) * grown.call("coat")
+	out["every"] = float(out["every"]) / grown.call("breath")
+	return out
 
 
 ## How `id` fights at `of_age`: {kind, health, blow, every, draws} (pets.json).

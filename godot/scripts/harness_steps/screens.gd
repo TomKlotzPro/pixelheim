@@ -54,6 +54,15 @@ func step_skills() -> void:
 		await _sheet("skills_screen")
 
 
+## The animal's page; `--pick 3`: the third thing on it chosen.
+func step_animal() -> void:
+	var page := AnimalScreen.new()
+	world.add_child(page)
+	if flags.has("--pick"):
+		page._select(int(flags.value("--pick")))
+	await h.get_tree().create_timer(0.3).timeout
+
+
 func step_create() -> void:
 	# Hero creation over the title, a role picked (`--role`, else the
 	# ranger) and a name typed.

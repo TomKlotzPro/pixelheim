@@ -237,27 +237,39 @@ func _take(id: String) -> String:
 ## The name over the straw turned into a field, the letters it had chosen, so
 ## the first typed takes their place. Enter keeps what is written.
 func _write() -> String:
-	field = LineEdit.new()
-	field.max_length = Pets.NAME_MOST
-	field.text = called
-	field.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	field.context_menu_enabled = false
-	for state: String in ["normal", "focus", "read_only"]:
-		field.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-	field.add_theme_font_override("font", UiStyle.bold_font(true))
-	field.add_theme_font_size_override("font_size", 26)
-	field.add_theme_color_override("font_color", UiStyle.LAMP)
-	field.add_theme_color_override("font_selected_color", UiStyle.LAMP)
-	field.add_theme_color_override("caret_color", UiStyle.LAMP)
-	field.add_theme_color_override("selection_color", Color(UiStyle.LAMP, 0.18))
-	field.position = Vector2(20, 116) * Book.PX
-	field.size = Vector2(182, 14) * Book.PX
+	field = name_field(called, Rect2(Vector2(20, 116) * Book.PX, Vector2(182, 14) * Book.PX))
 	field.text_submitted.connect(func(_text: String) -> void: _written())
 	field.focus_exited.connect(_written)
 	book.add_child(field)
 	field.grab_focus()
 	field.select_all()
 	return ""
+
+
+## An animal's name as it is written, in the box `room` (AnimalScreen's too).
+static func name_field(called_now: String, room: Rect2) -> LineEdit:
+	var out := LineEdit.new()
+	out.max_length = Pets.NAME_MOST
+	out.text = called_now
+	out.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	out.context_menu_enabled = false
+	for state: String in ["normal", "focus", "read_only"]:
+		out.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	out.add_theme_font_override("font", UiStyle.bold_font(true))
+	out.add_theme_font_size_override("font_size", 26)
+	for color: String in ["font_color", "font_selected_color", "caret_color"]:
+		out.add_theme_color_override(color, UiStyle.LAMP)
+	out.add_theme_color_override("selection_color", Color(UiStyle.LAMP, 0.18))
+	out.position = room.position
+	out.size = room.size
+	# A LineEdit keeps Esc to itself and only stops writing, and the next E then
+	# wrote what was left in it: here Esc gives back the name it had.
+	out.gui_input.connect(func(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+			out.accept_event()
+			out.text = called_now
+			out.release_focus())
+	return out
 
 
 ## What was written is its name; nothing at all leaves it the one it had.
@@ -278,7 +290,7 @@ func _written() -> void:
 
 func _command(event: InputEvent) -> Callable:
 	if field != null:
-		# The keys write; what reaches here (a pad's E, Esc) keeps the name.
+		# The keys write; what reaches here (a pad's E) keeps the name.
 		return _written if event.is_action_pressed("interact") or _closes_on(event) else Callable()
 	if step != KIND and _closes_on(event):
 		return _back
@@ -378,8 +390,11 @@ static func _body(id: String, age: int, coat_id: String) -> Texture2D:
 	return Ink.part(whole, Rect2(Ink.used(whole)))
 
 
-## Its head, for its row: whole while it is little.
+## Its head, for its row: whole while it is little. From its highest ink at that
+## end of it: a tail may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
 	var body := _body(id, age, coat_id)
 	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))
+	var at := Vector2(body.get_width() - size.x, 0)
+	at.y = minf(Ink.pixels(body).get_region(Rect2i(at, Vector2(size.x, body.get_height()))).get_used_rect().position.y, body.get_height() - size.y)
+	return Ink.part(body, Rect2(at, size))

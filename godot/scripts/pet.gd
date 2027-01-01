@@ -74,6 +74,10 @@ const GROWS_NEAR := 6.0 * MapView.TILE
 ## So near the hero is too near for a foe; so far round them is about them.
 const TOO_NEAR := 1.7 * MapView.TILE
 const RING := 3.0 * MapView.TILE
+## Asked to keep back, so much further off the hero than it walks; called from
+## its page, from so many cells off it comes.
+const KEPT_BACK := 20.0
+const RUNS_FROM := 7
 ## The hero has stood so long, it may go and point at something (`_points_at`),
 ## so far ahead of them.
 const NOSES_AFTER := 1.2
@@ -116,6 +120,8 @@ var _heart: PetLight
 ## done, till the fight is over.
 var _struck_by_it := {}
 var _spent := false
+## The last level it was seen at.
+var _level := 0
 ## The cell it goes and points at while the hero stands, and whether it has
 ## looked for one since they stopped.
 var _points_at := NO_CELL
@@ -144,6 +150,8 @@ static func keep(on: World, placed := false) -> void:
 		on.pet.come_up()
 	elif on.pet._may_grow():
 		on.pet.grow()
+	else:
+		on.pet._tell_level()
 
 
 ## One of `kind`, by its own script.
@@ -166,7 +174,8 @@ func wear(at_age: int) -> void:
 	age = at_age
 	var mine := Pets.kept(GameState.settlement, id)
 	called = mine["name"]
-	fights = Pets.fights(id, age)
+	fights = Pets.fed(GameState.settlement, id, age)
+	_level = Pets.level(GameState.settlement, id)
 	_draw_as(Pets.sheet(id, age, mine["coat"]))
 	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 
@@ -348,6 +357,9 @@ func _place(hero: Vector2) -> Vector2:
 	if _by_bed != NO_CELL:
 		return Packs.middle(_by_bed)
 	hero = Packs.off_the_wall(world.map, hero)
+	var post := _asked_to(hero)
+	if post != Vector2.INF:
+		return post
 	if _points_at != NO_CELL:
 		var to := Packs.middle(_points_at) - hero
 		var spot := hero + to.limit_length(minf(POINTS, to.length() - MapView.TILE))
@@ -504,6 +516,17 @@ func grow() -> void:
 	world.add_child(_growing)
 
 
+## A level it has gained, said once over its head; the one it grows with has a
+## scene to itself.
+func _tell_level() -> void:
+	var level := Pets.level(GameState.settlement, id)
+	if level <= _level or Pets.age(GameState.settlement, id) > age or down():
+		return
+	_level = level
+	world.fx.float_text(Text.t("%s, level %d") % [called, level], global_position + Vector2(0, _top() - 6.0), UiStyle.GOLD, false, self)
+	Sound.play("skill_docked", true, 1.0, VOICE_DB)
+
+
 ## Its joy, for a moment.
 func glad() -> void:
 	_quiet = 0.0
@@ -511,7 +534,52 @@ func glad() -> void:
 	play("joy")
 
 
+## What it was given, what is asked of it or its name has just changed, on its
+## page: as hale as it was, by what it is now.
+func heed() -> void:
+	var was := share()
+	fights = Pets.fed(GameState.settlement, id, age)
+	called = Pets.kept(GameState.settlement, id)["name"]
+	if not down():
+		hp = maxi(1, roundi(was * most()))
+
+
+## Called from its page: it comes running, from as far off as the ground is open.
+func run_up() -> void:
+	var hero := world.player.global_position
+	for cells: int in range(RUNS_FROM, 1, -1):
+		for turn in 8:
+			var spot := hero + Vector2.from_angle(TAU * turn / 8.0) * cells * MapView.TILE
+			if Packs.walks_straight(world.map, hero, spot):
+				global_position = spot
+				reset_physics_interpolation()
+				return
+
+
 # --- Fighting -----------------------------------------------------------------
+
+## Whether `what` is asked of it (Pets.CLOSE, Pets.BACK).
+func asked(what: String) -> bool:
+	return Pets.asked(GameState.settlement, id) == what
+
+
+func kept_back() -> bool:
+	return asked(Pets.BACK)
+
+
+## Where it holds itself in a fight when something is asked of it: between the
+## hero at `hero` and the foe nearest them, or well behind them; INF for
+## nowhere in particular.
+func _asked_to(hero: Vector2) -> Vector2:
+	if not (asked(Pets.CLOSE) or kept_back()):
+		return Vector2.INF
+	var foe := _nearest(hero, _there)
+	if foe == null:
+		return Vector2.INF
+	var way := hero.direction_to(foe.global_position) * (-(near + KEPT_BACK) if kept_back() else near)
+	var spot := hero + way
+	return spot if Packs.walks_straight(world.map, hero, spot) else Vector2.INF
+
 
 func most() -> int:
 	return maxi(1, roundi(super() * float(fights["health"])))
@@ -522,7 +590,7 @@ func pounces() -> bool:
 
 
 func minded() -> bool:
-	return int(fights["draws"]) > 0
+	return int(fights["draws"]) > 0 and not kept_back()
 
 
 func thud() -> String:
@@ -537,13 +605,13 @@ func hero_fights(took: int, foe: Enemy = null) -> void:
 
 
 ## A foe about, and the hero not yet at it: its eye on the nearest, its hackles
-## up, or crouched.
+## up, or crouched; asked to keep back, it sits down to watch.
 func _bristle() -> void:
 	_quiet = 0.0
 	var foe := _nearest(global_position, _there)
 	if foe != null:
 		facing = Gait.dir_of(foe.global_position - global_position)
-	play(_stance("windup" if foe != null else "idle"))
+	play(_stance("sit" if kept_back() else "windup" if foe != null else "idle"))
 
 
 ## How it stands where one on the ground would stand as `act` shows.
@@ -553,13 +621,16 @@ func _stance(act: String) -> String:
 
 ## The one it is at till it has struck it, else the nearest to the hero, or for
 ## one that doesn't guard the one they struck; nobody once they have left off
-## fighting.
+## fighting, or while it is asked to keep back. Asked to stay close, only those
+## about the hero.
 func _pick_foe() -> Enemy:
-	if GameClock.played() - _hero_fought > HELPS_SECONDS or world.player.dead:
+	if GameClock.played() - _hero_fought > HELPS_SECONDS or world.player.dead or kept_back():
 		return null
+	var hero := world.player.global_position
+	var which := (func(foe: Enemy) -> bool: return _fights(foe) and foe.global_position.distance_to(hero) <= RING) if asked(Pets.CLOSE) else _fights
 	var at := instance_from_id(foe_id if fights["kind"] == "guards" else _struck) as Enemy
-	if at == null or not _fights(at):
-		at = _nearest(world.player.global_position, _fights)
+	if at == null or not which.call(at):
+		at = _nearest(hero, which)
 	foe_id = at.get_instance_id() if at != null else 0
 	return at
 

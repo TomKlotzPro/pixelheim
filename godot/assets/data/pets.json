@@ -1,5 +1,5 @@
 {
-  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it strikes the foe the hero fights and is gone; `hunts`: it goes for that one too, and stays at it; `charges`: it steps back and runs through it; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). A coat's `called` is the name put forward for one in it.",
+  "about": "The hero's animals (Pets, scripts/state/pets.gd): one walks beside them at a time, the others wait at home. A kind comes to the shop with the village's age `tier`; its coat is chosen when it is little and kept for life; it changes for the next of its `ages` every `every` levels. `home` is the share of the hero's XP that those who stay learn with. `fights`: how it fights beside them, each figure for every age or one an age: its `kind` (`guards`: it goes for the foe nearest the hero and stays on it; `pounces`: it strikes the foe the hero fights and is gone; `hunts`: it goes for that one too, and stays at it; `charges`: it steps back and runs through it; `dives`: it is in the air all through the fight, down on the foe the hero struck and up again; `afar`: it keeps a few cells off the foe the hero fights, out of their way to it, and throws its `shot`, a strip of assets/world/spells.json, which `lands` as another, with the `voice` and the `thud` of audio.json), its `health` and its `blow` as shares of the hero's own, a blow `every` so many seconds, and how many foes its bark `draws` off them (0: its blows turn nobody on it either). `tricks`: what it knows, one learnt an age (Pets.knows, by its `id`). Drawn by tools/hand/pet_<id>.py, whose COATS are the ids here. `gift`: Hortense gives the first of these away. `does`: what it does in a fight, one line (what she says of it is story.json's `hortense`, `each`). `qualities`: what its own are called, where Bite, Coat or Breath wouldn't do. A coat's `called` is the name put forward for one in it.",
   "every": 5,
   "home": 0.5,
   "kinds": [
@@ -68,6 +68,7 @@
         "thud": "hit_blunt"
       },
       "does": "Lowers its head and goes straight through.",
+      "qualities": {"bite": "Horns"},
       "tricks": [
         {"id": "butt", "name": "Butt", "does": "Whoever it runs into is thrown out of the way."},
         {"id": "saddlebags", "name": "Saddlebags", "does": "It wears the post's bags: you carry 15 more."},
@@ -95,6 +96,7 @@
         "thud": "firebolt_hit"
       },
       "does": "Keeps its distance, and breathes fire.",
+      "qualities": {"bite": "Fire", "coat": "Scales"},
       "tricks": [
         {"id": "sneeze", "name": "Sneeze", "does": "Whoever it breathes on goes on burning."},
         {"id": "night_light", "name": "Keep a light on", "does": "It glows by night, and under the ground."},
@@ -151,6 +153,7 @@
         "draws": 0
       },
       "does": "Pecks at your foes. Later on, it lands on them.",
+      "qualities": {"bite": "Talons", "coat": "Feathers"},
       "tricks": [
         {"id": "underfoot", "name": "Underfoot", "does": "It gets between their feet, and slows them down."},
         {"id": "scratch", "name": "Scratch the dirt", "does": "Now and then it turns up a coin, or a herb of the place."},
@@ -179,6 +182,7 @@
         "lands": "claw"
       },
       "does": "Falls on them without a sound, and is gone.",
+      "qualities": {"bite": "Talons", "coat": "Feathers"},
       "tricks": [
         {"id": "night_eyes", "name": "See in the dark", "does": "By night and under the ground, you see further."},
         {"id": "silent_wings", "name": "Silent wings", "does": "By night, foes take longer to notice you."},
