@@ -129,9 +129,13 @@ func show_chosen() -> void:
 	var y: float = mark["card"][1]
 	journal.heading(journal.about, Text.t("Today") if step == now else Text.t("The next rung") if step == now + 1 else Text.t("One day") if step > now else Text.t("Before that"), Vector2(from, y))
 	y = BookSheet.write(journal.about, called, [from, y + mark["line"] * 0.6, room, 0], journal.sizes([24, 22, 20]), UiStyle.INK, true) + 2.0
-	for ask in Standing.asks(step, GameState) if step > now else ([] as Array[Dictionary]):
+	var asks := Standing.asks(step, GameState) if step > now else ([] as Array[Dictionary])
+	for ask in asks:
 		_ask(ask, from, y + mark["line"] / 2.0)
 		y += mark["line"]
+	# Nothing but ticks, and not theirs yet: it is told on the square.
+	if step == now + 1 and asks.all(func(ask: Dictionary) -> bool: return ask["left"] == ""):
+		y = BookSheet.write(journal.about, Text.t("It's yours. They're waiting for daylight to tell you."), [from, y, room, 0], journal.sizes([18, 17, 16]), UiStyle.INK, false, "left", 2)
 	if step <= now and Standing.kept(step, GameState) != "":
 		y = BookSheet.write(journal.about, Standing.kept(step, GameState), [from, y, room, 0], journal.sizes([18, 17, 16]), UiStyle.FADED, false, "left", 2)
 	y += 3.0
