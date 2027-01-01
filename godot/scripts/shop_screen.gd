@@ -121,8 +121,14 @@ func _front(sprite: String) -> void:
 		face.position = Vector2(marks["face"][0], marks["face"][1]) * Book.PX
 		face.size = Vector2(marks["face"][2], marks["face"][3]) * Book.PX
 		face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		face.name = "face"
 		scene.add_child(face)
 	scene.add_child(piece("shop/awning_" + String(front[1])))
+
+
+## The keeper's face at the sight of what their place was short of.
+func please() -> void:
+	(sheet("scene").get_node("face") as TextureRect).texture = Faces.of(String(Economy.shop(shop_id)["sprite"]), "!")
 
 
 func _command(event: InputEvent) -> Callable:
@@ -401,8 +407,12 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		var picture := ItemIcons.texture(one["icon"])
 		row.add_child(icon(picture if able else SkillsScreen.pencilled(picture, "far"), m["icon"][0], m["icon"][1]))
 	var notes: PackedStringArray = []
+	# What this place is short of has its slate there in place of a note.
+	if one.has("missed"):
+		var slate := Slate.tag(one["missed"])
+		row.add_child(Book.drawn(slate, Vector2(float(m["worth"]["box"][0]), m["icon"][1]) - Vector2(slate.get_width(), slate.get_height() / 2.0).round()))
 	for note: String in [one.get("tag", ""), one.get("note", "")]:
-		if note != "":
+		if note != "" and not one.has("missed"):
 			notes.append(note.trim_prefix("(").trim_suffix(")"))
 	var note := "  ".join(notes)
 	var down := Vector2(0, 0.0 if note != "" else float(m["alone"]))

@@ -98,9 +98,9 @@ static func stock_stage(relics: int) -> int:
 	return int(steps[clampi(relics, 0, steps.size() - 1)])
 
 
-## Whether any shop ever sells it.
+## Whether any shop ever sells it, as they all do the trade's goods (Wants).
 static func on_sale(item_id: String) -> bool:
-	return _data()["shops"].keys().any(func(id: String) -> bool: return item_id in shop(id).get("stock", []) or age_of(id, item_id) > 0)
+	return Catalog.item(item_id).get("trade", false) or _data()["shops"].keys().any(func(id: String) -> bool: return item_id in shop(id).get("stock", []) or age_of(id, item_id) > 0)
 
 
 ## The age that brings an item to a shop, or 0.
