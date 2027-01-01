@@ -39509,10 +39509,6 @@ msgid "Red wool, gold thread, winter fur. And a loop for the satchel, because I 
 msgstr ""
 
 #: assets/data/town.json
-msgid "Regards to the mayor."
-msgstr ""
-
-#: assets/data/town.json
 msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
 msgstr ""
 
@@ -39534,6 +39530,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Salt herring. It keeps till spring. So does the smell."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Say hello to Aldric for me!"
 msgstr ""
 
 #: assets/data/town.json

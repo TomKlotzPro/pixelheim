@@ -28018,7 +28018,7 @@ msgstr "Maître Rook. L'or dans une grotte ne rapporte rien. L'or dans mon coffr
 
 #: assets/data/post.json
 msgid "Mayor Aldric. A gentle reminder: interest. - Mirelle"
-msgstr "Monsieur le maire. Un petit rappel : les intérêts. - Mirelle"
+msgstr "Monsieur Aldric. Un petit rappel : les intérêts. - Mirelle"
 
 #: assets/data/post.json
 msgid "Merchant Odo. Your strongbox is under the counter, behind the third barrel. Everyone knows. A gentle reminder: interest. - M."
@@ -39509,10 +39509,6 @@ msgid "Red wool, gold thread, winter fur. And a loop for the satchel, because I 
 msgstr "Laine rouge, fil d'or, fourrure d'hiver. Et une boucle pour la sacoche, parce que je vous connais. Devant, je coupe à quelle longueur ?"
 
 #: assets/data/town.json
-msgid "Regards to the mayor."
-msgstr "Le bonjour au maire."
-
-#: assets/data/town.json
 msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
 msgstr "Des roses à vos couleurs, un bassin, un banc sous une arche. Une fois par jour, il repose comme une nuit à l'auberge."
 
@@ -39535,6 +39531,10 @@ msgstr "Sabra l'épicière"
 #: assets/data/town.json
 msgid "Salt herring. It keeps till spring. So does the smell."
 msgstr "Du hareng salé. Ça se garde jusqu'au printemps. L'odeur aussi."
+
+#: assets/data/town.json
+msgid "Say hello to Aldric for me!"
+msgstr "Bonjour à Aldric de ma part !"
 
 #: assets/data/town.json
 msgid "Sela's inn with real beds, and roofs over Upper Street's and Hearth Lane's families."
