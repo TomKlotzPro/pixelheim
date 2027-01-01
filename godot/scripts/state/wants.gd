@@ -68,7 +68,7 @@ static func _holds(all: Array, state: GameStateScript) -> bool:
 # ---- the counter -----------------------------------------------------------------------
 
 ## The row that wants `item_id` at the counter `shop_id` today, {} for none: a pike is
-## a fish to who is short of fish (the catalogue's `standsFor`).
+## a fish to who is short of fish, and any cheese a cheese (the catalogue's `standsFor`).
 static func wanted(shop_id: String, item_id: String, state: GameStateScript) -> Dictionary:
 	var at := of_shop(shop_id)
 	if at.is_empty() or state.progression.prologue != Prologue.DONE:

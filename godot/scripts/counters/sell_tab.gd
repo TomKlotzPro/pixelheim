@@ -36,7 +36,9 @@ func rows() -> Array[Dictionary]:
 			"label": Text.t("Sell all junk"), "cost": int(lot["gold"]), "lot": lot, "verb": verb(), "enabled": true,
 			"action": func() -> void: asking_junk = true,
 		})
-	# How many rows of what this place is short of stand over everything else.
+	# How many rows of what this place is short of stand over everything else: the very
+	# thing, then what stands for it (the cheese every hero sets out with).
+	var itself := 0
 	var missed := 0
 	for item_id: String in pack.items:
 		# What the story gave you isn't for sale (the letter).
@@ -60,7 +62,8 @@ func rows() -> Array[Dictionary]:
 		}
 		if trade.missed_here(item_id) > 0:
 			row["missed"] = trade.missed_as(item_id)
-			out.insert(missed, row)
+			out.insert(itself if row["missed"] == item_id else missed, row)
+			itself += int(row["missed"] == item_id)
 			missed += 1
 		else:
 			out.append(row)

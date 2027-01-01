@@ -79,7 +79,7 @@ func test_nothing_is_worth_selling_back_where_it_was_bought() -> void:
 		state.pack.equipped["ring1"] = signet["uid"]
 		for at: Dictionary in Wants.places():
 			state.trade.stall_shop = at["counter"]
-			for item_id in Wants.makes(at["counter"], state):
+			for item_id: String in state.trade.shop_wares(at["counter"]):
 				assert_lt(state.trade.item_pays(item_id), state.trade.price_of(item_id), "%s in %s, age %d" % [item_id, at["id"], age])
 		state.trade.stall_shop = ""
 
@@ -118,6 +118,9 @@ func test_what_is_found_is_wanted_too_and_any_fish_is_a_fish() -> void:
 		state.trade.sell_item(fish)
 	state.pack.add_item("moss_eel", 1)
 	assert_eq(state.trade.item_pays("moss_eel"), state.trade.item_usually_pays("moss_eel"), "two fish are enough for today")
+	# The wheel every hero sets out with is a cheese, whatever Bram says.
+	state.trade.stall_shop = "chandler"
+	assert_eq(state.trade.item_pays("cheese_wheel"), Wants.pays("trade_cheese"))
 
 
 func test_a_few_of_each_fit() -> void:
@@ -204,6 +207,9 @@ func test_who_lacks_what_is_listed_once_the_hero_has_been_there() -> void:
 		return Needs.today(state).filter(func(need: Dictionary) -> bool: return need["kind"] == "want")
 	assert_eq(listed.call().map(func(need: Dictionary) -> String: return need["who"]), ["shopkeeper"], "nobody the hero could not walk to")
 	state.world.discovered["saltmere"] = {"1,1": true}
+	assert_true(Needs.by_id("want:saltmere", state)["taken"], "with the cheese every hero sets out with")
+	state.pack.items.clear()
+	assert_false(Needs.by_id("want:saltmere", state)["taken"])
 	state.pack.add_item("marsh_reed", 1)
 	var theirs := Needs.by_id("want:saltmere", state)
 	assert_true(theirs["taken"], "the hero has some on them")
