@@ -284,7 +284,7 @@
       "at": [62, 18],
       "do": "beat",
       "folk": [
-        {"who": "smith", "x": 63, "y": 16, "face": "left"},
+        {"who": "smith", "x": 63, "y": 18, "face": "left"},
         {"who": "alchemist_vex", "x": 61, "y": 20, "face": "up"},
         {"who": "settler_fenn", "x": 65, "y": 19, "face": "left"}
       ],

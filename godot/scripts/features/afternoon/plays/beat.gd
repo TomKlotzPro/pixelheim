@@ -46,7 +46,7 @@ func _tick(delta: float) -> void:
 
 
 func target() -> Rect2:
-	return Rect2(at(ANVIL.x, ANVIL.y) - Vector2(8, 24), Vector2(16, 24)) if hero().distance_to(at(ANVIL.x, ANVIL.y)) < 40.0 else Rect2()
+	return Rect2(at(ANVIL.x, ANVIL.y) - Vector2(8, 24), Vector2(16, 24)) if hero().distance_to(at(ANVIL.x, ANVIL.y)) < 56.0 else Rect2()
 
 
 func press() -> bool:

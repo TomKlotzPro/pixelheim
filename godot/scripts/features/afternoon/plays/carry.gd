@@ -49,7 +49,7 @@ func _tick(delta: float) -> void:
 	# (Over the door's step, or back in at it: the soup stays in the village.)
 	var now := (hero() - _last) / delta
 	_last = hero()
-	sway = maxf(0.0, sway - 1.15 * delta) + (now - _was).length() / 95.0
+	sway = maxf(0.0, sway - 1.15 * delta) + (now - _was).length() / 150.0
 	_was = now
 	var sprite := bowl.get_node("sprite") as Sprite2D
 	sprite.position = Vector2(roundf(sin(clock * 11.0) * minf(sway, 1.0) * 2.0), -25)
