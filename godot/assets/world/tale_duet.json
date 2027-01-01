@@ -1,0 +1,6 @@
+{
+  "coin_boxed": {"at": [46, 0, 8, 5], "frames": 1, "foot": [4, 3]},
+  "coin_flat": {"at": [22, 0, 12, 10], "frames": 1, "foot": [6, 7]},
+  "duet_screen": {"at": [0, 0, 22, 70], "frames": 1, "foot": [11, 66]},
+  "duet_wedge": {"at": [34, 0, 12, 10], "frames": 1, "foot": [6, 7]}
+}

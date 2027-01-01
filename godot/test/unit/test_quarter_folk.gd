@@ -25,7 +25,7 @@ func test_the_coin_is_found_by_asking_round() -> void:
 	in_order.sort()
 	assert_eq(chain, in_order, "one hears it from the other")
 	for npc: Dictionary in folk:
-		assert_true(npc["linesWhen"].any(func(entry: Dictionary) -> bool: return entry["when"].get("sceneId", "") == Npcs.said_id("coin_found")), "%s has heard" % npc["id"])
+		assert_true(npc["linesWhen"].any(func(entry: Dictionary) -> bool: return entry["when"].get("sceneId", "") == "tale:duet"), "%s has heard" % npc["id"])
 
 
 func test_tilly_lights_the_nearest_first_and_goes_home() -> void:

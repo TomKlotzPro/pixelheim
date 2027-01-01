@@ -1,0 +1,3 @@
+# "One Coin Short"'s report field: `field | says`, as the core's
+# (scripts/harness_fields/).
+duet | how each message was delivered (said, meant, made), who the hero must see next and whether a message is in hand, what the two do tonight (sings, argues), and how many heads are in the baths' pool

@@ -35,6 +35,10 @@ const KEY := "tale:"
 const NONE := "-"
 static var held := ""
 
+## What a beat played in code says of itself as it goes (`with`, `text`), by the
+## tale's id: a callable given the beat and the state (Duet.step).
+static var tells: Dictionary[String, Callable] = {}
+
 static var _rows: Array[Dictionary] = []
 ## Whoever a beat of a tale is with: the only heads worth asking for a mark.
 static var _with := {}
@@ -48,6 +52,8 @@ static func all() -> Array[Dictionary]:
 				_rows.append(tale)
 				for beat: Dictionary in tale["beats"]:
 					_with[beat.get("with", "")] = true
+				for who: String in tale.get("people", []):
+					_with[who] = true
 	return _rows
 
 
@@ -70,6 +76,8 @@ static func beat(id: String, state: GameStateScript) -> Dictionary:
 	if beats.is_empty():
 		return {}
 	var now := Catalog.one(beats, stands)
+	if now.get("do", "") == "own" and tells.has(id):
+		return now.merged(tells[id].call(now, state), true)
 	return now if not now.is_empty() else beats[0]
 
 
@@ -139,7 +147,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 	var beats: Array = by_id(id)["beats"]
 	var tale := _record(id, state)
 	var from: Dictionary = beat(id, state) if tale.has("beat") else beats[0]
-	var next: int = beats.find(_named(id, to)) if to != "" else beats.find(from) + 1
+	var next: int = beats.find(_named(id, to)) if to != "" else beats.find(_named(id, from["id"])) + 1
 	if next < 0:
 		push_error("tale_%s.json has no beat %s" % [id, to])
 		return

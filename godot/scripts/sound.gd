@@ -567,6 +567,9 @@ const UI_SOUNDS := {
 	# A way out opening once a boss is down (PIX-292): a quick run up a
 	# chord to its octave, like a door's bell.
 	"wayout": [[0.03, "triangle", 523.0, 523.0, 0.08], [0.03, "triangle", 659.0, 659.0, 0.08], [0.03, "triangle", 784.0, 784.0, 0.08], [0.05, "triangle", 1046.0, 1046.0, 0.08]],
+	# One note of a song through steam, hers and his (Bather), tuned as it is sung.
+	"hum": [[0.55, "triangle", 392.0, 392.0, 0.07]],
+	"hum_low": [[0.55, "triangle", 196.0, 196.0, 0.11]],
 	# A volley off the walls on the Night of Bells, loosed (PIX-253 step 9).
 	"loose": [[0.03, "noise", 0.0, 0.0, 0.05], [0.06, "triangle", 900.0, 520.0, 0.04]],
 }

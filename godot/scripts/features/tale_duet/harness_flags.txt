@@ -1,0 +1,3 @@
+# "One Coin Short"'s harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--duet | <said|meant|made|holds|thursday>,... | the messages delivered over the avenue so far, each word for word, as it was meant or made up; `holds`: the next one in hand; `thursday`: the two sing at the baths tonight, a week after the first time. With --tale duet:<beat>; the report adds duet=

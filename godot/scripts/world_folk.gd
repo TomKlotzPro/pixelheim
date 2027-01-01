@@ -35,7 +35,7 @@ static func still(folk: Array) -> Dictionary:
 func folk_of(data: MapData) -> Array:
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		return Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
+		return Duet.at_home(Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps)), data.id, GameState)
 	return _living(data.id)
 
 
@@ -51,6 +51,8 @@ func _living(map_id: String) -> Array:
 	folk.append_array(out_to_see)
 	# Those a banquet has in the castle's kitchen today.
 	folk = BanquetDay.placed(folk, map_id, GameState)
+	# The two of the duet, and who listens (Duet).
+	folk = Duet.placed(folk, map_id, GameState)
 	# Someone by the road today (PIX-625), away from home while they wait,
 	# those at the crown's court this morning, by the Frostgate's fires, at the
 	# evening of the four gifts and at the castle's banquet.
