@@ -4,6 +4,8 @@ extends Sprite2D
 ## The hat the night market sells for an animal, on the head of whatever one of
 ## them is drawn in: the top of its front half, in every picture it has.
 
+const ON := "night_hat"
+
 ## Each picture's crown, by its place on its sheet; found once.
 static var _crowns := {}
 
@@ -13,10 +15,10 @@ var _hat := ""
 
 ## On `beast` while a hat is had, and no second one.
 static func put_on(beast: AnimatedSprite2D) -> void:
-	if beast == null or beast.has_node("PetHat") or NightMarket.worn("hat", GameState) == "":
+	if beast == null or beast.has_meta(ON) or NightMarket.worn("hat", GameState) == "":
 		return
 	var hat := PetHat.new()
-	hat.name = "PetHat"
+	beast.set_meta(ON, true)
 	hat._beast = beast
 	hat.centered = false
 	hat.material = Npc.rim_material()

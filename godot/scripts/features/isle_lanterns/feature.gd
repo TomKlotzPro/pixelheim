@@ -8,6 +8,8 @@ extends Feature
 ## How long the hero has said nothing beside the old man, and where.
 var _hush := 0
 var _hushed_at := Offing.NOWHERE
+## Whether their lamps were going when last looked at.
+var _going := false
 
 
 func layers() -> Dictionary[String, MapLayer]:
@@ -48,6 +50,10 @@ func every_second(world: World) -> void:
 			world.messages.flash(NightMarket.word("closing"))
 	if boats.tide > 0.0 and boats.tide < 0.15 and NightMarket.open(GameState.world.steps) and _near(world):
 		world.messages.log_here(NightMarket.word("opens"))
+	var going := boats.tide > 0.0 and not NightMarket.open(GameState.world.steps)
+	if _going and boats.tide <= 0.0 and _near(world):
+		world.messages.flash(NightMarket.word("closed"))
+	_going = going
 	_listen(world)
 
 
