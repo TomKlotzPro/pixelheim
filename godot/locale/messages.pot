@@ -25413,6 +25413,10 @@ msgid "From the map, outdoors, it flies you to any waystation with its lamp lit.
 msgstr ""
 
 #: assets/data/pets.json
+msgid "Galewing"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Ginger"
 msgstr ""
 
@@ -25438,10 +25442,6 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Griffin"
-msgstr ""
-
-#: assets/data/pets.json
-msgid "Griffin cub"
 msgstr ""
 
 #: assets/data/pets.json
@@ -25721,10 +25721,6 @@ msgid "Red"
 msgstr ""
 
 #: assets/data/pets.json
-msgid "Royal griffin"
-msgstr ""
-
-#: assets/data/pets.json
 msgid "Run rings"
 msgstr ""
 
@@ -25873,6 +25869,10 @@ msgid "The walking hill"
 msgstr ""
 
 #: assets/data/pets.json
+msgid "The whole sky"
+msgstr ""
+
+#: assets/data/pets.json
 msgid "Thick coat"
 msgstr ""
 
@@ -25906,6 +25906,10 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Underfoot"
+msgstr ""
+
+#: assets/data/pets.json
+msgid "Weathervane"
 msgstr ""
 
 #: assets/data/pets.json

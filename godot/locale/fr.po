@@ -25413,6 +25413,10 @@ msgid "From the map, outdoors, it flies you to any waystation with its lamp lit.
 msgstr "Depuis la carte, en plein air, il vous porte jusqu'à toute halte dont la lampe est allumée."
 
 #: assets/data/pets.json
+msgid "Galewing"
+msgstr "Aile de tempête"
+
+#: assets/data/pets.json
 msgid "Ginger"
 msgstr "Roux"
 
@@ -25439,10 +25443,6 @@ msgstr "Gris"
 #: assets/data/pets.json
 msgid "Griffin"
 msgstr "Griffon"
-
-#: assets/data/pets.json
-msgid "Griffin cub"
-msgstr "Griffonneau"
 
 #: assets/data/pets.json
 msgid "Growl"
@@ -25721,10 +25721,6 @@ msgid "Red"
 msgstr "Roux"
 
 #: assets/data/pets.json
-msgid "Royal griffin"
-msgstr "Griffon royal"
-
-#: assets/data/pets.json
 msgid "Run rings"
 msgstr "Tourner en bourrique"
 
@@ -25873,6 +25869,10 @@ msgid "The walking hill"
 msgstr "La colline qui marche"
 
 #: assets/data/pets.json
+msgid "The whole sky"
+msgstr "Le ciel entier"
+
+#: assets/data/pets.json
 msgid "Thick coat"
 msgstr "Poil épais"
 
@@ -25907,6 +25907,10 @@ msgstr "Temps couvert"
 #: assets/data/pets.json
 msgid "Underfoot"
 msgstr "Dans les pattes"
+
+#: assets/data/pets.json
+msgid "Weathervane"
+msgstr "Girouette"
 
 #: assets/data/pets.json
 msgid "When it barks, whoever stands too close to you is thrown back."
