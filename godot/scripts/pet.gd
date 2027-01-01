@@ -372,7 +372,7 @@ func _follow(delta: float) -> void:
 	var hero := world.player.global_position
 	var to := _place(hero)
 	var apart := global_position.distance_to(to)
-	if not _going and apart > (2.0 if number > 0 and _hides(global_position, hero, hero) else SLACK):
+	if not _going and apart > (2.0 if _hides(global_position, hero, hero) else SLACK):
 		_going = true
 		var was := String(sprite.animation).get_slice("_", 0)
 		_getting_up = float(UP_FROM.get(was, 0.0))
@@ -419,9 +419,10 @@ func _place(hero: Vector2) -> Vector2:
 		return post
 	if _points_at != NO_CELL:
 		var to := Packs.middle(_points_at) - hero
-		var spot := hero + to.limit_length(minf(POINTS, to.length() - MapView.TILE))
-		if to.length() > 2.0 * MapView.TILE and not world.map.portals.has(Packs.cell_of(spot)) and Packs.walks_straight(world.map, hero, spot):
-			return spot
+		for times: float in [1.0, 1.5, 2.0]:
+			var spot := hero + to.limit_length(minf(POINTS * times, to.length() - MapView.TILE))
+			if to.length() > 2.0 * MapView.TILE and _is_open(spot, hero) and not _hides(spot, hero, hero + to):
+				return spot
 	var back := -_ahead * near
 	var side := _ahead.orthogonal() * near
 	var his := side.dot(world.companion.global_position - hero) if world.companion != null else 0.0
@@ -468,11 +469,11 @@ func _before_nobody(spot: Vector2, hero: Vector2) -> bool:
 	return not _hides(spot, hero, hero) and not get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and _hides(spot, villager.global_position, hero))
 
 
-## Whether, standing at `spot` with its head towards the hero at `hero`, it is
-## drawn over somebody at `who`.
-func _hides(spot: Vector2, who: Vector2, hero: Vector2) -> bool:
-	var drawn := _head_side if (who.x - spot.x) * (hero.x - spot.x) >= 0.0 else _tail_side
-	return absf(who.x - spot.x) < drawn.x * HIDES + Packs.FEET.x / 2.0 and who.y > spot.y - drawn.y + MAY_HIDE and who.y < spot.y + Packs.FEET.y
+## Whether, standing at `spot` with its head towards `to`, a large one is drawn
+## over somebody at `who`.
+func _hides(spot: Vector2, who: Vector2, to: Vector2) -> bool:
+	var drawn := _head_side if (who.x < spot.x) == (to.x < spot.x) else _tail_side
+	return number > 0 and absf(who.x - spot.x) < drawn.x * HIDES + Packs.FEET.x / 2.0 and who.y > spot.y - drawn.y + MAY_HIDE and who.y < spot.y + Packs.FEET.y
 
 
 ## The nearest place all round a hero at `hero` with room for it, or at least
@@ -503,23 +504,24 @@ func _stand(delta: float) -> void:
 	_quiet += delta
 	if _quiet > SITS_AFTER and _by_bed == NO_CELL and _still_for > SITS_AFTER:
 		_by_bed = _bed_foot(BED_NEAR)
-	if _points_at != NO_CELL:
-		facing = Gait.dir_of(Packs.middle(_points_at) - global_position)
+	var hero := world.player.global_position
+	if _points_at != NO_CELL and not _hides(global_position, hero, Packs.middle(_points_at)):
+		facing = Gait.dir_of(Packs.middle(_points_at) - global_position) if number == 0 else _towards(Packs.middle(_points_at))
 		play("idle" if _quiet < LOOKS.x else "sit")
 		return
 	if _quiet > SLEEPS_AFTER or (_by_bed != NO_CELL and (_abed or _quiet > LOOKS.x)):
 		play("sleep")
 		return
+	if number > 0 and absf(hero.x - global_position.x) > 2.0:
+		# Its head to them: a wing on their side would be over them.
+		facing = _towards(hero)
 	if _quiet > SITS_AFTER:
 		play("sit")
 		return
 	_look_left -= delta
-	if number > 0:
-		# Its head to them: a wing on their side would be over them.
-		facing = "left" if world.player.global_position.x < global_position.x else "right"
-	elif _look_left <= 0.0:
+	if number == 0 and _look_left <= 0.0:
 		_look_left = randf_range(LOOKS.x, LOOKS.y)
-		facing = Gait.dir_of(world.player.global_position - global_position) if randf() < 0.5 else ["left", "right"].pick_random()
+		facing = Gait.dir_of(hero - global_position) if randf() < 0.5 else ["left", "right"].pick_random()
 	play("idle")
 
 
@@ -678,8 +680,12 @@ func _asked_to(hero: Vector2) -> Vector2:
 	if foe == null:
 		return Vector2.INF
 	var way := hero.direction_to(foe.global_position) * (-(near + KEPT_BACK) if kept_back() else near)
-	var spot := hero + way
-	return spot if Packs.walks_straight(world.map, hero, spot) else Vector2.INF
+	# A large one to one side of it, where it would hide them.
+	for turn: float in ([0.0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5] if number > 0 else [0.0]):
+		var spot := hero + way.rotated(turn)
+		if Packs.walks_straight(world.map, hero, spot) and not _hides(spot, hero, foe.global_position):
+			return spot
+	return Vector2.INF
 
 
 func most() -> int:
@@ -774,7 +780,7 @@ func _flank(at: Vector2, reach: float) -> Vector2:
 	for spot: Vector2 in [at + Vector2(reach, 1), at + Vector2(-reach, 1)]:
 		var cost := global_position.distance_to(spot)
 		for other: Node2D in [world.player, world.companion]:
-			if other != null and (other.global_position.distance_to(spot) < near or (number > 0 and _hides(spot, other.global_position, at))):
+			if other != null and (other.global_position.distance_to(spot) < near or _hides(spot, other.global_position, at)):
 				cost += 4.0 * MapView.TILE
 		if cost < least and Packs.walks_straight(world.map, at, spot):
 			least = cost
@@ -783,7 +789,11 @@ func _flank(at: Vector2, reach: float) -> Vector2:
 
 
 func _side_of(foe: Enemy) -> String:
-	return "right" if foe.global_position.x > global_position.x else "left"
+	return _towards(foe.global_position)
+
+
+func _towards(at: Vector2) -> String:
+	return "left" if at.x < global_position.x else "right"
 
 
 func _raise(foe: Enemy, heavy: bool) -> void:

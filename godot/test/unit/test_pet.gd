@@ -192,6 +192,32 @@ func test_the_largest_hide_the_hero_nowhere() -> void:
 	assert_eq(_beside("cat", 0).number, 0, "a little one hides nobody")
 
 
+## Nor at its work: its nose to a chest, close to them or well behind in a
+## fight, whichever way the chest or the foe lies.
+func test_the_largest_hide_the_hero_no_more_at_their_work() -> void:
+	for kind: String in ["bear", "griffin", "cat"]:
+		var pet := _beside(kind, Pets.AGES - 1)
+		(_world.foes as SomeFoes).fighting = false
+		_open_ground()
+		var hero := _hero.global_position
+		for way in 8:
+			var off := Vector2.from_angle(TAU * way / 8.0) * 6.0 * MapView.TILE
+			pet._points_at = Packs.cell_of(hero + off)
+			pet.global_position = pet._place(hero)
+			pet._quiet = 0.0
+			pet._stand(TICK)
+			assert_false(pet._hides(pet.global_position, hero, pet.global_position + (Vector2.LEFT if pet.facing == "left" else Vector2.RIGHT)), "%s, a chest at %s" % [kind, off])
+			pet._points_at = Pet.NO_CELL
+			var foe := _foe(off)
+			for order: String in [Pets.CLOSE, Pets.BACK]:
+				Pets.ask(GameState.settlement, kind, order)
+				var post := pet._asked_to(hero)
+				assert_ne(post, Vector2.INF, "%s, %s, a foe at %s" % [kind, order, off])
+				assert_false(pet._hides(post, hero, foe.global_position), "%s, %s, a foe at %s" % [kind, order, off])
+			Pets.ask(GameState.settlement, kind, "")
+			foe.free()
+
+
 ## A person a step off, or a board at hand, has E before a pat.
 func test_e_is_for_somebody_near_before_their_animal() -> void:
 	var pet := _beside("cat", 0)
