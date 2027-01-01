@@ -174,7 +174,7 @@ func _fill(world: World) -> void:
 	var kind := Hessa.last_fall(GameState)
 	var today := Hessa.put_down(GameState)
 	if today != "":
-		world.messages.flash(jar["full"] % Bestiary.monster(today)["name"])
+		world.messages.flash(jar["full"] % [Bestiary.monster(today)["name"], roundi(Hessa.LIGHTER * 100)])
 	elif kind == "" or not Tales.told(Hessa.ID, GameState):
 		world.messages.flash(jar["none"] if kind == "" else jar["waits"])
 	else:

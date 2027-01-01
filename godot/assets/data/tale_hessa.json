@@ -191,7 +191,7 @@
     "left": "You leave the lid off. It can wait. It has company.",
     "waits": "An empty jar, a slip of paper, a pen. Not now: there's one of somebody else's to see to first.",
     "none": "An empty jar, a slip of paper, a pen. Nothing has ever felled you. You could start one about the hedge.",
-    "full": "Today's jar: \"%s.\" It's sulking. Come back tomorrow."
+    "full": "Today's jar: \"%s.\" You hit its kind %d%% harder until tomorrow. It's sulking."
   },
   "kept": "Old Hessa gave Old Tomas his bucket back. She had said tomorrow.",
   "reward": {"xp": 160, "gold": 0, "item": ""}
