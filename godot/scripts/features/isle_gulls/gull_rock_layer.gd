@@ -83,10 +83,14 @@ static func home_slate(view: MapView) -> Vector2i:
 	return view.get_meta("gull_slate", Offing.NOWHERE)
 
 
+## Where by their door, the first with room.
+const HOME_SPOTS: Array[Vector2i] = [Vector2i(5, 3), Vector2i(4, 3), Vector2i(6, 3), Vector2i(-4, 3), Vector2i(-5, 3), Vector2i(7, 3)]
+
+
 static func _plan_home(view: MapView) -> void:
 	if Pufflings.flown(GameState) == 0 or not view.data.tile_at(Yards.HOME).begins_with("door"):
 		return
-	for off: Vector2i in [Vector2i(4, 1), Vector2i(-5, 1), Vector2i(4, 2), Vector2i(-5, 2), Vector2i(5, 3), Vector2i(-4, 3)]:
+	for off: Vector2i in HOME_SPOTS:
 		var cells: Array[Vector2i] = []
 		cells.assign(HALF.map(func(half: Vector2i) -> Vector2i: return Yards.HOME + off + half))
 		if cells.all(func(cell: Vector2i) -> bool: return view.data.tile_at(cell) == "grass" and view.data.is_walkable(cell) and view.data.is_walkable(cell + Vector2i.DOWN)) and Ways.kept_open(view.data, cells):

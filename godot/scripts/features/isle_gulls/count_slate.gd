@@ -5,7 +5,9 @@ extends Node2D
 ## stroke for each of the hero's own that has come home. One stands by her school, one
 ## at the hero's, where somebody small keeps it up to date.
 
-const DIGITS := ["757557", "262227", "717447", "717117", "557111", "747117", "747557", "711222", "757757", "757117"]
+const DIGITS := ["755557", "262227", "717447", "717117", "557111", "747117", "747557", "711222", "757757", "757117"]
+## As many strokes as there is board for.
+const ROOM := 14
 const CHALK := Color("e8e3ee")
 
 var _shown := -1
@@ -33,8 +35,10 @@ func _draw() -> void:
 			for x in 3:
 				if int(rows[y]) & (4 >> x):
 					draw_rect(Rect2(3 + i * 5 + x, 2 + y, 1, 1), CHALK)
-	for i in mini(Pufflings.back(GameState), 24):
+	for i in mini(Pufflings.back(GameState), ROOM):
+		var x := 3 + (i / 5) * 9
 		if i % 5 == 4:
-			draw_line(Vector2(3 + (i / 5) * 6 - 1, 16), Vector2(3 + (i / 5) * 6 + 4, 12), CHALK)
+			for k in 8:
+				draw_rect(Rect2(x - 1 + k, 15 - k / 2, 1, 1), CHALK)
 		else:
-			draw_rect(Rect2(3 + (i / 5) * 6 + i % 5, 12, 1, 4), CHALK)
+			draw_rect(Rect2(x + (i % 5) * 2, 12, 1, 4), CHALK)

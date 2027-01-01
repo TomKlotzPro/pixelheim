@@ -348,6 +348,24 @@ def box(n, lid=False):
     return c
 
 
+def carried(n):
+    """The same box as it is on the hero's arms, at their own size: the heads in two rows."""
+    c, yy, xx = canvas(26, 24)
+    for i in range(n):
+        if i >= 5:
+            c.map(2 + (i - 5) * 4, 7, ['.SS.', 'SggB', 'SegB', 'Swww'], CHICK_KEY)
+    c.c = np.where(grow(c.a) & ~c.a, INK, c.c)
+    front = Cel(26, 24)
+    for i in range(min(n, 5)):
+        front.map(3 + i * 4, 10 + i % 2, ['.SS.', 'SggB', 'SegB', 'Swww'] if i % 3 else ['.SS.', 'BggS', 'BgeS', 'wwwS'], CHICK_KEY)
+    front.outline()
+    c.put(front, 0, 0)
+    plank(c, 2, 14, 23, 17, 4, 'oak'); plank(c, 2, 18, 23, 20, 3, 'oak')
+    c.rect(2, 14, 2, 20, C('oak', 5)); c.rect(10, 16, 15, 16, C('oak', 0))
+    ink(c)
+    return c
+
+
 def slate():
     """The count: thirty years of it, rubbed out every evening. The game chalks the last of it."""
     c, yy, xx = canvas(48, 46)
@@ -377,6 +395,7 @@ def pieces():
         out[name] = cels, foot(cels[0])
     cels = [box(n) for n in range(11)]
     out['box'] = cels, {'foot': [17, 27]}
+    out['carried'] = [carried(n) for n in range(11)], {'foot': [13, 21]}
     return out
 
 

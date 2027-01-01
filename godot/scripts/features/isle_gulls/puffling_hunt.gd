@@ -67,7 +67,7 @@ func _ready() -> void:
 		add_child(node)
 		young.append({"i": i, "at": node, "state": HID if places[i]["hid"] else WALKS, "for": 0.0, "runs": 0, "zag": 1.0, "to": Vector2.ZERO, "home": places[i]["at"]})
 	_box.centered = false
-	_box.offset = -WorldArt.foot(GullRockLayer.ART, "box")
+	_box.offset = -WorldArt.foot(GullRockLayer.ART, "carried")
 	add_child(_box)
 	_hold()
 
@@ -184,7 +184,7 @@ func _take(one: Dictionary) -> void:
 
 ## The box in the hero's arms, every head in it one caught.
 func _hold() -> void:
-	_box.texture = WorldArt.texture(GullRockLayer.ART, "box", Pufflings.boxed(GameState).size())
+	_box.texture = WorldArt.texture(GullRockLayer.ART, "carried", Pufflings.boxed(GameState).size())
 	_carry()
 
 
@@ -194,8 +194,8 @@ func _carry() -> void:
 	var side := signf(hero.facing.x) if absf(hero.facing.x) > absf(hero.facing.y) else 0.0
 	var behind := side == 0.0 and hero.facing.y < 0.0
 	# Sorted just before them or just behind, drawn at the height of their arms.
-	_box.position = hero.position + Vector2(side * 9.0, -1.0 if behind else 1.0)
-	_box.offset = -WorldArt.foot(GullRockLayer.ART, "box") + Vector2(0, -7.0 if behind else -3.0)
+	_box.position = hero.position + Vector2(side * 6.0, -1.0 if behind else 1.0)
+	_box.offset = -WorldArt.foot(GullRockLayer.ART, "carried") + Vector2(0, -9.0 if behind else -5.0)
 
 
 ## Those hidden are heard, and what they are in gives a shake.

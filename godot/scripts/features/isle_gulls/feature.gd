@@ -95,9 +95,11 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 ## Her words for where things stand; by day, supper, and the dark after it.
 func _signe(world: World, beside: Dictionary) -> bool:
-	world.player.face(Vector2(beside["side"]))
 	var says: Dictionary = Text.doc("tale_isle_gulls")["says"]
 	var npc: Dictionary = beside["npc"]
+	if Tales.at(Pufflings.TALE, "count", GameState):
+		return false
+	world.player.face(Vector2(beside["side"]))
 	if Pufflings.out(GameState):
 		var many := Pufflings.boxed(GameState).size()
 		_say(world, npc, says["first"] if many == 0 else says["full"] if many == Pufflings.BOX else [(says["some"][0] as String) % many])
@@ -188,11 +190,12 @@ func step_gulls(h: Harness) -> void:
 					await h.get_tree().process_frame
 
 
-## Where the night stands: out.5 (still to find):box.3:flown.9:back.2:mate:queue.4.
+## Where the night stands: out.5 (still to find):box.3:flown.9:back.2:mate:queue.4:cliff.1.
 func field_gulls(report: HarnessReport) -> String:
 	var colony := GullRockLayer.colony(report.world.view)
-	if colony == null and not Tales.begun(Pufflings.TALE, GameState):
+	if colony == null and not Tales.begun(Pufflings.TALE, GameState) and Pufflings.flown(GameState) == 0:
 		return ""
 	var out := PufflingHunt.here.young.size() if is_instance_valid(PufflingHunt.here) else 0
-	return "out.%d:box.%d:flown.%d:back.%d%s%s" % [out, Pufflings.boxed(GameState).size(), Pufflings.flown(GameState), Pufflings.back(GameState),
-			":mate" if Pufflings.mate(GameState) >= 0 else "", ":queue.%d" % colony.place if colony != null and colony.place >= 0 else ""]
+	var cliff := report.world.get_children().filter(func(child: Node) -> bool: return child is PufflingDawn)
+	return "out.%d:box.%d:flown.%d:back.%d%s%s%s" % [out, Pufflings.boxed(GameState).size(), Pufflings.flown(GameState), Pufflings.back(GameState),
+			":mate" if Pufflings.mate(GameState) >= 0 else "", ":queue.%d" % colony.place if colony != null and colony.place >= 0 else "", ":cliff.%d" % cliff[0].flown.size() if not cliff.is_empty() else ""]
