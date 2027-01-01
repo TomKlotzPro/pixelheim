@@ -18489,11 +18489,23 @@ msgid "In: one courier. (She writes.) It's after hours, so I shall have to put y
 msgstr ""
 
 #: assets/data/homes_baths.json
+msgid "It holds twelve. On Thursdays it holds two, and a screen that nobody has the heart to take down."
+msgstr ""
+
+#: assets/data/homes_baths.json
 msgid "It holds twelve. On Tuesdays it holds one, and on Wednesdays one other."
 msgstr ""
 
 #: assets/data/homes_baths.json
 msgid "It hums in the mornings, four notes, always the same. So do you, lately. It sounds like half of something."
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "It hums in the mornings, four notes. Then it waits a little, as if somebody might answer."
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "One coin, as flat as a leaf, on the velvet made for it. The label says: \"On leave from the theatre.\""
 msgstr ""
 
 #: assets/data/homes_baths.json
@@ -18510,6 +18522,10 @@ msgstr ""
 
 #: assets/data/homes_baths.json
 msgid "Prudence counts in her sleep. She gets to the end, frowns, and goes back to make sure."
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "Six pairs of clogs. Hers and his are side by side now. One of his is on one of her hooks. It's being discussed."
 msgstr ""
 
 #: assets/data/homes_baths.json
@@ -18538,6 +18554,10 @@ msgstr ""
 
 #: assets/data/homes_baths.json
 msgid "The strongroom made one loan last winter: a piece of coal, from Prudence to Prudence. It has been paid back."
+msgstr ""
+
+#: assets/data/homes_baths.json
+msgid "Tuesday and Wednesday are rubbed out. Thursday: both. Somebody has underlined it, with a ruler."
 msgstr ""
 
 #: assets/data/homes_baths.json
@@ -21321,6 +21341,10 @@ msgid "I threw one snowball. One. There are eleven grown-ups behind the well now
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I told Perrine about the other coin as well. She was asleep. I'm nearly sure she was asleep."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I took soup to the crew on {project}. They'd have finished sooner without the soup. I regret nothing."
 msgstr ""
 
@@ -23197,10 +23221,6 @@ msgid "They call you {title} now! I'm going to be {title} too. Tomorrow, probabl
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "They came on the same day. Thursday. Both halves of the song. (He's drying his eyes on your towel.)"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "They came straight here from that camp, all of them singing. It took four baths to get down to the tune."
 msgstr ""
 
@@ -23269,10 +23289,6 @@ msgid "They're practising the queue. There's nothing at the front of it yet. The
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "They've asked whether I want the coin back. (She thinks.) No. It's found its work."
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "They've painted the gate. I found out with my shoulder."
 msgstr ""
 
@@ -23310,6 +23326,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Thursday, Rimefang sneezed its fire out in its sleep. It looked very guilty. I lit it again. We haven't discussed it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Thursday. Both halves of the song. (He's drying his eyes on your towel.)"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -33904,6 +33924,598 @@ msgstr ""
 msgid "What the Dog Knows"
 msgstr ""
 
+#: assets/data/tale_duet.json
+msgid "\"Radiant\"? She has never said \"radiant\" in her life. ...Say it again, more slowly."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "%s Did you say that?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(A window opens. He turns, so that it gets his good side.) Did she say it LOUDLY? I can be loud."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(And that's where they were going.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Gudrun laughs first. It sounds like a plank coming loose.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(He listens.) That's one of them crossing the road with your feet. Go on. I'm not stopping you."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(He stops in the middle of a gesture.) Well? What does she say?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(He weeps. He rolls.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(He weeps. He stays exactly where he is.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(He's practising not asking.) ...Well?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Her string is out.) Leans? This string has never lied to me. I can't say as much for act two."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(His eyes are shut again.) Better. People look so finished, with them open."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Look at the ceiling)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Neither of them says anything. She's looking at his shoes.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Nobody in the avenue knows what to do with their face.) \"Is that all? I've let my soup burn.\""
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Oak, cut to measure. The string hangs straight. So does the stage.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(One coin. It has been holding up a theatre for a year, and it looks it.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(Osmund opens his eyes.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She counts it again, for pleasure. She stops.) ...One too many."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She doesn't look up.) Well? What does he say?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She holds it up. You can nearly see through it.) In: one coin. (She writes.) It balances. (She breathes out.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She looks at them. There's glue to the elbow.) Which queen?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She planes the same plank twice.) I sit at the back. ...At the front of the back."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(She's sawing air.) Well?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(The plane goes down, hard. Next door's shutters open.) I laugh where it's FUNNY."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(The string hangs dead straight. Her hand doesn't.) He's never finished anything. Tell him so. Kindly."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "(You know it. It's the four notes you hum when you walk.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "...It does. I measured it. In the night. Twice."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "...Thank you. (She slides it over the desk, without looking.) Out: one, to the courier. NOW it balances."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "A boat? (He has already gone in to tell the actors.) ...I'd better measure it."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "A coin! I put a coin under a THEATRE. Don't tell the guild. Tell Prudence."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "A goose. (He looks at you for a long time.) She's never in her life needed a goose. That one's yours."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "A wedge wants looking at on a Friday. And a Saturday. It's only the wedge I go for."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Across the avenue, by day. What they said, what they meant, or something better: the courier chooses."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Are they getting married or what?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Ask her who laughs in the dark, in act two. Every Friday, in the wrong place. I've begun to wait for it."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Ask him if he's doing anything tonight. It's Thursday. If he says \"rehearsing\", I never asked."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Ask him why he stops before the last line, on Wednesdays. I wasn't listening. I was under the window."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Auberon and Gudrun speak. They don't agree about anything. The stage is level, and so are the accounts."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Auberon: ...It's very good. (He looks down the boards.) The roll got a laugh."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Auberon: I was MOVED. It's that stage. See to it."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Auberon: Is this water t... (He sits down, very quietly. For him.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Be at the baths this evening, after seven"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Because it DOES!"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Begin with Master Auberon. He's the loud half."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Both halves? At once? (He looks over the road. She's looking very hard at a wall.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Carry words between Auberon and Gudrun"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Courier! Settle this. Does the moon in act three squeak?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Courier! Settle this. Is a play a building? He says it stands up, doesn't it."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Courier! Settle this. She says my death is four minutes too long."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Courier! Settle this. Who came in late on the last line? He says he came in with FEELING."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Courier, who writes your lines? I've four acts that need them."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Early? (She thinks.) ...I was. I'd been waiting a year."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Every Thursday now, the whole song. People open their windows. I've stopped charging for the street."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Every Thursday now. I've told people it's the pipes. Nobody has complained about the pipes."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Every time you cross, another window lights up. I'm not even doing it!"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Feeling takes time, he says. (She's laughing. In the right place, for once.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "For me? (He has no line for this. He looks for one up his sleeve.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Gudrun has cut a wedge. A real one. Somebody has to pull out what's there now."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Gudrun: I lift, you pull. Don't look at the string. It's nervous."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Gudrun: You were flat."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "HA! (He's dying again, with feeling. She's looking at you.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "HA. Then I want to see the plans. (He hasn't any. He's drawing some.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "He asked how the stage was. Every morning he asks it. He asks the STAGE."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "He was late"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I don't take sides. I've brought something to sit on."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I kept them open a whole minute. (He shakes his head.) You've all got so many buttons."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I leave my window open on Thursdays. I've put it under Heating."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I thought that was you"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I wasn't watching the road. What does she say?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I went under to see. It's a proper wedge now. It isn't even holding its breath."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I wept twice this morning and never moved. I've had to learn to walk off."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I'll carry it"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I'm on her side. What's it about?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I'm on his side. Her side was full."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I'm only passing. I've been passing since seven."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I've half a song. It'll go round again."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "I've written a part for a carpenter. She read it, and sent it back. Planed."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "In what key? (He stops.) Courier. You've a remarkable ear for things nobody said."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It balances, and I know why. (She dusts the velvet box.) He's on leave from the theatre."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It does lean, you know. I measured it, in the night. ...Tonight, then. Bring your own towel."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It squeaks"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's Thursday. Osmund has put up a screen, and shut his eyes."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's a MAGNIFICENT stage!"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's a boat"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's a building"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's as flat as a leaf. She has been one short since the first day."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's too long"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "It's too short"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Look at which act? (She coughs.) Which plank. I said, which plank."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Never mind the stage. Ask her... the breath before the last line. Is it hers? I've always left it there for her."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Never! ...I wish I had. And this? %s"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Not a word of it. (They both turn round, very slowly.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Oak. Cut to measure. (She has been up since four.) At the playhouse, in the morning. Wash your hands."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "On Thursdays. (She moves her pencil to the other ear.) Did he say that, or did you?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "On the first day. To make it come right. (She looks at the door.) I've never told anybody. Out: one, to the courier."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "One Coin Short"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Osmund: No peeping. I don't, and it's my bath."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Osmund: Oh. ...So that's what everybody looks like."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Pull it out"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "See the stage put straight, at the playhouse"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She LISTENS? To the flat bits as well? (He's delighted. He's furious. He's trained to do both.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She laughs in act two, in the wrong place. I've moved the joke. She's moved the laugh."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She says she'll oil it. I've said to leave it. The moon's a character now."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She sings here on Tuesdays. He sings here on Wednesdays. Same song. I've had half of it stuck in my ear for a year."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She was early"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "She's coming to mend it. I've told the stage. It's trying to stand up straight."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Shh. (Someone has brought a cushion.) It's only the pipes. We come every week for the pipes."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "So THAT'S what the hole was! I thought he'd forgotten the words! A whole YEAR!"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "TONIGHT? She asks me in the STREET? (Every window's open now.) ...What does one WEAR to a bath?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Take Prudence her coin"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tell her my flute scene makes grown men weep. One was asking for his money back, but he wept."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tell him a stage wants looking after, like a roof. In a whole year he never once asked how it was."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tell him he sings flat. On Wednesdays. I was only passing the baths. Slowly."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tell him my stage is level. It's his play that slopes."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tell the carpenter her stage leans. I wept on Friday and finished in the third row. They clapped. That's not the point."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "The brave one? There isn't a brave one. I've seen it eleven times."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Then I'll die faster. (He tries it.) No. It hurts."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Then who sings the other one, on Tues... Oh. (He sits down. There's nothing there to sit on.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Then why did you say it LEANED?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "They don't speak. You carry things. Carry what they say, or what they mean. Or something better. I never said so."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tonight, after seven. I've put up a screen, for manners. I had to ask somebody what colour it was."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tonight, then. ...I shall bring my own towel."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "Tonight? I'm only going for the water. (She has washed behind her ears already.)"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "What does one wear to a bath? I've tried the cape. The cape says too much."
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "You again. I wasn't waiting. What does he say?"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“Are you doing anything tonight?”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He can't finish it without you.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He dreams of you. On Thursdays.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He leaves the last breath for you.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He listens for you in the dark.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He says you have a queen's hands.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He'd like you to come and look.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“He's named a goblin after you.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“His flute scene makes men weep.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“It's your play that slopes.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She built it for you, you know.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She hums you while she saws.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She knows your half by heart.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She says you're radiant.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She says: at eight. Bring a goose.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“She'd like to sing it with you.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“Who laughs in the wrong place?”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“Why do you stop at the last line?”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“You never asked how the stage was.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“You put one in yourself.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“You sing flat on Wednesdays.”"
+msgstr ""
+
+#: assets/data/tale_duet.json
+msgid "“Your stage leans.”"
+msgstr ""
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr ""
@@ -39628,6 +40240,18 @@ msgstr ""
 msgid "Catch that cheese!"
 msgstr ""
 
+#: scripts/features/tale_duet/duet_scene.gd
+msgid "Auberon: %s"
+msgstr ""
+
+#: scripts/features/tale_duet/duet_scene.gd
+msgid "Gudrun: %s"
+msgstr ""
+
+#: scripts/features/tale_duet/feature.gd
+msgid " in hand"
+msgstr ""
+
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "later"
 msgstr ""
@@ -39664,11 +40288,11 @@ msgstr ""
 msgid "no supper"
 msgstr ""
 
-#: scripts/features/tale_lamp/night_watch.gd
+#: scripts/features/tale_lamp/lamp_watch.gd
 msgid "look about"
 msgstr ""
 
-#: scripts/features/tale_lamp/night_watch.gd
+#: scripts/features/tale_lamp/lamp_watch.gd
 msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
 msgstr ""
 
@@ -42354,6 +42978,22 @@ msgstr ""
 
 #: scripts/state/depths.gd
 msgid "{place}, floor {floor}: {tier} finds"
+msgstr ""
+
+#: scripts/state/duet.gd
+msgid "For Auberon: %s"
+msgstr ""
+
+#: scripts/state/duet.gd
+msgid "For Gudrun: %s"
+msgstr ""
+
+#: scripts/state/duet.gd
+msgid "Hear what Auberon has to say"
+msgstr ""
+
+#: scripts/state/duet.gd
+msgid "Hear what Gudrun has to say"
 msgstr ""
 
 #: scripts/state/economy.gd
