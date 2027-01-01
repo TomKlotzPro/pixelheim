@@ -390,11 +390,8 @@ static func _body(id: String, age: int, coat_id: String) -> Texture2D:
 	return Ink.part(whole, Rect2(Ink.used(whole)))
 
 
-## Its head, for its row: whole while it is little. From its highest ink at that
-## end of it: a tail may rise higher behind.
+## Its head, for its row: whole while it is little.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
 	var body := _body(id, age, coat_id)
 	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	var at := Vector2(body.get_width() - size.x, 0)
-	at.y = minf(Ink.pixels(body).get_region(Rect2i(at, Vector2(size.x, body.get_height()))).get_used_rect().position.y, body.get_height() - size.y)
-	return Ink.part(body, Rect2(at, size))
+	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))

@@ -789,12 +789,16 @@ static func face(id: String, age: int, coat_id: String, across: int) -> Texture2
 	var key := "%s %d %s %d" % [id, age, coat_id, across]
 	if not _faces.has(key):
 		var near := (PetsScreen.head(id, age, coat_id) as AtlasTexture).region
-		var whole := (PetsScreen._body(id, age, coat_id) as AtlasTexture).region
+		var body := PetsScreen._body(id, age, coat_id) as AtlasTexture
+		var whole := body.region
+		var from := Ink.sheet(body.atlas)
+		# From its ears down: a tail may rise higher behind them.
+		var ears := from.get_region(Rect2i(near.position, Vector2(near.size.x, whole.end.y - near.position.y))).get_used_rect().position.y
+		near.position.y += minf(ears, whole.end.y - near.end.y)
 		# What of it is to be seen: the head, and as much more as the window has room for.
 		var seen := (Vector2(near.end.x, whole.end.y) - near.position.min(Vector2(whole.position.x, INF))).min(near.size.max(Vector2.ONE * across * 0.8))
 		var middle := Vector2(near.end.x - seen.x / 2.0, near.position.y + seen.y / 2.0)
 		var corner := Vector2i((middle - Vector2.ONE * across / 2.0).round())
-		var from := Ink.sheet((PetsScreen._body(id, age, coat_id) as AtlasTexture).atlas)
 		var out := Image.create_empty(across, across, false, Image.FORMAT_RGBA8)
 		for y in across:
 			for x in across:
