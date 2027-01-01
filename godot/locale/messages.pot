@@ -39717,7 +39717,131 @@ msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactl
 msgstr ""
 
 #: assets/data/thanks.json
+msgid "A bath"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A bell"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A bust"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A cake"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A carpet"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A cello"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A clock"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A collar taken off"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A favour done"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A front door"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A goose"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A hand lent"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A hen"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A home here"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A keepsake won back"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A ladder"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A lamp on the road"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A letter carried"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A letter delivered"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A load carried"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A locked box"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A mattress"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A mirror"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A piglet"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A place that joined"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A quarrel settled"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A road made safe"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A story lived together"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A stove"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "A wish granted"
+msgstr ""
+
+#: assets/data/thanks.json
 msgid "Beasts nobody has to fear"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Bram's aunt"
 msgstr ""
 
 #: assets/data/thanks.json
@@ -39757,6 +39881,10 @@ msgid "Maren's letters delivered"
 msgstr ""
 
 #: assets/data/thanks.json
+msgid "One beast less to fear"
+msgstr ""
+
+#: assets/data/thanks.json
 msgid "People brought home"
 msgstr ""
 
@@ -39769,11 +39897,31 @@ msgid "Quarrels settled"
 msgstr ""
 
 #: assets/data/thanks.json
+msgid "Six hot pies"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Some bees"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Some soup"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Something found"
+msgstr ""
+
+#: assets/data/thanks.json
 msgid "Stories lived together"
 msgstr ""
 
 #: assets/data/thanks.json
 msgid "Things found for somebody"
+msgstr ""
+
+#: assets/data/thanks.json
+msgid "Three bottles"
 msgstr ""
 
 #: assets/data/thanks.json
@@ -40109,6 +40257,10 @@ msgid "Armoury"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Army"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Ashes"
 msgstr ""
 
@@ -40185,6 +40337,10 @@ msgid "By the kitchen garden"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Camps"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Canopy Bed"
 msgstr ""
 
@@ -40217,6 +40373,10 @@ msgid "Come and look!"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Company"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Cooking Pot"
 msgstr ""
 
@@ -40226,6 +40386,14 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Cottage"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Courier"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Court"
 msgstr ""
 
 #: assets/data/town.json
@@ -40349,6 +40517,10 @@ msgid "Greyhold's for joining, Majesty. They sent me because I've the loudest vo
 msgstr ""
 
 #: assets/data/town.json
+msgid "Guard"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Guard of Honour"
 msgstr ""
 
@@ -40438,6 +40610,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Hortense has a roof, and so has everything she sells. Two of them were asleep in the window before the paint was dry."
+msgstr ""
+
+#: assets/data/town.json
+msgid "House"
 msgstr ""
 
 #: assets/data/town.json
@@ -40761,6 +40937,10 @@ msgid "Odd and Even are at your door. Nobody can tell which is which. They've st
 msgstr ""
 
 #: assets/data/town.json
+msgid "Odd jobs"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Odo pays a tenth more for what you sell him"
 msgstr ""
 
@@ -40917,6 +41097,10 @@ msgid "Pixelheim's Colours"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Places"
+msgstr ""
+
+#: assets/data/town.json
 msgid "Places that ask to join you."
 msgstr ""
 
@@ -40938,6 +41122,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Pure wool, very warm. I've sold two to a yeti."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Quarrels"
 msgstr ""
 
 #: assets/data/town.json
@@ -41002,6 +41190,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Share"
 msgstr ""
 
 #: assets/data/town.json
@@ -41574,6 +41766,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Wooden Bed"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Works"
 msgstr ""
 
 #: assets/data/town.json
@@ -44109,10 +44305,6 @@ msgid "Under the order book lay the captain's register: seven names, all of them
 msgstr ""
 
 #: scripts/features/hands/feature.gd
-msgid "+%d gold"
-msgstr ""
-
-#: scripts/features/hands/feature.gd
 msgid "Lend a hand"
 msgstr ""
 
@@ -44394,6 +44586,10 @@ msgstr ""
 
 #: scripts/features/river_lanterns/feature.gd
 msgid "You set a lantern on the river. It catches up with the others."
+msgstr ""
+
+#: scripts/features/share/feature.gd
+msgid "+%d gold"
 msgstr ""
 
 #: scripts/features/sledge/feature.gd
@@ -44786,14 +44982,6 @@ msgstr ""
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."
-msgstr ""
-
-#: scripts/features/thanks/feature.gd
-msgid "+%d thanks"
-msgstr ""
-
-#: scripts/features/thanks/feature.gd
-msgid "+1 thanks"
 msgstr ""
 
 #: scripts/features/throne/feature.gd
@@ -45452,8 +45640,52 @@ msgstr ""
 msgid "your workbench"
 msgstr ""
 
+#: scripts/journal_feats.gd
+msgid "Brings home: %s"
+msgstr ""
+
+#: scripts/journal_feats.gd
+msgid "Done"
+msgstr ""
+
 #: scripts/journal_finds.gd
 msgid "%d of %d found"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "%d thanks"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "Before that"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "Everybody"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "No thanks yet"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "One day"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "The next rung"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "Today"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "What Pixelheim calls you"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "passing through, says the ledger"
 msgstr ""
 
 #: scripts/journal_letters.gd
@@ -45484,6 +45716,10 @@ msgstr ""
 msgid "The mountain"
 msgstr ""
 
+#: scripts/journal_letters.gd
+msgid "turn"
+msgstr ""
+
 #: scripts/journal_list.gd
 msgid "and what's done"
 msgstr ""
@@ -45509,11 +45745,39 @@ msgid "READY"
 msgstr ""
 
 #: scripts/journal_map.gd
+msgid "Somebody needs you"
+msgstr ""
+
+#: scripts/journal_map.gd
 msgid "Still to do"
 msgstr ""
 
 #: scripts/journal_map.gd
 msgid "The story is told"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "%s, over the page"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "Nobody needs anything today. Enjoy it. It never lasts."
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "Under way"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "Who could use you today"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "follow"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "others"
 msgstr ""
 
 #: scripts/journal_post.gd
@@ -45550,6 +45814,10 @@ msgstr ""
 
 #: scripts/journal_post.gd
 msgid "You've taken today's post. The box fills again in the morning."
+msgstr ""
+
+#: scripts/journal_post.gd
+msgid "your postcards"
 msgstr ""
 
 #: scripts/journal_postmarks.gd
@@ -45709,14 +45977,6 @@ msgid "The first answer at court"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "Brings home: %s"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "Done"
-msgstr ""
-
-#: scripts/journal_screen.gd
 msgid "Feats"
 msgstr ""
 
@@ -45725,7 +45985,15 @@ msgid "Finds"
 msgstr ""
 
 #: scripts/journal_screen.gd
+msgid "Ladder"
+msgstr ""
+
+#: scripts/journal_screen.gd
 msgid "Letters"
+msgstr ""
+
+#: scripts/journal_screen.gd
+msgid "People"
 msgstr ""
 
 #: scripts/journal_screen.gd
@@ -45741,19 +46009,11 @@ msgid "Quests"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "Reign"
+msgid "the ladder"
 msgstr ""
 
 #: scripts/journal_screen.gd
-msgid "follow"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "turn"
-msgstr ""
-
-#: scripts/journal_screen.gd
-msgid "your postcards"
+msgid "your reign"
 msgstr ""
 
 #: scripts/keycap.gd
@@ -47604,6 +47864,14 @@ msgstr ""
 msgid "+%d XP"
 msgstr ""
 
+#: scripts/state/gains.gd
+msgid "+%d thanks"
+msgstr ""
+
+#: scripts/state/gains.gd
+msgid "+1 thanks"
+msgstr ""
+
 #: scripts/state/game_state.gd
 msgid "%s's last save couldn't be read, so the game loaded the one before it."
 msgstr ""
@@ -47854,6 +48122,10 @@ msgstr ""
 
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
+msgstr ""
+
+#: scripts/state/needs.gd
+msgid "Go and see %s"
 msgstr ""
 
 #: scripts/state/pet_home.gd
@@ -48406,6 +48678,38 @@ msgstr ""
 
 #: scripts/state/spoils.gd
 msgid "Your garden ripens: %s."
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "%d/%d built"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "One night in it"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "Pixelheim: %s"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "Places that join you"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "Your house: %s"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "and of a whole country"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "king, or queen"
+msgstr ""
+
+#: scripts/state/standing.gd
+msgid "still to come"
 msgstr ""
 
 #: scripts/state/tales.gd

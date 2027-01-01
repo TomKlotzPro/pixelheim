@@ -39717,8 +39717,132 @@ msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactl
 msgstr "Vous, sur une scène. Combien de pas ? Combien de gobelins ? …Cinq cents tout juste ? Je peux vérifier ?"
 
 #: assets/data/thanks.json
+msgid "A bath"
+msgstr "Une baignoire"
+
+#: assets/data/thanks.json
+msgid "A bell"
+msgstr "Une cloche"
+
+#: assets/data/thanks.json
+msgid "A bust"
+msgstr "Un buste"
+
+#: assets/data/thanks.json
+msgid "A cake"
+msgstr "Un gâteau"
+
+#: assets/data/thanks.json
+msgid "A carpet"
+msgstr "Un tapis"
+
+#: assets/data/thanks.json
+msgid "A cello"
+msgstr "Un violoncelle"
+
+#: assets/data/thanks.json
+msgid "A clock"
+msgstr "Une horloge"
+
+#: assets/data/thanks.json
+msgid "A collar taken off"
+msgstr "Un collier ôté"
+
+#: assets/data/thanks.json
+msgid "A favour done"
+msgstr "Un service rendu"
+
+#: assets/data/thanks.json
+msgid "A front door"
+msgstr "Une porte d'entrée"
+
+#: assets/data/thanks.json
+msgid "A goose"
+msgstr "Une oie"
+
+#: assets/data/thanks.json
+msgid "A hand lent"
+msgstr "Un coup de main"
+
+#: assets/data/thanks.json
+msgid "A hen"
+msgstr "Une poule"
+
+#: assets/data/thanks.json
+msgid "A home here"
+msgstr "Un toit ici"
+
+#: assets/data/thanks.json
+msgid "A keepsake won back"
+msgstr "Un souvenir retrouvé"
+
+#: assets/data/thanks.json
+msgid "A ladder"
+msgstr "Une échelle"
+
+#: assets/data/thanks.json
+msgid "A lamp on the road"
+msgstr "Une lampe sur la route"
+
+#: assets/data/thanks.json
+msgid "A letter carried"
+msgstr "Une lettre portée"
+
+#: assets/data/thanks.json
+msgid "A letter delivered"
+msgstr "Une lettre remise"
+
+#: assets/data/thanks.json
+msgid "A load carried"
+msgstr "Un fardeau porté"
+
+#: assets/data/thanks.json
+msgid "A locked box"
+msgstr "Une boîte fermée"
+
+#: assets/data/thanks.json
+msgid "A mattress"
+msgstr "Un matelas"
+
+#: assets/data/thanks.json
+msgid "A mirror"
+msgstr "Un miroir"
+
+#: assets/data/thanks.json
+msgid "A piglet"
+msgstr "Un porcelet"
+
+#: assets/data/thanks.json
+msgid "A place that joined"
+msgstr "Un village de plus"
+
+#: assets/data/thanks.json
+msgid "A quarrel settled"
+msgstr "Une querelle réglée"
+
+#: assets/data/thanks.json
+msgid "A road made safe"
+msgstr "Une route rendue sûre"
+
+#: assets/data/thanks.json
+msgid "A story lived together"
+msgstr "Une histoire vécue ensemble"
+
+#: assets/data/thanks.json
+msgid "A stove"
+msgstr "Un poêle"
+
+#: assets/data/thanks.json
+msgid "A wish granted"
+msgstr "Un souhait exaucé"
+
+#: assets/data/thanks.json
 msgid "Beasts nobody has to fear"
 msgstr "Bêtes dont personne n'a plus peur"
+
+#: assets/data/thanks.json
+msgid "Bram's aunt"
+msgstr "La tante de Bram"
 
 #: assets/data/thanks.json
 msgid "Camps freed"
@@ -39757,6 +39881,10 @@ msgid "Maren's letters delivered"
 msgstr "Lettres de Maren remises"
 
 #: assets/data/thanks.json
+msgid "One beast less to fear"
+msgstr "Une bête de moins à craindre"
+
+#: assets/data/thanks.json
 msgid "People brought home"
 msgstr "Gens ramenés chez eux"
 
@@ -39769,12 +39897,32 @@ msgid "Quarrels settled"
 msgstr "Querelles réglées"
 
 #: assets/data/thanks.json
+msgid "Six hot pies"
+msgstr "Six tourtes chaudes"
+
+#: assets/data/thanks.json
+msgid "Some bees"
+msgstr "Des abeilles"
+
+#: assets/data/thanks.json
+msgid "Some soup"
+msgstr "De la soupe"
+
+#: assets/data/thanks.json
+msgid "Something found"
+msgstr "Une trouvaille"
+
+#: assets/data/thanks.json
 msgid "Stories lived together"
 msgstr "Histoires vécues ensemble"
 
 #: assets/data/thanks.json
 msgid "Things found for somebody"
 msgstr "Choses trouvées pour quelqu'un"
+
+#: assets/data/thanks.json
+msgid "Three bottles"
+msgstr "Trois bouteilles"
 
 #: assets/data/thanks.json
 msgid "Wishes granted"
@@ -40109,6 +40257,10 @@ msgid "Armoury"
 msgstr "Armurerie"
 
 #: assets/data/town.json
+msgid "Army"
+msgstr "Armée"
+
+#: assets/data/town.json
 msgid "Ashes"
 msgstr "Cendres"
 
@@ -40185,6 +40337,10 @@ msgid "By the kitchen garden"
 msgstr "Près du potager"
 
 #: assets/data/town.json
+msgid "Camps"
+msgstr "Camps"
+
+#: assets/data/town.json
 msgid "Canopy Bed"
 msgstr "Lit à baldaquin"
 
@@ -40217,6 +40373,10 @@ msgid "Come and look!"
 msgstr "Venez voir !"
 
 #: assets/data/town.json
+msgid "Company"
+msgstr "Compagnie"
+
+#: assets/data/town.json
 msgid "Cooking Pot"
 msgstr "Marmite"
 
@@ -40227,6 +40387,14 @@ msgstr "Cabane douillette"
 #: assets/data/town.json
 msgid "Cottage"
 msgstr "Maisonnette"
+
+#: assets/data/town.json
+msgid "Courier"
+msgstr "Messager"
+
+#: assets/data/town.json
+msgid "Court"
+msgstr "Cour"
 
 #: assets/data/town.json
 msgid "Don't dent it, Majesty."
@@ -40349,6 +40517,10 @@ msgid "Greyhold's for joining, Majesty. They sent me because I've the loudest vo
 msgstr "Greyhold veut bien vous rejoindre, Majesté. On m'a envoyée parce que j'ai la voix la plus forte et le seul tablier propre."
 
 #: assets/data/town.json
+msgid "Guard"
+msgstr "Garde"
+
+#: assets/data/town.json
 msgid "Guard of Honour"
 msgstr "Garde d'honneur"
 
@@ -40439,6 +40611,10 @@ msgstr "Engager l'oie comme garde"
 #: assets/data/town.json
 msgid "Hortense has a roof, and so has everything she sells. Two of them were asleep in the window before the paint was dry."
 msgstr "Hortense a un toit, et tout ce qu'elle vend aussi. Deux d'entre eux dormaient à la fenêtre avant que la peinture soit sèche."
+
+#: assets/data/town.json
+msgid "House"
+msgstr "Maison"
 
 #: assets/data/town.json
 msgid "I can't sell it with a cat on it. I've offered it to the cat. It looked at me."
@@ -40761,6 +40937,10 @@ msgid "Odd and Even are at your door. Nobody can tell which is which. They've st
 msgstr "Pair et Impair sont à votre porte. Personne ne sait lequel est lequel. Eux-mêmes ont renoncé."
 
 #: assets/data/town.json
+msgid "Odd jobs"
+msgstr "Services"
+
+#: assets/data/town.json
 msgid "Odo pays a tenth more for what you sell him"
 msgstr "Odo paie un dixième de plus ce que vous lui vendez"
 
@@ -40917,6 +41097,10 @@ msgid "Pixelheim's Colours"
 msgstr "Les couleurs de Pixelheim"
 
 #: assets/data/town.json
+msgid "Places"
+msgstr "Villages"
+
+#: assets/data/town.json
 msgid "Places that ask to join you."
 msgstr "Des lieux qui demandent à vous rejoindre."
 
@@ -40939,6 +41123,10 @@ msgstr "Les potions soignent 5 % de plus."
 #: assets/data/town.json
 msgid "Pure wool, very warm. I've sold two to a yeti."
 msgstr "Pure laine, très chaude. J'en ai vendu deux à un yéti."
+
+#: assets/data/town.json
+msgid "Quarrels"
+msgstr "Querelles"
 
 #: assets/data/town.json
 msgid "Quiet day, Majesty. Keep it so."
@@ -41003,6 +41191,10 @@ msgstr "Soixante-dix mercis font une cité - à partir d'un moment, on ne peut 
 #: assets/data/town.json
 msgid "Seventy-one years old, nine children, eleven geese. Nobody has ever answered her back."
 msgstr "Soixante et onze ans, neuf enfants, onze oies. Personne n'a jamais osé lui répondre."
+
+#: assets/data/town.json
+msgid "Share"
+msgstr "Part"
 
 #: assets/data/town.json
 msgid "Short, I still walk"
@@ -41575,6 +41767,10 @@ msgstr "Qui l'a montée la redescend"
 #: assets/data/town.json
 msgid "Wooden Bed"
 msgstr "Lit de bois"
+
+#: assets/data/town.json
+msgid "Works"
+msgstr "Chantiers"
 
 #: assets/data/town.json
 msgid "Writing Desk"
@@ -44109,10 +44305,6 @@ msgid "Under the order book lay the captain's register: seven names, all of them
 msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept noms, tous en bas, dans les caves. Ouvrez-le avec {key:register}."
 
 #: scripts/features/hands/feature.gd
-msgid "+%d gold"
-msgstr "+%d or"
-
-#: scripts/features/hands/feature.gd
 msgid "Lend a hand"
 msgstr "Donner un coup de main"
 
@@ -44395,6 +44587,10 @@ msgstr "Des lanternes descendent la rivière."
 #: scripts/features/river_lanterns/feature.gd
 msgid "You set a lantern on the river. It catches up with the others."
 msgstr "Vous posez une lanterne sur la rivière. Elle rattrape les autres."
+
+#: scripts/features/share/feature.gd
+msgid "+%d gold"
+msgstr "+%d or"
 
 #: scripts/features/sledge/feature.gd
 msgid "Get on Liane's sledge"
@@ -44787,14 +44983,6 @@ msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."
 msgstr "%s a quelque chose à vous dire. Ce n'est pas une course."
-
-#: scripts/features/thanks/feature.gd
-msgid "+%d thanks"
-msgstr "+%d mercis"
-
-#: scripts/features/thanks/feature.gd
-msgid "+1 thanks"
-msgstr "+1 merci"
 
 #: scripts/features/throne/feature.gd
 msgid "%s: with the crown"
@@ -45452,9 +45640,53 @@ msgstr "poids"
 msgid "your workbench"
 msgstr "votre établi"
 
+#: scripts/journal_feats.gd
+msgid "Brings home: %s"
+msgstr "Rapporte : %s"
+
+#: scripts/journal_feats.gd
+msgid "Done"
+msgstr "Accompli"
+
 #: scripts/journal_finds.gd
 msgid "%d of %d found"
 msgstr "%d sur %d trouvées"
+
+#: scripts/journal_ladder.gd
+msgid "%d thanks"
+msgstr "%d mercis"
+
+#: scripts/journal_ladder.gd
+msgid "Before that"
+msgstr "Avant cela"
+
+#: scripts/journal_ladder.gd
+msgid "Everybody"
+msgstr "Tout le monde"
+
+#: scripts/journal_ladder.gd
+msgid "No thanks yet"
+msgstr "Pas encore de merci"
+
+#: scripts/journal_ladder.gd
+msgid "One day"
+msgstr "Un jour"
+
+#: scripts/journal_ladder.gd
+msgid "The next rung"
+msgstr "Le prochain échelon"
+
+#: scripts/journal_ladder.gd
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: scripts/journal_ladder.gd
+msgid "What Pixelheim calls you"
+msgstr "Comment Pixelheim vous appelle"
+
+#: scripts/journal_ladder.gd
+msgid "passing through, says the ledger"
+msgstr "« de passage », dit le registre"
 
 #: scripts/journal_letters.gd
 msgid "A courier never reads the post."
@@ -45484,6 +45716,10 @@ msgstr "Seulement la lettre du chancelier pour l'instant, et elle n'est pas pour
 msgid "The mountain"
 msgstr "La montagne"
 
+#: scripts/journal_letters.gd
+msgid "turn"
+msgstr "tourner"
+
 #: scripts/journal_list.gd
 msgid "and what's done"
 msgstr "et ce qui est fait"
@@ -45509,12 +45745,40 @@ msgid "READY"
 msgstr "PRÊTE"
 
 #: scripts/journal_map.gd
+msgid "Somebody needs you"
+msgstr "Quelqu'un a besoin de vous"
+
+#: scripts/journal_map.gd
 msgid "Still to do"
 msgstr "Reste à faire"
 
 #: scripts/journal_map.gd
 msgid "The story is told"
 msgstr "L'histoire est contée"
+
+#: scripts/journal_people.gd
+msgid "%s, over the page"
+msgstr "%s, page suivante"
+
+#: scripts/journal_people.gd
+msgid "Nobody needs anything today. Enjoy it. It never lasts."
+msgstr "Personne n'a besoin de rien, aujourd'hui. Profitez-en. Ça ne dure jamais."
+
+#: scripts/journal_people.gd
+msgid "Under way"
+msgstr "En route"
+
+#: scripts/journal_people.gd
+msgid "Who could use you today"
+msgstr "Qui aurait besoin de vous, aujourd'hui"
+
+#: scripts/journal_people.gd
+msgid "follow"
+msgstr "suivre"
+
+#: scripts/journal_people.gd
+msgid "others"
+msgstr "d'autres"
 
 #: scripts/journal_post.gd
 msgid "%s - %s"
@@ -45551,6 +45815,10 @@ msgstr "Ce matin, la boîte aux lettres de la place contient un pli."
 #: scripts/journal_post.gd
 msgid "You've taken today's post. The box fills again in the morning."
 msgstr "Vous avez pris le courrier du jour. La boîte se remplit de nouveau le matin."
+
+#: scripts/journal_post.gd
+msgid "your postcards"
+msgstr "vos cartes postales"
 
 #: scripts/journal_postmarks.gd
 msgid "%d of %d stamped"
@@ -45709,14 +45977,6 @@ msgid "The first answer at court"
 msgstr "La première réponse à la cour"
 
 #: scripts/journal_screen.gd
-msgid "Brings home: %s"
-msgstr "Rapporte : %s"
-
-#: scripts/journal_screen.gd
-msgid "Done"
-msgstr "Accompli"
-
-#: scripts/journal_screen.gd
 msgid "Feats"
 msgstr "Hauts faits"
 
@@ -45725,8 +45985,16 @@ msgid "Finds"
 msgstr "Perles"
 
 #: scripts/journal_screen.gd
+msgid "Ladder"
+msgstr "Échelle"
+
+#: scripts/journal_screen.gd
 msgid "Letters"
 msgstr "Lettres"
+
+#: scripts/journal_screen.gd
+msgid "People"
+msgstr "Gens"
 
 #: scripts/journal_screen.gd
 msgid "Post"
@@ -45741,20 +46009,12 @@ msgid "Quests"
 msgstr "Quêtes"
 
 #: scripts/journal_screen.gd
-msgid "Reign"
-msgstr "Règne"
+msgid "the ladder"
+msgstr "l'échelle"
 
 #: scripts/journal_screen.gd
-msgid "follow"
-msgstr "suivre"
-
-#: scripts/journal_screen.gd
-msgid "turn"
-msgstr "tourner"
-
-#: scripts/journal_screen.gd
-msgid "your postcards"
-msgstr "vos cartes postales"
+msgid "your reign"
+msgstr "votre règne"
 
 #: scripts/keycap.gd
 msgid "Down"
@@ -47604,6 +47864,14 @@ msgstr "%s ×%d"
 msgid "+%d XP"
 msgstr "+%d XP"
 
+#: scripts/state/gains.gd
+msgid "+%d thanks"
+msgstr "+%d mercis"
+
+#: scripts/state/gains.gd
+msgid "+1 thanks"
+msgstr "+1 merci"
+
 #: scripts/state/game_state.gd
 msgid "%s's last save couldn't be read, so the game loaded the one before it."
 msgstr "%s : dernière sauvegarde illisible, le jeu a chargé la précédente."
@@ -47855,6 +48123,10 @@ msgstr "une pièce d'équipement épique, avec son propre trait"
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
 msgstr "Objectif : %s"
+
+#: scripts/state/needs.gd
+msgid "Go and see %s"
+msgstr "Allez voir %s"
 
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
@@ -48407,6 +48679,38 @@ msgstr "Trop lourd à porter. Allégez votre sac et revenez."
 #: scripts/state/spoils.gd
 msgid "Your garden ripens: %s."
 msgstr "Votre jardin donne sa récolte : %s."
+
+#: scripts/state/standing.gd
+msgid "%d/%d built"
+msgstr "%d/%d construits"
+
+#: scripts/state/standing.gd
+msgid "One night in it"
+msgstr "Une nuit dedans"
+
+#: scripts/state/standing.gd
+msgid "Pixelheim: %s"
+msgstr "Pixelheim : %s"
+
+#: scripts/state/standing.gd
+msgid "Places that join you"
+msgstr "Des villages qui vous rejoignent"
+
+#: scripts/state/standing.gd
+msgid "Your house: %s"
+msgstr "Votre maison : %s"
+
+#: scripts/state/standing.gd
+msgid "and of a whole country"
+msgstr "et de tout un pays"
+
+#: scripts/state/standing.gd
+msgid "king, or queen"
+msgstr "roi, ou reine"
+
+#: scripts/state/standing.gd
+msgid "still to come"
+msgstr "à venir"
 
 #: scripts/state/tales.gd
 msgid "%s: in %d days"
