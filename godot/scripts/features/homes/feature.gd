@@ -26,7 +26,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		var spawn := Homes.room(home).spawn
 		world.departure.use_portal({"kind": "map", "mapId": home, "x": spawn.x, "y": spawn.y})
 		return true
-	world.messages.flash(Homes.of(world.map.id)["reads"][_read(world, cell)["name"]])
+	world.messages.flash(Homes.read(world.map.id, _read(world, cell)["name"], GameState.progression.story_seen))
 	return true
 
 

@@ -1144,7 +1144,7 @@
       "wander": false,
       "minTownTier": 3,
       "lines": ["Seven and six, thirteen, carry the one... one short. (She's asleep on her feet. Her hands go on wrapping.)"],
-      "linesWhen": [{"when": {"kind": "seen", "sceneId": "said:coin_found"}, "lines": ["Seven and six, thirteen. (She smiles, and doesn't wake.) All there."]}],
+      "linesWhen": [{"when": {"kind": "seen", "sceneId": "tale:duet"}, "lines": ["Seven and six, thirteen. (She smiles, and doesn't wake.) All there."]}],
       "skyLines": {"night": "The bakery never shuts. I do. (She does. Her hands go on wrapping.)"},
       "deedLines": {
         "festival": "Eleven pies, nine plates back... somebody ate two plates. (She's asleep. She's right, too.)",
@@ -1209,7 +1209,7 @@
       ],
       "linesWhen": [
         {
-          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "when": {"kind": "seen", "sceneId": "tale:duet"},
           "lines": [
             "Gudrun came to the rehearsal! She laughed in all the wrong places. I've moved the places.",
             "In act two you beat five hundred goblins with a flute. It's a true story. I've only changed what happens."
@@ -1267,7 +1267,7 @@
       ],
       "linesWhen": [
         {
-          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "when": {"kind": "seen", "sceneId": "tale:duet"},
           "lines": [
             "Front row, I was. He weeps very well, now he doesn't roll. ...I kept an eye on the left foot.",
             "I built half this village. (She holds up her string.) The other half leans. Don't touch that wall."
@@ -1315,7 +1315,7 @@
       "lines": ["If I'm quick, the last lamp's lit before the first one's got lonely.", "The pole was Old Tomas's. He says it used to be shorter."],
       "linesWhen": [
         {
-          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "when": {"kind": "seen", "sceneId": "tale:duet"},
           "lines": [
             "I did the moon in the play! It's a lamp. You only have to stand very still and not wave.",
             "If I'm quick, the last lamp's lit before the first one's got lonely."
@@ -1365,7 +1365,7 @@
         {
           "id": "bath_duet",
           "when": [{"kind": "seen", "sceneId": "said:bath_quarrel"}],
-          "until": {"kind": "seen", "sceneId": "said:coin_found"},
+          "until": {"kind": "seen", "sceneId": "tale:duet"},
           "line": "She sings here on Tuesdays. He sings here on Wednesdays. It's the same song. It's a duet, as it happens."
         }
       ],
@@ -1385,9 +1385,9 @@
       ],
       "linesWhen": [
         {
-          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "when": {"kind": "seen", "sceneId": "tale:duet"},
           "lines": [
-            "They came on the same day. Thursday. Both halves of the song. (He's drying his eyes on your towel.)",
+            "Thursday. Both halves of the song. (He's drying his eyes on your towel.)",
             "Everybody sings in the bath. I've heard it all, and I've seen nothing. I keep my eyes shut. It's only manners."
           ]
         }
@@ -1436,10 +1436,10 @@
       ],
       "linesWhen": [
         {
-          "when": {"kind": "seen", "sceneId": "said:coin_found"},
+          "when": {"kind": "seen", "sceneId": "tale:duet"},
           "lines": [
             "It balances. I open the book just to look at it. I told Perrine. She said, \"Carry one.\"",
-            "They've asked whether I want the coin back. (She thinks.) No. It's found its work."
+            "I told Perrine about the other coin as well. She was asleep. I'm nearly sure she was asleep."
           ]
         }
       ],

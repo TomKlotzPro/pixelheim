@@ -26,8 +26,8 @@ extends Screen
 ## hops for joy, far: whether the camera stands back to have it whole, the words
 ## lower under it, reads: how long short words stand, travel: how long it takes
 ## there at least, asks: the answers it waits for, [{label, shows: what changes
-## in the world while it is the one lit, then: the stop that comes of it}],
-## lit: which of them first}]
+## in the world while it is the one lit, then: the stop that comes of it,
+## verb: what E does when it is the only one}], lit: which of them first}]
 var stops: Array[Dictionary] = []
 ## Where the caption's last line ends: just above the dock.
 const CAPTION_FOOT := 594.0
@@ -371,7 +371,7 @@ func _ask(asks: Array, first: int) -> void:
 	note.position = Vector2(roundf(640 - wide / 2.0) - UiStyle.INSET, caption.position.y - 18)
 	note.size = Vector2(ceilf(wide) + UiStyle.INSET * 2, _foot() + 20 - note.position.y)
 	_light(first)
-	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer" if asks.size() > 1 else "{key:interact}  give")
+	_say_keys("{key:move_left}/{key:move_right}  choose      {key:interact}  answer" if asks.size() > 1 else "{key:interact}  give".replace("give", asks[0].get("verb", "give")))
 	Screen.hush()
 
 
