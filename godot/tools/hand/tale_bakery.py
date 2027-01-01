@@ -287,6 +287,14 @@ def folk(sheet, column, row=0):
     return Image.fromarray(im[row * 48:row * 48 + 48, column * 48:column * 48 + 48])
 
 
+def wake(im):
+    """Perrine with her eyes open: the one place anybody sees it."""
+    skin = im.getpixel((23, 18))
+    y = next(y for y in range(17, 23) if im.getpixel((21, y))[:3] == im.getpixel((22, y))[:3] != skin[:3] and im.getpixel((23, y)) == skin)
+    for x, lid in ((22, 21), (25, 26)):
+        im.putpixel((x, y - 1), im.getpixel((x, y))); im.putpixel((lid, y), skin)
+
+
 def table(odette=None, perrine=None, bread=True, lean=False, tilt=0):
     """`odette`, `perrine`: the column of their sheet to sit there, None for a chair nobody is on."""
     im = Image.new('RGBA', (64, 52))
@@ -302,6 +310,8 @@ def table(odette=None, perrine=None, bread=True, lean=False, tilt=0):
             chin = 20
             head, rest = body.crop((0, 0, 48, chin)), body.crop((0, chin, 48, 48))
             body = Image.new('RGBA', (48, 48)); body.alpha_composite(rest, (0, chin)); body.alpha_composite(head, (4, 2 + tilt))
+        elif who == 'perrine':
+            wake(body)
         im.alpha_composite(body, (x, 3))
     front = Cel(64, 52)
     def cloth(n):

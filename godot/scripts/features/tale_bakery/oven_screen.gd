@@ -145,12 +145,15 @@ func _write_board() -> void:
 		lines[i].size = Vector2(wide, room - 8)
 		Book.fitted(lines[i], lines[i].text, lines[i].size, [UiStyle.reading(22), 22, 20, 18, 16])
 		lines[i].position = at + Vector2(0, top + room * i)
-		lines[i].modulate.a = 1.0 if i == trays.size() and phase == TEND else 0.75 if phase == KNEAD else 0.45
+		lines[i].modulate.a = 1.0 if i == trays.size() and phase == TEND else 0.8 if phase == KNEAD else 0.55
 
 
 # --- The hands ------------------------------------------------------------------
 
 func _command(event: InputEvent) -> Callable:
+	# Five o'clock has struck: no key loses the night any more, each goes on.
+	if baked():
+		return _finish if event.is_action_pressed("interact") or _closes_on(event) else Callable()
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
 		return _act
 	for way: String in ["move_left", "move_right", "move_up", "move_down"]:
@@ -273,9 +276,19 @@ func _batch_done() -> void:
 		Sound.play("bell_ring", true, 1.0, -6.0)
 		say(Text.t("Five o'clock, nine orders, %d out of %d.") % [won, BakeryNight.best()], 3.0))
 	wait.tween_interval(3.2)
-	wait.tween_callback(func() -> void:
-		close()
-		on_done.call(loaves, light))
+	wait.tween_callback(_finish)
+
+
+## The nine are out of the ovens.
+func baked() -> bool:
+	return loaves.size() == orders.size()
+
+
+func _finish() -> void:
+	if is_queued_for_deletion():
+		return
+	close()
+	on_done.call(loaves, light)
 
 
 func _clicked_on(event: InputEvent) -> void:
@@ -328,7 +341,7 @@ func hour() -> float:
 
 
 func _say_keys() -> void:
-	var says := "Esc  leave"
+	var says := "{key:interact}  go on" if baked() else "Esc  leave"
 	if phase == KNEAD:
 		says = "{key:interact}  push      Esc  leave"
 	elif phase == TEND and hand == TABLE:
@@ -401,6 +414,9 @@ class Picture:
 		for i in of.loaves.size() if of.phase != OvenScreen.DONE else of.loaves.size() - BakeryNight.TRAYS:
 			_shelve(i, of.loaves[i])
 		_table(t)
+		# Beside each order, what it got.
+		for i in of.trays.size():
+			_put("tiny_" + of.trays[i]["shape"], of.trays[i].get("crust", BakeryNight.DOUGH), OvenScreen.BOARD.position + Vector2(82, 44 + i * 37.5))
 		for tray in of.trays:
 			if tray["out"]:
 				_carry(tray)

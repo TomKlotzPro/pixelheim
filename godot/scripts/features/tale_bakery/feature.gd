@@ -13,7 +13,7 @@ const PIECE := "table_flour"
 const HOURS := [20, 5]
 ## Where the hero comes out, and the camera stands for the breakfast.
 const OUT := Vector2i(91, 31)
-const VIEW := [92.5, 32.2]
+const VIEW := [92.5, 30.8]
 ## Who comes for their bread while it is told.
 const FIRST := ["innkeeper", "gudrun", "kid_pip"]
 ## A warm roll for every so many golden loaves.
@@ -59,8 +59,10 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return false
 	if Tales.at(TALE, "night", GameState):
 		bake(world)
-	elif Tales.told(TALE, GameState) and Crowd.about({"hours": HOURS}, DayNight.minute_of(GameState.world.steps)):
-		_ask(world)
+	elif Tales.beat(TALE, GameState).get("id", "") == "night":
+		_ask(world, Text.t("The ovens are free from eight. Till then there's only flour, and a stool."))
+	elif Tales.told(TALE, GameState):
+		_ask(world, Text.t("Tonight's orders are up. The best night so far: %d out of %d.") % [int(Tales.kept(TALE, "best", GameState, 0)), BakeryNight.best()])
 	else:
 		world.messages.flash(Text.t("Flour from end to end, and one cat straight across it. It didn't hurry."))
 	return true
@@ -77,13 +79,19 @@ static func _at_ovens(world: World, cell: Vector2i) -> bool:
 	return world.map.id == ROOM and _bench(world).has_point(cell)
 
 
-## Another night of it, if they like: the board's own question.
-func _ask(world: World) -> void:
+static func _evening() -> bool:
+	return Crowd.about({"hours": HOURS}, DayNight.minute_of(GameState.world.steps))
+
+
+## Whether to bake tonight: before eight, a yes sits there till then.
+func _ask(world: World, line: String) -> void:
 	var box := DialogueBox.new()
-	box.npc = {"id": "bakery_board", "name": Text.t("The bakery's board"), "lines": [Text.t("Tonight's orders are up. The best night so far: %d out of %d.") % [int(Tales.kept(TALE, "best", GameState, 0)), BakeryNight.best()]]}
-	box.choices = [Text.t("Bake tonight"), Text.t("Not tonight")]
+	box.npc = {"id": "bakery_board", "name": Text.t("The bakery's board"), "lines": [line]}
+	box.choices = [Text.t("Bake tonight") if _evening() else Text.t("Wait for eight, and bake"), Text.t("Not tonight")]
 	box.on_choice = func(index: int) -> void:
 		if index == 0:
+			if not _evening():
+				GameState.world.steps += HOURS[0] * 60 - DayNight.minute_of(GameState.world.steps)
 			bake.call_deferred(world)
 	world.add_child(box)
 
@@ -170,7 +178,7 @@ static func breakfast() -> Array:
 		if not said.has(who):
 			continue
 		var npc := Npcs.by_id(who, GameState.settlement.settlers)
-		var stands := [95.6 + i * 1.5, 31]
+		var stands: Array = [[94.7, 30.8], [96.1, 30.8], [95.4, 31.9]][i]
 		# They come up to the table from the road, on the tips of their toes.
 		out.append({"kind": "actor", "name": who, "villager": npc["sprite"], "path": [[103, 31], stands], "seconds": 2.6, "t": t - 1.4})
 		out.append({"kind": "caption", "text": "%s: \"%s\"" % [npc["name"], tale["said"][who][said[who]]], "hold": 3.6, "t": t + 0.8})
