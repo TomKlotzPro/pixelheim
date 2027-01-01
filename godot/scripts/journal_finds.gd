@@ -1,16 +1,10 @@
 class_name JournalFinds
-extends RefCounted
+extends JournalFeats
 ## areas: quest loot
 ## The journal's Finds: the things there is only one of (Uniques), each in its
 ## place as the feats are in theirs. One the hero has had is in colour, named,
 ## with what it does; the rest are in pencil, with a riddle that says where to
 ## look and never the place.
-
-var journal: JournalScreen
-
-
-func _init(of: JournalScreen) -> void:
-	journal = of
 
 
 func fill() -> void:
@@ -25,10 +19,9 @@ func show_leaf() -> void:
 	Layout.clear(journal.listed)
 	var mark := journal.ruled("feats")
 	var rows := int(mark["rows"])
-	var leaves := journal.leaves()
 	# A page pressed turns to what lies on its side.
 	for side in 2:
-		if journal.leaf + side * 2 - 1 in range(leaves):
+		if journal.leaf + side * 2 - 1 in range(leaves()):
 			var page: Array = mark["columns"][side]
 			journal.press_on(journal.listed, [page[0], page[1], mark["size"][0], rows * mark["size"][1]], journal.turn.bind(side * 2 - 1))
 	for spot in mini(2 * rows, journal.pages.size() - journal.leaf * 2 * rows):

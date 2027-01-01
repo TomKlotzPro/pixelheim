@@ -115,6 +115,7 @@ Any change a player sees also needs:
 - `pets.md`: the hero's animals, their growth and tricks, Hortense's shop, the dragon's egg.
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
 - `tales.md`: the villagers' tales, their beats, where they show, how one is written.
+- `rise.md`: thanks, names and their powers, any order, what people need, money without fighting.
 - `chapters.md`: the main quest's set pieces: the Warden, the garrison, the climb, the sledge, the four gifts, the keepsakes.
 - `year.md`: the four seasons, on what is drawn, what grows and what is held.
 - `homes.md`: the forty-two homes one can walk into, their rooms and who is in them.

@@ -58,7 +58,7 @@ func test_a_name_says_what_it_still_asks() -> void:
 	village.house["owned"] = true
 	assert_eq(_left(2), ["", ""])
 	assert_eq(_left(3)[1], Text.coins(5000))
-	assert_eq(_left(5), [Text.coins(30000), "not yet"])
+	assert_eq(_left(5), [Text.coins(30000), "still to come"])
 	village.house["tier"] = Crowning.CASTLE
 	GameState.mark_seen(Crowning.NIGHT)
 	assert_eq(_left(5), ["", ""])

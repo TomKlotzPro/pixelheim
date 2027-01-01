@@ -90,7 +90,7 @@ static func asks(step: int, state: GameStateScript) -> Array[Dictionary]:
 		var lives := Town.house_tier(settlement.house.get("owned", false), int(settlement.house.get("tier", 1))) >= size
 		out.append({"what": Text.t("Your house: %s") % Town.house_tier_name(size), "left": "" if lives else Text.coins(Town.deed_cost() if size == 1 else int(Town.house_size(size)["cost"]))})
 	if crown:
-		out.append({"what": Text.t("One night in it"), "left": "" if state.has_seen(Crowning.NIGHT) else Text.t("not yet")})
+		out.append({"what": Text.t("One night in it"), "left": "" if state.has_seen(Crowning.NIGHT) else Text.t("still to come")})
 	return out
 
 
