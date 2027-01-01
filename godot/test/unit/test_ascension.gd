@@ -57,8 +57,9 @@ func _drawn_at(level: int) -> Dictionary:
 			return [uniform["name"], material.get_shader_parameter(uniform["name"])]),
 		"parts": hero.get_children().map(func(child: Node) -> String: return child.get_class()),
 		# The lantern they carry hangs on the sprite (PIX-530), the pail of a night
-		# of fires, and what their gear shines with, at every rank alike.
-		"inside": sprite.get_children().filter(func(child: Node) -> bool: return child not in [(hero as Player).drawing.held, (hero as Player).drawing.pail, (hero as Player).drawing.shine]).size(),
+		# of fires, what their gear shines with and what is on their back with its
+		# straps (OnBack), at every rank alike.
+		"inside": sprite.get_children().filter(func(child: Node) -> bool: return child not in [(hero as Player).drawing.held, (hero as Player).drawing.pail, (hero as Player).drawing.shine, sprite.get_node("on_back"), (sprite.get_node("on_back") as OnBack).straps]).size(),
 	}
 	hero.free()
 	return drawn
