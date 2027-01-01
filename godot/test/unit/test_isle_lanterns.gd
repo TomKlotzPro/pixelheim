@@ -79,3 +79,15 @@ func test_the_tea_is_drunk_from_the_pack() -> void:
 	assert_eq(int(state.pack.items.get("moon_tea", 0)), 0)
 	assert_eq(NightGoods.opened, "moon_tea")
 	NightGoods.opened = ""
+
+
+func test_the_market_waits_for_its_last_part() -> void:
+	# The sea is drawn a little a frame beside the bay: a frame came between two parts.
+	var boats := MarketBoats.new()
+	boats.view = MapView.new(MapData.load_by_id(Offing.MAP), null)
+	add_child_autofree(boats)
+	for part in MarketBoats.PARTS:
+		assert_false(boats.is_processing(), "before part %d" % part)
+		boats.lay(part)
+	assert_true(boats.is_processing())
+	boats._process(0.1)
