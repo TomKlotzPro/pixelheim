@@ -11,8 +11,10 @@ extends Screen
 ## one fades into the other, once, and nothing flies; with the flashes off the
 ## two change places no faster than they began.
 
-## The art drawn so many pixels of the canvas to its own, twice the world's.
+## The art drawn so many pixels of the canvas to its own, twice the world's; less
+## where the new one is so tall that its top would come over this line.
 const CLOSE := 6.0
+const TOPMOST := 24.0
 ## The middle of its sun, which the new one stands in the middle of.
 const HEART := Vector2(639, 288)
 ## The lowest its feet come, over the ribbon; a tall one rises out of its sun.
@@ -39,8 +41,9 @@ var pet: Pet
 var from := 0
 var to := 0
 var grown := false
-## Where both its bodies stand.
+## Where both its bodies stand, and how close they are drawn.
 var feet := HEART
+var near := CLOSE
 var shade: ColorRect
 var glow: TextureRect
 var sun: TextureRect
@@ -93,9 +96,12 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	feet.y = minf(feet.y - Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0, STANDS)
-	bodies[0].position = feet
-	bodies[1].position = feet
+	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset)
+	near = minf(CLOSE, floorf((STANDS - TOPMOST) / tall))
+	feet.y = minf(feet.y + tall * near / 2.0, STANDS)
+	for body in bodies:
+		body.position = feet
+		body.scale = Vector2.ONE * near
 	words = Control.new()
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(words)
@@ -115,9 +121,9 @@ func _open() -> void:
 	_tween.tween_method(_dark, 0.0, 1.0, COMES_S)
 	_tween.parallel().tween_method(func(way: float) -> void:
 		bodies[0].position = (stood.origin - offset).lerp(feet, way)
-		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, CLOSE, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		bodies[0].scale = Vector2.ONE * lerpf(stood.get_scale().x, near, way), 0.0, 1.0, COMES_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	for shake in 9:
-		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else CLOSE if shake % 2 == 0 else -CLOSE), SHAKES_S / 9.0)
+		_tween.tween_property(bodies[0], "position:x", feet.x + (0.0 if shake == 8 else near if shake % 2 == 0 else -near), SHAKES_S / 9.0)
 	_tween.tween_callback(_motes)
 	_tween.tween_method(_white, 0.0, 1.0, WHITENS_S)
 	var whole := 0.0
@@ -146,7 +152,6 @@ func _body(age: int) -> AnimatedSprite2D:
 	var out := AnimatedSprite2D.new()
 	out.sprite_frames = Figures.frames(art)
 	out.offset.y = Figures.lift(art)
-	out.scale = Vector2.ONE * CLOSE
 	var paint := ShaderMaterial.new()
 	paint.shader = preload("res://shaders/growing.gdshader")
 	out.material = paint

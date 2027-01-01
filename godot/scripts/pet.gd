@@ -212,13 +212,24 @@ func _draw_as(art: Dictionary) -> void:
 
 
 ## Its head, out of its own drawing as it walks to the right: the far end of
-## it, from its highest ink down.
+## it, from its ears down, by how high they come.
 func _portrait(frame: AtlasTexture) -> Texture2D:
 	var whole := Ink.used(frame)
-	var side := ceili(whole.size.y * HEAD)
-	var end := Rect2i(whole.end.x - side, whole.position.y, side, whole.size.y)
-	var top := whole.position.y + Ink.pixels(frame).get_region(end).get_used_rect().position.y
-	return Ink.part(frame.atlas, Rect2(frame.region.position + Vector2(end.position.x, top), Vector2(side, side)))
+	var side := ceili(whole.size.y * HEAD / 2.0)
+	for again in 3:
+		side = ceili((whole.end.y - ears(frame, side)) * HEAD)
+	return Ink.part(frame, Rect2(whole.end.x - side, ears(frame, side), side, side))
+
+
+## The highest row of the head of one `drawn` going right, `wide` across: up from
+## the end of its nose to the first clear row. What is over that is a tail.
+static func ears(drawn: Texture2D, wide: int) -> int:
+	var whole := Ink.used(drawn)
+	var image := Ink.pixels(drawn)
+	var top := whole.position.y + image.get_region(Rect2i(whole.end.x - 1, whole.position.y, 1, whole.size.y)).get_used_rect().end.y - 1
+	while top > whole.position.y and image.get_region(Rect2i(whole.end.x - wide, top - 1, wide, 1)).get_used_rect().has_area():
+		top -= 1
+	return top
 
 
 func head() -> Texture2D:

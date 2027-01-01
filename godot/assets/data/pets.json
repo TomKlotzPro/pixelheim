@@ -197,7 +197,7 @@
         {"id": "silver", "name": "Silver-tipped", "called": "Sixpence"},
         {"id": "snow", "name": "Snow", "called": "Sorbet"}
       ],
-      "ages": ["Fox cub", "Young fox", "Fox", "Sly fox", "Fox of many tails"],
+      "ages": ["Fox cub", "Young fox", "Fox and a half", "Lantern fox", "Will-o'-the-wisp"],
       "fights": {
         "kind": "pounces",
         "health": [0.4, 0.5, 0.6, 0.7, 0.8],
