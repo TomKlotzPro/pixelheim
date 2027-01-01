@@ -2,3 +2,5 @@
 homes-quarter-bakery | --map town_bakery --at 8,7 --town-tier 3 --day 3 --hour 23:30 | household=home_bakery_cat,perrine:abed | homes rooms
 homes-quarter-lutes | --map town_tall_green --at 8,7 --town-tier 3 --day 3 --hour 20:30 | household=home_lute_dog,home_lute_maker | homes rooms
 homes-quarter-red | --map town_tall_red --at 8,8 --town-tier 3 --day 3 --hour 23:50 | household=home_red_widow_abed:abed,tilly:abed | homes rooms
+homes-quarter-blue | --map town --at 88,40 --town-tier 4 --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_tall_blue household=home_blue_caller,home_blue_lady | homes rooms
+homes-quarter-blue-night | --map town_tall_blue --at 8,8 --town-tier 4 --day 3 --hour 23:30 | household=home_blue_lady_abed:abed | homes rooms

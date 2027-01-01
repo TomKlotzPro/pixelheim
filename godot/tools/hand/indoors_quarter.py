@@ -993,19 +993,258 @@ def red():
             **{f.__name__: f() for f in (stairs_red, ladder_tilly, bells_five, window_red, washing, table_soup, shoes_five, basket_linen)}}
 
 
+# ---- the blue house: one geranium, later
+
+
+def blue_wall(c):
+    """Blue lime, sky over slate, and a white shelf-rail the length of the house: whatever is level is for pots."""
+    limed(c, 5, 20, 911, 'woad', 3)
+    yy, xx = grid_of(c)
+    c.fill((yy > 22) & (yy < 30), 'woad', 2); c.fill((yy > 22) & (yy < 30) & (xx % 11 == 0), 'woad', 1); c.fill((yy > 22) & (yy < 30) & (xx % 11 == 1), 'woad', 3)
+    rail(c, 20, 'plaster', 3); c.rect(0, 20, c.w - 1, 20, C('plaster', 4)); c.rect(0, 23, c.w - 1, 23, C('woad', 1)); plate(c, 912, 'hide', 3); skirting(c, 'plaster', 2)
+
+
+def blue_floor(c, worn):
+    """Pale boards, washed by four hundred waterings a day; each pot that ever stood there has left its ring."""
+    rooms.boards(c, 921, [('hide', 4), ('hide', 4), ('boulder', 4)], (7, 10), (50, 110), worn, .1)
+    yy, xx = grid_of(c)
+    for x, y in ((62, 34), (73, 38), (150, 42), (48, 108), (59, 112), (176, 104), (120, 112), (22, 88), (166, 110)):
+        c.shade((np.abs(np.hypot(xx - x, (yy - y) * 1.5) - 4.6) < .7) & ((xx * 3 + yy) % 7 > 0), -1)
+
+
+LEAVES = ['...bb.bb...', '.bbcabbaab.', 'bccabbcabba', 'bcabbccabaa', '.abacbabba.', '..aabaaab..']
+HEADS = (['.cd.', 'bccb', '.ab.'], ['.cc.', 'cdcb', 'bcba', '.ba.'], ['cd', 'bb'])
+SORTS = (('red', 1), ('red', 1), ('petal', 1), ('red', 1), ('plaster', 1), ('madder', 2))  # the family's red, and what it married
+
+
+def pot(c, x, y, k, blooms=3):
+    """One of them, its pot's foot on row `y` and its middle on column `x`: 7 wide, 15 high, no two holding their heads alike."""
+    ramp, t = SORTS[k % 6]
+    def one(n):
+        clay = {q: C('russet' if k % 4 else 'tan', int(q)) for q in '1234'}
+        n.map(x - 5, y - 11, LEAVES, {'a': C('pine', 1), 'b': C('pine', 2), 'c': C('grass', 2)}, k % 2 > 0)
+        n.map(x - 3, y - 5, ['4333322', '2222211', '.33322.', '.33322.', '.33221.', '..221..'], clay)
+        for i in range(blooms):
+            n.map(x + ((-5, 0, 3), (-4, 2, -1), (-5, -1, 3))[k % 3][i], y - ((13, 15, 12), (14, 13, 10), (11, 14, 13))[k % 3][i], HEADS[(k + i) % 3], {q: C(ramp, t + j) for j, q in enumerate('abcd')})
+    lay(c, one, line=('pine', 0))
+
+
+def window_blue():
+    """All the width of the breakfast table, and the better half of the view is family."""
+    c, box = casement(3, 78, 5, 25, 5, 'plaster', 931, 5, 4)
+    for x in (27, 53):
+        c.rect(x, 6, x, 24, C('plaster', 4)); c.rect(x + 1, 6, x + 1, 24, C('plaster', 2))
+    c.rect(3, 26, 78, 27, C('plaster', 4)); c.rect(3, 28, 78, 28, C('plaster', 2))
+    for k, x in enumerate((10, 21, 40, 60, 71)):
+        pot(c, x, 26, k + 1, 2 + k % 2)
+    return window(c, 5, box)
+
+
+def tree_family():
+    """Everybody, from the first one down: pressed flowers on linen, and a name under each."""
+    c = Cel(34, 34)
+    c.rect(2, 4, 31, 27, C('hide', 2)); c.rect(2, 4, 31, 4, C('hide', 4)); c.rect(2, 27, 31, 27, C('hide', 0)); c.rect(4, 6, 29, 25, C('ivory', 3)); c.rect(4, 6, 29, 6, C('ivory', 1))
+    ink_ = C('pine', 2)
+    c.rect(16, 11, 16, 13, ink_); c.rect(9, 13, 24, 13, ink_)
+    for x in (9, 24):
+        c.rect(x, 13, x, 18, ink_); c.rect(x - 3, 18, x + 3, 18, ink_); c.rect(x - 3, 18, x - 3, 21, ink_); c.rect(x + 3, 18, x + 3, 21, ink_)
+    c.map(15, 8, ['.b.', 'bcb', '.b.'], {'b': C('red', 2), 'c': C('red', 3)})
+    for x, y, ramp in ((8, 15, 'red'), (23, 15, 'petal'), (5, 21, 'red'), (11, 21, 'madder'), (20, 21, 'petal'), (26, 21, 'red')):
+        c.rect(x, y, x + 1, y + 1, C(ramp, 2)); c.dot(x, y, C(ramp, 3)); c.rect(x - 1, y + 3, x + 2, y + 3, C('ivory', 1))
+    return hang(c, 2)
+
+
+def stairs_blue():
+    """Up to the other three hundred. They have one side of it, she has the other."""
+    c, yy, xx, cx, y1 = piece(4, 1, 40)
+    step = np.clip((xx - 2) // 9, 0, 6)
+    top_, low = y1 - 5 - 6 * step, y1 - (xx - 2) * 6 / 9 + 7
+    within = (xx >= 2) & (xx <= 63) & (yy <= y1)
+    under = within & (yy > low)
+    c.fill(under, 'woad', 1); c.fill(under & (xx % 9 == 0), 'woad', 0); c.fill(under & (xx % 9 == 1), 'woad', 2)
+    string = within & (yy >= top_) & (yy <= low)
+    c.fill(string, 'plaster', 3); c.fill(string & (yy > low - 2), 'plaster', 1); c.fill(string & (yy >= top_ + 2) & (yy <= top_ + 3), 'plaster', 2)
+    for k in range(7):
+        x, y = 2 + 9 * k, y1 - 5 - 6 * k
+        c.rect(x, y, min(63, x + 9), y + 1, C('hide', 4)); c.rect(x, y, min(63, x + 9), y, C('hide', 5)); c.rect(x, y + 2, min(63, x + 8), y + 2, C('hide', 1))
+    for k in (4, 3, 2, 1, 0):
+        pot(c, 7 + 9 * k + (k == 0), y1 - 6 - 6 * k, k * 5 + 1, 3 - k % 2)
+    c.c[0] = -1
+    return stand(c, 4, 1)
+
+
+def stove_blue(frame):
+    """White tiles with a blue flower on each, and on the top of it the kettle: they don't care for cold water."""
+    c, yy, xx, cx, y1 = piece(2, 1, 34)
+    c.rect(13, 1, 20, 14, C('plaster', 2)); c.rect(13, 1, 14, 14, C('plaster', 4)); c.rect(20, 1, 20, 14, C('plaster', 1))
+    c.rect(3, 16, 30, y1, C('plaster', 3)); c.rect(3, 16, 4, y1, C('plaster', 4)); c.rect(29, 16, 30, y1, C('plaster', 1)); c.rect(1, 13, 32, 16, C('plaster', 3)); c.rect(1, 13, 32, 13, C('plaster', 5)); c.rect(1, 16, 32, 16, C('plaster', 1))
+    for y in (24, 32, 40):
+        c.rect(3, y, 30, y, C('plaster', 2))
+    for x in (12, 21):
+        c.rect(x, 17, x, y1, C('plaster', 2))
+    for x in (6, 15, 24):
+        for y in (18, 26, 34, 42):
+            c.map(x, y + 1, ['.b.', 'bab', '.b.'], {'a': C('woad', 3), 'b': C('woad', 2)})
+    mouth = (np.abs(xx - 16.5) < 8) & (yy >= 29) & (yy <= y1 - 4) | (np.hypot((xx - 16.5) / 8, (yy - 29) / 6) < 1) & (yy <= 29)
+    c.fill(grow(mouth) & ~mouth, IRON, 2); c.fill(mouth, 'cocoa', 0)
+    hot = mouth & (yy > 30); c.fill(hot, 'ember', 1); c.glow = np.where(hot, C('ember', 1), c.glow)
+    fire(c, 16, y1 - 5, frame, .75)
+    c.rect(1, y1 - 3, 32, y1, C('stone', 3)); c.rect(1, y1 - 3, 32, y1 - 3, C('stone', 5)); c.rect(1, y1, 32, y1, C('stone', 1))
+    lay(c, lambda n: n.map(3, 4, ['..aaa...', '.a...a..', '.accca..', 'bddcccbb', '.dcccb.b', '.ccbba..', '.cbbaa..'], {'a': C('copper', 1), 'b': C('copper', 2), 'c': C('copper', 3), 'd': C('copper', 4)}))
+    return c
+
+
+def rug_blue():
+    """Plaited out of old petticoats, round and round, the blue ones last."""
+    c = Cel(114, 50)
+    yy, xx = grid_of(c)
+    r = np.hypot((xx - 56.5) / 55, (yy - 24.5) / 23)
+    ring = np.clip((r * 11).astype(int), 0, 11)
+    on = r < 1
+    for k, (ramp, t) in enumerate((('plaster', 3), ('woad', 3), ('woad', 2), ('plaster', 2), ('woad', 3), ('woad', 3), ('wine', 3), ('plaster', 3), ('woad', 2), ('woad', 2), ('woad', 1))):
+        c.fill(on & (ring == k), ramp, t)
+    turn = ((np.arctan2(yy - 24.5, xx - 56.5) * 40).astype(int) + ring * 3) % 6 == 0
+    c.shade(on & turn, -1)
+    return stand(c, 7, 3, flat=True)
+
+
+def table_tea(frame):
+    """Breakfast for two: one cup to drink from, one jug with a narrow spout."""
+    c, yy, xx, cx, y1 = piece(2, 1, 10)
+    c.rect(cx - 2, 16, cx + 1, y1 - 3, C('plaster', 2)); c.rect(cx - 2, 16, cx - 2, y1 - 3, C('plaster', 4)); c.rect(cx - 8, y1 - 2, cx + 7, y1, C('plaster', 2)); c.rect(cx - 8, y1 - 2, cx + 7, y1 - 2, C('plaster', 4)); c.rect(cx - 8, y1, cx + 7, y1, C('plaster', 0))
+    cloth = ellipse(c.h, c.w, cx - .5, 10, 15.4, 7)
+    fall = np.zeros_like(cloth)
+    for d in range(1, 7):
+        fall |= move(cloth, 0, d) & ((xx // 4 % 2 == 0) | (d < 6))
+    c.fill(fall, 'ivory', 2); c.fill(fall & (xx % 8 > 5), 'ivory', 1); c.fill(cloth, 'ivory', 4); c.fill(cloth & ~move(cloth, 0, -1) | fall & move(cloth, 0, 5) & ~move(cloth, 0, 4), 'woad', 3)
+    lay(c, lambda n: n.map(4, 9, ['.aaaa..', 'aooooab', '.bbbb.b', '..bbc..'], {'a': C('plaster', 5), 'b': C('woad', 3), 'c': C('woad', 2), 'o': C('hair', 2)}), line=('ivory', 1))
+    lay(c, lambda n: n.map(21, 5, ['..aa...', '.a..ab.', '.ccc..b', 'dcccbb.', '.cccb..', '.ccbb..'], {'a': C('copper', 1), 'b': C('copper', 2), 'c': C('copper', 3), 'd': C('copper', 4)}), line=('ivory', 1))
+    c.map(11, 12, ['.4433.', '433322', '.2222.'], {q: C('tan', int(q)) for q in '234'})
+    return c, candle(c, 16, 9, 5, frame)
+
+
+def chair_mother():
+    """The first one. It is older than the stair, and has the cushion."""
+    c, yy, xx, cx, y1 = piece(1, 1, 26, 3)
+    for x in (5, 17):
+        leg(c, x, y1 - 11, y1, 2, 'hide', 3)
+    c.rect(4, y1 - 14, 19, y1 - 10, C('hide', 3)); c.rect(4, y1 - 14, 19, y1 - 14, C('hide', 5)); c.rect(4, y1 - 10, 19, y1 - 10, C('hide', 1))
+    c.rect(5, y1 - 17, 18, y1 - 14, C('wine', 3)); c.rect(5, y1 - 17, 18, y1 - 17, C('wine', 4)); c.rect(5, y1 - 14, 18, y1 - 14, C('wine', 1))
+    def plant(n):
+        n.rect(7, y1 - 25, 16, y1 - 23, C('russet', 3)); n.rect(7, y1 - 25, 16, y1 - 25, C('russet', 4)); n.rect(8, y1 - 22, 15, y1 - 17, C('russet', 2)); n.rect(8, y1 - 22, 9, y1 - 18, C('russet', 3)); n.rect(14, y1 - 22, 15, y1 - 17, C('russet', 1)); n.line(12, y1 - 22, 13, y1 - 18, C('russet', 0))
+        for x, y, k in ((1, 8, 0), (10, 7, 1), (5, 4, 0), (4, 10, 1), (9, 11, 0), (2, 12, 0)):
+            n.map(x, y, LEAVES, {'a': C('pine', 1), 'b': C('pine', 2), 'c': C('grass', 2)}, k > 0)
+        for i, (x, y) in enumerate(((2, 6), (8, 1), (14, 4), (18, 8), (6, 9), (12, 10), (1, 12))):
+            n.map(x, y, HEADS[1 if i % 3 else 0], {q: C('red', j + 1) for j, q in enumerate('abcd')})
+    lay(c, plant, line=('pine', 0))
+    return stand(c, 1, 1)
+
+
+def stand_pots():
+    """The cousins, by height, turned a quarter every morning so that nobody feels passed over."""
+    c, yy, xx, cx, y1 = piece(3, 1, 36)
+    for x in (2, 46):
+        c.rect(x, 20, x + 1, y1, C('plaster', 3)); c.rect(x, 20, x, y1, C('plaster', 5))
+    for row, (y, x0, x1, xs) in enumerate(((18, 11, 38, (18, 31)), (33, 4, 45, (11, 24, 37)), (48, 2, 47, (9, 24, 40)))):
+        c.rect(x0, y - 1, x1, y + 1, C('plaster', 3)); c.rect(x0, y - 1, x1, y - 1, C('plaster', 5)); c.rect(x0, y + 1, x1, y + 1, C('plaster', 1))
+        for i, x in enumerate(xs):
+            pot(c, x, y - 1, row * 4 + i * 3 + 2, 3 - (i == 1))
+    return stand(c, 3, 1)
+
+
+def bed_blue():
+    """Hers: white iron and a patchwork, with the two that don't sleep well at its foot."""
+    c, y1, x1 = bed_frame(8, 0, 'plaster')
+    pillow(c, 4, 10, x1 - 2, 15)
+    c.rect(3, 16, x1 - 1, 18, C('plaster', 4)); c.rect(3, 18, x1 - 1, 18, C('ivory', 1))
+    blanket(c, 3, 19, x1 - 1, y1 - 6, 'woad', 2, 12, 3)
+    for j in range(3):
+        for i in range(4):
+            if (i + j) % 2 == 0:
+                c.rect(4 + i * 3, 21 + j * 4, 6 + i * 3, 24 + j * 4, C(('petal', 'woad', 'plaster')[(i + j * 2) % 3], (2, 3, 3)[(i + j * 2) % 3]))
+    footboard(c, y1, x1, 'plaster')
+    return stand(c, 1, 2)
+
+
+def nursery():
+    """Cuttings, in every egg cup of the house, each with a flag and a birthday."""
+    c, yy, xx, cx, y1 = piece(3, 1, 4)
+    for x in (4, 42):
+        leg(c, x, 12, y1, 3, 'hide', 3)
+    top(c, 2, 6, 47, 12, 951, 3, 'hide', 4)
+    for k, x in enumerate((5, 12, 20, 27, 35, 42)):
+        y = 10 + k % 2
+        def cup(n):
+            n.map(x - 1, y - 2, ['4443', '3332', '.32.'], {q: C(('plaster', 'woad')[k % 3 == 1], int(q)) for q in '234'})
+            n.rect(x, y - 6 + k % 2, x, y - 3, C('pine', 3)); n.map(x - 1, y - 7 + k % 2, ['cb.', '.bb'], {'b': C('pine', 3), 'c': C('grass', 3)}, k % 2 > 0)
+        lay(c, cup, line=('hide', 1))
+        c.rect(x + 3, y - 4, x + 3, y, C('hide', 2)); c.rect(x + 3, y - 5, x + 4, y - 4, C(('red', 'petal', 'ivory')[k % 3], 3))
+    return stand(c, 3, 1)
+
+
+def patient():
+    """Under glass, on the best stool, in a scarf."""
+    c, yy, xx, cx, y1 = piece(1, 1, 18)
+    for x in (3, 13):
+        leg(c, x, y1 - 9, y1, 2, 'hide', 2)
+    c.rect(2, y1 - 12, 15, y1 - 9, C('hide', 3)); c.rect(2, y1 - 12, 15, y1 - 12, C('hide', 5)); c.rect(2, y1 - 9, 15, y1 - 9, C('hide', 1))
+    y = y1 - 12
+    bell = (np.abs(xx - 8.5) < 6.6) & (yy >= y - 10) & (yy <= y) | (np.hypot((xx - 8.5) / 6.6, (yy - y + 10) / 7) < 1) & (yy <= y - 10)
+    c.fill(bell, 'mist', 1); c.fill(bell & (xx > 11), 'mist', 0)
+    lay(c, lambda n: (n.map(6, y - 5, ['43332', '.322.', '.322.', '.321.', '.221.'], {q: C('russet', int(q)) for q in '1234'}), n.rect(5, y - 6, 11, y - 5, C('madder', 3)), n.rect(10, y - 4, 11, y - 1, C('madder', 2)),
+                      n.line(8, y - 7, 8, y - 11, C('pine', 3)), n.map(5, y - 11, ['.bb..', 'b..bb', 'b...b'], {'b': C('moss', 3)}), n.map(8, y - 13, ['.b', 'bc'], {'b': C('petal', 2), 'c': C('petal', 3)})), line=('pine', 0))
+    c.fill(bell & ~grow(grow(~bell)) & (xx == 4) & (yy < y - 3), 'mist', 5); c.fill(bell & (yy == y), 'mist', 3); c.rect(8, y - 18, 9, y - 17, C('mist', 4))
+    return stand(c, 1, 1)
+
+
+def pots_row():
+    """Those who came in for the frost, one year, and were asked to stay."""
+    c, yy, xx, cx, y1 = piece(4, 1, 8)
+    for k, x in enumerate((7, 20, 32, 45, 58)):
+        pot(c, x, y1, k * 5 + 2, 3 - k % 2)
+    return stand(c, 4, 1)
+
+
+def chair_pots():
+    """A chair for visitors. It has visitors."""
+    c, yy, xx, cx, y1 = piece(1, 1, 17)
+    for x in (3, 13):
+        c.rect(x, 3, x + 1, y1, C('hide', 3)); c.rect(x, 3, x, y1, C('hide', 4))
+    for y in (4, 9):
+        c.rect(3, y, 14, y + 1, C('hide', 3)); c.rect(3, y, 14, y, C('hide', 5))
+    c.rect(2, y1 - 11, 15, y1 - 8, C('hide', 3)); c.rect(2, y1 - 11, 15, y1 - 11, C('hide', 5)); c.rect(2, y1 - 8, 15, y1 - 8, C('hide', 1))
+    pot(c, 8, y1 - 10, 2)
+    return stand(c, 1, 1)
+
+
+def can_water():
+    """Emptied forty times before noon, and a drop of each on the floor."""
+    c, yy, xx, cx, y1 = piece(1, 1, 0)
+    c.map(1, 3, ['...aaaa.......', '..a....a......', '..a....a....d.', '.cccccca...db.', '.dcccbba..db..', '.dccccbbadb...', '.dccccbbbb....', '.dccccbba.....', '.dccccbba.....', '..ccbbba......'], {'a': C('copper', 1), 'b': C('copper', 2), 'c': C('copper', 3), 'd': C('copper', 4)})
+    return stand(c, 1, 1)
+
+
+def blue():
+    stoves, tea = [stove_blue(i) for i in range(6)], [table_tea(i) for i in range(4)]
+    return {'stove_blue': stand(stoves, 2, 1, flame=[16, 36], steam=[4, 6], burns='hearth'), 'table_tea': stand([c for c, _ in tea], 2, 1, flame=tea[0][1], fps=6),
+            'bed_blue': bed_blue(), 'covers_blue': bedclothes(bed_blue, 5, 16, 19, 34, ('plaster', 4)),
+            **{f.__name__: f() for f in (window_blue, tree_family, stairs_blue, rug_blue, chair_mother, stand_pots, nursery, patient, pots_row, chair_pots, can_water)}}
+
+
 LOOKS = {'bakery': (bakery_wall, clay_floor, 'oak'), 'luthier': (luthier_wall, luthier_floor, 'timber'),
-         'red': (stair_wall, stair_floor, 'cocoa')}
+         'red': (stair_wall, stair_floor, 'cocoa'), 'blue': (blue_wall, blue_floor, 'hide')}
 SHELLS = {  # look, the room's cells, its fires (px from the inner wall's left end), the cells feet go to, the door's column
     'bakery': ('bakery', 20, 12, [152], [(9, 6), (4, 6), (14, 5)]),
     'luthier': ('luthier', 22, 12, [268], [(12, 7), (15, 4), (5, 7)]),
     'red': ('red', 20, 13, [208], [(7, 4), (14, 4), (12, 8)]),
+    'blue': ('blue', 17, 12, [16], [(8, 7), (4, 4), (11, 4), (11, 8)]),
 }
 
 
 def everything():
     rooms.LOOKS.update(LOOKS)
     rooms.SHELLS.update(SHELLS)
-    return {**{name: rooms.shell(name) for name in SHELLS}, **bakery(), **luthier(), **red()}
+    return {**{name: rooms.shell(name) for name in SHELLS}, **bakery(), **luthier(), **red(), **blue()}
 
 
 if __name__ == '__main__':
