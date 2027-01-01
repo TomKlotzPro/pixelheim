@@ -68,7 +68,10 @@ func _play() -> void:
 	_who.look_to(-Vector2i(world.player.facing))
 	world.player.drawing.hold_out()
 	Sound.play("pickup", false, 0.9)
-	await get_tree().create_timer(HOLDS_S, false).timeout
+	# The screen's own: the world is held, and its timers with it.
+	var held := create_tween()
+	held.tween_interval(HOLDS_S)
+	await held.finished
 	var box := DialogueBox.new()
 	box.npc = {"id": "tale", "name": one["name"], "sprite": one["sprite"], "lines": one["lines"]}
 	if one.has("dog"):
