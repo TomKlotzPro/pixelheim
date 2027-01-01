@@ -73,7 +73,14 @@ static func ready(each: Dictionary, state: GameStateScript) -> bool:
 	var before := String(each.get("after", ""))
 	if before != "" and (not state.post.loads.get("gone", {}).has(before) or out(state.post).has(before)):
 		return false
-	return [each["from"], each["to"]].all(func(who: String) -> bool: return Post.reachable(who, state.progression, state.settlement, state.world.discovered))
+	return [each["from"], each["to"]].all(func(who: String) -> bool: return Post.reachable(who, state.progression, state.settlement, state.world.discovered)) \
+		and (each["far"] == "near" or not _has_moved_in(each["to"], state))
+
+
+## Whether `who` lives in the village by now, far from where a load's words send it:
+## Morvax come home, or Fenwick its captain.
+static func _has_moved_in(who: String, state: GameStateScript) -> bool:
+	return Catalog.place_name(String(Post.spot(who, state.progression, state.settlement)["mapId"])) == Catalog.place_name("town")
 
 
 ## The day's three: drawn at the morning's first look and kept (`today`, each with its
