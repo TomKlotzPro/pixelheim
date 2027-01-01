@@ -1008,6 +1008,14 @@ func theme_seconds() -> float:
 	return _music.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 
 
+## How far into track `name` the ear is (seconds), -1 while anything else plays:
+## what is danced to keeps its clock by it (DanceScreen).
+func track_seconds(name: String) -> float:
+	if track != name or _heard != name or not _music.playing:
+		return -1.0
+	return _music.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
+
+
 func _theme_over(player: AudioStreamPlayer) -> void:
 	if player != _music or not track.begins_with("theme:"):
 		return
