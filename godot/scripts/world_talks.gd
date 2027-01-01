@@ -65,8 +65,7 @@ func meet(beside: Dictionary) -> void:
 		# A keeper whose counter is a page of its own (Hortense's animals).
 		world.screens.open_screen(npc["opens"])
 	elif id == "settler_mirelle" and GameState.holdings.is_settled("settler_mirelle") and not quest_word:
-		world.add_child(preload("res://scripts/bank_screen.gd").new())
-		world.hud.hint("bank")
+		interaction.things.open_bank()
 	else:
 		var towards := -(beside["side"] as Vector2i)
 		if changes_hands(id):

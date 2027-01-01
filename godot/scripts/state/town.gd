@@ -487,8 +487,11 @@ static func project_center(project_id: String) -> Vector2i:
 
 
 ## The cells a project changes as it's built (PIX-264): its ruins, its plot
-## and each cell it sets. The tour shows the old town there giving way to it.
+## and each cell it sets; of a business, the house its wing makes. The tour
+## shows the old town there giving way to it.
 static func footprint(project_id: String) -> Array[Rect2i]:
+	if deeds().has(project_id):
+		return [rect_of(deeds()[project_id]["house"]).merge(wing(project_id))]
 	var entry := built(project_id)
 	var out: Array[Rect2i] = []
 	if entry.has("house"):
@@ -542,7 +545,22 @@ static func town_patches(done: Array) -> Dictionary:
 	for entry: Dictionary in works():
 		if entry.has("house") and entry["id"] in done:
 			out.merge(house_tiles(entry["house"]), true)
+	for map_id: String in deeds():
+		if map_id in done:
+			var ground := wing(map_id)
+			for y in range(ground.position.y, ground.end.y):
+				for x in range(ground.position.x, ground.end.x):
+					# The street's lamp steps aside for it.
+					if out.get(Vector2i(x, y)) == "lamp":
+						out[Vector2i(ground.end.x, y)] = "lamp"
+					out[Vector2i(x, y)] = deeds()[map_id]["wing"]["roof"]
 	return out
+
+
+## The ground the wing of the business in the room `map_id` takes, once it is
+## paid for (`raised`): against its east wall, as deep as the house.
+static func wing(map_id: String) -> Rect2i:
+	return rect_of(deeds()[map_id]["wing"]["rect"])
 
 
 ## The houses each finished age raises (PIX-382 step 3: the Village looked

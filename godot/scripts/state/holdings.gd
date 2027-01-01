@@ -197,6 +197,16 @@ func grown(map_id: String) -> bool:
 	return map_id in Town.grown(owner.settlement)
 
 
+## The wings the hero hasn't seen go up yet: just paid for, or in a game saved
+## when one was only more rent. `seen`: they are about to.
+func unseen_wings(seen := false) -> Array:
+	var out := Town.grown(owner.settlement).filter(func(map_id: String) -> bool: return "wing:" + map_id not in owner.progression.story_seen)
+	if seen:
+		for map_id: String in out:
+			owner.mark_seen("wing:" + map_id)
+	return out
+
+
 func steps_now() -> int:
 	return int(owner.world.steps)
 

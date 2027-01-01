@@ -393,11 +393,12 @@ func after_board() -> void:
 	# the world has left already, and there is no town to draw.
 	if not world.is_inside_tree():
 		return
+	note_wings()
 	if GameState.reveals.is_empty() or world.map.id != "town":
 		return
 	# The tour opens over the town as it was, and changes it stop by stop.
 	var first := GameState.reveals[0].get_slice(":", 0)
-	if first in ["project", "house"] and world.crossing.walks_on():
+	if first in ["project", "house", "wing"] and world.crossing.walks_on():
 		world.arrival.begin_grown()
 		play_reveals(true)
 	elif await world.arrival.draw_grown():
@@ -448,6 +449,7 @@ func play_reveals(redraws := false) -> void:
 	if world.map.id != "town" or not world.is_inside_tree():
 		return
 	if not world.harness:
+		note_wings()
 		note_standing()
 		note_crowning()
 		note_country()
@@ -486,6 +488,15 @@ func play_reveals(redraws := false) -> void:
 					stop["at"].y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
 					stop["grown_from"] = HouseArt.OWN[int(String(deeds.front()).get_slice(":", 1)) - 1]
 				stops.append(stop)
+			"wing":
+				var ground := Town.footprint(key)[0]
+				var shop: Dictionary = world.view.homes.filter(func(home: Dictionary) -> bool: return ground.encloses(home["rect"]))[0]
+				stops.append({
+					"at": Vector2(ground.get_center() * MapView.TILE) + BUILDING_FRAMING,
+					"line": Text.t("%s: one wing bigger.") % Town.deeds()[key]["name"],
+					"detail": "%s\n%s" % [Town.deeds()[key]["wing"]["said"], Text.t("It brings in %d gold a day now.") % Town.daily_rent(key, true, GameState.town_tier())],
+					"project": key, "grown_from": String(shop["piece"]).trim_suffix(HouseArt.GROWN), "raises": ground,
+				})
 			"age":
 				var newcomers := Npcs.newcomers(int(key))
 				stops.append({
@@ -554,6 +565,12 @@ func play_reveals(redraws := false) -> void:
 	tour.redraws = redraws
 	tour.on_done = done
 	world.add_child(tour)
+
+
+## A business's wing goes up as its owner first stands in the village to see it.
+func note_wings() -> void:
+	if world.map.id == "town" and GameState.progression.bells == Bells.NONE:
+		GameState.reveals.append_array(GameState.holdings.unseen_wings(true).map(func(map_id: String) -> String: return "wing:" + map_id))
 
 
 ## The village has a new name for the courier (Standing): told last on the

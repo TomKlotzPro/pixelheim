@@ -359,9 +359,32 @@
   ],
   "projectBoard": {"x": 35, "y": 21},
   "properties": {
-    "town_shop": {"name": "Odo's Emporium", "cost": 2500},
-    "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
-    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500}
+    "town_shop": {
+      "name": "Odo's Emporium",
+      "cost": 2500,
+      "house": [26, 5, 34, 10],
+      "wing": {
+        "rect": [35, 5, 37, 10],
+        "roof": "roof",
+        "said": "Odo: \"Twelve hats, I wrote. They read a hundred and twelve. What was I to do, send them BACK?\""
+      }
+    },
+    "town_smith": {
+      "name": "Hilda's Smithy",
+      "cost": 4000,
+      "house": [51, 13, 60, 18],
+      "wing": {"rect": [61, 13, 63, 18], "roof": "roof_slate", "said": "Hilda: \"Two fires. When one sulks, I talk to the other.\""}
+    },
+    "town_alchemist": {
+      "name": "Vex's Workshop",
+      "cost": 3500,
+      "house": [19, 14, 27, 19],
+      "wing": {
+        "rect": [28, 14, 29, 19],
+        "roof": "roof_thatch",
+        "said": "Vex: \"They only want to see the street, child. Don't put your nose to the glass. They put theirs.\""
+      }
+    }
   },
   "houseDeedCost": 1500,
   "houseTiers": [
