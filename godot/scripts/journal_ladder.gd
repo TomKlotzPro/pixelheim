@@ -1,0 +1,162 @@
+class_name JournalLadder
+extends RefCounted
+## areas: quest town story
+## The journal's Ladder: what Pixelheim calls the hero, one name above the other
+## (Standing.names), in ink as far as they have climbed and in pencil from there up.
+## On each rung hang its thing and, in little pictures, what it lets them do. Beside
+## it, the chosen one's page: what it asks, said plainly, and what it gives; and under
+## that the thanks that carry them up, with the last few who said it. Once they wear
+## the crown, what came of it is over the page (JournalReign).
+
+var journal: JournalScreen
+
+
+func _init(of: JournalScreen) -> void:
+	journal = of
+
+
+func fill() -> void:
+	var now := Standing.rank(GameState.progression, GameState.settlement)
+	for name in Standing.names(GameState):
+		journal.pages.append({"name": name.left(1).to_upper() + name.substr(1)})
+	journal.selected = mini(now + 1, journal.pages.size() - 1)
+	journal.count_line(Text.t("What Pixelheim calls you"), journal.art.marks["postmarks"]["count"])
+	_climbed(now)
+	for step in journal.pages.size():
+		_rung(step, step <= now)
+	_thanks()
+	if journal.has("reign"):
+		journal.over_page(Text.t("your reign, over the page"), 1, journal.switch_to.bind("reign"))
+	show_chosen()
+
+
+## Where the rung of a name lies across the page.
+func _rung_at(step: int) -> float:
+	var mark := journal.ruled("ladder")
+	return mark["rung"][1] - step * mark["row"]
+
+
+## The ladder: in pencil, then in ink up to the hero's rung, and the courier on it.
+func _climbed(now: int) -> void:
+	journal.art.lay(journal.content, "journal/ladder_pencil")
+	var inked := Control.new()
+	inked.clip_contents = true
+	inked.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inked.position.y = (_rung_at(now) - 4.0) * Book.PX
+	inked.size = Touch.DESIGN
+	journal.content.add_child(inked)
+	journal.art.lay(inked, "journal/ladder").position.y -= inked.position.y
+	journal.content.add_child(Book.stamp("courier", [journal.art.marks["ladder"]["rung"][0], _rung_at(now) - 1.0]))
+
+
+func _rung(step: int, reached: bool) -> void:
+	var mark := journal.ruled("ladder")
+	var y := _rung_at(step)
+	var drawn := "" if reached else "_pencil"
+	var ink := UiStyle.INK if reached else UiStyle.FADED
+	journal.art.stamp(journal.listed, "journal/hung" + drawn, [mark["hung"][0], y + mark["hung"][1]], step)
+	var x: float = mark["name"][0]
+	var room := (JournalScreen.LEFT_ENDS - x) * Book.PX
+	var called: String = journal.pages[step]["name"]
+	BookSheet.say(journal.listed, called, Vector2(x, y + mark["name"][1]), Book.fitting(called, room, journal.sizes([20, 19, 18, 17, 16]), true), ink, true)
+	var lets := _lets(step)
+	var words: Array = lets.map(func(power: Dictionary) -> String: return power["word"])
+	# A picture, its word and a gap after it, each.
+	var rooms := func(px: int) -> float: return words.reduce(func(sum: float, word: String) -> float: return sum + Book.wide(word, px) + 21.0 * Book.PX, 0.0)
+	var fits := journal.sizes([16]) + [20, 19, 18, 17, 16]
+	var px: int = fits[maxi(0, fits.find_custom(func(size: int) -> bool: return rooms.call(size) <= room + 5.0 * Book.PX))]
+	if step == 0:
+		_passing_through(x, y + mark["may"] - 1.0)
+	for power: Dictionary in lets:
+		journal.art.stamp(journal.listed, "journal/may" + drawn, [x + 6.0, y + mark["may"]], Standing.powers().find(power))
+		BookSheet.say(journal.listed, power["word"], Vector2(x + 15.0, y + mark["may"]), px, ink)
+		x += 21.0 + Book.wide(power["word"], px) / Book.PX
+	var press := journal.press_on(journal.listed, [mark["hung"][0] - 10.0, y - 17.0, JournalScreen.LEFT_ENDS - mark["hung"][0] + 10.0, mark["row"]], journal.choose.bind(step))
+	press.mouse_entered.connect(func() -> void:
+		if not Touch.enabled() and journal.selected != step:
+			journal.choose(step))
+
+
+## What the ledger said of the courier, and, from the first name on, the mayor's pen
+## through it. Twice, so it holds.
+func _passing_through(x: float, y: float) -> void:
+	var said := Text.t("passing through, says the ledger")
+	var px: int = Book.fitting(said, (JournalScreen.LEFT_ENDS - x) * Book.PX, journal.sizes([16]) + [20, 18, 17, 16])
+	BookSheet.say(journal.listed, said, Vector2(x, y), px, UiStyle.FADED)
+	for line in 2 if Standing.told(GameState.progression.story_seen) > 0 else 0:
+		var pen := ColorRect.new()
+		pen.color = UiStyle.LAMP
+		pen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pen.position = Vector2(x - 1.0 + 2.0 * line, roundf(y) - 1.0 + 2.0 * line) * Book.PX
+		pen.size = Vector2(Book.wide(said, px) / Book.PX, 1.0).round() * Book.PX
+		journal.listed.add_child(pen)
+
+
+## What the name at `step` lets them do.
+static func _lets(step: int) -> Array:
+	return Standing.powers().filter(func(power: Dictionary) -> bool: return int(power["rank"]) == step)
+
+
+## The light and the pen's ring on the chosen name, and its page.
+func show_chosen() -> void:
+	for layer: Control in [journal.lit, journal.about]:
+		Layout.clear(layer)
+	var step := journal.selected
+	var now := Standing.rank(GameState.progression, GameState.settlement)
+	var mark := journal.ruled("ladder")
+	var called: String = journal.pages[step]["name"]
+	var x: float = mark["name"][0]
+	journal.art.stretch(journal.lit, "journal/person_lit", Vector2(mark["hung"][0] - 11.0, _rung_at(step) - 18.0), 155.0, mark["row"])
+	var wide := Book.wide(called, journal.sizes([20])[0], true) / Book.PX
+	journal.art.stretch(journal.lit, "shared/pen_ring", Vector2(x - 6.0, _rung_at(step) + mark["name"][1]), clampf(wide + 15.0, 56.0, JournalScreen.LEFT_ENDS - x + 8.0))
+	var from: float = mark["card"][0]
+	var room := JournalScreen.RIGHT_ENDS - from
+	var y: float = mark["card"][1]
+	journal.heading(journal.about, Text.t("Today") if step == now else Text.t("The next rung") if step == now + 1 else Text.t("One day") if step > now else Text.t("Before that"), Vector2(from, y))
+	y = BookSheet.write(journal.about, called, [from, y + mark["line"] * 0.6, room, 0], journal.sizes([24, 22, 20]), UiStyle.INK, true) + 2.0
+	for ask in Standing.asks(step, GameState) if step > now else ([] as Array[Dictionary]):
+		_ask(ask, from, y + mark["line"] / 2.0)
+		y += mark["line"]
+	if step <= now and Standing.kept(step, GameState) != "":
+		y = BookSheet.write(journal.about, Standing.kept(step, GameState), [from, y, room, 0], journal.sizes([18, 17, 16]), UiStyle.FADED, false, "left", 2)
+	y += 3.0
+	var sizes := journal.sizes([18, 17, 16])
+	for power: Dictionary in _lets(step):
+		journal.art.stamp(journal.about, "journal/may", [from + 6.0, y + 6.0], Standing.powers().find(power))
+		# Beside the middle of its picture where it is a single line.
+		var single := BookSheet.wrapped(power["gives"], (room - 17.0) * Book.PX, sizes[0]).size() == 1
+		y = maxf(y + 13.0, BookSheet.write(journal.about, power["gives"], [from + 17.0, y + 6.5 - BookSheet.leading(sizes[0]) / 2.0 if single else y - 0.5, room - 17.0, 0], sizes, UiStyle.INK, false, "left", 2)) + 3.0
+
+
+## One thing the name asks: what, and at the line's end what is missing, or the pen's tick.
+func _ask(ask: Dictionary, x: float, y: float) -> void:
+	var px: int = journal.sizes([18])[0]
+	if ask["left"] == "":
+		journal.art.stamp(journal.about, "shared/tick", [JournalScreen.RIGHT_ENDS - 10.0, y])
+	else:
+		BookSheet.say(journal.about, ask["left"], Vector2(JournalScreen.RIGHT_ENDS, y), px, UiStyle.LAMP, true, "right")
+	BookSheet.say(journal.about, ask["what"], Vector2(x, y), px, UiStyle.FADED if ask["left"] == "" else UiStyle.INK)
+
+
+## How many thanks, and the last few: whose, and what for, the newest in ink beside
+## their face.
+func _thanks() -> void:
+	var mark := journal.ruled("ladder")
+	var at: Array = mark["thanks"]
+	var count := Thanks.count(GameState.progression, GameState.settlement)
+	journal.art.stamp(journal.listed, "journal/thanks", [at[0], at[1]], clampi(count, 1, 3) - 1)
+	journal.heading(journal.listed, Text.t("%d thanks") % count if count > 0 else Text.t("No thanks yet"), Vector2(at[0] + 26.0, at[1]))
+	var notes := Thanks.last(GameState).slice(0, int(mark["notes"]))
+	var facing := notes.find_custom(func(told: Dictionary) -> bool: return told["who"] != "")
+	var x: float = at[0]
+	if facing >= 0:
+		journal.face_on(journal.listed, notes[facing]["who"], [x, at[1] + mark["line"] * 0.5 + 3.0])
+		x += 41.0
+	for told in notes:
+		at = [x, at[1] + mark["line"] * (0.0 if told != notes[0] else 0.35) + mark["line"] * 0.85]
+		var ink := UiStyle.INK if told == notes[0] else UiStyle.FADED
+		var sizes := journal.sizes([18, 17, 16]) + [20, 18, 17, 16]
+		var who := String(Npcs.by_id(told["who"], GameState.settlement.settlers).get("name", "")) if told["who"] != "" else Text.t("Everybody")
+		var px: int = sizes[maxi(0, sizes.find_custom(func(size: int) -> bool: return Book.wide(who, size, true) + Book.wide(told["what"], size) + 24.0 <= (JournalScreen.RIGHT_ENDS - x) * Book.PX))]
+		BookSheet.say(journal.listed, who, Vector2(at[0], at[1]), px, ink, true)
+		BookSheet.say(journal.listed, told["what"], Vector2(JournalScreen.RIGHT_ENDS, at[1]), px, ink, false, "right")

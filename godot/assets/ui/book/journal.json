@@ -50,7 +50,9 @@
   "journal/first_lamp_pencil.png": [82, 185],
   "journal/vault_door.png": [163, 74],
   "journal/card.png": [219, 140],
-  "journal/card_large.png": [219, 120]
+  "journal/card_large.png": [219, 120],
+  "journal/ladder.png": [16, 26],
+  "journal/ladder_pencil.png": [16, 26]
  },
  "stamps": {
   "shared/ribbon_tab.png": [1, 1],
@@ -114,7 +116,11 @@
   "journal/over_leaf.png": [3, 3],
   "journal/back_leaf.png": [0, 3],
   "journal/thanks.png": [-1, 7],
-  "journal/coin.png": [-1, 3]
+  "journal/coin.png": [-1, 3],
+  "journal/hung.png": [9, 8],
+  "journal/hung_pencil.png": [9, 8],
+  "journal/may.png": [6, 6],
+  "journal/may_pencil.png": [6, 6]
  },
  "strips": {
   "journal/zzz.png": [11, 12, 3],
@@ -122,7 +128,11 @@
   "journal/tally_ink.png": [4, 8, 5],
   "journal/tally_pencil.png": [3, 8, 5],
   "journal/post_box.png": [44, 54, 2],
-  "journal/thanks.png": [21, 12, 3]
+  "journal/thanks.png": [21, 12, 3],
+  "journal/hung.png": [18, 16, 7],
+  "journal/hung_pencil.png": [18, 16, 7],
+  "journal/may.png": [13, 13, 12],
+  "journal/may_pencil.png": [13, 13, 12]
  },
  "slices": {
   "shared/ribbon_tab.png": [10, 0, 12, 0],
@@ -481,6 +491,22 @@
     "name": [44, 8],
     "says": [44, 17],
     "ring": [37, 8]
+   }
+  },
+  "ladder": {
+   "rung": [35, 200],
+   "row": 26,
+   "hung": [63, -5],
+   "name": [80, -12],
+   "may": 2,
+   "card": [222, 31],
+   "line": 10,
+   "thanks": [222, 144],
+   "notes": 5,
+   "large": {
+    "line": 12,
+    "thanks": [222, 152],
+    "notes": 3
    }
   },
   "reign": {

@@ -944,6 +944,268 @@ def thank(img, n):
 
 
 
+# --- the ladder --------------------------------------------------------------------
+
+# What goes with each name on its rung, the lowest first: the satchel they came with, what the mayor hands over (tools/hand/named.py), a crown, a flag.
+HUNG = ["""
+....TTTTT....
+...T.....T...
+..T.......T..
+.tTTTTTTTTTt.
+tTTTTTTTTTTTt
+tTTTTTTTTTTtu
+tTtttttttttTu
+ttuTTyyyTTutu
+ttTuuyyyuuttu
+ttttttytttttu
+tttttttttttuu
+tttttttttttuu
+.uuuuuuuuuuu.
+""", """
+WWWWWWWWWw.
+WWWWWWWWWww
+WWkkWkkkWPw
+WWWWWWWWWPw
+WRRRRRRRRRw
+WWkkkkWkWPw
+WRRRRRRRRRw
+WWWWWWWWWPw
+WWkWkkWkkPw
+WWkkkkWkWPw
+WWWWWWWWPPw
+wwwwwwwwwww
+""", """
+...YYy...
+..Yy.yy..
+..Y...z..
+..Yy..z..
+.R.yyzz..
+RR..yz...
+R...yz...
+Rq..yz...
+RR..yz...
+.q..yzzz.
+....yz...
+....yzzz.
+....zz.z.
+""", """
+...RRRRR...
+..R.....R..
+..R.....R..
+...R...R...
+....R.q....
+.....Y.....
+..YYYyyyzzz
+.YyyyyyyyzT
+.YyKKz.zzzz
+.YyKz......
+.yyzzz.....
+..zzz......
+""", """
+..WWWWWWWWWWWw..
+..WWkWWWWWkWWw..
+..WkkkWkWkkkWw..
+..WkkkkkkkkkWw..
+qRRRRRRRRRRRRyy.
+RrRRRRttuRRRRyyq
+RrRRRRttuRRRRRRq
+RrRRRyYyzRRRRRRq
+RrRRRyyzzRRRRRRq
+RrRRRRttuRRRRRRq
+RrRRRRttuRRRRyyq
+RrRRRRttuRRRRyzq
+RWPPPPPPPPPPPPw.
+.wwwwwwwwwwwwwq.
+""", """
+......Y......
+.Y...YRy...y.
+.yY...y...yy.
+.yyY.Yyy.yyz.
+.yyyYyyyyyyz.
+.yyyyyyyyyyz.
+.YYYYYYYYYyy.
+.yRRyyBByyRq.
+.yyyyyyyyyyz.
+..zzzzzzzzz..
+""", """
+yy............
+TTRRR.....RRR.
+TtRrrRRRRRRRRq
+TtRrRRRRRRRRRq
+TtRrRyRyRyRRRq
+TtRRRyyyyyRRqq
+TtRRRyyyyyRRq.
+TtRRRRRRRRRqq.
+TtRqqqRRRqqq..
+Tt...qqqq.....
+Tt............
+Tt............
+Tt............
+Tt............
+"""]
+# What each name lets them do, in the order of town.json's `powers`.
+MAY = {"house": """
+......RR.tt
+....RRrrRtt
+..RRrrrrrRR
+RRrrrrrrrrR
+RRRRRRRRRRR
+.WWWWWWWWw.
+.WttWWyyWw.
+.WttWWyyWw.
+.WttWWWWPw.
+.WttWWPPPw.
+""", "hands": """
+.mmmmmmm...
+mMMMMMMMm..
+MMMMMMMMmD.
+mMMMTTMm.D.
+.DDDTtDD...
+....Ttu....
+....Ttu....
+....Ttu....
+....Ttu....
+....Ttu....
+....uuu....
+""", "share": """
+...T..T....
+....tTt....
+...yyyyy...
+...TTTTt...
+..TTTTTtt..
+.TTTTTTTtt.
+TTTyYyTTTtu
+TTTyyzTTttu
+TTTTTTTtttu
+.tttttttuu.
+..uuuuuuu..
+""", "quarrels": """
+.....y.....
+.yyyyYyyyy.
+yy...y...yy
+y.y..y..y.y
+yyy..y..y.y
+.z...y..yyy
+.....y...z.
+.....y.....
+....yyy....
+..zzzzzzz..
+""", "guard": """
+MMMMMMMMMMM
+MBBBBBBByYD
+MBBBBBByYyD
+MBBBBByYybD
+MBBBByYybbD
+MBBByYybbbD
+MBByYybbbbD
+.MyYybbbbD.
+.MYybbbbbD.
+..MMbbbDD..
+....MMD....
+""", "camps": """
+......t....
+......tRRR.
+......tRR..
+.....WPt...
+....WWPPw..
+....WPkPw..
+...WWPkkPw.
+...WPkkkPw.
+..WWPkkkPPw
+..WPPkkkkPw
+.WWPPkkkkPP
+""", "company": """
+MM.......MM
+MMM.....MMM
+.MMM...MMm.
+..MMM.MMm..
+...MMMMm...
+....MMm....
+.y.mMMMm.z.
+.yyMm.mMzz.
+..yy...zz..
+.tt.y.z.uu.
+tt.......uu
+""", "works": """
+......mmM..
+.....mMM...
+....TMM....
+...Tt......
+..Tt.......
+RRrqRRrqRRr
+RRRqRRRqRRR
+rqRRrqRRrqR
+RqRRRqRRRqR
+RRrqRRrqRRr
+qqqqqqqqqqq
+""", "castle": """
+.RR.....RR.
+.RRR....RRR
+.t......t..
+M.M.M.M.M.M
+MMMmMMMmMMm
+MnMmMMMmMnD
+MMMmMMMmMMD
+MMMmMtMmMMD
+MMMmttumMMD
+MMMmttumMMD
+""", "court": """
+..Y.....y..
+..yYYYYyz..
+..yRrRRqz..
+..yRrRRqz..
+..yRRRRqz..
+..yRRRqqz..
+YYyRRRRqzyy
+y.rrrRRRq.z
+yyRRRRRRqzz
+.yyyyyyyyz.
+.y.......z.
+""", "places": """
+....t......
+....tGGG...
+....tGG....
+..RR....BB.
+.RrRR..BcBB
+RRrRRRBBcBB
+.WWWWw.WWWw
+.WttWw.WttP
+.WttWw.WttP
+.WttWw.WttP
+""", "army": """
+M....M....M
+t....t....t
+tRRR.tRRR.t
+tRRq.tRRq.t
+tRRRqtRRRqt
+tRq..tRq..t
+t.q..t.q..t
+t....t....t
+t....t....t
+u....u....u
+"""}
+
+
+def ladder(img):
+    """Up the page's side, the ground under it: a rung bound in red for every name, and a plain one between."""
+    put(img, shift(OR(disc(35, 208, 15, 2), disc(30, 208, 8, 2)), 1, 0), hx("d8c48e"))
+    for x in (17, 22, 48, 52):
+        stroke(img, [(x, 208), (x - 1, 205)], GRASS[2])
+        stroke(img, [(x + 2, 208), (x + 3, 206)], GRASS[1])
+    for n in range(14):
+        rung = limb([(25, 200.4 - 13 * n, 1.5), (35, 200.8 - 13 * n, 1.5), (45, 200.4 - 13 * n, 1.5)])
+        part(img, rung, WOOD, 2)
+    for x, lean in ((25, 1), (45, -1)):
+        part(img, limb([(x, 208, 2.2), (x + 0.5 * lean, 150, 2), (x, 90, 1.9), (x + 0.6 * lean, 29, 1.7)]), WOOD, 2)
+        for y in (190, 161, 131, 99, 73, 41):
+            stroke(img, [(x, y), (x, y + 6)], WOOD[2])
+    for n in range(7):
+        y = 200 - 26 * n
+        for x in (25, 45):
+            for k, tone in ((-2, hx("d8623e")), (0, LAMP), (2, hx("7c2414"))):
+                stroke(img, [(x - 2, y + k + 1), (x + 2, y + k - 1)], tone)
+
+
 def journal(out):
     page = Layers(out, "journal")
     shared(page)
@@ -1008,6 +1270,12 @@ def journal(out):
     page.stamp("journal/back_leaf", lambda i: dots(i, [(43, 57), (42, 58), (41, 59), (40, 60), (41, 61), (42, 62), (43, 63)], FADED), (40, 60))
     page.strip("journal/thanks", [lambda i, n=n: thank(i, n) for n in (1, 2, 3)], (40, 46))
     page.stamp("journal/coin", lambda i: coin(i, 44, 44), (40, 44))
+    page.lay("journal/ladder", ladder)
+    page.lay("journal/ladder_pencil", lambda i: sketch(i, _alone(ladder), 0, 0, PENCIL, PENCIL_LT))
+    page.strip("journal/hung", [lambda i, art=art: stamp(i, sprite(art, INK), 60, 60) for art in HUNG], (60, 60))
+    page.strip("journal/hung_pencil", [lambda i, art=art: stamp(i, pencilled(sprite(art, INK)), 60, 60) for art in HUNG], (60, 60))
+    page.strip("journal/may", [lambda i, art=art: stamp(i, sprite(art, INK), 60, 60) for art in MAY.values()], (60, 60))
+    page.strip("journal/may_pencil", [lambda i, art=art: stamp(i, pencilled(sprite(art, INK)), 60, 60) for art in MAY.values()], (60, 60))
     page.save(JOURNAL)
 
 
@@ -1065,6 +1333,8 @@ JOURNAL = {
     "people": {"columns": [[19, 27], [222, 27]], "foot": 199, "heading": 11, "row": 37, "face": [11, 9, 32, 32], "pane": [2, 2], "bow": [3, 2], "pays": 7, "name": [44, 7], "says": [44, 15], "ring": [37, 7],
                "over": [407, 205], "back": [19, 205], "skies": {"town": "town", "saltmere": "saltmere", "overworld": "overworld", "mirefen": "mirefen", "deepwood": "deepwood", "blackiron": "blackiron", "greyhold": "greyhold", "frostgate": "frostgate", "mountain_road": "morvax_forge"},
                "empty": [40, 84, 142, 60], "large": {"heading": 14, "row": 45, "pays": 8, "name": [44, 8], "says": [44, 17], "ring": [37, 8]}},
+    "ladder": {"rung": [35, 200], "row": 26, "hung": [63, -5], "name": [80, -12], "may": 2, "card": [222, 31], "line": 10, "thanks": [222, 144], "notes": 5,
+               "large": {"line": 12, "thanks": [222, 152], "notes": 3}},
     "reign": {"columns": [[19, 30], [219, 28]], "size": [187, 20], "rows": 9, "stamp": [10, 9], "name": [23, 1.5, 128, 9], "day": [152, 1.5, 34, 9], "line": [23, 9.5, 163, 8], "large": {"rows": 6, "size": [187, 30], "stamp": [10, 12], "name": [23, 2, 118, 10], "day": [140, 3, 46, 10], "line": [23, 13, 163, 10]}},
 }
 

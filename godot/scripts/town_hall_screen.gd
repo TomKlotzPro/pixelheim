@@ -72,14 +72,11 @@ func _info() -> String:
 	if building == 0:
 		lines.append(Text.t("Everything is built. The rest is showing off, and it pays."))
 	else:
-		var asked: Array = Town.age(building)["projects"]
-		var done := Town.done_projects(GameState.settlement)
-		lines.append(Text.t("Next age: %s (%d/%d built)") % [Town.tier(building)["name"], asked.filter(func(entry: Dictionary) -> bool: return entry["id"] in done).size(), asked.size()])
+		lines.append(Text.t("Next age: %s (%d/%d built)") % ([Town.tier(building)["name"]] + Town.built_of(building, GameState.settlement)))
 		lines.append(Text.t("Once built: %s.") % Town.tier(building)["brings"])
-		var blockers := Town.age_blockers(building, GameState.progression, GameState.settlement)
-		var waits: Array = Town.age(building)["requires"].filter(func(need: Dictionary) -> bool: return need["line"] in blockers)
+		var waits := Town.still_missing(building, GameState.progression, GameState.settlement)
 		if not waits.is_empty():
-			lines.append(Text.t("Still missing: %s.") % Text.listed(waits.map(func(need: Dictionary) -> String: return String(need["short"]) % (int(need["count"]) - Thanks.count(GameState.progression, GameState.settlement)))))
+			lines.append(Text.t("Still missing: %s.") % Text.listed(waits))
 	lines.append_array(_holdings())
 	lines.append_array(_townsfolk())
 	return "\n".join(lines)

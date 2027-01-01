@@ -94,26 +94,13 @@ func show_leaf() -> void:
 	var mark := journal.ruled("people")
 	for spot: Dictionary in leaves[journal.leaf]:
 		if spot.has("head"):
-			_head(spot, mark)
+			journal.heading(journal.listed, spot["head"], Vector2(spot["x"] + 1, spot["y"] + float(mark["heading"]) * 0.42))
 		else:
 			_person(spot, mark)
 	for by: int in [-1, 1]:
 		if journal.leaf + by in range(leaves.size()):
-			_others(by, mark)
+			journal.over_page(Text.t("others, over the page") if by > 0 else Text.t("back"), by, journal.turn.bind(by))
 	show_chosen()
-
-
-func _head(spot: Dictionary, mark: Dictionary) -> void:
-	var px: int = journal.sizes([18])[0]
-	var mid: float = spot["y"] + float(mark["heading"]) * 0.42
-	BookSheet.say(journal.listed, spot["head"], Vector2(spot["x"] + 1, mid), px, UiStyle.LAMP, true)
-	var from: float = spot["x"] + 5 + Book.wide(spot["head"], px, true) / Book.PX
-	journal.art.stretch(journal.listed, "shared/heading_rule", Vector2(from, roundf(mid) + 1), _ends(spot) - from)
-
-
-## Where the words of the page `spot` is on end.
-static func _ends(spot: Dictionary) -> float:
-	return JournalScreen.LEFT_ENDS if spot["x"] < JournalScreen.LEFT_ENDS else JournalScreen.RIGHT_ENDS
 
 
 func _person(spot: Dictionary, mark: Dictionary) -> void:
@@ -122,13 +109,9 @@ func _person(spot: Dictionary, mark: Dictionary) -> void:
 	var x: float = spot["x"]
 	var y: float = spot["y"]
 	var who: Dictionary = Npcs.by_id(need["who"], GameState.settlement.settlers)
-	journal.art.stamp(listed, "journal/face_" + _sky(need["at"], mark["skies"]), [x + mark["pane"][0], y + mark["pane"][1]])
-	var face := Faces.of(String(who.get("sprite", "")))
-	if face != null:
-		var part: Array = mark["face"]
-		listed.add_child(Book.drawn(Ink.part(face, Rect2(part[0], part[1], part[2], part[3])), Vector2(x + mark["pane"][0], y + mark["pane"][1])))
+	journal.face_on(listed, need["who"], [x + mark["pane"][0], y + mark["pane"][1]], _sky(need["at"], mark["skies"]))
 	# What it pays, from the page's edge: the notes of thanks, then the coins.
-	var ends := _ends(spot)
+	var ends := JournalScreen.ends_at(x)
 	var mid: float = y + mark["pays"]
 	var notes := clampi(need["worth"], 1, 3)
 	ends -= 11.0 + 5.0 * (notes - 1)
@@ -147,8 +130,8 @@ func _person(spot: Dictionary, mark: Dictionary) -> void:
 	var room := (ends - 4.0 - from) * Book.PX
 	BookSheet.say(listed, called, Vector2(from, y + name[1]), Book.fitting(called, room, sizes, true), UiStyle.INK, true)
 	var says: Array = mark["says"]
-	BookSheet.write(listed, need["says"], [x + says[0], y + says[1], _ends(spot) - x - says[0], 0], journal.sizes([18, 17, 16]), UiStyle.INK, false, "left", 3 if journal.large else 2)
-	var press := journal.press_on(listed, [x, y, _ends(spot) - x, mark["row"]], take.bind(spot["index"]))
+	BookSheet.write(listed, need["says"], [x + says[0], y + says[1], JournalScreen.ends_at(x) - x - says[0], 0], journal.sizes([18, 17, 16]), UiStyle.INK, false, "left", 3 if journal.large else 2)
+	var press := journal.press_on(listed, [x, y, JournalScreen.ends_at(x) - x, mark["row"]], take.bind(spot["index"]))
 	press.mouse_entered.connect(func() -> void:
 		if not Touch.enabled() and journal.selected != spot["index"]:
 			journal.choose(spot["index"]))
@@ -160,16 +143,6 @@ static func _sky(map_id: String, skies: Dictionary) -> String:
 		if skies.has(near):
 			return skies[near]
 	return "overworld"
-
-
-func _others(by: int, mark: Dictionary) -> void:
-	var at: Array = mark["over" if by > 0 else "back"]
-	var px: int = journal.sizes([18])[0]
-	var said := Text.t("others, over the page") if by > 0 else Text.t("back")
-	journal.art.stamp(journal.listed, "journal/over_leaf" if by > 0 else "journal/back_leaf", at)
-	BookSheet.say(journal.listed, said, Vector2(at[0] - 7.0 * by, at[1]), px, UiStyle.FADED, false, "right" if by > 0 else "left")
-	var wide := Book.wide(said, px) / Book.PX + 10.0
-	journal.press_on(journal.listed, [at[0] - wide if by > 0 else at[0], at[1] - 6.0, wide, 12], journal.turn.bind(by))
 
 
 ## The first one of the leaf that lies `by` from this one, for a page turned.
