@@ -1,0 +1,242 @@
+class_name LavaCourse
+extends Node2D
+## areas: town story
+## The first trial: the pale stones of the south street, from the well, the rest of
+## it lava (NightGuard.LANES). On the first of them one hops, a stone a press; a foot
+## wrong and one is dead, and walks about as a ghost till one is back at the well.
+## Nell runs alongside and changes the rules.
+
+const HOP_S := 0.2
+const HOP_PX := 11.0
+## Held down, a key hops again after so long.
+const AGAIN_S := 0.3
+const GHOST := Color(0.72, 0.84, 1.0, 0.5)
+
+var world: World
+## Where the hero stands on the course; NOWHERE off it.
+var on := Npc.NOWHERE
+var ghost := false
+var deaths := 0
+## The stones gone under, and the others' pictures, by cell.
+var sunk := {}
+var _stones := {}
+var _hopping := false
+var _rest := 0.0
+## What the harness presses.
+var pressed := Vector2i.ZERO
+
+
+func _ready() -> void:
+	for lane in NightGuard.LANES.size():
+		for along in NightGuard.LANES[lane].length():
+			var cell := NightGuard.FROM + Vector2i(-along, lane)
+			var kind := NightGuard.stone(cell)
+			if kind == ".":
+				continue
+			var stone := WorldArt.sprite("tale_den", "goal" if kind in ["S", "G"] else _look(cell))
+			stone.position = MapView.center(cell) + Vector2(0, 1)
+			stone.add_to_group("decor")
+			world.view.ground.add_child(stone)
+			stone.modulate.a = 0.0
+			stone.create_tween().tween_property(stone, "modulate:a", 1.0, 0.3).set_delay(along * 0.03)
+			_stones[cell] = stone
+	_clear()
+
+
+## Whoever stands on the course steps down to the bank to watch.
+func _clear() -> void:
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		var at := NightGuard.FROM - villager.cell
+		if not villager.away and -at.y in [0, 1] and at.x in range(NightGuard.LANES[0].length()) and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
+			villager.gather_at = Vector2i(villager.cell.x, NightGuard.FROM.y + 2)
+
+
+static func _look(cell: Vector2i) -> String:
+	return ("ring_%d" if NightGuard.stone(cell) == "r" else "stone_%d") % (posmod(cell.x * 7 + cell.y * 3, 3))
+
+
+func _physics_process(delta: float) -> void:
+	var hero := world.player
+	_rest -= delta
+	if ghost:
+		if hero.position.distance_to(MapView.center(NightGuard.FROM)) < 28.0:
+			ghost = false
+			hero.modulate = Color.WHITE
+			world.fx.say(Guards.cry("alive"), hero.position + Player.OVER)
+			Sound.play("heal")
+		return
+	if on == Npc.NOWHERE:
+		if hero.position.distance_to(MapView.center(NightGuard.FROM)) < 9.0 and hero.can_act() and not hero.attacking:
+			_hold(true)
+			on = NightGuard.FROM
+			hero.position = MapView.center(on)
+			hero.reset_physics_interpolation()
+			hero.face(Vector2.LEFT)
+			hero.drawing.play("idle")
+			_rest = AGAIN_S
+			Guards.cries(world, NightGuard.NELL, "go")
+		return
+	if _hopping:
+		return
+	var way := _pressed()
+	if way == Vector2i.ZERO:
+		_rest = minf(_rest, 0.0)
+	elif _rest <= 0.0:
+		_hop(way)
+
+
+func _pressed() -> Vector2i:
+	if pressed != Vector2i.ZERO:
+		var way := pressed
+		pressed = Vector2i.ZERO
+		return way
+	var keys := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if keys.length() < 0.5:
+		return Vector2i.ZERO
+	return Vector2i(int(signf(keys.x)), 0) if absf(keys.x) >= absf(keys.y) else Vector2i(0, int(signf(keys.y)))
+
+
+func _hop(way: Vector2i) -> void:
+	var to := NightGuard.hop(on, way, sunk)
+	var hero := world.player
+	hero.face(Vector2(way))
+	hero.drawing.play("idle")
+	# The well's side, a tree, a wall: no lava there, and nowhere to land.
+	if not world.map.is_walkable(to):
+		_rest = AGAIN_S
+		return
+	_hopping = true
+	on = to
+	Sound.play("dodge", true, 1.25, -6.0)
+	var still: bool = GameState.settings.reduce_motion
+	var stood := hero.sprite.position.y
+	var flight := create_tween()
+	flight.tween_property(hero, "position", MapView.center(to), HOP_S).set_trans(Tween.TRANS_SINE)
+	if not still:
+		var up := create_tween()
+		up.tween_property(hero.sprite, "position:y", stood - HOP_PX, HOP_S / 2.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		up.tween_property(hero.sprite, "position:y", stood, HOP_S / 2.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	flight.tween_callback(func() -> void:
+		hero.sprite.position.y = stood
+		_land())
+
+
+func _land() -> void:
+	_hopping = false
+	_rest = AGAIN_S - HOP_S
+	var along := NightGuard.FROM.x - on.x
+	var nell := Guards.one(world, NightGuard.NELL)
+	if nell != null:
+		nell.gather_at = Vector2i(clampi(on.x, 15, 30), 35)
+	if not NightGuard.safe(on, sunk):
+		_die()
+		return
+	Sound.play("step_stone", true, 1.1)
+	world.fx.dust(world.player.position + Vector2(0, 8))
+	var told: int = get_meta("told", 0)
+	var rule := 2 if along >= NightGuard.RULE_THREE else 1 if along >= NightGuard.RULE_TWO else 0
+	if rule > told:
+		set_meta("told", rule)
+		Guards.cries(world, NightGuard.NELL, ["", "rule_two", "rule_three"][rule])
+	match NightGuard.stone(on):
+		"O":
+			_sink(on)
+		"G":
+			_across()
+
+
+## It goes down under whoever stands on it, by halves.
+func _sink(cell: Vector2i) -> void:
+	var under := create_tween()
+	under.tween_interval(NightGuard.HOLDS_S / 2.0)
+	under.tween_callback(func() -> void:
+		(_stones[cell] as Sprite2D).texture = WorldArt.texture("tale_den", "sunk_0")
+		Sound.play("step_mud", true, 0.8, -4.0))
+	under.tween_interval(NightGuard.HOLDS_S / 2.0)
+	under.tween_callback(func() -> void:
+		sunk[cell] = true
+		(_stones[cell] as Sprite2D).texture = WorldArt.texture("tale_den", "sunk_1")
+		if on == cell and not _hopping and not ghost:
+			_die())
+
+
+func _die() -> void:
+	deaths += 1
+	ghost = true
+	on = Npc.NOWHERE
+	_hold(false)
+	world.player.modulate = GHOST
+	Sound.play("whiff")
+	world.camera_rig.shake(1.5, 0.15)
+	world.fx.say(Guards.cry("dead", deaths - 1), world.player.position + Player.OVER)
+	if deaths == 1:
+		Guards.cries(world, NightGuard.NELL, "back")
+	# The course as it was, for the next life.
+	var back := create_tween()
+	back.tween_interval(NightGuard.HOLDS_S)
+	back.tween_callback(func() -> void:
+		sunk.clear()
+		for cell: Vector2i in _stones:
+			if NightGuard.stone(cell) == "O":
+				(_stones[cell] as Sprite2D).texture = WorldArt.texture("tale_den", _look(cell)))
+
+
+func _across() -> void:
+	_hold(false)
+	Sound.play("ring_done")
+	Guards.cheer(world)
+	Guards.cries(world, NightGuard.NELL, "across")
+	for stone: Sprite2D in _stones.values():
+		var gone := stone.create_tween()
+		gone.tween_property(stone, "modulate:a", 0.0, 1.2).set_delay(0.8)
+		gone.tween_callback(stone.queue_free)
+	_stones.clear()
+	Tales.go_on(NightGuard.ID, GameState)
+	queue_free()
+
+
+## The hero's own walk and blows wait while they hop.
+func _hold(held: bool) -> void:
+	world.player.velocity = Vector2.ZERO
+	world.player.set_physics_process(not held)
+	world.player.set_process_unhandled_input(not held)
+
+
+func _exit_tree() -> void:
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if is_instance_valid(world) and world.is_inside_tree() else []:
+		if villager.gather_at.y == NightGuard.FROM.y + 2 and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
+			villager.gather_at = Npc.NOWHERE
+	if is_instance_valid(world) and is_instance_valid(world.player):
+		world.player.modulate = Color.WHITE
+		_hold(false)
+
+
+func prompt_at(_cell: Vector2i) -> Variant:
+	return null
+
+
+## On the stones E does nothing: nobody reaches the well from there.
+func interact(_cell: Vector2i) -> bool:
+	return on != Npc.NOWHERE
+
+
+func describe() -> String:
+	return "stones:%d deaths %d%s" % [NightGuard.FROM.x - on.x if on != Npc.NOWHERE else -1, deaths, " ghost" if ghost else ""]
+
+
+
+
+## The way across, as it is hopped by somebody who has died four times.
+const WAY := "lldlllullldllul"
+var _hopped := 0
+
+
+## The harness: a hop further along WAY; `badly` straight on till the lava, once.
+func played_by(how: String) -> void:
+	if on == Npc.NOWHERE:
+		_hopped = 0
+		world.player.position = MapView.center(NightGuard.FROM)
+	elif not _hopping:
+		pressed = {"l": Vector2i.LEFT, "u": Vector2i.UP, "d": Vector2i.DOWN}["l" if how == "badly" and deaths == 0 else WAY[_hopped]]
+		_hopped += 1
+		_rest = 0.0

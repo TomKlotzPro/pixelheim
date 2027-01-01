@@ -13,7 +13,7 @@ const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_h
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "castle_garden"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
-const WINDOWLESS := ["morvax_forge", "town_cellar"]
+const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
 ## The castle's rooms off its hall, as much home as the hall is (`at_home`).

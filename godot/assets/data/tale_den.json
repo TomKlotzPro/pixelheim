@@ -1,0 +1,169 @@
+{
+  "about": "The Night Guard, beat by beat as tale_last_bucket.json says; `cries` are what its feature (features/tale_den/) has people say or reads on a thing: by moment, a list said in turn.",
+  "id": "den",
+  "title": "The Night Guard",
+  "who": "kid_pip",
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 20,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "kid_pip",
+      "hours": [12, 21],
+      "lines": ["Halt! Password? (He is behind a lamppost. Most of him isn't.)"],
+      "choices": [
+        {
+          "id": "goose",
+          "label": "\"Goose\"",
+          "line": "It WAS goose. It's changed. You'll have to do the trials, like everybody. There's never been anybody.",
+          "to": "stones"
+        },
+        {
+          "id": "please",
+          "label": "\"Please\"",
+          "line": "It WAS please. Too many people said it. It's changed. It's the three trials, then. Nell has rules.",
+          "to": "stones"
+        },
+        {
+          "id": "seen",
+          "label": "\"I can see you, Pip\"",
+          "line": "No you can't. ...And it WAS that, on Monday. It's changed. It's the three trials, then. Nell has rules.",
+          "to": "stones"
+        }
+      ]
+    },
+    {
+      "id": "stones",
+      "do": "own",
+      "text": "Cross the lava, from the well",
+      "hint": "The pale stones are safe. Everything else is lava. Nell says it's deep: she measured.",
+      "at": {"mapId": "town", "cell": [31, 33]}
+    },
+    {
+      "id": "count",
+      "do": "talk",
+      "with": "kid_nell",
+      "text": "Hear Nell out on the second trial",
+      "hint": "She is at the end of the stones, making up the next rule.",
+      "lines": [
+        "Hide and seek. You count to twenty at the well. Eyes SHUT. There are four of us.",
+        "Pip always hides in the same place. Don't find him first. He cries."
+      ],
+      "choices": [
+        {"id": "fair", "label": "I won't look", "line": "I'll know.", "to": "seek"},
+        {"id": "peek", "label": "What if I look?", "line": "Then you marry the goose. That's the rule. It's always been the rule.", "to": "seek"}
+      ]
+    },
+    {
+      "id": "seek",
+      "do": "own",
+      "text": "Find the four of them",
+      "hint": "Ten places near the square, four children. Look for a boot, listen for a giggle, and watch what the goose is watching.",
+      "at": {"mapId": "town", "cell": [35, 32]}
+    },
+    {
+      "id": "feather",
+      "do": "own",
+      "text": "Bring back one of the goose's feathers, after dark",
+      "hint": "She nests on the green, by the river. Walk while she looks away. When her head comes round, be a tree.",
+      "at": {"mapId": "town", "cell": [60, 32]},
+      "hours": [21, 5]
+    },
+    {
+      "id": "swear",
+      "do": "talk",
+      "with": "kid_nell",
+      "text": "Go down the hatch by the Town Hall",
+      "hint": "You have walked past it for months. Somebody has chalked a mark on it, from the inside.",
+      "at": {"mapId": "town", "cell": [43, 21]},
+      "lines": ["Say it after me. I guard the village. I don't tell. I'm not scared of the goose.", "...We've all said it. None of us meant the last bit."],
+      "choices": [
+        {"id": "swear", "label": "I swear", "line": "You're in! That's five of us. You can have the blanket with the hole.", "to": "watch"},
+        {"id": "scared", "label": "I am a bit scared of the goose", "line": "That's allowed. Nobody's ever SAID it before. You're in.", "to": "watch"}
+      ]
+    },
+    {
+      "id": "watch",
+      "do": "own",
+      "text": "Keep watch with the Night Guard",
+      "hint": "Pip says he can stay up all night. Nell says to bring a blanket.",
+      "at": {"mapId": "town", "cell": [43, 21]}
+    }
+  ],
+  "talk": {
+    "stones": {
+      "kid_pip": ["This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."],
+      "kid_nell": ["Pale stones only. The rest is lava. You start at the well. If you die, you go back and you're alive again. That's science."]
+    },
+    "feather": {
+      "kid_pip": ["She's asleep with one eye. The other eye is for us."],
+      "kid_nell": ["Third trial. One feather, from right beside her. Not after bedtime. ...It's always after bedtime. Go when it's dark."]
+    },
+    "watch": {
+      "kid_pip": ["I can stay up ALL night. Wait till it's dark and I'll show you."],
+      "kid_nell": ["You can't guard a village that can see you. We start when it's dark. Bring a serious face."]
+    },
+    "count": {"kid_pip": ["I did it in one go too! I only died four times."]}
+  },
+  "after": {
+    "kid_pip": ["I stayed up all night! Ask Nell. Don't ask Nell.", "The password's changed. I can't tell you what to. I've forgotten what to."],
+    "kid_nell": [
+      "You're on the list now. It goes: me, me, you, Pip. Come at dusk if you want to play.",
+      "Somebody put a blanket on us. It wasn't Pip. He was asleep. I checked."
+    ],
+    "mayor": ["I hear whispering under the floor at night. I've minuted it. It seems to be about a goose."],
+    "villager_bram": ["Who's been at the goose? She's one feather short, and she's looking at ME."],
+    "elder": ["I had a password too, once. Oskar kept changing it. Goodnight, guard."]
+  },
+  "kept": "The village has a Night Guard. It lasts nine minutes. You are on the list.",
+  "reward": {"xp": 150, "gold": 0, "item": ""},
+  "cries": {
+    "go": ["Hop! Pale ones only!"],
+    "dead": ["You're dead!", "Dead again!", "That's lava. You're soup.", "You were nearly good."],
+    "back": ["Back to the well, and you're alive!"],
+    "alive": ["Alive!"],
+    "rule_two": ["New rule! The red ones bite!"],
+    "rule_three": ["NEW RULE! Now they sink! Don't stop!"],
+    "across": ["Nobody's ever done that. I only just made it up."],
+    "count": [
+      "One... two... three...",
+      "(Somebody runs off to the left.)",
+      "NOT THERE! That's MY place!",
+      "(Somebody runs off to the right. Somebody giggles.)",
+      "...eighteen... twenty. Coming!"
+    ],
+    "giggle": ["hihihi", "(a giggle)", "shhh! hihi"],
+    "found": ["Oh, BOTHER.", "You looked! ...You didn't look?", "I wasn't hiding. I was resting.", "How did you SEE me?"],
+    "nobody": ["Nobody. It was very quiet about it.", "Nobody here. Something giggled, further off.", "Not there. Well looked, though."],
+    "help": ["Not in the well. I shouted.", "I looked behind you. Nothing.", "I know where he is! No I don't.", "Is it over there? It's never over there."],
+    "time": ["Found them all in %s. The best is %s."],
+    "best": ["Found them all in %s. Nobody's ever been quicker!"],
+    "freeze": ["HONK!"],
+    "run": ["RUN!", "She's SEEN you!", "Not this way! Not THIS way!"],
+    "gave_up": ["She's gone back. She'll remember, though."],
+    "feather": ["You got it! She was looking right at you!"],
+    "shut": ["A hatch. There's a mark chalked on it, and a small voice says there's nobody down here."],
+    "pip_watch": ["I'm not even tired!"],
+    "pip_out": ["(Four minutes. Pip is asleep.)"],
+    "nell_watch": ["He's resting his eyes. I never sleep."],
+    "nell_out": ["(Nine minutes. Nell is asleep. She will deny it.)"],
+    "blanket": ["(You put the blanket over him.)", "(You put the other one over her. That leaves you.)"],
+    "alone": ["For a minute you are the only one awake in Pixelheim."],
+    "star": ["Nobody will believe you. You promised not to tell, in any case."],
+    "again": ["Hide and seek? You count."],
+    "yes": ["I'll count"],
+    "no": ["Not tonight"],
+    "fine": ["It's all right. You're old."]
+  },
+  "drawn": {
+    "oath": "You, in charcoal. The bag is bigger than you are. They measured the bag.",
+    "sea": "You and the thing in the tide. You are standing on it. You are also fishing.",
+    "forge": "You and the Seam Warden. It has your hammer. You seem to be letting it win.",
+    "keep": "You and the Hollow Captain. You're holding hands. Somebody was told it ended well.",
+    "frost": "You and Rimefang. It is a very big dog, and it has brought the stick back.",
+    "dragon": "You and the dragon, nearly right. The dragon is on a lead. So are you.",
+    "crown": "You with the crown on. It's the right size. Everything else is the wrong size.",
+    "badge": "The club's badge: a button on red wool. Yours hangs here, so nobody at home asks about it."
+  }
+}

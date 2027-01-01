@@ -8,7 +8,7 @@ class_name Homes
 ## RoomsLayer draw it as any room, Folk stands who is home in it, and the
 ## feature beside this one answers E. Pure.
 
-const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar"]
+const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den"]
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8
@@ -32,9 +32,10 @@ static func all() -> Dictionary:
 	return _rows
 
 
-## Those with a front door of their own: not what lies `under` something.
+## Those with a door to knock at: not what lies `under` something, nor a `secret`
+## one, which only its tale opens.
 static func fronts() -> Array:
-	return all().keys().filter(func(id: String) -> bool: return not of(id).has("under"))
+	return all().keys().filter(func(id: String) -> bool: return not of(id).has("under") and not of(id).get("secret", false))
 
 
 static func has(map_id: String) -> bool:

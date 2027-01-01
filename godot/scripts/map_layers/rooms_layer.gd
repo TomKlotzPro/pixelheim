@@ -71,7 +71,9 @@ static func _plan_room(view: MapView) -> void:
 static func _build_room(view: MapView, data: MapData) -> Node2D:
 	var root := Node2D.new()
 	root.add_child(MapView.dark_beyond(data))
-	root.add_child(_yard(view, data))
+	# A room under the ground has none round it (the Night Guard's den).
+	if not (view.room["yard"] as Dictionary).is_empty():
+		root.add_child(_yard(view, data))
 	var frost := _stair_frost(view, data, root)
 	_lay_shell(root, view.room, frost)
 	for way: String in ["flat", "hung"]:

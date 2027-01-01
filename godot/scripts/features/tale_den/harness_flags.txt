@@ -1,0 +1,3 @@
+# The Night Guard's trials (features/tale_den): `flag | takes | does`, as the
+# core's (scripts/harness_flags.txt).
+--den | <how> | the trial under way (--tale den:stones, :seek, :feather, :watch) played to its end: `well`, or `badly`, wrong once first; or once it is told, `again`: E beside Nell | den | 705
