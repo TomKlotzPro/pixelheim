@@ -150,7 +150,7 @@ func item_pays(item_id: String) -> int:
 func stack_pays(item_id: String, count: int) -> int:
 	var usual := item_usually_pays(item_id)
 	var few := mini(count, missed_here(item_id))
-	return few * maxi(usual, Wants.pays(_missed_as(item_id))) + (count - few) * usual
+	return few * maxi(usual, Wants.pays(missed_as(item_id))) + (count - few) * usual
 
 
 ## How many more of `item_id` this counter is short of today.
@@ -160,7 +160,7 @@ func missed_here(item_id: String) -> int:
 
 
 ## The thing missed here that `item_id` serves for: itself, or what it stands for.
-func _missed_as(item_id: String) -> String:
+func missed_as(item_id: String) -> String:
 	return Wants.wanted(active_shop(), item_id, owner).get("itemId", item_id)
 
 
@@ -185,7 +185,7 @@ func sell_item(item_id: String, count := 1) -> int:
 	var few := mini(sold, missed_here(item_id))
 	var gold := stack_pays(item_id, sold)
 	if few > 0:
-		var missed := _missed_as(item_id)
+		var missed := missed_as(item_id)
 		_shelve({"item_id": item_id, "count": few, "each": stack_pays(item_id, few) / few, "missed": missed})
 		Wants.had(Wants.of_shop(shop_id)["id"], missed, few, owner)
 	if sold > few:

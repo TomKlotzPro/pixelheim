@@ -40,6 +40,7 @@
     "touch": "Going back? The map (Menu) takes you most of the way for free."
   },
   "deed": {"text": "A business you own pays rent daily, and you pay a tenth less there."},
+  "slate": {"text": "Chalk on a slate by the counter: what this place lacks, and pays well for. Your map keeps it."},
   "bank": {"text": "Banked gold earns a little daily and is safe when you fall."},
   "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."},
   "cart": {

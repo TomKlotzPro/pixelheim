@@ -1,0 +1,4 @@
+# What each place lacks (Wants): its harness flags, `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--wants | <place,all> | the hero has heard what that place lacks today, or every one of them
+--goods | <item:n,...> | so many of those things in the pack

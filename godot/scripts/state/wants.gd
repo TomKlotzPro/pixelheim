@@ -153,6 +153,15 @@ static func known(place_id: String, state: GameStateScript) -> Array[Dictionary]
 	return lacks(place_id, state).filter(func(row: Dictionary) -> bool: return is_heard(place_id, row["itemId"], state))
 
 
+## The same for the place the map calls `map_id`, the things alone; [] for no place's.
+static func on_map(map_id: String, state: GameStateScript) -> Array[String]:
+	var out: Array[String] = []
+	var at := Catalog.one(places(), map_id, "of")
+	if not at.is_empty():
+		out.assign(known(at["id"], state).map(func(row: Dictionary) -> String: return row["itemId"]))
+	return out
+
+
 ## Whether somebody the hero heard of could use `item_id`: never junk, then.
 static func asked_for(item_id: String, state: GameStateScript) -> bool:
 	return is_bulky(item_id) or places().any(func(at: Dictionary) -> bool:

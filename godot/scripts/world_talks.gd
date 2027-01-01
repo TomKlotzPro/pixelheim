@@ -433,6 +433,9 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var feast := BanquetDay.word(id, GameState)
 	if not feast.is_empty() and feast["key"] not in GameState.sky_told:
 		return {"line": feast["line"], "heard": func() -> void: GameState.sky_told[feast["key"]] = true}
+	var short := Wants.news(GameState) if id == "shopkeeper" else Wants.word(id, GameState)
+	if not short.is_empty():
+		return {"line": short["line"], "heard": Wants.hear.bind(short["place"], short["itemId"], GameState)}
 	var day := Gathering.day_of(GameState.world.steps)
 	var raining: bool = world.soundscape != null and (world.soundscape.raining() or world.soundscape.rain_on_roof(world.map))
 	var sky := Npcs.sky_line(npc, raining, DayNight.is_night(GameState.world.steps), day)
