@@ -1,9 +1,14 @@
 """What one sees from Vesna's bench (features/isle_smoke, GlassBench): her wall, the mountain's mouth at arm's length, the jars of
-grain, and by the window what hangs in it. A whole screen, 427 x 240. `python isle_smoke_bench.py` draws assets/world/isle_smoke_bench.png."""
+grain, and by the window what hangs in it. A whole screen, 427 x 240, and its window again by day. `python isle_smoke_bench.py` draws
+assets/world/isle_smoke_bench.png and isle_smoke_window.png."""
 from isle_smoke import *
 
 
-def bench_view():
+# The window's glass on the screen: what GlassBenchScreen lays over it by day.
+PANE = (277, 29, 368, 119)
+
+
+def bench_view(day=False):
     c, yy, xx = canvas(427, 240)
     h, w = c.h, c.w
     n, fine = noise(h, w, 40, 2, 22), noise(h, w, 11, 3, 6)
@@ -20,19 +25,27 @@ def bench_view():
             c.fill(m & (far >= .8), 'cinder', 1)
             c.fill(m & ((xx < x + 3) | (yy < y + 3)) & (far < .95), 'rust', np.where(far < .5, 3, 1))
             x += long
-    # the window, and the evening in it
+    # the window, and the evening in it, or the day
     wx, wy = 322, 74
     arch = lambda a, b: ((np.abs(xx - wx) <= a) & (yy >= wy) & (yy < wy + b)) | (ellipse(h, w, wx, wy, a, a) & (yy < wy))
     c.fill(arch(53, 51), 'basalt', 1); c.fill(arch(50, 49), 'basalt', 2); c.fill(arch(50, 49) & (xx < wx - 30), 'basalt', 3)
     sky = arch(44, 44)
-    c.fill(sky, 'midnight', np.clip((yy - 30) // 24, 0, 3))
-    c.fill(sky & (yy > 92), 'midnight', 1); c.fill(sky & (yy > 92) & (noise(h, w, 14, 8, 2) > .62), 'midnight', 2)
+    swell = sky & (yy > 92) & (noise(h, w, 14, 8, 2) > .62)
+    if day:
+        heaped = noise(h, w, 34, 11, 9) - np.abs(yy - 66) / 90.
+        c.fill(sky, 'blue', np.clip((yy - 30) // 22 + 2, 2, 3)); c.fill(sky & (heaped > .44), 'ice', np.where(heaped > .5, 5, 4))
+        c.fill(sky & (yy > 92), 'water', 2); c.fill(swell, 'water', 3)
+    else:
+        c.fill(sky, 'midnight', np.clip((yy - 30) // 24, 0, 3))
+        c.fill(sky & (yy > 92), 'midnight', 1); c.fill(swell, 'midnight', 2)
     for _ in range(26):
         x, y = int(g.integers(wx - 42, wx + 42)), int(g.integers(34, 84))
         if sky[y, x]:
-            c.dot(x, y, C('midnight', 5 if g.random() < .4 else 4))
+            star = C('midnight', 5 if g.random() < .4 else 4)
+            if not day:
+                c.dot(x, y, star)
     isle = sky & (yy > 92 - 9 * np.exp(-((xx - wx + 16) / 11.) ** 2) - 3 * (np.abs(xx - wx + 14) < 22)) & (yy < 93)
-    c.fill(isle, 'midnight', 0)
+    c.fill(isle, *(('slate', 2) if day else ('midnight', 0)))
     level(c, wx - 54, wy + 45, wx + 54, wy + 51, 3, 4)
     for x, r, cord, ramp in ((wx - 27, 7, 15, 'gold'), (wx - 5, 5, 27, 'umbra'), (wx + 14, 8, 11, 'soul'), (wx + 33, 5, 24, 'jelly')):
         globe(c, x, wy - 42 + cord + r + abs(x - wx) * .5, r, ramp, cord + int(abs(x - wx) * .2))
@@ -75,3 +88,4 @@ def bench_view():
 
 if __name__ == '__main__':
     bench_view().image().save(os.path.join(WORLD, 'isle_smoke_bench.png'))
+    bench_view(day=True).image().crop(PANE).save(os.path.join(WORLD, 'isle_smoke_window.png'))
