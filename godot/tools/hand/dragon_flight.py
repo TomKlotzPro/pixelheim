@@ -1,8 +1,7 @@
 """The dragon of the Reach in the air, under its saddle (features/ride): pet_dragonet.py's own, grown, its neck and tail stretched out and its wings
 twice as wide, in the five ways one sees it go (the others are mirrored). A frame is two pictures, what the rider sits before and what passes before
 the rider, and a third is the shadow it all throws on the ground. `python dragon_flight.py` writes assets/world/pets/flight.png, what shines of it
-in the dark (flight_lit.png) and its json;
-`python dragon_flight.py OUT.png`: every frame, large."""
+in the dark (flight_lit.png) and its json; `python dragon_flight.py OUT.png`: every frame, large."""
 import json
 import sys
 
@@ -213,7 +212,7 @@ def drawn(way, act, i):
 
 if __name__ == '__main__':
     frames = [(act, i) for act, n, _, _ in ACTS for i in range(n)]
-    sheet, shines = [Image.new('RGBA', (len(frames) * N, 3 * len(WAYS) * N)) for _ in range(2)]
+    sheet, shines = [Image.new('RGBA', (len(frames) * N, layers * len(WAYS) * N)) for layers in (3, 2)]  # its shadow doesn't shine
     seats, mouths = {}, {}
     for y, way in enumerate(WAYS):
         seats[way] = []
