@@ -45437,7 +45437,11 @@ msgid "swing"
 msgstr ""
 
 #: scripts/features/hands/sorting_screen.gd
-msgid "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave"
+msgid "post it"
+msgstr ""
+
+#: scripts/features/hands/sorting_screen.gd
+msgid "whose"
 msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
@@ -46016,10 +46020,6 @@ msgstr ""
 msgid "about turn"
 msgstr ""
 
-#: scripts/features/tale_dance/dance_screen.gd
-msgid "{key:interact}  next      Esc  leave"
-msgstr ""
-
 #: scripts/features/tale_den/eyelids.gd
 msgid "peek"
 msgstr ""
@@ -46074,10 +46074,6 @@ msgstr ""
 
 #: scripts/features/tale_lamp/lamp_watch.gd
 msgid "look about"
-msgstr ""
-
-#: scripts/features/tale_lamp/lamp_watch.gd
-msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
 msgstr ""
 
 #: scripts/features/tales/feature.gd

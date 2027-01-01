@@ -272,7 +272,7 @@ func _process(delta: float) -> void:
 
 
 func _say_keys() -> void:
-	var says := "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave" if doing != TAKEN else ""
+	var says := "{key:move_left}/{key:move_right}  whose      {key:interact}  post it      Esc  leave" if doing != TAKEN else ""
 	if says == _keys:
 		return
 	_keys = says

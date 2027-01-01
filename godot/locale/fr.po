@@ -45437,8 +45437,12 @@ msgid "swing"
 msgstr "balancer"
 
 #: scripts/features/hands/sorting_screen.gd
-msgid "{key:move_left} {key:move_right}  whose    {key:interact}  post it    Esc  leave"
-msgstr "{key:move_left} {key:move_right}  à qui    {key:interact}  poster    Échap  partir"
+msgid "post it"
+msgstr "poster"
+
+#: scripts/features/hands/sorting_screen.gd
+msgid "whose"
+msgstr "à qui"
 
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
@@ -46016,10 +46020,6 @@ msgstr "Un pas sur la craie quand le cercle se ferme"
 msgid "about turn"
 msgstr "demi-tour"
 
-#: scripts/features/tale_dance/dance_screen.gd
-msgid "{key:interact}  next      Esc  leave"
-msgstr "{key:interact}  suite      Échap  quitter"
-
 #: scripts/features/tale_den/eyelids.gd
 msgid "peek"
 msgstr "regarder entre les doigts"
@@ -46075,10 +46075,6 @@ msgstr "pas de souper"
 #: scripts/features/tale_lamp/lamp_watch.gd
 msgid "look about"
 msgstr "regarder autour"
-
-#: scripts/features/tale_lamp/lamp_watch.gd
-msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
-msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder autour      Échap  partir"
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."

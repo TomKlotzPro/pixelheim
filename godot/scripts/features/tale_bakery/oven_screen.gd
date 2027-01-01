@@ -403,7 +403,7 @@ func _say_keys() -> void:
 	_keys = says
 	if footer != null:
 		footer.queue_free()
-	footer = UiStyle.plated_footer(Text.t(says), Vector2(1264, 660))
+	footer = UiStyle.plated_footer(says, Vector2(1264, 660))
 	add_child(footer)
 
 
