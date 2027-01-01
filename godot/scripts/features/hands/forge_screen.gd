@@ -112,7 +112,7 @@ func _open() -> void:
 			part.size = stage.size
 		stage.add_child(part)
 	word = TitleScreen.written(UiStyle.label("", UiStyle.reading(24), UiStyle.CREAM))
-	word.position = Vector2(299, 125) * PX
+	word.position.x = 299 * PX
 	word.size = Vector2(122, 40) * PX
 	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -123,9 +123,10 @@ func _open() -> void:
 	_show_iron()
 
 
-## A word of hers, by her side.
+## A word of hers, by her side; over her slate while the iron is held before it.
 func say(text: String, seconds := SAID_S) -> void:
 	word.text = text
+	word.position.y = (18 if doing in [BREATH, DROWNING] else 125) * PX
 	_word_left = maxf(seconds, UiStyle.reading_seconds(text))
 
 

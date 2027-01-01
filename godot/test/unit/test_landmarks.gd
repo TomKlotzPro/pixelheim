@@ -183,3 +183,22 @@ func test_the_view_lays_them_and_says_so() -> void:
 		for cell: Vector2i in view.patches:
 			assert_false(cell in drawn, "day %d's at %s clear of them" % [day, cell])
 	assert_string_starts_with(Landmarks.describe(view), "birches 1 boulders 1 lupins 1 oak 1 pond 1 thicket 1 blocks ")
+
+
+## The first errand asks for reeds: on the first day of every game one patch
+## grew behind the kite's tree and the other behind the rampart's tower, and
+## the arrow pointed at a roof.
+func test_no_patch_grows_out_of_sight() -> void:
+	var actors := Node2D.new()
+	add_child_autofree(actors)
+	var map := MapData.load_by_id("overworld")
+	var view := MapView.new(map, actors)
+	view.plan(map.spawn)
+	var hidden := PatchesLayer._hidden(view)
+	for cell: Vector2i in [Vector2i(30, 45), Vector2i(33, 38)]:
+		assert_true(hidden.has(cell), "%s is behind something" % cell)
+	for day in 30:
+		PatchesLayer.deal_patches(view, day)
+		assert_eq(view.patches.size(), Gathering.patches_on(view.patch_decks, day, map.id).size(), "day %d's patches all grow" % day)
+		for cell: Vector2i in view.patches:
+			assert_false(hidden.has(cell), "day %d's at %s is seen" % [day, cell])

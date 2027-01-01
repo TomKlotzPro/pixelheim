@@ -215,6 +215,7 @@ static func bring(id: String, map_id: String, cell: Vector2i, state: GameStateSc
 	if state.progression.tracked == Needs.KEY + KEY + id:
 		state.progression.tracked = ""
 	state.pack.gold += gold
+	state.pack_changed()
 	Thanks.give("load", state, 1, id)
 	return gold
 

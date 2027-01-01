@@ -519,11 +519,22 @@ static func _monster_stage(monster_id: String) -> float:
 ## each the pack is short of: "Marsh Reed: the Sunken Marsh." (PIX-560: the
 ## board named the reed and nowhere to find it). The place alone, by the
 ## map's name for it: the line under the board's card (TownHallScreen).
+## A pelt grows nowhere: who sells it.
 static func growing_lines(asked: Dictionary, items: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	for item_id: String in asked:
-		if Catalog.held(items, item_id) < int(asked[item_id]) and not grows_at(item_id).is_empty():
-			out.append(Text.t("%s: %s") % [Catalog.item_name(item_id), Lamps.said(grows_at(item_id)["region"])] + ".")
+		if Catalog.held(items, item_id) >= int(asked[item_id]):
+			continue
+		var home := grows_at(item_id)
+		# (Not where_to_find: it reads every map, and the board would stand still for it.)
+		var sellers: Array = _data()["shops"].keys().filter(func(id: String) -> bool: return item_id in shop(id)["stock"])
+		var where := ""
+		if not home.is_empty():
+			where = Lamps.said(home["region"])
+		elif not sellers.is_empty():
+			where = Text.t("sold by %s") % Text.mid(String(shop(sellers[0])["keeper"]))
+		if where != "":
+			out.append(Text.t("%s: %s") % [Catalog.item_name(item_id), where] + ".")
 	return out
 
 

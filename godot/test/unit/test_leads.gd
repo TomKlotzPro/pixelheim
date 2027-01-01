@@ -224,7 +224,7 @@ func test_the_boards_card_names_where_its_reeds_grow() -> void:
 	var asked: Dictionary = Town.project("the_inn")["cost"]["items"]
 	assert_eq(Economy.growing_lines(asked, {}), ["Marsh Reed: the Sunken Marsh."] as Array[String])
 	assert_eq(Economy.growing_lines(asked, {"marsh_reed": 3}), [] as Array[String], "with the reeds, nothing more to say")
-	assert_eq(Economy.growing_lines({"wolf_pelt": 1}, {}), [] as Array[String], "no patch grows a pelt")
+	assert_eq(Economy.growing_lines({"wolf_pelt": 1}, {}), ["Wolf Pelt: sold by Merchant Odo."] as Array[String], "no patch grows a pelt: who sells it")
 
 
 ## A place a card names can be found on the map (PIX-560): every region a

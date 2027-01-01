@@ -7,7 +7,7 @@
       "greeting": "General goods! Food, sundries, and I will buy nearly anything.",
       "sells": ["food", "misc"],
       "buyRates": {},
-      "stock": {"bread": 1, "cheese_wheel": 1, "apple": 1, "dried_meat": 1, "tin_lantern": 1},
+      "stock": {"bread": 1, "cheese_wheel": 1, "apple": 1, "dried_meat": 1, "tin_lantern": 1, "wolf_pelt": 1},
       "ageStock": {"lamplighters_supper": 2, "fountain_roast": 3, "city_banquet": 4, "kings_signet": 4}
     },
     "smith": {

@@ -206,12 +206,12 @@ func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 ## middle alone), with the hero up against one of its posts, or hiding them,
 ## who stand behind it in its own cell (the hint said E, and E did nothing),
 ## unless what stands there answers for itself: the post box, by the bounty
-## board.
+## board, or the first of the morning's loads (E opened the board).
 func meant(cell: Vector2i) -> Vector2i:
 	for kind in rows:
 		if rows[kind].has("wide"):
 			for by: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT, world.player_cell, world.player_cell + Vector2i.LEFT, world.player_cell + Vector2i.RIGHT]:
-				if rows[kind]["on"].call(by) and takes(cell) == &"":
+				if rows[kind]["on"].call(by) and takes(cell) == &"" and LoadsLayer.at(world.view, cell).get("what", "brought") == "brought":
 					return by
 	return cell
 
