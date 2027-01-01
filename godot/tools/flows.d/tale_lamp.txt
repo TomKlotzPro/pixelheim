@@ -17,7 +17,7 @@ lamp-widow | --map town_tall_red --town-tier 4 --day 3 --hour 21:30 --at 14,8 --
 lamp-told | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp:tell --talk-to tilly --keys e,wait,down,wait,e,wait,e,wait | tale=lamp:told open=none | town story
 lamp-kept | --map town --town-tier 4 --day 3 --hour 18:00 --tale lamp:tell --talk-to tilly --keys e,wait,down,down,wait,e,wait,e,wait | tale=lamp:told open=none | town story
 # Every night from then on: out at ten past by the snuffer, lit again, and the two of them at table.
-lamp-every-night | --map town --town-tier 4 --day 3 --hour 21:10 --at 95,30 --tale lamp:told --wait 32 | tale_lamp=none;.lamp.lit;.*supper lamplighter= | town story night
+lamp-every-night | --map town --town-tier 4 --day 3 --hour 21:10 --at 95,30 --tale lamp:told --wait 32 | tale_lamp=none;.lamp.lit;.seen.;.supper lamplighter= | town story night
 # In their kitchen that evening, both are there.
 lamp-supper | --map town_tall_red --town-tier 4 --day 3 --hour 21:30 --at 8,8 --tale lamp:told | household=home_red_widow_supper,tilly | rooms story
 # A second night behind the cart, other people go by.
