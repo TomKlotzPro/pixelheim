@@ -9,11 +9,14 @@ extends BookPage
 ## foot, and E does it: a stroke, a treat, an order, another name, another of
 ## them in its place. V or Esc closes it.
 
-## How many of the canvas's pixels one of its own is, as large as it may be and
-## by what steps it goes down to keep to its room; and the little ones'.
-const LARGE := 6
-const ROOM := 106.0
-const SMALL := 2
+## How many of the canvas's pixels one of its own is at the most, and how much of
+## its ground it may fill, drawn as it stands: round it is room for what the last
+## ages give off. And the little ones', and where a row of them is too tall or
+## too wide for its place.
+const LARGE := 6.0
+const FILLS := 0.8
+const SMALL := 2.0
+const SMALLER := 1.5
 ## How many of its own pixels show of a face in the ring of its next age, and in
 ## the seat of one who stays home.
 const NEXT_FACE := 35
@@ -56,6 +59,8 @@ var button: Button
 var field: LineEdit
 ## What was just said of the chosen one, in place of the card's foot.
 var status := ""
+## Faces cut round, by whose, what age and coat, and how wide (`face`).
+static var _faces := {}
 var _does := 0
 var _left := 0.0
 ## What comes after what it is doing, once: [act, seconds].
@@ -104,11 +109,15 @@ func _live() -> void:
 	alive.sprite_frames = Figures.frames(art)
 	alive.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	alive.centered = false
-	alive.offset = -Vector2(said["foot"][0], said["foot"][1])
-	alive.scale = Vector2.ONE * minf(LARGE, floorf(ROOM * Book.PX / float(said["body"][3])))
+	var foot := Vector2(said["foot"][0], said["foot"][1])
+	var drawn := Rect2(Ink.used(alive.sprite_frames.get_frame_texture(Figures.pick(alive.sprite_frames, "idle", "down"), 0)))
+	# As wide as its longer side, twice: it stands on its feet, in the middle.
+	var takes := Vector2(maxf(foot.x - drawn.position.x, drawn.end.x - foot.x) * 2.0, drawn.size.y)
+	var room := Vector2(marks["ground"][2], marks["ground"][3]) * Book.PX * FILLS
+	alive.scale = Vector2.ONE * clampf(floorf(minf(room.x / takes.x, room.y / takes.y)), 1.0, LARGE)
+	alive.offset = -foot
 	alive.position = Vector2(marks["stand"][0], marks["stand"][1]) * Book.PX
-	var body := PetsScreen.body(id, Pets.age(town, id), Pets.kept(town, id)["coat"])
-	var round_it := Book.stamp("animal/round_" + ("small" if body.get_width() * alive.scale.x < 200 else "large"), [marks["stand"][0], marks["stand"][1] - 2])
+	var round_it := Book.stamp("animal/round_" + ("small" if drawn.size.x * alive.scale.x < 200 else "large"), [marks["stand"][0], marks["stand"][1] - 2])
 	round_it.name = "round"
 	ground_of.add_child(round_it)
 	var fine := ShaderMaterial.new()
@@ -329,20 +338,23 @@ func _ages(now: int) -> void:
 	var foot: float = at["foot"] if not _others().is_empty() else at["alone"]
 	var pictures: Array[Texture2D] = []
 	var wide := 0.0
+	var tall := 0.0
 	for age in Pets.AGES:
-		pictures.append(PetsScreen.body(id, age, coat))
+		pictures.append(PetsScreen._body(id, age, coat))
 		wide += pictures[-1].get_width()
-	var gap := minf(10.0, (at["wide"] * Book.PX / SMALL - wide) / (Pets.AGES - 1.0))
-	var x: float = at["middle"] * Book.PX - (wide + gap * (Pets.AGES - 1)) * SMALL / 2.0
+		tall = maxf(tall, pictures[-1].get_height())
+	var px := SMALL if wide * SMALL <= at["wide"] * Book.PX and tall * SMALL <= (foot - at["top"]) * Book.PX else SMALLER
+	var gap := minf(10.0, (at["wide"] * Book.PX / px - wide) / (Pets.AGES - 1.0))
+	var x: float = at["middle"] * Book.PX - (wide + gap * (Pets.AGES - 1)) * px / 2.0
 	for age in Pets.AGES:
 		var picture := pictures[age]
-		var drawn := Book.drawn(picture if age <= now else SkillsScreen.pencilled(picture, "far"), Vector2.ZERO, SMALL)
+		var drawn := Book.drawn(picture if age <= now else SkillsScreen.pencilled(picture, "far"), Vector2.ZERO, px)
 		drawn.name = "age_%d" % age
-		drawn.position = Vector2(roundf(x), foot * Book.PX - picture.get_height() * SMALL)
+		drawn.position = Vector2(roundf(x), foot * Book.PX - picture.get_height() * px)
 		if age < now:
 			drawn.modulate.a = 0.55
 		page.add_child(drawn)
-		x += (picture.get_width() + gap) * SMALL
+		x += (picture.get_width() + gap) * px
 
 
 ## Its level, the prints to the next age, one a level, the one under way filling
@@ -375,7 +387,7 @@ func _way_on() -> void:
 		page.add_child(Book.line(str(first + nth), Vector2(number[0], number[1]), 16, _ink(first + nth == level, UiStyle.FADED), first + nth == level, "center"))
 	var age := Pets.age(town, id)
 	var grown := age >= Pets.AGES - 1
-	var head := PetsScreen.face(id, mini(age + 1, Pets.AGES - 1), _mine()["coat"], NEXT_FACE)
+	var head := face(id, mini(age + 1, Pets.AGES - 1), _mine()["coat"], NEXT_FACE)
 	var next := Book.drawn(head if grown else SkillsScreen.pencilled(head, "locked"), Vector2.ZERO, SMALL)
 	next.position = (Vector2(marks["next"][0], marks["next"][1]) * Book.PX - next.size / 2.0).round()
 	page.add_child(next)
@@ -449,7 +461,7 @@ func _at_home() -> void:
 			continue
 		var at := [row["at"].x, row["at"].y]
 		page.add_child(Book.stamp("animal/home_seat", at))
-		var head := PetsScreen.face(row["of"], Pets.age(town, row["of"]), Pets.kept(town, row["of"])["coat"], SEAT_FACE)
+		var head := face(row["of"], Pets.age(town, row["of"]), Pets.kept(town, row["of"])["coat"], SEAT_FACE)
 		var face := Book.drawn(head, Vector2.ZERO, SMALL)
 		face.position = (Book.at(at) - face.size / 2.0).round()
 		page.add_child(face)
@@ -473,7 +485,7 @@ func _nobody() -> void:
 	for nth in kinds.size():
 		var of: String = kinds[nth]["id"]
 		var mine := Pets.owns(GameState.settlement, of)
-		var picture := PetsScreen.body(of, 0, kinds[nth]["coats"][0]["id"])
+		var picture := PetsScreen._body(of, 0, kinds[nth]["coats"][0]["id"])
 		var foot := Vector2(marks["nine"]["at"][0] + marks["nine"]["step"][0] * (nth % 3), marks["nine"]["at"][1] + marks["nine"]["step"][1] * (nth / 3)) * Book.PX
 		var drawn := Book.drawn(picture if mine else SkillsScreen.pencilled(picture, "locked"), Vector2.ZERO)
 		drawn.position = (foot - Vector2(drawn.size.x / 2.0, drawn.size.y)).round()
@@ -672,7 +684,7 @@ func _stroke() -> void:
 
 ## The top of its head, on the canvas.
 func _crown() -> float:
-	return alive.position.y - PetsScreen.body(id, Pets.age(GameState.settlement, id), _mine()["coat"]).get_height() * alive.scale.y
+	return alive.position.y - PetsScreen._body(id, Pets.age(GameState.settlement, id), _mine()["coat"]).get_height() * alive.scale.y
 
 
 ## A treat off the pile, to its mouth, and down: the bead it earns is strung at
@@ -690,7 +702,7 @@ func _give(quality: String) -> void:
 	var treat := Book.stamp("animal/treat", from)
 	book.add_child(treat)
 	# Its mouth: where its head is, whichever it is, a third of the way down.
-	var body := PetsScreen.body(id, Pets.age(town, id), _mine()["coat"]).get_size() * alive.scale.y
+	var body := PetsScreen._body(id, Pets.age(town, id), _mine()["coat"]).get_size() * alive.scale.y
 	var to := alive.position + Vector2(body.x * 0.34, -body.y * 0.62) - treat.size / 2.0
 	var flies := treat.create_tween().set_parallel()
 	flies.tween_property(treat, "position:x", to.x, FLIES_S)
@@ -771,3 +783,26 @@ func _written() -> void:
 		_heeded()
 		Sound.play("ui_confirm")
 	_again()
+
+
+# ---- its face --------------------------------------------------------------------------------------
+
+## Its face as a round window `across` its pixels shows it: the head in the middle,
+## the rest of it behind the rim.
+static func face(id: String, age: int, coat_id: String, across: int) -> Texture2D:
+	var key := "%s %d %s %d" % [id, age, coat_id, across]
+	if not _faces.has(key):
+		var near := (PetsScreen.head(id, age, coat_id) as AtlasTexture).region
+		var whole := (PetsScreen._body(id, age, coat_id) as AtlasTexture).region
+		# What of it is to be seen: the head, and as much more as the window has room for.
+		var seen := (Vector2(near.end.x, whole.end.y) - near.position.min(Vector2(whole.position.x, INF))).min(near.size.max(Vector2.ONE * across * 0.8))
+		var middle := Vector2(near.end.x - seen.x / 2.0, near.position.y + seen.y / 2.0)
+		var corner := Vector2i((middle - Vector2.ONE * across / 2.0).round())
+		var from := Ink.sheet((PetsScreen._body(id, age, coat_id) as AtlasTexture).atlas)
+		var out := Image.create_empty(across, across, false, Image.FORMAT_RGBA8)
+		for y in across:
+			for x in across:
+				if Vector2(x + 0.5, y + 0.5).distance_to(Vector2.ONE * across / 2.0) <= across / 2.0 and whole.has_point(corner + Vector2i(x, y)):
+					out.set_pixel(x, y, from.get_pixelv(corner + Vector2i(x, y)))
+		_faces[key] = ImageTexture.create_from_image(out)
+	return _faces[key]

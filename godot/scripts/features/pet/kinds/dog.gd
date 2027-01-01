@@ -76,7 +76,7 @@ func _leaves_on(foe: Enemy, _takes: int, first: bool) -> void:
 ## The hero badly hurt and not far: it is in the blow's way (`stand`).
 func steps_in(damage: int) -> bool:
 	var hero := GameState.hero
-	if down() or grows() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
+	if down() or grows() or kept_back() or hero.hp > int(hero.stats["maxHp"]) * BADLY_HURT or not _knows("stand") \
 			or GameClock.played() < _next_step_in or global_position.distance_to(world.player.global_position) > STEPS_IN:
 		return false
 	_next_step_in = GameClock.played() + STEPS_IN_EVERY

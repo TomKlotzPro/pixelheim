@@ -129,3 +129,28 @@ func test_nobody_yet_says_where_to_find_one() -> void:
 	page = _page()
 	assert_eq((page.told.get_node(^"named") as Label).text, "Hortense")
 	page.close()
+
+
+## Whatever its sheet holds, it stands on its ground with room round it, and its
+## five ages keep to their row.
+func test_every_age_of_every_kind_has_room_round_it() -> void:
+	for row: Dictionary in Pets.data()["kinds"]:
+		for age in Pets.AGES:
+			town.pets = {}
+			_with(row["id"], maxi(1, age * int(Pets.data()["every"])))
+			var page := _page()
+			var at: Array = page.marks["ground"]
+			# Its feet are a pixel or two in the grass.
+			var ground := Rect2(Vector2(at[0], at[1]) * Book.PX, Vector2(at[2], at[3]) * Book.PX).grow_side(SIDE_BOTTOM, 2.0 * AnimalScreen.LARGE)
+			var drawn := Rect2(Ink.used(page.alive.sprite_frames.get_frame_texture(page.alive.animation, 0)))
+			var stands := Rect2(page.alive.position + (drawn.position + page.alive.offset) * page.alive.scale, drawn.size * page.alive.scale)
+			assert_true(ground.encloses(stands), "%s at %d: %s in %s" % [row["id"], age, stands, ground])
+			assert_lte(stands.size.y, ground.size.y * AnimalScreen.FILLS + 1.0, "%s at %d" % [row["id"], age])
+			var past := 0.0
+			for nth in Pets.AGES:
+				var one := (page.page.get_node("age_%d" % nth) as Control).get_rect()
+				assert_gte(one.position.x, past - 1.0, "%s: %d on the one before" % [row["id"], nth])
+				assert_between(one.end.x, 0.0, 212.0 * Book.PX)
+				past = one.end.x
+			page.close()
+			await get_tree().process_frame

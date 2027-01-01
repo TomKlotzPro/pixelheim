@@ -589,13 +589,13 @@ func hero_fights(took: int, foe: Enemy = null) -> void:
 
 
 ## A foe about, and the hero not yet at it: its eye on the nearest, its hackles
-## up, or crouched.
+## up, or crouched; asked to keep back, it sits down to watch.
 func _bristle() -> void:
 	_quiet = 0.0
 	var foe := _nearest(global_position, _there)
 	if foe != null:
 		facing = Gait.dir_of(foe.global_position - global_position)
-	play(_stance("windup" if foe != null else "idle"))
+	play(_stance("sit" if kept_back() else "windup" if foe != null else "idle"))
 
 
 ## How it stands where one on the ground would stand as `act` shows.

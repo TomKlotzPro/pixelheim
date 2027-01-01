@@ -852,9 +852,9 @@ def marks() -> dict:
     with open(os.path.join("assets/ui/book", "book.json"), encoding="utf-8") as file:
         ribbon = json.load(file)["places"]["ribbon.png"]
     return {
-        "title": [19, 11, 100, 14], "stand": [X, FOOT], "ribbon_at": [ribbon[0], ribbon[1] - 36], "ribbon": [56, 121, 112, 13], "age": [28, 139, 168, 8],
+        "title": [19, 11, 100, 14], "stand": [X, FOOT], "ground": [19, 12, 186, FOOT - 12], "ribbon_at": [ribbon[0], ribbon[1] - 36], "ribbon": [56, 121, 112, 13], "age": [28, 139, 168, 8],
         "treats": {"words": [130, 12, 76, 8], "last": [200, 26], "step": -13, "most": 4},
-        "ages": {"middle": 112, "foot": 184, "alone": 196, "wide": 180}, "others": {"middle": 112, "y": 197, "step": 27, "wide": 160},
+        "ages": {"middle": 112, "top": 142, "foot": 184, "alone": 196, "wide": 180}, "others": {"middle": 112, "y": 197, "step": 27, "wide": 160},
         "level": [222, 11, 84, 12], "xp": [272, 13, 98, 9], "prints": [[x - 11, 20, 23, 27] for x, _ in PRINTS], "numbers": [[x, 47] for x, _ in PRINTS], "next": list(NEXT), "next_number": [NEXT[0], 50],
         "comes": [222, 53, 188, 8],
         "seats": {name: list(at) for name, at in SEATS.items()}, "beads": BEADS,

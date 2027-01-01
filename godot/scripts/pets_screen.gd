@@ -25,9 +25,6 @@ const ROOM := 78.0
 const AGES_WIDE := 178.0
 const BASKET := "basket"
 
-## Faces cut round, by whose, what age and coat, and how wide (`face`).
-static var _faces := {}
-
 var step := KIND
 var kind := ""
 var coat := ""
@@ -365,7 +362,7 @@ func _ages(on: Control, one: Dictionary) -> void:
 	var pictures: Array[Texture2D] = []
 	var wide := 0.0
 	for age in Pets.AGES:
-		pictures.append(body(one["id"], age, one["coat"]))
+		pictures.append(_body(one["id"], age, one["coat"]))
 		wide += pictures[-1].get_width()
 	var gap := minf(8.0, (AGES_WIDE * Book.PX / SMALL - wide) / (Pets.AGES - 1.0))
 	var x := AGES_AT.x * Book.PX - (wide + gap * (Pets.AGES - 1)) * SMALL / 2.0
@@ -379,39 +376,18 @@ func _ages(on: Control, one: Dictionary) -> void:
 
 
 ## `id` at `age` standing, cut to what is drawn of it.
-static func body(id: String, age: int, coat_id: String) -> Texture2D:
+static func _body(id: String, age: int, coat_id: String) -> Texture2D:
 	var art := Pets.sheet(id, age, coat_id)
 	var frames := Figures.frames(art)
 	var whole := frames.get_frame_texture(Figures.pick(frames, "idle", "down"), 0)
 	return Ink.part(whole, Rect2(Ink.used(whole)))
 
 
-## Its face as a round window `across` its pixels shows it: the head in the middle,
-## the rest of it behind the rim.
-static func face(id: String, age: int, coat_id: String, across: int) -> Texture2D:
-	var key := "%s %d %s %d" % [id, age, coat_id, across]
-	if not _faces.has(key):
-		var near := (head(id, age, coat_id) as AtlasTexture).region
-		var whole := (body(id, age, coat_id) as AtlasTexture).region
-		# What of it is to be seen: the head, and as much more as the window has room for.
-		var seen := (Vector2(near.end.x, whole.end.y) - near.position.min(Vector2(whole.position.x, INF))).min(near.size.max(Vector2.ONE * across * 0.8))
-		var middle := Vector2(near.end.x - seen.x / 2.0, near.position.y + seen.y / 2.0)
-		var corner := Vector2i((middle - Vector2.ONE * across / 2.0).round())
-		var from := Ink.sheet((body(id, age, coat_id) as AtlasTexture).atlas)
-		var out := Image.create_empty(across, across, false, Image.FORMAT_RGBA8)
-		for y in across:
-			for x in across:
-				if Vector2(x + 0.5, y + 0.5).distance_to(Vector2.ONE * across / 2.0) <= across / 2.0 and whole.has_point(corner + Vector2i(x, y)):
-					out.set_pixel(x, y, from.get_pixelv(corner + Vector2i(x, y)))
-		_faces[key] = ImageTexture.create_from_image(out)
-	return _faces[key]
-
-
-## Its head, for its row: the far end of it, from the highest ink there down (a
-## fox's tails stand over its ears), and whole while it is little.
+## Its head, for its row: whole while it is little. From its highest ink at that
+## end of it: a tail may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
-	var whole := body(id, age, coat_id)
-	var wide := mini(24, whole.get_width())
-	var end := Rect2i(whole.get_width() - wide, 0, wide, whole.get_height())
-	var top := Ink.pixels(whole).get_region(end).get_used_rect().position.y
-	return Ink.part(whole, Rect2(end.position.x, top, wide, mini(22, whole.get_height() - top)))
+	var body := _body(id, age, coat_id)
+	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
+	var at := Vector2(body.get_width() - size.x, 0)
+	at.y = minf(Ink.pixels(body).get_region(Rect2i(at, Vector2(size.x, body.get_height()))).get_used_rect().position.y, body.get_height() - size.y)
+	return Ink.part(body, Rect2(at, size))
