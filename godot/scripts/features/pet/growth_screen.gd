@@ -96,8 +96,11 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset)
-	near = minf(CLOSE, floorf((STANDS - TOPMOST) / (tall + FigureArt.GROUND)))
+	var frames := bodies[1].sprite_frames
+	var tall := -Ink.crown(frames, [bodies[1].animation], bodies[1].offset)
+	# Nor does it leap off the screen, pleased with itself.
+	var leaps := -Ink.crown(frames, [Figures.pick(frames, "joy", "right")], bodies[1].offset)
+	near = minf(CLOSE, floorf(minf((STANDS - TOPMOST) / (tall + FigureArt.GROUND), STANDS / (leaps + FigureArt.GROUND))))
 	feet.y = minf(feet.y + tall * near / 2.0, STANDS - FigureArt.GROUND * near)
 	for body in bodies:
 		body.position = feet
