@@ -18,9 +18,9 @@ var _art := ""
 var _hand := HAND
 
 
-func _init(of: World, step: int) -> void:
+func _init(of: World, art: String) -> void:
 	super(of, Standing.at("hero"))
-	_art = "named_" + String(Standing.all()[step]["art"])
+	_art = "named_" + art
 
 
 func _ready() -> void:

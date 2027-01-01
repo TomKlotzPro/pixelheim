@@ -8,7 +8,7 @@ class_name Homes
 ## RoomsLayer draw it as any room, Folk stands who is home in it, and the
 ## feature beside this one answers E. Pure.
 
-const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den"]
+const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den", "one_side"]
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8

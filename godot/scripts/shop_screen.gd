@@ -19,7 +19,7 @@ const FRONTS := {
 	"odo": ["herbs", "red"], "smith": ["shoe", "blue"], "alchemist": ["flask", "green"], "chandler": ["herbs", "ochre"],
 	"quartermaster": ["shoe", "ochre"], "sutler": ["shoe", "green"], "caravan": ["shoe", "red"], "market_fish": ["herbs", "blue"],
 	"market_caravan": ["flask", "ochre"], "market_curios": ["flask", "blue"], "market_spice": ["herbs", "ochre"],
-	"night_oven": ["herbs", "ochre"],
+	"night_oven": ["herbs", "ochre"], "back_room": ["flask", "ochre"],
 }
 ## Where a bought thing flies: the satchel over the list, or with more tabs
 ## than leave it room, the Sell tab's.

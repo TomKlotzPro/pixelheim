@@ -136,7 +136,7 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
-	if _tale_talk(npc, box) or _pebble_talk(npc, box):
+	if _tale_talk(npc, box) or _pebble_talk(npc, box) or _side_talk(npc, box):
 		return
 	# The shrine's keeper: what to forget, asked as a question,
 	# after her word on the hero's latest deed (a fall, put down).
@@ -361,6 +361,41 @@ func _pebble_talk(npc: Dictionary, box: DialogueBox) -> bool:
 				Pebbles.right(id, GameState)
 	_open(box, _saying(npc, [asked["asks"]]).merged({"id": "pebble"}, true))
 	return true
+
+
+## What they only say on one side of what people say of the hero (OneSide): Rook, of his
+## back room, and Nell, her notebook out. An errand of theirs comes first.
+func _side_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var id: String = npc["id"]
+	if not GameState.questing.quest_on_offer(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty() \
+			or not Quests.pending_choice(id, GameState.progression.quests, GameState.pack.items).is_empty():
+		return false
+	var rook: Dictionary = OneSide.data()["rook"]
+	var nell: Dictionary = OneSide.data()["nell"]
+	var lines: Array = []
+	if id == rook["who"] and world.map.id != OneSide.BACK and OneSide.back_room(GameState):
+		lines = rook["cake" if GameState.has_seen(OneSide.CRATE) else "again" if GameState.has_seen(OneSide.ROOK) else "first"]
+		offer(box, rook["offers"])
+		box.on_choice = func(index: int) -> void:
+			GameState.mark_seen(OneSide.ROOK)
+			if index == 0:
+				GameState.dialogue_closed.connect(func(_who: String) -> void: to_back_room(world), CONNECT_ONE_SHOT)
+	elif id == nell["who"] and NellDay.notes > 0 and OneSide.nell_due(GameState):
+		lines = nell["ends"] if NellDay.full() else [nell["busy"]]
+		if NellDay.full():
+			offer(box, nell["offers"])
+			box.on_choice = func(_index: int) -> void:
+				GameState.mark_seen(OneSide.NELL)
+				world.arrival.draw_grown.call_deferred()
+	if lines.is_empty():
+		return false
+	_open(box, _saying(npc, lines).merged({"id": "one_side"}, true))
+	return true
+
+
+static func to_back_room(world: World) -> void:
+	var spawn := Homes.room(OneSide.BACK).spawn
+	world.departure.use_portal({"kind": "map", "mapId": OneSide.BACK, "x": spawn.x, "y": spawn.y})
 
 
 ## A quest that ends in a choice asks it now: its question, an

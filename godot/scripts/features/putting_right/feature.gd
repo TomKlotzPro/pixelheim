@@ -46,5 +46,5 @@ func every_second(world: World) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
-func field_righting(_report: HarnessReport) -> String:
+func field_righting(report: HarnessReport) -> String:
 	return "" if _last == "" else "%s %s" % [_last, "going on" if is_instance_valid(_on) else "done"]

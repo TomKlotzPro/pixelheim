@@ -1,0 +1,16 @@
+# What one only has on one side of what people say (features/one_side): the key of the
+# village, handed over on the square, and the little door it opens; Rook's back room and
+# the crate past the lantern; Nell's day at their heels. `name | harness args |
+# expected field=regex ... | tags`, as tools/flows.txt.
+side-key | --wait 1 alone --lang en --map town --at 39,30 --town-tier 4 --day 3 --hour 11:00 --pebbles fenwick_locket:spare,rook_captain:return,brann_goblin:hire,court:mother:tea,court:tax:none --one-side key | open=reveal_screen oneside=key | town
+side-door-shut | --wait 0.5 alone --lang en --map town --at 37,20 --town-tier 4 --day 3 --hour 11:00 --keys w,e | open=none plate=.*Nobody.has.ever.seen.it.open.* | town
+side-door-open | --wait 2 alone --lang en --map town --at 37,20 --town-tier 4 --day 3 --hour 11:00 --seen one_side:key --keys w,e,wait | map=town_goose open=none | town
+side-goose | --wait 1 alone --lang en --map town_goose --at 10,5 --day 3 --hour 11:00 --seen one_side:key --purse 30 --keys w,e | gold=430 plate=.*It's.gold.* oneside=key.egg | town rooms
+side-back-room | --wait 2 alone --lang en --map saltmere --at 14,19 --day 3 --hour 21:00 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --talk-to saltmere_rook --keys e,wait,down,e,wait,e,wait | map=home_back_room open=none oneside=rook | travel
+side-back-room-shop | --wait 1 alone --lang en --map home_back_room --at 8,5 --day 3 --hour 21:00 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --keys w,e | open=shop_screen | travel trade
+side-crate | --wait 1 alone --lang en --map home_back_room --at 4,8 --day 3 --hour 21:00 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --keys a,e,wait,down,e,wait,e,wait | open=none oneside=carried | travel
+side-crate-by-day | --wait 1 alone --lang en --map home_back_room --at 4,8 --day 3 --hour 11:00 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --keys a,e | open=none plate=.*Not.before.dark.* | travel
+side-crate-asked | --wait 3 alone --lang en --map saltmere --at 21,17 --day 3 --hour 21:00 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --one-side crate | open=dialogue_box oneside=carried.asked | travel
+side-crate-party | --wait 2 alone --lang en --map saltmere --at 36,17 --day 3 --hour 21:00 --purse 30 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --one-side crate --keys e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,wait,e,wait,wait | open=none gold=330 oneside=crate | travel
+side-nell | --wait 11 alone --lang en --map town --at 41,30 --town-tier 4 --day 3 --hour 11:00 --pebbles bertil_tree:spare,keep:elder,share:well,lean:shopkeeper,back_pay:coppers,dog:boot | open=none oneside=notes.2 | town
+side-nell-full | --wait 2 alone --lang en --map town --at 41,30 --town-tier 4 --day 3 --hour 11:00 --pebbles bertil_tree:spare,keep:elder,share:well,lean:shopkeeper,back_pay:coppers,dog:boot --one-side nell --talk-to kid_nell --keys e,wait,e,wait,down,e,wait,e,wait | open=none oneside=notes.7.nell | town
