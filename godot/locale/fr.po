@@ -18374,7 +18374,7 @@ msgstr "Auberon dort dans le lit où l'on meurt, acte quatre. Il ronfle pendant 
 
 #: assets/data/homes_avenue.json
 msgid "Don't clap yet! (He listens.) ...No. Now."
-msgstr "N'applaudissez pas encore ! (Il écoute.) … Non. Maintenant."
+msgstr "N'applaudissez pas encore ! (Il écoute.) …Non. Maintenant."
 
 #: assets/data/homes_avenue.json
 msgid "Every craft laid its own bit of floor. I'm the sweep. I'm only allowed on six of them."
