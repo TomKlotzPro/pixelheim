@@ -19,9 +19,11 @@ func every_second(world: World) -> void:
 static func _faced(world: World, cell: Vector2i) -> String:
 	if world.map.id != Offing.MAP or world.player.aloft:
 		return ""
-	if cell == SmokeLayer.at(SmokeLayer.MOUTH) or cell == SmokeLayer.at(Vector2i(20, 14)):
+	var here := cell - SmokeLayer.at(Vector2i.ZERO)
+	# The arch is three cells wide, the bench two.
+	if (here.y == SmokeLayer.MOUTH.y and absi(here.x - SmokeLayer.MOUTH.x) < 2) or here in [Vector2i(20, 14), Vector2i(21, 14)]:
 		return "mouth"
-	return "stone" if cell == SmokeLayer.at(SmokeLayer.STONE) else ""
+	return "stone" if here == SmokeLayer.STONE else ""
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

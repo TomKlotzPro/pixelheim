@@ -226,6 +226,8 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 	var count := 0
 	# What somebody says once and others take up (the coin under the stage).
 	var told: Array = Npcs.townsfolk().reduce(func(all: Array, npc: Dictionary) -> Array: return all + npc.get("once", []).map(func(entry: Dictionary) -> String: return Npcs.said_id(entry["id"])), [])
+	# What was done on the glass island.
+	told.append_array(["smoke:made", "smoke:sparks"] + Glass.PLACES.map(func(place: String) -> String: return "smoke:" + place))
 	for npc: Dictionary in Npcs.townsfolk():
 		for entry: Dictionary in npc.get("linesWhen", []):
 			count += 1

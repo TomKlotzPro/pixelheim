@@ -32,7 +32,7 @@ static func keep(world: World) -> void:
 	root.position = at
 	var up := 33.0 if place == "door" else 0.0
 	if place == "door":
-		for bar: Rect2 in [Rect2(-1, -up - 1, 8, 1), Rect2(6, -up - 3, 1, 6)]:
+		for bar: Rect2 in [Rect2(-7, -up - 1, 8, 1), Rect2(-7, -up - 3, 1, 6)]:
 			var iron := ColorRect.new()
 			iron.color = Color("3f364c")
 			iron.position = bar.position
@@ -57,8 +57,9 @@ static func _sing(world: World, row: Dictionary, at: Vector2) -> void:
 		Sound.play("crystal", false, clampf(1.9 - float(row["r"]) / 28.0, 0.7, 1.7), -16.0)
 
 
-## The ground under it, in the map's pixels: left of the door, on the wall's foot.
+## The ground under it, in the map's pixels: right of the door, on the wall's foot (the
+## house's own sign hangs on the left).
 static func _spot(place: String) -> Vector2:
 	if place == "ola":
 		return FLOAT * MapView.TILE
-	return Vector2(GameState.household.door() * MapView.TILE) + Vector2(-9, MapView.TILE + 1)
+	return Vector2(GameState.household.door() * MapView.TILE) + Vector2(MapView.TILE + 9, MapView.TILE + 1)

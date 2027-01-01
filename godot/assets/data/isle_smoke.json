@@ -8,7 +8,7 @@
     "wide": "That's wide. That's getting to be a hat.",
     "hat": "That's a hat.",
     "cough": "That was her, not you. She's out of sorts. Somebody might read to her.",
-    "cools": "It's going stiff. Back to the fire, or call it finished.",
+    "cools": "It's going stiff. Back to the fire, or let it be what it is.",
     "fire": "Warm again. She likes being asked."
   },
   "kinds": {
@@ -21,7 +21,7 @@
   "where": "It's cold. It's yours. Where does it live?",
   "places": {
     "mast": {"label": "On my boat's mast", "line": "Then you'll sail home by your own light. Tell the cod I said hello."},
-    "door": {"label": "By my front door", "line": "Hang it on the left. Visitors look left. Nobody knows why."},
+    "door": {"label": "By my front door", "line": "Hang it on the right. Visitors look right. Nobody knows why."},
     "ola": {"label": "Off Saltmere's jetty, for Ola", "line": "A float for Ola! She's lost nine. She says it's the fish."},
     "tree": {"label": "On the crooked tree", "line": "With my favourites. Nothing straight has ever hung there."}
   },

@@ -18,6 +18,10 @@ const SPARKS := 260
 ## The notes of the poles, a scale nobody can play wrong.
 const NOTES: Array[float] = [1.0, 1.125, 1.25, 1.5, 1.6875, 2.0]
 const NEAR := 20.0
+## Seconds a pole that has rung stays lit up.
+const GLEAMS := 1.6
+## Seconds between two notes the night wind finds, when nobody walks.
+const WIND := 5.0
 ## A pole's light, and the tree's.
 const GLOWS := 0.3
 const TREE_GLOWS := 0.4
@@ -31,8 +35,8 @@ var _time := 0.0
 var _poles: Array[Dictionary] = []
 var _bathers: Array[Sprite2D] = []
 var _tree := Node2D.new()
-## Every globe there is, [where, how wide, its light], the nearest the mouth first; then
-## the hero's own.
+## Every globe there is, [where, how wide, its light, its pole's cell], the nearest the
+## mouth first; then the hero's own.
 var _globes: Array[Array] = []
 var _mine: Array[Array] = []
 var _shown := -1
@@ -66,7 +70,7 @@ func _ready() -> void:
 		if SmokeLayer.THINGS[cell].begins_with("pole"):
 			var light := Lights.make(SmokeLayer.foot(cell) - Vector2(0, 30), 46.0, Lights.LAMP, GLOWS, false)
 			add_child(light)
-			_poles.append({"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true, "light": light})
+			_poles.append({"at": SmokeLayer.foot(cell), "note": NOTES[(cell.x * 5 + cell.y) % NOTES.size()], "ready": true, "light": light, "rang": -GLEAMS, "cell": cell})
 		if WorldArt.about(ART, SmokeLayer.THINGS[cell]).has("globes"):
 			_lit_by(SmokeLayer.THINGS[cell], cell)
 	_lit_by("tree", SmokeLayer.TREE)
@@ -91,7 +95,7 @@ func _ready() -> void:
 
 func _lit_by(piece: String, cell: Vector2i) -> void:
 	for said: Array in WorldArt.about(ART, piece)["globes"]:
-		_globes.append([SmokeLayer.foot(cell) - WorldArt.foot(ART, piece) + Vector2(said[0], said[1]), float(said[2]), Glass.LIGHTS[int(said[3])]])
+		_globes.append([SmokeLayer.foot(cell) - WorldArt.foot(ART, piece) + Vector2(said[0], said[1]), float(said[2]), Glass.LIGHTS[int(said[3])], cell])
 
 
 ## The crater's, in the map's pixels.
@@ -126,6 +130,8 @@ func _process(delta: float) -> void:
 	if not world.player.aloft:
 		for pole in _poles:
 			_ring(pole)
+	if DayNight.is_night(GameState.world.steps) and sparks < 0.0 and fmod(_time, WIND) < delta:
+		_sound(_poles[int(_time / WIND) * 5 % _poles.size()], -20.0)
 	if sparks >= 0.0:
 		_burn(delta)
 	_air.queue_redraw()
@@ -137,9 +143,14 @@ func _ring(pole: Dictionary) -> void:
 	var off: float = (pole["at"] as Vector2).distance_to(world.player.position)
 	if off < NEAR and pole["ready"]:
 		pole["ready"] = false
-		Sound.play("crystal", false, pole["note"], -13.0)
+		_sound(pole, -13.0)
 	elif off > NEAR * 1.6:
 		pole["ready"] = true
+
+
+func _sound(pole: Dictionary, loud: float) -> void:
+	pole["rang"] = _time
+	Sound.play("crystal", false, pole["note"], loud)
 
 
 ## What the hero has made and left, on the tree.
@@ -157,7 +168,7 @@ func _hang() -> void:
 		var piece := GlassArt.hung(kept[i], 3, 0.34)
 		piece.position = Vector2(slots[i % slots.size()][0], slots[i % slots.size()][1]) - WorldArt.foot(ART, "tree") - Vector2(0, 3)
 		_tree.add_child(piece)
-		_mine.append([_tree.position + piece.position + Vector2(0, 7), 4.0, Glass.light(kept[i])])
+		_mine.append([_tree.position + piece.position + Vector2(0, 7), 4.0, Glass.light(kept[i]), SmokeLayer.TREE])
 
 
 # --- The sparks -----------------------------------------------------------------
@@ -171,7 +182,7 @@ func erupt() -> void:
 	if not GameState.settings.reduce_motion:
 		world.camera_rig.shake(1.5, 0.5)
 	world.camera_rig.stands_off = true
-	world.camera_rig.ahead = (lip() + Vector2(24, 80) - world.player.position).limit_length(180.0)
+	world.camera_rig.ahead = (lip() + Vector2(24, 62) - world.player.position).limit_length(180.0)
 
 
 func _burn(delta: float) -> void:
@@ -259,20 +270,24 @@ func _steam(i: int, time: float, dark: float) -> void:
 		_blot(_air, spot, 2.0 + by * 5.0, Color(0.93, 0.97, 0.95, 0.3 * sin(by * PI) * (1.0 - 0.6 * dark)))
 
 
-## All the glass there is taking light from her, one globe after the other; and the
-## sparks thrown up, each falling in its own curve, gold to red.
+## The globes of a pole that has just rung, lit up; and when she is at it, all the glass
+## there is, one after the other, and the sparks thrown up, each falling in its own curve,
+## gold to red.
 func _draw_embers() -> void:
+	for pole in _poles:
+		var left := 1.0 - (_time - float(pole["rang"])) / GLEAMS
+		if left > 0.0 and sparks < 0.0:
+			for globe in _globes.filter(func(one: Array) -> bool: return one[3] == pole["cell"]):
+				_gleam(globe, left)
 	if sparks < 0.0:
 		return
 	var ends := 1.0 - smoothstep(SHOW - 3.0, SHOW, sparks)
 	var all := _globes + _mine
 	for i in all.size():
-		var lit := clampf((sparks - 1.2) * 2.0 - i * 0.05, 0.0, 1.0) * ends * (0.8 + 0.2 * sin(sparks * 4.0 + i * 1.9))
-		for ring in 3:
-			_blot(_embers, all[i][0], float(all[i][1]) + 2.0 + ring * 4.0, Color(all[i][2] as Color, 0.15 * lit))
+		_gleam(all[i], clampf((sparks - 1.2) * 2.0 - i * 0.05, 0.0, 1.0) * ends * (0.8 + 0.2 * sin(sparks * 4.0 + i * 1.9)))
 	var mouth := lip()
 	var strong := smoothstep(0.0, 1.0, sparks) * (1.0 - smoothstep(SHOW - 3.0, SHOW - 1.0, sparks))
-	for i in SPARKS:
+	for i in SPARKS if not GameState.settings.reduce_motion else SPARKS / 5:
 		var life := 1.7 + fposmod(i * 0.618, 1.0) * 1.5
 		var since := sparks + i * 0.271
 		var age := fposmod(since, life)
@@ -284,3 +299,8 @@ func _draw_embers() -> void:
 		for back in 3:
 			var was := maxf(0.0, age - back * 0.035)
 			_embers.draw_rect(Rect2((mouth + thrown * was + Vector2(0, 56.0 * was * was)).round(), Vector2.ONE * (2.0 if back == 0 and tone < 3 else 1.0)), SPARK[mini(tone + back, 4)])
+
+
+func _gleam(globe: Array, lit: float) -> void:
+	for ring in 3:
+		_blot(_embers, globe[0], float(globe[1]) + 2.0 + ring * 4.0, Color(globe[2] as Color, 0.15 * lit))

@@ -291,7 +291,7 @@ func _draw_pipe() -> void:
 	var side := Vector2(-back.y, back.x)
 	if side.y > 0.0:
 		side = -side
-	for i in 190:
+	for i in 250:
 		var at := (_at + back * i).round()
 		var wood := i > 92
 		for k in range(-1 - int(wood), 2 + int(wood)):
