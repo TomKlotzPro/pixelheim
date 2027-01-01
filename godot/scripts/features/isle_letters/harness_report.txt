@@ -1,0 +1,4 @@
+# The Isle of Lost Letters' report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_lost(report)` in feature.gd.
+lost | where the hero stands with Constance, the letters in their arms, those in the bag and how many are delivered: carry:arms.0:bag.sister,goose:done.4

@@ -21,6 +21,7 @@ MAST = (7., 0.)
 TOP = 74.
 SEAT, LIES = (-18., 6.), (19.5, 5.6)  # along her and up: who steers, who lies in her bow
 FAR = -1e6
+LATE = False  # whether her sail has been stamped
 # which way her sail lies from the mast for each way she heads, in degrees on the sea's plane (0 right, 90 towards us): nearly as the
 # wind would have it, and never long on edge to the eye, for it is what one knows her by from afar
 LIES_TO = (188, 206, 230, 308, 330, 343, 352, 0, 6, 10, 16, 24, 34, 50, 130, 158)
@@ -224,6 +225,10 @@ def rigging(m, way, yaw, set_, flutter):
     code = np.where((far < edge) & (far > edge - 1.8) & (dv - du > 5), C('red', 3), code)
     code = np.where((far < 6.) & (far > 4.7), C('red', 1), code)
     code = np.where(far < 2.4, C('red', 3), code)
+    if LATE:  # Constance's postmark under it (the Isle of Lost Letters): a ring pressed once, and the bar the date goes in
+        du, dv = (u - .33) * chord, (v - .24) * (head - foot)
+        far = np.hypot(du, dv)
+        code = np.where(((far < 6.8) & (far > 5.2)) | ((far < 3.6) & (np.abs(dv - du * .25) < 1.1)), C('woad', 1), code)
     m.lay(p, code, 11)
     m.throws(p)
     # yard and sheet
@@ -277,6 +282,7 @@ def boat(way, set_, bob):
 
 
 def main():
+    global LATE
     out = [a for a in sys.argv[1:] if a.endswith('.png')]
     if out:
         ways = [int(a) for a in sys.argv[1:] if a.isdigit()] or list(range(WAYS))
@@ -307,6 +313,12 @@ def main():
         about['lamps'].append(said['lamp'])
         about['near'].append(int(said['near'][0] > said['near'][1]))
     save(whole, os.path.join(folder, 'boat'))
+    LATE = True  # the same once more with the stamp on, in boat_late.png
+    late = Cel(whole.w, whole.h)
+    for i, (w, s, b) in enumerate(frames):
+        for layer, cel in enumerate(boat(w, SAILS[s], b)[0]):
+            late.put(cel, i % cols * N, (i // cols + layer * lines) * H)
+    late.image().save(os.path.join(folder, 'boat_late.png'))
     with open(os.path.join(folder, 'boat.json'), 'w') as f:
         f.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(v)) for k, v in about.items()) + '\n}\n')
 

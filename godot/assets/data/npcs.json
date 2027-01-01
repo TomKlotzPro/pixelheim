@@ -1923,6 +1923,17 @@
       "knows": {"appointment_boots": "My boots! I had an appointment. ...With my bed. I was under it for two days. Keep them. They know the way out."}
     },
     {
+      "id": "constance",
+      "about": "The Isle of Lost Letters (features/isle_letters, her tale_isle_letters.json), by her scale before the office. Every hour finds her up. She says her own lines only where her feature has nothing to say.",
+      "mapId": "offing",
+      "x": 100,
+      "y": 26,
+      "sprite": "constance",
+      "name": "Constance",
+      "wander": false,
+      "lines": ["I don't read them. I weigh them. This one's an apology."]
+    },
+    {
       "id": "mire_pike",
       "about": "PIX-584: the Mirefen's side story (pike_wisp), at the east end of the bridge that took his trade.",
       "mapId": "mirefen",

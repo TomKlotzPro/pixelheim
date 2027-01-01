@@ -134,6 +134,7 @@
   "home_recruit": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "home_sailor": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_joiner": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
+  "constance": {"build": "bent_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "widow_red": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "lady_blue": {"build": "woman", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true},
   "home_saltmere_keeper": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4},

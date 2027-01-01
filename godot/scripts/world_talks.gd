@@ -37,6 +37,7 @@ func meet(beside: Dictionary) -> void:
 	var quest_word: bool = Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
 			or not GameState.questing.letter_for(id).is_empty() \
+			or not LostLetters.carried_for(id, GameState).is_empty() \
 			or Tales.word(id, GameState).get("kind", "") == "beat"
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
 	# A trader out in the Reach sells from their own pack.
@@ -80,7 +81,7 @@ func meet(beside: Dictionary) -> void:
 ## Whether the next word with `id` hands something over: a letter, a piece of
 ## the Post's or what a quest, or a tale, asked for.
 static func changes_hands(id: String) -> bool:
-	return Tales.word(id, GameState).has("item") or not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
+	return Tales.word(id, GameState).has("item") or not GameState.questing.letter_for(id).is_empty() or not GameState.posting.carried_for(id).is_empty() or not LostLetters.carried_for(id, GameState).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty()
 
 
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
@@ -211,6 +212,12 @@ func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
 		# Handed over at a hub it makes grow, the place shows it.
 		GameState.dialogue_closed.connect(func(_who: String) -> void: world.stage.after_post.call_deferred(), CONNECT_ONE_SHOT)
 		_open(box, _saying(npc, piece["said"]))
+		return true
+	# One fifty years late, off the Isle of Lost Letters: theirs once it is heard out.
+	var lost := LostLetters.carried_for(npc["id"], GameState)
+	if not lost.is_empty():
+		once_heard(LostLetters.deliver.bind(lost, GameState))
+		_open(box, _saying(npc, LostLetters.said(lost, GameState)).merged({"id": "tale"}, true))
 		return true
 	# Morvax once the night is behind him (PIX-253 step 10): his question
 	# while his choice waits - heard out, it opens the choice - and then his

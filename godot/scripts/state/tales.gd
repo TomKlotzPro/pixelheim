@@ -24,6 +24,7 @@ const IDS := [
 	"duet",
 	"geraniums",
 	"hessa",
+	"isle_letters",
 	"lamp",
 	"last_bucket",
 	"leaning_house",
@@ -258,6 +259,8 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 	var now := beat(id, state)
 	if now.is_empty():
 		return {}
+	if id == LostLetters.TALE:
+		now = LostLetters.lead(now, state)
 	var title: String = by_id(id)["title"]
 	var step: String = now.get("text", title)
 	var out := {}

@@ -1,0 +1,225 @@
+{
+  "about": "The Isle of Lost Letters (features/isle_letters; the rules, LostLetters): Constance's tale, and besides what Tales reads, `letters`, each with its `bag` (they are handed out a bag a day, in this order), `for` (who it is for), the `address` on its front, a riddle the journal repeats and never solves, what is `said` at the door (`before`: until the collar is off) and the `thanks` the hero finds in the village's post box some morning after; `weighs`, what Constance asks of a letter on her scale, its `basket` and her `right` word; `wrong`, by the basket named; and `says`, her other words by where things stand.",
+  "id": "isle_letters",
+  "title": "Better Late",
+  "who": "constance",
+  "when": {"kind": "seen", "sceneId": "isle:letters"},
+  "order": 90,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "constance",
+      "lines": [
+        "Mind your feet. That's somebody's birthday you're standing on.",
+        "Every letter that was ever lost comes in on this beach. I'm Constance. I sort them. I've never opened one.",
+        "I don't read them. I weigh them. Fetch me six off the sand, before the sea changes its mind."
+      ]
+    },
+    {
+      "id": "round",
+      "do": "own",
+      "text": "Deliver the lost letters",
+      "hint": "Six letters off the beach of the lost isle, for Constance's scale. Then a bag to deliver, fifty years late."
+    },
+    {
+      "id": "yours",
+      "do": "own",
+      "text": "Go back to Constance on the Isle of Lost Letters",
+      "hint": "They are all delivered. There is one pigeonhole she hasn't mentioned."
+    }
+  ],
+  "after": {
+    "constance": [
+      "Somebody wrote to me. Three lines. I weighed it. Then I did a terrible thing. I read it.",
+      "The gulls have asked for uniforms. I've given them string.",
+      "The post's lighter since you came. The sea is sulking."
+    ]
+  },
+  "kept": "Twelve letters reached their doors, fifty years late. Nobody complained about the fifty years.",
+  "reward": {"xp": 400, "gold": 150, "item": ""},
+  "letters": [
+    {
+      "id": "fog",
+      "bag": 1,
+      "for": "saltmere_ola",
+      "address": "To whoever shouts at the fog",
+      "said": [
+        "(She reads it twice.) \"Heard you. Came home.\" ...That's all there is. No name.",
+        "(Very quietly, for Ola.) All those nights, I thought I was shouting at weather."
+      ],
+      "thanks": "From Ola: \"Shouted last night. Somebody shouted back. It was Brin, telling me to go to bed. Still.\""
+    },
+    {
+      "id": "buckets",
+      "bag": 2,
+      "for": "settler_tomas",
+      "address": "To the man with the buckets, from the third window",
+      "said": [
+        "Third window. (A long look at where it was.) \"You never look up,\" it says.",
+        "I was looking at my feet. Forty years. Good feet. Wrong thing to look at."
+      ],
+      "thanks": "From Old Tomas: \"I look up now. I've walked into two doors and the mayor. Worth it.\""
+    },
+    {
+      "id": "window",
+      "bag": 2,
+      "for": "town_cat",
+      "address": "To whoever has the window with the cat",
+      "said": ["(The cat sits down on the letter. The matter is closed.)", "(It was never about the window.)"],
+      "thanks": "No name on this one. A paw print, and half a fish."
+    },
+    {
+      "id": "leans",
+      "bag": 2,
+      "for": "villager_bram",
+      "address": "To the one who leans",
+      "said": [
+        "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was straight when I bought it.\"",
+        "That's for my dad, that is. He leaned as well. (He stands up straight. He thinks better of it.)"
+      ],
+      "thanks": "From Bram: \"Found the fence. Leaned on it. Sorry, neighbour. It's a very good fence.\""
+    },
+    {
+      "id": "sister",
+      "bag": 3,
+      "for": "saltmere_wenna",
+      "address": "To my sister, who will be asleep",
+      "said": [
+        "(She knows the hand before she has it.) That's Tam's. He never could wait for morning.",
+        "\"Left you some stew. Back by spring.\" ...(It goes into her sleeve, next to the wrist.) Spring, he says."
+      ],
+      "thanks": "From Wenna: \"I wasn't asleep, you know. I heard him go. It's nice that he thought so.\""
+    },
+    {
+      "id": "goose",
+      "bag": 3,
+      "for": "reach_odile",
+      "address": "To my wife's goose. You know what you did",
+      "said": [
+        "That'll be Duchess's grandmother. It runs in the family. (She reads it out. Duchess stands very straight.)",
+        "(Duchess eats the signature.) She says they'd do it again."
+      ],
+      "thanks": "From Odile: \"Duchess has kept the envelope. She bites it on Sundays.\""
+    },
+    {
+      "id": "merchant",
+      "bag": 3,
+      "for": "shopkeeper",
+      "address": "To the finest merchant in the Reach",
+      "said": [
+        "At last! Somebody has noti... It's a bill. From my own father. With fifty years' interest.",
+        "...There's a small heart drawn beside the interest. He's charged me for the ink."
+      ],
+      "thanks": "From Odo: \"I've paid it. Left pocket to right pocket. Father would have taken a fee for that.\""
+    },
+    {
+      "id": "bottle",
+      "bag": 4,
+      "for": "kid_pip",
+      "address": "To the first child who asks what's in the bottle",
+      "said": ["What's in the bottle? (Pop.) Nothing! It's empty!", "No. Wait. It's old air. It's from before me. (The cork goes back in, very fast.)"],
+      "thanks": "From Pip: \"I let Nell smell it. Once. She says it smells of before.\""
+    },
+    {
+      "id": "gate",
+      "bag": 4,
+      "for": "greyhold_fenwick",
+      "address": "To the man on the gate",
+      "said": [
+        "\"Relief comes Tuesday. Hold till then.\" (He looks at the date. He stands a little straighter.)",
+        "Fifty years. ...It doesn't say which Tuesday."
+      ],
+      "thanks": "From Fenwick: \"Tuesday. Nobody came. I'd made two cups, in case. Ulla had the other.\""
+    },
+    {
+      "id": "smith",
+      "bag": 4,
+      "for": "smith",
+      "address": "To the smith. If it's another smith by now, never mind",
+      "said": [
+        "That's for my gran. There's a horseshoe in it. \"Returned. It was not lucky.\"",
+        "(She turns it the other way up, and hangs it over the door.) Try it now."
+      ],
+      "thanks": "From Hilda: \"It fell off the door and missed me. So it works.\""
+    },
+    {
+      "id": "author",
+      "bag": 5,
+      "for": "auberon",
+      "address": "To the author of the play about the fish",
+      "said": [
+        "\"I laughed until I was asked to leave.\" A review! All my life I have waited for a review!",
+        "...It was a tragedy. The fish dies. Never mind. Never mind! Somebody laughed!"
+      ],
+      "thanks": "From Auberon: \"The fish play is a comedy now. I have changed nothing.\""
+    },
+    {
+      "id": "old",
+      "bag": 5,
+      "for": "elder",
+      "address": "To M., to be opened when you're old",
+      "said": [
+        "That's my own hand. I was nineteen. We were leaving for the mountain in the morning. (She opens it.)",
+        "\"Did we do it?\" ...(She folds it very small.) Yes, you little fool. We did."
+      ],
+      "before": [
+        "That's my own hand. I was nineteen. We were leaving for the mountain in the morning. (She opens it.)",
+        "\"Did we do it?\" ...(She folds it very small.) Not yet, you little fool. Nearly."
+      ],
+      "thanks": "From Maren: \"I've written back to her. I know perfectly well where it'll end up.\""
+    }
+  ],
+  "baskets": [{"id": "love", "label": "It's a love letter"}, {"id": "bill", "label": "It's a bill"}, {"id": "sorry", "label": "It's an apology"}],
+  "weighs": [
+    {
+      "clue": "Hold this. Light as a feather. Written small, crossed out, and written smaller. What is it?",
+      "basket": "sorry",
+      "right": "An apology. You can feel where the pen stopped to be brave."
+    },
+    {"clue": "Heavy, for one page. And somebody has kissed the flap. Or eaten jam.", "basket": "love", "right": "Love. It was jam. It's still love."},
+    {
+      "clue": "Folded once, dead straight. No scent, no smudge. There's another just like it a month behind.",
+      "basket": "bill",
+      "right": "A bill. Nothing else on earth is that sure of itself."
+    },
+    {"clue": "Four stamps on it, where one would do.", "basket": "love", "right": "Love. Nobody ever overpaid a bill."},
+    {
+      "clue": "Posted, fished out of the box with a string, and posted again. You can see the tooth marks.",
+      "basket": "sorry",
+      "right": "Sorry. It's always the second try that means it."
+    },
+    {"clue": "Nine pages. I can hear nine. All in the same temper.", "basket": "bill", "right": "A bill, with remarks."},
+    {"clue": "No name on the back. No name on the front. Only: \"You.\"", "basket": "love", "right": "Love. They always think it's obvious."},
+    {"clue": "There's a button in this one. Only the one. I can feel it.", "basket": "sorry", "right": "Sorry. So that's where the button went."}
+  ],
+  "wrong": {
+    "love": "Love? (She looks at you, then at it.) That's sweet of you. I'll move it when you've gone.",
+    "bill": "A bill? (She puts it back on the scale, for its feelings.) No, dear.",
+    "sorry": "Sorry? So it ought to be. But it isn't."
+  },
+  "says": {
+    "few": ["That's %d. The sea has better manners than that. Six, and we'll see what they weigh."],
+    "none": ["Down there, where it's wet. It puts them down with one wave and takes them back with the next."],
+    "give_one": ["One a day. Those are the rules. I wrote the rules. This one's only fifty years late."],
+    "give": ["%d today. The rules are getting old. So am I. Well, go on. Read me the fronts."],
+    "carry": ["They won't deliver themselves. I gave them fifty years to try."],
+    "tomorrow": ["One bag, one tide. Come back in the morning. The sea likes to sleep on things."],
+    "nobody": ["The rest are for people you've yet to meet. So have I, come to that. Come back when you know more of them."],
+    "yours": [
+      "That's the last. There's one pigeonhole left, bottom row. I've dusted it. It has your name on.",
+      "It came in the week of your fire. No stamp. I weigh it every night, and it never weighs a thing."
+    ],
+    "letter": [
+      "(It's your own hand. The first night, by what was left of the light, and nowhere to post it.)",
+      "\"I delivered it. It said no help was coming. That's out of date now. I think I'll stay.\""
+    ],
+    "stamp": ["No, don't tell me. I only weigh them. (She stamps your bag. Then, while she's at it, your sail.) Better late."],
+    "hole": [
+      "(Pigeonholes, twelve storeys of them. Bottom row, last on the left: the only one with no dust.)",
+      "(It has your name on. Constance is looking at the sea, very hard.)"
+    ],
+    "hole_after": ["(Your pigeonhole. Empty now. No: there's a biscuit in it, and a slip of paper. \"Two ounces.\")"],
+    "again": ["(She weighs all six, twice.) Two sorry, three in love, and a laundry list. That's a good day. Here, for the shoes."]
+  }
+}
