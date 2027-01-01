@@ -15,9 +15,6 @@ const ALONE := 10.0 * MapView.TILE
 const COMES_FROM := [12, 20]
 const WALK_S := 30.0
 
-## Who has come back today, by instance, till they have said their piece.
-var _back := 0
-
 
 func flags_after() -> String:
 	return "--pebbles"
@@ -44,8 +41,8 @@ func gave_up(world: Node, foe: Enemy) -> void:
 	_says(world as World, foe, who["plea"])
 
 
-## `words` over its head once it has stepped back, and not over the gold of the friend who
-## fell beside it, still rising. One the hero has answered meanwhile pleads no more.
+## `words` over its head once there is room for them: on the screen, and not over the gold
+## of the friend who fell beside it. One the hero has answered meanwhile pleads no more.
 func _says(world: World, foe: Enemy, words: String) -> void:
 	var theirs := foe.get_instance_id()
 	var ink := WorldFx.ink_of(words).size
@@ -56,7 +53,7 @@ func _says(world: World, foe: Enemy, words: String) -> void:
 			return
 		var at := it.global_position + Vector2(0, it.drawing.bar_at - 12.0)
 		var room := Rect2(at - Vector2(ink.x / 2.0, 0), ink).grow(4.0)
-		if not world.fx.shown().any(func(other: Rect2) -> bool: return other.intersects(room)):
+		if world.camera_rig.view_rect().encloses(room) and not world.fx.shown().any(func(other: Rect2) -> bool: return other.intersects(room)):
 			world.fx.say(words, at)
 			return
 
@@ -143,10 +140,6 @@ func every_second(world: World) -> void:
 # --- Those who were robbed -------------------------------------------------------------
 
 func _come_back(world: World) -> void:
-	var foe := instance_from_id(_back) as Enemy if _back != 0 else null
-	if foe != null and not foe.dying and world.camera_rig.in_view(foe.global_position):
-		_says(world, foe, Mercy.one(foe.get_meta(&"robbed"))["back"])
-		_back = 0
 	var who := Mercy.comes_back(GameState)
 	var today := Gathering.day_of(GameState.world.steps)
 	if who.is_empty() or int(GameState.sky_told.get("mercy_back", -1)) == today or world.map.id not in Mercy.data()["wilds"] or world.foes.in_fight() or GameClock.played() - world.foes.arrived_at < SETTLED_S:
@@ -168,7 +161,7 @@ func _bring_back(world: World, who: Dictionary) -> bool:
 		var foe: Enemy = world.foes.spawn_enemy(kind, near[i % near.size()], world.map.region_at(at), "", false, true, Vector2i(-1, -1), 0, {"name": Mercy.person(who["id"])["name"]} if i == 0 else {})
 		if i == 0:
 			foe.set_meta(&"robbed", who["id"])
-			_back = foe.get_instance_id()
+			_says(world, foe, who["back"])
 		# Held to it whatever the levels, and no leash for long enough to get here.
 		foe.woken = true
 		foe.at_bay = true
@@ -211,7 +204,6 @@ func _read(world: World) -> void:
 ## `--mercy crumb:robbed,mog:go`: what was done with them, the day before; `crumb:back`,
 ## one robbed who has been back already.
 func before_first_map(flags: HarnessFlags) -> void:
-	_back = 0
 	for said: String in flags.list("--mercy"):
 		var id := said.get_slice(":", 0)
 		var way := said.get_slice(":", 1)

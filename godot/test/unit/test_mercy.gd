@@ -137,11 +137,16 @@ func test_only_the_last_struck_low_gives_up() -> void:
 
 func test_with_its_hands_up_only_the_heros_next_blow_ends_it() -> void:
 	var foe := _foe(1)
+	foe.world.player.position = Vector2(-12, 0)
 	foe.ailments.effects.append({"kind": "poison", "turnsLeft": 3, "power": 1})
 	foe.hunting = true
 	foe.fighter["hp"] = 5
 	assert_true(foe.enter(EnemyState.YIELD))
 	assert_eq([foe.hunting, foe.ailments.effects.is_empty(), foe.mode], [false, true, "yield"], "nobody hunts, nothing ails it")
+	var back := Vector2.ZERO
+	while foe.wounds.knock_left > 0.0:
+		back += foe.wounds.shove(1.0 / 60.0) / 60.0
+	assert_almost_eq(back.x, EnemyWounds.GIVES_UP_AT - 12.0, 3.0, "a step back from the hero, to where what it drops lies on neither")
 	foe.take_hit(3, Vector2.ZERO)
 	foe.wounds.chip(99, Color.WHITE)
 	foe.wounds.seared(99, null, false)
@@ -154,3 +159,7 @@ class StubFoes extends RefCounted:
 
 class StubWorld extends Node2D:
 	var foes := StubFoes.new()
+	var player := Node2D.new()
+
+	func _init() -> void:
+		add_child(player)
