@@ -102,7 +102,7 @@ func _open() -> void:
 	iron_shown.material.shader = preload("res://shaders/hot_iron.gdshader")
 	iron_shown.material.set_shader_parameter("heats", HEATS)
 	glow = Sprite2D.new()
-	glow.texture = WorldArt.texture(ART, "light")
+	glow.texture = preload("res://assets/world/hands_forge_light.png")
 	glow.material = Lights.glow()
 	over = Over.new()
 	over.of = self
