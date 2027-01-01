@@ -67,7 +67,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return false
 	for place: Dictionary in Slates.here(world.map.id):
 		if _on_stand(place, cell):
-			world.interaction.talks._open_stall(place["counter"])
+			world.interaction.talks.open_stall(place["counter"])
 			return true
 		# Read out, for whoever can't tell a chalked fish from a chalked lemon.
 		var names := []

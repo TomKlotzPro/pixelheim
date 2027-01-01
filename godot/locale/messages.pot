@@ -22505,6 +22505,10 @@ msgid "Not to be opened. You'll want to. I've written it twice."
 msgstr ""
 
 #: assets/data/loads.json
+msgid "Not with this on your back. It goes by the road: that's what they pay for."
+msgstr ""
+
+#: assets/data/loads.json
 msgid "Oink!"
 msgstr ""
 

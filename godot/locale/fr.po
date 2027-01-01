@@ -22505,6 +22505,10 @@ msgid "Not to be opened. You'll want to. I've written it twice."
 msgstr "À ne pas ouvrir. Vous en aurez envie. Je l'ai écrit deux fois."
 
 #: assets/data/loads.json
+msgid "Not with this on your back. It goes by the road: that's what they pay for."
+msgstr "Pas avec ça sur le dos. Ça passe par la route : c'est pour ça qu'on vous paie."
+
+#: assets/data/loads.json
 msgid "Oink!"
 msgstr "Groin !"
 
