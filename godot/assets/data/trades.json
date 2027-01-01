@@ -1,5 +1,5 @@
 {
-  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step. `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen). `gesture`, the GestureScreen a trade's pieces are made with.",
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step. `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen). `gesture`, the GestureScreen a trade's pieces are made with; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
   "trades": [
     {
       "id": "mining",
@@ -13,7 +13,26 @@
       "name": "Smithing",
       "teacher": "smith",
       "feeds": [],
-      "tool": ["A hammer that was Hilda's", "A hammer with your grip", "A hammer with your mark"]
+      "tool": ["A hammer that was Hilda's", "A hammer with your grip", "A hammer with your mark"],
+      "gesture": "res://scripts/features/hands/forge_screen.gd",
+      "irons": {
+        "beast_cleaver": "axehead",
+        "blackiron_axe": "axehead",
+        "long_watch": "spearhead",
+        "emberwood_staff": "band",
+        "deeproot_bow": "band",
+        "reed_buckler": "band",
+        "saltwood_buckler": "band",
+        "oilskin": "buckle",
+        "greenwood": "buckle",
+        "nightjar": "buckle",
+        "weapon": "blade",
+        "head": "helm",
+        "hands": "cuff",
+        "feet": "cuff",
+        "body": "plate",
+        "offhand": "boss"
+      }
     },
     {
       "id": "woodcutting",

@@ -2,11 +2,11 @@ class_name BenchScreen
 extends GestureScreen
 ## areas: trade screen
 ## The bench one works at, and the wall behind it where what one knows how to make hangs (BenchWall).
-## The arrows go from hook to hook; the piece under the hand comes down on the bench, big, with its
-## stuff beside it, and down from the wall one goes to what there is to choose for a piece of gear:
-## the grip (the stat it lends) and the bath (the quirk a superb one has). Then the trade's own
-## gesture (trades.json's `gesture`), or, once it was made well, the same again with no gesture;
-## the piece is held up, and a superb one may be named. Drawn by tools/hand/bench.py.
+## The arrows go from hook to hook, and the piece under the hand is on the bench, big, with what it
+## takes. E takes it down: for a piece of gear the hand is then on what there is to choose, the grip
+## (the stat it lends) and the bath (the quirk a superb one has), and E again is the trade's own
+## gesture (trades.json's `gesture`). Once it was made well, one key makes the same again with no
+## gesture. The piece is held up, and a superb one may be named. Drawn by tools/hand/bench.py.
 
 const ART := "bench"
 const STONE := preload("res://assets/world/bench_wall.png")
@@ -17,12 +17,14 @@ const HIGH := 118.0
 ## What is on the bench, by its middle or its corner.
 const LAID := Vector2(47, 163)
 const SLIP := Vector2(94, 121)
-const STUFF := Vector2(97, 177)
+const SLATE := Vector2(94, 174)
+const STUFF := Vector2(102, 180)
 const GRIPS := Vector2(297, 131)
 const BATHS := Vector2(297, 172)
 const STEP := 28.0
 ## Where a piece is held up, and its card under it.
-const HELD_AT := Vector2(213, 78)
+const HELD_AT := Vector2(213, 76)
+const PLATE := Vector2(213, 189)
 const CHALK := Color("ded6cc")
 const CHALKED := Color("948c9a")
 enum { WALL, GRIP, BATH, HELD }
@@ -43,6 +45,9 @@ var field: LineEdit
 var stones: Stones
 var picture: Picture
 var lamp: Sprite2D
+## A piece held up, and the light it is held in.
+var halo: Sprite2D
+var held: Sprite2D
 var words: Control
 ## How far along the wall one looks, in its pixels.
 var far := 0.0
@@ -66,6 +71,14 @@ func _open() -> void:
 	for part: Control in [stones, lit, picture]:
 		_put_on(part)
 	lit.size.y = HIGH
+	halo = Sprite2D.new()
+	halo.texture = WorldArt.texture(ART, "light")
+	halo.material = Lights.glow()
+	halo.position = HELD_AT
+	halo.modulate = Color(1, 1, 1, 1.6)
+	held = Sprite2D.new()
+	stage.add_child(halo)
+	stage.add_child(held)
 	words = Control.new()
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(words)
@@ -134,6 +147,8 @@ func choices(of: int) -> Array:
 		return []
 	if of == GRIP:
 		return Text.doc("trades")["grips"]
+	if of != BATH:
+		return []
 	return [] if item().has("set") or item().has("quirk") else Text.doc("trades")["baths"]
 
 
@@ -173,7 +188,9 @@ func _command(event: InputEvent) -> Callable:
 			return _put_it_on if _wearable() else _put_down
 		return _put_down if _closes_on(event) else Callable()
 	if event.is_action_pressed("interact"):
-		return work
+		return _take_it
+	if row != WALL and _closes_on(event):
+		return _to_row.bind(WALL)
 	if event.is_action_pressed("attack") and _again():
 		return craft.bind(Afternoons.MISSED)
 	var turned := Controls.paged(event)
@@ -190,8 +207,6 @@ func _go(way: Vector2i) -> void:
 		var next := BenchWall.beside(hooks, at, way)
 		if next >= 0:
 			take_down(next)
-		elif way == Vector2i.DOWN and not choices(GRIP).is_empty():
-			_to_row(GRIP)
 		return
 	if way.y != 0:
 		if row + way.y == WALL or not choices(row + way.y).is_empty():
@@ -202,9 +217,15 @@ func _go(way: Vector2i) -> void:
 	_choose(row, all[wrapi(now + way.x, 0, all.size())]["id"])
 
 
+## E: off its hook, the hand on its grip; then to work.
+func _take_it() -> void:
+	if row == WALL and can() and not choices(GRIP).is_empty():
+		_to_row(GRIP)
+	else:
+		work()
+
+
 func _to_row(to: int) -> void:
-	if to > BATH:
-		return
 	row = to
 	Sound.play("ui_tick", true, 1.0, -10.0)
 	_refresh()
@@ -264,7 +285,7 @@ func _touched(where: Vector2) -> void:
 		for i in hooks.size():
 			if Rect2(hooks[i]["at"] - Vector2(far + 2, 2), Vector2(32, 32)).has_point(where):
 				if clicked_again(hooks[i]["entry"]["id"]) and i == at:
-					work()
+					_take_it()
 				else:
 					take_down(i)
 				return
@@ -334,6 +355,11 @@ func craft(grade: int) -> void:
 	made = {"entry": recipe(), "count": result["count"], "piece": GameState.pack.gear[-1] if item().has("slot") else {}, "says": result["level_line"]}
 	row = HELD
 	Sound.play("craft")
+	held.texture = twice(ItemIcons.large(recipe()["itemId"]))
+	held.position = HELD_AT
+	if not still:
+		held.position = LAID
+		create_tween().tween_property(held, "position", HELD_AT, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_refresh()
 	if made["piece"].get("made", {}).get("grade", Afternoons.MISSED) == Afternoons.SUPERB:
 		_ask_name()
@@ -341,12 +367,15 @@ func craft(grade: int) -> void:
 
 ## A superb one may have a name, and is as good without.
 func _ask_name() -> void:
-	field = PetsScreen.name_field("", Rect2(Vector2(113, 161) * PX, Vector2(200, 13) * PX))
+	field = PetsScreen.name_field("", Rect2((PLATE - Vector2(65, 7)) * PX, Vector2(130, 14) * PX))
 	field.placeholder_text = Text.t("Does it have a name?")
-	field.add_theme_color_override("font_placeholder_color", Color(UiStyle.FADED, 0.8))
+	field.add_theme_color_override("font_placeholder_color", Color(UiStyle.INK, 0.72))
+	for color: String in ["font_color", "font_selected_color", "caret_color"]:
+		field.add_theme_color_override(color, UiStyle.INK)
 	field.text_submitted.connect(func(_text: String) -> void: _named())
 	words.add_child(field)
 	field.grab_focus()
+	picture.queue_redraw()
 
 
 func _named() -> void:
@@ -426,6 +455,8 @@ func _says(text: String) -> void:
 func _refresh(said := "") -> void:
 	Layout.clear(words)
 	lamp.visible = row != HELD
+	halo.visible = row == HELD
+	held.visible = row == HELD
 	lamp.position = hooks[at]["at"] + Vector2(14 - far, 14)
 	picture.queue_redraw()
 	_keys = ""
@@ -469,11 +500,11 @@ func _card() -> void:
 		_word(text, Vector2(213, y), 176, sizes, color, bold, "center")
 	var id: String = made["entry"]["itemId"]
 	if piece.is_empty():
-		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 133, [26, 24, 22, 20], UiStyle.INK, true)
-		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 146, [20, 18, 16], UiStyle.FADED)
+		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 131, [26, 24, 22, 20], UiStyle.INK, true)
+		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 144, [20, 18, 16], UiStyle.FADED)
 		return
-	middle.call(GameState.pack.gear_name(piece), 133, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
-	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 144, [20, 18, 16], UiStyle.INK)
+	middle.call(GameState.pack.gear_name(piece), 131, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
+	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 143, [20, 18, 16], UiStyle.INK)
 	var quirk := InventoryState.quirk_line(id, piece)
 	if quirk != "":
 		middle.call(quirk, 152, [20, 18, 16], UiStyle.EPIC)
@@ -487,10 +518,10 @@ func _keys_now() -> String:
 		return "{key:interact}  put it on      Esc  put it down" if _wearable() else "{key:interact}  go on"
 	var out := "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  choose"
 	if can():
-		out += "      {key:interact}  make it"
+		out += "      {key:interact}  make it" if row != WALL or choices(GRIP).is_empty() else "      {key:interact}  take it down"
 	if _again():
 		out += "      {key:attack}  as last time"
-	return out + "      Esc  leave"
+	return out + ("      Esc  leave" if row == WALL else "      Esc  hang it back")
 
 
 # --- Its pictures ---------------------------------------------------------------------------
@@ -591,15 +622,16 @@ class Picture:
 			_put("further_left", Vector2(7, 60))
 		if of._page() < of.pages() - 1:
 			_put("further_right", Vector2(SIZE.x - 7, 60))
+		if of.row in [GRIP, BATH]:
+			draw_rect(Rect2(0, 0, SIZE.x, HIGH), Color(UiStyle.NIGHT, 0.45))
 
 
 	func _bench() -> void:
 		if of.row == HELD:
-			draw_rect(Rect2(Vector2.ZERO, SIZE), Color(UiStyle.NIGHT, 0.62))
-			_put("light", HELD_AT, Color(1, 1, 1, 3))
-			_put("slip", Vector2(119, 124))
-			var up := BenchScreen.twice(ItemIcons.large(of.made["entry"]["itemId"]))
-			draw_texture(up, (HELD_AT - up.get_size() / 2.0).round())
+			draw_rect(Rect2(Vector2.ZERO, SIZE), Color(UiStyle.NIGHT, 0.8))
+			_put("slip", Vector2(119, 122))
+			if of.field != null:
+				_put("plate", PLATE)
 			return
 		_put("hide", LAID)
 		_put("slip", SLIP)
@@ -618,14 +650,15 @@ class Picture:
 
 	## What it takes, each thing as many times as it takes it; what the pack lacks, in chalk.
 	func _stuff() -> void:
+		_put("slate", SLATE)
 		var needs: Dictionary = of.recipe()["needs"]
 		var many: int = needs.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
-		var step := minf(13.0, (170.0 - needs.size() * 8.0) / many)
+		var step := minf(13.0, (168.0 - needs.size() * 8.0) / many)
 		var x := STUFF.x
 		for need: String in needs:
 			var icon := ItemIcons.texture(need)
 			var held := Catalog.held(GameState.pack.items, need)
 			for i in int(needs[need]):
-				draw_texture(icon if i < held else BenchScreen.chalked(icon), Vector2(x, STUFF.y + i % 2 * 6).round())
+				draw_texture(icon if i < held else BenchScreen.chalked(icon), Vector2(x, STUFF.y + i % 2 * 5).round())
 				x += step
 			x += 8.0

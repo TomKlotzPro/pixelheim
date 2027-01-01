@@ -6,6 +6,8 @@ extends GestureScreen
 ## cherry. Forging says what comes of it; the picture is tools/hand/hands_forge.py's, drawn piece
 ## by piece on its own pixels: what is behind the iron (Under), the iron itself in its heat's
 ## colours (hot_iron.gdshader), what is before it (Over). Left with Esc, nothing of it is kept.
+## It is the trade's own gesture too (`entry`, BenchScreen): the iron the hero's piece begins with,
+## drowned in the bath that was chosen for it.
 
 const ROOM := preload("res://assets/world/hands_forge_room.png")
 const HEATS := preload("res://assets/world/hands_heats.png")
@@ -64,6 +66,9 @@ var _tag := 0
 
 func _open() -> void:
 	_lay(ROOM.get_size(), Rect2(299, 125, 122, 40))
+	if not entry.is_empty():
+		piece = Forging.iron_of(entry["itemId"])
+		row = Hands.job("forge")
 	iron = Forging.new(WorldArt.about(IRONS, piece)["blows"])
 	for each in Forging.PIECES.slice(0, clampi(GameState.settlement.town_tier, 1, Town.MAX_TIER) + 1):
 		shelf[each] = Forging.kept(each, GameState.settlement.hands)
@@ -283,7 +288,11 @@ func _heating(delta: float) -> void:
 				_drown()
 		DROWNED:
 			since += delta
-			if since >= SHOWN[3]:
+			if not entry.is_empty():
+				# It goes on to its grip, at the bench.
+				if since >= SHOWN[2]:
+					close()
+			elif since >= SHOWN[3]:
 				if shelf[piece] != iron.grade() or not over.hung:
 					over.hung = true
 					shelf[piece] = iron.grade()
@@ -383,6 +392,8 @@ class Under:
 		ForgeScreen.put(self, "fire", 0 if of.still else int(_t * 9.0) % 8, Vector2(4, 74))
 		_her()
 		ForgeScreen.put(self, "front", 0, ForgeScreen.FRONT)
+		if of.picks.get("quirk", "") not in ["", "keen"]:
+			ForgeScreen.put(self, "water_" + String(of.picks["quirk"]), 0, Vector2(320, 171))
 
 
 	func _her() -> void:
@@ -513,7 +524,7 @@ class Over:
 		if of.since < when[0] or of.since >= when[3]:
 			return
 		var grade := of.iron.grade()
-		if of.since < when[2]:
+		if of.since < when[2] or not of.entry.is_empty():
 			var far := 1.0 if of.still else ease(clampf((of.since - when[0]) / (when[1] - when[0]), 0.0, 1.0), 0.4)
 			ForgeScreen.put(self, of.piece, grade, ForgeScreen.OVER_WATER.lerp(ForgeScreen.SLATE, far))
 			# Its drawing over it: one sees whether it fits.

@@ -15,6 +15,7 @@ W, H = 427, 240
 EDGE, UNDER = 213, 225                                                    # where the top turns down, and where it stops
 HIDE = '8a5a48 6d4440 52333a 3c2632 2a1c2b'.split()
 PAPER = 'fbf1d6 f1e0b8 dcc391 b89a68 8a6c4c'.split()
+CHALKBOARD = '565b76 42465f 34374d 282a3d'.split()
 BRASS = 'ffe9a0 f2c14e c98a34 8a5a2c 54362a'.split()
 
 
@@ -125,6 +126,14 @@ def slip():
     fold = poly((w - 2, h - 9), (w - 10, h - 2), (w - 10, h - 9)); l.put(fold, PAPER[2]); l.put(edge(fold, 0, -1), PAPER[3]); return l.image()
 
 
+def slate():
+    """A school slate laid flat: what it takes is put on it, and what is lacking is drawn there in chalk."""
+    w, h = 188, 35; l = Layer(w, h); f = box(1, 1, w - 2, h - 2); l.ink(f, OAK[3], LINE); l.tone(f, OAK, lambda x, y: 2.5 + x / 150 + (y > 28) * .5, 1.2, (20, 2), 14); l.runs(f, 4); l.put(edge(f, 0, -1) | edge(f, -1, 0), OAK[1]); l.put(edge(f, 0, 1) | edge(f, 1, 0), OAK[5])
+    m = box(5, 5, w - 10, h - 10); l.ink(m, CHALKBOARD[1], OAK[6]); l.tone(m, CHALKBOARD, lambda x, y: 1.2 + (y - 5) / 26 + x / 240, 1.0, (26, 3), 61); l.runs(m, 6); l.put(edge(m, 0, -1), CHALKBOARD[-1])
+    for x, y in ((3, 3), (w - 4, 3), (3, h - 4), (w - 4, h - 4)): l.put({(x, y)}, OAK[6])
+    return l.image()
+
+
 # ---- what one chooses --------------------------------------------------------------
 
 def tone3(l, m, c, line=LINE): l.ink(m, c[1], line); l.put(edge(m, -1, 0) | edge(m, 0, -1), c[0]); l.put(edge(m, 1, 0) | edge(m, 0, 1), c[2])
@@ -182,6 +191,14 @@ def further(way):
     return l.image()
 
 
+def plate():
+    """The brass a name is cut in, two rivets in it."""
+    w, h = 150, 20; l = Layer(w, h); m = box(2, 1, w - 4, h - 2) | box(1, 2, w - 2, h - 4); l.ink(m, BRASS[1], LINE); l.put({q for q in m if q[1] > h - 7}, mix(BRASS[1], BRASS[2], .45)); l.put({q for q in m if q[1] < 4}, BRASS[0]); l.put(edge(m, 0, 1), BRASS[3]); l.put(edge(m, 1, 0), BRASS[2])
+    l.put({(x + d, y) for x in (30, 92) for y in range(4, h - 5) for d in range(7) if (x + d + y) % 3 == 0 and 2 < d < 6}, BRASS[0])
+    for x in (7, w - 8): o = oval(x, h / 2, 2.2, 2.2); l.ink(o, BRASS[2], BRASS[3]); l.put({(x - 1, h // 2 - 1)}, 'fff8d8')
+    return l.image()
+
+
 def ring(w=38, h=38):
     """The chalk run round the place one's hand is at, by somebody in no hurry: it doesn't quite close."""
     l = Layer(w, h); cx, cy = w / 2 - .5, h / 2 - .5
@@ -215,7 +232,7 @@ def light():
 
 
 def pieces():
-    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
+    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
     for i, kind in enumerate(('strength', 'intelligence', 'dexterity', 'defense', 'endurance')): out['grip_' + kind] = ([grip(kind)], (14, 10))
     for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12))
     return out

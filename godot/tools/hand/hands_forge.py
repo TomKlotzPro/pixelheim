@@ -163,6 +163,17 @@ def front():
     return l
 
 
+def water(kind):
+    """The trough's water with something in it (the bench's baths, bench.py's `bath`), to lie over it."""
+    wet = {'fleet': 'f8f0c0 e6d98a c9b44e 9a8434 6a5a34 40382e', 'leech': 'd06a62 a8384a 7e2340 561a38 381430 220e26', 'packmule': 'f4dcae d09a58 a06c3a 70482e 4a3030 2c2028', 'finisher': '8a82c0 544a86 372f62 251f48 181434 0e0c22'}[kind].split()
+    l = Layer(104, 24, (320, 171)); cx, cy = 372, 182.5; w = oval(cx, cy, 50, 9.6); l.tone(w, wet, lambda x, y: 3.9 - (y - cy + 9) / 9 + (x - cx) / 60, 2.0, (17, 1.6), 53); l.runs(w, 4)
+    l.put({q for q in box(330, 180, 20, 1) | box(336, 184, 14, 1) | box(326, 183, 7, 1)}, 'c9783f'); l.put(box(334, 181, 9, 1), 'f2a85c')
+    if kind == 'finisher': l.put({(350, 178), (362, 186), (381, 179), (394, 184), (376, 188), (409, 181), (345, 187)}, 'f2ecff')
+    if kind == 'packmule':
+        for x, y in ((395, 178), (402, 180), (408, 183), (398, 183), (390, 176)): l.put(oval(x, y, 4, 2) & w, 'fff0d0')
+    return l.image()
+
+
 # ---- Hilda -----------------------------------------------------------------------
 
 AT, N = (168, 44), 128                                                    # where her picture stands, and how big it is
@@ -331,6 +342,27 @@ IRONS = {
                         holes=[(-34, -17, 1.3)], cuts=COCKS_CUTS, rod=True,
                         blows=[1, 1, 2, 0, 2, 1, 0, 2, 0, 1, 2, 2, 0, 1]),
 }
+DAILY = list(IRONS)                                                       # what hangs on her beam, and lies in her window
+
+
+def standing(wide, top, foot):
+    """A shape seen from the front, from its height and its foot along it."""
+    return dict(upright=True, line=lambda s: (wide * (2 * s - 1), (top(s) + foot(s)) / 2), half=lambda s: max(.6, (foot(s) - top(s)) / 2))
+
+
+# What a smith's own pieces begin with (trades.json's `irons`): a blade, a helm's shell, the iron of a shield...
+IRONS.update({
+    'blade': dict(line=lambda s: (-54 + 109 * s, 0), half=spline([(0, 2.4), (.14, 2.6), (.17, 9), (.24, 8), (.7, 7), (.9, 5.4), (1, .5)]), holes=[], rib=True, blows=[1, 2, 0, 1, 2, 2, 1, 0, 1, 2, 0, 2]),
+    'axehead': dict(line=lambda s: (-46 + 86 * s, 2 + 3 * s * s), half=spline([(0, 11), (.06, 12.4), (.3, 9), (.5, 11), (.76, 19), (.95, 29), (1, 26)]), holes=[(-30, 2, 5.6)], rib=True, blows=[0, 2, 2, 1, 2, 0, 2, 1, 2, 2]),
+    'spearhead': dict(line=lambda s: (-50 + 104 * s, 0), half=spline([(0, 5.4), (.2, 5.8), (.3, 3.6), (.37, 4.4), (.5, 14), (.58, 15), (.8, 8.4), (1, .5)]), holes=[(-42, 0, 1.8)], blows=[0, 2, 1, 2, 0, 1, 2, 1, 2, 2]),
+    'ploughshare': dict(line=lambda s: (-48 + 100 * s, -9 + 18 * s), half=spline([(0, 12), (.06, 14), (.4, 17), (.7, 11), (1, .7)]), holes=[(-36, -6, 2.6), (-16, -3, 2.6)], rib=True, blows=[0, 1, 1, 2, 2, 0, 1, 2, 1, 2]),
+    'helm': dict(**standing(40, lambda s: 2 - 31 * math.sin(math.pi * (.07 + .86 * s)) ** .72, lambda s: 15 + 3 * math.sin(math.pi * s)), holes=[(-31, 2, 1.5), (31, 2, 1.5)], cuts=[[(-23, -3), (23, -3), (20, 3), (5, 4), (4, 22), (-4, 22), (-5, 4), (-20, 3)]], blows=[1, 1, 0, 2, 1, 0, 2, 1, 2, 0, 1, 1]),
+    'cuff': dict(line=lambda s: (-46 + 92 * s, 0), half=spline([(0, 17), (.05, 18), (.45, 11), (.6, 12), (.94, 21), (1, 20)]), holes=[(-41, -11, 1.7), (-41, 11, 1.7), (-14, -7, 1.5), (-14, 7, 1.5), (40, -14, 1.7), (40, 14, 1.7)], blows=[1, 0, 2, 1, 1, 0, 2, 2, 0, 1]),
+    'plate': dict(**standing(38, spline([(0, -10), (.08, -14), (.2, -28), (.34, -28), (.5, -17), (.66, -28), (.8, -28), (.92, -14), (1, -10)]), spline([(0, 15), (.12, 21), (.5, 27), (.88, 21), (1, 15)])), holes=[(-31, 12, 1.5), (31, 12, 1.5), (-18, -22, 1.5), (18, -22, 1.5)], blows=[1, 0, 2, 1, 1, 0, 2, 1, 0, 2, 1, 1]),
+    'boss': dict(line=lambda s: (-32 + 64 * s, 0), half=lambda s: 30 * max(.002, 1 - (2 * s - 1) ** 2) ** .5, holes=[(24 * math.cos(a), 24 * math.sin(a), 1.6) for a in (.5, 1.57, 2.64, 3.64, 4.71, 5.78)], blows=[1, 0, 2, 1, 0, 2, 1, 1, 0, 2, 1]),
+    'band': dict(line=lambda s: (-52 + 104 * s, 0), half=spline([(0, 6), (.05, 8), (.5, 6.4), (.95, 8), (1, 6)]), holes=[(x, 0, 1.9) for x in (-43, -22, 0, 22, 43)], blows=[1, 0, 2, 0, 2, 1, 0, 2]),
+    'buckle': dict(line=lambda s: (-32 + 64 * s, 0), half=spline([(0, 18), (.08, 23), (.92, 23), (1, 18)]), holes=[], cuts=[[(-20, -14), (22, -14), (22, -3), (-20, -3)], [(-20, 3), (22, 3), (22, 14), (-20, 14)]], blows=[1, 0, 2, 1, 0, 2, 1, 2]),
+})
 
 
 def moved(blows, done):
@@ -588,11 +620,13 @@ def pieces():
         'arm': ([dusk(i) for i in limbs], (0, 0)), 'arm_lit': ([warmed(i, 40, 112) for i in limbs], (0, 0)),
         'sledge': ([dusk(i, .2) for i in sledge()], (38, 72)), 'tongs': ([dusk(tongs(), .14)], (92, 18)), 'fire': (flames(), (0, 0)), 'embers': (embers(), (0, 0)),
         'ready': ([ready()], (8, 29)), 'tag': ([tag()], (2, 3)), 'cloth': ([cloth()], (7, 5)), 'ring': ([ring()], (0, 0))}
+    for kind in ('fleet', 'leech', 'packmule', 'finisher'): out['water_' + kind] = ([water(kind)], (0, 0))
     for i, r in enumerate((5, 9, 14, 20)): im = puff(r, 90 + i); out['puff_%d' % i] = ([im], (im.width // 2, im.height // 2))
     for name in IRONS:
-        out[name] = ([made(name, g) for g in range(3)], (LONG // 2, 32)); out[name + '_hung'] = ([made(name, g, .44, 54, 32, True) for g in range(3)], (27, 16))
+        out[name] = ([made(name, g) for g in range(3)], (LONG // 2, 32)); out[name + '_chalk'] = ([chalk(name)], (LONG // 2, 32))
+    for name in DAILY:
+        out[name + '_hung'] = ([made(name, g, .44, 54, 32, True) for g in range(3)], (27, 16)); out[name + '_want'] = ([chalk(name, .44, 54, 32)], (27, 16))
         out[name + '_small'] = ([small(name, g) for g in range(3)], (12, 8))
-        out[name + '_chalk'] = ([chalk(name)], (LONG // 2, 32)); out[name + '_want'] = ([chalk(name, .44, 54, 32)], (27, 16))
     return out
 
 
