@@ -24053,6 +24053,10 @@ msgid "Maren comes in most nights for a bowl. We don't talk about the mountain. 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Marin"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live."
 msgstr ""
 
@@ -25622,6 +25626,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They told me to watch the well. Nothing has happened to the well."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They'll be back for the winter things."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -43628,6 +43636,94 @@ msgstr ""
 msgid "Stay a while. The letters will keep."
 msgstr ""
 
+#: scripts/features/isle_drowned/feature.gd
+msgid "%d shut. I can count them from here. It's the going down I can't do."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "A bell, a long way out, and under something."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four again. The sea will have them open by morning. It's only being friendly."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four are shut. Marin will have counted."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four. My knees thank you, and they don't thank anybody."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "And the first night of winter, come back. They'll be wanting their winter things."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Four windows open down there. I do the clock. You do the windows, you've the legs."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "I told you. Winter things."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It came up a hand a year. People had time to pack. Some of them packed twice."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It'll be out again by and by. There's room on the bench."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It's about to go out. It waits till there's somebody looking. It was always polite."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Not now"
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Take the baker's board. She'd want it out in the air. Hang it where there's boats."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "That's the Pruitts, over their own chimney. She'd know it anywhere."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "The baker's board will hang by Saltmere's jetty."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Wait with him"
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "When the bell goes, mind your feet."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "One stroke: it is in the gutters."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea is going out."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea puts you down by your boat, very wet, with a fish."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Three strokes: it wants its streets back."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Two strokes: it is over your boots."
+msgstr ""
+
 #: scripts/features/isle_lanterns/story_cards.gd
 msgid "go on"
 msgstr ""
@@ -47529,10 +47625,6 @@ msgid "Port Slippers"
 msgstr ""
 
 #: scripts/state/offing.gd
-msgid "The Drowned Isle"
-msgstr ""
-
-#: scripts/state/offing.gd
 msgid "The Far Isle"
 msgstr ""
 
@@ -47546,6 +47638,10 @@ msgstr ""
 
 #: scripts/state/offing.gd
 msgid "The Smoking Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Undertow"
 msgstr ""
 
 #: scripts/state/pet_home.gd
@@ -48186,6 +48282,38 @@ msgstr ""
 
 #: scripts/state/tricks.gd
 msgid "Small %s"
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"Built her in the attic. She doesn't fit the stairs.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"Dough's rising. So is everything. Back in the spring.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"I told it my troubles every evening. Say what you like, it came closer.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"The right ones are on the boats. Now we'll have to come back.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"The sea can fetch her down.\" It did. She's in the canal."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "A loaf tin, and a note under it."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "Forty shoes on a shelf, every one a left."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "Two cups on the sill. One has been used."
 msgstr ""
 
 #: scripts/state/uniques.gd

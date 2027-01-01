@@ -24053,6 +24053,10 @@ msgid "Maren comes in most nights for a bowl. We don't talk about the mountain. 
 msgstr "Maren passe presque tous les soirs pour un bol. On ne parle pas de la montagne. On parle de tout le reste."
 
 #: assets/data/npcs.json
+msgid "Marin"
+msgstr "Marin"
+
+#: assets/data/npcs.json
 msgid "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live."
 msgstr "L'eau du marais dans une plaie, c'est le pire. Asseyez-vous. …Vous vivrez. Vous sentirez, mais vous vivrez."
 
@@ -25623,6 +25627,10 @@ msgstr "On me dit que celui-là est un aigle. J'en ai fait quatre fois le tour."
 #: assets/data/npcs.json
 msgid "They told me to watch the well. Nothing has happened to the well."
 msgstr "On m'a dit de surveiller le puits. Il n'est rien arrivé au puits."
+
+#: assets/data/npcs.json
+msgid "They'll be back for the winter things."
+msgstr "Ils reviendront chercher les affaires d'hiver."
 
 #: assets/data/npcs.json
 msgid "They're practising the queue. There's nothing at the front of it yet. They say that's the hard part."
@@ -43628,6 +43636,94 @@ msgstr "Sous le registre se trouvait le cahier d'appel du capitaine : sept nom
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
 
+#: scripts/features/isle_drowned/feature.gd
+msgid "%d shut. I can count them from here. It's the going down I can't do."
+msgstr "Déjà %d. D'ici, je sais les compter. C'est descendre que je ne sais plus faire."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "A bell, a long way out, and under something."
+msgstr "Une cloche, loin au large, et sous quelque chose."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four again. The sea will have them open by morning. It's only being friendly."
+msgstr "Encore les quatre. La mer les aura rouvertes demain matin. C'est par amitié."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four are shut. Marin will have counted."
+msgstr "Les quatre sont fermées. Marin aura compté."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four. My knees thank you, and they don't thank anybody."
+msgstr "Toutes les quatre. Mes genoux vous remercient, et ils ne remercient personne."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "And the first night of winter, come back. They'll be wanting their winter things."
+msgstr "Et la première nuit d'hiver, revenez. Ils voudront leurs affaires d'hiver."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Four windows open down there. I do the clock. You do the windows, you've the legs."
+msgstr "Quatre fenêtres ouvertes, en bas. Moi, l'horloge. Vous, les fenêtres, vous avez les jambes."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "I told you. Winter things."
+msgstr "Je vous l'avais dit. Les affaires d'hiver."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It came up a hand a year. People had time to pack. Some of them packed twice."
+msgstr "Elle montait d'une main par an. On a eu le temps de faire ses malles. Certains les ont faites deux fois."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It'll be out again by and by. There's room on the bench."
+msgstr "Elle redescendra tantôt. Il y a de la place sur le banc."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It's about to go out. It waits till there's somebody looking. It was always polite."
+msgstr "Elle va se retirer. Elle attend qu'on la regarde. Elle a toujours été polie."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Not now"
+msgstr "Pas maintenant"
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Take the baker's board. She'd want it out in the air. Hang it where there's boats."
+msgstr "Prenez l'enseigne de la boulangère. Elle la voudrait au grand air. Accrochez-la là où il y a des bateaux."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "That's the Pruitts, over their own chimney. She'd know it anywhere."
+msgstr "Ça, c'est les Pruitt, au-dessus de leur cheminée. Elle la reconnaîtrait entre mille."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "The baker's board will hang by Saltmere's jetty."
+msgstr "L'enseigne de la boulangère pendra près de la jetée de Saltmere."
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Wait with him"
+msgstr "Attendre avec lui"
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "When the bell goes, mind your feet."
+msgstr "Quand la cloche sonne, gare à vos pieds."
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "One stroke: it is in the gutters."
+msgstr "Un coup : elle est dans les caniveaux."
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea is going out."
+msgstr "La mer se retire."
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea puts you down by your boat, very wet, with a fish."
+msgstr "La mer vous repose près de votre bateau, à tordre, avec un poisson."
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Three strokes: it wants its streets back."
+msgstr "Trois coups : elle veut ravoir ses rues."
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Two strokes: it is over your boots."
+msgstr "Deux coups : elle passe vos bottes."
+
 #: scripts/features/isle_lanterns/story_cards.gd
 msgid "go on"
 msgstr "continuer"
@@ -47529,10 +47625,6 @@ msgid "Port Slippers"
 msgstr "Port-Pantoufle"
 
 #: scripts/state/offing.gd
-msgid "The Drowned Isle"
-msgstr "L'île noyée"
-
-#: scripts/state/offing.gd
 msgid "The Far Isle"
 msgstr "L'île lointaine"
 
@@ -47547,6 +47639,10 @@ msgstr "L'île des Lettres perdues"
 #: scripts/state/offing.gd
 msgid "The Smoking Isle"
 msgstr "L'île qui fume"
+
+#: scripts/state/offing.gd
+msgid "Undertow"
+msgstr "Sous-la-Vague"
 
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
@@ -48187,6 +48283,38 @@ msgstr "Hilda reforge la pièce : %s."
 #: scripts/state/tricks.gd
 msgid "Small %s"
 msgstr "Petite %s"
+
+#: scripts/state/undertow.gd
+msgid "\"Built her in the attic. She doesn't fit the stairs.\""
+msgstr "« Construite au grenier. Elle ne passe pas l'escalier. »"
+
+#: scripts/state/undertow.gd
+msgid "\"Dough's rising. So is everything. Back in the spring.\""
+msgstr "« La pâte monte. Tout monte. De retour au printemps. »"
+
+#: scripts/state/undertow.gd
+msgid "\"I told it my troubles every evening. Say what you like, it came closer.\""
+msgstr "« Je lui racontais mes soucis tous les soirs. On dira ce qu'on voudra, elle se rapprochait. »"
+
+#: scripts/state/undertow.gd
+msgid "\"The right ones are on the boats. Now we'll have to come back.\""
+msgstr "« Les droits sont dans les bateaux. Comme ça, il faudra bien revenir. »"
+
+#: scripts/state/undertow.gd
+msgid "\"The sea can fetch her down.\" It did. She's in the canal."
+msgstr "« La mer n'a qu'à la descendre. » C'est fait. Elle est dans le canal."
+
+#: scripts/state/undertow.gd
+msgid "A loaf tin, and a note under it."
+msgstr "Un moule à pain, et un mot dessous."
+
+#: scripts/state/undertow.gd
+msgid "Forty shoes on a shelf, every one a left."
+msgstr "Quarante souliers sur une étagère, rien que des pieds gauches."
+
+#: scripts/state/undertow.gd
+msgid "Two cups on the sill. One has been used."
+msgstr "Deux tasses sur le rebord. Une seule a servi."
 
 #: scripts/state/uniques.gd
 msgid "Suits anyone."
