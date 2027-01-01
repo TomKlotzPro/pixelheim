@@ -22,7 +22,7 @@ func nothing() -> String:
 
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for instance in GameState.pack.gear:
+	for instance in worn_first():
 		# Nothing was rolled on one of a kind.
 		if Catalog.is_unique(instance["itemId"]):
 			continue

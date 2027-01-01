@@ -58,6 +58,15 @@ func in_gold() -> bool:
 	return true
 
 
+## The hero's pieces, worn ones first: a junk sword stood over the hammer in
+## hand, and the first E tempered it.
+static func worn_first() -> Array[Dictionary]:
+	var pack := GameState.pack
+	var out := pack.gear.filter(func(piece: Dictionary) -> bool: return pack.is_equipped(piece["uid"]))
+	out.append_array(pack.gear.filter(func(piece: Dictionary) -> bool: return not pack.is_equipped(piece["uid"])))
+	return out
+
+
 # ---- its card --------------------------------------------------------------------------
 
 ## The piece `row` is about, {} for none.
