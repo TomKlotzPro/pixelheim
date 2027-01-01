@@ -12,6 +12,7 @@ from brushes import *
 from hands_forge import H, LINE, OAK, W, WORLD, grown, pack
 import sitter as S
 import lanes
+from PIL import Image
 
 # The rack: its first hole, how far the next, and how big one is. SortingScreen's own numbers.
 HOLE, STEP, INNER = (99, 10), (65, 69), (60, 58)
@@ -20,7 +21,7 @@ DARK = '3a2a3e 30223a 281c34 20172d'.split()
 CLOTH = 'f0dcb4 d8b98c b48f72 8a6a62 5f4854'.split()
 PAPERS = {'cream': 'fff6df f6e6c6 e9d2a8 cfae86 a98668', 'brown': 'e2bb88 cf9f6e b98459 976649 714a40', 'blue': 'e6ebec cdd7de b2bfcd 8f9db4 6a7592'}
 PAPERS = {k: v.split() for k, v in PAPERS.items()}
-LETTER = (222, 84)
+LETTER, WIDER = (208, 84), 14                                              # (its stains are painted on one so much wider, and the quiet middle taken out)
 
 
 def far(x, y):
@@ -83,13 +84,13 @@ def table(l):
         plank(l, top, 0, y, W, h, lambda a, b: 1.75 + far(a, b) * .62 + abs(a - 200) / 420 + (b > 228) * .4, 50 + i); l.put(box(0, y, W, 1), OAK[5]); l.put(box(0, y + 1, W, 1), OAK[1] if i else OAK[0]); y += h
     l.put(box(0, TABLE - 1, W, 1), LINE); l.tint(box(HOLE[0] - 7, TABLE, W, 4) & top, LINE, .45)
     for a, b, r in ((338, 222, 1), (76, 176, 1), (262, 160, 1)): l.put(oval(a, b, 2.4, 1.3), OAK[4]); l.put(oval(a, b, 1, .6), OAK[6])   # knots
-    inkwell(l, 372, 186); string(l, 404, 180)
+    inkwell(l, 364, 188); string(l, 403, 184)
 
 
 def inkwell(l, x, y):
     """The ink, and a feather a dove has been looking for."""
     l.tint(oval(x + 7, y + 1, 17, 4.5), LINE, .4)
-    q = brush([(x + 1, y - 13), (x + 8, y - 30), (x + 18, y - 44)], 1.2, 7, 1); q2 = {p for p in q if noise(p[0] / 3, p[1] / 2, 3) > .12}; l.ink(q2, 'd7dbe6', LINE); l.put({p for p in q2 if (p[0] + 2, p[1] + 1) not in q2}, '9aa0bb'); l.put(stroke([(x, y - 11), (x + 8, y - 30), (x + 18, y - 44)]), 'f7f4ee')
+    q = brush([(x + 1, y - 12), (x + 12, y - 23), (x + 28, y - 31)], 1.2, 7, 1); q2 = {p for p in q if noise(p[0] / 3, p[1] / 2, 3) > .12}; l.ink(q2, 'd7dbe6', LINE); l.put({p for p in q2 if (p[0] + 2, p[1] + 1) not in q2}, '9aa0bb'); l.put(stroke([(x, y - 11), (x + 12, y - 23), (x + 28, y - 31)]), 'f7f4ee')
     g = fill([(x - 10, y - 9), (x - 11, y + 1), (x - 6, y + 4), (x + 6, y + 4), (x + 11, y + 1), (x + 10, y - 9)]); l.ink(g, '3d5a72', LINE); l.tone(g, ['a9ccd2', '6a98ac', '3f6a86', '2b4666', '1f2f4c'], lambda a, b: 1.7 + (a - x) / 7 + (b - y) / 9, .5, (4, 4), 2); l.tidy(g); l.put(box(x - 8, y - 6, 2, 6), 'e6f3ef')
     k = oval(x, y - 10, 8, 2.6); l.ink(k, '8fb4c0', LINE); l.put(oval(x, y - 10, 5.6, 1.5), '141a33')
 
@@ -161,9 +162,9 @@ def bag():
 def paper(kind):
     """An envelope's face, a little worn at its corners, lying to the window."""
     w, h = LETTER; l = Layer(w, h); R = PAPERS[kind]; seed = list(PAPERS).index(kind) * 7
-    m = fill([(3, 3, 1), (70, 2.2), (150, 3), (w - 4, 2.4, 1), (w - 3.4, 40), (w - 4, h - 4, 1), (140, h - 3.2), (60, h - 3.8), (3, h - 3, 1), (3.6, 40)]) - {(3, 3), (w - 5, h - 5), (w - 5, 3)}
+    m = fill([(3, 3, 1), (70, 2.2), (140, 3), (w - 4, 2.4, 1), (w - 3.4, 40), (w - 4, h - 4, 1), (130, h - 3.2), (60, h - 3.8), (3, h - 3, 1), (3.6, 40)]) - {(3, 3), (w - 5, h - 5), (w - 5, 3)}
     l.ink(m, R[1], LINE); l.tone(m, R, lambda x, y: .98 + (x / w) * .5 + (y / h) * .46, .34, (46, 9), seed); l.runs(m, 9); l.runs(m, 3, True)
-    for a, b in (((4, h - 4), (92, 50)), ((w - 5, h - 4), (128, 50))): l.put({q for q in stroke([a, b]) if q in m and rnd(*q, 4) > .2 and q[1] > 60}, R[2])                  # its seams, seen through
+    for a, b in (((4, h - 4), (88, 50)), ((w - 5, h - 4), (120, 50))): l.put({q for q in stroke([a, b]) if q in m and rnd(*q, 4) > .2 and q[1] > 60}, R[2])                  # its seams, seen through
     l.put(edge(m, 0, -1) | edge(m, -1, 0), R[0]); e = edge(m, 0, 1) | edge(m, 1, 0); l.put(e, R[3]); l.put(shift(e, 0, -1) & m - e, R[2])
     for x, y, dx, dy in ((4, 4, 1, 1), (w - 6, h - 6, -1, -1)): l.put({(x + i * dx, y + j * dy) for i in range(4) for j in range(4 - i)} & m, R[2])
     return l.image()
@@ -174,7 +175,7 @@ INKS = {'dark': '3a2b4a', 'mud': '8a5a44', 'grease': 'e0b45c'}
 
 def mark(kind):
     """What a letter met before it was posted, over the whole of its face."""
-    w, h = LETTER; l = Layer(w, h)
+    w, h = LETTER[0] + WIDER, LETTER[1]; l = Layer(w, h)
     if kind == 'flour':                                                     # three fingers and a thumb that had been kneading
         for x, y, a, n in ((172, 66, 24, 9), (183, 61, 10, 11), (194, 61, -4, 11), (204, 66, -18, 9), (21, 66, -52, 9)):
             o = brush(turn([(0, -n), (0, 0), (0, n * .6)], a, (x, y)), 7, 8.4, 6); l.put({q for q in o if noise(q[0] / 2.2, q[1] / 2.2, 9) > .17}, 'fffef8'); l.put(edge(o, 1, 1), 'ddd2c0')
@@ -220,7 +221,7 @@ def mark(kind):
         for x, y, a in ((150, 71, 74), (172, 58, 62), (196, 66, 82), (213, 50, 64)):
             for t in (-34, 0, 34): l.put(brush(turn([(0, 4), (t * .11, -3), (t * .2, -8)], a, (x, y)), 2.4, 1.8, 1.4), INKS['mud'])
             l.put(fill(turn([(0, 4), (-5.4, -5), (5.4, -5)], a, (x, y))), 'b98a66'); l.put(stroke(turn([(0, 4), (0, -8)], a, (x, y))) | stroke(turn([(0, 4), (-6.4, -7)], a, (x, y))) | stroke(turn([(0, 4), (6.4, -7)], a, (x, y))), INKS['mud'])
-    return soaked(l.image())
+    im = soaked(l.image()); out = Image.new('RGBA', LETTER); out.paste(im.crop((0, 0, 100, h)), (0, 0)); out.paste(im.crop((100 + WIDER, 0, w, h)), (100, 0)); return out
 
 
 SOAKS = {'5a6488': 34, '5a6489': 96, 'e9c67c': 190, 'f4dc9c': 150, 'c99a55': 200, '9a5f3c': 200, 'b98a5c': 150}

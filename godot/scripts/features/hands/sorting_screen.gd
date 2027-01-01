@@ -16,12 +16,12 @@ const STEP := Vector2(65, 69)
 const INNER := Vector2(60, 58)
 const ACROSS := 5
 ## Where the letter lies, where it comes from, and the room its words have on it, and a word back.
-const LIES := Vector2(92, 153)
+const LIES := Vector2(88, 153)
 const SACK := Vector2(-8, 239)
-const WORDS := Rect2(13, 8, 142, 50)
-const BACK := Rect2(42, 58, 116, 20)
+const WORDS := Rect2(12, 8, 132, 50)
+const BACK := Rect2(40, 58, 108, 20)
 const HIM := Vector2(12, 150)
-const STEVE := Vector2(339, 179)
+const STEVE := Vector2(326, 181)
 const OTHERS := Color(0.78, 0.72, 0.84)
 const OUT_OF_IT := Color(0.42, 0.38, 0.52)
 ## A letter's way to its hole or back, how long it is looked at there, and how long a word lasts.
@@ -87,7 +87,7 @@ func _open() -> void:
 		add_child(name)
 	paper = Paper.new()
 	paper.of = self
-	paper.size = Vector2(222, 84) * PX
+	paper.size = Vector2(208, 84) * PX
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(paper)
 	word = TitleScreen.written(UiStyle.label("", UiStyle.reading(22), UiStyle.CREAM))
@@ -164,7 +164,7 @@ func _post_it() -> void:
 
 ## The letter as it is from afar, over the table to hole `i` or back from it.
 func _fly(i: int, back: bool, then: Callable) -> void:
-	var from := LIES + Vector2(111, 30)
+	var from := LIES + Vector2(104, 30)
 	var to := hole(i) + Vector2(INNER.x / 2.0, INNER.y - 4.0)
 	var way := create_tween()
 	way.tween_method(func(far: float) -> void:
@@ -383,9 +383,9 @@ class Paper:
 		if letter.has("mark"):
 			SortingScreen.put(self, "mark_" + letter["mark"], 0, Vector2.ZERO)
 		if letter.has("stamp"):
-			SortingScreen.put(self, "stamp_" + letter["stamp"], 0, Vector2(189, 6))
+			SortingScreen.put(self, "stamp_" + letter["stamp"], 0, Vector2(176, 6))
 			if letter["stamp"] != "goose":
-				SortingScreen.put(self, "postmark", 0, Vector2(157, 8))
+				SortingScreen.put(self, "postmark", 0, Vector2(144, 8))
 		draw_set_transform_matrix(Transform2D.IDENTITY)
 		Scrawl.write(self, Text.t(letter["says"]), letter["hand"], Rect2(SortingScreen.WORDS.position * SortingScreen.PX, SortingScreen.WORDS.size * SortingScreen.PX))
 		if of.said != "":
