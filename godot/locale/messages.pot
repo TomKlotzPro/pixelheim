@@ -18756,6 +18756,30 @@ msgstr ""
 msgid "Maren's. It doesn't say about what. It's the only shelf in here that has been dusted."
 msgstr ""
 
+#: assets/data/homes_den.json
+msgid "A marble, a tooth, half a medal and a button. Everything worth having, in one tin."
+msgstr ""
+
+#: assets/data/homes_den.json
+msgid "Boots. You know everybody by now: that's Bram, and that's Bram coming back for his cheese."
+msgstr ""
+
+#: assets/data/homes_den.json
+msgid "Password? ...It's you. Don't tell me, I've forgotten it too."
+msgstr ""
+
+#: assets/data/homes_den.json
+msgid "The Night Guard"
+msgstr ""
+
+#: assets/data/homes_den.json
+msgid "The cat was in the club first. She has never been asked for the password."
+msgstr ""
+
+#: assets/data/homes_den.json
+msgid "The village's true names. The Barrel. Where Pip Fell. Mum. And three places marked only: No."
+msgstr ""
+
 #: assets/data/homes_farm.json
 msgid "\"Dear Mother, I am writing to you from the gallery.\" There is hay in the envelope."
 msgstr ""
@@ -32008,6 +32032,418 @@ msgstr ""
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr ""
 
+#: assets/data/tale_den.json
+msgid "\"Goose\""
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "\"I can see you, Pip\""
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "\"Please\""
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(Four minutes. Pip is asleep.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(Nine minutes. Nell is asleep. She will deny it.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(Somebody runs off to the left.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(Somebody runs off to the right. Somebody giggles.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(You put the blanket over him.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(You put the other one over her. That leaves you.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "(a giggle)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "...We've all said it. None of us meant the last bit."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "...eighteen... twenty. Coming!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "A hatch. There's a mark chalked on it, and a small voice says there's nobody down here."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Alive!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Back to the well, and you're alive!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Bring back one of the goose's feathers, after dark"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Cross the lava, from the well"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Dead again!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Find the four of them"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "For a minute you are the only one awake in Pixelheim."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Found them all in %s. Nobody's ever been quicker!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Found them all in %s. The best is %s."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Go down the hatch by the Town Hall"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "HONK!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Halt! Password? (He is behind a lamppost. Most of him isn't.)"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "He's resting his eyes. I never sleep."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Hear Nell out on the second trial"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Hide and seek. You count to twenty at the well. Eyes SHUT. There are four of us."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Hide and seek? You count."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Hop! Pale ones only!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "How did you SEE me?"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I am a bit scared of the goose"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I can stay up ALL night. Wait till it's dark and I'll show you."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I did it in one go too! I only died four times."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I had a password too, once. Oskar kept changing it. Goodnight, guard."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I hear whispering under the floor at night. I've minuted it. It seems to be about a goose."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I know where he is! No I don't."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I looked behind you. Nothing."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I stayed up all night! Ask Nell. Don't ask Nell."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I swear"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I wasn't hiding. I was resting."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I won't look"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I'll count"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I'll know."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "I'm not even tired!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Is it over there? It's never over there."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "It WAS goose. It's changed. You'll have to do the trials, like everybody. There's never been anybody."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "It WAS please. Too many people said it. It's changed. It's the three trials, then. Nell has rules."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "It's all right. You're old."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Keep watch with the Night Guard"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "NEW RULE! Now they sink! Don't stop!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "NOT THERE! That's MY place!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "New rule! The red ones bite!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "No you can't. ...And it WAS that, on Monday. It's changed. It's the three trials, then. Nell has rules."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Nobody here. Something giggled, further off."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Nobody will believe you. You promised not to tell, in any case."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Nobody's ever done that. I only just made it up."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Nobody. It was very quiet about it."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Not in the well. I shouted."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Not there. Well looked, though."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Not this way! Not THIS way!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Not tonight"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Oh, BOTHER."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "One... two... three..."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Pale stones only. The rest is lava. You start at the well. If you die, you go back and you're alive again. That's science."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Pip always hides in the same place. Don't find him first. He cries."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Pip says he can stay up all night. Nell says to bring a blanket."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "RUN!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Say it after me. I guard the village. I don't tell. I'm not scared of the goose."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "She is at the end of the stones, making up the next rule."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "She nests on the green, by the river. Walk while she looks away. When her head comes round, be a tree."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "She's SEEN you!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "She's asleep with one eye. The other eye is for us."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "She's gone back. She'll remember, though."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Somebody put a blanket on us. It wasn't Pip. He was asleep. I checked."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Ten places near the square, four children. Look for a boot, listen for a giggle, and watch what the goose is watching."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "That's allowed. Nobody's ever SAID it before. You're in."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "That's lava. You're soup."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "The club's badge: a button on red wool. Yours hangs here, so nobody at home asks about it."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "The pale stones are safe. Everything else is lava. Nell says it's deep: she measured."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "The password's changed. I can't tell you what to. I've forgotten what to."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "The village has a Night Guard. It lasts nine minutes. You are on the list."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Then you marry the goose. That's the rule. It's always been the rule."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Third trial. One feather, from right beside her. Not after bedtime. ...It's always after bedtime. Go when it's dark."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "What if I look?"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Who's been at the goose? She's one feather short, and she's looking at ME."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You and Rimefang. It is a very big dog, and it has brought the stick back."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You and the Hollow Captain. You're holding hands. Somebody was told it ended well."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You and the Seam Warden. It has your hammer. You seem to be letting it win."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You and the dragon, nearly right. The dragon is on a lead. So are you."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You and the thing in the tide. You are standing on it. You are also fishing."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You can't guard a village that can see you. We start when it's dark. Bring a serious face."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You got it! She was looking right at you!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You have walked past it for months. Somebody has chalked a mark on it, from the inside."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You looked! ...You didn't look?"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You were nearly good."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You with the crown on. It's the right size. Everything else is the wrong size."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You're dead!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You're in! That's five of us. You can have the blanket with the hole."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You're on the list now. It goes: me, me, you, Pip. Come at dusk if you want to play."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "You, in charcoal. The bag is bigger than you are. They measured the bag."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "shhh! hihi"
+msgstr ""
+
 #: assets/data/tale_dinner.json
 msgid "!put bring_flowers"
 msgstr ""
@@ -37805,10 +38241,6 @@ msgid "Flour from end to end, and one cat straight across it. It didn't hurry."
 msgstr ""
 
 #: scripts/features/tale_bakery/feature.gd
-msgid "Not tonight"
-msgstr ""
-
-#: scripts/features/tale_bakery/feature.gd
 msgid "Paid by the loaf: %d gold, and a warm roll for the road."
 msgstr ""
 
@@ -40894,6 +41326,14 @@ msgstr ""
 
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
+msgstr ""
+
+#: scripts/state/night_guard.gd
+msgid "So.oo...orooO..O.G"
+msgstr ""
+
+#: scripts/state/night_guard.gd
+msgid "SoOG"
 msgstr ""
 
 #: scripts/state/pet_home.gd
