@@ -14,7 +14,7 @@ extends Screen
 ## The art drawn so many pixels of the canvas to its own, twice the world's; less
 ## where the new one is so tall that its top would come over this line.
 const CLOSE := 6.0
-const TOPMOST := 16.0
+const TOPMOST := 24.0
 ## The middle of its sun, which the new one stands in the middle of.
 const HEART := Vector2(639, 288)
 ## The lowest its feet come, over the ribbon; a tall one rises out of its sun.
@@ -96,8 +96,11 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	var tall := -Ink.crown(bodies[1].sprite_frames, [bodies[1].animation, Figures.pick(bodies[1].sprite_frames, "joy", "right")], bodies[1].offset)
-	near = minf(CLOSE, floorf((STANDS - TOPMOST) / (tall + FigureArt.GROUND)))
+	var frames := bodies[1].sprite_frames
+	var tall := -Ink.crown(frames, [bodies[1].animation], bodies[1].offset)
+	# Nor does it leap off the screen, pleased with itself.
+	var leaps := -Ink.crown(frames, [Figures.pick(frames, "joy", "right")], bodies[1].offset)
+	near = minf(CLOSE, floorf(minf((STANDS - TOPMOST) / (tall + FigureArt.GROUND), STANDS / (leaps + FigureArt.GROUND))))
 	feet.y = minf(feet.y + tall * near / 2.0, STANDS - FigureArt.GROUND * near)
 	for body in bodies:
 		body.position = feet
