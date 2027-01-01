@@ -5,6 +5,8 @@ turtle-ashore | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:36,38,sai
 turtle-meet | --map offing --at 33,25 --day 3 --hour 11:00 --keys e,wait,e,e,wait,e,e,wait,e,e,wait,wait --wait 1 | turtle=37,26:7:itch0:lies open=none | travel
 # Warm isn't there; there is, and the next itch is another.
 turtle-scratch | --map offing --at 42,28 --day 3 --hour 11:00 --turtle itch,scratch:4,3,scratch:7,3,scratch:-8,-1 | turtle=37,26:7:itch2:lies | travel
+# Just ashore, the oar scratches the ground faced: the boat behind doesn't take E.
+turtle-oar-first | --map offing --at 42,28 --day 3 --hour 11:00 --turtle itch --boat at:48,28,rest:0.5,land --keys a,a,e,wait | turtle=37,26:7:itch0:lies boat=offing:48,28:moored:.* | travel
 # Twice round the capstan, the chain parts, she looks, and they are friends.
 turtle-wakes | --map offing --at 34,28 --day 3 --hour 11:00 --turtle chain,wind,wakes:17 | turtle=37,26:7:map3:lies save=offing.* | travel
 # She carries them, over the reefs too, and is ground again where she rests; the save wakes there.
