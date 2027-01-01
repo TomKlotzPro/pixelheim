@@ -181,3 +181,5 @@ func test_the_three_have_their_places_by_the_box() -> void:
 			assert_true(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.is_walkable(at + side)), "age %d: %s, from beside it" % [age, at])
 			assert_ne(at, Post.box_cell())
 			assert_false(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.portals.has(at + side)), "age %d: %s is no doorstep" % [age, at])
+			# The post house opens with the post's own roads, whatever the age: out of it, one stands here.
+			assert_ne(at, Vector2i(45, 21), "%s is the post house's doorstep" % at)
