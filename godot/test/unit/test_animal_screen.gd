@@ -172,12 +172,12 @@ func test_every_age_of_every_kind_has_room_round_it() -> void:
 ## Where the five have no room at their size they are all drawn smaller, and
 ## still stand on one line.
 func test_a_wide_kind_s_ages_stand_on_one_line() -> void:
-	_with("griffin", 12)
+	_with("owl", 12)
 	var page := _page()
 	var heights := []
-	for wide: int in [page.marks["ages"]["wide"], 100]:
+	for wide: int in [400, 50]:
 		page.marks = page.marks.duplicate(true)
-		page.marks["ages"]["wide"] = wide
+		page.marks["ages"].merge({"wide": wide, "top": 0}, true)
 		page._draw()
 		var feet := {}
 		for age in Pets.AGES:
