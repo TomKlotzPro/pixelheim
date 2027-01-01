@@ -88,3 +88,6 @@ inn-bed-solid | --map town_inn --town-tier 1 --at 4,3 --walk l,l,l --keys e --la
 # across the desk (Brin).
 inn-bed-offered | --map town_inn --town-tier 1 --delivered slime_trouble --at 8,3 --keys w,e,e,e,e,wait --lang en | map=town_inn open=dialogue_box speaker=inn_bed | rooms
 harbour-desk | --map home_harbour --at 10,6 --day 3 --hour 20:30 --keys w,e --lang en | map=home_harbour open=dialogue_box speaker=saltmere_brin | rooms
+# Maren's news comes before her small talk; a thing found before it was asked
+# for is asked for first (Sela's rum).
+maren-news-first | --map town --seen maren_tin --talk-to elder --lang en | open=dialogue_box speaker=elder said=(?!The gate's open).+ | town story

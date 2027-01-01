@@ -285,7 +285,7 @@ func _over_desk() -> Dictionary:
 	var facing := Vector2i(world.player.facing)
 	var at := world.player_cell + facing
 	for _deep in 2:
-		if not at in world.view.room.get("blocked", []):
+		if at not in world.view.room.get("blocked", []) and world.map.tile_at(at) != "counter":
 			return {}
 		at += facing
 		for villager: Npc in get_tree().get_nodes_in_group("npcs"):
