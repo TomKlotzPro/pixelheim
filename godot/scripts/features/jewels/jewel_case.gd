@@ -31,7 +31,8 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("jewels", func() -> void:
 		var bed := Node2D.new()
 		bed.name = "jewels"
-		bed.position = of(view)["foot"]
+		# Sorted as its case is (RoomsLayer._furnish): by its far side.
+		bed.position = of(view)["foot"] - Vector2(0, far(of(view)))
 		bed.add_to_group(GROUP)
 		bed.add_to_group("decor")
 		for what: String in ["laid", "lit"]:
@@ -60,10 +61,14 @@ static func dress(view: MapView) -> void:
 			for id: String in GameState.household.jewels():
 				var lit := part.name == &"lit"
 				var jewel := WorldArt.sprite(FAMILY, id + end, lit)
-				jewel.position = place(case, id)
+				jewel.position = place(case, id) + Vector2(0, far(case))
 				if lit:
 					jewel.material = Lights.unshaded()
 				part.add_child(jewel)
+
+
+static func far(case: Dictionary) -> float:
+	return WorldArt.about(FAMILY, case["name"])["far"]
 
 
 ## Where the jewel `id` of the case on view catches the light.

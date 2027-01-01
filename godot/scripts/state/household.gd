@@ -289,7 +289,7 @@ func _hang(index: int, outfit: Dictionary) -> void:
 
 
 ## The jewels lying in their case (Jewels): {item id: piece}, each in its own
-## bed. They weigh nothing there and give nothing, and can't be sold.
+## bed. They give nothing there, and can't be sold.
 func jewels() -> Dictionary:
 	return owner.settlement.house.get("jewels", {})
 

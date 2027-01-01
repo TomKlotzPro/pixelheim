@@ -92,9 +92,14 @@ func _dress() -> void:
 	pass
 
 
+## Without what it weighs: no jewel weighs anything.
+func _piece_card(piece: Dictionary, verb: String, line: String) -> Dictionary:
+	return super(piece, verb, line).merged({"numbers": []}, true)
+
+
 func _chosen_card() -> Dictionary:
 	if resting:
-		return {"words": "%s %s" % [Text.t("They weigh nothing in there, and nobody can sell them by mistake."), Text.t("Drag jewels in and out.")]}
+		return {"words": "%s %s" % [Text.t("A bed for every jewel there is, and nobody sells one by mistake."), Text.t("Drag jewels in and out.")]}
 	if spot == "":
 		return _piece_card(rows[selected]["piece"], Text.t("lay it down"), "")
 	if _hung().has(spot):

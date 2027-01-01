@@ -63,7 +63,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 # --- The report's field -------------------------------------------------------
 
 ## The jewels in the case of the room on view, in its own order, how many are
-## seen there, those the hero wears, and whether a whole row throws its light.
+## seen there, those the hero wears, and whether a whole row throws its spots.
 func field_jewels(report: HarnessReport) -> String:
 	var case := JewelCase.of(report.world.view)
 	if case.is_empty():
@@ -75,5 +75,4 @@ func field_jewels(report: HarnessReport) -> String:
 	for bed in report.world.view.actors.get_children():
 		if bed.is_in_group(JewelCase.GROUP):
 			drawn = bed.get_node("laid").get_child_count()
-	var light := "; light" if report.world.get_tree().get_node_count_in_group(JewelLight.GROUP) > 0 else ""
-	return "%s %s; %d drawn; worn %s%s" % [case["name"], ",".join(there) if not there.is_empty() else "bare", drawn, ",".join(worn.filter(func(id: String) -> bool: return id != "")), light]
+	return "%s %s; %d drawn; worn %s; spots %d" % [case["name"], ",".join(there) if not there.is_empty() else "bare", drawn, ",".join(worn.filter(func(id: String) -> bool: return id != "")), report.world.get_tree().get_node_count_in_group(JewelLight.GROUP)]

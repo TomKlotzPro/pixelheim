@@ -1,6 +1,6 @@
 """Where the hero lays their jewels at home, and the jewels as they are seen there: a dressing table with an open box, a wider one with a
 mirror, a case of glass on carved feet. Every jewel has its own place in each (`beds`: where its foot lies, on the picture), and its own
-small drawing, in its metal and its stone, by night what shines of it.
+small drawing, in its metal and its stone, lit by night.
 
 python -B jewels.py [folder]: draws them all again from nothing: jewels.png, jewels_lit.png, jewels.json."""
 import sys
@@ -16,7 +16,7 @@ NECKS = [i for row in ROWS for i in row if ITEMS[i]['slot'] == 'neck']
 
 
 def small(rows, shines='', **ramps):
-    """One jewel from its rows, an empty pixel all round it. `shines`: the letters that catch what light there is at night."""
+    """One jewel from its rows, an empty pixel all round it. `shines`: the letters that catch the light, the first of them where it glints."""
     rows, letters = rows.split(), key(**ramps)
     wide = max(map(len, rows))
     assert all(len(r) == wide for r in rows), rows
@@ -277,14 +277,13 @@ def spot(long, wide, way):
 def jewel(name, cel, foot):
     """What the game is told of one: where it catches the light, its first bright pixel, and the colour it throws."""
     y, x = np.argwhere(cel.glow >= 0)[0] if (cel.glow >= 0).any() else np.argwhere(cel.a)[0]
+    cel.glow = np.where(cel.a, cel.c, cel.glow)                                # their own candle lights them whole
     ramp, tone = THROWS[name]
     return cel, {'foot': foot, 'catches': [int(x), int(y)], 'throws': PAINTBOX[ramp][tone]}
 
 
 def everything():
     out = {}
-    for cel in (*CONE.values(), *BUST.values()):                                # behind the glass the lamp lights them whole
-        cel.glow = np.where(cel.a, cel.c, cel.glow)
     for end, rings, necks in (('', SUNK, HUNG), ('_worn', CONE, BUST)):
         out.update({i + end: jewel(i, cel, [cel.w // 2, cel.h - 1]) for i, cel in rings.items()})
         out.update({i + end: jewel(i, cel, [cel.w // 2, 0]) for i, cel in necks.items()})
@@ -293,7 +292,9 @@ def everything():
         for way in range(WAYS):
             cel = spot(long, wide, way)
             out['spot_%d_%d' % (k, way)] = cel, {'foot': [cel.w // 2, cel.h // 2]}
-    out.update({f.__name__: f() for f in PIECES})
+    for f in PIECES:
+        cel, facts = f()
+        out[f.__name__] = cel, dict(facts, far=4, through=True)                # who stands close before it is before it, where it hangs over their floor; behind it they show through
     return out
 
 
