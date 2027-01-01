@@ -32866,7 +32866,7 @@ msgstr "Bien sûr qu'il vient. Il a répondu dans l'heure. Deux fois."
 
 #: assets/data/tale_dinner.json
 msgid "Oh..."
-msgstr ""
+msgstr "Oh..."
 
 #: assets/data/tale_dinner.json
 msgid "On his chair, a biscuit, for you. One bite's gone. He checked it."
