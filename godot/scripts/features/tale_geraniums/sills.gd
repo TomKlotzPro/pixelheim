@@ -10,6 +10,9 @@ const FAMILY := CarriedPot.FAMILY
 const META := &"geraniums"
 ## How far it leans before anybody pushes, in radians: ten pixels at its chimney.
 const LEANS := 0.08
+## The green one next to it, by its front door, and how it leans ever after.
+const NEXT_DOOR := Vector2i(102, 38)
+const NEXT_LEANS := 0.45
 ## Where they stand on a cart, from its foot, and the cells it covers.
 const ON_CART: Array[int] = [-13, -3, 7, 17]
 const SHELF := -14
@@ -25,6 +28,11 @@ static func lay(view: MapView) -> void:
 	if view.data.id != "town" or GameState.town_tier() < Town.MAX_TIER:
 		return
 	tilt(view, Geraniums.lean(GameState))
+	tilt(view, NEXT_LEANS if Tales.told(Geraniums.ID, GameState) else 0.0, NEXT_DOOR)
+	# Its name was over the lean and the string while one looks at nothing else.
+	for plate: Dictionary in view.door_signs:
+		if plate["door"] == Geraniums.DOOR:
+			plate["hushed"] = Tales.beat(Geraniums.ID, GameState).get("id", "") in ["string", "push"]
 	var snow := Seasons.on("town", Gathering.day_of(GameState.world.steps)) == "winter"
 	var now := [Geraniums.placed(GameState).duplicate(), Geraniums.on_cart("avenue", GameState), Geraniums.on_cart("square", GameState), snow]
 	var before: Array = view.get_meta(META, [[], []])
@@ -103,12 +111,17 @@ static func sill(view: MapView, door: String) -> Vector2:
 	return HouseArt.point(house["piece"], HouseArt.foot_of(rect), house["sill"]) if rect.has_area() else Vector2.INF
 
 
-## The blue house on its foot, leaning so much (Geraniums.lean).
-static func tilt(view: MapView, lean: float) -> void:
-	var house := blue(view)
-	if house != null:
-		house.skew = -lean * LEANS
+## The house at `door` (the blue one) on its foot, leaning so much
+## (Geraniums.lean), the smoke at its chimney's mouth still.
+static func tilt(view: MapView, lean: float, door := Geraniums.DOOR) -> void:
+	var house := blue(view, door)
+	if house == null:
+		return
+	house.skew = -lean * LEANS
+	for thread: Sprite2D in house.get_meta("smoke", []):
+		var mouth: Vector2 = thread.get_meta("mouth")
+		thread.position.x = thread.get_meta("x") + roundf((house.transform.basis_xform(mouth) - mouth).x)
 
 
-static func blue(view: MapView) -> Node2D:
-	return view.houses.get(ground_of(view, Geraniums.DOOR))
+static func blue(view: MapView, door := Geraniums.DOOR) -> Node2D:
+	return view.houses.get(ground_of(view, door))
