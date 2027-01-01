@@ -25,7 +25,7 @@ const GLOW_PEAK := 0.26
 ## Less than a campfire each, as they are seen by the row.
 const ENERGY := 0.46
 ## How far apart the wands stand along the way, in cells.
-const WANDS := 5
+const WANDS := 4
 
 
 func plan(view: MapView, slices: Slicer) -> void:
@@ -167,6 +167,13 @@ static func _bank(view: MapView, i: int) -> void:
 		from = n + 1
 
 
+## Which wand stands at `n` along `way`: its rag flies where the road goes from
+## there, or whoever reads it as an arrow is sent off into the storm.
+static func wand_at(way: Array[Vector2i], n: int) -> String:
+	var on := way[mini(n + WANDS, way.size() - 1)] - way[n]
+	return "wand_up" if absi(on.x) <= absi(on.y) else "wand_west" if on.x < 0 else "wand"
+
+
 ## The wands along the way from each cairn to the next, a step off it, and none
 ## in a cairn's fire.
 static func _wands(view: MapView) -> void:
@@ -183,8 +190,9 @@ static func _wands(view: MapView) -> void:
 					if stand.any(func(other: Vector2i) -> bool: return cell.distance_squared_to(other) < WANDS * WANDS - 4):
 						break
 					stand.append(cell)
-					var wand := WorldArt.sprite(ART, "wand")
-					sway_thing(wand, "wand", false, ART)
+					var piece := wand_at(way, n)
+					var wand := WorldArt.sprite(ART, piece)
+					sway_thing(wand, piece, false, ART)
 					var root := stand_on(view, wand, cell, Vector2(TILE / 2.0, TILE - 2))
 					root.add_to_group(LEFT)
 					break

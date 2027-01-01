@@ -182,12 +182,12 @@ func _blow(delta: float) -> void:
 				_phase = "lull"
 				_n += 1
 				_left = INF if tame else float(Climb.gust(_n)["lull"])
-	told = move_toward(told, 1.0 if _phase == "told" else 0.0, delta / (Climb.TOLD_S * 0.8 if _phase == "told" else 0.5))
+	told = move_toward(told, 1.0 if _phase == "told" else 0.0, delta / (Climb.TOLD_S if _phase == "told" else 0.5))
 	gust = move_toward(gust, 1.0 if _phase == "blows" else 0.0, delta / (0.18 if _phase == "blows" else 0.45))
 
 
-## A gust is on its way from `side` (-1 the west): the snow thickens there, and
-## it whistles.
+## A gust is on its way from `side` (-1 the west): a wall of snow comes in from
+## there, the rest of the air holds its breath, and it whistles.
 func tell(side: float) -> void:
 	from = side
 	_phase = "told"
