@@ -101,9 +101,10 @@ func stored_gear() -> Array:
 	return owner.settlement.house.get("gear", [])
 
 
-## Every piece the hero has at home, in the barrel and on the stands.
+## Every piece the hero has at home, in the barrel, on the stands and in the
+## jewel case.
 func all_gear() -> Array:
-	return stands().reduce(func(all: Array, hung: Dictionary) -> Array: return all + hung.values(), stored_gear())
+	return stands().reduce(func(all: Array, hung: Dictionary) -> Array: return all + hung.values(), stored_gear()) + jewels().values()
 
 
 ## The pieces of the pack that may stay at home: none worn, and nothing a quest
@@ -285,6 +286,72 @@ func _hang(index: int, outfit: Dictionary) -> void:
 		all.append({})
 	all[index] = outfit
 	owner.settlement.house["stands"] = all
+
+
+## The jewels lying in their case (Jewels): {item id: piece}, each in its own
+## bed. They give nothing there, and can't be sold.
+func jewels() -> Dictionary:
+	return owner.settlement.house.get("jewels", {})
+
+
+## One jewel of the pack into its bed, off the hero if they wore it; its twin,
+## if one lay there, comes back to the pack.
+func lay_jewel(uid: String) -> bool:
+	var piece := owner.pack.gear_by_uid(uid)
+	if not owns_house() or improved("jewels") == 0 or not Jewels.is_one(piece):
+		return false
+	for slot: String in owner.pack.equipped.keys():
+		if owner.pack.equipped[slot] == uid:
+			owner.pack.equipped.erase(slot)
+	owner.pack.gear.erase(piece)
+	var laid := jewels().duplicate()
+	if laid.has(piece["itemId"]):
+		owner.pack.gear.append(laid[piece["itemId"]])
+	laid[piece["itemId"]] = piece
+	owner.settlement.house["jewels"] = laid
+	owner.pack_changed()
+	return true
+
+
+## The jewel `id` out of its bed, into the pack.
+func take_jewel(id: String) -> bool:
+	if not owns_house() or not jewels().has(id):
+		return false
+	var laid := jewels().duplicate()
+	owner.pack.gear.append(laid[id])
+	laid.erase(id)
+	owner.settlement.house["jewels"] = laid
+	owner.pack_changed()
+	return true
+
+
+## The jewel `id` out of its bed and onto the hero. What it takes the place of
+## is laid down in turn, unless its twin has the bed.
+func wear_jewel(id: String) -> bool:
+	if not take_jewel(id):
+		return false
+	var worn: Array = owner.pack.equipped.values()
+	owner.upkeep.equip(owner.pack.gear[-1]["uid"])
+	for uid: String in worn:
+		if not owner.pack.is_equipped(uid) and not jewels().has(owner.pack.gear_by_uid(uid)["itemId"]):
+			lay_jewel(uid)
+	return true
+
+
+## Whether every jewel of the row `row` (Jewels.rows) lies in its bed.
+func row_whole(row: Dictionary) -> bool:
+	return (row["holds"] as Array).all(func(id: String) -> bool: return jewels().has(id))
+
+
+## The rows that are whole and were never seen so, and last the case itself:
+## what happens in the room then happens once (JewelLight).
+func rows_unseen() -> Array:
+	var seen: Array = owner.settlement.house.get("jewel_rows", [])
+	return (Jewels.rows() + [Jewels.whole()]).filter(func(row: Dictionary) -> bool: return not row["id"] in seen and row_whole(row))
+
+
+func have_seen_row(id: String) -> void:
+	owner.settlement.house["jewel_rows"] = owner.settlement.house.get("jewel_rows", []) + [id]
 
 
 ## What "Put it all away" takes out of the pack: materials and odd things.

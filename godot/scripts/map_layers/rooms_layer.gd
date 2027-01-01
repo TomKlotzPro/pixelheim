@@ -239,6 +239,9 @@ static func _furnish(view: MapView, piece: Dictionary) -> void:
 			still.position.y += float(WorldArt.about(piece["family"], piece["name"])["far"])
 		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or String(piece["name"]).begins_with("pillar_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
 			still.material = see_through_material()
+		# The jewel case, whose flame is small and stands at its edge.
+		if WorldArt.about(piece["family"], piece["name"]).get("through", false):
+			still.material = see_through_material()
 		_hang(root, piece)
 	else:
 		view.props.add_child(root)
