@@ -19329,6 +19329,10 @@ msgid "of the Wall"
 msgstr "du rempart"
 
 #: assets/data/garrison.json
+msgid "(A breath fifty years long.) ...Then my watch is over. (He holds out Oskar's shield.) Take it to Maren. Tell her I kept it."
+msgstr "(Un soupir long de cinquante ans.) …Alors ma garde est finie. (Il vous tend le bouclier d'Oskar.) Portez-le à Maren. Dites-lui que je l'ai gardé."
+
+#: assets/data/garrison.json
 msgid "(A left glove waves it away.)"
 msgstr "(Un gant gauche balaie l'idée.)"
 
@@ -19347,6 +19351,10 @@ msgstr "(Il se frotte les oreilles.) Cinquante ans que j'en rêvais."
 #: assets/data/garrison.json
 msgid "(He shifts his weight off the leg.)"
 msgstr "(Il soulage sa jambe.)"
+
+#: assets/data/garrison.json
+msgid "(Nobody gave you a line for him. You find one.) \"Oskar isn't coming home. Stand down, Captain.\""
+msgstr "(Personne ne vous a donné de mots pour lui. Vous en trouvez.) « Oskar ne rentrera pas. Quittez votre poste, capitaine. »"
 
 #: assets/data/garrison.json
 msgid "(The helmet shakes. It nearly falls.)"
@@ -19573,12 +19581,16 @@ msgid "Two left gloves. Blames the quartermaster. So do I."
 msgstr "Deux gants gauches. Accuse l'intendant. Moi aussi."
 
 #: assets/data/gates.json
-msgid "A rockfall has shut the cliff road to Saltmere. Bram's crew will clear it once Maren has letters to send."
-msgstr "Un éboulement a fermé la route de la falaise vers Saltmere. L'équipe de Bram la dégagera dès que Maren aura des lettres à envoyer."
+msgid "A crew is digging out the Frostgate road."
+msgstr "Une équipe dégage la route de la Porte-Givre."
 
 #: assets/data/gates.json
-msgid "An avalanche buries the Frostgate road. Ulla's wardens will dig it out once Greyhold's captain stands down."
-msgstr "Une avalanche ensevelit la route de la Porte-Givre. Les gardiens d'Ulla la dégageront dès que le capitaine de Greyhold aura quitté son poste."
+msgid "A rockfall has shut the cliff road to Saltmere. Bram's crew will clear it for Maren's letters, or for one of Pixelheim's own."
+msgstr "Un éboulement a fermé la route de la falaise vers Saltmere. L'équipe de Bram la dégagera pour les lettres de Maren, ou pour un enfant du pays."
+
+#: assets/data/gates.json
+msgid "An avalanche buries the Frostgate road. It wants Ulla's wardens, once their captain stands down, or a crew the council pays."
+msgstr "Une avalanche ensevelit la route de la Porte-Givre. Il y faut les gardiens d'Ulla, quand leur capitaine aura quitté son poste, ou une équipe payée par le conseil."
 
 #: assets/data/gates.json
 msgid "Barricade"
@@ -19589,20 +19601,48 @@ msgid "Burnt bridge"
 msgstr "Pont brûlé"
 
 #: assets/data/gates.json
+msgid "Greyhold's barricade stands open to you."
+msgstr "La barricade de Greyhold s'ouvre pour vous."
+
+#: assets/data/gates.json
+msgid "Mayor Aldric: \"I wrote to Sergeant Ulla that you're my right hand. She wrote back. One word. It was 'Fine'.\""
+msgstr "Le maire Aldric : « J'ai écrit à la sergente Ulla que vous êtes mon bras droit. Elle a répondu. Un mot. C'était “Soit”. »"
+
+#: assets/data/gates.json
+msgid "Mayor Aldric: \"One of ours shouldn't have to climb over rocks. I asked Bram. Bram asked his crew.\""
+msgstr "Le maire Aldric : « Quelqu'un de chez nous n'a pas à escalader des cailloux. J'ai demandé à Bram. Bram a demandé à son équipe. »"
+
+#: assets/data/gates.json
+msgid "Mayor Aldric: \"The council pays them by the shovel. I didn't dare ask whose shovel. You're the council now, you ask.\""
+msgstr "Le maire Aldric : « Le conseil les paie à la pelletée. Je n'ai pas osé demander quelle pelle. Le conseil, c'est vous : demandez, vous. »"
+
+#: assets/data/gates.json
+msgid "Mayor Aldric: \"The form has been ready since the night it burned. It only wanted a right hand to sign it.\""
+msgstr "Le maire Aldric : « Le formulaire est prêt depuis la nuit où il a brûlé. Il ne manquait qu'un bras droit pour le signer. »"
+
+#: assets/data/gates.json
 msgid "Rockfall"
 msgstr "Éboulement"
 
 #: assets/data/gates.json
-msgid "The river bridge burned on the Night of Ash. It wants rope, and the best rope is in Saltmere."
-msgstr "Le pont de la rivière a brûlé pendant la Nuit des Cendres. Il lui faut de la corde, et la meilleure corde est à Saltmere."
+msgid "The cliff road to Saltmere is being cleared."
+msgstr "On dégage la route de la falaise vers Saltmere."
+
+#: assets/data/gates.json
+msgid "The river bridge burned on the Night of Ash. It wants rope from Saltmere, or the mayor's crew, for his right hand."
+msgstr "Le pont de la rivière a brûlé pendant la Nuit des Cendres. Il lui faut de la corde de Saltmere, ou l'équipe du maire, pour son bras droit."
 
 #: assets/data/gates.json
 msgid "The river bridge burned on the Night of Ash. Mend it at the board on the square."
 msgstr "Le pont de la rivière a brûlé pendant la Nuit des Cendres. Réparez-le au panneau des chantiers, sur la place."
 
 #: assets/data/gates.json
-msgid "Ulla's sentry, kindly: \"Greyhold's shut, courier. Sorry. Sort out whatever's down Pell's mine and he'll vouch for you.\""
-msgstr "La sentinelle d'Ulla, gentiment : « Greyhold est fermé. Pardon. Réglez ce qui se terre au fond de la mine de Pell, et il répondra de vous. »"
+msgid "The river bridge is being mended."
+msgstr "On répare le pont de la rivière."
+
+#: assets/data/gates.json
+msgid "Ulla's sentry, kindly: \"Greyhold's shut. Sorry. We'd open to whoever sorts out Pell's mine, or to a mayor's right hand.\""
+msgstr "La sentinelle d'Ulla, gentiment : « Greyhold est fermé. Pardon. On ouvrirait à qui règle l'affaire de la mine de Pell, ou au bras droit d'un maire. »"
 
 #: assets/data/hands.json
 msgid "All ashore. Half of it's even the right way up."
@@ -21081,6 +21121,10 @@ msgid "The Reach, by the whole class. The dragon smiles and the mayor is a potat
 msgstr "La Marche, par toute la classe. Le dragon sourit et le maire est une patate ; d'après Ana, ce ne sont pas des erreurs."
 
 #: assets/data/homes_maren.json
+msgid "The Reach, by the whole class. The dragon takes up half of it and the mayor is a potato; Ana says neither is a mistake."
+msgstr "La Marche, par toute la classe. Le dragon en occupe la moitié et le maire est une patate ; d'après Ana, ce ne sont pas des erreurs."
+
+#: assets/data/homes_maren.json
 msgid "The bucket is the school's. The leak is still yours, from when you lived here."
 msgstr "Le seau est à l'école. La fuite est toujours à vous, du temps où vous habitiez ici."
 
@@ -22329,7 +22373,7 @@ msgid "\"One lamp, fifty years. Forty lamps can't be harder.\""
 msgstr "« Une lampe, cinquante ans. Quarante lampes, ça ne peut pas être plus dur. »"
 
 #: assets/data/npcs.json
-msgid "\"Wardens! Shovels. The Frostgate road won't dig itself.\""
+msgid "\"Wardens! Shovels. The Frostgate road won't clear itself.\""
 msgstr "« Gardiens ! Les pelles. La route de la Porte-Givre ne va pas se dégager toute seule. »"
 
 #: assets/data/npcs.json
@@ -22385,6 +22429,10 @@ msgid "(She reads it twice.) Then no one is coming. Again. Fifty years ago I ask
 msgstr "(Elle la lit deux fois.) Alors personne ne viendra. Une fois de plus. Il y a cinquante ans, j'avais déjà demandé des soldats à la Couronne."
 
 #: assets/data/npcs.json
+msgid "(She taps your satchel.) Something of mine in there, still. It's waited fifty years, courier. It can wait for your supper. I only like to know it's dry."
+msgstr "(Elle tapote votre sacoche.) Il y a encore quelque chose à moi, là‑dedans. Ça attend depuis cinquante ans. Ça peut attendre que vous ayez dîné. J'aime juste savoir que c'est au sec."
+
+#: assets/data/npcs.json
 msgid "(She's holding her string up to the playhouse.) Straight as a die. ...You can hear him from here. I only came for the wall."
 msgstr "(Elle tend son fil à plomb vers le théâtre.) Droit comme un i. …On l'entend d'ici. Je ne suis venue que pour le mur."
 
@@ -22409,8 +22457,8 @@ msgid "A bard in a forest sings to trees. Trees, friend, do not tip."
 msgstr "Un barde en forêt chante pour les arbres. Les arbres, voyez-vous, ne laissent pas de pourboire."
 
 #: assets/data/npcs.json
-msgid "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
-msgstr "Une cité mérite un hymne. J'ai la mélodie. Il me manque la fin - celle de Morvax, idéalement."
+msgid "A city deserves an anthem. I have the tune, and eleven verses. Nine of them are about the fountain."
+msgstr "Une cité mérite un hymne. J'ai la mélodie, et onze couplets. Dont neuf sur la fontaine."
 
 #: assets/data/npcs.json
 msgid "A city needs a hospice. I've asked the mayor. He said 'after the flower beds'."
@@ -22785,6 +22833,10 @@ msgid "Bring me the blade before the damp gets it. Rust doesn't take holidays."
 msgstr "Apportez-moi votre lame avant l'humidité. La rouille ne prend pas de congés."
 
 #: assets/data/npcs.json
+msgid "Bring their keepsakes home, and then we talk about the mountain. In that order, courier."
+msgstr "Rapportez leurs souvenirs à la maison, et ensuite nous parlerons de la montagne. Dans cet ordre."
+
+#: assets/data/npcs.json
 msgid "Brother Teo"
 msgstr "Frère Teo"
 
@@ -22835,6 +22887,10 @@ msgstr "Victoire au lancer d'anneaux ! Couplet douze. Rien ne rime avec anneau
 #: assets/data/npcs.json
 msgid "City prices, city deposits. Pixelheim's gold finally comes back to Pixelheim."
 msgstr "Des prix de grande ville, des dépôts de grande ville. L'or de Pixelheim revient enfin à Pixelheim."
+
+#: assets/data/npcs.json
+msgid "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
+msgstr "La route de la falaise vers Saltmere est dégagée. Toute l'équipe y a passé la matinée. J'ai soulevé une pierre. J'ai supervisé le reste."
 
 #: assets/data/npcs.json
 msgid "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you."
@@ -23285,8 +23341,8 @@ msgid "Hortense"
 msgstr "Hortense"
 
 #: assets/data/npcs.json
-msgid "I am composing 'The Ballad of the Ashen Patron'. It needs a triumphant ending. No pressure."
-msgstr "Je compose « La Ballade du Mécène des cendres ». Il lui faut une fin triomphale. Sans pression."
+msgid "I am composing 'The Ballad of the Ashen Patron'. It's about you. I've made you taller."
+msgstr "Je compose « La Ballade du Mécène des cendres ». Ça parle de vous. Je vous ai fait gagner une tête."
 
 #: assets/data/npcs.json
 msgid "I asked everybody to clear their own doorstep. Now nobody can find mine."
@@ -23753,6 +23809,10 @@ msgid "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, an
 msgstr "Plus touché depuis ! Pas UNE fois ! Le plus beau coussin de la Marche, et il lui faut la caisse !"
 
 #: assets/data/npcs.json
+msgid "It isn't locked. She only said shut. It's built over the old ice cave, the cold kept her glass true."
+msgstr "Elle n'est pas verrouillée. Liane a dit fermée, c'est tout. C'est bâti sur la vieille grotte de glace : le froid, c'était bon pour ses lentilles."
+
+#: assets/data/npcs.json
 msgid "It leans, does he say? I put a wedge under it myself, the first day. Something flat, off the floor. We don't speak."
 msgstr "Elle penche, à ce qu'il dit ? Je l'ai calée moi-même, le premier jour. Un truc plat, ramassé par terre. On ne se parle pas."
 
@@ -23853,8 +23913,8 @@ msgid "Lamps to the mountain gate! I walked it last night just to see. Twice."
 msgstr "Des réverbères jusqu'à la porte de la montagne ! J'y suis allé hier soir, juste pour voir. Deux fois."
 
 #: assets/data/npcs.json
-msgid "Last one in the fountain's it! ...You have to take the sword off first."
-msgstr "Le dernier dans la fontaine, c'est le loup ! Ah, faut que t'enlèves l'épée, d'abord."
+msgid "Last one in the river's it! ...You have to take the sword off first."
+msgstr "Le dernier dans la rivière, c'est le loup ! Ah, faut que t'enlèves l'épée, d'abord."
 
 #: assets/data/npcs.json
 msgid "Leave a jar in the sun a week and it's an elixir. Leave it two and it's a neighbour."
@@ -24409,10 +24469,6 @@ msgid "Rainwater, child, and it's free! I've every jar I own out in it. Mind the
 msgstr "De l'eau de pluie, mon enfant, et gratuite ! J'ai sorti tous mes bocaux. Attention aux bocaux."
 
 #: assets/data/npcs.json
-msgid "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
-msgstr "Rebâtissez-nous, ramenez les reliques, et ensuite nous parlerons de la montagne. Dans cet ordre."
-
-#: assets/data/npcs.json
 msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr "Le ragoût de Tam : XP en prime pendant %d combats."
 
@@ -24497,8 +24553,8 @@ msgid "Sergeant Ulla and the old guard have taken Pixelheim's gate."
 msgstr "La sergente Ulla et la vieille garde ont pris leur poste à la porte de Pixelheim."
 
 #: assets/data/npcs.json
-msgid "Sergeant Ulla is marching the old guard to Pixelheim: a village with a gate wants someone on it. Her wardens are off to dig out the Frostgate road."
-msgstr "La sergente Ulla mène la vieille garde jusqu'à Pixelheim : un village qui a une porte a besoin de quelqu'un pour la tenir. Ses gardiens partent dégager la route de la Porte-Givre."
+msgid "Sergeant Ulla is marching the old guard to Pixelheim: a village with a gate wants someone on it. Her wardens have gone up the Frostgate road, with shovels."
+msgstr "La sergente Ulla mène la vieille garde jusqu'à Pixelheim : un village qui a une porte a besoin de quelqu'un pour la tenir. Ses gardiens sont montés par la route de la Porte-Givre, avec des pelles."
 
 #: assets/data/npcs.json
 msgid "Serra"
@@ -24523,10 +24579,6 @@ msgstr "Sept replis, c'est le maximum que l'acier supporte. Au-delà, c'est le b
 #: assets/data/npcs.json
 msgid "She brought me a cake. With my own eggs in it. ...It's a good cake."
 msgstr "Elle m'a apporté un gâteau. Avec mes œufs dedans. …Il est bon, ce gâteau."
-
-#: assets/data/npcs.json
-msgid "She built the observatory over the old ice cave. Said the cold kept her glass true."
-msgstr "Elle a bâti l'observatoire au-dessus de la vieille grotte de glace. Elle disait que le froid, c'était bon pour ses lentilles."
 
 #: assets/data/npcs.json
 msgid "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual."
@@ -24623,6 +24675,10 @@ msgstr "Alors voilà {wish}, en une nuit. Moi aussi, j'aimerais un vœu. J'y ré
 #: assets/data/npcs.json
 msgid "So we're the crown's now. I looked for the tax man, to hide from him. There isn't one. I feel foolish."
 msgstr "Alors on est à la couronne, maintenant. J'ai cherché le percepteur, pour me cacher. Il n'y en a pas. J'ai l'air malin."
+
+#: assets/data/npcs.json
+msgid "So you're the right hand. He wrote me four pages about you. I wrote back one word. It took me an hour to choose it."
+msgstr "Alors c'est vous, le bras droit. Il m'a écrit quatre pages sur vous. J'ai répondu un mot. J'ai mis une heure à le choisir."
 
 #: assets/data/npcs.json
 msgid "So {beast} has gone off watch at last. My mother cried. She doesn't even like soldiers."
@@ -25169,16 +25225,16 @@ msgid "The mayor builds with your gold. I make it come BACK. We are not the same
 msgstr "Le maire bâtit avec votre or. Moi, je le fais REVENIR. Nous ne sommes pas pareils."
 
 #: assets/data/npcs.json
-msgid "The mayor said no feet in the fountain. Then he took his boots off."
-msgstr "Le maire a dit : pas de pieds dans la fontaine. Et puis il a enlevé ses bottes."
+msgid "The mayor said no feet in the horse trough. Then he took his boots off."
+msgstr "Le maire a dit : pas de pieds dans l'abreuvoir. Et puis il a enlevé ses bottes."
 
 #: assets/data/npcs.json
 msgid "The mayor talks about you. Everyone does now."
 msgstr "Le maire parle de vous. Comme tout le monde, maintenant."
 
 #: assets/data/npcs.json
-msgid "The mayor's ledger survived. Rebuild us, and then - then we go up that mountain."
-msgstr "Le registre du maire a survécu. Reconstruisez-nous, et ensuite - ensuite, nous gravirons cette montagne."
+msgid "The mayor's ledger survived. A roof first, courier. The mountain isn't going anywhere."
+msgstr "Le registre du maire a survécu. Un toit d'abord. La montagne ne va pas s'en aller."
 
 #: assets/data/npcs.json
 msgid "The mayor's right hand! Tell him the goose started it. Whatever he's heard."
@@ -25545,8 +25601,8 @@ msgid "Ulla let me stay. I fetch the water. It's a living."
 msgstr "Ulla m'a laissé rester. Je vais chercher l'eau. Faut bien vivre."
 
 #: assets/data/npcs.json
-msgid "Ulla's old guard keeps Pixelheim's gate, and her wardens have dug out the Frostgate road"
-msgstr "La vieille garde d'Ulla tient la porte de Pixelheim, et ses gardiens ont dégagé la route de la Porte-Givre"
+msgid "Ulla's old guard keeps Pixelheim's gate, and her wardens keep the Frostgate road clear"
+msgstr "La vieille garde d'Ulla tient la porte de Pixelheim, et ses gardiens gardent la route de la Porte-Givre dégagée"
 
 #: assets/data/npcs.json
 msgid "Uncle Perrin's sword! \"Back by supper,\" he said. He married a cheesemaker in the valley. The suppers were better there."
@@ -27497,6 +27553,10 @@ msgid "A new lamp by the bridge?"
 msgstr "Une nouvelle lampe près du pont ?"
 
 #: assets/data/post.json
+msgid "A post box goes up on the square."
+msgstr "Une boîte aux lettres se dresse sur la place."
+
+#: assets/data/post.json
 msgid "A rivet. (He opens a drawer marked 'Royal, general'. It holds one letter.) There. That's two."
 msgstr "Un rivet. (Il ouvre un tiroir marqué « Royaume, divers ». Il y a une lettre dedans.) Voilà. Ça fait deux."
 
@@ -28617,6 +28677,10 @@ msgid "Mayor Aldric. A gentle reminder: interest. - Mirelle"
 msgstr "Monsieur le maire. Un petit rappel : les intérêts. - Mirelle"
 
 #: assets/data/post.json
+msgid "Mayor Aldric: \"People write to us now. It's all been arriving in my hat. You're a courier. I'll say no more.\""
+msgstr "Le maire Aldric : « Les gens nous écrivent, maintenant. Tout arrivait dans mon chapeau. Le courrier, c'est votre métier. Je n'en dis pas plus. »"
+
+#: assets/data/post.json
 msgid "Merchant Odo. Your strongbox is under the counter, behind the third barrel. Everyone knows. A gentle reminder: interest. - M."
 msgstr "Monsieur Odo. Votre coffre est sous le comptoir, derrière le troisième tonneau. Tout le monde le sait. Un petit rappel : les intérêts. - M."
 
@@ -29557,6 +29621,10 @@ msgid "(He makes room beside him by the fountain.) Stay a while, courier. The fo
 msgstr "(Il vous fait de la place à côté de lui, près de la fontaine.) Restez un peu. La fontaine fait trop de bruit, mais la compagnie s'améliore."
 
 #: assets/data/progression.json
+msgid "(He opens Liane's door, all the way.) Her sums are still on her desk. She did them the night before the climb. Read them. She'd want somebody to."
+msgstr "(Il ouvre la porte de Liane, en grand.) Ses calculs sont toujours sur son bureau. Elle les a faits la veille de l'ascension. Lisez-les. Elle aurait voulu que quelqu'un les lise."
+
+#: assets/data/progression.json
 msgid "(He rings it. Far off, a dog answers.) Greyhold's. Good ears."
 msgstr "(Il la sonne. Au loin, un chien répond.) Celui de Greyhold. Bonnes oreilles."
 
@@ -29567,10 +29635,6 @@ msgstr "(Il effleure le dernier des bâtons.) Quarante lampes, hier soir. Elle s
 #: assets/data/progression.json
 msgid "(He unfolds it. A moth flies out, looks round, and goes back in.)"
 msgstr "(Il la déplie. Une mite en sort, regarde autour d'elle, et rentre.)"
-
-#: assets/data/progression.json
-msgid "(He unlocks Liane's door.) Her sums are still on her desk. She did them the night before the climb. Read them. She'd want somebody to."
-msgstr "(Il déverrouille la porte de Liane.) Ses calculs sont toujours sur son bureau. Elle les a faits la veille de l'ascension. Lisez-les. Elle aurait voulu que quelqu'un les lise."
 
 #: assets/data/progression.json
 msgid "(He weighs it.) Painted iron! We robbed them back!"
@@ -29803,6 +29867,10 @@ msgstr "Des chiens de cendre sortent du feu : esquiver d'une roulade ({key:dod
 #: assets/data/progression.json
 msgid "Ask Maren about the barred mountain gate"
 msgstr "Interroger Maren sur la porte barrée de la montagne"
+
+#: assets/data/progression.json
+msgid "Ask Maren about the tin box in her hands"
+msgstr "Demandez à Maren ce qu'est cette boîte en fer, dans ses mains"
 
 #: assets/data/progression.json
 msgid "Ask Sela the innkeeper for work"
@@ -30073,10 +30141,6 @@ msgid "Cheese wheels delivered"
 msgstr "Meules de fromage livrées"
 
 #: assets/data/progression.json
-msgid "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
-msgstr "La route de la falaise vers Saltmere est dégagée. Toute l'équipe y a passé la matinée. J'ai soulevé une pierre. J'ai supervisé le reste."
-
-#: assets/data/progression.json
 msgid "Come back to my tent whenever he hurts you. Whenever. That's a healer's order."
 msgstr "Revenez à ma tente chaque fois qu'il vous blesse. Chaque fois. C'est un ordre de guérisseuse."
 
@@ -30323,6 +30387,10 @@ msgstr "Fafnyr se cabre au-dessus de la place - l'air tremble de chaleur !"
 #: assets/data/progression.json
 msgid "Fafnyr the Ashen"
 msgstr "Fafnyr des Cendres"
+
+#: assets/data/progression.json
+msgid "Fafnyr's scale lies in the fountain."
+msgstr "L'écaille de Fafnyr repose dans la fontaine."
 
 #: assets/data/progression.json
 msgid "Fafnyr's scales split with fire - the roofs smoke and the cobbles crack!"
@@ -31193,6 +31261,10 @@ msgid "Make it bigger"
 msgstr "En rajouter"
 
 #: assets/data/progression.json
+msgid "Maren has dug something out of her hearth: a tin box, black with soot. She won't bring it up. Ask her."
+msgstr "Maren a sorti quelque chose de son âtre : une boîte en fer, noire de suie. Elle n'en parlera pas d'elle-même. Demandez-lui."
+
+#: assets/data/progression.json
 msgid "Maren is at the shrine in Pixelheim. Five marks are stamped in that iron, and one of them is hers."
 msgstr "Maren est au sanctuaire de Pixelheim. Cinq marques sont frappées dans ce fer, et l'une d'elles est la sienne."
 
@@ -31225,8 +31297,8 @@ msgid "Maren wants a hand with what's left of her house, along Upper Street from
 msgstr "Maren a besoin d'un coup de main avec ce qui reste de sa maison, dans la Grand-Rue, près du sanctuaire. Elle ne demandera pas. Allez-y quand même."
 
 #: assets/data/progression.json
-msgid "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth."
-msgstr "Les lettres de Maren ont reçu leur réponse depuis longtemps : vous avez rapporté leurs souvenirs. Elle garde la cinquième."
+msgid "Maren's letters are answered already: you brought their keepsakes home. She keeps the fifth."
+msgstr "Les lettres de Maren ont déjà reçu leur réponse : vous avez rapporté leurs souvenirs. Elle garde la cinquième."
 
 #: assets/data/progression.json
 msgid "Maren: \"And you, courier... no. You're one of ours now.\""
@@ -31889,6 +31961,10 @@ msgid "Still locked! The yetis must have given up on it. Here - your share, and 
 msgstr "Toujours fermé à clé ! Les yétis ont dû laisser tomber. Tenez - votre part, et même plus."
 
 #: assets/data/progression.json
+msgid "Still warm. The sparrows found out before anybody."
+msgstr "Encore chaude. Les moineaux l'ont su avant tout le monde."
+
+#: assets/data/progression.json
 msgid "Stone golems have taken the cart hall."
 msgstr "Des golems de pierre ont pris la halle des wagonnets."
 
@@ -31917,8 +31993,8 @@ msgid "Take Maren's letter to Captain Hale at Greyhold."
 msgstr "Porter la lettre de Maren au capitaine Hale, à Greyhold."
 
 #: assets/data/progression.json
-msgid "Take the cliff road to Saltmere with Maren's first letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister."
-msgstr "Prenez la route de la falaise vers Saltmere avec la première lettre de Maren : au sud, après le marais, puis en contrebas des falaises. La vieille Wenna est la sœur de Tam."
+msgid "Take the cliff road to Saltmere with Maren's letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister."
+msgstr "Prenez la route de la falaise vers Saltmere avec la lettre de Maren : au sud, après le marais, puis en contrebas des falaises. La vieille Wenna est la sœur de Tam."
 
 #: assets/data/progression.json
 msgid "Tam would've been out there with a ladle. I'll do the ladling in here."
@@ -32733,12 +32809,12 @@ msgid "Wenna answered, with Tam's last postcard."
 msgstr "Wenna a répondu, avec la dernière carte postale de Tam."
 
 #: assets/data/progression.json
-msgid "Wenna first. Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
-msgstr "Wenna d'abord. La sœur de Tam, en bas, à Saltmere : la route de la falaise, au sud, après le marais. …Ne lui dites pas que je suis désolée. La lettre le dit."
-
-#: assets/data/progression.json
 msgid "Wenna ladles Tam's stew into you, too much pepper and all. Whole again."
 msgstr "Wenna vous sert le ragoût de Tam à la louche, trop poivré comme il se doit. Vous voilà sur pied."
+
+#: assets/data/progression.json
+msgid "Wenna's letter, then. She's Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
+msgstr "La lettre de Wenna, alors. C'est la sœur de Tam, en bas, à Saltmere : la route de la falaise, au sud, après le marais. …Ne lui dites pas que je suis désolée. La lettre le dit."
 
 #: assets/data/progression.json
 msgid "Wenna. Tam didn't die in a rockfall. I said that because the truth was harder to write. The hall came down and he held up the roof so I could run. He was laughing. Of course he was."
@@ -35505,8 +35581,8 @@ msgid "She salutes me when I stop playing. I've started saluting back."
 msgstr "Elle me salue quand j'arrête de jouer. Je me suis mis à lui rendre son salut."
 
 #: assets/data/tale_dance.json
-msgid "She'll be standing by the fountain as if it might attack. Loras has the tune. He has promised not to have any words."
-msgstr "Elle se tiendra près de la fontaine comme si celle-ci allait attaquer. Loras a l'air. Il a promis de ne pas avoir de paroles."
+msgid "She'll be standing on the square as if it might attack. Loras has the tune. He has promised not to have any words."
+msgstr "Elle se tiendra sur la place comme si celle-ci allait attaquer. Loras a l'air. Il a promis de ne pas avoir de paroles."
 
 #: assets/data/tale_dance.json
 msgid "Somebody has passed a hat round: %d gold."
@@ -39046,7 +39122,7 @@ msgstr "« Trouvé dans la montagne. Encore chaud. » Personne d'autre n'a l
 
 #: assets/data/town.json
 msgid "%d more thanks"
-msgstr ""
+msgstr "%d fois merci"
 
 #: assets/data/town.json
 msgid "%s is waiting before the throne."
@@ -39125,8 +39201,8 @@ msgid "400 gold and 5 marsh reeds"
 msgstr "400 pièces d'or et 5 roseaux des marais"
 
 #: assets/data/town.json
-msgid "600 gold and a dragon scale"
-msgstr "600 pièces d'or et une écaille de dragon"
+msgid "600 gold and 4 sea glass"
+msgstr "600 pièces d'or et 4 verres de mer"
 
 #: assets/data/town.json
 msgid "700 gold and 4 forest herbs"
@@ -39181,8 +39257,8 @@ msgid "A flag, a name, and everybody under it."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A fountain on the square, Fafnyr's scale set in its basin."
-msgstr "Une fontaine sur la place, l'écaille de Fafnyr sertie dans son bassin."
+msgid "A fountain on the square. Mason Dorran only carves dragons."
+msgstr "Une fontaine sur la place. Dorran le maçon ne sculpte que des dragons."
 
 #: assets/data/town.json
 msgid "A gate? We'd have to talk to each other. ...After forty years. What does one even say?"
@@ -39253,6 +39329,10 @@ msgid "A roof over the anvil again. Hilda says the steel sings better indoors."
 msgstr "L'enclume a de nouveau un toit. À l'abri, l'acier chante mieux, dit Hilda."
 
 #: assets/data/town.json
+msgid "A school for healers, and its stronger brews: every potion heals a quarter more."
+msgstr "Une école pour soigner, et ses breuvages plus puissants : chaque potion soigne un quart de plus."
+
+#: assets/data/town.json
 msgid "A second figure. Neither of them says much."
 msgstr "Un deuxième mannequin. Ils ne sont bavards ni l'un ni l'autre."
 
@@ -39263,10 +39343,6 @@ msgstr ""
 #: assets/data/town.json
 msgid "A shelf of bread by the fire, and the pot always on."
 msgstr "Une étagère de pains près du feu, et la marmite toujours chaude."
-
-#: assets/data/town.json
-msgid "A slate hall and a cottage on the bend wait on the board, and Mason Dorran has the fountain's basin dug on the square. All it wants now is a dragon's scale."
-msgstr "Une grange d'ardoise et une maisonnette dans le méandre attendent au panneau des chantiers, et Dorran le maçon a creusé le bassin de la fontaine sur la place. Il ne lui manque plus qu'une écaille de dragon."
 
 #: assets/data/town.json
 msgid "A storey, a wing and a tower. The pigeons moved in before the roof was on."
@@ -39327,10 +39403,6 @@ msgstr "Un bureau avec sa bougie, pour tout écrire avant d'oublier."
 #: assets/data/town.json
 msgid "Alchemy Nook"
 msgstr "Coin d'alchimie"
-
-#: assets/data/town.json
-msgid "All four keepsakes home, and half the Reach in your streets: Pixelheim can grow into a Town."
-msgstr "Les quatre souvenirs rentrés au pays, et la moitié de la Marche des Cendres dans vos rues : Pixelheim peut devenir un bourg."
 
 #: assets/data/town.json
 msgid "All round the walls"
@@ -39569,8 +39641,8 @@ msgid "Forty recruits, nine helmets. They take turns. The lawn by the kitchen ga
 msgstr "Quarante recrues, neuf casques. Chacune son tour. La pelouse du potager est à elles le jour, et les choux sont prévenus."
 
 #: assets/data/town.json
-msgid "Forty-five thanks make a Town - and the fountain will want Fafnyr's scale"
-msgstr ""
+msgid "Forty-five thanks make a Town - by then they have started bringing cake"
+msgstr "Quarante-cinq mercis font un bourg - à ce stade, les gens apportent du gâteau"
 
 #: assets/data/town.json
 msgid "Four walls around the cauldron, and the smell kept mostly inside."
@@ -39793,15 +39865,11 @@ msgid "It's warm, and it wants a fire. There's a good one in the hall of the cas
 msgstr "Il est chaud, et il lui faut un feu. Il y en a un bon dans la salle du château."
 
 #: assets/data/town.json
-msgid "Iva's school, and its stronger brews: every potion heals a quarter more."
-msgstr "L'école d'Iva et ses breuvages plus puissants : chaque potion soigne un quart de plus."
-
-#: assets/data/town.json
 msgid "Lamps all the way to the mountain gate. Pixelheim walks at night now."
 msgstr "Des réverbères jusqu'à la porte de la montagne. Pixelheim se promène la nuit, désormais."
 
 #: assets/data/town.json
-msgid "Lanterns all the way up the mountain road. Merchants follow the light: +10% gold from every kill."
+msgid "Lanterns all along the mountain road. Merchants follow the light: +10% gold from every kill."
 msgstr "Des lanternes tout le long de la route de la montagne. Les marchands suivent la lumière : +10 % d'or par ennemi vaincu."
 
 #: assets/data/town.json
@@ -39889,6 +39957,10 @@ msgid "Mason Dorran"
 msgstr "Dorran le maçon"
 
 #: assets/data/town.json
+msgid "Mason Dorran has the fountain's basin dug already. He wants sea glass, and won't say what for."
+msgstr "Dorran le maçon a déjà creusé le bassin de la fontaine. Il veut du verre de mer, et refuse de dire pourquoi."
+
+#: assets/data/town.json
 msgid "Mason Pell"
 msgstr "Pell le maçon"
 
@@ -39935,6 +40007,10 @@ msgstr "Les cuves de Mira"
 #: assets/data/town.json
 msgid "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
 msgstr "Les cuves de Mira se remplissent cette nuit. Au matin, elle sera bleue jusqu'au coude, dit-elle, et heureuse."
+
+#: assets/data/town.json
+msgid "More people came to say thank you. They brought their furniture: Pixelheim can grow into a Town."
+msgstr "D'autres sont venus dire merci. Avec leurs meubles : Pixelheim peut devenir un bourg."
 
 #: assets/data/town.json
 msgid "Mossy roofs on the river's bend. Builders whistle now."
@@ -40107,6 +40183,10 @@ msgstr "Deux porte-armures"
 #: assets/data/town.json
 msgid "People ask you for a hand, and pay for it."
 msgstr ""
+
+#: assets/data/town.json
+msgid "People came to say thank you, and some of them stayed: Pixelheim can grow into a Village."
+msgstr "Des gens sont venus dire merci, et certains sont restés : Pixelheim peut devenir un village."
 
 #: assets/data/town.json
 msgid "People come up to the shrine to put down what weighs on them. Grudges. Debts. A marriage, once."
@@ -40473,10 +40553,6 @@ msgid "The merchants have signed. Barker Jory is resting his voice."
 msgstr "Les marchands ont signé. Jory le bonimenteur ménage sa voix."
 
 #: assets/data/town.json
-msgid "The mountain is quiet, and the whole Reach has heard of Pixelheim: it can grow into a City."
-msgstr "La montagne est calme, et toute la Marche des Cendres a entendu parler de Pixelheim : le voilà prêt à devenir une cité."
-
-#: assets/data/town.json
 msgid "The night's round"
 msgstr "La ronde de nuit"
 
@@ -40491,6 +40567,10 @@ msgstr "La ruine du vieux roi, sur la colline, remise debout : des tours, des 
 #: assets/data/town.json
 msgid "The post house stands on the square. Wren's riders bring five pieces in each dawn, and Pip is in charge of the doves. The doves have not been told."
 msgstr "Le relais de poste se dresse sur la place. Les cavaliers de Wren apportent cinq plis à chaque aube, et Pip est responsable des colombes. Les colombes ne sont pas encore au courant."
+
+#: assets/data/town.json
+msgid "The queue to thank you goes round the square twice: Pixelheim can grow into a City."
+msgstr "La file pour vous dire merci fait deux fois le tour de la place : Pixelheim peut devenir une cité."
 
 #: assets/data/town.json
 msgid "The red one? To a BARN? (She's nearly crying.) ...She'll wipe her feet before she steps on it."
@@ -40675,10 +40755,6 @@ msgstr ""
 #: assets/data/town.json
 msgid "Two guards for the price of two. One starts the sentence, the other ends it."
 msgstr "Deux gardes pour le prix de deux. L'un commence la phrase, l'autre la finit."
-
-#: assets/data/town.json
-msgid "Two keepsakes home and new faces in town: Pixelheim can grow into a Village."
-msgstr "Deux souvenirs rentrés au pays et de nouveaux visages en ville : Pixelheim peut devenir un village."
 
 #: assets/data/town.json
 msgid "Two miners from Blackiron."
@@ -41017,10 +41093,6 @@ msgid "...She's asleep. Standing up. That's worse. I'll sit with her till she wa
 msgstr "…Elle dort. Debout. C'est pire. Je reste avec elle jusqu'à ce qu'elle se réveille. Merci !"
 
 #: assets/data/wayside.json
-msgid "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain."
-msgstr "Quelqu'un qui porte le courrier et qui se dispute avec un dragon ? Ha ! Ça vaut bien un chapeau. Attention, il boude sous la pluie."
-
-#: assets/data/wayside.json
 msgid "Another courier! I'm Ivo, from over the hills. I've been walking in circles since Tuesday."
 msgstr "Vous portez le courrier, vous aussi ! Moi, c'est Ivo, de l'autre côté des collines. Je tourne en rond depuis mardi."
 
@@ -41099,6 +41171,10 @@ msgstr "J'ai « encrier ». Et « poulailler ». Ni l'un ni l'autre n'es
 #: assets/data/wayside.json
 msgid "If you see something foul, send it this way. Not too foul. Medium."
 msgstr "Si vous voyez quelque chose d'immonde, envoyez-le par ici. Pas trop immonde. Moyen."
+
+#: assets/data/wayside.json
+msgid "It all burned, and the mayor saved the ledger? Ha! That's worth a hat. Mind, it sulks in the rain."
+msgstr "Tout a brûlé, et le maire a sauvé le registre ? Ha ! Ça vaut bien un chapeau. Attention, il boude sous la pluie."
 
 #: assets/data/wayside.json
 msgid "It yields? It YIELDS! Then my work here is done. ...What now? I'll find another shadow."
