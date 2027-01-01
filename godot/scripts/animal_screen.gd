@@ -284,7 +284,7 @@ func _draw() -> void:
 			if clicked_again(index) and index == selected:
 				_act()
 			else:
-				_select(index)
+				select(index)
 		))
 	_set_keys()
 
@@ -341,7 +341,7 @@ func _ages(now: int) -> void:
 	var wide := 0.0
 	var tall := 0.0
 	for age in Pets.AGES:
-		pictures.append(PetsScreen._body(id, age, coat))
+		pictures.append(PetsScreen.body_of(id, age, coat))
 		wide += pictures[-1].get_width()
 		tall = maxf(tall, pictures[-1].get_height())
 	var px := SMALL if wide * SMALL <= at["wide"] * Book.PX and tall * SMALL <= (foot - at["top"]) * Book.PX else SMALLER
@@ -486,7 +486,7 @@ func _nobody() -> void:
 	for nth in kinds.size():
 		var of: String = kinds[nth]["id"]
 		var mine := Pets.owns(GameState.settlement, of)
-		var picture := PetsScreen._body(of, 0, kinds[nth]["coats"][0]["id"])
+		var picture := PetsScreen.body_of(of, 0, kinds[nth]["coats"][0]["id"])
 		var foot := Vector2(marks["nine"]["at"][0] + marks["nine"]["step"][0] * (nth % 3), marks["nine"]["at"][1] + marks["nine"]["step"][1] * (nth / 3)) * Book.PX
 		var drawn := Book.drawn(picture if mine else SkillsScreen.pencilled(picture, "locked"), Vector2.ZERO)
 		drawn.position = (foot - Vector2(drawn.size.x / 2.0, drawn.size.y)).round()
@@ -619,7 +619,7 @@ func _command(event: InputEvent) -> Callable:
 		return command
 	for way: Array in [["move_up", Vector2.UP], ["move_down", Vector2.DOWN], ["move_left", Vector2.LEFT], ["move_right", Vector2.RIGHT]]:
 		if event.is_action_pressed(way[0]):
-			return _select.bind(toward(selected, way[1]))
+			return select.bind(toward(selected, way[1]))
 	if event.is_action_pressed("interact"):
 		return _act
 	return Callable()
@@ -641,7 +641,7 @@ func toward(from: int, way: Vector2) -> int:
 	return best
 
 
-func _select(index: int) -> void:
+func select(index: int) -> void:
 	if index == selected:
 		return
 	selected = index
@@ -686,7 +686,7 @@ func _stroke() -> void:
 
 ## The top of its head, on the canvas.
 func _crown() -> float:
-	return alive.position.y - PetsScreen._body(id, Pets.age(GameState.settlement, id), _mine()["coat"]).get_height() * alive.scale.y
+	return alive.position.y - PetsScreen.body_of(id, Pets.age(GameState.settlement, id), _mine()["coat"]).get_height() * alive.scale.y
 
 
 ## A treat off the pile, to its mouth, and down: the bead it earns is strung at
@@ -704,7 +704,7 @@ func _give(quality: String) -> void:
 	var treat := Book.stamp("animal/treat", from)
 	book.add_child(treat)
 	# Its mouth: where its head is, whichever it is, a third of the way down.
-	var body := PetsScreen._body(id, Pets.age(town, id), _mine()["coat"]).get_size() * alive.scale.y
+	var body := PetsScreen.body_of(id, Pets.age(town, id), _mine()["coat"]).get_size() * alive.scale.y
 	var to := alive.position + Vector2(body.x * 0.34, -body.y * 0.62) - treat.size / 2.0
 	var flies := treat.create_tween().set_parallel()
 	flies.tween_property(treat, "position:x", to.x, FLIES_S)
@@ -790,7 +790,7 @@ static func face(id: String, age: int, coat_id: String, across: int) -> Texture2
 	var key := "%s %d %s %d" % [id, age, coat_id, across]
 	if not _faces.has(key):
 		var near := (PetsScreen.head(id, age, coat_id) as AtlasTexture).region
-		var body := PetsScreen._body(id, age, coat_id) as AtlasTexture
+		var body := PetsScreen.body_of(id, age, coat_id) as AtlasTexture
 		var whole := body.region
 		var from := Ink.sheet(body.atlas)
 		# From its ears down: a tail may rise higher behind them.

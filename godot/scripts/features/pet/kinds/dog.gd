@@ -36,8 +36,9 @@ func wear(at_age: int) -> void:
 
 func speak() -> void:
 	super()
+	var bark := Sound.voice_for(id, "attack", "whiff")
 	for nth in range(1, HEADS[age]):
-		_after(nth * IN_TURN, Sound.play.bind(Sound.voice_for(id, "attack", "whiff"), true, VOICE[age] * (1.0 - 0.1 * nth), VOICE_DB + TURNS_DB * nth))
+		_after(nth * IN_TURN, Sound.play.bind(bark, true, VOICE[age] * (1.0 - 0.1 * nth), VOICE_DB + TURNS_DB * nth))
 
 
 func come_up() -> void:

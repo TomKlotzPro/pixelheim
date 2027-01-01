@@ -49,7 +49,7 @@ func _page() -> AnimalScreen:
 
 
 func _on(page: AnimalScreen, part: String, of: String) -> void:
-	page._select(page.rows.find_custom(func(row: Dictionary) -> bool: return row["part"] == part and row["of"] == of))
+	page.select(page.rows.find_custom(func(row: Dictionary) -> bool: return row["part"] == part and row["of"] == of))
 
 
 func test_every_kinds_page_fits_whatever_is_chosen() -> void:
@@ -62,7 +62,7 @@ func test_every_kinds_page_fits_whatever_is_chosen() -> void:
 				_with(row["id"], 18)
 				var page := _page()
 				for index in page.rows.size():
-					page._select(index)
+					page.select(index)
 					await wait_process_frames(1)
 					assert_eq(Layout.overflows(get_tree().root, Vector2(1280, 720)), [] as Array[String], "%s %s %s" % [language, row["id"], page.rows[index]["name"]])
 				page.close()

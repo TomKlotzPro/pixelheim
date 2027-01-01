@@ -59,7 +59,7 @@ func step_animal() -> void:
 	var page := AnimalScreen.new()
 	world.add_child(page)
 	if flags.has("--pick"):
-		page._select(int(flags.value("--pick")))
+		page.select(int(flags.value("--pick")))
 	await h.get_tree().create_timer(0.3).timeout
 
 
