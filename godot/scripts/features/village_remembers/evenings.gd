@@ -41,7 +41,7 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 	# the crown's is kept all the same.
 	if not npc.has("camp") and day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
 		return false
-	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement) and evening["needs"] not in progression.story_seen:
+	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement):
 		return false
 	return not Choices.seated([npc], "", progression, MarketDay.open(progression, settlement, day)).is_empty()
 

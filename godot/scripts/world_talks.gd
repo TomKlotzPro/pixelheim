@@ -125,7 +125,6 @@ func talk(npc: Dictionary) -> void:
 	# The shrine's keeper: what to forget, asked as a question,
 	# after her word on the hero's latest deed (a fall, put down).
 	if npc["id"] == Skills.FORGETTER:
-		npc = Evenings.at(npc, GameState.progression, GameState.settlement, GameState.world)
 		var heard := counter_word(npc)
 		if heard != "":
 			npc = _saying(npc, [heard] + npc["lines"])

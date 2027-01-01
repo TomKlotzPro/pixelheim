@@ -29,7 +29,7 @@
       "id": "first",
       "do": "own",
       "text": "Hear out whoever is cross, and tell the one whose grudge isn't theirs",
-      "hint": "Three people are out of temper, a grey sulk on each. Two have their reasons. One is cross about something that can't be theirs.",
+      "hint": "Three people are cross, a grey sulk on each. Two have their reasons. The third is cross about what can't be theirs.",
       "cross": [
         {
           "id": "villager_ana",
@@ -111,7 +111,7 @@
       "do": "talk",
       "with": "shrine_keeper",
       "text": "It sits on you now: tell Old Hessa whose grudge it is",
-      "hint": "\"Fifty years I've been waiting!\", \"Nobody ever gave me back my bucket!\" and \"It was RED!\" An old person's, then. One who knew buckets.",
+      "hint": "\"Fifty years I've been waiting!\", \"Nobody ever gave me back my bucket!\" and \"It was RED!\" Somebody old, then.",
       "lines": ["There it is. On you. It suits nobody. ...Somebody's red bucket, fifty years ago. Now, whose?"],
       "choices": [
         {"id": "mayor", "label": "The mayor's", "line": "He has nineteen down there. They're all about the hedge. Not one is about a bucket.", "to": "name"},

@@ -13,6 +13,9 @@ const CELLAR := "town_cellar"
 ## What a grudge put down is worth against its kind, until the morning.
 const LIGHTER := 0.1
 
+## From when to when he calls, in minutes.
+const CALLS := [8 * 60, 11 * 60]
+
 
 static func cross(state: GameStateScript) -> Array:
 	return Tales.beat(ID, state).get("cross", [])
@@ -69,6 +72,15 @@ static func open(state: GameStateScript) -> bool:
 ## Whether the red bucket is still under its cloth.
 static func covered(state: GameStateScript) -> bool:
 	return not Tales.told(ID, state) and Tales.beat(ID, state).get("id", "") not in ["back", "steps"]
+
+
+## Old Tomas's mornings up at her shrine, every other day once he has his bucket
+## back: {cell, face} as School.lesson's, {} for anybody else or any other hour.
+static func visit(npc_id: String, state: GameStateScript) -> Dictionary:
+	var minute := DayNight.minute_of(state.world.steps)
+	if npc_id != "settler_tomas" or not Tales.told(ID, state) or Gathering.day_of(state.world.steps) % 2 == 0 or minute < CALLS[0] or minute >= CALLS[1]:
+		return {}
+	return {"cell": Vector2i(9, 6), "face": "left"}
 
 
 # --- The hero's own jar -----------------------------------------------------------

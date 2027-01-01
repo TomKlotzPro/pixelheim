@@ -100,14 +100,6 @@
       "y": 6,
       "sprite": "keeper",
       "name": "Old Hessa",
-      "evening": {
-        "mapId": "town",
-        "x": 40,
-        "y": 5,
-        "face": "up",
-        "needs": "tale:hessa",
-        "lines": ["He says this lamp's his favourite. I say they're all the same. We've been at it all week."]
-      },
       "once": [
         {
           "id": "lantern_shrine_keeper",

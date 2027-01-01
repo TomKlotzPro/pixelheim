@@ -30,23 +30,6 @@ func flags_after() -> String:
 
 func every_second(world: World) -> void:
 	_dress(world)
-	if world.map.id == "town" and Tales.told(Hessa.ID, GameState):
-		_to_the_lamp(world)
-
-
-## Her evenings, once it is given back: she stands by Old Tomas under his favourite
-## lamp (her `evening`), who never left her shrine, and is home by the morning.
-static func _to_the_lamp(world: World) -> void:
-	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		if villager.data["id"] != "shrine_keeper" or villager.away:
-			continue
-		var at := Evenings.cell_on("town", villager.data, GameState.progression, GameState.settlement, GameState.world.steps)
-		villager.rest_face = "down" if at == Npc.NOWHERE else String(villager.data["evening"]["face"])
-		if at == Npc.NOWHERE:
-			at = villager.home
-		if villager.cell != at and not world.camera_rig.in_view(villager.position, MapView.TILE) and not world.camera_rig.in_view(MapView.center(at), MapView.TILE):
-			villager.place_at(at)
-		villager.gather_at = at if villager.cell != villager.home or at != villager.home else Npc.NOWHERE
 
 
 func stepped(world: World) -> void:

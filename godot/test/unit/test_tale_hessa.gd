@@ -69,6 +69,21 @@ func test_the_jar_is_for_a_day_and_for_its_kind() -> void:
 	assert_eq(Hessa.put_down(state), "", "gone by the morning")
 
 
+func test_tomas_calls_on_her_some_mornings() -> void:
+	var morning := 3 * DayNight.DAY_CYCLE_STEPS
+	while DayNight.minute_of(morning) != 9 * 60:
+		morning += 1
+	state.world.steps = morning
+	assert_eq(Hessa.visit("settler_tomas", state), {}, "not before he has his bucket")
+	state.progression.story_seen.append(Tales.KEY + Hessa.ID)
+	var days := 0
+	for day in 4:
+		state.world.steps = morning + day * DayNight.DAY_CYCLE_STEPS
+		days += 0 if Hessa.visit("settler_tomas", state).is_empty() else 1
+		assert_eq(Hessa.visit("kid_pip", state), {})
+	assert_eq(days, 2, "every other morning")
+
+
 func test_every_line_is_short_and_everybody_cross_is_somebody() -> void:
 	for beat: Dictionary in Tales.by_id(Hessa.ID)["beats"]:
 		for who: Dictionary in beat.get("cross", []):
