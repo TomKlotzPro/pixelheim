@@ -19709,6 +19709,14 @@ msgid "I only came for a cutting. She's asking its mother."
 msgstr "Je venais juste pour une bouture. Elle demande à la mère."
 
 #: assets/data/homes_quarter.json
+msgid "I only laid the second bowl so as not to put it away. (She hasn't touched hers.)"
+msgstr "Le deuxième bol, c'est juste pour ne pas avoir à le ranger. (Elle n'a pas touché au sien.)"
+
+#: assets/data/homes_quarter.json
+msgid "It's leek. It's always leek. (She's on her third bowl.) Don't tell her I like it, she'll stop asking."
+msgstr "C'est du poireau. C'est toujours du poireau. (Elle en est à son troisième bol.) Ne lui dites pas que j'aime ça, elle ne demanderait plus."
+
+#: assets/data/homes_quarter.json
 msgid "Letters for upstairs, one on each step, as far as her knees go. After that it's Tilly."
 msgstr "Le courrier des étages, une lettre par marche, jusqu'où vont ses genoux. Après, c'est Tilly."
 
@@ -33208,6 +33216,202 @@ msgstr "Vous n'en avez pas encore eu."
 msgid "You walk. Snikt walks next to."
 msgstr "Vous marchez. Snikt marche à côté."
 
+#: assets/data/tale_dog.json
+msgid "(Asleep, in nine coats. One ear is not.)"
+msgstr "(Il dort, dans neuf manteaux. Sauf une oreille.)"
+
+#: assets/data/tale_dog.json
+msgid "(It opens one eye. You are not the dog. It shuts it again.)"
+msgstr "(Il ouvre un œil. Vous n'êtes pas le chien. Il le referme.)"
+
+#: assets/data/tale_dog.json
+msgid "(There is a tenth coat. It has been tried on, and sat on.)"
+msgstr "(Il y a un dixième manteau. On l'a essayé, puis on s'est assis dessus.)"
+
+#: assets/data/tale_dog.json
+msgid "A bone. It's last year's. He is astonished."
+msgstr "Un os. Celui de l'an dernier. Il n'en revient pas."
+
+#: assets/data/tale_dog.json
+msgid "A boot, a towel and a receipt? I only make COATS. ...He's been running a whole shop down there."
+msgstr "Une botte, une serviette et un reçu ? Moi, je ne fais que des MANTEAUX. …Il tient toute une boutique, là‑dessous."
+
+#: assets/data/tale_dog.json
+msgid "A boot, a very good one. The left."
+msgstr "Une botte, une très belle. La gauche."
+
+#: assets/data/tale_dog.json
+msgid "A boot, a very good one. The right."
+msgstr "Une botte, une très belle. La droite."
+
+#: assets/data/tale_dog.json
+msgid "A button off your own coat. You hadn't noticed. He had."
+msgstr "Un bouton de votre manteau. Vous n'aviez rien vu. Lui, si."
+
+#: assets/data/tale_dog.json
+msgid "A carrot, left with some care, where the rabbits come."
+msgstr "Une carotte, posée avec soin, là où passent les lapins."
+
+#: assets/data/tale_dog.json
+msgid "A pair of spectacles, looking up at you."
+msgstr "Une paire de lunettes, qui vous regarde."
+
+#: assets/data/tale_dog.json
+msgid "A receipt, in a frame. Somebody was proud of it."
+msgstr "Un reçu, dans un cadre. Quelqu'un en était fier."
+
+#: assets/data/tale_dog.json
+msgid "A slipper, chewed with respect."
+msgstr "Une pantoufle, mâchée avec respect."
+
+#: assets/data/tale_dog.json
+msgid "A towel. OSMUND'S, it says. It has said so to a lot of people."
+msgstr "Une serviette. « À OSMUND », dit-elle. Elle l'a dit à beaucoup de monde."
+
+#: assets/data/tale_dog.json
+msgid "A very good stick. He'd like it put back."
+msgstr "Un très bon bâton. Il voudrait qu'on le remette."
+
+#: assets/data/tale_dog.json
+msgid "A whistle, with some of a biscuit in it."
+msgstr "Un sifflet, avec un bout de biscuit dedans."
+
+#: assets/data/tale_dog.json
+msgid "All NINE? Round a kitten? (She looks down the road for some time.) So he wasn't ever cold."
+msgstr "Les NEUF ? Autour d'un chaton ? (Elle regarde la route un long moment.) Alors il n'a jamais eu froid."
+
+#: assets/data/tale_dog.json
+msgid "Carry home what the dog dug up"
+msgstr "Rapporter ce que le chien a déterré"
+
+#: assets/data/tale_dog.json
+msgid "He could have said. ...No. He did say, didn't he. Nine times. (She is already counting stitches.) How small, would you say?"
+msgstr "Il aurait pu le dire. …Non. Il l'a dit, en fait. Neuf fois. (Elle compte déjà ses mailles.) Petit comment, à votre avis ?"
+
+#: assets/data/tale_dog.json
+msgid "He dug the tenth up, showed it to me, and put it back. I think that was thank you."
+msgstr "Il a déterré le dixième, il me l'a montré, et il l'a remis. Je crois que c'était merci."
+
+#: assets/data/tale_dog.json
+msgid "He is about the village from six to seven. If you fall behind he waits, and sighs."
+msgstr "Il est dans le village de 6 h à 19 h. Si on traîne, il attend, et il soupire."
+
+#: assets/data/tale_dog.json
+msgid "He isn't going anywhere. Well, he is. But he comes back."
+msgstr "Il ne va nulle part. Enfin, si. Mais il revient."
+
+#: assets/data/tale_dog.json
+msgid "He looks at the six holes, and at you. The rest is carrying."
+msgstr "Il regarde les six trous, puis vous. Le reste, c'est du port."
+
+#: assets/data/tale_dog.json
+msgid "He smells the sleeve. You can see him think."
+msgstr "Il sent la manche. On le voit réfléchir."
+
+#: assets/data/tale_dog.json
+msgid "He stops, looks back at you, and sighs."
+msgstr "Il s'arrête, se retourne vers vous, et soupire."
+
+#: assets/data/tale_dog.json
+msgid "He took it the night of the fire. I thought it had gone with the rest. (She holds it for some time.) Good dog."
+msgstr "Il l'a prise la nuit de l'incendie. Je la croyais partie avec le reste. (Elle la garde un moment en main.) Bon chien."
+
+#: assets/data/tale_dog.json
+msgid "He won't show ME where. He sits down and admires the view. ...He'd show you. He thinks you're wonderful."
+msgstr "À MOI, il ne montre rien. Il s'assoit et il admire la vue. …À vous, si. Il vous trouve formidable."
+
+#: assets/data/tale_dog.json
+msgid "He's stood in one place since this morning. He's never stood in one place. Go and see?"
+msgstr "Il est au même endroit depuis ce matin. Il n'est jamais resté au même endroit. Vous iriez voir ?"
+
+#: assets/data/tale_dog.json
+msgid "Here, a spare sleeve. Let him smell it. Then do as he does. Within reason."
+msgstr "Tenez, une manche de rechange. Faites-la-lui sentir. Ensuite, faites comme lui. Dans des limites raisonnables."
+
+#: assets/data/tale_dog.json
+msgid "I'll follow his nose"
+msgstr "Je vais suivre son flair"
+
+#: assets/data/tale_dog.json
+msgid "I've knitted the dog nine coats. He's buried nine coats. And I've never once seen him cold."
+msgstr "J'ai tricoté neuf manteaux au chien. Il en a enterré neuf. Et je ne l'ai jamais vu avoir froid."
+
+#: assets/data/tale_dog.json
+msgid "In the middle, asleep, somebody very small who isn't a dog."
+msgstr "Au milieu, quelqu'un de très petit dort, et ce n'est pas un chien."
+
+#: assets/data/tale_dog.json
+msgid "Let him smell the sleeve, then keep up. If he sits down and looks at the view, you're getting warm."
+msgstr "Faites-lui sentir la manche, puis suivez le rythme. S'il s'assoit pour regarder la vue, c'est que vous chauffez."
+
+#: assets/data/tale_dog.json
+msgid "My first sale! I told everybody it was stolen. I put the prices up, for the grief. (He coughs.) I'll look into that."
+msgstr "Ma première vente ! J'ai dit partout qu'on me l'avait volé. J'ai augmenté les prix, pour le chagrin. (Il tousse.) Je verrai ça."
+
+#: assets/data/tale_dog.json
+msgid "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+msgstr "Ma botte gauche ! Je gouverne derrière un bureau depuis le printemps. Pas un mot. (Il s'incline devant le chien, à peine.)"
+
+#: assets/data/tale_dog.json
+msgid "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
+msgstr "Mon sifflet ! Je crie « tut » depuis le printemps. Personne ne salue un tut."
+
+#: assets/data/tale_dog.json
+msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
+msgstr "Neuf manteaux dans un seul trou. Un chien ne sait pas plier. Il a dû tourner en rond, des jours entiers."
+
+#: assets/data/tale_dog.json
+msgid "Nothing. He looks in the hole, then at you. It was here yesterday."
+msgstr "Rien. Il regarde le trou, puis vous. C'était là hier."
+
+#: assets/data/tale_dog.json
+msgid "See what the dog is standing over"
+msgstr "Voir ce que garde le chien"
+
+#: assets/data/tale_dog.json
+msgid "She'll want to know whether they fit."
+msgstr "Elle voudra savoir si la taille va."
+
+#: assets/data/tale_dog.json
+msgid "Should a second boot ever come to light, I was never without it."
+msgstr "Si jamais une seconde botte refaisait surface, sachez qu'elle ne m'a jamais manqué."
+
+#: assets/data/tale_dog.json
+msgid "Show the dog the sleeve and follow his nose"
+msgstr "Montrer la manche au chien et suivre son flair"
+
+#: assets/data/tale_dog.json
+msgid "So THAT'S it. I thought they'd been building everything further away."
+msgstr "C'était donc ÇA. Je croyais qu'on construisait tout de plus en plus loin."
+
+#: assets/data/tale_dog.json
+msgid "Tell Ana where her nine coats are"
+msgstr "Dire à Ana où sont ses neuf manteaux"
+
+#: assets/data/tale_dog.json
+msgid "The dog was never cold. Ana knits in two sizes now."
+msgstr "Le chien n'a jamais eu froid. Ana tricote en deux tailles, maintenant."
+
+#: assets/data/tale_dog.json
+msgid "The mayor's boot, Odo's receipt, Osmund's towel, Old Tomas's spectacles, Bram's whistle, Elder Maren's slipper."
+msgstr "La botte du maire, le reçu d'Odo, la serviette d'Osmund, les lunettes du vieux Tomas, le sifflet de Bram, la pantoufle de Maren."
+
+#: assets/data/tale_dog.json
+msgid "The tenth has four sleeves and no patience. It's for the small one."
+msgstr "Le dixième a quatre manches et aucune patience. C'est pour le petit."
+
+#: assets/data/tale_dog.json
+msgid "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day."
+msgstr "Il y a un trou qu'il ne vous a pas montré. Il y a réfléchi, et il attend là‑bas, le jour."
+
+#: assets/data/tale_dog.json
+msgid "Two hundred and twelve! (He folds her up.) I never gave away her hook."
+msgstr "La deux cent douze ! (Il la plie.) Je n'ai jamais donné sa patère."
+
+#: assets/data/tale_dog.json
+msgid "What the Dog Knows"
+msgstr "Ce que sait le chien"
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr "%s ne voyage pas. Retour sur la charrette, donc. C'est une charrette très digne."
@@ -34107,6 +34311,186 @@ msgstr "Vous comprenez les marteaux. (Le gris s'en va par la cheminée.)"
 #: assets/data/tale_hessa.json
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr "Tu ne demanderas pas à l'oie ? ...Bon. (Elle se sent déjà mieux.)"
+
+#: assets/data/tale_lamp.json
+msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
+msgstr "(Elle vous tapote le bras.) Votre vent sent le poireau. Je sais. (Elle regarde la fenêtre.) Ne lui dites pas que je sais."
+
+#: assets/data/tale_lamp.json
+msgid "...I know. No other lamp goes out smelling of leeks. (She looks up at the window.) Don't tell her I know."
+msgstr "…Je sais. Aucun autre ne sent le poireau en s'éteignant. (Elle lève les yeux vers la fenêtre.) Ne lui dites pas que je sais."
+
+#: assets/data/tale_lamp.json
+msgid "Ah. You've seen it, then. It did the chandelier at the playhouse, thirty years. It's long, for a lamp."
+msgstr "Ah. Vous l'avez vu, alors. Il a éteint le lustre du théâtre pendant trente ans. C'est long, pour un réverbère."
+
+#: assets/data/tale_lamp.json
+msgid "Auberon, bowing to an empty street. He waits. He bows again."
+msgstr "Auberon, qui salue une rue vide. Il attend. Il salue encore."
+
+#: assets/data/tale_lamp.json
+msgid "Behind my cart, in the dark? Lean on the left wheel. The right one tells everybody."
+msgstr "Derrière ma charrette, dans le noir ? Appuyez-vous sur la roue gauche. La droite le répète à tout le monde."
+
+#: assets/data/tale_lamp.json
+msgid "Bram, with something round under his coat. He tells it they're nearly home."
+msgstr "Bram, avec quelque chose de rond sous son manteau. Il lui dit qu'ils sont presque arrivés."
+
+#: assets/data/tale_lamp.json
+msgid "By the baker's cart, it's nice and dark. Look at EVERYTHING. I never have the time."
+msgstr "Près de la charrette à pain, il fait bien noir. Regardez TOUT. Moi, je n'ai jamais le temps."
+
+#: assets/data/tale_lamp.json
+msgid "By the baker's cart. Before ten past nine. It's never late, so you can't be either."
+msgstr "Près de la charrette à pain. Avant neuf heures dix. Il n'est jamais en retard, alors vous non plus."
+
+#: assets/data/tale_lamp.json
+msgid "Did you see it? Is it big? ...Is it SAD?"
+msgstr "Vous l'avez vu ? C'est grand ? …C'est TRISTE ?"
+
+#: assets/data/tale_lamp.json
+msgid "From eight in the evening, in the dark between the bread cart and the red house. Then keep still and look."
+msgstr "Dès huit heures du soir, dans le noir entre la charrette à pain et la maison rouge. Ensuite, ne plus bouger et regarder."
+
+#: assets/data/tale_lamp.json
+msgid "Gudrun, holding her string up to the bakery in the dark. She tuts."
+msgstr "Gudrun, qui mesure la boulangerie avec sa ficelle, dans le noir. Elle claque la langue."
+
+#: assets/data/tale_lamp.json
+msgid "Have a word with the widow in the red house"
+msgstr "Dire un mot à la veuve de la maison rouge"
+
+#: assets/data/tale_lamp.json
+msgid "Hide by the baker's cart before ten past nine at night"
+msgstr "Se cacher près de la charrette à pain avant 21 h 10"
+
+#: assets/data/tale_lamp.json
+msgid "I can't watch it. By then I'm at the other end of the street. ...Would you?"
+msgstr "Moi, je ne peux pas le guetter. À cette heure-là, je suis à l'autre bout de la rue. …Vous le feriez ?"
+
+#: assets/data/tale_lamp.json
+msgid "I wanted somebody else to have seen it. It's too nice for only me."
+msgstr "Je voulais que quelqu'un d'autre l'ait vu. C'est trop joli pour moi toute seule."
+
+#: assets/data/tale_lamp.json
+msgid "I'll watch it for you"
+msgstr "Je vais le guetter pour toi"
+
+#: assets/data/tale_lamp.json
+msgid "I've never once been late for that lamp. Don't tell anybody why."
+msgstr "Pour ce réverbère-là, je n'ai jamais été en retard. Ne dites à personne pourquoi."
+
+#: assets/data/tale_lamp.json
+msgid "It has gone out and been lit again. Before ten past nine, tomorrow."
+msgstr "Il s'est éteint, on l'a rallumé. Demain, avant neuf heures dix."
+
+#: assets/data/tale_lamp.json
+msgid "It isn't the wind. The wind doesn't know what time it is."
+msgstr "Ce n'est pas le vent. Le vent ne sait pas l'heure qu'il est."
+
+#: assets/data/tale_lamp.json
+msgid "It smells of wick, and of leeks."
+msgstr "Ça sent la mèche, et le poireau."
+
+#: assets/data/tale_lamp.json
+msgid "It was the wind"
+msgstr "C'était le vent"
+
+#: assets/data/tale_lamp.json
+msgid "It went out! I ran all the way! Did you see it? ...You've got a face like a shut door."
+msgstr "Il s'est éteint ! J'ai couru tout du long ! Vous avez vu ? …Vous avez la tête d'une porte fermée."
+
+#: assets/data/tale_lamp.json
+msgid "It'll go out tomorrow too. It's very reliable."
+msgstr "Il s'éteindra demain aussi. On peut compter dessus."
+
+#: assets/data/tale_lamp.json
+msgid "It's the widow. There's soup."
+msgstr "C'est la veuve. Il y a de la soupe."
+
+#: assets/data/tale_lamp.json
+msgid "Nine o'clock. You do your best to look like part of a cart."
+msgstr "Neuf heures. Vous faites de votre mieux pour ressembler à un morceau de charrette."
+
+#: assets/data/tale_lamp.json
+msgid "Osmund, following a trail of wet feet across town. They're his."
+msgstr "Osmund, qui suit des traces de pieds mouillés à travers le bourg. Ce sont les siennes."
+
+#: assets/data/tale_lamp.json
+msgid "Pip and Nell. They've been in bed since eight, so it can't be."
+msgstr "Pip et Nell. Ils sont au lit depuis huit heures, donc ce n'est pas eux."
+
+#: assets/data/tale_lamp.json
+msgid "Prudence, counting the cobbles. She stops, and goes back for one."
+msgstr "Prudence, qui compte les pavés. Elle s'arrête, et retourne en chercher un."
+
+#: assets/data/tale_lamp.json
+msgid "She comes back to light it, you see. (There's a bowl on the table, with a plate over it.)"
+msgstr "Elle revient le rallumer, voyez-vous. (Il y a un bol sur la table, avec une assiette dessus.)"
+
+#: assets/data/tale_lamp.json
+msgid "She is about from five in the afternoon, and under that lamp a little after it goes out."
+msgstr "Elle est dehors dès cinq heures de l'après-midi, et sous ce réverbère peu après qu'il s'éteint."
+
+#: assets/data/tale_lamp.json
+msgid "She never comes for the soup. She comes for the lamp."
+msgstr "Pour la soupe, elle ne vient jamais. Pour le réverbère, elle vient."
+
+#: assets/data/tale_lamp.json
+msgid "Somebody has chalked on the cart, very small: GOOD EVENING, COURIER."
+msgstr "Quelqu'un a écrit à la craie sur la charrette, tout petit : LE BONSOIR À LA POSTE."
+
+#: assets/data/tale_lamp.json
+msgid "Somebody's taken a foot off Tilly's pole. It used to be shorter. I said so."
+msgstr "Quelqu'un a raccourci la perche de Tilly. Avant, elle était plus courte. Je l'avais dit."
+
+#: assets/data/tale_lamp.json
+msgid "Tell Tilly, or don't"
+msgstr "Le dire à Tilly, ou pas"
+
+#: assets/data/tale_lamp.json
+msgid "Ten Past Nine"
+msgstr "Neuf heures dix"
+
+#: assets/data/tale_lamp.json
+msgid "The best exit in town is at ten past nine. One lamp, no words. I've taken notes."
+msgstr "La plus belle sortie de scène du bourg est à neuf heures dix. Un réverbère, pas un mot. J'ai pris des notes."
+
+#: assets/data/tale_lamp.json
+msgid "The cat. It stops and looks at you for some time. You are in its place."
+msgstr "Le chat. Il s'arrête et vous regarde un bon moment. Vous êtes à sa place."
+
+#: assets/data/tale_lamp.json
+msgid "The lamp is out, and you were looking the other way. So was the whole street, it turns out."
+msgstr "Le réverbère est éteint, et vous regardiez ailleurs. Toute la rue aussi, à ce qu'il paraît."
+
+#: assets/data/tale_lamp.json
+msgid "The last lamp goes out at ten past nine, smelling of leeks, and somebody comes home to light it."
+msgstr "Le dernier réverbère s'éteint à neuf heures dix, avec une odeur de poireau, et quelqu'un rentre le rallumer."
+
+#: assets/data/tale_lamp.json
+msgid "The last lamp goes out. The one by the red house, where I live. Every night, at ten past nine."
+msgstr "Le dernier réverbère s'éteint. Celui de la maison rouge, où j'habite. Tous les soirs, à neuf heures dix."
+
+#: assets/data/tale_lamp.json
+msgid "The mayor, on tiptoe, in one boot. He hasn't seen you. You haven't seen him either."
+msgstr "Le maire, sur la pointe des pieds, avec une seule botte. Il ne vous voit pas. Vous ne le voyez pas non plus."
+
+#: assets/data/tale_lamp.json
+msgid "The widow takes two rolls of an evening now. I don't ask. I put in three."
+msgstr "La veuve prend deux petits pains le soir, maintenant. Je ne demande rien. J'en mets trois."
+
+#: assets/data/tale_lamp.json
+msgid "The window was hers. She is up until eleven, and from half past five."
+msgstr "C'était sa fenêtre. Elle est debout jusqu'à onze heures, et dès cinq heures et demie."
+
+#: assets/data/tale_lamp.json
+msgid "Two people, not holding hands, very carefully."
+msgstr "Deux personnes qui ne se tiennent pas la main, avec beaucoup de soin."
+
+#: assets/data/tale_lamp.json
+msgid "You won't tell her. (It isn't quite a question.)"
+msgstr "Vous ne lui direz rien. (Ce n'est pas tout à fait une question.)"
 
 #: assets/data/tale_last_bucket.json
 msgid "Find the spring on the mountain road and look at it properly"
@@ -38511,6 +38895,26 @@ msgstr "Quelque chose sous un drap, derrière tout le reste. Quelqu'un n'avait p
 #: scripts/features/tale_hessa/feature.gd
 msgid "That isn't yours to be cross about"
 msgstr "C'est à quelqu'un d'autre d'être fâché pour ça"
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "Keep still, and look"
+msgstr "Ne bougez pas, regardez"
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "The widow"
+msgstr "La veuve"
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "no supper"
+msgstr ""
+
+#: scripts/features/tale_lamp/night_watch.gd
+msgid "look about"
+msgstr ""
+
+#: scripts/features/tale_lamp/night_watch.gd
+msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
+msgstr "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  regarder autour      Esc  partir"
 
 #: scripts/features/tales/feature.gd
 msgid "%s has something to tell you. It isn't an errand."

@@ -19709,6 +19709,14 @@ msgid "I only came for a cutting. She's asking its mother."
 msgstr ""
 
 #: assets/data/homes_quarter.json
+msgid "I only laid the second bowl so as not to put it away. (She hasn't touched hers.)"
+msgstr ""
+
+#: assets/data/homes_quarter.json
+msgid "It's leek. It's always leek. (She's on her third bowl.) Don't tell her I like it, she'll stop asking."
+msgstr ""
+
+#: assets/data/homes_quarter.json
 msgid "Letters for upstairs, one on each step, as far as her knees go. After that it's Tilly."
 msgstr ""
 
@@ -33208,6 +33216,202 @@ msgstr ""
 msgid "You walk. Snikt walks next to."
 msgstr ""
 
+#: assets/data/tale_dog.json
+msgid "(Asleep, in nine coats. One ear is not.)"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "(It opens one eye. You are not the dog. It shuts it again.)"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "(There is a tenth coat. It has been tried on, and sat on.)"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A bone. It's last year's. He is astonished."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A boot, a towel and a receipt? I only make COATS. ...He's been running a whole shop down there."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A boot, a very good one. The left."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A boot, a very good one. The right."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A button off your own coat. You hadn't noticed. He had."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A carrot, left with some care, where the rabbits come."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A pair of spectacles, looking up at you."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A receipt, in a frame. Somebody was proud of it."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A slipper, chewed with respect."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A towel. OSMUND'S, it says. It has said so to a lot of people."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A very good stick. He'd like it put back."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "A whistle, with some of a biscuit in it."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "All NINE? Round a kitten? (She looks down the road for some time.) So he wasn't ever cold."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Carry home what the dog dug up"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He could have said. ...No. He did say, didn't he. Nine times. (She is already counting stitches.) How small, would you say?"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He dug the tenth up, showed it to me, and put it back. I think that was thank you."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He is about the village from six to seven. If you fall behind he waits, and sighs."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He isn't going anywhere. Well, he is. But he comes back."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He looks at the six holes, and at you. The rest is carrying."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He smells the sleeve. You can see him think."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He stops, looks back at you, and sighs."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He took it the night of the fire. I thought it had gone with the rest. (She holds it for some time.) Good dog."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He won't show ME where. He sits down and admires the view. ...He'd show you. He thinks you're wonderful."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "He's stood in one place since this morning. He's never stood in one place. Go and see?"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Here, a spare sleeve. Let him smell it. Then do as he does. Within reason."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "I'll follow his nose"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "I've knitted the dog nine coats. He's buried nine coats. And I've never once seen him cold."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "In the middle, asleep, somebody very small who isn't a dog."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Let him smell the sleeve, then keep up. If he sits down and looks at the view, you're getting warm."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "My first sale! I told everybody it was stolen. I put the prices up, for the grief. (He coughs.) I'll look into that."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the dog, very slightly.)"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "My whistle! I've been shouting PEEP since spring. Nobody salutes a peep."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Nine coats in one hole. Dogs can't fold. He must have gone round and round, for days."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Nothing. He looks in the hole, then at you. It was here yesterday."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "See what the dog is standing over"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "She'll want to know whether they fit."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Should a second boot ever come to light, I was never without it."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Show the dog the sleeve and follow his nose"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "So THAT'S it. I thought they'd been building everything further away."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Tell Ana where her nine coats are"
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "The dog was never cold. Ana knits in two sizes now."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "The mayor's boot, Odo's receipt, Osmund's towel, Old Tomas's spectacles, Bram's whistle, Elder Maren's slipper."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "The tenth has four sleeves and no patience. It's for the small one."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "There is one hole he hasn't shown you. He has thought about it, and he is waiting there by day."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "Two hundred and twelve! (He folds her up.) I never gave away her hook."
+msgstr ""
+
+#: assets/data/tale_dog.json
+msgid "What the Dog Knows"
+msgstr ""
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr ""
@@ -34106,6 +34310,186 @@ msgstr ""
 
 #: assets/data/tale_hessa.json
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "...I know. No other lamp goes out smelling of leeks. (She looks up at the window.) Don't tell her I know."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Ah. You've seen it, then. It did the chandelier at the playhouse, thirty years. It's long, for a lamp."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Auberon, bowing to an empty street. He waits. He bows again."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Behind my cart, in the dark? Lean on the left wheel. The right one tells everybody."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Bram, with something round under his coat. He tells it they're nearly home."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "By the baker's cart, it's nice and dark. Look at EVERYTHING. I never have the time."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "By the baker's cart. Before ten past nine. It's never late, so you can't be either."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Did you see it? Is it big? ...Is it SAD?"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "From eight in the evening, in the dark between the bread cart and the red house. Then keep still and look."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Gudrun, holding her string up to the bakery in the dark. She tuts."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Have a word with the widow in the red house"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Hide by the baker's cart before ten past nine at night"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "I can't watch it. By then I'm at the other end of the street. ...Would you?"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "I wanted somebody else to have seen it. It's too nice for only me."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "I'll watch it for you"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "I've never once been late for that lamp. Don't tell anybody why."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It has gone out and been lit again. Before ten past nine, tomorrow."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It isn't the wind. The wind doesn't know what time it is."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It smells of wick, and of leeks."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It was the wind"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It went out! I ran all the way! Did you see it? ...You've got a face like a shut door."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It'll go out tomorrow too. It's very reliable."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "It's the widow. There's soup."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Nine o'clock. You do your best to look like part of a cart."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Osmund, following a trail of wet feet across town. They're his."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Pip and Nell. They've been in bed since eight, so it can't be."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Prudence, counting the cobbles. She stops, and goes back for one."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "She comes back to light it, you see. (There's a bowl on the table, with a plate over it.)"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "She is about from five in the afternoon, and under that lamp a little after it goes out."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "She never comes for the soup. She comes for the lamp."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Somebody has chalked on the cart, very small: GOOD EVENING, COURIER."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Somebody's taken a foot off Tilly's pole. It used to be shorter. I said so."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Tell Tilly, or don't"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Ten Past Nine"
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The best exit in town is at ten past nine. One lamp, no words. I've taken notes."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The cat. It stops and looks at you for some time. You are in its place."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The lamp is out, and you were looking the other way. So was the whole street, it turns out."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The last lamp goes out at ten past nine, smelling of leeks, and somebody comes home to light it."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The last lamp goes out. The one by the red house, where I live. Every night, at ten past nine."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The mayor, on tiptoe, in one boot. He hasn't seen you. You haven't seen him either."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The widow takes two rolls of an evening now. I don't ask. I put in three."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "The window was hers. She is up until eleven, and from half past five."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "Two people, not holding hands, very carefully."
+msgstr ""
+
+#: assets/data/tale_lamp.json
+msgid "You won't tell her. (It isn't quite a question.)"
 msgstr ""
 
 #: assets/data/tale_last_bucket.json
@@ -38510,6 +38894,26 @@ msgstr ""
 
 #: scripts/features/tale_hessa/feature.gd
 msgid "That isn't yours to be cross about"
+msgstr ""
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "Keep still, and look"
+msgstr ""
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "The widow"
+msgstr ""
+
+#: scripts/features/tale_lamp/feature.gd
+msgid "no supper"
+msgstr ""
+
+#: scripts/features/tale_lamp/night_watch.gd
+msgid "look about"
+msgstr ""
+
+#: scripts/features/tale_lamp/night_watch.gd
+msgid "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  look about      Esc  leave"
 msgstr ""
 
 #: scripts/features/tales/feature.gd
