@@ -497,13 +497,15 @@
    "rung": [35, 200],
    "row": 26,
    "hung": [63, -5],
-   "name": [80, -12],
-   "may": 2,
+   "name": [78, -11.5],
+   "may": 1,
+   "under": 4,
    "card": [222, 31],
    "line": 10,
    "thanks": [222, 144],
    "notes": 5,
    "large": {
+    "under": 5,
     "line": 12,
     "thanks": [222, 152],
     "notes": 3

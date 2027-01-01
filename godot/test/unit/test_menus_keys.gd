@@ -1129,7 +1129,7 @@ func test_the_journals_footer_names_only_live_keys() -> void:
 	assert_does_not_have(says, "follow")
 	assert_does_not_have(says, "choose")
 	assert_has(says, "tabs")
-	journal._switch_to("letters")
+	journal.switch_to("letters")
 	assert_true(journal.pages.is_empty(), "no letter yet")
 	assert_does_not_have(_says(journal.footer), "turn")
 	GameState.progression.quests.merge({"slime_trouble": {"progress": 0, "done": false}, "cheese_run": {"progress": 0, "done": false}})

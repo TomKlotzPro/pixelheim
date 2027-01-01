@@ -110,7 +110,7 @@ static func _told(key: String) -> Dictionary:
 			return {} if row.is_empty() else _note(kind, row["who"])
 		"errand", "marens":
 			row = Quests.by_id(id) if id != Letters.fifth_quest()["id"] else Letters.fifth_quest()
-			return {} if row.is_empty() else _note(kind, row.get("giver", "elder"), row["name"])
+			return {} if row.is_empty() else _note(kind, row["giver"] if row.get("giver", "") != "" else row["objective"].get("to", "elder"), row["name"])
 		"quarrel":
 			var case := Catalog.one(Desk.data()["cases"], id.get_slice(":", 1))
 			row = Catalog.one(Town.court()["hearings"], id.get_slice(":", 1))
