@@ -20,12 +20,12 @@ static func job(id: String) -> Dictionary:
 
 
 ## Whether there is such work at all by now: its `when` met, and whoever it is for
-## at it.
+## at it. One that has the square to itself waits for a day with nothing else on.
 static func there(id: String, state: GameStateScript) -> bool:
 	var row := job(id)
 	return not row.is_empty() and ResourceLoader.exists(JOBS % id) and state.progression.prologue == Prologue.DONE and state.progression.bells == Bells.NONE \
 		and row["when"].all(func(when: Dictionary) -> bool: return MainQuest.holds(when, state.progression, state.settlement)) \
-		and Post.present(row["who"], state.progression, state.settlement)
+		and Post.present(row["who"], state.progression, state.settlement) and (not row.has("stands") or Duet.quiet(state))
 
 
 static func lent(id: String, state: GameStateScript) -> bool:

@@ -1,5 +1,5 @@
 {
-  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil; the inn, its `words`, and what each of its `guests` says of a plate brought right (a figure of the crowd by its drawing); the ovens, once the sisters' tale is told, have that night's orders and words (tale_bakery.json). How it is played: features/hands/jobs/<id>.gd.",
+  "about": "A hand lent for pay (Hands), once a day to each of them, in any order and never owed. A job: whose it is (`who`, on `mapId`), what the book says of it (`says`), `when` it is open (a main quest step's kinds of condition, all of them), the line they ask with (`asks`) and the one for another day (`again`), `how`, said as it begins, `ends`, what they say of a poor, a good and a superb one, `enough`, said once lent today, and `pays`, the same three in gold for each age of the village from the Hamlet on: the orders grow with it. The forge has its `orders`, a line for what is made that day, and Hilda's few `words` at the anvil; the inn, its `words`, and what each of its `guests` says of a plate brought right (a figure of the crowd by its drawing); the ovens, once the sisters' tale is told, have that night's orders and words (tale_bakery.json); the hat, where its owner `stands` by it while it waits (the town's quiet days only), its `verses` (Busking: a `beat` in seconds, and bars of the scale's steps, each with its beats), and what each who stops says (`words`, by their drawing). How it is played: features/hands/jobs/<id>.gd.",
   "jobs": [
     {
       "id": "forge",
@@ -150,10 +150,42 @@
       "ends": [
         "(She taps one. It taps back.) Dunk it, they'll say. They always dunk it. (She never woke.)",
         "Six out of six. (She's smiling.) I don't remember baking these. (She's asleep.)",
-        "(She smells it. One eye opens, by daylight. It's blue. Nobody knew.) ...Oh. That's how."
+        "(She smells it. BOTH eyes open. They're blue. Nobody knew.) ...Oh. That's how."
       ],
       "enough": "(Asleep.) Six, and nobody crying. Tomorrow there's more flour.",
       "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+    },
+    {
+      "id": "hat",
+      "who": "osmund",
+      "mapId": "town",
+      "says": "Osmund has a song in his ear, and a hat on the square",
+      "when": [{"kind": "seen", "sceneId": "tale:duet"}],
+      "stands": {"x": 43, "y": 30, "face": "left"},
+      "asks": "I had half a song in my ear. Now I've the whole of it. Let it out, would you? I'll feed the paper. The hat has a hole.",
+      "again": "It's back. Same ear. (He finds the end of the paper without looking.) The hat's where it was. So is the hole.",
+      "how": "One turn of the handle for each hole in the paper.",
+      "ends": [
+        "(He listens to the hat.) Some of those are buttons. They meant well. And one coin short, of course.",
+        "That was it, more or less. (He shakes his ear.) Nearly empty. One coin short. It's always one.",
+        "(He listens. To the square, to the river, to nothing at all.) ...It's out. One coin short. Leave it. Somebody'll find it."
+      ],
+      "enough": "Quiet in there. (He taps his ear.) I give it till morning.",
+      "verses": [
+        {"beat": 0.62, "bars": ["1 3 5 4:2", "5 4 2 1:2", "1 3 5 4:2", "5 4 2 1:2"]},
+        {"beat": 0.58, "bars": ["1 3 5:0.5 6:0.5 5 4:2", "5 4:0.5 3:0.5 2 1:2", "1:0.5 2:0.5 3 5 8 5:2", "5 4 2:0.5 3:0.5 1:2"]},
+        {"beat": 0.56, "bars": ["1 3 5 4:2", "5 4 2 1:2", "1:0.5 5:0.5 3:0.5 4:0.5 5:0.5 2:0.5 4:0.5 1:2", "1 3:0.5 5:0.5 8 5 8:3"]}
+      ],
+      "words": {
+        "crowd_shawl": "I only stopped for my shoe.",
+        "crowd_carrier": "My aunt left town to that one.",
+        "crowd_grey": "You've dropped one. ...Another.",
+        "crowd_reader": "It goes up, and then you wait.",
+        "crowd_kid": "Again! The bit that goes up!",
+        "gudrun": "(She's brought her string.) It's straight.",
+        "auberon": "That's our song! I mean mine. I mean ours."
+      },
+      "pays": [[9, 19, 34], [19, 39, 64], [34, 74, 119], [59, 119, 199]]
     }
   ]
 }
