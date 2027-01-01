@@ -17,3 +17,5 @@ guard-sealed | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 -
 guard-hired-hall | --map town_hall --at 11,9 --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --seen standing:1,standing:2,standing:3 --purse 1000 --keys w,e,wait,e,e,wait,esc --wait 0.3 | open=none gold=400 guard=captain;.* | town story
 # The guard of a Town goes in at night, to the guardhouse by the north street: each in the bed with their boots at its foot.
 guard-abed | --map town_guardhouse --at 9,8 --town-tier 3 --house-tier 2 --day 3 --hour 22:30 --seen standing:1,standing:2,standing:3,guard:captain,guard:twins,guard:nan | map=town_guardhouse guard=captain.twins.nan;.* | town story
+# E at the red door of the guardhouse, from the street: one is in, at the foot of the beds.
+guardhouse-door | --map town --at 36,10 --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --seen standing:1,standing:2,standing:3,guard:captain,guard:twins,guard:nan --keys w,e,wait --wait 0.8 | map=town_guardhouse | town rooms
