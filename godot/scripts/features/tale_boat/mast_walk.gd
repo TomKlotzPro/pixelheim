@@ -9,6 +9,8 @@ extends RefCounted
 ## Pixels a second, and how far ahead of him or behind the hero may be before he waits.
 const PACE := 40.0
 const WAITS := 190.0
+## At the jetty's end, nearer: nobody should miss the mast going up.
+const WATCHES := 100.0
 ## Half the mast, on the ground's plane; what is seen of its depth; how near his own
 ## feet it goes over everybody.
 const HALF := 46.0
@@ -97,7 +99,7 @@ func tick(delta: float, hero: Vector2, ducking: bool) -> Array[String]:
 					_on("call")
 					out.append("calls:%d" % i)
 					return out
-			if along >= far():
+			if along >= far() and hero.distance_to(at()) < WATCHES:
 				_on("there")
 				out.append("there")
 		"call":

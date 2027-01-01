@@ -7,7 +7,7 @@ extends Node2D
 ## map, a night), it begins again at the door.
 
 const NAME := "mast_scene"
-const SHOULDER := 15.0
+const SHOULDER := 12.0
 const WORD := 30.0
 const INK := Color("2e2036")
 const WOOD: Array[Color] = [Color("e9bd80"), Color("a26a4a"), Color("7b4a42")]
@@ -21,6 +21,8 @@ var step := "asks"
 var bearer: BoatFolk
 ## How far up the mast stands, 0 on his shoulder and 1 on its foot, and where it stands.
 var _up := 0.0
+## What he says of his morning.
+var told_lines: Array = []
 var _foot := Vector2.ZERO
 var _folk: Array[BoatFolk] = []
 var _ducks := 0.0
@@ -246,13 +248,18 @@ func _step_mast() -> void:
 		world.camera_rig.shake(2.0, 0.25)
 		for one in _folk:
 			one.hop(3.0)
-		var told: Array = words()["none" if walk.greeted <= 1 else "all" if walk.greeted >= _folk.size() else "some"].duplicate()
+		var told: Array = words()["none" if walk.greeted <= 1 else "all" if walk.greeted >= _folk.size() else "some" if walk.bonks > 0 else "quiet"].duplicate()
 		if "%d" in told[0]:
 			told[0] = told[0] % walk.greeted
 		Tales.keep(TaleBoat.ID, "mornings", walk.greeted, GameState)
 		Tales.go_on(TaleBoat.ID, GameState)
 		GameState.save_now()
-		_talk(told, func() -> void: pass))
+		_behind.queue_redraw()
+		_before.queue_redraw()
+		told_lines = told)
+	# She is looked at before anybody speaks.
+	tween.tween_interval(1.3)
+	tween.tween_callback(func() -> void: _talk(told_lines, func() -> void: pass))
 
 
 ## The mast on his shoulder, the sail rolled on it: `front` the half of it nearer to us,

@@ -43,7 +43,7 @@ const FALLS_OFF := 70.0
 const BUMPS := 0.35
 ## How long she takes to drift out and back without a sail, and how far.
 const DRIFTS_S := 6.0
-const DRIFTS_TO := Vector2(34, 30)
+const DRIFTS_TO := Vector2(6, 46)
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
 const REACH := 66.0

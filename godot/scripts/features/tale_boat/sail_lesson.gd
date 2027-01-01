@@ -31,9 +31,9 @@ func tick(delta: float, heading: float, speed: float, let_out: bool) -> bool:
 		"full":
 			held = let_out and speed > 130.0
 		"round":
-			# One way about: turned the other way, it begins again.
-			_turned = _turned + turned if signf(turned) == signf(_turned) or absf(turned) < 0.01 else turned
-			if absf(_turned) < TAU * 0.9:
+			# Either way about; what she is turned back doesn't count.
+			_turned += turned
+			if absf(_turned) < TAU * 0.85:
 				return false
 			_next()
 			return true

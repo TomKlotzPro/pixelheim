@@ -162,6 +162,8 @@ func _ashore(world: World) -> void:
 		Tales.go_on(TaleBoat.ID, GameState)
 		GameState.save_now()
 		_talk(world, TaleBoat.PIKE, MastScene.words()["after_sail"])
+	else:
+		_talk(world, TaleBoat.PIKE, [MastScene.words()["early"]])
 
 
 ## What he has counted, the best of it kept, and the fare he pays for that.

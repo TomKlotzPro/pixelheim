@@ -56,7 +56,7 @@
       "id": "mast",
       "do": "own",
       "text": "See Hob and his mast down to the jetty",
-      "hint": "His mother turned his father's boat over to live in it, and has had a mast to spare ever since.",
+      "hint": "His mother turned his father's boat over to live in it, and has a mast to spare. He carries it by daylight.",
       "at": {"mapId": "saltmere", "cell": [40, 17]},
       "hours": [6, 20]
     },
@@ -96,7 +96,6 @@
   "words": {
     "stern": "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\".",
     "mast_gone": "No mast, no sail, one oar. She rocks a little, as if you'd said something.",
-    "drifts": "She slips her rope.",
     "back": [
       "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold.",
       "She'll want a sail. Ask Ola. Don't ask her loudly. She'll think it's a contest."
@@ -111,7 +110,6 @@
       "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all.",
       "So run ahead and have a quiet word with them. Or duck. I always duck."
     ],
-    "late": "It's late to carry a mast through a town. He starts at six.",
     "none": [
       "Not one. Nobody's ever got me through without one. Mum'll want to know who you are.",
       "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
@@ -136,7 +134,7 @@
       "home": {"text": "Bring her home: to the jetty, and %s", "said": ""}
     },
     "hush": "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea.",
-    "early": "Not there. I've only got my good boots on, and I only know the one jetty.",
+    "early": "Back already? I'd only just stopped holding on. ...Again, then. When you like.",
     "after_sail": [
       "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off.",
       "That's sailing. I've nothing to add. I'll come and sit by it, evenings, if nobody minds. Go and tell your harbourmaster."
@@ -203,7 +201,11 @@
       "left": "That wasn't three. I do notice. Counting's most of ferrying."
     },
     "laps": ["That's one.", "Two. Mind the bell.", "Three! Home!"],
-    "lap": "Three times round the bell buoy, and home"
+    "lap": "Three times round the bell buoy, and home",
+    "quiet": [
+      "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers.",
+      "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+    ]
   },
   "talk": {
     "sit": {"saltmere_brin": ["End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."]},
