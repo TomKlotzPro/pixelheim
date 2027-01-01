@@ -36,8 +36,7 @@ var cards := true
 func watch_chapters(delta: float) -> void:
 	if not cards:
 		return
-	var busy: bool = world.foes.in_fight() or world.messages.message_box.modulate.a > 0.05
-	_card_wait = 0.0 if busy else _card_wait + delta
+	_card_wait = 0.0 if _is_busy() else _card_wait + delta
 	if _card_wait < CARD_WAIT:
 		return
 	_card_wait = 0.0
@@ -46,6 +45,11 @@ func watch_chapters(delta: float) -> void:
 		show_chapter(number)
 		return
 	watch_continued()
+
+
+## A fight on, or something still to read on the message plate.
+func _is_busy() -> bool:
+	return world.foes.in_fight() or world.messages.message_box.modulate.a > 0.05
 
 
 ## Chapter `number`'s card over the world, kept in the story ledger as shown.
@@ -580,7 +584,7 @@ func play_reveals(redraws := false) -> void:
 ## handed over), is told there and then: once the talk is over, by day, with
 ## nothing after them. Done anywhere else, it waits for them to walk in.
 func tell_age_open() -> void:
-	if world.map.id != "town" or world.crossing.passing or world.foes.in_fight() or not _square_is_free():
+	if world.map.id != "town" or world.crossing.passing or world.player.aloft or _is_busy() or not _square_is_free():
 		return
 	GameState.holdings.note_age_open()
 	if GameState.reveals.any(func(entry: String) -> bool: return entry.begins_with("opens:")):
