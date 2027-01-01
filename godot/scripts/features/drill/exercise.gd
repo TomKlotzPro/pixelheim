@@ -14,6 +14,10 @@ const TILE := MapView.TILE
 ## So far from where it began, the hero has walked off.
 const LEFT := 7.0 * TILE
 const HERO_PACE := 78.0
+## What the view stands on meanwhile, wherever the hero is: the whole meadow, and
+## Hortense. And how fast it goes there.
+const VIEW := Vector2(29.5, 57.8) * TILE
+const VIEW_EASE := 3.0
 ## The most a leap takes it off the ground, and for how long, up or down.
 const LEAPS := 14.0
 const LEAP_S := 0.24
@@ -55,6 +59,8 @@ func _exit_tree() -> void:
 		_lift(0.0)
 		pet._held = 0.0
 		pet.set_physics_process(true)
+	if world.is_inside_tree():
+		world.create_tween().tween_property(world.camera_rig, "ahead", Vector2.ZERO, 0.0 if still else 0.7).set_trans(Tween.TRANS_SINE)
 	_free_hero()
 
 
@@ -88,6 +94,8 @@ func cap() -> Variant:
 
 
 func _physics_process(delta: float) -> void:
+	var rig: CameraRig = world.camera_rig
+	rig.ahead = rig.ahead.lerp(VIEW - world.player.position, 1.0 if still else 1.0 - exp(-VIEW_EASE * delta))
 	if world.player.dead or pet.down() or world.foes.in_fight(Foes.CALM_S) or world.player.global_position.distance_to(_began_at) > LEFT:
 		end("left")
 	elif Screen.holds() == 0:
@@ -196,12 +204,12 @@ func _lift(up: float) -> void:
 
 
 ## Where its mouth is, from its feet on the ground: the end of its nose, the way
-## it is turned.
-func _mouth() -> Vector2:
+## it is turned; in the air, where its wings are out of the way of it.
+func _mouth(in_the_air := flies() and _up > 0.0) -> Vector2:
 	var side := "left" if pet.facing == "left" else "right"
 	var frames := pet.sprite.sprite_frames
-	var anim := Figures.pick(frames, "walk" if pet.gait.walking else "idle", side)
-	var frame := frames.get_frame_texture(anim, mini(pet.sprite.frame, frames.get_frame_count(anim) - 1))
+	var anim := Figures.pick(frames, "fly" if in_the_air else "walk" if pet.gait.walking else "idle", side)
+	var frame := frames.get_frame_texture(anim, 0 if in_the_air else mini(pet.sprite.frame, frames.get_frame_count(anim) - 1))
 	if not _mouths.has(frame):
 		var drawn := Ink.pixels(frame)
 		var box := Ink.used(frame)

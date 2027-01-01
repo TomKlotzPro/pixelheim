@@ -9,7 +9,6 @@ extends Feature
 
 ## How long her words stay, to be read while something runs about.
 const SAYS_S := 3.6
-const UNDER_HUD := 90.0
 ## How near the animal is beside them, to be put to anything.
 const BESIDE := 7.0 * MapView.TILE
 
@@ -75,13 +74,12 @@ func _had_enough(world: World) -> void:
 	_say(world, Drill.TIRED)
 
 
-## Over her head, or the hero's when she is away or up under the HUD.
+## Over her head, or the hero's when she is away.
 func _say(world: World, what: String) -> void:
 	var at := world.player.global_position + Vector2(0, -34)
 	for who: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		var head := Vector2(who.figure().get_center().x, who.figure().position.y - 6.0) if who.data["id"] == "meadow_hortense" and not who.away else Vector2.ZERO
-		if head != Vector2.ZERO and (world.get_viewport().get_canvas_transform() * head).y > UNDER_HUD:
-			at = head
+		if who.data["id"] == "meadow_hortense" and not who.away:
+			at = Vector2(who.figure().get_center().x, who.figure().position.y - 6.0)
 	var said := world.fx.over(Tracks.words()["drill"][what], at)
 	var gone := said.create_tween()
 	gone.tween_interval(SAYS_S)
@@ -92,7 +90,7 @@ func _say(world: World, what: String) -> void:
 # --- The harness -----------------------------------------------------------------
 
 ## `--drill stick[:well|badly|far|aim|runs|catch|back]`, `--drill
-## straw_man[:well|badly|strikes|ducks|flour]`, `--drill
+## straw_man[:well|badly|strikes|ducks|flour|burns]`, `--drill
 ## rope[:well|badly|leans|hauls|sits]`: the exercise played through from
 ## where the hero stands, or held at a moment for a picture.
 func step_drill(h: Harness) -> void:

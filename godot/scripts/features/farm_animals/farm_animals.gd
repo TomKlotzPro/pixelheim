@@ -71,7 +71,7 @@ const HERD := [
 ## wall, loose (a fence there closed the way round the town), and in the
 ## farmstead's yard.
 const NORTH_PASTURE := Rect2i(57, 36, 3, 4)
-const ORCHARD := Rect2i(34, 58, 12, 4)
+const ORCHARD := Rect2i(37, 58, 9, 4)
 const FARMYARD := Rect2i(57, 59, 5, 1)
 const REACH := [
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},

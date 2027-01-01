@@ -30,6 +30,7 @@ const HAND := 15.0
 const HIGH := 26.0
 const MARK := Color("f3e7c4")
 const GOLD := Color("ffd25a")
+const LEAVES_IT := 2.5 * TILE
 ## How fast it runs for it, at the least.
 const RUNS := 165.0
 
@@ -154,7 +155,7 @@ func played(how: String) -> bool:
 
 ## Where and when they meet: as it comes down to the height of a leap.
 func _lead() -> void:
-	var mouth := _mouth()
+	var mouth := _mouth(flies())
 	var leap := LEAPS * (1.6 if flies() else 1.0)
 	var at_height := leap - mouth.y
 	_high = maxf(_high, at_height + 7.0)
@@ -179,6 +180,10 @@ func _ground(far: float) -> Vector2:
 
 func _go_on(delta: float) -> void:
 	_t += delta
+	# Off to something else, the stick left where it lies.
+	if state == LIES and done > 0 and world.player.global_position.distance_to(_thing.position) > LEAVES_IT:
+		end("left")
+		return
 	match state:
 		LIES:
 			_wait(delta)

@@ -26,7 +26,7 @@ const DUCKS := 0.36
 ## How high one too tall to lie under it goes over it.
 const OVER := 30.0
 ## How far back it stands between two passes, and how long it stays white.
-const RUN_UP := 46.0
+const RUN_UP := 42.0
 const WHITE_S := 7.0
 ## Where the hero stands meanwhile, from his foot: clear of him, and of the sack.
 const HERO := Vector2(0, 33)
@@ -43,6 +43,8 @@ var _t := 0.0
 ## When E was pressed for it to duck, in the swing's seconds; -1 before.
 var _ducked := -1.0
 var _struck := false
+## E pressed before it was back in its place: off again as soon as it is.
+var _eager := false
 ## How white it is, 1 to 0, and when it sneezes.
 var _white := 0.0
 var _sneezes := INF
@@ -84,10 +86,8 @@ func cap() -> Variant:
 
 
 func press() -> void:
-	if state == STANDS and _there():
-		state = CHARGES
-		if randf() < 0.5:
-			pet.speak()
+	if state == STANDS or state == BACKS:
+		_eager = true
 	elif state == SWINGS and _ducked < 0.0 and _t < _comes():
 		_ducked = _t
 
@@ -103,7 +103,7 @@ func _tall() -> bool:
 
 
 func _stands_at() -> Vector2:
-	return _foot + Vector2(ARM + RUN_UP + pet.half, 12.0)
+	return _foot + Vector2(ARM + RUN_UP + pet.half, 18.0)
 
 
 func _there() -> bool:
@@ -117,7 +117,7 @@ func played(how: String) -> bool:
 		press()
 	if done == 0:
 		return false
-	return (how == "strikes" and state == SWINGS and _t > 0.12) or (how == "ducks" and state == SWINGS and _t >= _comes() - 0.02) or (how == "flour" and _white > 0.0 and _puffed > 0.16)
+	return (how == "strikes" and state == SWINGS and _t > 0.12) or (how == "ducks" and state == SWINGS and _t >= _comes() - 0.02) or (how == "flour" and _white > 0.0 and _puffed > 0.16) or (how == "burns" and state == BURNS and _t > 1.0)
 
 
 func _go_on(delta: float) -> void:
@@ -131,6 +131,11 @@ func _go_on(delta: float) -> void:
 			if _step_pet(_stands_at(), Pet.HURRY, delta):
 				pet.facing = "left"
 				pet.play("idle")
+				if _eager:
+					_eager = false
+					state = CHARGES
+					if randf() < 0.5:
+						pet.speak()
 		CHARGES:
 			if _step_pet(_at_shield(), Pet.RUSH, delta):
 				_strike()
@@ -149,7 +154,8 @@ func _go_on(delta: float) -> void:
 				elif done >= passes:
 					end("done")
 		BURNS:
-			_step_pet(_stands_at(), Pet.PACE, delta)
+			if _t > 0.7:
+				pet.play("idle")
 			_man.texture = WorldArt.texture(DrillLayer.ART, "straw_man", ALIGHT + (0 if still else int(_t * 9.0) % 4) if _t < BURNS_S.x else ASHES)
 			if _t >= BURNS_S.y:
 				world.fx.dust(_foot)
@@ -238,7 +244,7 @@ func _clear(delta: float) -> void:
 
 
 func _whiten(by: float) -> void:
-	Juice.shines(pet.sprite).call(0.64 * smoothstep(0.0, 0.5, by))
+	Juice.shines(pet.sprite).call(0.68 * smoothstep(0.0, 0.5, by))
 
 
 func _turn(sixteenths: float) -> void:
