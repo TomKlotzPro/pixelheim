@@ -67,6 +67,22 @@ func test_three_each_morning_and_none_again_before_all_have_gone() -> void:
 	assert_eq(next.size(), 3, "and round again")
 
 
+## Bram's aunt was to be taken "up to Morvax", a mountain's walk paid for, and he sat
+## on his bench by the fountain.
+func test_nothing_goes_up_the_mountain_to_somebody_who_has_come_down() -> void:
+	var state := _state()
+	state.world.discovered = {"morvax_forge": {"0,0": true}}
+	state.progression.story_seen.append(Letters.confession_id())
+	Loads.take("berthe", state)
+	Loads.bring("berthe", "saltmere", Vector2i(5, 5), state)
+	var aunt := Loads.row("berthe_up")
+	state.progression.story_seen.append("ending_stay")
+	assert_true(Loads.ready(aunt, state), "he stayed up there")
+	state.progression.story_seen.erase("ending_stay")
+	state.progression.story_seen.append("ending_home")
+	assert_false(Loads.ready(aunt, state), "he came home")
+
+
 func test_one_taken_waits_for_ever_and_comes_back_only_once_brought() -> void:
 	var state := _state()
 	Loads.take("cake", state)
