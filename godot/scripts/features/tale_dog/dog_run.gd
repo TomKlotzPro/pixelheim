@@ -38,8 +38,13 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(dog) or dog.away or dog.is_queued_for_deletion():
 		queue_free()
 		return
-	# Nobody else's walk carries him meanwhile.
-	dog.gather_at = dog.cell
+	_runs(delta)
+	# He is where he is wanted: a cell behind, his own walk pulled him back to it.
+	if is_instance_valid(dog):
+		dog.gather_at = dog.cell
+
+
+func _runs(delta: float) -> void:
 	_thinks -= delta
 	var off := world.player.position.distance_to(dog.position)
 	if _thinks > 0.0:

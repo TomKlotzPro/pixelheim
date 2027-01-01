@@ -180,7 +180,7 @@ func _dug(world: World, dog: Npc, thing: Dictionary) -> void:
 				_next_thing(world, dog))
 		return
 	world.messages.flash(_tale()["words"]["all"])
-	dog.gather_at = Npc.NOWHERE
+	dog.set_deferred("gather_at", Npc.NOWHERE)
 	Tales.go_on(ID, GameState)
 	_all_home()
 
