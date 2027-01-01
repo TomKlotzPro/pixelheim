@@ -12,6 +12,8 @@ const STREET := Vector2(1544, 332)
 const MEET := {"gudrun": Vector2(-17, 0), "auberon": Vector2(17, 0)}
 const FROM := {"gudrun": Vector2(-120, -8), "auberon": Vector2(116, -8)}
 const SIDES: Array[Vector2] = [Vector2(-62, -8), Vector2(62, -8), Vector2(-70, 20), Vector2(70, 20)]
+## And the hero, who can't get out of it, on the side they stood on.
+const WITNESS := Vector2(104, 10)
 ## At the baths: the pool seen whole, and Osmund with his eyes on it.
 const POOL := Vector2(184, 104)
 const KEEPER := Vector2i(16, 9)
@@ -23,6 +25,10 @@ const WEEPS := Vector2(220, 90)
 const ROLLS := 58.0
 const KNEELS := Vector2(184, 120)
 const FOOT := Vector2(168, 116)
+const LENDS_A_HAND := Vector2(200, 146)
+## How near one is to the two of them, and to a pair of eyes.
+const CLOSE := 1.5
+const EYE_TO_EYE := 2.2
 
 var _scene := ""
 var _cast: Dictionary[String, Npc] = {}
@@ -66,10 +72,27 @@ func _player(id: String, at: Vector2, moved := true) -> Npc:
 func _walk(id: String, to: Vector2, looks: Vector2i) -> void:
 	var who := _cast[id]
 	var from := who.position
-	_now.parallel().tween_method(func(way: float) -> void: who.walked(from.lerp(to, way)), 0.0, 1.0, seconds(from.distance_to(to) / PACE))
-	_now.tween_callback(func() -> void:
+	var takes := seconds(from.distance_to(to) / PACE)
+	_now.parallel().tween_method(func(way: float) -> void: who.walked(from.lerp(to, way)), 0.0, 1.0, takes)
+	_now.parallel().tween_callback(func() -> void:
 		who.gait.halt()
-		who.look_to(looks))
+		who.look_to(looks)).set_delay(takes)
+
+
+func _hero_walks(to: Vector2, looks: Vector2) -> void:
+	var hero := world.player
+	var from := hero.position
+	var takes := seconds(from.distance_to(to) / PACE)
+	_now.parallel().tween_method(func(way: float) -> void:
+		var by := from.lerp(to, way) - hero.position
+		hero.position += by
+		hero.reset_physics_interpolation()
+		if by.length() > 0.01:
+			hero.gait.walk(Gait.dir_of(by), by.length(), get_process_delta_time()), 0.0, 1.0, takes)
+	_now.parallel().tween_callback(func() -> void:
+		hero.gait.halt()
+		hero.face(looks)
+		hero.drawing.play("idle")).set_delay(takes)
 
 
 func _speaks(id: String) -> void:
@@ -103,7 +126,7 @@ func _street() -> Array[Dictionary]:
 		var words: String = said[i][1]
 		if "%s" in words:
 			words = words % Duet.untrue(who, GameState)
-		out.append({"at": middle, "line": line(who, words), "sound": "shutter" if ending == "cross" and i < 3 else "ui_page", "play": _in_the_road.bind(ending, i, who), "seconds": 0.35, "travel": 0.3})
+		out.append({"at": middle, "close": CLOSE, "line": line(who, words), "sound": "shutter" if ending == "cross" and i < 3 else "ui_page", "play": _in_the_road.bind(ending, i, who), "seconds": 0.35, "travel": 0.3})
 	return out
 
 
@@ -112,6 +135,8 @@ func _come_out(ending: String) -> void:
 	for id: String in Duet.TWO:
 		_player(id, middle + FROM[id], false)
 		_walk(id, middle + MEET[id], Vector2i.RIGHT if id == "gudrun" else Vector2i.LEFT)
+	var from := signf(world.player.position.x - middle.x)
+	_hero_walks(middle + WITNESS * Vector2(from, 1), Vector2(-from, 0))
 	for side in get_tree().get_nodes_in_group("npcs"):
 		if String(side.data["id"]).begins_with("duet_side_") and not side.is_queued_for_deletion():
 			side.queue_free()
@@ -152,7 +177,7 @@ func _in_the_road(ending: String, index: int, who: String) -> void:
 func _bath() -> Array[Dictionary]:
 	var said: Dictionary = Duet.tale()["bath"]
 	var song := Bather.NOTE_S * 4
-	var pool := {"at": POOL, "low": true, "sound": "ui_page", "travel": 0.3}
+	var pool := {"at": POOL, "close": 1.35, "low": true, "sound": "ui_page", "travel": 0.3}
 	var keeper := MapView.center(KEEPER)
 	# The words stand while it's sung: E on the way reads them, and skips no line.
 	var out: Array[Dictionary] = [
@@ -161,8 +186,8 @@ func _bath() -> Array[Dictionary]:
 		pool.merged({"line": said["comes"], "play": _slip_in, "seconds": 0.4, "reads": 4.5}),
 		pool.merged({"line": said["his"], "play": _sing.bind(["auberon"]), "seconds": 0.4, "reads": maxf(song + 0.6, 4.0)}),
 		pool.merged({"line": "", "play": _sing.bind(["gudrun", "auberon"]), "seconds": song + 0.8}),
-		pool.merged({"at": keeper, "line": said["eyes"], "travel": 1.4, "play": _open_eyes, "seconds": 0.9}, true),
-		pool.merged({"at": keeper, "line": said["sees"], "play": _sing.bind([]), "seconds": 0.0}, true),
+		pool.merged({"at": keeper, "close": EYE_TO_EYE, "line": said["eyes"], "travel": 1.4, "play": _open_eyes, "seconds": 0.9}, true),
+		pool.merged({"at": keeper, "close": EYE_TO_EYE, "line": said["sees"], "play": _sing.bind([]), "seconds": 0.0}, true),
 		pool.merged({"line": said["flat"], "detail": said["moved"], "play": _sing.bind([]), "seconds": 0.0}),
 	]
 	return out
@@ -220,11 +245,11 @@ func _open_eyes() -> void:
 
 func _stage() -> Array[Dictionary]:
 	var said: Dictionary = Duet.tale()["stage"]
-	var at := {"at": BOARDS, "low": true, "sound": "ui_page", "travel": 0.3}
+	var at := {"at": BOARDS, "close": CLOSE, "low": true, "sound": "ui_page", "travel": 0.3}
 	var out: Array[Dictionary] = [
 		at.merged({"line": said["rolls"], "play": _weep.bind(true), "seconds": 2.6}),
 		at.merged({"line": said["lifts"], "play": _speaks.bind("gudrun"), "seconds": 0.2,
-			"asks": [{"label": said["pull"], "verb": said["pulls"], "then": func() -> Dictionary: return at.merged({"line": said["coin"], "sound": "coin_gain", "play": _pull, "seconds": 0.9})}]}),
+			"asks": [{"label": said["pull"], "verb": Text.t("pull"), "then": func() -> Dictionary: return at.merged({"line": said["coin"], "sound": "coin_gain", "play": _pull, "seconds": 0.9})}]}),
 		at.merged({"line": said["sets"], "play": _set_wedge, "seconds": 1.0}),
 		at.merged({"line": said["stays"], "play": _weep.bind(false), "seconds": 1.4}),
 		at.merged({"line": said["misses"], "play": _speaks.bind("auberon"), "seconds": 0.2}),
@@ -239,6 +264,7 @@ func _weep(rolls: bool) -> void:
 	if _cast.is_empty():
 		_player("gudrun", KNEELS).look_to(Vector2i.LEFT)
 		_player("auberon", WEEPS).look_to(Vector2i.DOWN)
+		_hero_walks(LENDS_A_HAND, Vector2.UP)
 	var him := _cast["auberon"]
 	him.position = WEEPS
 	RevealScreen.hop(him, 2)

@@ -217,7 +217,11 @@ func _process(delta: float) -> void:
 	camera_rig.update(delta)
 	if player == null or player.dead:
 		return
-	interaction.prompt.update_prompt(delta)
+	# Held by a game of its own (the lava's stones), the hero meets nothing with E.
+	if player.is_physics_processing():
+		interaction.prompt.update_prompt(delta)
+	else:
+		interaction.prompt.prompt_label.hide()
 	hud.nameplate.update_nameplate()
 	stage.run_clocks(delta)
 	messages.update()

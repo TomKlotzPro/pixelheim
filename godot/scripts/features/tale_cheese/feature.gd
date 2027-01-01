@@ -19,6 +19,14 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"tale_cheese": CheeseProps.new()}
 
 
+## Ana's road begins where the cheese does: she keeps to it a little further on,
+## out of reach of the wheel and of the cradle after it.
+func placed(folk: Array, map_id: String) -> Array:
+	if map_id != "town" or not (Tales.at(CheeseStage.ID, "chase", GameState) or CheeseProps.raced()):
+		return folk
+	return folk.map(func(who: Dictionary) -> Dictionary: return who.merged({"x": 22}, true) if who["id"] == "villager_ana" and who["x"] == 16 else who)
+
+
 func every_second(world: World) -> void:
 	if world.map.id != "town" or world.view == null or GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
 		return
@@ -81,12 +89,13 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return false
 
 
-## The wheel itself, while it runs.
+## The wheel itself, while it runs and till it is stood up.
 func lead(world: World) -> Dictionary:
 	var chase := CheeseStage.on(world.view) as CheeseChase if world.map.id == "town" else null
-	if chase == null or chase.step != "rolls":
+	# A race is over at the foot of the slope: nothing left to catch.
+	if chase == null or chase.step not in (["rolls"] if chase.race else ["rolls", "ends"]):
 		return {}
-	var out := Bearing.at_place("", Text.t("Catch that cheese!"), "town", Packs.cell_of(chase.run.at()))
+	var out := Bearing.at_place("", Text.t("Catch that cheese!"), "town", Packs.cell_of(chase.wheel_at()))
 	out.merge({"place": ""}, true)
 	return out
 
@@ -103,8 +112,8 @@ static func _race(world: World) -> CheeseChase:
 # --- The harness ------------------------------------------------------------------
 
 ## `--cheese <how well>[@<what it meets>]`: the wheel pushed and run after by one
-## who keeps to the streets, so much of the time (1: all of it), as far as that,
-## or to its end and past Bram's word.
+## who keeps to the streets, so much of the time (1: all of it, and dives at it),
+## as far as that, or to its end and past Bram's word.
 func step_cheese(h: Harness) -> void:
 	var world := h.world
 	every_second(world)
@@ -137,6 +146,8 @@ func step_cheese(h: Harness) -> void:
 			if to.x > 48.0 and hero.position.x < 70.0 * 16:
 				var middle := 20.5 * 16 - hero.position.y
 				to = Vector2(0, middle) if absf(middle) > 5.0 else Vector2(to.x, 0)
+		if skill >= 1.0 and chase.step == "rolls" and chase.prompt() != null:
+			chase.use()
 		hero.scripted_dir = to.normalized() if chase.step in ["rolls", "ends"] and to.length() > 4.0 and fmod(chase.run.seconds + frame / 60.0 * float(chase.ended != ""), 1.0) < skill else Vector2.ZERO
 	hero.scripted_dir = Vector2.ZERO
 

@@ -1,5 +1,5 @@
 {
-  "about": "The afternoon of the ruler (Afternoons): what each answer given at court (town.json's `court`, by its key) leads to between `from` and `to` o'clock. `at`: where the Next line leads; `folk`: who is there, the first of them the host, who says `lines` and begins it; `do`: the play (features/afternoon/plays), `word` for a word of the ruler's (`choices`, answered by `ends` in the same order). A play: `how`, said as it begins; `again` in place of the lines another time; `cheers` over the heads round it; `ends`, what the host says of a poor, a good and a superb one. `missed`: how it went without them. `trace`: what is left there for good (a piece of the afternoon family, or of `family`). `talk`: who speaks of it after.",
+  "about": "The afternoon of the ruler (Afternoons): what each answer given at court (town.json's `court`, by its key) leads to between `from` and `to` o'clock. `at`: where the Next line leads; `folk`: who is there, the first of them the host, who says `lines` and begins it; `do`: the play (features/afternoon/plays), `word` for a word of the ruler's (`choices`, answered by `ends` in the same order). A play: `how`, said as it begins; `again` in place of the lines another time; `cheers`, each said once over the head of whoever it is by, now and then or when it fits (the play's own); `ends`, what the host says of a poor, a good and a superb one. `missed`: how it went without them. `trace`: what is left there for good (a piece of the afternoon family, or of `family`). `talk`: who speaks of it after.",
   "from": 14,
   "to": 19,
   "afternoons": {
@@ -10,13 +10,18 @@
       "do": "herd",
       "folk": [
         {"who": "kid_pip", "x": 38, "y": 31, "face": "right"},
-        {"who": "villager_bram", "x": 34, "y": 30, "face": "right"},
+        {"who": "villager_bram", "x": 36, "y": 32, "face": "right"},
         {"who": "kid_nell", "x": 45, "y": 30, "face": "left"}
       ],
       "lines": ["She's read the sign. All of it. Then she sat down in the middle.", "You banned her, Majesty. You tell her. She only walks AWAY from people."],
       "how": "Get behind the goose: she walks away from you. Past the sign, to the river.",
       "again": "She's back. She says it's a different goose. It isn't.",
-      "cheers": ["Left! LEFT!", "She's thinking about it.", "Mind your cloak!", "That's my hat."],
+      "cheers": [
+        {"kid_pip": "Left! LEFT!"},
+        {"villager_bram": "She's thinking about it."},
+        {"kid_nell": "Mind your cloak!"},
+        {"villager_bram": "That's my hat."}
+      ],
       "ends": [
         "She went round the whole square first, to show she could. But she went.",
         "Off! Without one bite! I'm telling everybody it was nearly two.",
@@ -34,14 +39,19 @@
       "step": "Stand between the goose and the visitors",
       "at": [121, 27],
       "do": "between",
-      "folk": [{"who": "kid_pip", "x": 124, "y": 26, "face": "left"}, {"who": "kid_nell", "x": 125, "y": 27, "face": "left"}],
+      "folk": [{"who": "kid_pip", "x": 125, "y": 23, "face": "left"}, {"who": "kid_nell", "x": 126, "y": 24, "face": "left"}],
       "lines": [
         "It's her first day! She's guarding the castle. Against everybody.",
         "They only want to ring the bell. Stand in the way when she puts her head down!"
       ],
       "how": "When her neck goes down, stand between her and the visitor.",
       "again": "She's got a list now. Everybody's on it. You're on it twice.",
-      "cheers": ["She's put her head down!", "In the way! In the WAY!", "She respects you. A bit."],
+      "cheers": [
+        {"kid_nell": "She's put her head down!"},
+        {"kid_pip": "In the way! In the WAY!"},
+        {"kid_pip": "She respects you. A bit."},
+        {"kid_pip": "That was the good leg, too."}
+      ],
       "ends": [
         "Some of them got bitten. They say it's the safest castle they've ever run away from.",
         "One nip. For a first day, that's nearly polite.",
@@ -69,14 +79,14 @@
         "Three cheeses, Majesty. One's a masterpiece. I taste, you judge. I'm not allowed to SAY which. It's the rules.",
         "Watch my face. My face never took an oath."
       ],
-      "how": "Stand by a cheese and press E: Bram tastes it. Press E again to crown it.",
+      "how": "Press E by each of the three: Bram tastes it. Then press E by the best one: it gets the crown.",
       "again": "Three new ones, Majesty. I've trained all week. I've let out my belt.",
       "ends": [
         "That one? (He swallows.) ...A brave choice. It's mostly candle. I'll finish it, so nobody else has to.",
         "You had me taste them all again, to be sure. Best judge in the Reach. ...Once more?",
         "At first look! (He wipes his eyes.) You read me like a menu."
       ],
-      "cheers": ["He's chewing.", "His eyebrows!", "Is he breathing?"],
+      "cheers": [{"villager_ana": "He's chewing."}, {"perrine": "His eyebrows!"}, {"settler_tomas": "Is he breathing?"}],
       "missed": "The cheeses were judged without you. Bram gave first prize to all three, twice.",
       "trace": {"piece": "prize", "x": 37, "y": 31},
       "talk": {
@@ -100,7 +110,7 @@
       ],
       "how": "Set off gently and turn wide: a sharp turn spills. Bram waits on the square.",
       "again": "Same bowl, same brim, Majesty. He's asked for it by your name.",
-      "cheers": ["It's moving!", "Gently!", "I can smell leeks."],
+      "cheers": [{"innkeeper": "It's moving!"}, {"kid_nell": "Gently!"}, {"villager_bram": "I can smell leeks."}],
       "ends": [
         "(He looks into the bowl.) The bowl is safe to eat. I can say that much.",
         "Nearly all of it! And what you spilled, I followed here. With the spoon.",
@@ -125,7 +135,7 @@
       ],
       "how": "Look for what shines white in the flowers. The hen clucks when you're warm.",
       "again": "Five more. She does it on purpose. I've started to respect her.",
-      "cheers": ["One! For ME.", "I'm counting.", "Mind the tulips."],
+      "cheers": [{"villager_ana": "One! For ME."}, {"settler_tomas": "I'm counting."}, {"villager_ana": "Mind the tulips."}],
       "ends": [
         "Five. It took the whole afternoon and most of my tulips, but five.",
         "Five! Tomas counted six. He always does. It's how he says hello.",
@@ -150,7 +160,7 @@
       ],
       "how": "Get behind the hen: she runs from you. Through the gate, to the bench.",
       "again": "She's out again. He left the gate open. I saw him. He saw me see him.",
-      "cheers": ["Not that way!", "She's got his legs.", "Behind her!"],
+      "cheers": [{"settler_tomas": "Not that way!"}, {"villager_ana": "She's got his legs."}, {"settler_tomas": "Behind her!"}],
       "ends": [
         "She went everywhere else first. So did we, I suppose. Sit down, Tomas.",
         "Through! Well, she's started it. Tomas, you'll have to come in and fetch her. ...There's tea.",
@@ -180,7 +190,7 @@
       ],
       "how": "Hold still as your arm rises, and press E at the top: over the fountain, to Nell.",
       "again": "I found three more in a drawer. I'd been keeping them for a windy day.",
-      "cheers": ["It's UP!", "Ooh.", "It's wet.", "Mine! It's mine!"],
+      "cheers": [{"mayor": "It's UP!"}, {"villager_bram": "Ooh."}, {"kid_pip": "It's wet."}, {"kid_nell": "Mine! It's mine!"}],
       "ends": [
         "Two in the fountain. I'll write 'filed under water'.",
         "Over the fountain! I've never seen a tax make anybody look UP before.",
@@ -211,7 +221,7 @@
       ],
       "how": "Cheeses are rolling down the avenue: stand in their way.",
       "again": "A late payment, Majesty. All of it. On a slope again. I've spoken to Auberon.",
-      "cheers": ["Here they come!", "That one's MINE!", "Save the big one!", "Taxes!"],
+      "cheers": [{"mayor": "Here they come!"}, {"osmund": "That one's MINE!"}, {"villager_bram": "Save the big one!"}, {"mayor": "Taxes!"}],
       "ends": [
         "We saved some. Bram is out after the rest. With bread. I've asked him to run.",
         "Most of it! The treasury's a little flat on one side, but it's a treasury.",
@@ -240,7 +250,7 @@
       ],
       "how": "Walk with it to let it roll. Pull the other way to hold it back.",
       "again": "It came back. I've stopped asking. Mind the rope.",
-      "cheers": ["Mind the cat!", "It's got a drawer open!", "Whoa. WHOA."],
+      "cheers": [{"shrine_keeper": "Mind the cat!"}, {"villager_ana": "It's got a drawer open!"}, {"settler_fenn": "Whoa. WHOA."}],
       "ends": [
         "It arrived. So did most of the road. (She nearly smiles.) I left the window open. I heard all of it.",
         "Home, with one bump. That one was always going to be a bump.",
@@ -265,7 +275,7 @@
       ],
       "how": "Stand in the gap to send furniture home. Step aside for a burden.",
       "again": "A whole kitchen, this time. They're behind the corner. I can hear the pans.",
-      "cheers": ["That's a barrel.", "Let that one by.", "It doesn't look heavy. It is."],
+      "cheers": [{"shrine_keeper": "That's a barrel."}, {"elder": "Let that one by."}, {"shrine_keeper": "It doesn't look heavy. It is."}],
       "ends": [
         "I've somewhere to sit, now. In several styles. (She nods at the heap.) Two of them cried, though. That's something.",
         "Nearly all the right ones. And one stool. I'll tell it things.",
@@ -281,20 +291,20 @@
     "court:anvil:mattress": {
       "title": "Hilda has found the mattress",
       "step": "Strike the anvil with Hilda",
-      "at": [62, 19],
+      "at": [63, 18],
       "do": "beat",
       "folk": [
-        {"who": "smith", "x": 63, "y": 18, "face": "left"},
-        {"who": "alchemist_vex", "x": 61, "y": 20, "face": "up"},
+        {"who": "smith", "x": 62, "y": 17, "face": "up"},
+        {"who": "alchemist_vex", "x": 60, "y": 20, "face": "up"},
         {"who": "settler_fenn", "x": 65, "y": 19, "face": "left"}
       ],
       "lines": [
         "A mattress. Under MY anvil. It's like hitting a pudding. You ruled it, you can hit it.",
         "One horseshoe, two hammers. I go, I go, YOU go. Don't be early. It's a hammer, not a secret."
       ],
-      "how": "Hilda strikes twice, then it's your turn: press E on the third beat.",
+      "how": "Hilda strikes twice, then it's your turn: press E as your hammer is at the top.",
       "again": "Another horse wants shoes like it. He's asked for the same smiths.",
-      "cheers": ["Clonk.", "Not one bottle moved!", "Again!"],
+      "cheers": [{"alchemist_vex": "Clonk."}, {"alchemist_vex": "Not one bottle moved!"}, {"settler_fenn": "Again!"}],
       "ends": [
         "That's a horseshoe. For a horse with a secret. ...I'll call it modern.",
         "Good arm. Bad ear. We'll make a smith of half of you.",
@@ -323,7 +333,7 @@
       ],
       "how": "Listen to Vex. Then stand under the same bottles, in the same order, and press E.",
       "again": "They've learned a new one, child. I haven't taught it to them.",
-      "cheers": ["Ooh.", "That's flat. It's gone flat!", "Sing it again!"],
+      "cheers": [{"settler_mira": "Ooh."}, {"settler_loras": "That's flat. It's gone flat!"}, {"settler_mira": "Sing it again!"}],
       "ends": [
         "Well! That's a tune too. It's only nobody's asked for it. ...The green one went to sleep.",
         "Nearly the whole of it, child. The wrong note's the best one. I'm keeping it.",

@@ -10,7 +10,7 @@ const BISCUIT := "dinner_biscuit"
 
 
 func layers() -> Dictionary[String, MapLayer]:
-	return {"spoon_sign": SpoonSign.new()}
+	return {"spoon_sign": SpoonSign.new(), "snikt_rock": SniktRock.new()}
 
 
 func every_second(world: World) -> void:

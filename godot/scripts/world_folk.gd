@@ -273,7 +273,8 @@ func beside() -> Dictionary:
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		if not villager.away:
+		# Nobody in the ruler's afternoon has eyes for anything else while it goes on.
+		if not villager.away and not (villager.unmarked and villager.data.get("afternoon", false)):
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
@@ -371,6 +372,10 @@ func keep_hours(arriving := false) -> void:
 				villager.gather_at = villager.home
 			continue
 		if not _has_home(villager.data, map.id) and not id.begins_with("worker_"):
+			continue
+		# Somewhere else for a tale (`hours` of nothing), not back with the hour: Nell was
+		# also by the river while she trailed behind whoever had found her.
+		if villager.data.get("hours", []) == [0, 0]:
 			continue
 		var home_seen := rig.in_view(MapView.center(villager.home), tile)
 		var lesson := School.lesson(id, GameState.settlement, minute).merged(Hessa.visit(id, GameState)) if map.id == "town" and not night and not gathering else {}

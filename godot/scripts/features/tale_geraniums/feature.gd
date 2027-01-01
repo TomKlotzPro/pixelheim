@@ -14,12 +14,13 @@ const FRONT := 3
 ## Between two good mornings to a pot, in seconds, and how near to whoever says it.
 const GREETS_S := 3.5
 const NEAR := 44.0
-## Where Gudrun waits while her string hangs.
-const WATCHES := Vector2i(90, 40)
+## Where Gudrun waits while her string hangs, her back to it: she can't look.
+const WATCHES := Vector2i(92, 40)
 
 var _greeted := -INF
 var _greeters := {}
 var _greets := 0
+var _asked := {}
 
 
 func flags_after() -> String:
@@ -45,7 +46,7 @@ func stepped(world: World) -> void:
 	var string := _string(world)
 	if string != null and Tales.at(ID, "string", GameState):
 		if string.stirred < 0.5:
-			world.messages.flash(Geraniums.data()["string"]["moves"])
+			_gudrun_says(world, Geraniums.data()["string"]["moves"])
 		string.stir()
 
 
@@ -57,7 +58,7 @@ func every_second(world: World) -> void:
 		var string := _string(world)
 		if string != null and string.still():
 			world.player.drawing.play("idle")
-			world.messages.flash(Geraniums.data()["string"]["still"])
+			_gudrun_says(world, Geraniums.data()["string"]["still"])
 			Sound.play("crystal", false, 0.8, -8.0)
 			Tales.go_on(ID, GameState)
 	if world.map.id == Geraniums.ROOM and _visiting():
@@ -72,13 +73,25 @@ static func _visiting() -> bool:
 			and Crowd.about({"hours": [8, 12.5]}, DayNight.minute_of(GameState.world.steps))
 
 
+## Over her head; on the plate, with her name, where she isn't seen.
+static func _gudrun_says(world: World, words: String) -> void:
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		if villager.data["id"] == "gudrun" and not villager.away:
+			var lines := BanquetScene.in_lines(words)
+			var at := Regards.over(world, villager, lines)
+			if at != Vector2.INF:
+				world.fx.say(lines, at)
+				return
+	world.messages.flash(Text.t("%s: %s") % ["Gudrun", words])
+
+
 static func _bring_gudrun(world: World) -> void:
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data["id"] == "gudrun" and villager.home != WATCHES and not villager.away \
 				and not world.camera_rig.in_view(villager.position, MapView.TILE) and not world.camera_rig.in_view(MapView.center(WATCHES), MapView.TILE):
 			villager.home = WATCHES
 			villager.offsets = [Vector2i.ZERO]
-			villager.rest_face = "up"
+			villager.rest_face = "down"
 			villager.place_at(WATCHES)
 
 
@@ -89,11 +102,13 @@ static func _pot(world: World) -> CarriedPot:
 
 
 ## The pot in the hero's arms as the tale has it: there again after a door or a
-## game loaded, and back on its cart once out of the village or fallen.
+## game loaded, and back on its cart once out of the village, or as soon as there
+## is a fight: both hands are needed for that.
 func _carry(world: World) -> void:
 	var id := Geraniums.hand(GameState)
-	if id != "" and (world.player.dead or not (Regards.in_the_village(world) or RoomArt.at_home(world.map.id))):
-		if not world.player.dead:
+	var fights := world.foes.in_fight()
+	if id != "" and (fights or not (Regards.in_the_village(world) or RoomArt.at_home(world.map.id))):
+		if not fights:
 			world.messages.flash(Geraniums.data()["travels"] % Geraniums.pot(id)["name"])
 		if not Geraniums.pot(id).has("cart"):
 			Tales.keep(ID, "gave", -99, GameState)
@@ -118,7 +133,7 @@ func _greet(world: World) -> void:
 		if _greeters.has(said) or villager.position.distance_to(world.player.position) > NEAR or not villager.at_leisure() or villager.data["id"] in ["town_cat", "town_dog"]:
 			continue
 		var all: Array = Geraniums.data()["greets"]
-		var words: String = all[_greets % all.size()] % Geraniums.pot(pot)["name"]
+		var words: String = all[_greets % all.size()] % Text.bare(Geraniums.pot(pot)["name"])
 		var at := Regards.over(world, villager, words)
 		if at == Vector2.INF:
 			continue
@@ -167,7 +182,22 @@ static func _at_the_blue_house(world: World, cell: Vector2i) -> bool:
 	return Sills.ground_of(world.view, Geraniums.DOOR).has_point(cell) and (Tales.at(ID, "push", GameState) or Tales.at(ID, "string", GameState) and _string(world) == null)
 
 
+## The house whose room the hero stands in, by where its way out leads: "" for none.
+static func _inside(world: World) -> String:
+	for way: Dictionary in world.map.portals.values():
+		for door: Dictionary in Geraniums.data()["doors"]:
+			if way.get("mapId", "") == "town" and Sills.cell_of(door).distance_to(Vector2i(int(way["x"]), int(way["y"]))) < 3.0:
+				return door["id"]
+	return ""
+
+
 func interact(world: World, cell: Vector2i) -> bool:
+	# Brought in by the front door, to whoever is there: asked once, if it isn't theirs.
+	var house := _inside(world) if Geraniums.hand(GameState) != "" and not world.folk.beside().is_empty() else ""
+	if house != "" and not _asked.has(Geraniums.hand(GameState) + "/" + house):
+		_asked[Geraniums.hand(GameState) + "/" + house] = true
+		_offer(world, house)
+		return true
 	if world.map.id == Geraniums.ROOM:
 		var beside := world.folk.beside()
 		if not beside.is_empty() and beside["npc"]["id"] == Geraniums.LADY and Tales.begun(ID, GameState):
@@ -184,7 +214,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 		world.player.drawing.reach()
 		Sound.play("pickup", false, 0.9)
 		var one := Geraniums.pot(id)
-		world.messages.flash("%s: %s" % [one["name"], one["letter"]])
+		world.messages.flash(Text.t("%s: %s") % [one["name"], one["letter"]])
 	elif Tales.at(ID, "push", GameState):
 		_push(world)
 	else:
@@ -267,7 +297,7 @@ func _lady(world: World, beside: Dictionary) -> bool:
 		_talk(world, [words["later"], words["gives"] % next["name"]], [], func() -> void:
 			Geraniums.give_another(GameState)
 			_carry(world)
-			world.messages.flash("%s: %s" % [next["name"], next["letter"]]))
+			world.messages.flash(Text.t("%s: %s") % [next["name"], next["letter"]]))
 	else:
 		world.messages.flash(words["after" if Tales.told(ID, GameState) else "meanwhile"])
 	return true
@@ -292,7 +322,7 @@ func lead(world: World) -> Dictionary:
 	var title: String = Geraniums.data()["title"]
 	var one := Geraniums.pot(Geraniums.hand(GameState))
 	if not one.is_empty():
-		return Bearing.at_place(title, "%s: %s" % [one["name"], one["letter"]], "", Bearing.NOWHERE)
+		return Bearing.at_place(title, Text.t("%s: %s") % [one["name"], one["letter"]], "", Bearing.NOWHERE)
 	if GameState.progression.tracked != Tales.KEY + ID or world.map == null or Tales.beat(ID, GameState).get("id", "") != "pots":
 		return {}
 	var carts: Array = ["avenue", "square"].filter(func(cart: String) -> bool: return not Geraniums.on_cart(cart, GameState).is_empty())

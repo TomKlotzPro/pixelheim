@@ -11,6 +11,8 @@ const HOP_PX := 11.0
 ## Held down, a key hops again after so long.
 const AGAIN_S := 0.3
 const GHOST := Color(0.72, 0.84, 1.0, 0.5)
+## Dead at least so long: the words said of it are read before the next.
+const DEAD_S := 1.5
 
 var world: World
 ## Where the hero stands on the course; NOWHERE off it.
@@ -22,6 +24,11 @@ var sunk := {}
 var _stones := {}
 var _hopping := false
 var _rest := 0.0
+## The key that walked them onto the first stone is still down: it hops nowhere.
+var _held_over := false
+## Stepped off it: it takes them again once they have been away.
+var _off := false
+var _dead_for := 0.0
 ## What the harness presses.
 var pressed := Vector2i.ZERO
 
@@ -59,15 +66,19 @@ func _physics_process(delta: float) -> void:
 	var hero := world.player
 	_rest -= delta
 	if ghost:
-		if hero.position.distance_to(MapView.center(NightGuard.FROM)) < 28.0:
+		_dead_for += delta
+		if _dead_for > DEAD_S and hero.position.distance_to(MapView.center(NightGuard.FROM)) < 28.0:
 			ghost = false
 			hero.modulate = Color.WHITE
 			world.fx.say(Guards.cry("alive"), hero.position + Player.OVER)
 			Sound.play("heal")
 		return
 	if on == Npc.NOWHERE:
-		if hero.position.distance_to(MapView.center(NightGuard.FROM)) < 9.0 and hero.can_act() and not hero.attacking:
+		var far := hero.position.distance_to(MapView.center(NightGuard.FROM))
+		_off = _off and far < 16.0
+		if not _off and far < 9.0 and hero.can_act() and not hero.attacking:
 			_hold(true)
+			_held_over = true
 			on = NightGuard.FROM
 			hero.position = MapView.center(on)
 			hero.reset_physics_interpolation()
@@ -81,7 +92,8 @@ func _physics_process(delta: float) -> void:
 	var way := _pressed()
 	if way == Vector2i.ZERO:
 		_rest = minf(_rest, 0.0)
-	elif _rest <= 0.0:
+		_held_over = false
+	elif _rest <= 0.0 and not _held_over:
 		_hop(way)
 
 
@@ -104,6 +116,12 @@ func _hop(way: Vector2i) -> void:
 	# The well's side, a tree, a wall: no lava there, and nowhere to land.
 	if not world.map.is_walkable(to):
 		_rest = AGAIN_S
+		return
+	# Off the first stone any way but along the course one only walks away.
+	if on == NightGuard.FROM and not NightGuard.safe(to, sunk):
+		on = Npc.NOWHERE
+		_off = true
+		_hold(false)
 		return
 	_hopping = true
 	on = to
@@ -163,6 +181,7 @@ func _sink(cell: Vector2i) -> void:
 func _die() -> void:
 	deaths += 1
 	ghost = true
+	_dead_for = 0.0
 	on = Npc.NOWHERE
 	_hold(false)
 	world.player.modulate = GHOST
@@ -170,7 +189,9 @@ func _die() -> void:
 	world.camera_rig.shake(1.5, 0.15)
 	world.fx.say(Guards.cry("dead", deaths - 1), world.player.position + Player.OVER)
 	if deaths == 1:
-		Guards.cries(world, NightGuard.NELL, "back")
+		get_tree().create_timer(DEAD_S, false).timeout.connect(func() -> void:
+			if ghost:
+				Guards.cries(world, NightGuard.NELL, "back"))
 	# The course as it was, for the next life.
 	var back := create_tween()
 	back.tween_interval(NightGuard.HOLDS_S)
@@ -240,3 +261,4 @@ func played_by(how: String) -> void:
 		pressed = {"l": Vector2i.LEFT, "u": Vector2i.UP, "d": Vector2i.DOWN}["l" if how == "badly" and deaths == 0 else WAY[_hopped]]
 		_hopped += 1
 		_rest = 0.0
+		_held_over = false

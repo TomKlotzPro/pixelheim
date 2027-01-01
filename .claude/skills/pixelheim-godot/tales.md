@@ -21,4 +21,6 @@ A few beats over a few days, each something else to do, and something in the vil
 - A tale moves, hides or dresses villagers by `placed(folk, map_id)` in its feature. A home only its tale opens says `secret`, one below something `under`: neither is a door to knock at (`Homes.fronts`).
 - A scene at a table builds on `BanquetScene` (the dinner, the play); a scene takes its own `steps` (the breakfast). One with its keys uses `UiStyle.plated_footer`: a `Screen` hides the world's message plate.
 - Nothing in a tale is failed: the wrong answer is the droll one. Each leaves something seen from the street and something to do again another day.
-- Told so far: bucket, geraniums, bakery, dinner, hessa, den, cheese, lamp and dog, play; each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.
+- `when: {kind: feast}` waits for a season's feast. Under `--tale` conditions count as met, so it reads `due`. The autumn feast: `--season autumn --day 18`; `--season summer` is the plain season and has none, use `--calendar`.
+- `left: true` on a beat: the journal also says what is still to be handed over (Seven Envelopes). A scene that walks an `Npc` while the world is held sets `sync_to_physics = false`, or physics puts them back.
+- Told so far: bucket, geraniums, bakery, dinner, hessa, den, cheese, lamp and dog, play, duet, dance, back pay; each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.

@@ -13,6 +13,7 @@
       "size": [13, 9],
       "way": 6,
       "sheet": "indoors_den",
+      "yard": {"land": "mine", "dusk": 0.62, "door": -20, "things": []},
       "pieces": [
         ["window_boots", 5, 0, 2],
         ["map_ours", 7, 0, 10],

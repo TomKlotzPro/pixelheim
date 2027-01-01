@@ -13,6 +13,10 @@ const SORTED := 126.7
 const TABLE := 113.0
 
 var _hat_off := false
+## Where he hangs it, from his middle.
+var _hat_at := Vector2(13, 6)
+## The way he faces on his feet.
+var _looks := "down"
 ## What he was given to hold or wear, by name, till the next thing.
 var _held: Node2D
 
@@ -82,16 +86,16 @@ func _act_out(guest: Npc, does: String) -> void:
 		guest.at_table(does)
 	else:
 		var mood := "glad" if does in ["talk", "laugh", "toast"] else "idle"
-		guest.sprite.play(Figures.pick(guest.sprite.sprite_frames, mood, "down"))
+		guest.sprite.play(Figures.pick(guest.sprite.sprite_frames, mood, _looks if guest == _him() else "down"))
 
 
 ## What he does that nobody else would.
 func _special(does: String) -> void:
 	match does.get_slice(" ", 0):
 		"knock":
-			for i in 3:
+			for i in 6:
 				_tour.tween_callback(_raps.bind(i))
-				_tour.tween_interval(TourScene.seconds(0.26))
+				_tour.tween_interval(TourScene.seconds(0.13))
 			_tour.tween_interval(0.5)
 		"wipe":
 			for i in 8:
@@ -112,9 +116,11 @@ func _special(does: String) -> void:
 			_tour.tween_interval(BEAT_S)
 
 
+## Three times, and his arm back between.
 func _raps(i: int) -> void:
-	Sound.play("hit_blocked", false, 1.5 + 0.06 * (i % 2), -9.0)
-	_him().sprite.position.x = 1.0 if i % 2 == 0 else 0.0
+	_him().sprite.position.x = 2.0 if i % 2 == 0 else 0.0
+	if i % 2 == 0:
+		Sound.play("hit_blocked", false, 1.5 + 0.03 * (i % 4), -9.0)
 
 
 ## Off with it, and there was another: the same goblin under a smaller one.
@@ -122,7 +128,7 @@ func _takes_hat_off() -> void:
 	_hat_off = true
 	_dress_him("snikt-small")
 	Sound.play("equip", false, 1.3, -8.0)
-	_held = _prop("hat_hung", _him(), Vector2(13, 6))
+	_held = _prop("hat_hung", _him(), _hat_at)
 
 
 func _dress_him(look: String) -> void:

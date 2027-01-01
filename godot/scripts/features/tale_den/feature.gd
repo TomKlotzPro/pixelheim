@@ -71,6 +71,9 @@ static func _stand(world: World) -> void:
 			if not spot.is_empty() and spot[0] == world.map.id and (id not in elsewhere or world.map.id == NightGuard.ROOM):
 				world.folk.walk_in(NightGuard.there(Npcs.by_id(id, []), spot), spot[1])
 			continue
+		# Wanted in the village this afternoon (Afternoons): that first.
+		if child.data.get("afternoon", false):
+			continue
 		var seen := world.camera_rig.in_view(child.position, MapView.TILE)
 		if spot.is_empty() or spot[0] != world.map.id:
 			# Off down the hatch, or hidden.

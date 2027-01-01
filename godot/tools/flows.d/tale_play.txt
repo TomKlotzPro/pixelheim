@@ -7,6 +7,8 @@ play-cast-another | --map town --town-tier 4 --day 3 --hour 11:00 --tale play:co
 play-cast-not-yet | --map town --town-tier 4 --day 3 --hour 11:00 --tale play:courier --talk-to prudence --keys e,wait,down,down,wait,e,wait,e,wait | tale=play:courier.due open=none | town story
 # Seven o'clock, heard from the street.
 play-bell | --map town --at 90,22 --town-tier 4 --day 3 --hour 19:02 --tale play:evening --wait 2 --lang en | plate=A.bell.down.the.avenue.* play=waits;.* | town story
+# Seven strikes with the hero in the street: whoever is wanted leaves it for the playhouse.
+play-called | --map town --at 96,22 --town-tier 4 --day 3 --hour 18:55 --tale play:evening --walk l,r,l,r,l,r,l,r --wait 3 | play=waits;.*called.[1-9].* | town story
 # The house in, the play begun of itself, and stopped at whoever dries first.
 play-dries | --map town_playhouse --at 12,10 --town-tier 4 --day 3 --hour 19:05 --tale play:evening --wait 1 --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,e,wait | play=waits;.house.1[0-4];.given.0;.line.none;.scene.asks | rooms story
 # Seven strikes with the hero already in there.

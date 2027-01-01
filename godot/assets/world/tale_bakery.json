@@ -1,5 +1,6 @@
 {
   "goose": {"at": [0, 432, 25, 22], "frames": 1, "foot": [12, 13]},
+  "parasol": {"at": [0, 454, 80, 78], "frames": 1, "foot": [40, 74]},
   "table": {"at": [0, 216, 66, 54], "frames": 1, "foot": [33, 52]},
   "table_asleep": {"at": [0, 378, 66, 54], "frames": 2, "foot": [33, 52]},
   "table_both": {"at": [0, 324, 66, 54], "frames": 4, "foot": [33, 52]},
