@@ -1,0 +1,283 @@
+{
+  "about": "What people say of the hero (Pebbles): every deed that was kind or hard leaves a pebble, white or black, in the glass jar on Sela's counter, and the jar is the whole measure. `sides`, from the feared to the loved (Pebbles.side, -2 to 2): the `name` over the journal's page, and what it `brings` today, in one or two short lines with no figure in them. `deeds`, by id: a side story's answer `quest:option`, a ruling of the court's `court:hearing:option`, of the desk's `desk:case:option`, a tale's `tale:id:answer` (those four are laid by themselves), else any id whoever calls Pebbles.did gives it. `weighs`, -3 to 3, never 0; `who`, an npc's id, whose face and name it takes; `for`, what it is for, in a few words after that name (\"Ola, for her pearls\"); `said`, their line on it, at the jar and on the page; `seen`, who says something of it later, once, from the next day on, by npc id; `right`, for a hard one, how it is put right, with `who`: `how` for the page, what they say as they are spoken to (`asks`), the hero's answer (`say`), what it costs (`gold`, or `item` and its `count`; neither for a word alone) and what they say to that (`line`). Of a side, too: what the counters ask of what they sell (`price`, a share of it), what whoever keeps one says of that, once a day (`counter`), what people say to the hero going by (`greets`, %s their name) and what those say who have a word of their own for it, the children on every side, and whoever isn't afraid of them whatever they do (`friends`). `step`: what is left on the hero's doorstep now and then (Doorstep), by those who love them, in turn (`art`, the `item` in it, or else it does them good), or by those who fear them (`gold`, and more a `level`).",
+  "sides": [
+    {
+      "id": "feared",
+      "name": "People fear you",
+      "brings": ["The talk stops when you come in. The prices come down.", "Nobody leaves a pie on your step. Somebody left an envelope."],
+      "price": 0.8,
+      "counter": ["Not a word. The price came down by itself.", "Not a word. The change is already on the counter."],
+      "greets": ["I wasn't looking.", "After you. Please.", "Nice day. Sorry.", "Take the whole path. Really."],
+      "friends": {
+        "elder": "I've known worse. I taught him to read.",
+        "kid_pip": "I'm not scared of you. See? Not scared.",
+        "innkeeper": "I'm not afraid of you. Wipe your feet.",
+        "kid_nell": "I'm not scared. I've got it all written down."
+      }
+    },
+    {
+      "id": "watched",
+      "name": "People watch you",
+      "brings": ["They smile, and they count the spoons after you.", "Everything costs a little more. It's for the spoons."],
+      "price": 1.05,
+      "counter": ["It's gone up. It's on account of the spoons.", "That's the price today. For some."],
+      "greets": ["I saw that. Whatever it was.", "Good day. I've counted them.", "Oh. It's you.", "Hands where Nan can see them."],
+      "friends": {
+        "elder": "They'll come round. Give them a reason.",
+        "kid_pip": "I told them it wasn't you. Was it you?",
+        "innkeeper": "Sit down and eat. Let them stare.",
+        "kid_nell": "I only write down what I see."
+      }
+    },
+    {
+      "id": "wondered",
+      "name": "People wonder",
+      "brings": ["Nobody has made up their mind. Nell has started a page for you."],
+      "price": 1.0,
+      "greets": ["Hm.", "One never knows, with you.", "And what is it today?"],
+      "friends": {"kid_pip": "Are you doing something nice today?", "kid_nell": "I've ruled you a page. It's mostly margin."}
+    },
+    {
+      "id": "liked",
+      "name": "People like you",
+      "brings": ["They wave before you do.", "Somebody always moves up on the bench."],
+      "price": 1.0,
+      "greets": ["Good to see you!", "Hello, you!", "There's room on the bench!"],
+      "friends": {"kid_pip": "Race you to the fountain!", "kid_nell": "Your name's with the nice ones. In ink."}
+    },
+    {
+      "id": "loved",
+      "name": "People love you",
+      "brings": ["Everything costs a little less, \"for you\".", "Now and then there's something on your step. It's best not to ask who."],
+      "price": 0.95,
+      "counter": ["For you, a little less. Don't tell the others.", "That's your price. It isn't the price."],
+      "greets": ["%s! Good day to you!", "There you are, %s!", "Look, it's %s!", "%s! You're too thin!"],
+      "friends": {"kid_pip": "%s! Watch! I can stand on one leg!", "kid_nell": "You've a whole page, now. Both sides."}
+    }
+  ],
+  "deeds": {
+    "rook_captain:return": {
+      "weighs": 2,
+      "who": "saltmere_brin",
+      "for": "for the captain's chest",
+      "said": "The captain's chest, back on the quay, and nothing missing. I counted it twice. Then I counted Rook.",
+      "seen": {"saltmere_marta": "My shed has a roof. Rook held the ladder. He says it was you who held Rook."}
+    },
+    "rook_captain:split": {
+      "weighs": -2,
+      "who": "saltmere_ola",
+      "for": "for her pearls",
+      "said": "Some of those pearls were mine. I knew them. I'd held my breath for every one.",
+      "seen": {"saltmere_brin": "There's a new lock on the quay. And a new one at the chapel. Nobody's said why. Mind the step."},
+      "right": {
+        "how": "Ola dives for her living, in Saltmere. 120 gold, in her own hand.",
+        "asks": "I don't ask where you got the coat. I look at it, that's all.",
+        "say": "Here's what was yours",
+        "gold": 120,
+        "line": "(She counts it into her basket.) That's a lot of breaths. ...All right. We'll say no more of it."
+      }
+    },
+    "fenwick_locket:spare": {
+      "weighs": 2,
+      "who": "greyhold_fenwick",
+      "for": "for a secret kept",
+      "said": "You never told Ulla. Five people had supper at home because of that. One of them wrote. He spelled my name right."
+    },
+    "fenwick_locket:turn_in": {
+      "weighs": -3,
+      "who": "greyhold_fenwick",
+      "for": "for five red cloaks",
+      "said": "They only ran. I told you that. And then you told her.",
+      "seen": {"greyhold_mabel": "I send soup down to five of them, now. They send the bowls back washed. I wish they wouldn't."},
+      "right": {
+        "how": "There's a bail on the five of them. Fenwick knows how much: 200 gold.",
+        "asks": "Ulla says there's a bail. Forty a head, five heads. I've eleven gold and a bucket.",
+        "say": "Pay their bail",
+        "gold": 200,
+        "line": "(He sits down on the bucket.) By the north stair, then. Tonight. ...I'll tell them who."
+      }
+    },
+    "brann_goblin:hire": {
+      "weighs": 2,
+      "who": "mines_snikt",
+      "for": "for a job",
+      "said": "Sign said WANT JOB. Was true. Now other sign. HAVE JOB. Snikt keeps both."
+    },
+    "brann_goblin:chase": {
+      "weighs": -1,
+      "who": "mines_brann",
+      "for": "for a goblin with a sign",
+      "said": "He left his sign against my door. I've not had the heart to burn it. It's very good spelling.",
+      "right": {
+        "how": "Brann, in Blackiron, still has the sign. He'd like somebody to write back.",
+        "asks": "That sign's still against my door. ...You wouldn't know how one writes to a goblin?",
+        "say": "In capitals. I'll help you",
+        "line": "(He licks the pencil.) SORRY. BISCUITS ON TUESDAYS. ...Is there one T in biscuits, or is it all of them?"
+      }
+    },
+    "bertil_tree:spare": {
+      "weighs": 1,
+      "who": "deep_bertil",
+      "for": "for an oak with a door",
+      "said": "You left her standing, door and all. I knock on Sundays. Nobody's ever told me no so nicely."
+    },
+    "bertil_tree:fell": {
+      "weighs": -1,
+      "who": "deep_bertil",
+      "for": "for a hundred and forty years",
+      "said": "A hundred and forty rings. I counted them after. One ought to count before.",
+      "right": {
+        "how": "Bertil, in the Deepwood, carries an acorn about. He won't plant it alone.",
+        "asks": "There's an acorn in my pocket. It's been there since. I can't do it by myself, I'd feel silly.",
+        "say": "Plant it with him",
+        "line": "(He pats the earth down.) There. A hundred and forty years. We'll look in."
+      }
+    },
+    "court:saltmere:done": {
+      "weighs": 1,
+      "who": "saltmere_ola",
+      "for": "for the bell",
+      "said": "I gave it one last shout, before they hung the bell. Three boats came in. There were only two out."
+    },
+    "court:blackiron:done": {"weighs": 1, "who": "mines_garrick", "for": "for the bath", "said": "Pink. I'm PINK, under there. My own dog barked at me."},
+    "court:mirefen:done": {
+      "weighs": 1,
+      "who": "mire_pike",
+      "for": "for the bench",
+      "said": "It doesn't sink. I go and make sure, every evening. It takes about an hour."
+    },
+    "court:greyhold:done": {
+      "weighs": 1,
+      "who": "greyhold_mabel",
+      "for": "for a table to sit at",
+      "said": "They sit down to eat, now. One of them said thank you. I had to go and stand in the pantry."
+    },
+    "court:frostgate:done": {
+      "weighs": 1,
+      "who": "frost_gunnar",
+      "for": "for the stove",
+      "said": "The stove's lit. Nobody says much. We just stand there, with our faces."
+    },
+    "court:goose:guard": {
+      "weighs": 1,
+      "who": "kid_nell",
+      "for": "for the goose's helmet",
+      "said": "The goose stands up straight when you go by. I've watched. She doesn't do it for anybody else."
+    },
+    "court:goose:ban": {
+      "weighs": -1,
+      "who": "kid_nell",
+      "for": "for the goose",
+      "said": "She stands just past the sign and looks in. I give her my crusts. Don't tell Pip.",
+      "right": {
+        "how": "Nell says the goose might take some bread. From you, and nobody else.",
+        "asks": "The goose won't say sorry either. But I think she'd take some bread. From YOU.",
+        "say": "Give her some bread",
+        "item": "bread",
+        "line": "(The goose takes the bread. Then the glove.) There, you're friends. That's how she does it."
+      }
+    },
+    "court:eggs:gate": {
+      "weighs": 1,
+      "who": "villager_ana",
+      "for": "for a gate",
+      "said": "Forty years, and all it wanted was a gate. He knocks on it. It's OPEN, and he knocks."
+    },
+    "court:eggs:yours": {
+      "weighs": -1,
+      "who": "settler_tomas",
+      "for": "for his eggs",
+      "said": "I don't mind about the eggs. I mind about the cake. She brings it round, and she watches me eat it.",
+      "right": {
+        "how": "Old Tomas would settle for half the eggs. He'd like to hear it from you.",
+        "asks": "It's seedcake, this week. With my own eggs in it. I'm running out of things to say.",
+        "say": "Half the eggs are yours",
+        "line": "Half. (He works it out.) That's three eggs, and half a cake. A man can live on that."
+      }
+    },
+    "court:tax:none": {
+      "weighs": 1,
+      "who": "mayor",
+      "for": "for a blank page",
+      "said": "I've kept the page where the tax would have been. It's blank. I take it out when I'm sad."
+    },
+    "court:tax:cheese": {
+      "weighs": -1,
+      "who": "villager_ana",
+      "for": "for a cheese a year",
+      "said": "A cheese a year. I don't make cheese. I buy it from Bram, and give it to you, and you give it to Bram.",
+      "right": {
+        "how": "Ana would be glad to hear she can keep her cheese. She hasn't got one.",
+        "asks": "It's about the cheese I owe you. Would you take marigolds?",
+        "say": "You owe me nothing",
+        "line": "Nothing? (She thinks.) ...I'll bring you a bunch anyway. Out of spite."
+      }
+    },
+    "court:wardrobe:stays": {
+      "weighs": 1,
+      "who": "shrine_keeper",
+      "for": "for a wardrobe",
+      "said": "You let them put it down. I've opened the drawer since. It was full of winter."
+    },
+    "court:cushion:cat": {
+      "weighs": 1,
+      "who": "town_cat",
+      "for": "for the cushion",
+      "said": "(The cat has kept you the warm half of the cushion. For a minute.)"
+    },
+    "court:cushion:debt": {
+      "weighs": -1,
+      "who": "town_cat",
+      "for": "for eleven gold",
+      "said": "(The cat looks at the bill. It looks at you. It has signed, with the whole paw.)",
+      "right": {
+        "how": "The cat owes eleven gold, and hasn't a pocket. Somebody could pay it.",
+        "asks": "(The cat is sitting on a bill. ELEVEN GOLD, it says, and under that: LAST NOTICE.)",
+        "say": "Pay it for the cat",
+        "gold": 11,
+        "line": "(The cat shuts one eye. From a cat, that's a handshake.)"
+      }
+    },
+    "court:mother:tea": {
+      "weighs": 2,
+      "who": "settler_serra",
+      "for": "for a cup of tea",
+      "said": "She tells everybody who poured. They've had the story four times, in her village. They've started asking for it."
+    },
+    "court:mother:carpet": {
+      "weighs": 1,
+      "who": "settler_serra",
+      "for": "for the red carpet",
+      "said": "She sent the carpet back cleaner than it came. She asks if the castle would like its curtains done."
+    },
+    "court:wishes:leave": {
+      "weighs": 1,
+      "who": "settler_mirelle",
+      "for": "for forty-one wishes",
+      "said": "Forty-one wishes, doing nothing at all. I have my lunch with them. It's been good for me."
+    },
+    "court:wishes:lend": {
+      "weighs": -2,
+      "who": "kid_pip",
+      "for": "for his wish",
+      "said": "I WISHED on that penny! And they lent it! To ODO!",
+      "seen": {"kid_nell": "Pip's penny came back, with another penny. He says it isn't the same one. He can tell."},
+      "right": {
+        "how": "Forty-one pennies, back in the fountain. Pip will see to it that you don't miss.",
+        "asks": "There were forty-one. I can count to forty-one. ...Nell can.",
+        "say": "Put them all back",
+        "gold": 41,
+        "line": "(He throws the last one in himself, with his eyes shut.) I can't tell you what I wished. It's a dragon."
+      }
+    }
+  },
+  "step": {
+    "presents": [
+      {"art": "gift_pie", "item": "night_pie", "line": "A pie on your step, still warm. No name on it, only a thumb mark."},
+      {"art": "gift_drawing", "line": "A drawing, by Pip: it's you, and you're taller than the inn. You feel better already."},
+      {"art": "gift_plums", "item": "greater_potion", "line": "A jar. The label says: PLUMS. PROBABLY. They aren't, but Vex means well."},
+      {"art": "gift_scarf", "line": "A scarf. It goes round twice, and somebody has sewn your name in it. You feel better already."}
+    ],
+    "envelope": {"art": "letter", "gold": 40, "level": 10, "line": "An envelope: \"So that you'll take the other street.\""}
+  }
+}

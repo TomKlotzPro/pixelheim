@@ -411,6 +411,7 @@ func choose(quest_id: String, option_id: String) -> String:
 	# The giver's "after" waits for the next day (Quests.after_choice).
 	entry["chosenOn"] = Gathering.day_of(owner.world.steps)
 	owner.last_deed = {"kind": "choice", "of": "%s:%s" % [quest_id, option_id]}
+	Pebbles.did("%s:%s" % [quest_id, option_id], owner)
 	Journal.let_go(owner.progression)
 	var reward: Dictionary = option["reward"]
 	var gold := owner.pack.earn(int(reward.get("gold", 0)))

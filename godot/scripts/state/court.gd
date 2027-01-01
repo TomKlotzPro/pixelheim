@@ -81,6 +81,7 @@ static func rule(state: GameStateScript, hearing: String, option: String) -> voi
 	if rulings(state.progression.story_seen).size() == 1:
 		state.settlement.realm["court"] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "court", "of": "%s:%s" % [hearing, option]}
+	Pebbles.did(key(hearing, option), state)
 	var gift := String(answers()[key(hearing, option)]["option"].get("gives", ""))
 	if gift != "":
 		Crowning.put_on(state, gift)

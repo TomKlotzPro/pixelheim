@@ -37,7 +37,7 @@ func meet(beside: Dictionary) -> void:
 	var quest_word: bool = Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
 			or not GameState.questing.letter_for(id).is_empty() \
-			or Tales.word(id, GameState).get("kind", "") == "beat"
+			or Tales.word(id, GameState).get("kind", "") == "beat" or Pebbles.to_right(id, GameState) != ""
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
 	# A trader out in the Reach sells from their own pack.
 	var trader: String = npc.get("shop", "")
@@ -123,7 +123,7 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
-	if _tale_talk(npc, box):
+	if _tale_talk(npc, box) or _pebble_talk(npc, box):
 		return
 	# The shrine's keeper: what to forget, asked as a question,
 	# after her word on the hero's latest deed (a fall, put down).
@@ -293,6 +293,26 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	return true
 
 
+## The hard deed of the hero's they haven't got over (Pebbles.to_right), once a day:
+## what they say of it, and, with what it costs on them, the hero may put it right.
+## Not under their own id, as a tale's beat.
+func _pebble_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var id := Pebbles.to_right(npc["id"], GameState)
+	if id == "":
+		return false
+	Pebbles.put_off(id, GameState)
+	var asked: Dictionary = Pebbles.deed(id)["right"]
+	if Pebbles.can_right(id, GameState):
+		var cost := Text.coins(int(asked["gold"])) if asked.has("gold") else Text.count(int(asked.get("count", 1)), Catalog.item_name(asked["item"])) if asked.has("item") else ""
+		box.choices = [asked["say"] if cost == "" else Text.t("%s (%s)") % [asked["say"], cost], Text.t("Not today")]
+		box.replies = [asked["line"]]
+		box.on_choice = func(index: int) -> void:
+			if index == 0:
+				Pebbles.right(id, GameState)
+	_open(box, _saying(npc, [asked["asks"]]).merged({"id": "pebble"}, true))
+	return true
+
+
 ## A quest that ends in a choice asks it now: its question, an
 ## answer for each key; leaving without one keeps it waiting. False when
 ## there is none to make.
@@ -429,6 +449,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"])), "alone": once.get("alone", false)}
+	# Of a deed kind or hard that wasn't done to them.
+	var seen := Pebbles.word(id, GameState)
+	if not seen.is_empty():
+		return seen
 	# Of a tale told, the first word of the day.
 	var tale := Tales.word(id, GameState)
 	if tale.get("kind", "") == "after" and int(GameState.sky_told.get(Tales.KEY + id, -1)) != Gathering.day_of(GameState.world.steps):
@@ -458,6 +482,8 @@ func _word_of(npc: Dictionary) -> Dictionary:
 ## shop: "" leaves the shop its own greeting.
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
+	if word.is_empty():
+		word = Pebbles.counter(npc["id"], GameState)
 	if word.is_empty():
 		# What another place lacks now, at Odo's; over any other counter, their own.
 		word = Wants.news(GameState) if npc["id"] == "shopkeeper" else Wants.word(npc["id"], GameState)

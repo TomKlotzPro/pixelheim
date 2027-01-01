@@ -203,6 +203,7 @@ static func choose(id: String, beat_id: String, answer: String, state: GameState
 		return
 	(tale.get_or_add("answers", {}) as Dictionary)[beat_id] = answer
 	state.mark_seen(KEY + id + ":" + answer)
+	Pebbles.did(KEY + id + ":" + answer, state)
 	go_on(id, state, option.get("to", ""))
 
 
