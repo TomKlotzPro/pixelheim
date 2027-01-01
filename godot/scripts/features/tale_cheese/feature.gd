@@ -133,6 +133,10 @@ func step_cheese(h: Harness) -> void:
 		var to := curve.sample_baked(minf(ran, chase.run.along + 2.0) if chase.ended == "" else ran) - hero.position
 		if chase.ended != "" and ran >= chase.run.far - 8.0:
 			to = chase._bram.position + Vector2(-24, 0) - hero.position
+			# Over the bridge by its middle.
+			if to.x > 48.0 and hero.position.x < 70.0 * 16:
+				var middle := 20.5 * 16 - hero.position.y
+				to = Vector2(0, middle) if absf(middle) > 5.0 else Vector2(to.x, 0)
 		hero.scripted_dir = to.normalized() if chase.step in ["rolls", "ends"] and to.length() > 4.0 and fmod(chase.run.seconds + frame / 60.0 * float(chase.ended != ""), 1.0) < skill else Vector2.ZERO
 	hero.scripted_dir = Vector2.ZERO
 

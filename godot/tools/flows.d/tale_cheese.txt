@@ -8,7 +8,9 @@ cheese-waits | --map town --town-tier 2 --at 16,12 --day 3 --hour 11:00 --tale c
 cheese-heaved | --map town --town-tier 2 --at 16,12 --day 3 --hour 11:00 --tale cheese:chase --walk u --keys e,wait,wait,wait,wait,wait,wait | cheese=rolls.* | town story
 # Run after well, it ends on the bridge, at every age; less well, elsewhere; and Bram's word goes on to the evening.
 cheese-caught | --map town --town-tier 4 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 1 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*caught | town story
-cheese-gate | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.7 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.* | town story
+# (at the gate the stage is a whole screen from the bridge: it may be cleared already, so only the tale is asked for)
+cheese-gate | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.84 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits | town story
+cheese-river | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.9 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*river | town story
 cheese-arms | --map town --town-tier 3 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0.5 --keys e,wait,e,wait,e,wait | tale=cheese:open.waits cheese=told.*arms | town story
 # Nobody after it: it lies down and is by the shrine again.
 cheese-lost | --map town --town-tier 2 --at 16,12 --day 3 --hour 09:00 --tale cheese:chase --cheese 0 --wait 5 | tale=cheese:chase.due | town story
