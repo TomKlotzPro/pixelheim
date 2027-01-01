@@ -16,4 +16,4 @@ drowned-winter | --map offing --at 89,68 --day 22 --hour 20:00 --undertow sign -
 # A save made in the streets: the tide it was made at goes on.
 drowned-reload | --map offing --at 78,66 --day 3 --hour 11:00 --undertow in --wait 2 | undertow=out:0:.* cell=\(78, 66\) | travel
 # The next tide waited for on Marin's bench.
-drowned-wait | --map offing --at 90,68 --day 3 --hour 11:00 --undertow in --wait 1 --keys d,e,wait,e,wait,e,wait,e,wait,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait | undertow=out:.* | travel
+drowned-wait | --map offing --at 90,68 --day 3 --hour 11:00 --undertow in --wait 1 --keys d,e,wait,e,wait,e,wait,1,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait | undertow=out:.* | travel
