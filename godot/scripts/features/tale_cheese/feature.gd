@@ -92,7 +92,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 ## The wheel itself, while it runs and till it is stood up.
 func lead(world: World) -> Dictionary:
 	var chase := CheeseStage.on(world.view) as CheeseChase if world.map.id == "town" else null
-	if chase == null or chase.step not in ["rolls", "ends"]:
+	# A race is over at the foot of the slope: nothing left to catch.
+	if chase == null or chase.step not in (["rolls"] if chase.race else ["rolls", "ends"]):
 		return {}
 	var out := Bearing.at_place("", Text.t("Catch that cheese!"), "town", Packs.cell_of(chase.wheel_at()))
 	out.merge({"place": ""}, true)
