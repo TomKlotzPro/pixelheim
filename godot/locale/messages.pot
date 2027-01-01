@@ -24005,6 +24005,10 @@ msgid "A lullaby's the hardest song there is. If they clap, you've failed."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A man came up to put down his mother-in-law. I said things, not people."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A patron! Pixelheim gains its first verse tonight."
 msgstr ""
 
@@ -24841,6 +24845,10 @@ msgid "I fit under the stage! There's a coin under the left foot, all flat. I di
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I forget what I came out for. It can't have been heavy."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought."
 msgstr ""
 
@@ -24982,6 +24990,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I swept off the snow and found the steps. There are five. I'd always said four."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I swept the same step twice this morning. It had it coming."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -25234,6 +25246,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "It hummed a new note today. We've agreed not to make a fuss."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -26198,6 +26214,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Somebody left an umbrella up here. Or a grudge shaped like one. I've hung it up."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -41693,7 +41713,7 @@ msgid "Mason Dorran has the fountain's basin dug already. He wants sea glass, an
 msgstr ""
 
 #: assets/data/town.json
-msgid "Mason Pell"
+msgid "Mason Hodd"
 msgstr ""
 
 #: assets/data/town.json
@@ -41702,6 +41722,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"I gave you a name and forgot what goes with it. It was in my other coat.\""
 msgstr ""
 
 #: assets/data/town.json
@@ -42694,6 +42718,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "You're one of us now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "You're owed something."
 msgstr ""
 
 #: assets/data/town.json
@@ -45509,6 +45537,10 @@ msgid "Dropped!"
 msgstr ""
 
 #: scripts/features/loads/feature.gd
+msgid "It got down: walk into it"
+msgstr ""
+
+#: scripts/features/loads/feature.gd
 msgid "Leave it"
 msgstr ""
 
@@ -45881,19 +45913,31 @@ msgid "Five o'clock, nine orders, %d out of %d."
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
+msgid "into the oven"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "out with it"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "oven"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
 msgid "push"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it"
+msgid "shape"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it    {key:move_down}  the table"
+msgid "the ovens"
 msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
+msgid "the table"
 msgstr ""
 
 #: scripts/features/tale_cheese/cheese_chase.gd
@@ -46806,6 +46850,10 @@ msgstr ""
 
 #: scripts/journal_ladder.gd
 msgid "Everybody"
+msgstr ""
+
+#: scripts/journal_ladder.gd
+msgid "It's yours. They're waiting for daylight to tell you."
 msgstr ""
 
 #: scripts/journal_ladder.gd
@@ -47889,7 +47937,15 @@ msgid "One company, one camp at a time."
 msgstr ""
 
 #: scripts/realm_screen.gd
+msgid "One guard, one camp at a time."
+msgstr ""
+
+#: scripts/realm_screen.gd
 msgid "THE COMPANY IS THERE"
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "THE GUARD IS THERE"
 msgstr ""
 
 #: scripts/realm_screen.gd
@@ -47909,11 +47965,23 @@ msgid "The country round"
 msgstr ""
 
 #: scripts/realm_screen.gd
+msgid "The guard is home. It has polished everything twice."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "The guard is out: %s."
+msgstr ""
+
+#: scripts/realm_screen.gd
 msgid "They're home. They'd packed sandwiches."
 msgstr ""
 
 #: scripts/realm_screen.gd
 msgid "They're on their way."
+msgstr ""
+
+#: scripts/realm_screen.gd
+msgid "With Pixelheim: %s."
 msgstr ""
 
 #: scripts/realm_screen.gd
@@ -49410,6 +49478,10 @@ msgstr ""
 
 #: scripts/state/realm.gd
 msgid "The company is out already."
+msgstr ""
+
+#: scripts/state/realm.gd
+msgid "The guard is out already."
 msgstr ""
 
 #: scripts/state/realm.gd

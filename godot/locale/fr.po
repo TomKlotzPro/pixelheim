@@ -24005,6 +24005,10 @@ msgid "A lullaby's the hardest song there is. If they clap, you've failed."
 msgstr "La berceuse, c'est ce qu'il y a de plus dur. Si on vous applaudit, c'est raté."
 
 #: assets/data/npcs.json
+msgid "A man came up to put down his mother-in-law. I said things, not people."
+msgstr "Un homme est monté déposer sa belle-mère. J'ai dit : des choses, pas des gens."
+
+#: assets/data/npcs.json
 msgid "A patron! Pixelheim gains its first verse tonight."
 msgstr "Un mécène ! Pixelheim gagne son premier couplet ce soir."
 
@@ -24841,6 +24845,10 @@ msgid "I fit under the stage! There's a coin under the left foot, all flat. I di
 msgstr "Je passe sous la scène ! Il y a une pièce sous le pied gauche, toute plate. Je n'y ai pas touché. Elle travaille."
 
 #: assets/data/npcs.json
+msgid "I forget what I came out for. It can't have been heavy."
+msgstr "J'ai oublié ce que je venais faire dehors. Ça ne devait pas être bien lourd."
+
+#: assets/data/npcs.json
 msgid "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought."
 msgstr "J'ai donné mon plus petit fromage à la couronne. C'est l'intention qui compte. C'était une petite intention."
 
@@ -24983,6 +24991,10 @@ msgstr "Je balaie les feuilles des marches, et le vent les y remet. On s'est arr
 #: assets/data/npcs.json
 msgid "I swept off the snow and found the steps. There are five. I'd always said four."
 msgstr "J'ai balayé la neige et j'ai retrouvé les marches. Il y en a cinq. J'avais toujours dit quatre."
+
+#: assets/data/npcs.json
+msgid "I swept the same step twice this morning. It had it coming."
+msgstr "J'ai balayé deux fois la même marche, ce matin. Elle l'avait cherché."
 
 #: assets/data/npcs.json
 msgid "I threw one in myself, to see. I've entered it under losses. ...I go and look at it sometimes."
@@ -25235,6 +25247,10 @@ msgstr "Cinq pioches dans le dos, et ça ne le gênait pas. Moi, mardi, j'ai eu 
 #: assets/data/npcs.json
 msgid "It hasn't touched it since! Not ONCE! The finest cushion in the Reach, and it wants the box!"
 msgstr "Plus touché depuis ! Pas UNE fois ! Le plus beau coussin de la Marche, et il lui faut la caisse !"
+
+#: assets/data/npcs.json
+msgid "It hummed a new note today. We've agreed not to make a fuss."
+msgstr "Il a fredonné une note nouvelle, aujourd'hui. Nous sommes convenus de ne pas en faire une histoire."
 
 #: assets/data/npcs.json
 msgid "It isn't locked. She only said shut. It's built over the old ice cave, the cold kept her glass true."
@@ -26199,6 +26215,10 @@ msgstr "Il faut bien que quelqu'un s'accoude au comptoir. Le mur, dehors, a pris
 #: assets/data/npcs.json
 msgid "Somebody leaves me letters in the old oak by the forest. Unsigned. Every week. I've read them all twice."
 msgstr "Quelqu'un me laisse des lettres dans le vieux chêne, près de la forêt. Sans signature. Chaque semaine. Je les ai toutes lues deux fois."
+
+#: assets/data/npcs.json
+msgid "Somebody left an umbrella up here. Or a grudge shaped like one. I've hung it up."
+msgstr "Quelqu'un a laissé un parapluie, ici. Ou une rancune en forme de parapluie. Je l'ai accroché."
 
 #: assets/data/npcs.json
 msgid "Somebody put down fifty years of waiting here, the morning after your bells. It took me two days to sweep. I never ask whose."
@@ -41693,8 +41713,8 @@ msgid "Mason Dorran has the fountain's basin dug already. He wants sea glass, an
 msgstr "Dorran le maçon a déjà creusé le bassin de la fontaine. Il veut du verre de mer, et refuse de dire pourquoi."
 
 #: assets/data/town.json
-msgid "Mason Pell"
-msgstr "Pell le maçon"
+msgid "Mason Hodd"
+msgstr "Hodd le maçon"
 
 #: assets/data/town.json
 msgid "Mayor Aldric wants a flagpole by the hall. Pixelheim has no flag yet. He has drawn eleven."
@@ -41703,6 +41723,10 @@ msgstr "Le maire Aldric veut un mât près de la mairie. Pixelheim n'a pas encor
 #: assets/data/town.json
 msgid "Mayor Aldric: \"A castle wants a king, or a queen. We voted in the night. The goat came second.\""
 msgstr "Le maire Aldric : « Un château, il lui faut un roi ou une reine. On a voté. La chèvre est arrivée deuxième. »"
+
+#: assets/data/town.json
+msgid "Mayor Aldric: \"I gave you a name and forgot what goes with it. It was in my other coat.\""
+msgstr "Le maire Aldric : « Je vous ai donné un nom, et j'ai oublié ce qui va avec. C'était dans mon autre manteau. »"
 
 #: assets/data/town.json
 msgid "Mayor Aldric: \"I needed a right hand. My own is busy writing. The day we're a town, the council will want a head. One with a cottage, mind.\""
@@ -42695,6 +42719,10 @@ msgstr "Vous posez la main dessus. On dirait un pain qui sort du four."
 #: assets/data/town.json
 msgid "You're one of us now."
 msgstr "Vous êtes des nôtres."
+
+#: assets/data/town.json
+msgid "You're owed something."
+msgstr "On vous doit quelque chose."
 
 #: assets/data/town.json
 msgid "You're the boss of Pixelheim now."
@@ -45509,6 +45537,10 @@ msgid "Dropped!"
 msgstr "Lâché !"
 
 #: scripts/features/loads/feature.gd
+msgid "It got down: walk into it"
+msgstr "Ça s'est sauvé : marchez droit dessus"
+
+#: scripts/features/loads/feature.gd
 msgid "Leave it"
 msgstr "Laisser"
 
@@ -45881,20 +45913,32 @@ msgid "Five o'clock, nine orders, %d out of %d."
 msgstr "Cinq heures, neuf commandes, %d sur %d."
 
 #: scripts/features/tale_bakery/oven_screen.gd
+msgid "into the oven"
+msgstr "au four"
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "out with it"
+msgstr "sortir le pain"
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "oven"
+msgstr "quel four"
+
+#: scripts/features/tale_bakery/oven_screen.gd
 msgid "push"
 msgstr "pousser"
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it"
-msgstr "{key:move_left} {key:move_right}  quel four    {key:interact}  sortir le pain"
+msgid "shape"
+msgstr "quelle forme"
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it    {key:move_down}  the table"
-msgstr "{key:move_left} {key:move_right}  quel four    {key:interact}  sortir le pain    {key:move_down}  la table"
+msgid "the ovens"
+msgstr "les fours"
 
 #: scripts/features/tale_bakery/oven_screen.gd
-msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
-msgstr "{key:move_left} {key:move_right}  quelle forme    {key:interact}  au four    {key:move_up}  les fours"
+msgid "the table"
+msgstr "la table"
 
 #: scripts/features/tale_cheese/cheese_chase.gd
 msgid "-feet."
@@ -46807,6 +46851,10 @@ msgstr "Avant cela"
 #: scripts/journal_ladder.gd
 msgid "Everybody"
 msgstr "Tout le monde"
+
+#: scripts/journal_ladder.gd
+msgid "It's yours. They're waiting for daylight to tell you."
+msgstr "C'est à vous. On attend le jour pour vous le dire."
 
 #: scripts/journal_ladder.gd
 msgid "No thanks yet"
@@ -47889,8 +47937,16 @@ msgid "One company, one camp at a time."
 msgstr "Une seule compagnie, un camp à la fois."
 
 #: scripts/realm_screen.gd
+msgid "One guard, one camp at a time."
+msgstr "Une seule garde, un camp à la fois."
+
+#: scripts/realm_screen.gd
 msgid "THE COMPANY IS THERE"
 msgstr "LA COMPAGNIE Y EST"
+
+#: scripts/realm_screen.gd
+msgid "THE GUARD IS THERE"
+msgstr "LA GARDE Y EST"
 
 #: scripts/realm_screen.gd
 msgid "The company is home. It has polished everything twice."
@@ -47909,12 +47965,24 @@ msgid "The country round"
 msgstr "Le pays alentour"
 
 #: scripts/realm_screen.gd
+msgid "The guard is home. It has polished everything twice."
+msgstr "La garde est rentrée. Elle a tout astiqué deux fois."
+
+#: scripts/realm_screen.gd
+msgid "The guard is out: %s."
+msgstr "La garde est sortie : %s."
+
+#: scripts/realm_screen.gd
 msgid "They're home. They'd packed sandwiches."
 msgstr "Les revoilà. Ils avaient prévu des tartines."
 
 #: scripts/realm_screen.gd
 msgid "They're on their way."
 msgstr "La compagnie est en route."
+
+#: scripts/realm_screen.gd
+msgid "With Pixelheim: %s."
+msgstr "Avec Pixelheim : %s."
 
 #: scripts/realm_screen.gd
 msgid "With the crown: %s."
@@ -49411,6 +49479,10 @@ msgstr "Pays : %s."
 #: scripts/state/realm.gd
 msgid "The company is out already."
 msgstr "La compagnie est déjà sortie."
+
+#: scripts/state/realm.gd
+msgid "The guard is out already."
+msgstr "La garde est déjà sortie."
 
 #: scripts/state/realm.gd
 msgid "Too many of them for a small guard. The boss of Pixelheim can send a whole company."
