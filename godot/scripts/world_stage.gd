@@ -475,6 +475,7 @@ func play_reveals(redraws := false, asked := false) -> void:
 		return
 	var stops: Array[Dictionary] = []
 	var done := Callable()
+	var handed: NameScene
 	for entry: String in GameState.reveals:
 		var key := entry.get_slice(":", 1)
 		match entry.get_slice(":", 0):
@@ -518,7 +519,15 @@ func play_reveals(redraws := false, asked := false) -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
-				stops.append_array(Standing.stops(int(key), NameScene.new(world, int(key))))
+				stops.append(Standing.stop(int(key)))
+			"late":
+				stops.append(Standing.late())
+			"given":
+				# In the mayor's hand since he came out to speak.
+				if handed == null:
+					handed = NameScene.new(world, int(key))
+					stops[-1]["set"] = handed
+				stops.append(Standing.given(int(key), handed))
 			"road":
 				stops.append(Standing.road(key))
 			"post":
@@ -594,17 +603,23 @@ func tell_age_open() -> void:
 
 
 ## The village has a new name for the courier (Standing): told last on the
-## tour, by day, when there are people about to hear it; then each road it
+## tour, by day, when there are people about to hear it; then what comes with it
+## (and with any before it that came empty-handed: Standing.owed), each road it
 ## opens that the story hadn't (Gates), and the post box (Post).
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
-	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
+	var told := Standing.told(GameState.progression.story_seen)
+	var owed := Standing.owed(maxi(earned, told), GameState.progression.story_seen)
+	if (earned <= told and owed.is_empty()) or not _square_is_free():
 		return
 	var shut := Gates.all().filter(_is_shut)
 	var posted := GameState.posting.is_open()
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
-	GameState.reveals.append("standing:%d" % earned)
+	GameState.reveals.append("standing:%d" % earned if earned > told else "late:")
+	for step: int in owed:
+		GameState.mark_seen(Standing.given_id(step))
+		GameState.reveals.append("given:%d" % step)
 	for gate: Dictionary in shut:
 		if not _is_shut(gate):
 			GameState.reveals.append("road:%s" % gate["id"])

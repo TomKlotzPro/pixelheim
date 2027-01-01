@@ -23,6 +23,21 @@ func test_the_last_told_is_the_highest_in_the_ledger() -> void:
 	assert_eq(Standing.told(seen), 2)
 
 
+## Somebody named before there was anything to hand over had quarrels waiting at a
+## desk nobody had given them; and two names climbed in one go handed over the last
+## one's thing alone.
+func test_each_name_hands_over_its_thing_once() -> void:
+	var seen: Array[String] = []
+	assert_eq(Standing.owed(0, seen), [], "nobody yet")
+	assert_eq(Standing.owed(1, seen), [1])
+	assert_eq(Standing.owed(2, seen), [2], "a desk says enough of a house")
+	assert_eq(Standing.owed(4, seen), [2, 3, 4], "all of it, whoever was named before")
+	seen.assign([Standing.given_id(2)])
+	assert_eq(Standing.owed(2, seen), [])
+	assert_eq(Standing.owed(3, seen), [3])
+	assert_eq(Standing.owed(4, [Crowning.CROWNED] as Array[String]), [2], "a crowned head has a captain")
+
+
 func test_it_is_told_on_open_ground_at_every_age() -> void:
 	for step in range(1, Standing.all().size()):
 		var stop := Standing.stop(step)
