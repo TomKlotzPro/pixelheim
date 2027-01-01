@@ -18,7 +18,7 @@ func _init(state: GameStateScript) -> void:
 	owner = state
 
 
-## Whether the Post is open for this hero (Maren's first letter delivered).
+## Whether the Post is open for this hero (Post.open).
 func is_open() -> bool:
 	return Post.open(owner.progression, owner.settlement)
 

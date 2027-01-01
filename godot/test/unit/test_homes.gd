@@ -83,6 +83,9 @@ func test_a_house_that_is_not_there_has_no_way_in() -> void:
 			assert_false(MapData.load_tiered("town", [], 1).portals.has(Homes.at(Homes.of(id)["door"])), "%s: not in the ashes" % id)
 	var before := MapData.load_tiered("town", Town.projects_through(4), 3)
 	assert_eq(before.tile_at(Yards.HOME), "door_shut", "the hero's own door is theirs until they move")
+	var star := Homes.at(Homes.of("town_star")["door"])
+	assert_false(MapData.load_tiered("town", Town.projects_through(4), 1, []).portals.has(star), "a City without Aske: nobody is in to open")
+	assert_true(MapData.load_tiered("town", Town.projects_through(4), 1, ["frost_aske"]).portals.has(star))
 
 
 ## Everybody has one home, on the map they live on, and is in one place of it at a

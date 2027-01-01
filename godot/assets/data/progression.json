@@ -1876,7 +1876,6 @@
     "taken": "Four letters in your satchel (press {key:journal}).",
     "takenSome": "In your satchel (press {key:journal}): %s.",
     "answered": "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth.",
-    "news": {"villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."},
     "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
   },
   "deeds": [

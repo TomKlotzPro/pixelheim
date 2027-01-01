@@ -457,6 +457,9 @@ func play_reveals(redraws := false) -> void:
 			return
 	if GameState.reveals.is_empty():
 		return
+	# The box the new name puts up is drawn before the tour gets to it.
+	if "post:" in GameState.reveals and not world.view.camps.has(Post.box_cell()) and not await world.arrival.draw_grown():
+		return
 	var stops: Array[Dictionary] = []
 	var done := Callable()
 	for entry: String in GameState.reveals:
@@ -505,6 +508,8 @@ func play_reveals(redraws := false) -> void:
 				stops.append(Standing.stop(int(key)))
 			"road":
 				stops.append(Standing.road(key))
+			"post":
+				stops.append(Post.named())
 			"scale":
 				var sunk: Dictionary = Bells.data()["sunk"]
 				stops.append({"at": MapView.center(Town.square()), "line": String(sunk["line"]), "detail": String(sunk["detail"])})
@@ -563,18 +568,21 @@ func play_reveals(redraws := false) -> void:
 
 ## The village has a new name for the courier (Standing): told last on the
 ## tour, by day, when there are people about to hear it; then each road it
-## opens that the story hadn't (Gates).
+## opens that the story hadn't (Gates), and the post box (Post).
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
 	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
 		return
 	var shut := Gates.all().filter(_is_shut)
+	var posted := GameState.posting.is_open()
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
 	GameState.reveals.append("standing:%d" % earned)
 	for gate: Dictionary in shut:
 		if not _is_shut(gate):
 			GameState.reveals.append("road:%s" % gate["id"])
+	if not posted and GameState.posting.is_open():
+		GameState.reveals.append("post:")
 
 
 func _is_shut(gate: Dictionary) -> bool:

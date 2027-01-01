@@ -375,10 +375,6 @@ func _todays(npc: Dictionary) -> Dictionary:
 	var remembered := Quests.after_choice(npc["id"], GameState.progression.quests, day)
 	if remembered != "":
 		npc = _saying(npc, [remembered] + npc["lines"])
-	# And about the letters going out (Bram's crew and the road).
-	var news := Letters.news_for(npc["id"], GameState.progression)
-	if news != "":
-		npc = _saying(npc, [news] + npc["lines"])
 	# Sela on paying for a bed, until the first night's (said on
 	# waking, it made the night's plate three lines over the room).
 	var room := Letters.room_line(GameState.progression) if npc["id"] == "innkeeper" else ""

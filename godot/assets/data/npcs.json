@@ -58,7 +58,7 @@
       "ashesLines": [
         "Fafnyr came down off the mountain and the village burned in one night. We are what's left.",
         "Odo, Hilda and Vex trade from the square until they have roofs again. And Sela always has a bed for anyone who needs one.",
-        "The mayor's ledger survived. Rebuild us, and then - then we go up that mountain."
+        "The mayor's ledger survived. A roof first, courier. The mountain isn't going anywhere."
       ],
       "prologue": {
         "x": 11,
@@ -75,7 +75,7 @@
       "gateLines": [
         "Pixelheim stands again, and the mountain doesn't care. Its gate stays barred until what the five left behind comes home.",
         "Saltmere, Blackiron, Greyhold, the Frostgate. The five scattered their keepsakes across the Reach before they climbed.",
-        "Rebuild us, bring the relics home, and then we talk about the mountain. In that order, courier."
+        "Bring their keepsakes home, and then we talk about the mountain. In that order, courier."
       ],
       "seasonLines": {
         "spring": [
@@ -227,6 +227,12 @@
           "id": "crowned_villager_bram",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
+        },
+        {
+          "id": "cliff_road_bram",
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}],
+          "until": {"kind": "delivered", "questId": "letter_wenna"},
+          "line": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
         },
         {
           "id": "bram_wheel",
@@ -1043,7 +1049,7 @@
           "The goose has goslings! Seven! That's seven more I have to fight. They're really soft.",
           "I've jumped in every puddle from here to the gate. There's one left. I'm saving it."
         ],
-        "summer": ["The mayor said no feet in the fountain. Then he took his boots off.", "It's too hot for monsters. I checked. They're all lying down."],
+        "summer": ["The mayor said no feet in the horse trough. Then he took his boots off.", "It's too hot for monsters. I checked. They're all lying down."],
         "autumn": [
           "Nell says there's a hedgehog in the leaves, so nobody's allowed to jump. It's the worst day.",
           "I hid in the leaves for an hour. Nobody was looking for me. I won, though."
@@ -1094,7 +1100,7 @@
           "If the string breaks it belongs to the wind. That's the rule. I made it up last year."
         ],
         "summer": [
-          "Last one in the fountain's it! ...You have to take the sword off first.",
+          "Last one in the river's it! ...You have to take the sword off first.",
           "If you lie in the grass you can hear it growing. Pip says that's his stomach."
         ],
         "autumn": [
@@ -2225,7 +2231,7 @@
       "joinedLine": "A patron! Pixelheim gains its first verse tonight.",
       "townLines": [
         "A song before you march! There - carry that fire into the fight, it sharpens the blade's edge.",
-        "I am composing 'The Ballad of the Ashen Patron'. It needs a triumphant ending. No pressure."
+        "I am composing 'The Ballad of the Ashen Patron'. It's about you. I've made you taller."
       ],
       "deedLines": {
         "court:song:noon": "Noon! Do you know what happens to a singer at noon? ...People can see you.",
@@ -2242,7 +2248,10 @@
           "'The Ballad of the Ashen Patron', verse nine: the fountain. It rhymes with mountain, which is a gift.",
           "A song before you march! Carry that fire into the fight."
         ],
-        "4": ["A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally.", "A song before you march! Carry that fire into the fight."]
+        "4": [
+          "A city deserves an anthem. I have the tune, and eleven verses. Nine of them are about the fountain.",
+          "A song before you march! Carry that fire into the fight."
+        ]
       },
       "perkUp": "Loras plays a marching song with a war-horn before a hunt: +20% crit until it ends"
     },
@@ -2424,7 +2433,7 @@
       "comesHome": {
         "letter": "letter_hale",
         "named": "hollow_captain",
-        "line": "Sergeant Ulla is marching the old guard to Pixelheim: a village with a gate wants someone on it. Her wardens are off to dig out the Frostgate road."
+        "line": "Sergeant Ulla is marching the old guard to Pixelheim: a village with a gate wants someone on it. Her wardens have gone up the Frostgate road, with shovels."
       },
       "meetLines": [
         "Greyhold was Oskar's fort before it was anyone's ruin. We keep this camp because somebody has to.",
@@ -2444,12 +2453,12 @@
         "choice:fenwick_locket:turn_in": "Five red cloaks in my cells, thanks to you. They complain about the soup. Everyone complains about the soup.",
         "choice:fenwick_locket:spare": "Five red cloaks went home by the north stair, I hear. I'd have liked a word. Only a word. A long one."
       },
-      "perk": "Ulla's old guard keeps Pixelheim's gate, and her wardens have dug out the Frostgate road",
+      "perk": "Ulla's old guard keeps Pixelheim's gate, and her wardens keep the Frostgate road clear",
       "homecoming": {
         "x": 40,
         "y": 3,
         "line": "Sergeant Ulla and the old guard have taken Pixelheim's gate.",
-        "detail": "\"Wardens! Shovels. The Frostgate road won't dig itself.\""
+        "detail": "\"Wardens! Shovels. The Frostgate road won't clear itself.\""
       }
     },
     {

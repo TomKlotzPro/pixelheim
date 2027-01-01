@@ -1464,14 +1464,14 @@
       {
         "id": "lantern_walk",
         "name": "The Lantern Walk",
-        "blurb": "Lanterns all the way up the mountain road. Merchants follow the light: +10% gold from every kill.",
+        "blurb": "Lanterns all along the mountain road. Merchants follow the light: +10% gold from every kill.",
         "cost": 6000,
         "buff": {"gold": 0.1}
       },
       {
         "id": "healers_hall",
         "name": "The Healers' Hall",
-        "blurb": "Iva's school, and its stronger brews: every potion heals a quarter more.",
+        "blurb": "A school for healers, and its stronger brews: every potion heals a quarter more.",
         "cost": 7000,
         "buff": {"potion": 0.25}
       }

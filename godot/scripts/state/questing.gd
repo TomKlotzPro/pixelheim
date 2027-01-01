@@ -379,7 +379,7 @@ func deliver(npc_id: String) -> String:
 	# Maren's first letter in Wenna's hands: word goes round that Pixelheim
 	# has a courier, and the post box goes up on the square (PIX-320).
 	if not post_was_open and owner.posting.is_open():
-		owner.noted.emit([Post.opened_line()])
+		owner.noted.emit([Post.opened_line(owner.progression)])
 	# The keepsake already home, the family comes too (PIX-255: Wenna).
 	for line: String in owner.holdings.come_home():
 		done += " " + line

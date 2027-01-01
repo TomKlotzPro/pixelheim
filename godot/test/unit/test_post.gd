@@ -191,6 +191,10 @@ func test_the_post_opens_in_chapter_two_once_the_first_letter_reaches_saltmere()
 	assert_eq(_box(), [] as Array[String], "and its box holds nothing")
 	state.progression.quests["letter_wenna"] = {"progress": 1, "done": true}
 	assert_true(Post.open(state.progression, state.settlement), "open once Wenna has her letter")
+	state.progression.quests.erase("letter_wenna")
+	state.mark_seen(Standing.seen_id(1))
+	assert_true(Post.open(state.progression, state.settlement), "or once the village calls them its own, Maren's letters still in their tin")
+	assert_false("late" in Post.opened_line(state.progression), "who has carried nothing fifty years late")
 
 
 func test_delivering_the_first_letter_says_the_box_is_going_up() -> void:
@@ -199,12 +203,12 @@ func test_delivering_the_first_letter_says_the_box_is_going_up() -> void:
 	state.questing.open_tin()
 	assert_true(state.pack.items.has("letter_wenna"))
 	state.questing.deliver("saltmere_wenna")
-	assert_has(said, Post.opened_line(), "the log says the post box goes up")
+	assert_has(said, Post.opened_line(state.progression), "the log says the post box goes up")
 	said.clear()
 	state.progression.quests["letter_pell"] = {"progress": 0, "done": false}
 	state.pack.add_item("letter_pell")
 	state.questing.deliver("mines_pell")
-	assert_does_not_have(said, Post.opened_line(), "once")
+	assert_does_not_have(said, Post.opened_line(state.progression), "once")
 
 
 # ---- The bag: chapters, gates, places, the day and the seed --------------------------
