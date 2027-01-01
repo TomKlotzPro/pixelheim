@@ -38,6 +38,10 @@ void fragment() {
 	vec2 cell = lies.xy + UV * lies.zw;
 	vec2 art = floor(cell * 16.0);
 	float far = min(outside(art / 16.0, open_sea), outside(art / 16.0, way_in));
+	// The open sea, which no veil comes as far in over: nothing to work out.
+	if (far < -7.0) {
+		discard;
+	}
 	// Heaps of it, and on them level strokes, each as long as it likes.
 	float heaped = drift(art / vec2(97.0, 61.0) + world_time * 0.02) * 7.0 + drift(art / vec2(37.0, 21.0) - world_time * 0.03) * 3.0;
 	float stroke = drift(vec2((art.x + world_time * 3.0) / 34.0, floor(art.y / 3.0) * 7.3)) * 1.6;

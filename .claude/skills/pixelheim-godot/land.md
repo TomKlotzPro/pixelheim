@@ -49,7 +49,7 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 - Where rain wets the ground and gathers is `PuddlesLayer`: behind a house too, whose lawn shows past the slope of its roof. What may be waded is `MapData.shallows`, drawn by `Wading`.
 - In the sea cave what is waded is clear, its bed seen from bank to bank, and what bars the way is dark, with foam along its banks (`sea_over` in `dungeon.gdshader`; the tide says which, `barred`). Nothing else tells a player: keep the two apart.
 - Saltmere's sea is `sea.gdshaderinc`. Its bed is the map's own `shore`, `sea` and `deep_sea` cells, eased into one slope (`KeptGround.bed_image`): to run a bar of sand out or sink a hole, draw it in `maps-src/saltmere.txt`, three cells wide at least, ending before the last row (it runs on past the map). The swell, the moon and the lamps on it share one `lift`.
-- What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`, eight on a map at most) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
+- What floats says so with `MapLayer.float_on` and its waterline: the sea holds its picture (`reflections.gdshader`) and it casts no shadow. The sea mirrors no bank, its surf breaks there.
 - A pier's posts are told twice, in `Jetty` and in `reflections.gdshader` (`PILE_FOOT`, `LEG_FOOT`): change both.
 
 ## Light at night

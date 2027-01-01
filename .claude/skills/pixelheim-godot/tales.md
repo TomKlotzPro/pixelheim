@@ -21,4 +21,4 @@ A few beats over a few days, each something else to do, and something in the vil
 - A tale moves, hides or dresses villagers by `placed(folk, map_id)` in its feature. A home only its tale opens says `secret`, one below something `under`: neither is a door to knock at (`Homes.fronts`).
 - A scene at a table builds on `BanquetScene` (the dinner, the play); a scene takes its own `steps` (the breakfast). One with its keys uses `UiStyle.plated_footer`: a `Screen` hides the world's message plate.
 - Nothing in a tale is failed: the wrong answer is the droll one. Each leaves something seen from the street and something to do again another day.
-- Told so far: bucket, geraniums, bakery, dinner, hessa, den, cheese, lamp and dog, play; each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.
+- Those told are `Tales.IDS` (the boat's and the isles': `sea.md`); each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.

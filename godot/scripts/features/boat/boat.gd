@@ -77,6 +77,7 @@ var _shade := Sprite2D.new()
 var _hull := Sprite2D.new()
 var _before := Sprite2D.new()
 var _rider: Array[Sprite2D] = []
+var _clad := {}
 ## Who sits at her tiller and who lies in her bow, each under what of her passes
 ## before them: the one further off is drawn first.
 var _crew := Node2D.new()
@@ -734,10 +735,15 @@ func _seat(seat: Vector2) -> void:
 	var row: Array = FigureArt.HERO[Gait.steer_eight("", Vector2.from_angle(heading))]
 	var ground := int(FigureArt.table(FigureArt.RIG)["ground"])
 	var column := FigureArt.drawn("walk", int(GameClock.played() * 6.0) % 6) if velocity.length() > 70.0 and not GameState.settings.reduce_motion else FigureArt.drawn("idle", int(GameClock.played() * 3.0) % 3)
+	# What they wear is a long name to look a picture up by: asked when it has changed.
+	var clad := GameState.upkeep.hero_clad()
+	if clad != _clad:
+		_clad = clad
+		for part in _rider:
+			part.texture = HeroArt.texture(clad)
 	for i in 2:
 		var rows: Vector2i = [Vector2i(0, ThroneSeat.HIPS), Vector2i(ThroneSeat.HIPS + ThroneSeat.THIGHS, HeroArt.CELL)][i]
 		var part := _rider[i]
-		part.texture = HeroArt.texture(GameState.upkeep.hero_clad())
 		part.flip_h = row[1]
 		part.region_rect = Rect2((column if i == 0 else 0) * HeroArt.CELL, int(row[0]) * HeroArt.CELL + rows.x, HeroArt.CELL, rows.y - rows.x)
 		part.position = (seat + Vector2(-HeroArt.CELL / 2.0, rows.x - ground + FigureArt.GROUND + (ThroneSeat.THIGHS if i == 0 else 0))).round()

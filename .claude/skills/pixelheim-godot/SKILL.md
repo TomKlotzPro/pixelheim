@@ -117,6 +117,7 @@ Any change a player sees also needs:
 - `tales.md`: the villagers' tales, their beats, where they show, how one is written.
 - `chapters.md`: the main quest's set pieces: the Warden, the garrison, the climb, the sledge, the four gifts, the keepsakes.
 - `year.md`: the four seasons, on what is drawn, what grows and what is held.
+- `sea.md`: the sea, the boat, an isle.
 - `homes.md`: the forty-two homes one can walk into, their rooms and who is in them.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.
 - `release.md`: cutting a release, French house style, the changelog.
