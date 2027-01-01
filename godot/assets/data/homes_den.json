@@ -19,7 +19,14 @@
         ["table_crate", 5, 3, 8],
         ["nest_pip", 2, 4, 4],
         ["nest_nell", 9, 4, -4],
-        ["barrel", 10, 2, 2]
+        ["books_pile", 10, 3, -2, -2],
+        ["barrel", 2, 6],
+        ["log_basket", 3, 6],
+        ["cushion", 4, 5, 0, -3],
+        ["cushion", 8, 5, 0, -3],
+        ["basket_small", 4, 6, 2, 0],
+        ["boots", 9, 6],
+        ["dummy", 10, 6]
       ],
       "folk": [
         {
