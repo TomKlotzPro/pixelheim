@@ -40,6 +40,7 @@ static func steps() -> Array[Dictionary]:
 			var entry := step.duplicate()
 			if chapter.has("opens"):
 				entry["opens"] = chapter["opens"]
+			entry["any_order"] = chapter.get("anyOrder", false) and not step.get("inOrder", false)
 			entry["chapter"] = chapter["title"]
 			entry["chapter_number"] = index + 1
 			out.append(entry)
@@ -145,13 +146,34 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 
 
 ## The step to do next, or {} when the story is done; without `errands`, the
-## next the story can't go on without.
+## next the story can't go on without. Of Maren's letters the first still to
+## carry, but a road begun is gone down to its end before another's. A step put
+## off may have other words by then (`late`: Maren's house stands again, and her
+## tin is still to come out of it).
 static func next_step(progression: ProgressionState, settlement: SettlementState, errands := true) -> Dictionary:
 	var all := steps()
-	for index in range(_furthest(all, progression, settlement) + 1, all.size()):
-		if (errands or not all[index].get("optional", false)) and not is_met(all[index], progression, settlement):
-			return all[index]
-	return {}
+	var reach := _reach(all, progression, settlement)
+	var next := {}
+	for index in all.size():
+		var step := all[index]
+		if _is_past(index, step, reach) or is_met(step, progression, settlement) or step.get("optional", false) and (not errands or _too_soon(step, progression, settlement)):
+			continue
+		var begun: bool = step["any_order"] and reach.has(step["chapter_number"])
+		if next.is_empty() or begun:
+			next = step
+		if begun or not step["any_order"]:
+			break
+	var late: Dictionary = next.get("late", {})
+	return next.merged(late, true) if not late.is_empty() and _holds(late["once"], progression, settlement) else next
+
+
+## Whether an errand asks for a work that isn't on the board yet: the village's
+## age comes when it comes, and the story goes on without.
+static func _too_soon(step: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
+	if step["when"]["kind"] != "project":
+		return false
+	var age := Town.age_of(step["when"]["projectId"])
+	return age > Town.current_age(settlement) or not Town.age_blockers(age, progression, settlement).is_empty()
 
 
 ## The chapter a hero is in: 0 on the Night of Ash, one past the last once the
@@ -163,20 +185,35 @@ static func chapter_at(progression: ProgressionState, settlement: SettlementStat
 	return int(next["chapter_number"]) if not next.is_empty() else chapters().size() + 1
 
 
-## The last step met that is no errand (`optional`), -1 before any.
-static func _furthest(all: Array[Dictionary], progression: ProgressionState, settlement: SettlementState) -> int:
-	var furthest := -1
+## How far the story has gone: the place of the last step met that is no errand
+## (`optional`), of them all (0), of those told in the story's order (-1), and of
+## each chapter by its number.
+static func _reach(all: Array[Dictionary], progression: ProgressionState, settlement: SettlementState) -> Dictionary:
+	var reach := {}
 	for index in all.size():
 		if not all[index].get("optional", false) and is_met(all[index], progression, settlement):
-			furthest = index
-	return furthest
+			reach[0] = index
+			reach[int(all[index]["chapter_number"])] = index
+			if not all[index]["any_order"]:
+				reach[-1] = index
+	return reach
 
 
-## Whether the story has gone on past a step, met or not: an errand left
-## behind (the first brew) holds back nobody else's.
+## Whether the story has gone on past `step`, met or not. An errand left behind
+## (the first brew) holds back nobody. Maren's four letters go out in any order
+## (`anyOrder`, their chapters'): one carried to the Frostgate first leaves the
+## others to carry, until their keepsakes are home.
+static func _is_past(index: int, step: Dictionary, reach: Dictionary) -> bool:
+	if step["any_order"] and not step.get("optional", false):
+		return index < maxi(reach.get(-1, -1), reach.get(step["chapter_number"], -1))
+	return index < reach.get(0, -1)
+
+
+## The same of a step by its id.
 static func passed(step_id: String, progression: ProgressionState, settlement: SettlementState) -> bool:
 	var all := steps()
-	return all.find_custom(func(entry: Dictionary) -> bool: return entry["id"] == step_id) < _furthest(all, progression, settlement)
+	var index := all.find_custom(func(entry: Dictionary) -> bool: return entry["id"] == step_id)
+	return _is_past(index, all[index], _reach(all, progression, settlement))
 
 
 ## The honest card's chapter (PIX-253 step 8: "To be continued: the Night

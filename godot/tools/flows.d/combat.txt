@@ -141,7 +141,7 @@ roll-too-soon | --level 5 --at 30,10 fight hurt kill --foe wolf --roll 0.3 --wai
 smite-chain | --role paladin --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
 hammer-chain | --role warrior --level 10 --at 20,24 fight kill --foe orc --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
 dagger-chain | --role rogue --level 5 --at 20,24 fight kill --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,counters:0,slipped:0 | combat
-bolt-burst | --role mage --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*fireball.* | combat
+bolt-burst | --role mage --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=(?!\S*fire)\S*orb .* | combat
 bolt-leap | --role necromancer --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*dark_ring.* | combat
 bolt-pierce | --role cleric --level 5 --at 20,24 fight kill pack --foe wolf --wait 0.2 | map=town craft=finishers:[1-9]\d*,.* mobs=0 skillfx=.*light_ring.* | combat
 # The last-instant roll with a bow (its held arrows too) and a staff.
