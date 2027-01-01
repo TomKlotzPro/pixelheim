@@ -240,10 +240,13 @@ QUARTER['prudence'] = dict(
     held={0: [('frame', 'c', 0)], 1: [('frame_s', 'r', 0)]}, give='l',
     task=[{}, {'r': [(28, 29), (32, 32), (28, 31)], 'front': 'r', 'head': (0, 1)}, {'r': [(28, 29), (32, 32), (26, 31)], 'front': 'r', 'head': (0, 1), 'face': 'shut'}, {'head': (0, 1)}])
 
+# A coat's skirts, and a scarf over its collar: somebody has knitted it in the colour of a lamp.
+COAT = {0: (-4, 4, R('.AAabbb. .AaYabb. AAaaabbb AaaYabbB')), 1: (0, 4, R('AAab AaaB AaabB AaabB')), 2: (-4, 4, R('.AAaabb. .AaaabB. AAaaabbB AaaaabbB'))}
+SCARF = {0: (-4, 0, R('.yYYYYy. ..yoYo.. ....yY.. ....oy..')), 1: (-4, 0, R('.yYYyo.. ..yY....')), 2: (-4, 0, R('.yYYYYy. '))}
 # A child's size, and Old Tomas's pole, which he says used to be shorter.
 POLE = R('.y. yY. yYy .o. 454 .3.') + ['.t.'] * 26
 QUARTER['tilly'] = dict(
-    nightcap=(3, 'leaf'),
+    nightcap=(3, 'leaf'), sit='talk',
     build='child', skin='fair', H=('hair', 2), A=('moss', 3), C=('umber', 2), X=('wine', 3), drop=1, props={'pole': (POLE, (1, 21))},
     head=((0, R('''....XXXxxz....
                    ..XXXxxxxxzz..
@@ -285,3 +288,7 @@ QUARTER['tilly'] = dict(
     rest={0: {'r': [(27, 32), (31, 33), (31, 30)]}, 1: {'r': [(21, 32), (26, 34), (30, 31)]}, 2: {'l': [(18, 32), (15, 33), (15, 30)]}},
     held={0: [('pole', 'r', 0)], 1: [('pole', 'r', 0)], 2: [('pole', 'l', 0)]}, give='l',
     task=[{}, {'head': (0, -1)}, {'head': (0, -1), 'l': [(18, 32), (16, 30), (19, 26)], 'front': 'l'}, {}])
+# Once « Ten Past Nine » is told: a foot off the pole (somebody did it while she slept), and for the cold a coat that fits.
+SHORT = (POLE[:-9], (1, 15))
+QUARTER['tilly_short'] = {**QUARTER['tilly'], 'props': {'pole': SHORT}}
+QUARTER['tilly_coat'] = {**QUARTER['tilly_short'], 'A': ('woad', 3), 'C': ('woad', 2), 'low': COAT, 'over': {f: (x, y, rows) for f, (x, y, rows) in SCARF.items()}}

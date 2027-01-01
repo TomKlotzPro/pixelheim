@@ -125,7 +125,7 @@
         ["door_mat", 8, 10]
       ],
       "folk": [
-        {"who": "tilly", "hours": [23.5, 12], "bed": [4, 3], "line": "(Asleep. There's a lot of cot left over. It's for when the legs come.)"},
+        {"who": "tilly", "hours": [23, 12], "bed": [4, 3], "line": "(Asleep. There's a lot of cot left over. It's for when the legs come.)"},
         {
           "who": "tilly",
           "hours": [12, 17],
@@ -135,15 +135,36 @@
           "lines": ["I dreamt I was late, so I ran. I'm four hours early. What do people DO with early?"]
         },
         {
+          "who": "tilly",
+          "hours": [21.15, 23],
+          "x": 10,
+          "y": 8,
+          "seat": [169, 151],
+          "face": "right",
+          "pose": "sit",
+          "lines": ["It's leek. It's always leek. (She's on her third bowl.) Don't tell her I like it, she'll stop asking."]
+        },
+        {
           "id": "home_red_widow",
           "sprite": "widow_red",
-          "hours": [5.5, 22],
+          "hours": [5.5, 21.25],
           "x": 12,
           "y": 3,
           "face": "down",
           "line": "You'll have some soup. That wasn't a question, and this isn't the small bowl."
         },
-        {"id": "home_red_widow_abed", "sprite": "widow_red", "hours": [22, 5.5], "bed": [2, 8], "line": "(Asleep, with her sleeves up, in case.)"}
+        {
+          "id": "home_red_widow_supper",
+          "sprite": "widow_red",
+          "hours": [21.25, 23],
+          "x": 15,
+          "y": 8,
+          "seat": [247, 151],
+          "face": "left",
+          "pose": "sit",
+          "line": "I only laid the second bowl so as not to put it away. (She hasn't touched hers.)"
+        },
+        {"id": "home_red_widow_abed", "sprite": "widow_red", "hours": [23, 5.5], "bed": [2, 8], "line": "(Asleep, with her sleeves up, in case.)"}
       ],
       "reads": {
         "washing": "Everybody's, by its colour. The mayor's is behind the sheet. The sheet was his idea.",
