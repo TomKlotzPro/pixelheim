@@ -1,5 +1,5 @@
 {
-  "about": "The faces of rock one opens (Mining, scripts/state/mining.gd; MineScreen plays them): `faces`, each with the map it is on, the cells it shows at, one after the other (the left of its three, in front of it the hero stands), the kind of rock (`rock`, a row of tools/hand/mine_faces.py), what it gives and how much by the grade (`count`: poor, good, superb). `stands`, where its master stands while a lesson is asked of it, and `again`, what he says of a block that came in crumbs. One with a `tale` is that lesson's own, there from the first and opened once (drawn `<id>` and `<id>_open`). `days`, how long after one is opened the next of its kind shows. `finds`, what sleeps in some of them: the faces it may be `in`, its name, and its one line. `says`, what its master says beside one, by the moment (MineScreen.says); `untaught`, what anybody else makes of it; `board`, `share`, `no_share`, what there is to read in one's own gallery. `heart`, the great crystals of its heart and their notes, in the form of depths.json's `singers` (`art`, the sheet a piece is on when it isn't the dungeon's).",
+  "about": "The faces of rock one opens (Mining, scripts/state/mining.gd; MineScreen plays them): `faces`, each with the map it is on, the cells it shows at, one after the other (the left of its three, in front of it the hero stands), the kind of rock (`rock`, a row of tools/hand/mine_faces.py), what it gives and how much by the grade (`count`: poor, good, superb). `stands`, where its master stands while a lesson is asked of it, and `again`, what he says of a block that came in crumbs. One with a `tale` is that lesson's own, there from the first and opened once (drawn `<id>` and `<id>_open`). `days`, how long after one is opened the next of its kind shows. `finds`, what sleeps in some of them: the faces it may be `in`, its name, and its one line. `says`, what its master says beside one, by the moment (MineScreen.says); `untaught`, what anybody else makes of it; `board`, `share`, `no_share`, what there is to read in one's own gallery. `heart`, the great crystals of its heart and their notes, in the form of depths.json's `singers` (`art`, the sheet a piece is on when it isn't the dungeon's; `near`, how near one passes to wake it).",
   "days": 3,
   "again": "(He looks at the crumbs.) Somebody always needs gravel. Hilda doesn't. There's another block behind it. There always is.",
   "board": "« The %s Gallery », says the board. One has to look up.",
@@ -98,14 +98,14 @@
     "x": 21,
     "y": 9,
     "crystals": [
-      {"art": "mine_heart", "piece": "heart_1", "x": 21.5, "y": 5.9, "note": 0.5, "colour": "6cc8f0", "reach": 170},
-      {"art": "mine_heart", "piece": "heart_2", "x": 15.5, "y": 7.4, "note": 0.5612, "colour": "9a6cf0", "reach": 130},
-      {"art": "mine_heart", "piece": "heart_3", "x": 28, "y": 7.4, "note": 0.63, "colour": "5cc0b0", "reach": 130},
-      {"art": "mine_heart", "piece": "heart_4", "x": 14.5, "y": 12.9, "note": 0.7492, "colour": "f0a8bc", "reach": 100},
-      {"art": "mine_heart", "piece": "heart_5", "x": 29.5, "y": 12.4, "note": 0.8409, "colour": "6cc8f0", "reach": 100},
-      {"piece": "singer_3", "x": 20, "y": 15.9, "note": 1.0, "colour": "5cc0b0", "reach": 78},
-      {"piece": "singer_2", "x": 25.5, "y": 14.9, "note": 1.1225, "colour": "9a6cf0", "reach": 78},
-      {"piece": "singer_6", "x": 10.5, "y": 13.9, "note": 1.2599, "colour": "f8c850", "reach": 58}
+      {"art": "mine_heart", "piece": "heart_1", "x": 21.5, "y": 5.9, "note": 0.5, "colour": "6cc8f0", "reach": 170, "near": 66},
+      {"art": "mine_heart", "piece": "heart_2", "x": 15.5, "y": 7.4, "note": 0.5612, "colour": "9a6cf0", "reach": 130, "near": 60},
+      {"art": "mine_heart", "piece": "heart_3", "x": 28, "y": 7.4, "note": 0.63, "colour": "5cc0b0", "reach": 130, "near": 60},
+      {"art": "mine_heart", "piece": "heart_4", "x": 14.5, "y": 12.9, "note": 0.7492, "colour": "f0a8bc", "reach": 100, "near": 48},
+      {"art": "mine_heart", "piece": "heart_5", "x": 29.5, "y": 12.4, "note": 0.8409, "colour": "6cc8f0", "reach": 100, "near": 48},
+      {"piece": "singer_3", "x": 20, "y": 15.9, "note": 1.0, "colour": "5cc0b0", "reach": 78, "near": 38},
+      {"piece": "singer_2", "x": 25.5, "y": 14.9, "note": 1.1225, "colour": "9a6cf0", "reach": 78, "near": 38},
+      {"piece": "singer_6", "x": 10.5, "y": 13.9, "note": 1.2599, "colour": "f8c850", "reach": 58, "near": 38}
     ],
     "first": "It rings as you pass, and it was waiting to.",
     "all": "The whole hill is humming. So that is what it does down here all day.",
