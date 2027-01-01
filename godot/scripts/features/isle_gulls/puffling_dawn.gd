@@ -48,6 +48,7 @@ var _time := 0.0
 var _light := 0.0
 var _last := -9.0
 var _ends := -1.0
+var _said_wet := false
 var _out := 0.0
 var _art := Node2D.new()
 var _words: Label
@@ -144,7 +145,8 @@ func wind() -> float:
 
 func throw() -> void:
 	if flown.size() >= many:
-		if _ends > ENDS * 0.5:
+		# E skips the end, though not the one who is coming back.
+		if _ends > ENDS * 0.5 and not flown.any(func(one: Dictionary) -> bool: return one["back"] and one["state"] != HOME):
 			close()
 		return
 	if _time - _last < AGAIN or _time < 1.2:
@@ -178,7 +180,7 @@ func _process(delta: float) -> void:
 	_drops = _drops.filter(func(drop: Dictionary) -> bool: return (drop["at"] as Vector2).y < WATER + 2.0)
 	if _ends >= 0.0:
 		_ends += delta
-		if _ends > ENDS + (3.0 if stays else 0.0):
+		if _ends > ENDS + (7.0 if stays else 0.0):
 			close()
 	_art.queue_redraw()
 
@@ -204,7 +206,9 @@ func _fly(one: Dictionary, delta: float) -> void:
 			if not one["high"] and not one["wet"] and (one["at"] as Vector2).y > WATER - 8.0:
 				one["wet"] = true
 				_splash(one["at"])
-				if not one["back"]:
+				# Said once: after that it is only how they go.
+				if not one["back"] and not _said_wet:
+					_said_wet = true
 					_say("wet")
 			if by >= 1.0:
 				one["state"] = HOME
