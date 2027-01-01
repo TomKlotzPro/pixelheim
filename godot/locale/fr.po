@@ -25294,7 +25294,7 @@ msgstr "Marron"
 
 #: assets/data/pets.json
 msgid "Crescent owl"
-msgstr ""
+msgstr "Hibou au croissant"
 
 #: assets/data/pets.json
 msgid "Crumpet"
@@ -25810,7 +25810,7 @@ msgstr "Se met devant vous, et prend les coups."
 
 #: assets/data/pets.json
 msgid "Starry owl"
-msgstr ""
+msgstr "Chouette étoilée"
 
 #: assets/data/pets.json
 msgid "Storm grey"
@@ -25850,7 +25850,7 @@ msgstr "Serres"
 
 #: assets/data/pets.json
 msgid "The Night Watch"
-msgstr ""
+msgstr "La Ronde de nuit"
 
 #: assets/data/pets.json
 msgid "The first time it bites a foe, that foe stays where it is."
