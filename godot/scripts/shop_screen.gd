@@ -186,9 +186,12 @@ static func _columns(here: int, wide: int) -> Array[int]:
 
 
 func switch(index: int) -> void:
+	index = wrapi(index, 0, tabs.size())
+	if tabs[index] == "Craft" and (counters["Craft"] as CraftTab).to_bench():
+		return
 	_chosen[tabs[tab]] = selected
 	var was := tabs[tab]
-	tab = wrapi(index, 0, tabs.size())
+	tab = index
 	selected = int(_chosen.get(tabs[tab], 0))
 	# Across the fold the list keeps its place.
 	if not (was in PAIRED and _paired()):

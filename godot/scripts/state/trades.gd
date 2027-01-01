@@ -17,6 +17,9 @@ const WAS: Array[int] = [1, 2, 4, 8]
 ## What a hand makes of a piece, by its grade (Afternoons.POOR, GOOD, SUPERB).
 const RARITY: Array[String] = ["common", "fine", "epic"]
 
+## The step just given, {} for none: {id, step}, until the notebook has shown its seal (TradesScreen).
+static var fresh := {}
+
 
 static func all() -> Array:
 	return Text.doc("trades")["trades"]

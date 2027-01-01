@@ -204,6 +204,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		var lifts: Dictionary = by_id(id).get("trade", {})
 		if not lifts.is_empty():
 			Trades.lift(lifts["id"], int(lifts["step"]), state.hero)
+			Trades.fresh = lifts
 		state.message.emit(state.questing.pay(by_id(id).get("reward", {}), Text.t("Story told: %s.") % by_id(id)["title"] if lifts.is_empty() else Trades.raised(lifts)))
 
 

@@ -1,22 +1,32 @@
 extends Feature
 ## areas: trade screen
-## The trades as one meets them (Trades): the bench they work at (BenchScreen).
+## The trades as one meets them (Trades): the bench they work at (BenchScreen), and the notebook
+## (TradesScreen), which opens by itself to have a seal just earned put in it.
 
 
 func flags_after() -> String:
 	return "--hand"
 
 
-## The bench of `trades` opened, `item` under the hand where it hangs there.
-static func open(world: World, trades: Array[String], item := "") -> BenchScreen:
-	var bench := BenchScreen.new()
-	bench.trades = trades
-	bench.at_home = RoomArt.at_home(world.map.id)
-	world.add_child(bench)
-	var at := bench.hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["itemId"] == item)
-	if at >= 0:
-		bench.take_down(at)
-	return bench
+## A lesson judged: once its talk is closed, the seal.
+func every_second(world: World) -> void:
+	if not Trades.fresh.is_empty() and not world.get_tree().paused:
+		world.screens.open_screen("trades")
+
+
+## Each `<trade>:<level>` as far as it says, the notebook open at the first; `fresh`, its last seal coming down.
+func step_notebook(h: Harness) -> void:
+	var words := Array(h.flags.value("--notebook").split(","))
+	var fresh := words.has("fresh")
+	words.erase("fresh")
+	for word: String in words:
+		var id := word.get_slice(":", 0)
+		GameState.hero.jobs.get_or_add(id, {"level": 1, "xp": 0})["level"] = maxi(1, int(word.get_slice(":", 1)))
+	TradesScreen.at = String(words[0]).get_slice(":", 0)
+	if fresh:
+		Trades.fresh = {"id": TradesScreen.at, "step": Trades.step(TradesScreen.at, GameState.hero)}
+	h.world.screens.open_screen("trades")
+	await h.get_tree().create_timer(0.3).timeout
 
 
 func step_bench(h: Harness) -> void:
@@ -27,7 +37,7 @@ func step_bench(h: Harness) -> void:
 	for entry: Dictionary in Economy.recipes().filter(func(one: Dictionary) -> bool: return one["itemId"] == item):
 		for need: String in entry["needs"]:
 			GameState.pack.items[need] = maxi(int(entry["needs"][need]), int(GameState.pack.items.get(need, 0)))
-	var bench := open(h.world, [said[0]], item)
+	var bench := h.world.screens.open_bench([said[0]], item)
 	if said.size() < 4:
 		return
 	await h.get_tree().create_timer(0.3).timeout
@@ -42,6 +52,11 @@ func step_bench(h: Harness) -> void:
 
 
 # --- The report's fields, by name ---------------------------------------------
+
+func field_notebook(report: HarnessReport) -> String:
+	var book := report.world.find_children("*", "TradesScreen", true, false)
+	return "" if book.is_empty() else "%s %d %s" % [TradesScreen.at, Trades.step(TradesScreen.at, GameState.hero), (book[0] as TradesScreen).told()]
+
 
 func field_bench(report: HarnessReport) -> String:
 	for child in report.world.get_children():

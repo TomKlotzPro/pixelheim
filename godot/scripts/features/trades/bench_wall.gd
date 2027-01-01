@@ -74,6 +74,12 @@ static func beside(all: Array[Dictionary], from: int, way: Vector2i) -> int:
 	return best
 
 
+## Whether `quest`, taken, still asks for something to be made.
+static func waits(quest: Dictionary, progression: ProgressionState) -> bool:
+	var taken: Dictionary = progression.quests.get(quest["id"], {})
+	return quest["objective"]["kind"] == "craft" and not taken.is_empty() and not taken["done"] and int(taken["progress"]) < int(quest["objective"]["count"])
+
+
 static func _bay_of(entry: Dictionary) -> String:
 	var item := Catalog.item(entry["itemId"])
 	if item.has("set"):

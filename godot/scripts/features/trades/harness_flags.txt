@@ -1,3 +1,4 @@
 # The trades' harness flags: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--notebook | <trade[:level],...[,fresh]> | the trades' pages of the book (TradesScreen) open at the first, the hero at that level of each; fresh, its last seal coming down; the report's notebook= | notebook | 679
 --bench | <trade:level[:item[:bot|poor|good|superb]]> | that trade's bench (BenchScreen) with the hero at that level of it, that item under the hand and its stuff in the pack; bot plays its gesture to the piece held up, a grade makes it so with no gesture; the report's bench= | bench | 678

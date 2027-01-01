@@ -37,6 +37,8 @@ static var _twice := {}
 ## Whose pieces hang here, and whether the hands are at home.
 var trades: Array[String] = ["smithing"]
 var at_home := false
+## The item under the hand as one comes, "" for none in particular.
+var first := ""
 var hooks: Array[Dictionary] = []
 var at := 0
 var row := WALL
@@ -92,29 +94,31 @@ func _hang() -> void:
 	hooks = BenchWall.hooks(Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] in trades), GameState.hero)
 
 
-## Where the hand is as one comes: what somebody asked for, else where it was, else the first that
-## can be made here and now.
+## Where the hand is as one comes: what was come for, what somebody asked for, else where it was,
+## else the first that can be made here and now.
 func _first() -> int:
-	var of := func(id: String) -> int: return hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["id"] == id)
-	for last: String in [wanted(), _left.get(trades[0], "")]:
-		if of.call(last) >= 0:
-			return of.call(last)
+	for item_id: String in [first, wanted(), _left.get(trades[0], "")]:
+		var hook := hooks.find_custom(func(one: Dictionary) -> bool: return one["entry"]["itemId"] == item_id)
+		if hook >= 0:
+			return hook
 	return maxi(0, hooks.find_custom(func(hook: Dictionary) -> bool: return hook["known"] and lacks(hook["entry"]).is_empty()))
 
 
-## The recipe here that a quest taken still asks for, "" for none.
+## What a quest taken still asks for and that hangs here, "" for nothing.
 func wanted() -> String:
 	for quest: Dictionary in Quests.all():
-		if _waits(quest):
-			for hook in hooks:
-				if hook["entry"]["itemId"] == quest["objective"]["itemId"]:
-					return hook["entry"]["id"]
+		if BenchWall.waits(quest, GameState.progression) and hooks.any(func(hook: Dictionary) -> bool: return hook["entry"]["itemId"] == quest["objective"]["itemId"]):
+			return quest["objective"]["itemId"]
 	return ""
 
 
-func _waits(quest: Dictionary) -> bool:
-	var taken: Dictionary = GameState.progression.quests.get(quest["id"], {})
-	return quest["objective"]["kind"] == "craft" and not taken.is_empty() and not taken["done"] and int(taken["progress"]) < int(quest["objective"]["count"])
+## The trades one works at home: those of the forge, the trestle and the loom, and the brews as long
+## as they have no gesture.
+static func at_home_trades() -> Array[String]:
+	var out: Array[String] = ["smithing", "joinery", "sewing"]
+	if not Trades.is_open("alchemy"):
+		out.append("alchemy")
+	return out.filter(func(job: String) -> bool: return Economy.recipes().any(func(entry: Dictionary) -> bool: return entry["job"]["id"] == job))
 
 
 # --- What is under the hand ---------------------------------------------------------
@@ -137,7 +141,7 @@ static func lacks(of: Dictionary) -> Array:
 
 
 func can() -> bool:
-	return hooks[at]["known"] and lacks(recipe()).is_empty()
+	return _why_not() == ""
 
 
 ## What there is to choose: a stat for any piece of gear, a quirk where neither the piece nor its set
@@ -234,7 +238,7 @@ func _to_row(to: int) -> void:
 func take_down(hook: int) -> void:
 	at = hook
 	row = WALL
-	_left[trades[0]] = recipe()["id"]
+	_left[trades[0]] = recipe()["itemId"]
 	Sound.play("ui_tick", true, 1.0, -10.0)
 	_look_along()
 	_refresh()
@@ -309,14 +313,20 @@ static func spot(of: int, i: int) -> Vector2:
 
 # --- The work ---------------------------------------------------------------------------
 
-## The gesture of the trade, where it has one and the hands are at its own place; else what was made
-## before is made again.
+## The gesture of the trade, "" for none here: one that needs its own place (`only_there`: the fire)
+## is played there alone, and at home what was made well is made again.
 func gesture() -> String:
-	return "" if at_home else String(Trades.by_id(job()).get("gesture", ""))
+	var of := Trades.by_id(job())
+	return "" if not Trades.is_open(job()) or at_home and of.get("only_there", false) else String(of.get("gesture", ""))
+
+
+## Whether it was ever made well, and so can be made again with no gesture.
+func _made_well() -> bool:
+	return Trades.is_open(job()) and Trades.best(job(), recipe()["id"], GameState.hero) >= Afternoons.GOOD
 
 
 func _again() -> bool:
-	return can() and gesture() != "" and Trades.best(job(), recipe()["id"], GameState.hero) >= Afternoons.GOOD
+	return can() and gesture() != "" and _made_well()
 
 
 func work() -> void:
@@ -419,11 +429,17 @@ func told() -> String:
 func _why_not() -> String:
 	var of := recipe()
 	if not hooks[at]["known"]:
-		return Text.t(["", "%s shows it once the first seal is yours.", "%s shows it once the second seal is yours.", "%s shows it once the third seal is yours."][BenchWall.step_of(of)]) % Npcs.by_id(Trades.by_id(job())["teacher"], [])["name"]
+		return Text.t(["", "%s shows it once the first seal is yours.", "%s shows it once the second seal is yours.", "%s shows it once the third seal is yours."][BenchWall.step_of(of)]) % _teacher()
 	for need: String in lacks(of):
 		var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
 		return (lead if lead != "" else Catalog.item_name(need)) + "."
+	if Trades.is_open(job()) and gesture() == "" and not _made_well():
+		return Text.t("Make it well once where %s works. After that it can be made here.") % _teacher()
 	return ""
+
+
+func _teacher() -> String:
+	return Npcs.by_id(Trades.by_id(job())["teacher"], [])["name"]
 
 
 ## The one line under what it is: why it can't be made, who waits for it, or what it does.
@@ -432,7 +448,7 @@ func _line() -> String:
 	if why != "":
 		return why
 	for quest: Dictionary in Quests.all():
-		if _waits(quest) and quest["objective"]["itemId"] == recipe()["itemId"]:
+		if BenchWall.waits(quest, GameState.progression) and quest["objective"]["itemId"] == recipe()["itemId"]:
 			return Text.t("%s is waiting for it.") % Npcs.by_id(quest["giver"], [])["name"]
 	var quirk := InventoryState.quirk_line(recipe()["itemId"])
 	return quirk if quirk != "" else String(item().get("description", ""))
@@ -502,6 +518,7 @@ func _card() -> void:
 	if piece.is_empty():
 		middle.call(Text.count(int(made["count"]), Catalog.item_name(id)) if int(made["count"]) > 1 else Catalog.item_name(id), 131, [26, 24, 22, 20], UiStyle.INK, true)
 		middle.call(InventoryScreen.stat_line(Catalog.item(id), 0), 144, [20, 18, 16], UiStyle.FADED)
+		middle.call(made["says"], 153, [20, 18, 16], UiStyle.INK)
 		return
 	middle.call(GameState.pack.gear_name(piece), 131, [26, 24, 22, 20], {"fine": UiStyle.FINE, "epic": UiStyle.EPIC}.get(piece["rarity"], UiStyle.INK), true)
 	middle.call(InventoryScreen.stat_line(Catalog.item(id), int(piece["bonus"]), piece.get("affixes", {})), 143, [20, 18, 16], UiStyle.INK)
@@ -526,9 +543,10 @@ func _keys_now() -> String:
 
 # --- Its pictures ---------------------------------------------------------------------------
 
-## A piece one can't make yet: its outline alone, in chalk.
-static func chalked(icon: Texture2D) -> Texture2D:
-	if not _chalked.has(icon):
+## A piece one can't make yet: its outline alone, in chalk, `thin` where the chalk ran thin.
+static func chalked(icon: Texture2D, chalk := CHALK, thin := CHALKED) -> Texture2D:
+	var key := [icon, chalk]
+	if not _chalked.has(key):
 		var from := Ink.pixels(icon)
 		var art := Image.create(from.get_width(), from.get_height(), false, Image.FORMAT_RGBA8)
 		var whole := Rect2i(Vector2i.ZERO, from.get_size())
@@ -536,10 +554,9 @@ static func chalked(icon: Texture2D) -> Texture2D:
 			for x in from.get_width():
 				if from.get_pixel(x, y).a >= 0.5 and [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN].any(func(side: Vector2i) -> bool:
 					return not whole.has_point(Vector2i(x, y) + side) or from.get_pixelv(Vector2i(x, y) + side).a < 0.5):
-					# Where the chalk ran thin.
-					art.set_pixel(x, y, CHALKED if (x / 5 * 7 + y / 5 * 3) % 4 == 0 else CHALK)
-		_chalked[icon] = ImageTexture.create_from_image(art)
-	return _chalked[icon]
+					art.set_pixel(x, y, thin if (x / 5 * 7 + y / 5 * 3) % 4 == 0 else chalk)
+		_chalked[key] = ImageTexture.create_from_image(art)
+	return _chalked[key]
 
 
 ## An icon twice as large, its slants kept: each pixel four, a corner taken by the two neighbours that agree.
