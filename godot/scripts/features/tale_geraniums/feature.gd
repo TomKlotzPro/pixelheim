@@ -190,7 +190,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 	else:
 		world.player.face(Vector2.UP)
 		world.player.drawing.hold_out()
-		PushScene.hang(world)
+		PushScene.hang(world, PushScene.BY_CORNER)
 		Sound.play("equip", false, 1.2, -6.0)
 	return true
 

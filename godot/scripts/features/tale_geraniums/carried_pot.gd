@@ -7,8 +7,9 @@ extends Sprite2D
 const FAMILY := "tale_geraniums"
 ## Its pictures (tools/hand/tale_geraniums.py).
 enum { STANDS, LEFT, RIGHT, DROOPS, FLOWERS }
-## Where the pot's foot is from the hero's middle, by the way they face.
-const HELD := {"down": Vector2(0, 7), "up": Vector2(0, 3), "left": Vector2(-7, 6), "right": Vector2(7, 6)}
+## Where the pot's foot is from the hero's middle, by the way they face: on an arm,
+## never before their own face.
+const HELD := {"down": Vector2(7, 5), "up": Vector2(7, 4), "left": Vector2(-9, 4), "right": Vector2(9, 4)}
 ## A swing of its leaves, and how long it sulks, in seconds.
 const SWING_S := 0.16
 const SULKS_S := 2.6
@@ -38,7 +39,6 @@ func droop() -> void:
 func _process(_delta: float) -> void:
 	var way := Gait.dir_of(hero.facing)
 	position = HELD[way]
-	show_behind_parent = way == "up"
 	var frame_now := STANDS
 	if GameClock.played() < _sulks_until:
 		frame_now = DROOPS

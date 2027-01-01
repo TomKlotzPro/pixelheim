@@ -5,7 +5,7 @@ extends Node2D
 ## (features/tale_geraniums): it swings when somebody stirs, then it is the only
 ## straight thing in the picture.
 
-const LONG := 96
+const LONG := 66
 const SWINGS := 0.16
 const CALMS := 1.5
 const ROUND_S := 0.95

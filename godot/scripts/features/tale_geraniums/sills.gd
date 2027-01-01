@@ -8,8 +8,8 @@ extends MapLayer
 
 const FAMILY := CarriedPot.FAMILY
 const META := &"geraniums"
-## How far it leans before anybody pushes, in radians: seven pixels at its eave.
-const LEANS := 0.055
+## How far it leans before anybody pushes, in radians: ten pixels at its chimney.
+const LEANS := 0.08
 ## Where they stand on a cart, from its foot, and the cells it covers.
 const ON_CART: Array[int] = [-13, -3, 7, 17]
 const SHELF := -14
@@ -107,7 +107,7 @@ static func sill(view: MapView, door: String) -> Vector2:
 static func tilt(view: MapView, lean: float) -> void:
 	var house := blue(view)
 	if house != null:
-		house.skew = lean * LEANS
+		house.skew = -lean * LEANS
 
 
 static func blue(view: MapView) -> Node2D:

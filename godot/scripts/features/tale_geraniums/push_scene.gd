@@ -8,12 +8,14 @@ extends Screen
 
 ## Who comes, where they push, in cells: whoever lives here by now.
 const CREW := {
-	"villager_bram": Vector2i(85, 37), "smith": Vector2i(85, 36), "osmund": Vector2i(85, 35), "mayor": Vector2i(84, 37), "perrine": Vector2i(84, 36),
-	"auberon": Vector2i(84, 35), "kid_pip": Vector2i(84, 38), "settler_fenn": Vector2i(83, 37), "kid_nell": Vector2i(83, 38), "settler_tomas": Vector2i(83, 36),
+	"villager_bram": Vector2i(85, 35), "smith": Vector2i(85, 36), "osmund": Vector2i(85, 37),
+	"auberon": Vector2i(84, 35), "perrine": Vector2i(84, 36), "mayor": Vector2i(84, 37), "kid_pip": Vector2i(84, 38), "kid_nell": Vector2i(84, 39),
 }
+## Clear of the storeys that lean out over them.
+const ASIDE := [-8, 0]
 const HERO := Vector2i(85, 38)
 ## And who looks on, the way they face.
-const GUDRUN := Vector2i(90, 40)
+const GUDRUN := Vector2i(91, 40)
 const LADY := Vector2i(89, 39)
 const VIEW := Vector2(1412, 566)
 ## Nobody of the village's is left standing here but them.
@@ -27,6 +29,10 @@ const GATHERS := -0.07
 const PUSHES := 0.26
 const DARK_S := 0.35
 const OVER := -32.0
+## The string hangs by the door, clear of whoever pushes; by the corner for whoever
+## comes with it alone, clear of the house's name.
+const BY_DOOR := -17.0
+const BY_CORNER := -62.0
 
 signal ticked
 
@@ -272,7 +278,7 @@ func _take_places() -> void:
 			villager.remove_from_group("npcs")
 			villager.queue_free()
 	for id: String in CREW:
-		var one := _stand(Npcs.by_id(id, GameState.settlement.settlers, Town.done_projects(GameState.settlement)), CREW[id], "right")
+		var one := _stand(Npcs.by_id(id, GameState.settlement.settlers, Town.done_projects(GameState.settlement)), CREW[id], "right", ASIDE)
 		if one != null:
 			one.hold_out(Vector2i.RIGHT)
 			_bend(one.sprite, RESTS, 0.0)
@@ -284,7 +290,7 @@ func _take_places() -> void:
 	world.player.face(Vector2.RIGHT)
 	world.player.drawing.hold_out()
 	_bend(world.player.sprite, RESTS, 0.0)
-	_string = hang(world)
+	_string = hang(world, BY_DOOR)
 	_string.process_mode = Node.PROCESS_MODE_ALWAYS
 	var rig := world.camera_rig
 	rig.follows = false
@@ -292,16 +298,16 @@ func _take_places() -> void:
 	rig.camera.global_position = VIEW
 
 
-## Gudrun's string on the blue house, by its door.
-static func hang(of: World) -> PlumbLine:
+## Gudrun's string on the blue house, so far from its middle.
+static func hang(of: World, aside: float) -> PlumbLine:
 	var was := of.view.actors.get_node_or_null("plumb_line")
 	if was != null:
 		was.free()
 	var line := PlumbLine.new()
 	line.name = "plumb_line"
 	var foot := Sills.blue(of.view).position
-	line.position = foot + Vector2(-17, 0.3)
-	line.up = -126
+	line.position = foot + Vector2(aside, 0.3)
+	line.up = -93
 	of.view.actors.add_child(line)
 	return line
 
@@ -311,10 +317,10 @@ func _put_hero(at: Vector2) -> void:
 	world.player.reset_physics_interpolation()
 
 
-func _stand(npc: Dictionary, at: Vector2i, face: String) -> Npc:
+func _stand(npc: Dictionary, at: Vector2i, face: String, aside := [0, 0]) -> Npc:
 	if npc.is_empty():
 		return null
-	var one := world.folk.walk_in(npc.merged({"x": at.x, "y": at.y, "wander": false, "face": face}, true), at)
+	var one := world.folk.walk_in(npc.merged({"x": at.x, "y": at.y, "wander": false, "face": face, "lean": aside}, true), at)
 	one.gather_at = Npc.NOWHERE
 	one.rest_face = face
 	one.unmarked = true
@@ -345,7 +351,9 @@ func _bend(sprite: Node2D, to: float, takes: float) -> void:
 func _say_now(who: Npc, words: String) -> void:
 	if is_instance_valid(_said):
 		_said.queue_free()
-	_said = world.fx.over(BanquetScene.in_lines(words), who.position + Vector2(0, OVER))
+	# Those at the wall stand behind one another: what one says is over them all.
+	var at := Vector2(who.position.x, _crew[0].position.y) if who in _crew else who.position
+	_said = world.fx.over(BanquetScene.in_lines(words), at + Vector2(0, OVER))
 	_said.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
