@@ -1688,12 +1688,20 @@
           "reports": true,
           "name": "Captain Fenwick",
           "wander": false,
+          "village": {
+            "x": 43,
+            "y": 21,
+            "lines": [
+              "A red cloak again. I went through the pockets first. No orders. No holes, either.",
+              "I asked where the barracks were. The mayor showed me a shed. I've slept in cells. It's a very good shed."
+            ]
+          },
           "once": [
             {
               "id": "realm_map",
               "when": [{"kind": "guards", "count": 2}],
               "until": {"kind": "seen", "sceneId": "realm_map"},
-              "line": "I've put pins in the great map, Majesty. It's in the hall, behind the council table. Every pin is somebody who ought to be elsewhere."
+              "line": "I've put pins in the great map, Majesty. It's in the hall, by the council table. Every pin is somebody who ought to be elsewhere."
             }
           ],
           "linesWhen": [
@@ -2014,7 +2022,8 @@
       "name": "Odd",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"x": 38, "y": 20},
       "lines": ["Halt! Who goes...", "My brother says the other half."],
       "deedLines": {"freed": "Did you hear the report? I wrote half of it."}
     },
@@ -2027,7 +2036,8 @@
       "name": "Even",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:twins"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"x": 42, "y": 20},
       "lines": ["...there? Oh. Good morning, Majesty.", "I never get to start one."],
       "deedLines": {"freed": "I wrote the other half. It's the half with the full stops."}
     },
@@ -2040,7 +2050,8 @@
       "name": "Nan",
       "wander": false,
       "when": {"kind": "seen", "sceneId": "guard:nan"},
-      "minTownTier": 4,
+      "minTownTier": 3,
+      "village": {"lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight. There. You're taller than your letters."]},
       "lines": ["They told me to watch the well. Nothing has happened to the well.", "Stand up straight, Majesty. There. That's a crown."],
       "deedLines": {"freed": "I count the company out and I count it back in. Last time there was one too many. He's a baker. He likes the walk."}
     },

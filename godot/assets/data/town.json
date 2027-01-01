@@ -1008,7 +1008,7 @@
     ]
   },
   "guard": {
-    "about": "The crown's guard (Guard), signed for at the council table in the castle's hall (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
+    "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
     "each": 40,
     "report": "The night's round, Majesty: %d gold, and %s",
     "hires": [
@@ -1017,6 +1017,7 @@
         "who": ["greyhold_fenwick"],
         "name": "Fenwick, captain",
         "post": "By the castle's door",
+        "village": "By the town hall's door",
         "cost": 1500,
         "words": "They threw him in the cells for asking where the pay went. This time he counts it.",
         "line": "Fenwick has left his buckets at Greyhold. He asked for one thing: the pay, in writing.",
@@ -1027,6 +1028,7 @@
         "who": ["guard_odd", "guard_even"],
         "name": "Odd and Even",
         "post": "Either side of the castle's door",
+        "village": "At the foot of the market street",
         "cost": 2400,
         "words": "Two guards for the price of two. One starts the sentence, the other ends it.",
         "line": "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."
@@ -1045,6 +1047,7 @@
         "id": "john",
         "who": ["guard_john"],
         "name": "Little John",
+        "needs": "company",
         "post": "At the village's gate",
         "cost": 2200,
         "words": "Told to hold the gate, he took it off its hinges to hold it properly.",
@@ -1054,6 +1057,7 @@
         "id": "wick",
         "who": ["guard_wick"],
         "name": "Young Wick",
+        "needs": "company",
         "post": "The night's round",
         "cost": 1200,
         "words": "Never once on time of a morning, like his grandfather. So he gets the night, and a lantern.",
@@ -1071,11 +1075,12 @@
     ]
   },
   "royal": {
-    "about": "The crown's great works (Royal), ordered at the council table beside the guard: paid once, there from that day on, kept among the settlement's projects.",
+    "about": "The great works (Royal), ordered by the boss of Pixelheim at the council table beside the guard: paid once, there from that day on, kept among the settlement's projects. `village`: what one is called until there is a crown.",
     "works": [
       {
         "id": "royal_road",
         "name": "The Royal Road",
+        "village": {"name": "The Great Road"},
         "where": "Every road of the Reach",
         "cost": 9000,
         "pace": 1.25,
@@ -1096,6 +1101,11 @@
       {
         "id": "royal_walls",
         "name": "The Crown's Colours",
+        "village": {
+          "name": "Pixelheim's Colours",
+          "words": "A white letter on red cloth, all round the walls. The night's round is prouder of its work: 20 gold more from each guard.",
+          "line": "The banners are up. One of the letters was sewn on upside down. Nobody dares say which."
+        },
         "where": "All round the walls",
         "cost": 4000,
         "watch": 20,
@@ -1115,6 +1125,7 @@
       {
         "id": "royal_gardens",
         "name": "The Royal Gardens",
+        "village": {"name": "The Gardens"},
         "where": "On the lawn by the square",
         "cost": 7000,
         "words": "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn.",

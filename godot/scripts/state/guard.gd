@@ -1,12 +1,14 @@
 class_name Guard
 extends RefCounted
 ## areas: town story rooms +town_house*
-## The crown's own guard (Tom: "that I can hire guards, like a king"),
-## town.json's `guard`: signed for at the council table in the castle's hall,
-## the captain first. Each is a villager at a post of their own from then on
-## (npcs.json). Each morning the captain tells what the night's round found,
-## and hands it over. The story ledger keeps who serves (`guard:<id>`), the
-## house the day of the last report.
+## The hero's own guard (Tom: "that I can hire guards, like a king"),
+## town.json's `guard`: the head of the council signs for the captain first, at
+## the council table, then for two more; whoever `needs` the company waits for a
+## boss (Standing.may). Each is a villager at a post of their own from then on
+## (npcs.json), about the village until there is a castle to stand before. Each
+## morning the captain tells what the night's round found, and hands it over. The
+## story ledger keeps who serves (`guard:<id>`), the house the day of the last
+## report.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const CAPTAIN := "captain"
@@ -23,6 +25,11 @@ static func one(id: String) -> Dictionary:
 	return Catalog.one(Town.guard()["hires"], id)
 
 
+## Where `hire` stands: about the village until there is a castle to guard.
+static func post(hire: Dictionary, settlement: SettlementState) -> String:
+	return hire["post"] if Crowning.lives_in_castle(settlement) else hire.get("village", hire["post"])
+
+
 ## Those who serve, as `hires` has them.
 static func serving(seen: Array[String]) -> Array:
 	return Town.guard()["hires"].filter(func(hire: Dictionary) -> bool: return key(hire["id"]) in seen)
@@ -34,6 +41,8 @@ static func blocker(hire: Dictionary, state: GameStateScript) -> String:
 		return Text.t("Already serving.")
 	if hire["id"] != CAPTAIN and not state.has_seen(key(CAPTAIN)):
 		return Text.t("The captain first: somebody has to give the orders.")
+	if not Standing.may(hire.get("needs", "guard"), state.progression, state.settlement):
+		return Text.t("The village can only feed three of them. The boss of Pixelheim could feed them all.")
 	return "" if state.pack.gold >= int(hire["cost"]) else Text.t("Not enough gold.")
 
 

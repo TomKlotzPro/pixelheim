@@ -1,10 +1,11 @@
 class_name Royal
 extends RefCounted
 ## areas: town story rooms travel +town_house*
-## The crown's great works (Tom: "improve things in the village, like a
-## king"), town.json's `royal`: ordered at the council table beside the guard
-## (CouncilScreen), paid once, there from that day on, each seen and each
-## good for something. Kept among the settlement's projects.
+## The great works (Tom: "improve things in the village, like a king"),
+## town.json's `royal`: ordered by the boss of Pixelheim at the council table
+## beside the guard (CouncilScreen), paid once, there from that day on, each seen
+## and each good for something. Kept among the settlement's projects. What is
+## royal in their names waits for the crown (`told`).
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## Every road of the Reach cobbled (streets.json's `work`), and quicker to walk.
@@ -25,6 +26,11 @@ static func work(id: String) -> Dictionary:
 	return Catalog.one(Town.royal()["works"], id)
 
 
+## `entry` as it is called by now: by its `village` name until there is a crown.
+static func told(entry: Dictionary) -> Dictionary:
+	return entry if GameState.has_seen(Crowning.CROWNED) else entry.merged(entry.get("village", {}), true)
+
+
 ## A country's flag is on the walls, ordered or not (Country).
 static func stands(id: String, settlement: SettlementState) -> bool:
 	return id in settlement.projects or (id == WALLS and not Realm.country(settlement).is_empty())
@@ -34,6 +40,8 @@ static func stands(id: String, settlement: SettlementState) -> bool:
 static func blocker(entry: Dictionary, state: GameStateScript) -> String:
 	if stands(entry["id"], state.settlement):
 		return Text.t("Already done.")
+	if not Standing.may("works", state.progression, state.settlement):
+		return Text.t("A work that size wants a boss.")
 	return "" if state.pack.gold >= int(entry["cost"]) else Text.t("Not enough gold.")
 
 
@@ -49,4 +57,4 @@ static func order(id: String, state: GameStateScript) -> String:
 	state.last_deed = {"kind": "royal", "of": id}
 	state.pack_changed()
 	state.save_now()
-	return entry["line"]
+	return told(entry)["line"]

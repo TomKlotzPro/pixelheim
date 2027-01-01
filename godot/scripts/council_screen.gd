@@ -1,11 +1,13 @@
 class_name CouncilScreen
 extends LedgerScreen
 ## areas: town rooms +town_house*
-## The council table in the castle's hall, under four ribbons: the banquets its
-## owner can sign for (Banquet), and for whoever wears the crown the guard to sign
-## for (Guard), who each is and the post they take; the great works to order
-## (Royal); and the realm (Realm), its places, the promises still owed to them
-## and, once there is a country, its flag (Country). It opens where something
+## The council table, in the town's hall and then in the castle's, under as many
+## ribbons as the hero's name gives (Standing.may): the banquets a castle's owner
+## can sign for (Banquet); the guard (Guard), who each is and the post they take,
+## for the head of the council; the great works to order (Royal), for the boss of
+## Pixelheim; and for whoever wears the crown the realm (Realm), its places, the
+## promises still owed to them and, once there is a country, its flag (Country).
+## It opens where something
 ## waits. Under each ribbon what the purse can do now comes first and what is
 ## done last, and a ribbon tells it without being turned to: a coin while
 ## something there can be paid for, a tick once all of it is done.
@@ -32,13 +34,20 @@ const HEARS := 14.0 * MapView.TILE
 var _lie: Array = []
 ## Whose things the picture shows: what somebody new puts there comes up slowly.
 var _left_there: Array = []
-## The ribbons this hero has: the banquets' alone before the crown.
-var _ribbons := RIBBONS if GameState.has_seen(Crowning.CROWNED) else RIBBONS.slice(0, 1)
+## The ribbons this hero has, in order; `tab` is the open one's place among RIBBONS.
+var _ribbons := ribbons()
 
 
 ## How many things were signed this time, and whether the last is to be sealed.
 var _signed := 0
 var _presses := false
+
+
+static func ribbons() -> Array:
+	var has: Array = [Crowning.lives_in_castle(GameState.settlement)]
+	for power: String in ["guard", "works", "places"]:
+		has.append(Standing.may(power, GameState.progression, GameState.settlement))
+	return range(RIBBONS.size()).filter(func(at: int) -> bool: return has[at])
 
 
 func _open() -> void:
@@ -102,7 +111,8 @@ func _info() -> String:
 			return Text.t("%s, if you sign now: the whole village at one table, hungry since noon.") % Banquet.when(Banquet.evening(GameState), GameState)
 		GUARD:
 			if Guard.serving(GameState.progression.story_seen).is_empty():
-				return Text.t("Two suits of armour stand by the throne. There's nobody in them.")
+				return Text.t("Two suits of armour stand by the throne. There's nobody in them.") if Crowning.lives_in_castle(state) \
+					else Text.t("The village has never had a guard. It has had a goose.")
 			return Text.t("Each morning the captain tells you what the night's round found: %s for every name signed here, and whatever else was lying about.") % Text.coins(Guard.each(GameState))
 		WORKS:
 			return Text.t("All of it stands. The mayor has run out of ribbon.") if _left(WORKS).is_empty() else Text.t("Paid once, there for good. The mayor has a speech ready for each.")
@@ -116,14 +126,14 @@ func _info() -> String:
 func _refresh() -> void:
 	super()
 	var signs := {}
-	for at in _ribbons.size():
+	for at: int in _ribbons:
 		var left := _left(at)
 		if left.is_empty():
-			signs[at] = "shared/can"
+			signs[_ribbons.find(at)] = "shared/can"
 		elif left.any(func(row: Dictionary) -> bool: return row["enabled"]):
-			signs[at] = "shared/coin_small"
+			signs[_ribbons.find(at)] = "shared/coin_small"
 	if _ribbons.size() > 1:
-		show_ribbons(marks["options"]["tabs"], _ribbons, _switch, signs)
+		show_ribbons(marks["options"]["tabs"], _ribbons.map(func(at: int) -> String: return RIBBONS[at]), func(place: int) -> void: _switch(_ribbons[place]), signs, _ribbons.find(tab))
 	_count()
 
 
@@ -149,7 +159,7 @@ func _count() -> void:
 func _command(event: InputEvent) -> Callable:
 	for by: int in [-1, 1]:
 		if event.is_action_pressed("move_left" if by < 0 else "move_right"):
-			return _switch.bind(wrapi(tab + by, 0, _ribbons.size()))
+			return _switch.bind(_ribbons[wrapi(_ribbons.find(tab) + by, 0, _ribbons.size())])
 	return super(event)
 
 
@@ -175,9 +185,9 @@ func _switch(index: int) -> void:
 func _waits() -> int:
 	for now: bool in [true, false]:
 		for at: int in [REALM, GUARD, WORKS, TABLE]:
-			if at < _ribbons.size() and _left(at).any(func(row: Dictionary) -> bool: return row["enabled"] if now else row.has("cost")):
+			if at in _ribbons and _left(at).any(func(row: Dictionary) -> bool: return row["enabled"] if now else row.has("cost")):
 				return at
-	return TABLE
+	return _ribbons[0]
 
 
 ## What is still to do under the ribbon `at`: the flag can change for ever.
@@ -254,7 +264,7 @@ func _guard() -> Array[Dictionary]:
 		var blocker := Guard.blocker(hire, GameState)
 		out.append({
 			"id": id, "who": sprite, "icon": _head(sprite), "label": hire["name"], "note": Text.t("SERVING") if serves else "", "done": serves,
-			"cost": {"gold": hire["cost"]}, "enabled": blocker == "", "why": blocker, "line": hire["post"], "words": hire["words"],
+			"cost": {"gold": hire["cost"]}, "enabled": blocker == "", "why": blocker, "line": Guard.post(hire, GameState.settlement), "words": hire["words"],
 			"action": _paid.bind(Guard.sign_on.bind(id, GameState)),
 		})
 	return out
@@ -262,7 +272,7 @@ func _guard() -> Array[Dictionary]:
 
 func _works() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for work: Dictionary in Town.royal()["works"]:
+	for work: Dictionary in Town.royal()["works"].map(Royal.told):
 		var id: String = work["id"]
 		var stands := Royal.stands(id, GameState.settlement)
 		var blocker := Royal.blocker(work, GameState)

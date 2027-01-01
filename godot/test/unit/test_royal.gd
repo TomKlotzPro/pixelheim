@@ -10,6 +10,7 @@ var state: GameStateScript
 func before_each() -> void:
 	state = GameStateScript.new()
 	state.new_game("Tom", "warrior")
+	state.mark_seen(Crowning.CROWNED)
 	state.pack.gold = 9500
 
 

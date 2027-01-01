@@ -365,7 +365,7 @@ func _pick(index: int) -> void:
 
 
 func _show() -> void:
-	text.text = npc["lines"][page]
+	text.text = Standing.addressed(npc["lines"][page])
 	if face != null:
 		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []), npc.get("grave", []))
 		_stir(-FACE_PX, Tween.EASE_IN)

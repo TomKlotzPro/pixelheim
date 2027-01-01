@@ -8,6 +8,8 @@ extends RefCounted
 ## (Stage.play_reveals). The story ledger keeps those told (`standing:2`), and
 ## the villagers' `once` lines wait for them there.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
 
 static func all() -> Array:
 	return Town.standings()["list"]
@@ -46,6 +48,19 @@ static func rank(progression: ProgressionState, settlement: SettlementState) -> 
 ## `powers`).
 static func may(power: String, progression: ProgressionState, settlement: SettlementState) -> bool:
 	return rank(progression, settlement) >= int(Catalog.one(powers(), power)["rank"])
+
+
+## What the hero's names lay in a room (interiors.json's `improved`): the
+## great map in the town's hall, while the council has no castle to put it in.
+static func laid(map_id: String, state: GameStateScript) -> Dictionary:
+	return {"council": 1} if map_id == RoomArt.TOWN_HALL and may("guard", state.progression, state.settlement) and not Crowning.lives_in_castle(state.settlement) else {}
+
+
+## `line` as the hero is spoken to: nobody says Majesty to a head without a crown.
+static func addressed(line: String) -> String:
+	if GameState.has_seen(Crowning.CROWNED):
+		return line
+	return line.replace(", Majesty", "").replace("Majesty! ", "").replace(", Majesté", "").replace("Majesté ! ", "")
 
 
 static func powers() -> Array:

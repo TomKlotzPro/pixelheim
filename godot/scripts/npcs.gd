@@ -93,11 +93,14 @@ static func on_map(map_id: String, town_tier: int, settlers: Array, done: Varian
 	return out
 
 
-## `npc` as they are once the crown has hired them away (Guard: Fenwick,
-## Greyhold's water carrier, its captain): their `hired`'s place, cloth and
-## lines; else as they are.
+## `npc` as they are once they have been hired away (Guard: Fenwick, Greyhold's
+## water carrier, its captain): their `hired`'s place, cloth and lines; and until
+## there is a castle, `village`: where the guard stand without one, and what
+## they say there. Else as they are.
 static func hired(npc: Dictionary) -> Dictionary:
-	return npc.merged(npc["hired"]["as"], true) if npc.has("hired") and GameState.has_seen("guard:" + String(npc["hired"]["id"])) else npc
+	if npc.has("hired") and GameState.has_seen("guard:" + String(npc["hired"]["id"])):
+		npc = npc.merged(npc["hired"]["as"], true)
+	return npc.merged(npc["village"], true) if npc.has("village") and not Crowning.lives_in_castle(GameState.settlement) else npc
 
 
 ## Whether a keeper trades from their stall on the square now: their
