@@ -323,7 +323,7 @@ static func of_quest(quest: Dictionary, progression: ProgressionState, settlemen
 		"kill":
 			_at_home(lead, objective["monsterId"])
 		"deliver":
-			for chest: Dictionary in Interactables._data()["chests"]:
+			for chest: Dictionary in Interactables.chests():
 				if chest.get("loot", {}).get("itemId", "") == objective["itemId"]:
 					_at(lead, chest["mapId"], Vector2i(int(chest["x"]), int(chest["y"])))
 					break

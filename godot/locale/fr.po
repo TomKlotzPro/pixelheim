@@ -18358,7 +18358,7 @@ msgstr "{skill} : touchez son bouton pour l'utiliser."
 
 #: assets/data/homes_avenue.json
 msgid "(Whispering.) \"Good evening.\" ...Go on. That's your line."
-msgstr "(Tout bas.) « Bonsoir. » … Allez-y. C'est votre réplique."
+msgstr "(Tout bas.) « Bonsoir. » Allez-y. C'est votre réplique."
 
 #: assets/data/homes_avenue.json
 msgid "Act four: \"The courier dies.\" Somebody has crossed it out, in carpenter's pencil."
