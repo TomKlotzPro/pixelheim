@@ -328,7 +328,8 @@ func _show_view() -> void:
 		return
 	var art := Pets.sheet(one["id"], one["age"], one["coat"])
 	var said := FigureArt.about(art["sheet"])
-	_live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
+	var alive := _live(on, Figures.frames(art), Vector2(said["foot"][0], said["foot"][1]), "idle", minf(ALIVE, floorf(ROOM * Book.PX / float(said["body"][3]))))
+	Pet.script_of(one["id"]).adorn(alive, one["age"], one["coat"])
 	if one["name"] != "" and field == null:
 		on.add_child(Book.line(one["name"], Vector2(AGES_AT.x, 122), 26, UiStyle.INK, true, "center"))
 	_ages(on, one)
@@ -336,7 +337,7 @@ func _show_view() -> void:
 
 ## `frames` playing on the straw, its foot on `ON_STRAW`; still with Reduce
 ## motion.
-func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large := ALIVE) -> void:
+func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large := ALIVE) -> AnimatedSprite2D:
 	var alive := AnimatedSprite2D.new()
 	alive.name = "alive"
 	alive.sprite_frames = frames
@@ -349,6 +350,7 @@ func _live(on: Control, frames: SpriteFrames, foot: Vector2, does: String, large
 	if not GameState.settings.reduce_motion:
 		alive.play()
 	on.add_child(alive)
+	return alive
 
 
 ## Its five ages in a row, closer together where they are wide: what it is and
@@ -378,8 +380,11 @@ static func _body(id: String, age: int, coat_id: String) -> Texture2D:
 	return Ink.part(whole, Rect2(Ink.used(whole)))
 
 
-## Its head, for its row: whole while it is little.
+## Its head, for its row: whole while it is little. From its highest ink at that
+## end of it: a tail may rise higher behind.
 static func head(id: String, age: int, coat_id: String) -> Texture2D:
 	var body := _body(id, age, coat_id)
 	var size := Vector2(minf(24.0, body.get_width()), minf(22.0, body.get_height()))
-	return Ink.part(body, Rect2(Vector2(body.get_width() - size.x, 0), size))
+	var at := Vector2(body.get_width() - size.x, 0)
+	at.y = minf(Ink.pixels(body).get_region(Rect2i(at, Vector2(size.x, body.get_height()))).get_used_rect().position.y, body.get_height() - size.y)
+	return Ink.part(body, Rect2(at, size))

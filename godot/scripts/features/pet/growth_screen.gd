@@ -15,6 +15,8 @@ extends Screen
 const CLOSE := 6.0
 ## The middle of its sun, which the new one stands in the middle of.
 const HEART := Vector2(639, 288)
+## The lowest its feet come, over the ribbon; a tall one rises out of its sun.
+const STANDS := 438.0
 const HUSH := 0.86
 ## How long it takes: the dark and its coming forward, shaking itself, going to
 ## light, each of its bodies turn about, its colours coming back, and from there
@@ -91,7 +93,7 @@ func _open() -> void:
 	for age: int in [from, to]:
 		bodies.append(_body(age))
 	bodies[1].hide()
-	feet.y -= Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0
+	feet.y = minf(feet.y - Ink.crown(bodies[1].sprite_frames, [bodies[1].animation], bodies[1].offset) * CLOSE / 2.0, STANDS)
 	bodies[0].position = feet
 	bodies[1].position = feet
 	words = Control.new()
@@ -139,7 +141,8 @@ func _process(delta: float) -> void:
 
 ## It as it is drawn at `age`, its feet where it stands, a shadow of card under it.
 func _body(age: int) -> AnimatedSprite2D:
-	var art := Pets.sheet(pet.id, age, Pets.kept(GameState.settlement, pet.id)["coat"])
+	var coat: String = Pets.kept(GameState.settlement, pet.id)["coat"]
+	var art := Pets.sheet(pet.id, age, coat)
 	var out := AnimatedSprite2D.new()
 	out.sprite_frames = Figures.frames(art)
 	out.offset.y = Figures.lift(art)
@@ -149,6 +152,7 @@ func _body(age: int) -> AnimatedSprite2D:
 	out.material = paint
 	add_child(out)
 	out.play(Figures.pick(out.sprite_frames, "idle", "right"))
+	Pet.script_of(pet.id).adorn(out, age, coat)
 	return out
 
 
@@ -234,7 +238,10 @@ func _give() -> void:
 		_tween.tween_interval(RankupScreen.SUN_S)
 		_tween.tween_callback(func() -> void: sun.texture = _art.picture("rankup/sun_%d" % size))
 	_tween.parallel().tween_method(_white, 1.0, 0.0, COLOURS_S).set_ease(Tween.EASE_IN)
-	_tween.tween_callback(func() -> void: bodies[1].play(Figures.pick(bodies[1].sprite_frames, "joy", "right")))
+	# Its joy ends with its back to them: round again.
+	_tween.tween_callback(func() -> void:
+		bodies[1].play(Figures.pick(bodies[1].sprite_frames, "joy", "right"))
+		bodies[1].animation_finished.connect(bodies[1].play.bind(Figures.pick(bodies[1].sprite_frames, "idle", "right")), CONNECT_ONE_SHOT))
 	_tween.tween_interval(NAMED_AFTER)
 	_tween.tween_callback(_named)
 

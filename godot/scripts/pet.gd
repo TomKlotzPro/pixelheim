@@ -148,9 +148,20 @@ static func keep(on: World, placed := false) -> void:
 
 ## One of `kind`, by its own script.
 static func of(kind: String) -> Pet:
-	var one: Pet = load("res://scripts/features/pet/kinds/%s.gd" % kind).new()
+	var one: Pet = script_of(kind).new()
 	one.id = kind
 	return one
+
+
+static func script_of(kind: String) -> GDScript:
+	return load("res://scripts/features/pet/kinds/%s.gd" % kind)
+
+
+## What lives about `_drawn`, it as it is at `_at_age` in `_at_coat`, beyond its
+## own strips (a cat's nine lights), from the ground it stands on: nothing here.
+## Wherever one is seen alive, on the screens too.
+static func adorn(_drawn: AnimatedSprite2D, _at_age: int, _at_coat: String) -> Node2D:
+	return null
 
 
 func _ready() -> void:
@@ -168,6 +179,9 @@ func wear(at_age: int) -> void:
 	called = mine["name"]
 	fights = Pets.fights(id, age)
 	_draw_as(Pets.sheet(id, age, mine["coat"]))
+	var about: Node2D = script_of(id).adorn(sprite, age, mine["coat"])
+	if about != null:
+		about.position.y = -sprite.position.y
 	_face = _portrait(sprite.sprite_frames.get_frame_texture("walk_right", 0) as AtlasTexture)
 
 
