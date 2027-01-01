@@ -1,8 +1,8 @@
 {
   "about": "What each place makes well and what it badly lacks (Wants): bought where it is made, carried where it is missed, and paid `times` what it cost for the first `few` of the day (by the village's age), the usual price after that. `fits`: how many of each of the trade's goods the hero can carry, by age; `crate`: how many more once its `when` holds (a boat). A place's `counter` is the shop that pays; `makes` what it sells of its own, each with its `when`; `lacks` two lists, what somebody else makes and what anybody can find, of which the first whose `when` holds is today's. `who` says it in passing, `news` is what the carters tell Odo when it changes, `first` the keeper's word for the first one ever brought, `enough` for the last one wanted today. The slate by the counter (`slate`: its cell, and its foot `x` pixels into it) shows both; `stand` is a counter that is a thing, E on it. The last place is no place: Tove's stall on the village's market days (MarketDay), who from the Town on buys one thing a season by the crate (`takes`: how many instead of `few`).",
   "times": 2.75,
-  "few": [2, 3, 5, 8],
-  "fits": [2, 3, 5, 8],
+  "few": [2, 4, 5, 8],
+  "fits": [2, 4, 5, 8],
   "crate": {"fits": 6, "when": [{"kind": "seen", "sceneId": "tale:boat"}]},
   "places": [
     {

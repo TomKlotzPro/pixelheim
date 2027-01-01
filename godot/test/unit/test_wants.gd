@@ -264,7 +264,7 @@ func _loops(open: Array, size: int) -> Array:
 func test_a_round_is_worth_the_walk_and_better_than_back_and_forth() -> void:
 	var open := ["pixelheim", "saltmere", "mirefen", "blackiron", "greyhold", "frostgate"]
 	var told := []
-	for of: Array in [[1, 3, 20, 40], [1, 4, 25, 45], [2, 5, 55, 95], [3, 6, 120, 190], [4, 6, 190, 310]]:
+	for of: Array in [[1, 3, 20, 40], [1, 4, 25, 45], [2, 5, 60, 95], [3, 6, 120, 190], [4, 6, 190, 310]]:
 		var state := _state(of[0], ["settler_mira"] if of[0] > 1 else [])
 		# The roads as they open: the river bridge, then the avalanche.
 		if of[1] > 3:
