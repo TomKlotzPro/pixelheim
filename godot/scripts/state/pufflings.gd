@@ -67,7 +67,7 @@ static func lead(beat: Dictionary, state: GameStateScript) -> Dictionary:
 	var many := boxed(state).size()
 	if many == 0:
 		return beat
-	return beat.merged({"text": Text.t("Wait for the sun on the flat stone, by the cliff") if many == BOX else Text.t("Pufflings in the box: %d of 10") % many}, true)
+	return beat.merged({"text": Text.t("Wait for the sun on the flat stone, by the cliff") if many == BOX else Text.t("Gather the lost pufflings: %d of 10") % many}, true)
 
 
 static func catch(i: int, state: GameStateScript) -> int:
