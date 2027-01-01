@@ -356,7 +356,8 @@ func _places() -> Array:
 		for n in range(-ACROSS, ACROSS):
 			var x := (n + 0.5) * APART
 			var at := AXIS + Vector2(x, row)
-			if row == 0 and absf(x) < 2.0 * APART or not open.is_open(at):
+			# Nor to the right, where the stalls' roofs would hide them.
+			if row == 0 and absf(x) < 2.0 * APART or row > 0 and x > 2.0 * APART or not open.is_open(at):
 				continue
 			if [at + Vector2(signf(x) * STEP, 0), at - Vector2(0, STEP)].all(func(to: Vector2) -> bool: return world.map.is_walkable(Packs.cell_of(to))):
 				out.append([at, 1 if x < 0.0 else -1])
