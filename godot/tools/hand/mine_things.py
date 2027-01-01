@@ -226,10 +226,17 @@ def find(name):
     return l.image()
 
 
-def chalked(im):
-    """The same, still to be found: its outline, by a hand that hopes."""
-    d = im.load(); m = {(x, y) for x in range(im.width) for y in range(im.height) if d[x, y][3]}; l = Layer(im.width, im.height)
-    for q in edge(m, 1, 0) | edge(m, -1, 0) | edge(m, 0, 1) | edge(m, 0, -1): l.put({q}, CHALKED if noise(q[0] / 4, q[1] / 4, 8) < .34 else CHALK)
+def small(im, drawn=False):
+    """The same half as big, for its page of the notebook: of each four pixels the one most of them are, the lightest if none is (the
+    darkest for what is `drawn` in lines), and its own line round it again, in the middle of its 28."""
+    d = im.load(); on = {(x, y) for x in range(im.width) for y in range(im.height) if d[x, y][3]}
+    on -= edge(on, 1, 0) | edge(on, -1, 0) | edge(on, 0, 1) | edge(on, 0, -1); ox, oy = min(x for x, _ in on), min(y for _, y in on); wide, tall = (max(x for x, _ in on) - ox) // 2, (max(y for _, y in on) - oy) // 2; here = {}
+    for x in range(26):
+        for y in range(26):
+            four = [d[q][:3] for q in ((ox + 2 * x + i, oy + 2 * y + j) for i in (0, 1) for j in (0, 1)) if q in on]
+            if len(four) > 1: here[x + (27 - wide) // 2, y + (27 - tall) // 2] = '%02x%02x%02x' % max(four, key=lambda c: (-sum(c) if drawn else four.count(c), sum(c)))
+    l = Layer(28, 28); l.ink(set(here), IRON[2], LINE)
+    for q, c in here.items(): l.put({q}, c)
     return l.image()
 
 
@@ -258,8 +265,8 @@ def close():
     him = [garrick(*q) for q in LOOKS]; ring, bruise = marks()
     out = {'garrick': ([dusk(i, .3) for i in him], (0, 0)), 'garrick_lit': ([by_lamp(i) for i in him], (0, 0)), 'hammer': (hammer(), (30, 30)), 'sledge': (sledge(), (56, 128)), 'chalk': ([ring], (10, 9)), 'bruise': ([bruise], (4, 2)), 'brim': ([brim()], (0, 0))}
     for i in (1, 2, 3): out['wedge_%d' % i] = ([wedge(i, n) for n in range(i + 1)] + [wedge(i, 0, True)], (12, 30)); out['tool_%d' % i] = ([tool(i)], (16, 16))
-    for n in ROCKS: im = ore(n); out['ore_' + n] = ([dusk(im, .55), im], (20, 15))
-    for n in FINDS: im = find(n); out['find_' + n] = ([im], (28, 24)); out['find_%s_want' % n] = ([chalked(im)], (28, 24))
+    for n in ROCKS: im = ore(n); out['ore_' + n] = ([dusk(im, .55), im], (20, 15)); out['small_' + n] = ([small(im)], (14, 14))
+    for n in FINDS: im = find(n); out['find_' + n] = ([im], (28, 24)); out['small_' + n] = ([small(im, n in ('fern', 'shell'))], (14, 14))
     return out
 
 

@@ -33,10 +33,14 @@ static func _here(map: MapData) -> Array:
 	return Mining.faces().filter(func(row: Dictionary) -> bool: return row["mapId"] == map.id)
 
 
+## What each takes: as wide as it looks, and a row behind, where somebody would be lost to sight.
+## A lesson's own stands in its gallery's wall.
 static func cells(row: Dictionary, index: int) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for x in WIDE:
-		out.append(Vector2i(row["at"][index][0] + x, row["at"][index][1]))
+	var more := 0 if row.has("tale") else 1
+	for x in range(-more, WIDE + more):
+		for up in 1 + more:
+			out.append(Vector2i(row["at"][index][0] + x, row["at"][index][1] - up))
 	return out
 
 

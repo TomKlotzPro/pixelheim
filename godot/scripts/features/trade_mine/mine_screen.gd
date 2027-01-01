@@ -89,6 +89,8 @@ var _aim := -1
 var _laid := 0
 var _speaks_of := -1
 var _bot_waits := 0.9
+## Whether the light has stopped short once already, and somebody has said why.
+var _choked := false
 
 
 func _open() -> void:
@@ -307,7 +309,8 @@ func _runs(delta: float) -> void:
 	ran_since += delta
 	if doing == LISTENING and rock.found() and false not in rung and ran_since > 0.5:
 		_all_found()
-	elif doing == LISTENING and not rock.found() and ran_since > 0.3 and ran_since - delta <= 0.3 and rock.taps == 1:
+	elif doing == LISTENING and not _choked and ran_since > 0.3 and false in rung and true in rung:
+		_choked = true
 		says("ore", 3.0)
 
 

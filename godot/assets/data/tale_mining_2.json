@@ -4,7 +4,7 @@
   "title": "The Cart under the Fall",
   "who": "mines_garrick",
   "trade": {"id": "mining", "step": 2},
-  "when": [{"kind": "road", "gateId": "bridge"}, {"kind": "seen", "sceneId": "tale:mining_1"}],
+  "when": [{"kind": "road", "gateId": "bridge"}],
   "order": 1,
   "beats": [
     {

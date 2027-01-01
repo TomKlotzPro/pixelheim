@@ -4,7 +4,7 @@
   "title": "Lower, and to the Left",
   "who": "mines_garrick",
   "trade": {"id": "mining", "step": 3},
-  "when": [{"kind": "road", "gateId": "bridge"}, {"kind": "seen", "sceneId": "tale:mining_2"}],
+  "when": [{"kind": "road", "gateId": "bridge"}],
   "order": 2,
   "beats": [
     {
