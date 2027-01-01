@@ -19990,7 +19990,7 @@ msgstr "(On s'est assis dessus. C'est non.)"
 
 #: assets/data/hands.json
 msgid "(She smells it. BOTH eyes open. They're blue. Nobody knew.) ...Oh. That's how."
-msgstr "(Elle le respire. Les DEUX yeux s'ouvrent. Ils sont bleus. Personne ne le savait.) … Oh. C'est donc ça."
+msgstr "(Elle le respire. Les DEUX yeux s'ouvrent. Ils sont bleus. Personne ne le savait.) …Oh. C'est donc ça."
 
 #: assets/data/hands.json
 msgid "(She taps one. It taps back.) Dunk it, they'll say. They always dunk it. (She never woke.)"
@@ -21010,7 +21010,7 @@ msgstr "Tu es dans mon autre fauteuil. Reste, il est chaud maintenant."
 
 #: assets/data/hands.json
 msgid "You've dropped one. ...Another."
-msgstr "Vous en avez fait tomber une. … Encore une."
+msgstr "Vous en avez fait tomber une. …Encore une."
 
 #: assets/data/hands.json
 msgid "You've got arms. I've got iron. Iron won't wait, arms can."
