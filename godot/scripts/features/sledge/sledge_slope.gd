@@ -460,7 +460,7 @@ func _arrives() -> void:
 		var time := SledgeWay.watch(run.seconds)
 		var words := time
 		if run.with == "race":
-			words = (Text.t("%s. You were first!") if run.won else Text.t("%s. Rimefang was first!")) % time
+			words = (Text.t("%s, and you were first!") if run.won else Text.t("%s, and Rimefang was first!")) % time
 		var plate := PanelContainer.new()
 		plate.add_theme_stylebox_override("panel", UiStyle.plate(18))
 		plate.add_child(UiStyle.strong(words, 24, UiStyle.INK))
@@ -526,6 +526,8 @@ func _caught() -> void:
 	_tell(plate, 340.0, LINE_S)
 	await get_tree().create_timer(LINE_S, false).timeout
 	run.again()
+	for i: int in _shown:
+		_dress(i)
 	_was = run.at
 	_beast_was = run.beast
 	_camera = Vector2.INF

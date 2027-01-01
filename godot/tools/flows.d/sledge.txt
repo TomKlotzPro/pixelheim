@@ -32,4 +32,7 @@ sledge-empty | --map icecave_glass --hunted rimefang --at 26,14 --wait 0.4 | map
 # Again, for the pleasure: E at the top of the pass, and with whom; then
 # Gunnar's watch.
 sledge-again | --map frostgate --hunted rimefang --at 38,10 --keys w,e,1 --wait 5 | map=glass_slope sledge=\d+/\d+ gate 0 .* race .* | travel story
+# To the foot of it beside Rimefang: the time and who was first, on the slope
+# and again from Gunnar.
+sledge-first | --map glass_slope --hunted rimefang --sledge finish --sledge-with race --wait 9 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang
 sledge-watch | --map frostgate --hunted rimefang --sledge home --sledge-with race --wait 1 --lang en | map=frostgate open=dialogue_box said=.*by my watch.* | travel story lang

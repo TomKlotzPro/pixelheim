@@ -40,7 +40,7 @@ func lead(world: World) -> Dictionary:
 
 
 ## `--sledge`: on the slope, the run driven by one who knows it, at once, as
-## far as that row (`end`: to the lake), `--sledge-with race` or `alone`, or
+## far as that row (`end`: to the lake; `finish`: let go just before it), `--sledge-with race` or `alone`, or
 ## `held`, braked all the way with Rimefang behind; in
 ## the glass hall the lantern taken (`taken`) and the way out too (`off`); by
 ## the lake the sledge come down (`home`), the fire lit (`lit`), or a best
@@ -70,10 +70,11 @@ func step_sledge(h: Harness) -> void:
 	slope.driven = true
 	if slope.run == null:
 		slope.set_off(h.world, {"": "chase", "held": "chase", "alone": ""}.get(company, company))
-	var until := INF if asked == "end" else float(asked) * SledgeRun.CELL
+	var until := INF if asked == "end" else slope.run.ends - 200.0 if asked == "finish" else float(asked) * SledgeRun.CELL
 	var ways := SledgeRun.ways_down(slope.view.data)
 	while not slope.run.done and slope.run.at.y < until and slope.run.seconds < 240.0:
 		slope.tick(1.0 / 60.0, slope.run.steered(ways), -1.0 if company == "held" else 0.0)
+	slope.driven = asked != "finish"
 	h.report.note("sledge", slope.describe())
 	await h.get_tree().process_frame
 

@@ -276,7 +276,8 @@ func knock(how: String, where: Vector2) -> void:
 	met.emit("knock", where, how)
 
 
-## Up again at the last gate passed (or the top), the snow as it was.
+## Up again at the last gate passed (or the top), the snow and its crystals as
+## they were.
 func again() -> void:
 	at = MapView.center(data.spawn) if gate < 0 else MapView.center(Vector2i(_gate_x(gates[gate]), gates[gate] + 1))
 	speed = 60.0
@@ -284,6 +285,7 @@ func again() -> void:
 	air = 0.0
 	_grace = 2.0
 	strips.clear()
+	gone.clear()
 	mark = Vector2.INF
 	broken = INF
 	does = "run"
