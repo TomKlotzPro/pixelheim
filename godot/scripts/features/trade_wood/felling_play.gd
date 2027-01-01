@@ -316,9 +316,9 @@ func _lay_shade() -> void:
 	var piece := "%s_12" % way
 	_shade.modulate.a = 0.0
 	_shade.texture = WorldArt.texture(_family, piece)
-	var line: float = _at.y + {"n": -1.0, "e": -1.0, "w": -1.0, "s": int(_kind["long"]) * float(TILE)}[way]
-	_shade.position = Vector2(_at.x, line)
-	_shade.offset = -WorldArt.foot(_family, piece) + Vector2(0, _at.y - line)
+	# On the ground: under whoever stands in it, the trunk itself too.
+	_shade.position = _at + Vector2.UP
+	_shade.offset = -WorldArt.foot(_family, piece) + Vector2.DOWN
 
 
 ## The mouth on the side it must go, one good stroke from that side.
