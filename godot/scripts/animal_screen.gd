@@ -348,9 +348,10 @@ func _ages(now: int) -> void:
 	var x: float = at["middle"] * Book.PX - (wide + gap * (Pets.AGES - 1)) * px / 2.0
 	for age in Pets.AGES:
 		var picture := pictures[age]
-		var drawn := Book.drawn(picture if age <= now else SkillsScreen.pencilled(picture, "far"), Vector2.ZERO, px)
+		var drawn := Book.drawn(picture if age <= now else SkillsScreen.pencilled(picture, "far"), Vector2.ZERO)
 		drawn.name = "age_%d" % age
-		drawn.position = Vector2(roundf(x), foot * Book.PX - picture.get_height() * px)
+		drawn.size = picture.get_size() * px  # Book.drawn has whole sizes only.
+		drawn.position = Vector2(roundf(x), foot * Book.PX - drawn.size.y)
 		if age < now:
 			drawn.modulate.a = 0.55
 		page.add_child(drawn)
