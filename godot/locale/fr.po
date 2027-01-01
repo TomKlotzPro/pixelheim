@@ -19621,10 +19621,6 @@ msgid "Five bowls, six spoons. Nobody's asked who the sixth is for. She's notice
 msgstr "Cinq bols, six cuillères. Personne ne demande pour qui est la sixième. Elle l'a remarqué, et elle ressert."
 
 #: assets/data/homes_quarter.json
-msgid "Flour from end to end, and one cat straight across it. It didn't hurry."
-msgstr "De la farine d'un bout à l'autre, et un chat tout droit au travers. Il ne s'est pas pressé."
-
-#: assets/data/homes_quarter.json
 msgid "Four hundred by five o'clock. (She kneads. She snores, in time.)"
 msgstr "Quatre cents avant cinq heures. (Elle pétrit. Elle ronfle, en mesure.)"
 
@@ -21901,6 +21897,10 @@ msgid "Odd"
 msgstr "Impair"
 
 #: assets/data/npcs.json
+msgid "Odette the Baker"
+msgstr "Odette la boulangère"
+
+#: assets/data/npcs.json
 msgid "Odile the Goose-girl"
 msgstr "Odile la gardeuse d'oies"
 
@@ -22555,6 +22555,10 @@ msgstr "Au chef, le fauteuil près du feu. Le chat est dessus. Vous pouvez toujo
 #: assets/data/npcs.json
 msgid "The boss, in person! For you, half price on the smile."
 msgstr "Le chef en personne ! Pour vous, le sourire est à moitié prix."
+
+#: assets/data/npcs.json
+msgid "The bread's hers. The mornings are mine. We share the oven, and a drawer of little notes."
+msgstr ""
 
 #: assets/data/npcs.json
 msgid "The buckets used to freeze to my hands. Terrible days. I miss them."
@@ -31484,6 +31488,442 @@ msgstr "et une infinité de meules de fromage dans leur propre rôle"
 msgid "{hero} came to Pixelheim with a letter that said no help was coming, and stayed."
 msgstr "{hero} a apporté à Pixelheim une lettre qui disait que personne ne viendrait, et a choisi de rester."
 
+#: assets/data/tale_bakery.json
+msgid "A dark idea."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A fine dark loaf. I've used it to hold a door. It's a good door now."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A goose! It's a comedy now. It was always a comedy. Nobody told me."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A goose, for the hall. People say it has my eyes. It has no eyes."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A long one. I eat up the ladder."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A long one. Straight. I'll check."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A night off... (She's asleep.) Four hundred loaves, take away one baker, carry the... who bakes?"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A plait, like I do Nell's hair. But still."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "A plait. It dies in the third act."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "After that, neither of them stops."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Another night"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Any evening from eight. The orders are on the board. Nothing can be spoiled: burnt bread is bread with a past."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Ask Perrine for the night off"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Ask her plainly. She says no to everything when she's awake."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "At eight they fall asleep against each other, sitting up. Odette's hand points at the shop, then at you."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Bake for the village at the bakery's long table"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Both at once: \"You put too much salt in the...\" \"YOU put too much salt in the...\""
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Bread with a past."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Burnt underneath. My mother's were burnt underneath. (He takes another.)"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Choose a shape, and in it goes."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Dark as a boat, and it steers better. I've named it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Four hundred by five... not me. (She smiles. She's asleep.) Not me."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Go out to the table in front of the bakery"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Golden."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Good crust. Good swing. Bram has eaten the evidence."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Gudrun"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Have you ever baked? (She looks at your hands.) No, don't tell me. Go and ask her if she minds."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Hot bread at the top of a ladder. I lit the same lamp twice."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I drew a whole dragon on the wall with it. It writes BOTH ends."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I said NOT the goose. Pip is so happy. I'll never forgive either of you."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I'd like one breakfast with her. But somebody would have to bake for the whole village tonight."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I'll bake tonight"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I've entered it under fuel. It balances."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I've entered it under snow."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I've hung one on the door. Nobody knocks with their hand now."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I've looked at it all morning. Then I ate it. Then I looked at the plate."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "I've put them by the fire to finish. I've told people it's a custom."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "In my day the goose was beside the bread. I'm not complaining."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It bends. I've propped it. It'll be bread by Thursday."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It caught. I've seen worse wicks."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It did nothing. It was only delicious. I've written 'inconclusive'."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It died beautifully. The front row wept. The front row was hungry."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It drank the bath. It's the bath now. I read beside it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It drooped. Somebody thought I'd put up a flag."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It fell in the third act. It went through the stage. I'm keeping that in."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It floated past me twice. I ate the second lap."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It floats the right way up, by itself. Of course it does. It's a goose."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It has a neck. I measured it. It's a straight neck. Accepted."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It isn't a goose. I've called it Goose. We'll see who gives in first."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It rose again in the cupboard. I don't go in there any more."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It sank. It was very calm about it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's PERFECT. It looks like the mayor. I can't eat him. I ate a foot."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's a lovely plait. It came undone in the soup."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's dough. It has plans."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's heavy. I've ordered twenty. There's a wall I've been meaning to do."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's kept eleven years. It's only bread that won't."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's round and it's gold and it's NOT the goose. Pip's sulking. Best bread ever."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's the moon. You made me the moon. I'm not sharing the moon."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "It's very pale. I asked it if it was well."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Like they used to be: one sat on another."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Long ones. I read in the bath. They float."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "My goose has been to war. She won't talk about it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "My goose is a ghost goose. That's better. Don't tell Nell it's better."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Neither of us will say it's burnt. So it isn't. Thank you."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Nell wants her hair like the bread now. I can't do it like the bread."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Odette and Perrine"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Odette and Perrine have had breakfast. It took eleven years, and somebody else's bread."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Odette: \"Well.\" Perrine: \"Well.\" (Somebody passes somebody the butter.)"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "One Night Off"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "One loaf, received in good order. I've filed the crust."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "One round. I'll need a receipt."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "One, plaited, for looking at."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "One. For two."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Osmund"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Pale, and a little shy."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "People ask when the courier bakes again. I say: when the sisters run out of talk. So, never."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Prudence"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Pure charcoal! Do you know what I pay for charcoal?"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Round. NOT the goose."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "She snores in time. Eleven years of notes, and she never mentioned it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "She was right about the salt. (She's asleep.) Don't tell her."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "She's asleep in front of the bakery, a few steps from her sister. She answers in her sleep."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Six o'clock. Eleven years of little notes, and now there's nothing to write on."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "So pale! It was dead before the curtain. I've rewritten the first act."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Soft. I've no teeth to speak of, so I won't speak of them. Thank you."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Something long. It's for hitting Bram's hand with."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Straight. I put the level on it. Then I put butter on it."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "That's how they used to be. (He chews.) No. They were never that good."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "That's my sister, asleep on her feet. I have the mornings, she has the nights. We've met twice."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "That's not bread, that's oak. Where did you find it?"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "The dough breathes. Push when it's full."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "The goose. In bread. For reasons."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "The inn"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "The mayor"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "There's a goose in the bakery's window. They varnished it. That's so I can't."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Tilly"
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Tonight, from eight, at the long table. If something's burning, it's the one you weren't looking at."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Too soft. It bent round Bram's hand. He thought I was being kind."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Twelve loaves, gone by nine. Somebody licked the board."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Twelve round ones. No faces."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Twelve, no faces, I said. Twelve geese are looking at me."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Two chairs, one sister... (She smiles, and doesn't wake.) All there."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Two chairs, two sisters, one loaf. They may need a witness."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Two, stacked. Don't ask which is the lid."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Wait for gold. Then out, quick."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "We said everything at last. Then we said it again, slower, with butter."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "Well done. Very."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "You've tempered it. Bread! I've asked for the recipe of the fire."
+msgstr ""
+
+#: assets/data/tale_bakery.json
+msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
+msgstr ""
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr "%s ne voyage pas. Retour sur la charrette, donc. C'est une charrette très digne."
@@ -33075,10 +33515,6 @@ msgstr "Pair et Impair"
 #: assets/data/town.json
 msgid "Odd and Even are at your door. Nobody can tell which is which. They've stopped trying."
 msgstr "Pair et Impair sont à votre porte. Personne ne sait lequel est lequel. Eux-mêmes ont renoncé."
-
-#: assets/data/town.json
-msgid "Odette the Baker"
-msgstr "Odette la boulangère"
 
 #: assets/data/town.json
 msgid "Odo pays a tenth more for what you sell him"
@@ -36243,6 +36679,86 @@ msgstr "De l'argent ! C'était ma cuillère. J'en ai une autre."
 #: scripts/features/sledge/sledge_way.gd
 msgid "That's a medal. It's tin. It was a tin."
 msgstr "Ça, c'est une médaille. En fer-blanc. C'était une boîte."
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "(It's raining on the butter. Neither of them has noticed.)"
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "(They don't see you. They're on the subject of salt.)"
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "(They're asleep. The loaf is going down by itself, a little at a time.)"
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Bake tonight"
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Flour from end to end, and one cat straight across it. It didn't hurry."
+msgstr "De la farine d'un bout à l'autre, et un chat tout droit au travers. Il ne s'est pas pressé."
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Not tonight"
+msgstr "Pas ce soir"
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Paid by the loaf: %d gold, and a warm roll for the road."
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "The bakery's board"
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "The best night yet."
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "The ovens are free from eight. Till then there's only flour, and a stool."
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Tonight's orders are up. The best night so far: %d out of %d."
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Two chairs, pulled close. One morning in seven, somebody's in both."
+msgstr ""
+
+#: scripts/features/tale_bakery/feature.gd
+msgid "Wait for eight, and bake"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "Batch %d of 3"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "Five o'clock, nine orders, %d out of %d."
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "go on"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "push"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "{key:move_left} {key:move_right}  oven    {key:interact}  out with it    {key:move_down}  the table"
+msgstr ""
+
+#: scripts/features/tale_bakery/oven_screen.gd
+msgid "{key:move_left} {key:move_right}  shape    {key:interact}  into the oven    {key:move_up}  the ovens"
+msgstr ""
 
 #: scripts/features/tale_geraniums/push_scene.gd
 msgid "later"
@@ -40371,10 +40887,6 @@ msgstr "Une nuit ici coûte %d pièces d'or."
 #: scripts/world_things.gd
 msgid "A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it."
 msgstr "Un établi pour cette étagère : %d or. Il compte comme un niveau de métier en plus quand vous fabriquez chez vous. Appuyez à nouveau sur {key:interact} pour l'acheter."
-
-#: scripts/world_things.gd
-msgid "Not tonight"
-msgstr "Pas ce soir"
 
 #: scripts/world_things.gd
 msgid "Only cinders where the house stood. The board on the square can change that."
