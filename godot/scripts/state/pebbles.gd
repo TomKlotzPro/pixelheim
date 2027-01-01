@@ -30,9 +30,10 @@ static func deed(id: String) -> Dictionary:
 
 
 ## The deed `id` done: kept once, with its day, and its pebble on its way to the jar
-## (GameState's `pebble_laid`). False for one that weighs nothing, or done before.
+## (GameState's `pebble_laid`). False for one that weighs nothing, or done before; one
+## done again after it was put right is black again.
 static func did(id: String, state: GameStateScript) -> bool:
-	if deed(id).is_empty() or state.progression.pebbles.has(id):
+	if deed(id).is_empty() or (state.progression.pebbles.has(id) and colour(id, state) != GREY):
 		return false
 	state.progression.pebbles[id] = {"day": Gathering.day_of(state.world.steps)}
 	state.mark_dirty()

@@ -76,6 +76,19 @@ func test_a_hard_one_is_put_right_and_stays_grey() -> void:
 	assert_eq(Pebbles.to_right("saltmere_ola", state), "")
 
 
+## Rook buys the same parcel a second time once the first has been paid back: put right
+## isn't paid for ahead.
+func test_done_again_after_it_was_put_right_it_is_black_again() -> void:
+	state.pack.gold = 1000
+	Pebbles.did("parcel:bet", state)
+	assert_false(Pebbles.did("parcel:bet", state), "the one pebble says it")
+	_tomorrow(state)
+	assert_true(Pebbles.right("parcel:bet", state))
+	assert_true(Pebbles.did("parcel:bet", state))
+	assert_eq(Pebbles.all(state).map(func(pebble: Dictionary) -> String: return pebble["colour"]), [Pebbles.BLACK])
+	assert_eq(Pebbles.to_right("alchemist_vex", state), "", "not the day it was done")
+
+
 func test_put_off_it_waits_for_tomorrow() -> void:
 	Pebbles.did("rook_captain:split", state)
 	_tomorrow(state)
