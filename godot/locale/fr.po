@@ -34902,7 +34902,7 @@ msgstr "Vous. (Son menton tombe sur sa poitrine et y reste. Dans votre dos, Odet
 
 #: assets/data/tale_boat.json
 msgid "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her."
-msgstr "« Divers : néant. » Je n'arrête pas de la regarder. … Une si belle ligne. Il me manque."
+msgstr "« Divers : néant. » Je n'arrête pas de la regarder. …Une si belle ligne. Il me manque."
 
 #: assets/data/tale_boat.json
 msgid "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers."
@@ -34926,7 +34926,7 @@ msgstr "%d coups de perche. Vous l'avez fait en %d. Il regardait la vue. Moi aus
 
 #: assets/data/tale_boat.json
 msgid "(He has been looking at it since four.) ...It's a lot of river."
-msgstr "(Il la regarde depuis quatre heures.) … Ça fait beaucoup de rivière."
+msgstr "(Il la regarde depuis quatre heures.) …Ça fait beaucoup de rivière."
 
 #: assets/data/tale_boat.json
 msgid "(He nods. So does the fish.)"
@@ -34946,7 +34946,7 @@ msgstr "(Elle le note, à la place.)"
 
 #: assets/data/tale_boat.json
 msgid "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold."
-msgstr "(Il est revenu. J'ai levé les yeux, il était revenu.) … Avec vous dedans. Ça, c'est nouveau. Ça compte comme vendu."
+msgstr "(Il est revenu. J'ai levé les yeux, il était revenu.) …Avec vous dedans. Ça, c'est nouveau. Ça compte comme vendu."
 
 #: assets/data/tale_boat.json
 msgid "(You were never here.)"
@@ -34954,7 +34954,7 @@ msgstr "(Je ne vous ai jamais vu ici.)"
 
 #: assets/data/tale_boat.json
 msgid "A SAIL? For her? ...Sorry. (Quietly.) A sail. I've a good one. It has a hole. Something went through it. We don't say who."
-msgstr "Une VOILE ? Pour lui ? … Pardon. (Tout bas.) Une voile. J'en ai une bonne. Elle a un trou. Quelque chose est passé au travers. On ne dit pas qui."
+msgstr "Une VOILE ? Pour lui ? …Pardon. (Tout bas.) Une voile. J'en ai une bonne. Elle a un trou. Quelque chose est passé au travers. On ne dit pas qui."
 
 #: assets/data/tale_boat.json
 msgid "A ferryman. On the sea. I've left him a line in the ledger. A short one, in pencil."
@@ -34982,7 +34982,7 @@ msgstr "Demandez une leçon au vieux Pike, dans le marais"
 
 #: assets/data/tale_boat.json
 msgid "Back already? I'd only just stopped holding on. ...Again, then. When you like."
-msgstr "Déjà ? Je venais juste d'arrêter de me tenir. … On recommence, alors. Quand vous voulez."
+msgstr "Déjà ? Je venais juste d'arrêter de me tenir. …On recommence, alors. Quand vous voulez."
 
 #: assets/data/tale_boat.json
 msgid "Blue, off a Sunday shirt"
@@ -35022,7 +35022,7 @@ msgstr "Au bout du ponton. C'est celui qui a l'air content de vous voir. Asseyez
 
 #: assets/data/tale_boat.json
 msgid "Everybody said good morning! Every one. What a lovely town. ...Why is everyone sitting down?"
-msgstr "Tout le monde a dit bonjour ! Tout le monde. Quelle ville charmante. … Pourquoi sont-ils tous assis ?"
+msgstr "Tout le monde a dit bonjour ! Tout le monde. Quelle ville charmante. …Pourquoi sont-ils tous assis ?"
 
 #: assets/data/tale_boat.json
 msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
@@ -35070,7 +35070,7 @@ msgstr "Hob n'est pas là. Je le porte. J'ai déplacé plus gros, et personne ne
 
 #: assets/data/tale_boat.json
 msgid "Hob's bringing the mast down? Through the TOWN? ...I'll get my good hat in."
-msgstr "Hob descend le mât ? En pleine VILLE ? … Je rentre mon beau chapeau."
+msgstr "Hob descend le mât ? En pleine VILLE ? …Je rentre mon beau chapeau."
 
 #: assets/data/tale_boat.json
 msgid "Hold this end. I sew, you choose. What do we patch her with?"
@@ -35110,7 +35110,7 @@ msgstr "Elle a vu un seul dimanche. Il a plu. Voilà. Ça tiendra plus longtemps
 
 #: assets/data/tale_boat.json
 msgid "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
-msgstr "Laissez-le où vous voulez. Il sera revenu à ce ponton pour le petit déjeuner. Il l'a toujours fait. … Il me manque déjà."
+msgstr "Laissez-le où vous voulez. Il sera revenu à ce ponton pour le petit déjeuner. Il l'a toujours fait. …Il me manque déjà."
 
 #: assets/data/tale_boat.json
 msgid "Let her run: hold %s as you sail"
@@ -35270,7 +35270,7 @@ msgstr "Emmenez le vieux Pike pour la première sortie"
 
 #: assets/data/tale_boat.json
 msgid "Teach you to SAIL? I pole. There's a bank, and then there's the other bank. ...How far is the other bank, on yours?"
-msgstr "Vous apprendre la VOILE ? Moi, je pousse. Il y a une rive, puis l'autre rive. … Elle est loin, l'autre rive, chez vous ?"
+msgstr "Vous apprendre la VOILE ? Moi, je pousse. Il y a une rive, puis l'autre rive. …Elle est loin, l'autre rive, chez vous ?"
 
 #: assets/data/tale_boat.json
 msgid "Tell Brin she's sold"
@@ -35326,7 +35326,7 @@ msgstr "Et hop, debout. Avec la voile d'Ola. Il vous faut quelqu'un qui connaît
 
 #: assets/data/tale_boat.json
 msgid "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
-msgstr "On les prend de quel côté ? … Non. Bon. Vous barrez. Je dirai quand c'est faux."
+msgstr "On les prend de quel côté ? …Non. Bon. Vous barrez. Je dirai quand c'est faux."
 
 #: assets/data/tale_boat.json
 msgid "Wind ahead. She leans on it\nand goes anyway. Like my mule."
@@ -42116,6 +42116,10 @@ msgstr "Là où finit le sable : un peigne de coquillage, une perruque d'algue
 msgid "You snatch the lily and keep going. You keep going for some time."
 msgstr "Vous cueillez le lys au vol et vous continuez. Vous continuez un bon moment."
 
+#: scripts/atlas.gd
+msgid "%s?"
+msgstr "%s ?"
+
 #: scripts/bank_screen.gd
 msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr "Dépôt : %d or, gains : %d or jusqu'ici (%d or au plus)."
@@ -43727,6 +43731,142 @@ msgstr "Il n'a pas tiré depuis que le troglodyte s'y est installé. Ils s'excus
 #: scripts/features/isle_pirates/port_slippers_layer.gd
 msgid "The boys'. Somebody inside is telling somebody about a whale."
 msgstr "Chez les garçons. Dedans, quelqu'un parle d'une baleine à quelqu'un."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "A ruler hangs from a nail, and a note: « Measure from the goats to the shore, dear. Every morning. Look UP. »"
+msgstr "Une règle pend à un clou, avec un mot : « Mesure des chèvres au rivage, mon cher. Tous les matins. Et lève les YEUX. »"
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "And the ground shivers when I sharpen a pencil on it. Borrow my oar, give it a scratch. The goats always look at the same spot. I put it down to religion."
+msgstr "Et le sol frissonne quand j'y taille un crayon. Prenez ma rame, grattez un peu. Les chèvres regardent toujours le même endroit. La religion, sans doute."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm"
+msgstr "Anselme"
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm's first true map. It will hang at home, and there is a jade scale on your boat's prow."
+msgstr "La première carte juste d'Anselme. Elle sera au mur chez vous, et une écaille de jade orne la proue de votre bateau."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm's oar. E scratches the ground before you."
+msgstr "La rame d'Anselme. E gratte le sol devant vous."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Here. Number eleven hundred and one. It's the first that's true. Hang it somewhere that holds still."
+msgstr "Tenez. La onze cent unième. C'est la première qui soit vraie. Accrochez-la quelque part qui tienne en place."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I suspected the sea. Then my ruler. Then my wife. She left. She took the ruler."
+msgstr "J'ai soupçonné la mer. Puis ma règle. Puis ma femme. Elle est partie. Avec la règle."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've called her Patience. It was that or my wife's name, and it's the same name."
+msgstr "Je l'ai appelée Patience. C'était ça ou le prénom de ma femme, et c'est le même."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've stopped drawing where she is. I draw where she's been. It's called history, and it holds still."
+msgstr "Je ne dessine plus où elle est. Je dessine où elle a été. Ça s'appelle l'histoire, et ça tient en place."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've written to my wife: « It was the island. » She wrote back: « I know. I left you the ruler. »"
+msgstr "J'ai écrit à ma femme : « C'était l'île. » Elle a répondu : « Je sais. Je t'ai laissé la règle. »"
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It PURRED. I have written down « subsidence », with a question mark."
+msgstr "Elle a RONRONNÉ. J'ai noté « affaissement », avec un point d'interrogation."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It chews, and looks at the rocks, and then at you."
+msgstr "Elle mâche, regarde les rochers, puis vous."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It leans when the ground leans. It has had practice."
+msgstr "Elle penche quand le sol penche. Question d'habitude."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Left a bit? I never look up when I draw. Ask the goats, they've been staring at it all morning."
+msgstr "Un peu à gauche ? Je ne lève jamais les yeux quand je dessine. Voyez les chèvres, elles le fixent depuis ce matin."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Mind the draft! I've drawn this sea eleven hundred times. It's a good island. It won't hold still."
+msgstr "Attention au brouillon ! J'ai dessiné cette mer onze cents fois. C'est une bonne île. Elle ne tient pas en place."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Number eleven hundred and one. In the corner, in pencil: « Not to scale. Nothing could be. »"
+msgstr "La onze cent unième. Dans un coin, au crayon : « Pas à l'échelle. Rien ne le serait. »"
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "One bed, one stove, one thousand and ninety-nine maps. The last one is on the door, as a draught-stopper."
+msgstr "Un lit, un poêle, mille quatre-vingt-dix-neuf cartes. La dernière est sur la porte, contre les courants d'air."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "She has eyes. Eleven hundred maps, and I was drawing her HAT."
+msgstr "Elle a des yeux. Onze cents cartes, et je dessinais son CHAPEAU."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Stand on her brow and point. She likes being asked. I only ever complained."
+msgstr "Montez sur son front et montrez. Elle aime qu'on lui demande. Moi, je n'ai fait que me plaindre."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "That old chain runs from the capstan to the rocks. Some ship's anchor. I never had the arms for it. Or the curiosity, my wife said."
+msgstr "Cette vieille chaîne va du cabestan aux rochers. L'ancre d'un navire. Je n'ai jamais eu les bras qu'il faut. Ni la curiosité, disait ma femme."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "The goat knows something. It is not going to be the one to say it."
+msgstr "La chèvre sait quelque chose. Ce n'est pas elle qui le dira."
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "The goats don't say « I told you so ». They say it every morning, at six."
+msgstr "Les chèvres ne disent pas « on vous l'avait dit ». Elles le disent tous les matins, à six heures."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "A long, happy groan. The rocks at the end lift a hand out of the water, and a chain pulls them down again."
+msgstr "Un long grognement de bonheur. Au bout, les rochers sortent de l'eau d'une main, et une chaîne les y ramène."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "A shiver?"
+msgstr "Un frisson ?"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Go ashore"
+msgstr "Débarquer"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "It purrs. Islands do not purr. The goats look at you as if you were slow."
+msgstr "Elle ronronne. Une île ne ronronne pas. Les chèvres vous regardent comme si vous tardiez à comprendre."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Let go"
+msgstr "Lâcher"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Nothing."
+msgstr "Rien."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Point, and she goes. She has been everywhere, and has missed most of it."
+msgstr "Montrez, et elle y va. Elle est allée partout, et n'en a presque rien vu."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Rest here"
+msgstr "Se poser ici"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "She has seen you. Behind you, a map-maker drops a pencil."
+msgstr "Elle vous regarde. Derrière vous, un cartographe lâche son crayon."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The ground shivers!"
+msgstr "Le sol frissonne !"
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The whole island sighs. Something very big kicks the water, out at the back, like a dog's leg."
+msgstr "L'île entière soupire. Derrière, quelque chose de très gros bat l'eau, comme la patte d'un chien."
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "There!"
+msgstr "Là !"
 
 #: scripts/features/keepsakes/feature.gd
 msgid "+%d max HP"
@@ -47373,8 +47513,16 @@ msgid "Next: %s"
 msgstr "Objectif : %s"
 
 #: scripts/state/offing.gd
+msgid "Anselm's Isle"
+msgstr "L'île d'Anselme"
+
+#: scripts/state/offing.gd
 msgid "Gull Rock"
 msgstr "Le rocher aux Mouettes"
+
+#: scripts/state/offing.gd
+msgid "Patience"
+msgstr "Patience"
 
 #: scripts/state/offing.gd
 msgid "Port Slippers"
@@ -47399,10 +47547,6 @@ msgstr "L'île des Lettres perdues"
 #: scripts/state/offing.gd
 msgid "The Smoking Isle"
 msgstr "L'île qui fume"
-
-#: scripts/state/offing.gd
-msgid "The Turtle"
-msgstr "La Tortue"
 
 #: scripts/state/pet_home.gd
 msgid "A letter from Hortense: \"There's a big room off your hall, with a hearth. Your animals live there now. They've each picked a place. Don't argue.\""
@@ -48419,10 +48563,6 @@ msgstr "Quête terminée"
 #: scripts/world_messages.gd
 msgid "Story told"
 msgstr "Histoire terminée"
-
-#: scripts/world_prompt.gd
-msgid "Go ashore"
-msgstr "Débarquer"
 
 #: scripts/world_prompt.gd
 msgid "Ride"
