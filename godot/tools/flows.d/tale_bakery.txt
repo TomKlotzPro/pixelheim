@@ -1,0 +1,18 @@
+# One Night Off (features/tale_bakery): its flows, as in tools/flows.txt.
+bakery-offered | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --at 91,31 | tale=bakery:offered open=none | town story
+# Odette asks; yes leads to her sister, another night to nothing.
+bakery-yes | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=bakery:nod.due open=none | town story
+bakery-later | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery --talk-to odette --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | town story
+bakery-nod | --map town --town-tier 4 --day 3 --hour 11:00 --tale bakery:nod --talk-to perrine --keys e,wait,e,wait | tale=bakery:night.waits open=none | town story
+# E at the long table of an evening runs the ovens; by day it is only a table.
+bakery-ovens | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --keys e,wait,e,wait --wait 0.5 | ovens=batch.1.kneads.1 tale=bakery:night.due | town rooms screen story
+bakery-by-day | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 11:00 --tale bakery:night --keys e,wait --wait 0.5 | ovens= open=none | town rooms story
+# Left in the middle, nothing of the night is kept: it can be begun again.
+bakery-left | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --keys e,wait,e,wait,esc,wait --wait 0.5 | ovens= open=none tale=bakery:night.due | town rooms story
+# The night behind them, the breakfast plays in the street; skipped, the tale is told and the sisters sleep there.
+bakery-breakfast | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --bake gold --wait 4 | tale=bakery:breakfast.due ovens=best.39 | town rooms story
+bakery-told | --map town --at 91,31 --town-tier 4 --day 3 --hour 06:30 --tale bakery:breakfast --wait 2 --keys esc,wait,wait | tale=bakery:told ovens=table_asleep open=none | town story
+# A second night is paid by the loaf, with no scene.
+bakery-again | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:told --bake coal --wait 3 | tale=bakery:told ovens=best.20.table open=none | town rooms story
+bakery-board | --map town_bakery --at 10,6 --walk u --town-tier 4 --day 3 --hour 22:00 --tale bakery:told --keys e,wait --wait 0.5 | open=dialogue_box | town rooms story
+bakery-fits | --map town_bakery --at 10,7 --town-tier 4 --day 3 --hour 22:00 --tale bakery:night --bake shapes overflow --lang fr large --wait 0.5 | overflow=0 | town rooms screen

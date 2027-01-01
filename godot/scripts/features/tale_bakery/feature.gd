@@ -46,6 +46,9 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 func interact(world: World, cell: Vector2i) -> bool:
 	if world.map.id == "town" and BakeryTable.now() != "" and BakeryTable.cells().has_point(cell):
+		if BakeryTable.now() != "table" and Weather.rain_at(GameState.world.steps) > 0.0:
+			world.messages.flash(Text.t("(It's raining on the butter. Neither of them has noticed.)"))
+			return true
 		world.messages.flash({
 			"table_asleep": Text.t("(They're asleep. The loaf is going down by itself, a little at a time.)"),
 			"table_both": Text.t("(They don't see you. They're on the subject of salt.)"),
@@ -167,9 +170,9 @@ static func breakfast() -> Array:
 		if not said.has(who):
 			continue
 		var npc := Npcs.by_id(who, GameState.settlement.settlers)
-		var stands := [90.5 - i * 1.3, 31]
-		# They come down the street behind the sisters, on the tips of their toes.
-		out.append({"kind": "actor", "name": who, "villager": npc["sprite"], "path": [[99, 30.6], stands], "seconds": 2.6, "t": t - 1.4})
+		var stands := [95.6 + i * 1.5, 31]
+		# They come up to the table from the road, on the tips of their toes.
+		out.append({"kind": "actor", "name": who, "villager": npc["sprite"], "path": [[103, 31], stands], "seconds": 2.6, "t": t - 1.4})
 		out.append({"kind": "caption", "text": "%s: \"%s\"" % [npc["name"], tale["said"][who][said[who]]], "hold": 3.6, "t": t + 0.8})
 		t += 5.6
 	out.append({"kind": "fade", "to": "black", "seconds": 0.5, "t": t})

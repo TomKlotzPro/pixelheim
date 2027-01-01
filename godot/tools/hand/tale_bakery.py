@@ -57,14 +57,14 @@ def loaf(shape, small=False):
     elif shape == 'plait':
         yy, xx = grid_of(c)
         for k in range(7):                                                    # a strand over, a strand under, fattest in the middle
-            x, up = mid - 18 + k * 6, 3 - abs(k - 3)
+            x, up = mid - 15 + k * 5, 3 - abs(k - 3)
             for by, high in ((-1, g - 9 - up * .8), (1, g - 4.5)):
                 u, v = (xx - x) * .8 + (yy - high) * .6 * by, (yy - high) * .8 - (xx - x) * .6 * by
                 m = (u / 6.4) ** 2 + (v / (4.2 + up * .25)) ** 2 <= 1
                 def strand(n):
                     n.fill(m, 'thatch', 3); n.fill(m & (v < -.6), 'thatch', 4); n.fill(m & (v < -2.4) & (u < 1), 'thatch', 5); n.fill(m & (v > 2.2), 'thatch', 2)
                 lay(c, strand, line=('thatch', 1))
-        flat(); c.rect(mid - 18, g, mid + 18, g, C('thatch', 1))
+        flat(); c.rect(mid - 15, g, mid + 15, g, C('thatch', 1))
     elif shape == 'cottage':
         b(mid, g - 6, 18, 10)
         lay(c, lambda n: ball(n, mid, g - 19, 10.5, 7.6, 'thatch', (5, 4, 3, 2)), line=('thatch', 1))
