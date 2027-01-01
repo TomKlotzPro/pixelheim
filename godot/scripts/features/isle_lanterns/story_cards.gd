@@ -75,7 +75,7 @@ func _open() -> void:
 	# Their hail the first time; what they ask for always.
 	var first := not GameState.has_seen("lanterns:met:" + who)
 	GameState.mark_seen("lanterns:met:" + who)
-	_say((String(seller["hail"]) + "\n" if first else "") + "\"%s\"" % seller["ask"] if not cards.is_empty() else NightMarket.word("none"))
+	_say((String(seller["hail"]) + "\n" if first else "") + Text.t("\"%s\"") % seller["ask"] if not cards.is_empty() else NightMarket.word("none"))
 
 
 ## Whoever it is, head and shoulders, as the talk box has them (DialogueBox.bust).
@@ -230,7 +230,7 @@ func _tell() -> void:
 	var before := NightMarket.paid(who, GameState) % NightMarket.COSTS
 	var goods_left := not NightMarket.left(who, GameState).is_empty()
 	var good := NightMarket.tell(who, deed, GameState)
-	_say("\"%s\"" % deed["said"])
+	_say(Text.t("\"%s\"") % deed["said"])
 	_after.clear()
 	if deed.get("lie", false):
 		MarketCrowd.laugh(world)
@@ -240,9 +240,9 @@ func _tell() -> void:
 		var whole := NightMarket.worth(who, deed) == NightMarket.COSTS
 		_burn(mini(NightMarket.COSTS, before + NightMarket.worth(who, deed)))
 		if goods_left:
-			_after.append({"say": "\"%s\"" % seller["match" if whole else "half"]})
+			_after.append({"say": Text.t("\"%s\"") % seller["match" if whole else "half"]})
 		else:
-			_after.append({"say": "\"%s\"" % NightMarket.word("sold_out")})
+			_after.append({"say": Text.t("\"%s\"") % NightMarket.word("sold_out")})
 		if good != "":
 			_after.append({"good": good})
 	Sound.play("ui_page")
@@ -266,7 +266,7 @@ func _go_on() -> void:
 	if _after.is_empty():
 		beat = "choose"
 		_deal()
-		_say("\"%s\"" % NightMarket.seller(who)["ask"] if not cards.is_empty() else NightMarket.word("none"))
+		_say(Text.t("\"%s\"") % NightMarket.seller(who)["ask"] if not cards.is_empty() else NightMarket.word("none"))
 		return
 	var next: Dictionary = _after.pop_front()
 	if next.has("say"):

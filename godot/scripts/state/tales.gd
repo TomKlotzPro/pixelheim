@@ -314,7 +314,7 @@ static func _left(id: String, beat: Dictionary, state: GameStateScript) -> Strin
 	if not beat.get("left", false):
 		return ""
 	var still: Array = by_id(id)["letters"].filter(func(one: Dictionary) -> bool: return one["id"] not in kept(id, "done", state, []))
-	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return "\"%s\"" % one["nick"]))
+	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return Text.t("\"%s\"") % one["nick"]))
 
 
 ## Every tale under way, as the journal lists them: their leads.

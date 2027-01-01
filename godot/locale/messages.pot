@@ -44737,6 +44737,10 @@ msgid "peep"
 msgstr ""
 
 #: scripts/features/isle_lanterns/story_cards.gd
+msgid "\"%s\""
+msgstr ""
+
+#: scripts/features/isle_lanterns/story_cards.gd
 msgid "go on"
 msgstr ""
 
@@ -47346,10 +47350,6 @@ msgstr ""
 
 #: scripts/realm_screen.gd
 msgid "call home"
-msgstr ""
-
-#: scripts/register_screen.gd
-msgid "\"%s\""
 msgstr ""
 
 #: scripts/register_screen.gd

@@ -21830,7 +21830,7 @@ msgstr "Je ne le dirai à personne. Donc à tout le monde, d'ici jeudi."
 
 #: assets/data/isle_lanterns.json
 msgid "I've been ashore at %s, and come back."
-msgstr "J'ai mis le pied sur cette île, et puis je suis ici : %s."
+msgstr "J'ai vu de près %s, et me voici."
 
 #: assets/data/isle_lanterns.json
 msgid "I've been over this very water on a dragon. All your lamps looked like spilt sugar."
@@ -44737,6 +44737,10 @@ msgid "peep"
 msgstr "piou"
 
 #: scripts/features/isle_lanterns/story_cards.gd
+msgid "\"%s\""
+msgstr "« %s »"
+
+#: scripts/features/isle_lanterns/story_cards.gd
 msgid "go on"
 msgstr "continuer"
 
@@ -47347,10 +47351,6 @@ msgstr "Avec la couronne : %s."
 #: scripts/realm_screen.gd
 msgid "call home"
 msgstr "rappeler"
-
-#: scripts/register_screen.gd
-msgid "\"%s\""
-msgstr "« %s »"
 
 #: scripts/register_screen.gd
 msgid "All relieved."

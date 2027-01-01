@@ -422,8 +422,9 @@ func _move(by: Vector2) -> void:
 			var open: Array = [aside, -aside].filter(func(to: Vector2) -> bool: return _clear(position + to * far + Vector2.from_angle(heading) * 10.0))
 			if open.size() > 0:
 				var step: Vector2 = (open[0] as Vector2) * FALLS_OFF / Engine.physics_ticks_per_second
-				if _clear(position + step):
-					position += step
+				for part: Vector2 in [Vector2(step.x, 0), Vector2(0, step.y)]:
+					if _clear(position + part):
+						position += part
 				break
 	if hit and _bumped <= 0.0 and by.length() > 0.6:
 		Sound.play("whiff", true, 0.5, -8.0)
@@ -432,16 +433,22 @@ func _move(by: Vector2) -> void:
 		_bumped = 0.5
 
 
-const CORNERS: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1), Vector2(0, -1), Vector2(0, 1), Vector2.ZERO]
+## Where she is felt for, all round: never a cell apart, or a rock got in between two
+## of them and held her there.
+const AROUND: Array[Vector2] = [
+	Vector2(-1, -1), Vector2(-0.5, -1), Vector2(0, -1), Vector2(0.5, -1), Vector2(1, -1),
+	Vector2(-1, -0.33), Vector2(1, -0.33), Vector2.ZERO, Vector2(-1, 0.33), Vector2(1, 0.33),
+	Vector2(-1, 1), Vector2(-0.5, 1), Vector2(0, 1), Vector2(0.5, 1), Vector2(1, 1),
+]
 
 
 ## Whether she floats at `at`: water all round her hull, on this map or on the one
 ## past the line, once it is drawn there.
 func _clear(at: Vector2) -> bool:
-	for corner: Vector2 in CORNERS:
-		if world.map.tile_at(Packs.cell_of(at + corner * BERTH)) == "mountain":
+	for point: Vector2 in AROUND:
+		if world.map.tile_at(Packs.cell_of(at + point * BERTH)) == "mountain":
 			return false
-		var cell := Packs.cell_of(at + corner * HULL)
+		var cell := Packs.cell_of(at + point * HULL)
 		if Rect2i(Vector2i.ZERO, world.map.size).has_point(cell):
 			if not Offing.floats(world.map, cell):
 				return false
