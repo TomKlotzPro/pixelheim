@@ -1,0 +1,251 @@
+class_name Mining
+extends RefCounted
+## areas: trade dungeon
+## One face of rock, asked rather than hit (Garrick's trade, MineScreen plays it): its ledges
+## lie in courses like bricks, and a seam of them runs from where the ore shows to somewhere
+## on the other side. Tapped, a ledge is dull, hollow beside the seam, or clear on it: then a
+## glint runs along the crack as far as it is true, past what is choked only once both its
+## sides are marked. All found, a wedge goes in each, in their order, by a blow of its weight
+## (its rings: one, two or three). What was lost on the way is the grade.
+## Where the faces stand, what they give and what sleeps in them: mining.json. The hero's
+## `jobs.mining.faces` keeps how many of each were opened, and the day of the last.
+
+const ID := "mining"
+## The ledges: how many in a course, how many courses; each odd course half a ledge to the right.
+const WIDE := 7
+const TALL := 5
+## The seam's ledges, and how many of its joints are choked.
+const LONG := 6
+const CHOKED := 2
+enum { DULL, HOLLOW, CLEAR }
+enum { SOFT, RIGHT, HARD }
+const NOWHERE := Vector2i(-1, -1)
+## So many dull answers, and the roof has had enough.
+const PATIENCE := 5
+## What a soft blow, or a helmet full of grit, costs beside a corner gone.
+const HALF := 0.5
+## Under so much lost it came away whole; under so much, less a corner.
+const WHOLE := 1.0
+const CORNERED := 3.0
+
+var seam: Array[Vector2i] = []
+## Whether the crack runs clear from each of the seam's ledges to the next.
+var clear: Array[bool] = []
+## The wedge each asks for, 1 to 3.
+var weights: Array[int] = []
+## Ledge -> its place in the seam, for each one marked.
+var marks := {}
+var taps := 0
+var dull := 0
+## Wedges home, and what was lost: where a corner flew (by wedge), blows too soft, helmets full.
+var done := 0
+var corners: Array[int] = []
+var hums := 0
+var grit := 0
+## The blow after which the roof lets go.
+var unsteady := 0
+
+
+func _init(from: int) -> void:
+	var dice := RandomNumberGenerator.new()
+	dice.seed = from
+	while seam.is_empty():
+		_walk(dice)
+	for i in LONG - 1:
+		clear.append(true)
+	# Never the first, which shows how it goes, nor two together.
+	for joint: int in ([[1, 3], [1, 4], [2, 4]] as Array)[dice.randi() % 3]:
+		clear[joint] = false
+	while weights.size() < LONG:
+		var next := dice.randi_range(1, 3)
+		if weights.size() < 2 or weights[-1] != next or weights[-2] != next:
+			weights.append(next)
+		if weights.size() == LONG and not (1 in weights and 2 in weights and 3 in weights):
+			weights.clear()
+	unsteady = dice.randi_range(2, 4)
+
+
+## A way through the ledges, always on to the other side: the last course is never on it,
+## what stands on that comes away.
+func _walk(dice: RandomNumberGenerator) -> void:
+	var way := 1 if dice.randf() < 0.5 else -1
+	var at := Vector2i(dice.randi_range(0, 2) if way > 0 else dice.randi_range(WIDE - 3, WIDE - 1), dice.randi_range(0, TALL - 2))
+	var out: Array[Vector2i] = [at]
+	var turns: Array[int] = []
+	while out.size() < LONG:
+		var turn := dice.randi_range(-1, 1)
+		if turns.size() > 1 and turns[-1] == turn and turns[-2] == turn:
+			continue
+		at = beside(at, way, turn)
+		if at.x < 0 or at.x >= WIDE or at.y < 0 or at.y > TALL - 2:
+			return
+		turns.append(turn)
+		out.append(at)
+	if turns.count(0) >= 2 and turns.count(0) < LONG - 2:
+		seam = out
+
+
+## The ledge beside `at`, `way` -1 to the left or 1 to the right, a course up (-1) or down (1).
+static func beside(at: Vector2i, way: int, turn := 0) -> Vector2i:
+	return at + (Vector2i(way, 0) if turn == 0 else Vector2i((at.y & 1) - (1 if way < 0 else 0), turn))
+
+
+static func around(at: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for way: int in [1, -1]:
+		for turn: int in [0, -1, 1]:
+			out.append(beside(at, way, turn))
+	return out
+
+
+static func is_ledge(at: Vector2i) -> bool:
+	return at.x >= 0 and at.x < WIDE and at.y >= 0 and at.y < TALL
+
+
+# --- Listening --------------------------------------------------------------------
+
+## What the ledge `at` answers; a clear one keeps its mark.
+func tap(at: Vector2i) -> int:
+	if marks.has(at):
+		return CLEAR
+	taps += 1
+	if at in seam:
+		marks[at] = seam.find(at)
+		return CLEAR
+	if around(at).any(func(next: Vector2i) -> bool: return next in seam):
+		return HOLLOW
+	dull += 1
+	return DULL
+
+
+## The side a pebble rolls to off a hollow ledge: where the seam is still to be found, -1 or 1;
+## 0 when what it is beside is marked already.
+func rolls(at: Vector2i) -> int:
+	for ledge in seam:
+		if not marks.has(ledge) and ledge in around(at):
+			return 1 if across(ledge) > across(at) else -1
+	return 0
+
+
+## How far along its course a ledge is, in ledges.
+static func across(at: Vector2i) -> float:
+	return at.x + 0.5 * (at.y & 1)
+
+
+## The seam's places the glint runs through from the one at `place`, both ways: from, to.
+func runs(place: int) -> Vector2i:
+	var out := Vector2i(place, place)
+	while out.x > 0 and _true(out.x - 1):
+		out.x -= 1
+	while out.y < LONG - 1 and _true(out.y):
+		out.y += 1
+	return out
+
+
+func _true(joint: int) -> bool:
+	return clear[joint] or marks.has(seam[joint]) and marks.has(seam[joint + 1])
+
+
+func found() -> bool:
+	return marks.size() == seam.size()
+
+
+## Where an honest ear taps next: on the way the glint went, else beside the last mark it
+## reached, towards the other side.
+func ear(tried: Array) -> Vector2i:
+	if marks.is_empty():
+		return seam[0]
+	var far := 0
+	for ledge: Vector2i in marks:
+		var run := runs(marks[ledge])
+		for place in range(run.x, run.y + 1):
+			if not marks.has(seam[place]):
+				return seam[place]
+		far = maxi(far, marks[ledge])
+	var way := 1 if across(seam[-1]) > across(seam[0]) else -1
+	for turn: int in [0, -1, 1]:
+		var next := beside(seam[far], way, turn)
+		if is_ledge(next) and next not in tried:
+			return next
+	return NOWHERE
+
+
+# --- Striking ---------------------------------------------------------------------
+
+func split() -> bool:
+	return done >= LONG
+
+
+## The wedge that stands there now, struck from `lift`: 0 a tap, 1, 2 or 3 rings, 4 held too long.
+func strike(lift: int) -> int:
+	if lift < weights[done]:
+		hums += 1
+		return SOFT
+	var hard := lift > weights[done]
+	if hard:
+		corners.append(done)
+	done += 1
+	return HARD if hard else RIGHT
+
+
+func lost() -> float:
+	return corners.size() + HALF * (hums + grit)
+
+
+func grade() -> int:
+	return Afternoons.SUPERB if lost() < WHOLE else Afternoons.GOOD if lost() < CORNERED else Afternoons.POOR
+
+
+# --- The faces, where they stand ----------------------------------------------------
+
+static func faces() -> Array:
+	return Text.doc("mining")["faces"]
+
+
+static func face(id: String) -> Dictionary:
+	return Catalog.one(faces(), id)
+
+
+static func _kept(hero: HeroState) -> Dictionary:
+	return hero.jobs.get(ID, {}).get("faces", {})
+
+
+## How many of face `id` the hero has opened.
+static func opened(id: String, hero: HeroState) -> int:
+	return int(_kept(hero).get(id, 0))
+
+
+## Which of its places face `id` shows at on `day`, -1 while the next is still to show: a few
+## days after the last, each in its turn, and round again.
+static func shows(id: String, day: int, hero: HeroState) -> int:
+	var many := opened(id, hero)
+	if many > 0 and day < int(_kept(hero).get(id + ".day", 0)) + int(Text.doc("mining")["days"]):
+		return -1
+	return many % (face(id)["at"] as Array).size()
+
+
+## Whether its place `index` is a niche by now, its timbers in.
+static func is_niche(id: String, index: int, day: int, hero: HeroState) -> bool:
+	return index < opened(id, hero) and index != shows(id, day, hero)
+
+
+## What one face is like, the same each time it is come back to.
+static func seed_of(id: String, hero: HeroState) -> int:
+	return hash("%s:%d" % [id, opened(id, hero)])
+
+
+## What slept in the one that shows now, {} for nothing: about one in two, never the same twice.
+static func sleeps(id: String, hero: HeroState) -> Dictionary:
+	if seed_of(id, hero) % 2 != 0:
+		return {}
+	for find: Dictionary in Text.doc("mining")["finds"]:
+		if id in find["in"] and find["id"] not in Trades.finds(ID, hero):
+			return find
+	return {}
+
+
+## Face `id` opened on `day`.
+static func open(id: String, day: int, hero: HeroState) -> void:
+	var kept: Dictionary = (hero.jobs.get_or_add(ID, {"level": 1, "xp": 0}) as Dictionary).get_or_add("faces", {})
+	kept[id] = opened(id, hero) + 1
+	kept[id + ".day"] = day
