@@ -3196,7 +3196,7 @@
     },
     "cleric": {
       "name": "Cleric",
-      "description": "Holy support. Sturdy enough, and Mend keeps you in the fight.",
+      "description": "Holy support. Mend keeps you in the fight, and each blow that lands brings mana back.",
       "pitch": "Holds the line, heals it too",
       "baseStats": {"maxHp": 42, "maxMp": 18, "strength": 6, "intelligence": 7, "dexterity": 4, "defense": 6, "endurance": 4},
       "growth": {"maxHp": 6, "maxMp": 4},
@@ -3212,10 +3212,10 @@
     },
     "paladin": {
       "name": "Paladin",
-      "description": "Armoured faith. Takes the hits, returns them blessed, mends the rest.",
+      "description": "Armoured faith. Takes the hits, returns them blessed. Each blow that lands brings mana back.",
       "pitch": "Armour outside, faith inside",
       "baseStats": {"maxHp": 44, "maxMp": 14, "strength": 8, "intelligence": 5, "dexterity": 3, "defense": 6, "endurance": 5},
-      "growth": {"maxHp": 7, "maxMp": 2},
+      "growth": {"maxHp": 7, "maxMp": 3},
       "resource": "mana"
     },
     "necromancer": {

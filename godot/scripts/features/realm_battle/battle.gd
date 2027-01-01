@@ -45,6 +45,9 @@ const HEROS := 0.3
 const ON_HERO := 2
 const IN_IT := 9.0 * MapView.TILE
 const ON_ONE := 2
+## At a small camp the chief is the company's for so long, unless the hero
+## strikes him.
+const HOLD_CHIEF_S := 14.0
 ## The ways round a foe a soldier may stand, and how near two of them do.
 const WAYS := 10
 const APART := 18.0
@@ -485,17 +488,24 @@ func _pair_off(left: Array[Enemy]) -> void:
 	var up := company().filter(func(one: Soldier) -> bool: return not one.done)
 	var on := {}
 	var heros := maxi(1, roundi(left.size() * HEROS))
-	var on_hero := int(chief in left)
+	var chief_his: bool = not entry["alone"] or _since > HOLD_CHIEF_S or up.is_empty() or (chief in left and GameClock.played() - chief.attack.hero_struck < KEEPS_TO_HERO)
+	var on_hero := int(chief in left and chief_his)
 	for i in left.size():
 		var foe := left[i]
 		if foe.attack.tell_left >= 0.0 or foe.state == EnemyState.CAST:
 			continue
 		var best: Soldier = null
-		var his := joined and (foe == chief or on_hero < ON_HERO and (not foe.attack.shot.is_empty() or i < heros or GameClock.played() - foe.attack.hero_struck < KEEPS_TO_HERO))
+		var nearest: Soldier = null
+		var his := joined and (foe == chief and chief_his or foe != chief and on_hero < ON_HERO and (not foe.attack.shot.is_empty() or i < heros or GameClock.played() - foe.attack.hero_struck < KEEPS_TO_HERO))
 		if not his or foe.global_position.distance_to(hero) > IN_IT or not Packs.walks_straight(world.map, foe.global_position, hero):
 			for one: Soldier in up:
 				if int(on.get(one, 0)) < ON_ONE and (best == null or one.global_position.distance_squared_to(foe.global_position) < best.global_position.distance_squared_to(foe.global_position)):
 					best = one
+				if nearest == null or one.global_position.distance_squared_to(foe.global_position) < nearest.global_position.distance_squared_to(foe.global_position):
+					nearest = one
+			# Every one of them taken: with nobody to go for it lost heart, and walked home.
+			if best == null:
+				best = nearest
 		if foe != chief:
 			for one: Soldier in up:
 				if one.draws(foe):
@@ -504,8 +514,13 @@ func _pair_off(left: Array[Enemy]) -> void:
 		on_hero += int(best == null and foe != chief)
 		if best != null:
 			on[best] = int(on.get(best, 0)) + 1
-		if _met and foe.state == EnemyState.IDLE:
-			if joined:
+		if _met:
+			# Until the next look: no leash, however far the hero is.
+			foe.route.bound_until = GameClock.played() + 1.0
+		if _met and foe.state in [EnemyState.IDLE, EnemyState.HOMEWARD]:
+			foe.at_bay = true
+			foe.woken = true
+			if joined and foe.state == EnemyState.IDLE:
 				foe.notice()
 			else:
 				foe.enter(EnemyState.CHASE)

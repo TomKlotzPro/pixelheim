@@ -58,8 +58,8 @@ ash-maren-last-walked | --map town --prologue 5 --at 11,8 --keys w,e,e,e,e,a --l
 # and ash-skill, the plate up and the line shown).
 ash-line | --prologue 6 --at 38,10 --keys a,j,wait,wait --lang en | night=6 mobs=2 nightline=shown fight | story combat night
 ash-line-embers | --prologue 9 --at 38,23 --keys a,j,wait,wait --lang en | night=9 mobs=3 nightline=shown fight | story combat night
-ash-roll | --prologue 6 --at 40,8 --keys shift --lang en | night=3 mobs=2 nightline=shown plate=A roll like that slips their teeth\. Someone is calling from Upper Street\. | story combat night
-ash-roll-fr | --prologue 6 --at 40,8 --keys shift --lang fr | night=3 mobs=2 plate=Une roulade pareille, et leurs crocs mordent le vide\. Quelqu'un appelle depuis la Grand-Rue\. | story combat night lang
+ash-roll | --prologue 6 --at 38,10 --keys wait,wait,shift --lang en | night=3 mobs=2 nightline=shown fight plate=A roll like that slips their teeth\. Someone is calling from Upper Street\. | story combat night
+ash-roll-fr | --prologue 6 --at 38,10 --keys wait,wait,shift --lang fr | night=3 mobs=2 plate=Une roulade pareille, et leurs crocs mordent le vide\. Quelqu'un appelle depuis la Grand-Rue\. | story combat night lang
 ash-skill | --prologue 9 --at 38,23 --keys 1 --lang en | night=5 mobs=3 nightline=shown fight plate=Your skill answers the fire\. Maren is waiting at the shrine\. | story combat night
 ash-skill-fr | --prologue 9 --at 38,23 --keys 1 --lang fr | night=5 mobs=3 plate=Votre compétence tient tête au feu\. Maren attend au sanctuaire\. | story combat night lang
 ash-mend-idle | --prologue 9 --at 38,23 wounded --role cleric --keys 1 --lang en | hp=28 night=9 mobs=3 | story combat night
