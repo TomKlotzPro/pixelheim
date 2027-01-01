@@ -102,11 +102,12 @@ func test_thursdays_come_back_and_nobody_is_in_two_places() -> void:
 func test_they_argue_on_other_evenings_once_it_is_told() -> void:
 	state.mark_seen("tale:duet")
 	Tales.keep(Duet.ID, "sang", 1, state)
-	_at(4, 21)
+	# The fourth day of a season is its feast's (Almanac.FEAST_DAY).
+	_at(6, 21)
 	assert_true(Duet.arguing(state))
 	_at(5, 21)
 	assert_false(Duet.arguing(state))
 	_at(8, 21)
 	assert_false(Duet.arguing(state), "nor of a Thursday")
-	_at(4, 21)
+	_at(6, 21)
 	assert_eq(Duet.placed([{"id": "auberon", "evening": {}}], "town_inn", state), [])
