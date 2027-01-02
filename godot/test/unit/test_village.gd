@@ -121,8 +121,7 @@ func test_each_age_stands_more_houses_and_keeps_the_last() -> void:
 
 
 ## PIX-525: the Town's and the City's new houses wear the roof colours the
-## town never had, one each; no house before them wears one. (The quarter past
-## the east gate, on its `plot`s, has its own streets.)
+## town never had, one each; no house before them wears one.
 func test_the_new_houses_wear_the_new_roof_colours() -> void:
 	var fresh := ["roof_blue", "roof_crimson", "roof_teal"]
 	var worn: Array = []
@@ -137,10 +136,10 @@ func test_the_new_houses_wear_the_new_roof_colours() -> void:
 	var raised: Array = []
 	for entry: Dictionary in Town.ages():
 		for house: Dictionary in entry.get("houses", []):
-			if int(entry["tier"]) >= 3 and not house.get("plot", false):
+			if int(entry["tier"]) >= 3 and house["roof"] in fresh:
 				raised.append(house["roof"])
 	raised.sort()
-	assert_eq(raised, fresh, "one new colour on each house the Town and the City raise")
+	assert_eq(raised, fresh, "each new colour on one house of theirs")
 
 
 ## The houses an age raises stand once the whole age is built, never

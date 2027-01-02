@@ -134,6 +134,18 @@ func test_whoever_lets_go_when_she_looks_never_hears_her_opinion() -> void:
 		hand.release_all()
 
 
+## The crown's gardens take her meadow: the objective follows her to the river.
+func test_the_arrow_points_at_the_grass_she_is_on() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	var beat := Catalog.one(Tales.by_id("farming_2")["beats"], "shear")
+	for where: String in ["pen", "moved"]:
+		if where == "moved":
+			state.settlement.projects.append(Royal.GARDENS)
+		var pen: Array = Text.doc("fields")["ewe"][where]
+		assert_true(Rect2(pen[0], pen[1], pen[2], pen[3]).grow(1.0).has_point(Vector2(Tales.cell(beat, state)) + Vector2(0.5, 0.5)), where)
+
+
 func test_bram_tells_one_hand_from_another_and_never_says_both() -> void:
 	for row: Array in [["farming_1", "mow", "well", "judged"], ["farming_1", "mow", "ill", "roof"], ["farming_2", "shear", "well", "judged"], ["farming_2", "shear", "ill", "pieces"]]:
 		var state: GameStateScript = autofree(GameStateScript.new())

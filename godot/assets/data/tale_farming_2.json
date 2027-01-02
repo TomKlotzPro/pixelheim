@@ -29,7 +29,7 @@
       "do": "own",
       "text": "Shear the ewe who won't be shorn",
       "hint": "She's in the meadow by the river, and there's twice as much of her as of the others. Walk only when she looks away.",
-      "at": {"mapId": "town", "cell": [54, 31]},
+      "at": {"mapId": "town", "cell": [54, 31], "once": {"royal_gardens": [62, 33]}},
       "choices": [{"id": "well", "label": "In one piece", "line": "", "to": "judged"}, {"id": "ill", "label": "In several", "line": "", "to": "pieces"}]
     },
     {
