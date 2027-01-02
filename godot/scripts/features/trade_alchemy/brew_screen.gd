@@ -442,10 +442,13 @@ func _keys_now() -> String:
 		CHOOSING:
 			if up:
 				return "{key:interact}  " + Text.t("three more: %s") % Text.mid(Catalog.item_name(bottles[at]["entry"]["itemId"])) + "      " + "{key:move_down}  the jars" + "      " + "Esc  leave"
-			var tips := "      " + "{key:attack}  tip it out" if not work.pinches.is_empty() else ""
-			var choose := "{key:move_left}/{key:move_right}  choose      " if work.pinches.is_empty() else ""
-			var shelf := "      " + "{key:move_up}  the shelf" if not bottles.is_empty() else ""
-			return choose + "{key:interact}  " + Text.t("a pinch of %s") % Brewing.jar_name(jars[at]) + tips + shelf + "      " + "Esc  leave"
+			# An empty jar has nothing to give, and another to be found.
+			var empty := work.left(jars[at]) == 0
+			var choose := "{key:move_left}/{key:move_right}  choose      " if work.pinches.is_empty() or empty else ""
+			var pinch := "" if empty else "{key:interact}  " + Text.t("a pinch of %s") % Brewing.jar_name(jars[at]) + "      "
+			var tips := "{key:attack}  tip it out      " if not work.pinches.is_empty() else ""
+			var shelf := "{key:move_up}  the shelf      " if not bottles.is_empty() else ""
+			return choose + pinch + tips + shelf + "Esc  leave"
 		STIRRING:
 			return "{key:move_left}/{key:move_right}  hold to stir      {key:move_up}/{key:move_down}  the flame      Esc  leave"
 		SHOWN:
