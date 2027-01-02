@@ -1,4 +1,4 @@
-"""What a smith is taught on, as the pack shows it (tale_smithing_*.json): each small and large (icons.py packs them)."""
+"""What a smith and a joiner are taught on, as the pack shows it (tale_smithing_*.json, tale_joinery_*.json): each small and large (icons.py packs them)."""
 from icons_food import rows
 from things_shapes import *
 
@@ -82,5 +82,85 @@ def plain(c):
     c.rect(1, 24, 3, 26, C('iron', 2)); c.dot(1, 24, C('iron', 5))
 
 
-SMALL = {'ploughshare': SHARE, 'ten_spearheads': HEADS, 'plain_sword': PLAIN}
-LARGE = {'ploughshare': share, 'ten_spearheads': heads, 'plain_sword': plain}
+CHAIR = rows('''
+..e........e..
+..edddddddde..
+..ecbbbbbbce..
+..edddddddde..
+..e........e..
+..e........e..
+.eddddddddddc.
+.eeeeeeeeeeeec
+.bbbbbbbbbbbbb
+..d...cc...d..
+..d...cc...d..
+..d...cc......
+......cc......
+......ba......''', pale='.abcde')
+
+
+def chair(c):
+    """Three legs, all of them on the ground."""
+    for x in (6, 20): c.rect(x, 1, x + 2, 15, C('pale', 4)); c.rect(x, 1, x, 15, C('pale', 5)); c.rect(x + 2, 2, x + 2, 15, C('pale', 2))
+    for y, t in ((3, 5), (4, 4), (5, 4), (6, 3), (7, 2)): c.rect(9, y, 19, y, C('pale', t))
+    for y, t in ((10, 4), (11, 2)): c.rect(9, y, 19, y, C('pale', t))
+    c.map(13, 4, ['k.k', 'kkk', '.k.'], {'k': C('cocoa', 2)})
+    c.fill(poly(28, 28, [(5, 14), (23.5, 14), (25.5, 18), (2.5, 18)]), 'pale', 4); c.fill(poly(28, 28, [(5, 14), (23.5, 14), (24, 15), (4.6, 15)]), 'pale', 5); c.rect(3, 18, 24, 19, C('pale', 2)); c.rect(3, 18, 24, 18, C('pale', 3))
+    for x, y in ((5, 24), (20, 24), (12, 26)): c.rect(x, 20, x + 2, y, C('pale', 3)); c.rect(x, 20, x, y, C('pale', 4)); c.rect(x + 2, 20, x + 2, y, C('pale', 1))
+
+
+BEAM = rows('''
+...........de.
+..........ddee
+.........dddeb
+........dddeb.
+.......dddeb..
+......dddeb...
+.....dddeb....
+....dddeb.....
+...dddeb......
+.ccddeb.......
+cbcceb........
+cbbcb.........
+.ccb..........''', pale='.abcde')
+
+
+def beam(c):
+    """Straight, its tenon cut at the near end, a peg through the far one."""
+    c.fill(poly(28, 28, [(21, 1.5), (26.5, 4.5), (11.5, 23.5), (4.5, 18.5)]), 'pale', 4)
+    c.fill(poly(28, 28, [(21, 1.5), (23, 2.5), (7.4, 20.6), (4.5, 18.5)]), 'pale', 5)
+    c.fill(poly(28, 28, [(24.4, 3.4), (26.5, 4.5), (26.5, 7.6), (11.5, 26.5), (11.5, 23.5)]), 'pale', 2)
+    c.fill(poly(28, 28, [(4.5, 18.5), (11.5, 23.5), (11.5, 26.5), (4.5, 21.5)]), 'pale', 3)
+    c.fill(poly(28, 28, [(3.4, 20), (8, 23.2), (5.6, 26), (1.4, 23)]), 'pale', 4); c.line(2, 23, 6, 26, C('pale', 1))
+    c.rect(20, 6, 21, 7, C('cocoa', 1)); c.dot(20, 6, C('cocoa', 3))
+    for a, b, d, e in ((9, 18, 15, 11), (13, 18, 22, 7)): c.line(a, b, d, e, C('pale', 3))
+
+
+DOOR = rows('''
+....dddddd....
+..ddeeeeeedd..
+.ddcebebebcdb.
+.dcebebebebcb.
+.dceeeeeeeecb.
+.dcebccccbecb.
+.dcebcbbcbecb.
+.dcebccccbecb.
+.dceeeeeeegcb.
+.dcebebebebcb.
+.dcebebebebcb.
+.dcebebebebcb.
+.dccccccccccb.
+.bbbbbbbbbbbb.''', pale='.abcde', gilt='...g')
+
+
+def door(c):
+    """Pale oak, round at the top, a carved sheaf where hands will go."""
+    yy, xx = np.mgrid[:28, :28]; out = (np.abs(xx - 13.5) <= 10.5) & (yy <= 26) & (yy >= 1 + np.round((np.abs(xx - 13.5) / 10.5) ** 2.4 * 7)); inner = (np.abs(xx - 13.5) <= 8) & (yy <= 24) & (yy >= 3.6 + np.round((np.abs(xx - 13.5) / 8.) ** 2.4 * 6))
+    c.fill(out, 'pale', 3); c.fill(out & (xx < 6), 'pale', 4); c.fill(out & (xx > 21), 'pale', 2); c.fill(inner, 'pale', 4)
+    for x in range(8, 21, 4): c.fill(inner & (xx == x), 'pale', 2); c.fill(inner & (xx == x + 1), 'pale', 5)
+    c.rect(6, 12, 21, 13, C('pale', 2)); c.rect(6, 11, 21, 11, C('pale', 5)); c.map(10, 14, ['..g..', '.gGg.', 'gGgGg', '.gGg.', '..g..', '..g..'], {'g': C('pale', 1), 'G': C('pale', 5)})
+    c.rect(18, 15, 19, 16, C('gilt', 3)); c.dot(18, 15, C('gilt', 5)); c.rect(3, 26, 24, 26, C('pale', 1))
+
+
+SMALL = {'ploughshare': SHARE, 'ten_spearheads': HEADS, 'plain_sword': PLAIN, 'tomas_chair': CHAIR, 'straight_beam': BEAM, 'hall_door': DOOR}
+LARGE = {'ploughshare': share, 'ten_spearheads': heads, 'plain_sword': plain, 'tomas_chair': chair, 'straight_beam': beam, 'hall_door': door}

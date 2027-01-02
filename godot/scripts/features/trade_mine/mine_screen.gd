@@ -87,7 +87,6 @@ var _clicks := 0
 ## How high it was let go from, -1 while none is on its way down.
 var _aim := -1
 var _laid := 0
-var _speaks_of := -1
 var _bot_waits := 0.9
 ## Whether the light has stopped short once already, and somebody has said why.
 var _choked := false

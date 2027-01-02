@@ -283,7 +283,7 @@ const JOB_NAMES := {"smithing": "Smithing", "alchemy": "Alchemy", "foraging": "F
 
 
 static func job_name(job: String) -> String:
-	return Text.t(JOB_NAMES.get(job, job.capitalize()))
+	return Text.t(JOB_NAMES[job]) if JOB_NAMES.has(job) else String(Trades.by_id(job)["name"])
 
 
 ## A trade's standing for the Craft tab: "Smithing 2 (15/50 XP)".
@@ -308,7 +308,7 @@ const MAP_STAGE := {
 	"greyhold": 6, "cellars": 6, "frostgate": 7, "icecave": 7, "mountain_road": 8, "mirefen": 12, "vault_1": 14,
 }
 ## At the same stage, the surer lead first.
-const KIND_ORDER := ["shop", "forage", "chest", "fishing", "quest", "drop", "loot"]
+const KIND_ORDER := ["shop", "forage", "felled", "dug", "chest", "fishing", "quest", "drop", "loot"]
 
 static var _maps := {}
 
@@ -445,6 +445,17 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 	if not home.is_empty():
 		var nearest: float = home.map(func(region_id: String) -> float: return place_stage("", region_id)).min()
 		out.append(_lead("forage", Text.t("picked from patches and foraged after fights in %s") % _region_names(home), nearest))
+	# A tree of Bertil's marking, a face of rock: but not one a tale keeps for itself.
+	for way: String in ["felled", "dug"]:
+		var rows: Array = Felling.all() if way == "felled" else Mining.faces()
+		var maps := {}
+		for row: Dictionary in rows:
+			if (Felling.kind(row)["wood"] if way == "felled" else row["gives"]) == item_id and not row.has("piece") and not row.has("tale"):
+				maps[row["mapId"]] = place_stage(row["mapId"])
+		if not maps.is_empty():
+			var near := maps.keys()
+			near.sort_custom(func(a: String, b: String) -> bool: return maps[a] < maps[b])
+			out.append(_lead(way, (Text.t("felled in %s") if way == "felled" else Text.t("dug in %s")) % ", ".join(near.slice(0, 3).map(func(map_id: String) -> String: return Text.mid(Catalog.place_name(map_id)))), maps[near[0]]))
 	for chest: Dictionary in Interactables._data()["chests"]:
 		if chest.get("loot", {}).get("itemId", "") == item_id:
 			# A planned floor's find is in its dungeon's region (the Kings'

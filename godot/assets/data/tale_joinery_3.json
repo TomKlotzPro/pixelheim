@@ -1,0 +1,42 @@
+{
+  "about": "A joiner's third seal (tale_joinery_1.json): the guildhall's door (yards.gd), which then opens without a sound (features/trade_joinery).",
+  "id": "joinery_3",
+  "title": "The Door of the Hall",
+  "who": "gudrun",
+  "when": [],
+  "order": 72,
+  "trade": {"id": "joinery", "step": 3},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "gudrun",
+      "lines": ["The hall wants a door. Doors are the hardest. Nobody looks at a beam.", "Everybody puts their hand on a door."],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "It has one already",
+          "line": "It has something in the way. Listen to it, when you go in. Then make me one you don't hear.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "It'll tell me when you're back. It tells me when anybody does anything.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "gudrun",
+      "item": "hall_door",
+      "count": 1,
+      "text": "Make the hall a door at Gudrun's trestle, and bring it to her",
+      "hint": "She hangs it herself. She wouldn't sleep.",
+      "lines": [
+        "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)",
+        "Every door I ever hung says something. Yours has the manners to keep it to itself."
+      ]
+    }
+  ],
+  "after": {"gudrun": ["I go through it some evenings when I've no business inside. Don't tell the guilds."]},
+  "kept": "The guildhall's door is yours. Everybody puts a hand on it, and nobody hears it.",
+  "reward": {"xp": 200, "gold": 0}
+}

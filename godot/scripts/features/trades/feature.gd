@@ -40,10 +40,10 @@ func step_bench(h: Harness) -> void:
 	if said.size() < 4:
 		return
 	await h.get_tree().create_timer(0.3).timeout
-	if said[3] == "bot":
+	if said[3].begins_with("bot"):
 		bench.bot = true
 		bench.work()
-		var till := GameClock.seconds() + 150.0
+		var till := GameClock.seconds() + (float(said[3].get_slice("@", 1)) if "@" in said[3] else 150.0)
 		while bench.row != BenchScreen.HELD and GameClock.seconds() < till:
 			await h.get_tree().physics_frame
 	else:

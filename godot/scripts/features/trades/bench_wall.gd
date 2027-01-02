@@ -18,7 +18,7 @@ const WORN := {"head": Vector2(1, 0), "offhand": Vector2(0, 1), "body": Vector2(
 static func hooks(entries: Array, hero: HeroState) -> Array[Dictionary]:
 	var bays := {}
 	for entry: Dictionary in entries:
-		bays.get_or_add(_bay_of(entry), []).append(entry)
+		bays.get_or_add(_bay_of(entry, entries), []).append(entry)
 	var names := bays.keys()
 	var easiest := func(name: String) -> int: return bays[name].map(level_of).min()
 	names.sort_custom(func(a: String, b: String) -> bool: return [easiest.call(a), a] < [easiest.call(b), b])
@@ -80,9 +80,10 @@ static func waits(quest: Dictionary, progression: ProgressionState) -> bool:
 	return quest["objective"]["kind"] == "craft" and not taken.is_empty() and not taken["done"] and int(taken["progress"]) < int(quest["objective"]["count"])
 
 
-static func _bay_of(entry: Dictionary) -> String:
+## One piece of a set alone hangs with the odd ones.
+static func _bay_of(entry: Dictionary, entries: Array) -> String:
 	var item := Catalog.item(entry["itemId"])
-	if item.has("set"):
+	if item.has("set") and entries.any(func(other: Dictionary) -> bool: return other != entry and Catalog.item(other["itemId"]).get("set", "") == item["set"]):
 		return "set " + String(item["set"])
 	return "brews" if not item.has("slot") else "arms" if item["category"] == "weapons" else "odd"
 

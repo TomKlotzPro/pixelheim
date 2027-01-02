@@ -1,5 +1,5 @@
 {
-  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step, and `says` what its teacher thinks at each: the notebook's (TradesScreen), with `finds` (what may be come upon: id, name, line, art [family, piece]) and, for a trade without recipes, `pieces` (id, name, art). `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen). `gesture`, the GestureScreen a trade's pieces are made with, `only_there` where it needs its own place (the fire) and is never played at home; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step, and `says` what its teacher thinks at each: the notebook's (TradesScreen), with `finds` (what may be come upon: id, name, line, art [family, piece]) and, for a trade without recipes, `pieces` (id, name, art). `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen); a trade's own, where it has some, are rubbed on. `gesture`, the GestureScreen a trade's pieces are made with, `only_there` where it needs its own place (the fire, the trestle) and is never played at home; `spoilt`, what is said of a lesson's piece that came out badly; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
   "trades": [
     {
       "id": "mining",
@@ -43,8 +43,6 @@
         "beast_cleaver": "axehead",
         "blackiron_axe": "axehead",
         "long_watch": "spearhead",
-        "emberwood_staff": "band",
-        "deeproot_bow": "band",
         "reed_buckler": "band",
         "saltwood_buckler": "band",
         "oilskin": "buckle",
@@ -61,6 +59,7 @@
         "plain_sword": "blade"
       },
       "only_there": true,
+      "spoilt": "Not for somebody else, not like that. Back in the fire.",
       "says": [
         "It'll do. I've written that down. Don't let it get about.",
         "Ten the same, and you couldn't find the first. Neither could I. I looked.",
@@ -109,7 +108,23 @@
       "teacher": "gudrun",
       "feeds": [],
       "from": ["smithing"],
-      "tool": ["Gudrun's old plane", "A plane set to your hand", "A length of Gudrun's own string"]
+      "tool": ["Gudrun's old plane", "A plane set to your hand", "A length of Gudrun's own string"],
+      "open": true,
+      "gesture": "res://scripts/features/trade_joinery/joinery_screen.gd",
+      "only_there": true,
+      "spoilt": "Not for somebody else, not like that. There's more wood.",
+      "baths": [
+        {"id": "keen", "name": "Linseed oil"},
+        {"id": "fleet", "name": "Beeswax"},
+        {"id": "leech", "name": "Madder"},
+        {"id": "packmule", "name": "Pine tar"},
+        {"id": "finisher", "name": "Lampblack"}
+      ],
+      "says": [
+        "It doesn't wobble. I've sat on chairs by people with certificates.",
+        "That wall's straight. I still walk a bit to the left of it.",
+        "Everybody puts their hand on your door and nobody notices it. That's the trade."
+      ]
     },
     {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
     {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
@@ -132,7 +147,11 @@
     "sea_glass": "intelligence",
     "frost_lily": "intelligence",
     "pearl": "intelligence",
-    "imp_horn": "strength"
+    "imp_horn": "strength",
+    "ash_wood": "endurance",
+    "oak_wood": "defense",
+    "fir_wood": "intelligence",
+    "yew_wood": "dexterity"
   },
   "steps": ["Not taught yet", "Apprenticeship", "Fellowship", "Mastery"],
   "grips": [

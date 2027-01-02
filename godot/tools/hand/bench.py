@@ -184,6 +184,33 @@ def hers():
     head = poly((64, 50), (80, 50), (83, 54), (80, 58), (64, 58)); l.ink(head, STEEL[4], LINE); l.put(edge(head, 0, -1) | edge(head, -1, 0), STEEL[2]); l.put(edge(head, 0, 1), STEEL[6]); return l.image()
 
 
+def hers_joinery():
+    """Gudrun's, on a rail that is level: a saw in its frame, her mallet, and the string."""
+    l = Layer(92, 88); rail = box(2, 3, 88, 5); l.ink(rail, OAK[3], LINE); l.tone(rail, OAK, lambda x, y: 2.4 + (y > 5) * 1.1, 1.2, (18, 2), 3); l.runs(rail, 5); l.put(edge(rail, 0, -1), OAK[2])
+    for x in (22, 56, 78): l.put(box(x, 8, 2, 4), LINE); l.put(box(x, 8, 1, 3), STEEL[2])
+    for m in (brush([(7, 14), (5, 38), (7, 62)], 3, 3.4, 3), brush([(39, 14), (41, 38), (39, 62)], 3, 3.4, 3), box(7, 36, 32, 4)): l.ink(m, OAK[2], LINE); l.put(edge(m, -1, 0) | edge(m, 0, -1), OAK[1]); l.put(edge(m, 1, 0) | edge(m, 0, 1), OAK[4])
+    blade = box(7, 59, 33, 5); l.ink(blade, STEEL[3], LINE); l.put(edge(blade, 0, -1), STEEL[1]); l.put({(x, 64) for x in range(8, 39, 2)}, STEEL[4]); l.put({(x, 15 + x % 2) for x in range(9, 38)}, 'd9a860'); stick = box(22, 15, 2, 19); l.ink(stick, OAK[3], LINE)                                                                # its string, and the stick that winds it
+    shaft = box(55, 11, 4, 42); l.ink(shaft, OAK[2], LINE); l.put(edge(shaft, -1, 0), OAK[1]); l.put(edge(shaft, 1, 0), OAK[4])
+    head = poly((46, 50), (68, 50), (70, 53), (70, 66), (68, 69), (46, 69), (44, 66), (44, 53)); l.ink(head, OAK[2], LINE); l.tone(head, OAK, lambda x, y: 1.4 + (y - 50) / 9 + (x - 44) / 30, .8, (9, 2), 9); l.put(edge(head, 0, -1), OAK[0]); l.put(edge(head, 0, 1), OAK[5]); l.put(oval(49, 59, 1.6, 4), OAK[3])
+    l.put(box(78, 12, 1, 56), 'f1e0b8'); bob = poly((74.5, 69), (82.5, 69), (82.5, 73), (78.5, 82), (74.5, 73)); l.ink(bob, BRASS[1], LINE); l.put(edge(bob, -1, 0), BRASS[0]); l.put(edge(bob, 1, 0), BRASS[3]); l.put(box(75, 71, 7, 1), BRASS[2])
+    return l.image()
+
+
+CLAY = 'd9b08a b4846a 8c5e54 644044 41283a'.split()
+
+
+def rub(kind):
+    """A pot of what wood is rubbed with, and the rag it is done with."""
+    wet = {'keen': ('fff0a8', 'f0c452', 'a87a2c'), 'fleet': ('fff6cc', 'f0d67e', 'b8933c'), 'leech': ('ee7a68', 'b43a44', '6a1e38'), 'packmule': ('8a5a4a', '4e2e34', '2a1a26'), 'finisher': ('6a668e', '343050', '18142c')}[kind]
+    l = Layer(28, 24); rag = brush([(4, 20), (9, 21), (8, 18)], 2, 3.4, 2); l.ink(rag, wet[1], LINE); l.put(edge(rag, 0, -1), wet[0]); l.put(edge(rag, 0, 1), wet[2])
+    body = poly((8, 9), (22, 9), (24, 14), (22, 22), (9, 22), (7, 14)); l.ink(body, CLAY[2], LINE); l.tone(body, CLAY, lambda x, y: .9 + (x - 7) / 6 + (y > 19) * .6, .5, (9, 4), 12); l.put({q for q in body if q[1] in (12, 13)}, CLAY[1]); l.put({q for q in body if q[1] == 12 and q[0] < 15}, CLAY[0])
+    rim = oval(15, 8, 8, 3.4); l.ink(rim, CLAY[1], LINE); w = oval(15, 8, 6, 2.2); l.put(w, wet[1]); l.put({q for q in w if q[1] < 7}, wet[2]); l.put(box(11, 8, 4, 1), wet[0]); l.put(edge(rim, 0, -1), CLAY[0])
+    drip = box(19, 10, 2, 3 + len(kind) % 3); l.put(drip, wet[1]); l.put({(19, 10)}, wet[0])
+    if kind == 'fleet': cake = poly((11, 4), (18, 3), (19, 7), (12, 8)); l.ink(cake, wet[1], LINE); l.put(edge(cake, 0, -1), wet[0]); l.put({(14, 5), (16, 6)}, wet[2])                                                                                                                     # the wax is a cake
+    else: handle = brush([(18, 8), (22, 1)], 1.8, 1.8); l.ink(handle, OAK[1], LINE); l.put(edge(handle, 1, 0), OAK[3])
+    return l.image()
+
+
 def further(way):
     """There is more of the wall that way, in chalk."""
     l = Layer(9, 17); pts = [(6, 2), (2, 8), (6, 14)] if way < 0 else [(2, 2), (6, 8), (2, 14)]
@@ -232,9 +259,9 @@ def light():
 
 
 def pieces():
-    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
+    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'hers_joinery': ([hers_joinery()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
     for i, kind in enumerate(('strength', 'intelligence', 'dexterity', 'defense', 'endurance')): out['grip_' + kind] = ([grip(kind)], (14, 10))
-    for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12))
+    for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12)); out['rub_' + kind] = ([rub(kind)], (14, 12))
     return out
 
 

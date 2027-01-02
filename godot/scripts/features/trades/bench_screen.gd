@@ -156,14 +156,18 @@ func choices(of: int) -> Array:
 		return Text.doc("trades")["grips"]
 	if of != BATH:
 		return []
-	return [] if item().has("set") or item().has("quirk") else Text.doc("trades")["baths"]
+	return [] if item().has("set") or item().has("quirk") else _baths()
+
+
+func _baths() -> Array:
+	return Trades.by_id(job()).get("baths", Text.doc("trades")["baths"])
 
 
 ## What is chosen of them: what was last, else the stat the hero has most of, or the first bath.
 func chosen(of: int) -> String:
 	var kept: String = GameState.hero.jobs[job()].get("grip" if of == GRIP else "bath", "")
 	if kept != "" or of == BATH:
-		return kept if kept != "" else String(Text.doc("trades")["baths"][0]["id"])
+		return kept if kept != "" else String(_baths()[0]["id"])
 	var stats: Dictionary = GameState.hero.stats
 	return ["strength", "intelligence", "dexterity", "defense", "endurance"].reduce(func(a: String, b: String) -> String: return a if int(stats.get(a, 0)) >= int(stats.get(b, 0)) else b)
 
@@ -360,9 +364,9 @@ func craft(grade: int) -> void:
 		if ask != "":
 			_says(ask)
 			return
-	# A lesson's piece is for somebody, and judged: one that came out badly never leaves the fire.
+	# A lesson's piece is for somebody, and judged: one that came out badly never leaves the bench.
 	if grade == Afternoons.POOR and recipe().has("lesson"):
-		_says(Text.t("Not for somebody else, not like that. Back in the fire."))
+		_says(Trades.by_id(job())["spoilt"])
 		return
 	var result := GameState.trade.craft(recipe()["id"], grade, binding())
 	if not result["made"]:
@@ -549,7 +553,7 @@ func _card() -> void:
 	var quirk := InventoryState.quirk_line(id, piece)
 	if quirk != "":
 		middle.call(quirk, 152, [20, 18, 16], UiStyle.EPIC)
-	middle.call(Text.t("Forged by you"), 160 if quirk != "" else 154, [20, 18, 16], UiStyle.FADED)
+	middle.call(Text.t("Forged by you") if job() == "smithing" else Text.t("Made by you"), 160 if quirk != "" else 154, [20, 18, 16], UiStyle.FADED)
 
 
 func _keys_now() -> String:
@@ -615,7 +619,7 @@ class Stones:
 
 
 	func _draw() -> void:
-		var wall: Texture2D = PLANKS if of.at_home else STONE
+		var wall: Texture2D = STONE if of.trades[0] == "smithing" and not of.at_home else PLANKS
 		for x in range(int(-of.far) % wall.get_width(), int(SIZE.x), wall.get_width()):
 			draw_texture(wall, Vector2(x, 0))
 
@@ -644,7 +648,7 @@ class Picture:
 		if bays % BenchWall.SEEN != 0:
 			_put("post", Vector2(bays * BenchWall.BAY - of.far, HIGH - 1))
 			if not of.at_home:
-				_put("hers", Vector2((bays + 0.5) * BenchWall.BAY - of.far, 12))
+				_put("hers" if of.trades[0] == "smithing" else "hers_" + of.trades[0], Vector2((bays + 0.5) * BenchWall.BAY - of.far, 12))
 		for i in of.hooks.size():
 			var hook := of.hooks[i]
 			var corner: Vector2 = hook["at"] - Vector2(of.far, 0)
@@ -687,7 +691,7 @@ class Picture:
 				var on: bool = all[i]["id"] == of.chosen(row)
 				if on and of.row == row:
 					_put("ring_low", BenchScreen.spot(row, i) - Vector2(0, 1))
-				_put(("grip_" if row == GRIP else "bath_") + String(all[i]["id"]), BenchScreen.spot(row, i) - Vector2(0, 2 if on else 0), Color.WHITE if on else Color(0.72, 0.68, 0.74))
+				_put(("grip_" if row == GRIP else "rub_" if Trades.by_id(of.job()).has("baths") else "bath_") + String(all[i]["id"]), BenchScreen.spot(row, i) - Vector2(0, 2 if on else 0), Color.WHITE if on else Color(0.72, 0.68, 0.74))
 
 
 	## What it takes, each thing as many times as it takes it; what the pack lacks, in chalk.

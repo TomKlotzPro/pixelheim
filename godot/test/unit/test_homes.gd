@@ -163,7 +163,12 @@ func test_what_is_read_can_be_read() -> void:
 		var reached := _reached(id)
 		for name: String in reads:
 			assert_lte(String(reads[name]).length(), LONGEST, "%s: %s" % [id, reads[name]])
-			var there: Array = RoomArt.plan(id, Homes.room(id).grid)["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == name)
+			# What a tale leaves in it takes the place of something else.
+			var left := {}
+			for step: String in Homes.of(id).get("improved", {}):
+				if Homes.of(id)["improved"][step].any(func(laid: Array) -> bool: return laid[0] == name):
+					left[step.left(step.rfind(":"))] = 1
+			var there: Array = RoomArt.plan(id, Homes.room(id).grid, left)["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == name)
 			assert_false(there.is_empty(), "%s: a %s" % [id, name])
 			assert_true(there.any(func(piece: Dictionary) -> bool:
 				var cells := Homes.met(piece)

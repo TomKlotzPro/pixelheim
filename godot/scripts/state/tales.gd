@@ -24,6 +24,9 @@ const IDS := [
 	"duet",
 	"geraniums",
 	"hessa",
+	"joinery_1",
+	"joinery_2",
+	"joinery_3",
 	"lamp",
 	"last_bucket",
 	"leaning_house",
@@ -368,6 +371,15 @@ static func looked_at(map_id: String, at: Vector2i, state: GameStateScript) -> S
 ## crowd's rows and the yards' pieces (`needs`, `till`).
 static func ledger(seen: Array[String]) -> Array[String]:
 	return seen.filter(func(entry: String) -> bool: return entry.begins_with(KEY))
+
+
+## The same for a room's own table (RoomArt's `improved`): what a tale leaves there stands in the
+## place of what stood there before it.
+static func laid(seen: Array[String]) -> Dictionary:
+	var out := {}
+	for entry in ledger(seen):
+		out[entry] = 1
+	return out
 
 
 # --- The rest ---------------------------------------------------------------------

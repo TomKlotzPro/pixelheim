@@ -3273,6 +3273,33 @@
       "tint": [0.8, 0.3, 0.2],
       "shape": "door"
     },
+    "tomas_chair": {
+      "name": "A Chair for Old Tomas",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Three legs, and not a wobble between them. He won't know what to say, and will say it."
+    },
+    "straight_beam": {
+      "name": "A Straight Beam",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Oak, and straight. There isn't a second one in the village to compare it with."
+    },
+    "hall_door": {
+      "name": "A Door for the Hall",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Everybody will put a hand on it, and nobody will look. It doesn't make a sound about that either."
+    },
     "ploughshare": {
       "name": "A Ploughshare for Bram",
       "category": "quest",

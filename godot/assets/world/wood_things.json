@@ -1,11 +1,15 @@
 {
-  "bell": {"at": [38, 0, 25, 24], "frames": 1, "foot": [11, 21]},
-  "end_ash": {"at": [100, 0, 13, 13], "frames": 1, "foot": [6, 11]},
-  "end_burnt": {"at": [113, 0, 13, 13], "frames": 1, "foot": [6, 11]},
-  "end_fir": {"at": [126, 0, 13, 13], "frames": 1, "foot": [6, 11]},
-  "end_oak": {"at": [139, 0, 13, 13], "frames": 1, "foot": [6, 11]},
-  "end_yew": {"at": [152, 0, 13, 13], "frames": 1, "foot": [6, 11]},
-  "farebox": {"at": [63, 0, 28, 24], "frames": 1, "foot": [13, 20]},
-  "peg": {"at": [91, 0, 9, 15], "frames": 1, "foot": [4, 12]},
-  "tally": {"at": [0, 0, 38, 30], "frames": 1, "foot": [18, 27]}
+  "bell": {"at": [226, 0, 25, 24], "frames": 1, "foot": [11, 21]},
+  "end_ash": {"at": [288, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_burnt": {"at": [301, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_fir": {"at": [314, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_oak": {"at": [327, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_yew": {"at": [340, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "farebox": {"at": [251, 0, 28, 24], "frames": 1, "foot": [13, 20]},
+  "joinery_beam": {"at": [46, 0, 77, 43], "frames": 1, "foot": [38, 40]},
+  "joinery_door": {"at": [167, 0, 21, 31], "frames": 1, "foot": [10, 28]},
+  "joinery_props": {"at": [0, 0, 46, 68], "frames": 1, "foot": [30, 64]},
+  "joinery_trestle": {"at": [123, 0, 44, 36], "frames": 1, "foot": [20, 33]},
+  "peg": {"at": [279, 0, 9, 15], "frames": 1, "foot": [4, 12]},
+  "tally": {"at": [188, 0, 38, 30], "frames": 1, "foot": [18, 27]}
 }
