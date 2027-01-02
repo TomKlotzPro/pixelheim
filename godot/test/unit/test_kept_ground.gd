@@ -167,12 +167,16 @@ func test_the_rock_and_the_sea_have_their_map() -> void:
 	var image := kept.rock_image
 	var ring := Vector2i.ONE * ((image.get_width() - map.size.x) / 2)
 	var wrong: Array[Vector2i] = []
+	var alone: Array[Vector2i] = []
 	for cell: Vector2i in map.grid:
 		var texel := image.get_pixelv(cell + ring)
 		var terrain := PunyTerrain.ground_at(map.grid, cell)
-		if (texel.r > 0.5) != (terrain == "cliff") or (texel.g > 0.5) != (terrain in PunyTerrain.SEAS):
+		if (texel.r + texel.b > 0.5) != (terrain == "cliff") or (texel.g > 0.5) != (terrain in PunyTerrain.SEAS):
 			wrong.append(cell)
-	assert_eq(wrong, [] as Array[Vector2i], "red on the rock alone, green on the sea alone")
+		if texel.b > 0.5:
+			alone.append(cell)
+	assert_eq(wrong, [] as Array[Vector2i], "red or blue on the rock alone, green on the sea alone")
+	assert_eq(alone, [Vector2i(50, 1)] as Array[Vector2i], "blue where a cell of it has none on both its sides: a boulder, no cliff")
 	var bed := kept.bed_image
 	assert_eq(bed.get_size(), image.get_size() * KeptGround.BED_FINE, "its bed on the same cells")
 	var depth := func(cell: Vector2i) -> float: return bed.get_pixelv((cell + ring) * KeptGround.BED_FINE).r

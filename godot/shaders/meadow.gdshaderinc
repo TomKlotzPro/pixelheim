@@ -61,6 +61,8 @@ const int LAND_SPRING = 30;
 const int LAND_AUTUMN = 31;
 const int LAND_WINTERED = 32;
 const int LAND_LEAVES = 33;
+// The stone of a cliff the fire went over (cliffs.gdshaderinc).
+const int LAND_CRAG = 34;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;

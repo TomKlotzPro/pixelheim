@@ -15,14 +15,17 @@ python -B ground.py   writes godot/assets/world/land_*.png:
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
+               right of them the rock that walls the maps, 256 px (crags.py);
   the inks     and last a row a country of the land (LANDS), a column a tone, then the marks' (the meadow's, the road's, the
-               fire's, the miners'), the stones', the moss's, the stubble's and the char's:
+               fire's, the miners'), the stones', the moss's, the stubble's, the char's, the year's
+               and the burnt rock's:
                kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
 
 And the plan the land lies by: ground.png, a tile for each way four cells' grounds meet at a corner, and ground.json, which
 tile that is (PunySheet): "the ground's at the top left, the top right, the bottom right, the bottom left" -> its tiles.
 """
+import crags
 from kit import *
 
 # A ground's code on the plan: what the shaders know it by (paintbox.gdshaderinc's PLAN_*, written by water.py) and draw
@@ -759,7 +762,7 @@ def stones():
 
 def inks():
     marks = (MARKS, STONES, BURNT, MINED)
-    year = [[C(ramp, t) for t in range(8)] for ramp in ('springing', 'turning', 'wintered')] + [FALLEN]
+    year = [[C(ramp, t) for t in range(8)] for ramp in ('springing', 'turning', 'wintered')] + [FALLEN, [C('cinder', t) for t in range(8)]]  # and the burnt boulders'
     out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 3, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
@@ -798,7 +801,7 @@ def plan():
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
     marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), worked(), left()]), np.dstack([fallen(), blown(), np.zeros((N, N), int)])]) * CODE
-    sheet = np.vstack([marks.astype(np.uint8), *(np.pad(a, ((0, 0), (0, 3 * N - a.shape[1]), (0, 0))) for a in (stones(), inks()))])
+    sheet = np.vstack([marks.astype(np.uint8), np.hstack([stones(), (crags.sheet() * CODE).astype(np.uint8)]), np.pad(inks(), ((0, 0), (0, 3 * N - 8), (0, 0)))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
     sheet, table = plan()

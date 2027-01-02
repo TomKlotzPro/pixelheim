@@ -529,9 +529,12 @@ void fragment() {
 	// The rock that walls the map stands over whatever ground is at its foot;
 	// the plateau on it is grass.
 	float under_rock = 0.0;
-	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), snowed_in, tone_kind(tint.a) != KIND_TONE, base.rgb, under_rock) : CLIFF_NONE;
+	int cut = 0;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), cut, under_rock) : CLIFF_NONE;
 	if (rock == CLIFF_TOP) {
 		base.rgb = PLAN_GRASS;
+	} else if (rock != CLIFF_NONE) {
+		base.rgb = cliff_ink(rock, cut, tint.rgb, tone_kind(tint.a) == KIND_TONE, art, broad, year);
 	}
 	// (Asked for once, for the ground and for the gaps between planks alike:
 	// a second call is all its code again in the shader, 0.5 ms a frame.)
@@ -659,14 +662,9 @@ void fragment() {
 		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
 			base.rgb = earth_lit(base.rgb);
 		}
-	} else if (meadow_life && rock == CLIFF_TURF && tinted(tint.rgb, SNOW_TINT)) {
-		// What hangs over it is snow: a lip in the light, blue under.
-		base.rgb = land_ink(LAND_SNOW, base.g > 0.55 ? 5 : (base.g > 0.42 ? 4 : 3));
-	} else if (!water && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
+	} else if (!water && rock == CLIFF_NONE && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		// Snow lies on the rock's ledges, its stone stays bare.
-		float most = rock == CLIFF_ROCK && tinted(tint.rgb, SNOW_TINT) ? strength * 0.3 : strength;
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : most);
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
 	}
 	// The ice over the ground; the water in a hole in it left as it is.
 	bool iced = false;

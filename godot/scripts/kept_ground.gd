@@ -60,8 +60,9 @@ var sand_map: ImageTexture
 ## short by a road), from cell (-`_ring`, -`_ring`): its image while it's
 ## worked out, then its texture alone.
 var meadow_image: Image
-## The rock that walls the map (red, cliffs.gdshaderinc) and the sea (green,
-## sea.gdshaderinc), a cell a texel from cell (-`_ring`, -`_ring`).
+## The rock that walls the map (red, cliffs.gdshaderinc; blue where a cell of
+## it stands alone) and the sea (green, sea.gdshaderinc), a cell a texel from
+## cell (-`_ring`, -`_ring`).
 var rock_image: Image
 ## How deep that sea lies, 0 to 1, on the same cells, BED_FINE texels each;
 ## null on a map with none.
@@ -254,7 +255,7 @@ static func working(data: MapData, look: Dictionary, pad: int, slices: Slicer) -
 	slices.add_each("kept_ring", ring_slices, func(i: int) -> void: kept._ring_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_crowned", ring_slices, func(i: int) -> void: kept._crowned_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add_each("kept_corners", ceili(corner_rows / float(ROWS_A_SLICE)), func(i: int) -> void: kept._corner_rows(i * ROWS_A_SLICE - pad))
-	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RG8)
+	kept.rock_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_RGB8)
 	kept.bed_image = Image.create(kept._across, ring_rows, false, Image.FORMAT_R8)
 	slices.add_each("kept_rock", ring_slices, func(i: int) -> void: kept._rock_rows(i * ROWS_A_SLICE - kept._ring))
 	slices.add("kept_sea_bed", kept._sea_bed)
@@ -394,7 +395,7 @@ func _rock_rows(from: int) -> void:
 				for i in 16:
 					wet[Vector2i(x - 1 + i % 4, y - 1 + i / 4)] = true
 			if terrain == "cliff":
-				rock_image.set_pixel(x + _ring, y + _ring, Color.RED)
+				rock_image.set_pixel(x + _ring, y + _ring, Color.BLUE if _stands_alone(Vector2i(x, y)) else Color.RED)
 				_rocky = true
 			elif deep >= 0:
 				rock_image.set_pixel(x + _ring, y + _ring, Color.GREEN)
@@ -405,6 +406,15 @@ func _rock_rows(from: int) -> void:
 				deep = PunyTerrain.SEAS.find(_terrain[_index(Vector2i(off, y))])
 				bed_image.set_pixel(x + _ring, y + _ring, Color(deep / float(PunyTerrain.SEAS.size() - 1), 0.0, 0.0))
 				_salty = true
+
+
+## Whether the rock on `cell` has none on both its sides, or none behind it
+## and before: a boulder by itself, and not a cliff.
+func _stands_alone(cell: Vector2i) -> bool:
+	var rock := func(step: Vector2i) -> bool:
+		var at := cell + step
+		return at.clamp(-Vector2i.ONE * _ring, _data.size + Vector2i.ONE * (_ring - 1)) != at or _terrain[_index(at)] == "cliff"
+	return not (rock.call(Vector2i.LEFT) or rock.call(Vector2i.RIGHT)) or not (rock.call(Vector2i.UP) or rock.call(Vector2i.DOWN))
 
 
 ## The sea's three depths eased into one long slope: shrunk, so each cell
@@ -842,7 +852,7 @@ static func bytes() -> int:
 		if kept.road_image != null:
 			total += 2 * kept.road_image.get_width() * kept.road_image.get_height() * 4
 		total += kept.meadow_image.get_width() * kept.meadow_image.get_height() * 2
-		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 2
+		total += kept.rock_image.get_width() * kept.rock_image.get_height() * 3
 		if kept.bed_image != null:
 			total += kept.bed_image.get_width() * kept.bed_image.get_height()
 	for drawing: String in _decks:

@@ -49,10 +49,26 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	var rows := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_height() - Meadow.INKS_ROW
 	assert_string_contains(shader, "const int STONES_ROW = %d;" % Meadow.STONES_ROW)
 	assert_string_contains(shader, "const int INKS_ROW = %d;" % Meadow.INKS_ROW)
-	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 7 - Streets.LOOKS.size()))
-	for i in 7:
-		assert_string_contains(shader, "const int LAND_%s = %d;" % [["MOSS", "STUBBLE", "CHAR", "SPRING", "AUTUMN", "WINTERED", "LEAVES"][i], rows - 7 + i])
+	assert_string_contains(shader, "const int LAND_PAVED = %d;" % (rows - 8 - Streets.LOOKS.size()))
+	for i in 8:
+		assert_string_contains(shader, "const int LAND_%s = %d;" % [["MOSS", "STUBBLE", "CHAR", "SPRING", "AUTUMN", "WINTERED", "LEAVES", "CRAG"][i], rows - 8 + i])
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))
+
+
+## The rock that walls the maps (tools/hand/crags.py) lies in the sheet's
+## corner, where its shader reads it: no gap along its face.
+func test_the_rock_lies_where_its_shader_looks() -> void:
+	var shader := FileAccess.get_file_as_string("res://shaders/cliffs.gdshaderinc")
+	assert_string_contains(shader, "const ivec2 CRAGS = ivec2(512, 256);")
+	assert_string_contains(shader, "const int CRAG_FOOT = 18;")
+	var sheet := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_image()
+	if sheet.is_compressed():
+		sheet.decompress()
+	var bare := 0
+	for x in 768:
+		var code := roundi(sheet.get_pixel(512 + x % 256, 256 + 17)[x / 256] * 255.0) / 16
+		bare += int(code < 1 or code > 7)
+	assert_eq(bare, 0, "stone all along it, a pixel over its foot")
 
 
 ## The snow's crests lie in the shapes' alpha: never so low that Godot's
