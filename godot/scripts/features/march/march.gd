@@ -5,6 +5,9 @@ extends Node2D
 ## befalls it there. One is set out with each map it goes over (SummitLayer), so
 ## a save made on the way wakes with everybody round them.
 
+## When they are home: the kettles are on (the scene march_home).
+const HOME_MINUTE := 6 * 60 + 20
+
 var world: World
 var view: MapView
 var column: Column
@@ -36,6 +39,7 @@ static func tell(of: World, scene_id: String, then: Callable) -> void:
 ## The day after, on the square, as the night there leaves it (Night._day).
 static func morning(of: World) -> void:
 	var said := GameState.questing.bells_day()
+	GameState.world.steps = Ascent.at_minute(HOME_MINUTE, GameState.world.steps + 120.0)
 	of.camera_rig.follows = true
 	await of.hushed_build(true)
 	of.go(of.load_map(Ascent.TOWN), Town.square() + Vector2i(0, 4), Passage.CUT)

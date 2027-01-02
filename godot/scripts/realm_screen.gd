@@ -24,6 +24,7 @@ const FACES := {
 const MOUNT := "mount"
 const MOUNT_AT := Vector2(93, 34)
 const HIS_FACE := Rect2(7, 8, 50, 56)
+const HIS_EYE := Rect2(20, 11, 28, 28)
 
 ## ledger.json's `realm`: where the camps' marks and the places' names stand
 ## on the picture.
@@ -85,7 +86,7 @@ func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if Ascent.may_order(GameState):
 		out.append({
-			"camp": MOUNT, "picture": _figure(SummitBeast.SPEC), "label": Text.t("The Ashen Mountain"),
+			"camp": MOUNT, "picture": Ink.part(Faces.of("fafnyr"), HIS_EYE), "label": Text.t("The Ashen Mountain"),
 			"done": false, "enabled": true, "why": "", "action": _march, "note": Text.t("TONIGHT"), "line": Ascent.words()["row"]["line"], "words": Ascent.words()["row"]["words"],
 		})
 	for entry: Dictionary in Realm.camps():
@@ -94,7 +95,7 @@ func _rows() -> Array[Dictionary]:
 		var there := id == _away()
 		var why := "" if there else Realm.blocker(entry, GameState)
 		var row := {
-			"camp": id, "picture": _figure(Figures.monster(entry["foe"])), "label": entry["land"], "done": free, "enabled": why == "", "why": why,
+			"camp": id, "picture": _figure(entry["foe"]), "label": entry["land"], "done": free, "enabled": why == "", "why": why,
 			"action": _call_home if there else _send.bind(id),
 		}
 		if free or there:
@@ -200,8 +201,8 @@ func _call_home() -> String:
 
 ## A foe as the hero meets it, for its row: all that is drawn of it, or of one
 ## too large for a row as much round its head.
-static func _figure(look: Dictionary) -> Texture2D:
-	var frames := Figures.still(look)
+static func _figure(kind: String) -> Texture2D:
+	var frames := Figures.still(Figures.monster(kind))
 	var idle := Figures.pick(frames, "idle", "down")
 	var whole := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))

@@ -16,9 +16,8 @@ const POSTS := {
 	"mirefen": Vector2(446, 384), "greyhold": Vector2(504, 362), "frostgate": Vector2(392, 200), "village": Vector2(322, 424),
 }
 const PLACES: Array[Vector2] = [Vector2(-7, 0), Vector2(8, 2), Vector2(-5, 13), Vector2(9, 15), Vector2(-19, 7), Vector2(21, 16)]
-## The blows each hold takes, and how wide it is to one.
+## The blows each hold takes.
 const BLOWS := 18
-const WIDE := {"throne": 24.0, "winch": 20.0, "ringstone": 13.0}
 const NEAR := 100.0
 ## Seconds: till what he does lands, till he can again, and for how long a group
 ## keeps his eyes: longer for each that came, and less as his chains go.
@@ -300,6 +299,7 @@ func _rocks(hero: Vector2) -> void:
 
 func _drops(at: Vector2, i: int, tell: float) -> void:
 	var stone := WorldArt.sprite("march", "stone_%d" % (i % 3 + 1))
+	stone.material = Relief.material(Relief.DOMED, false)
 	stone.position = at + Vector2(0, 5)
 	var rests := stone.offset.y
 	stone.offset.y = rests - ROCK_FALLS
@@ -341,7 +341,8 @@ func struck(finds: Callable) -> void:
 	if stage != "chains":
 		return
 	for hold: String in left.keys():
-		if finds.call(SummitView.WORKS[hold][1] - Vector2(0, 8), WIDE[hold]):
+		# As wide to a blow as it is drawn.
+		if finds.call(SummitView.WORKS[hold][1] - Vector2(0, 8), WorldArt.size(SummitView.ART, hold).x / 2.0 - 4.0):
 			_takes_one(hold)
 			return
 	if not _said_him and finds.call(beast.position - Vector2(0, 10), 30.0):
@@ -355,17 +356,17 @@ func _takes_one(hold: String) -> void:
 	var ring: Vector2 = (beast.chains[hold] as SummitChain).ring
 	if not _hot.has(hold):
 		var glow := Sprite2D.new()
-		glow.texture = Lights.glow_texture(20, Color("ff9a3c"), 0.7, 5)
+		glow.texture = Lights.glow_texture(24, Color("ffa848"), 1.0, 6)
 		glow.material = Lights.glow()
 		glow.position = ring
 		glow.z_index = 25
 		add_child(glow)
 		_hot[hold] = glow
-	_hot[hold].modulate.a = 1.0 - float(left[hold]) / BLOWS
+	_hot[hold].modulate.a = lerpf(1.0, 0.3, float(left[hold]) / BLOWS)
 	Sound.play("forge_strike", false, 1.0 + 0.04 * (BLOWS - left[hold]))
 	world.camera_rig.shake(1.5, 0.12)
 	for i in 6:
-		_flung.append({"from": ring, "to": ring + Vector2(-26 + i * 10, 16 + (i * 7) % 12), "at": GameClock.played(), "ink": Color("ffc873"), "big": 1.0})
+		_flung.append({"from": ring, "to": ring + Vector2(-26 + i * 10, 16 + (i * 7) % 12), "at": GameClock.played(), "ink": Color("ffc873"), "big": 1.0 + i % 2})
 	if not GameState.settings.reduce_motion:
 		var nudge := work.create_tween()
 		nudge.tween_property(work, "offset:x", work.offset.x + (1.0 if left[hold] % 2 == 0 else -1.0), 0.04)
@@ -451,6 +452,7 @@ func presses() -> bool:
 		world.messages.flash(Ascent.words()["stirs"])
 		return true
 	world.player.face(_neck() - world.player.global_position)
+	world.messages.clear()
 	world.messages.log_here(Ascent.words()["rivets"][out])
 	out += 1
 	Sound.play("forge_strike", false, 1.3, -6.0)

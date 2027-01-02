@@ -63,6 +63,7 @@ func _ready() -> void:
 		_held.sprite_frames = WorldArt.frames("march", piece, TORCH_FPS if holds == "torch" else WAVE_FPS)
 		_held.centered = false
 		_held.offset = -WorldArt.foot("march", piece)
+		_held.material = Relief.material(Relief.PLAIN, false)
 		add_child(_held)
 		if not GameState.settings.reduce_motion:
 			_held.play()

@@ -125,7 +125,5 @@ func test_its_words_are_all_there() -> void:
 	assert_eq(SummitFight.SHIVERS_S.size(), SummitFight.RIVETS)
 	assert_eq((said["broken"] as Array).size(), SummitBeast.HOLDS.size())
 	assert_eq(SummitFight.HOURS.size(), SummitBeast.HOLDS.size() + 1)
-	for hold: String in SummitBeast.HOLDS:
-		assert_true(SummitFight.WIDE.has(hold), hold)
 	for id: String in Ascent.SCENES:
 		assert_true(Cutscene.scenes().has(id), id)
