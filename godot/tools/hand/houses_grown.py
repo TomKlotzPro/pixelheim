@@ -6,13 +6,15 @@ from houses_town import *
 EAST = 157  # the first column past the east wall of a house 9 cells wide
 
 
-def grown(house, cells, wing):
-    """`house` with its `wing`, `cells` wide in all. `wing(c, p)` paints it, the old house is laid over it; it gives where the wing smokes."""
+def grown(house, cells, wing, front):
+    """`house` with its `wing`, `cells` wide in all. `wing(c, p)` paints it, the old house is laid over it; it gives where the wing smokes.
+    `front(c, p)`: what the money has brought to the old front."""
     main, was = house()
     c, p = plot(cells, was['cells'][1])
     smoke = wing(c, p)
     c.outline(); rooted(c, p.y, int(c.a.sum()))
     c.put(main, 0, 0)
+    front(c, p)
     return c, p.facts(was['door'], was['chimneys'] + smoke, was['lamp'], was['sign'])
 
 
@@ -110,6 +112,13 @@ def store(c, p):
     return []
 
 
+def store_front(c, p):
+    """The new awning's little sister over the window, and a hat on the door for whoever still hadn't understood."""
+    awning(c, 15, 44, 101, 7, 'water')
+    c.glow[101:111, 15:45] = -1
+    c.map(74, 119, TALL_HAT, straw_hat('madder', False))
+
+
 ROUND_SHIELD = '''
 ....jjjj....
 ..jjrrrrjj..
@@ -174,6 +183,12 @@ def forge(c, p):
     return [smoke]
 
 
+def forge_front(c, p):
+    """The best of the three, by the door."""
+    gold = {'j': C('amber', 1), 'r': C('amber', 3), 'R': C('amber', 4), 'q': C('amber', 2), 'i': C('stone', 4), 'I': C('stone', 5)}
+    stood(c, 96, p.y - 11, lambda o: o.map(1, 1, ROUND_SHIELD, gold), 14, 13)
+
+
 def glasshouse(c, p):
     """Vex's: old panes in a painted frame, and what grows behind them wanting out. One pane went; a plank took its place."""
     yy, xx = grid_of(c)
@@ -218,16 +233,39 @@ def glasshouse(c, p):
     return []
 
 
+POTTED = '''
+....v......
+...vyv..l..
+.l..v..lLl.
+lLl.l.l.Ll.
+.LLlLlLlL..
+.ldLLLLLdLl
+..lLLdLLLl.
+..ldLLLdl..
+..kkkkkkk..
+..KKkkkjj..
+...Kkkkj...
+...Kkkkj...
+...kkkjj...'''.split()
+
+
+def glass_front(c, p):
+    """Two that had no room in there, either side of the door."""
+    pot = {'l': C('leaf', 4), 'L': C('leaf', 3), 'd': C('leaf', 1), 'k': C('madder', 3), 'K': C('madder', 4), 'j': C('madder', 1), 'y': C('flame', 3)}
+    for x, petal in ((57, 'petal'), (95, 'lilac')):
+        stood(c, x, p.y - 13, lambda o: o.map(1, 1, POTTED, {**pot, 'v': C(petal, 3)}), 13, 15)
+
+
 def shop_grown():
-    return grown(shop, 12, store)
+    return grown(shop, 12, store, store_front)
 
 
 def smith_grown():
-    return grown(smith, 13, forge)
+    return grown(smith, 13, forge, forge_front)
 
 
 def alchemist_grown():
-    return grown(alchemist, 11, glasshouse)
+    return grown(alchemist, 11, glasshouse, glass_front)
 
 
 if __name__ == '__main__':
