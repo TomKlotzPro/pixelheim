@@ -24669,8 +24669,8 @@ msgid "Ore, and it isn't coming out for the asking. Garrick at Blackiron would k
 msgstr "Du minerai, et il ne sortira pas pour vos beaux yeux. Garrick, à Fernoir, saurait comment lui parler."
 
 #: assets/data/mining.json
-msgid "That's all of it. One ring, one click. Then let go."
-msgstr "Vous avez tout. Un cercle, un déclic. Puis lâchez."
+msgid "That's all of it. Count the white bands on the wedge: a click for each. Then let go."
+msgstr "Tout y est. Comptez les bandes blanches du coin : un déclic chacune. Puis lâchez."
 
 #: assets/data/mining.json
 msgid "That's what the helmet is for."

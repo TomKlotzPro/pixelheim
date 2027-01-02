@@ -24669,7 +24669,7 @@ msgid "Ore, and it isn't coming out for the asking. Garrick at Blackiron would k
 msgstr ""
 
 #: assets/data/mining.json
-msgid "That's all of it. One ring, one click. Then let go."
+msgid "That's all of it. Count the white bands on the wedge: a click for each. Then let go."
 msgstr ""
 
 #: assets/data/mining.json

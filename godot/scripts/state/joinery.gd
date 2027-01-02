@@ -26,9 +26,10 @@ const TURNS := 4.0
 ## How far off the line on the whole nobody would see, and how much further is no line at all.
 const UNSEEN := 1.0
 const ASTRAY := 5.0
-## What each part of it counts for, and what it takes to be called good, then superb.
+## What each part of it counts for, and what it takes to be called good (a first one, a knot torn in
+## each pass, the line missed by a hair and the wrong tenon tried, is), then superb.
 const WEIGHTS: Array[float] = [0.35, 0.4, 0.25]
-const GOOD := 0.55
+const GOOD := 0.45
 const SUPERB := 0.85
 
 var piece: Dictionary

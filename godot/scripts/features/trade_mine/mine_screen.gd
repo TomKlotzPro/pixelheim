@@ -93,7 +93,7 @@ var _choked := false
 
 
 func _open() -> void:
-	_lay(Vector2(SIZE), Rect2(90, 202, 178, 36))
+	_lay(Vector2(SIZE), Rect2(90, 183, 178, 36))
 	rock = Mining.new(from)
 	for i in Mining.LONG - 1:
 		opened.append(0.0)

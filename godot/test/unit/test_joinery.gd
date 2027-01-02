@@ -97,5 +97,5 @@ func test_what_it_comes_to() -> void:
 	work.tries = 3
 	work.faults.fill(1)
 	assert_eq(work.grade(), Afternoons.GOOD)
-	work.cut.fill(3.0)
+	work.cut.fill(Joinery.WIDE - 2.0)
 	assert_eq(work.grade(), Afternoons.POOR)
