@@ -7,3 +7,5 @@ reign-coin | --map vault_2 --at 32,11 alone --day 3 --hour 12:00 --wait 1.5 --la
 reign-wax | --map vault_3 --at 33,10 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=wax 5 log=.*keeps candles lit there\..* dressed=wax:.*hung\d+.* | dungeon lang
 # The one who was afraid of swords: water over the paving, everybody's blades under it, and where he slept.
 reign-blade | --map vault_4 --at 28,9 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=blade 4 log=.*died of a cold\..* dressed=blade:.*drowned\d+,hung\d+.*water\d+.* | dungeon lang
+# The first of them, who took everybody's lamps: they catch as one comes by.
+reign-night | --map vault_5 --at 5,8 alone --day 3 --hour 12:00 --wait 2 --lang en | reign=night 5 lit=\d\d log=.*nobody could see to come and light them\..* dressed=night:.*hung\d+.* | dungeon lang

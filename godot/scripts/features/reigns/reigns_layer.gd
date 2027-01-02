@@ -17,6 +17,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("reign_candles", func() -> void: Candles.light_all(view))
 	for sight: Dictionary in Depths.floor_of(view.data.id).get("sights", []):
 		slices.add("reign_sight", func() -> void: set_out(view, sight))
+	slices.add("reign_lamps", func() -> void: LampsAgain.hang_all(view))
 
 
 ## `sight` set out: its foot at (`x`, `y`) in cells, `on` the "wall", the
@@ -47,12 +48,15 @@ static func set_out(view: MapView, sight: Dictionary) -> void:
 			out.material = Relief.material(Relief.PLAIN, false)
 			out.light_mask |= Lights.FLOOR
 			view.dungeon_ground.add_child(out)
+			# Under what the floor's polish gives back (PolishedFloor).
+			view.dungeon_ground.move_child(out, 0)
 	if art == DungeonArt.family(view.dressing["look"]) and DungeonArt.shines(art, sight["piece"]):
 		var lit := WorldArt.sprite(art, sight["piece"], true)
 		lit.material = Lights.unshaded()
 		out.add_child(lit)
 	if WorldArt.about(art, sight["piece"]).has("flames"):
-		out.add_child(Candles.new(view, Candles.of(art, sight["piece"])))
+		var wicks := Candles.of(art, sight["piece"])
+		out.add_child(LampsAgain.new(view, wicks) if WorldArt.has(art, "wick") else Candles.new(view, wicks))
 	if sight.has("lit"):
 		var lamp: Dictionary = sight["lit"]
 		out.add_child(Lights.make(Vector2(float(lamp["x"]), float(lamp["y"])), float(lamp["r"]), Depths.lamps(view.data.id), float(lamp["e"]), true))
@@ -76,9 +80,9 @@ static func _drawn(art: String, piece: String) -> Node2D:
 	return out
 
 
-## Who plays on `view`, null until they are on it.
+## Who plays on `view`, null until they are on it: beside what stands on it.
 static func hero(view: MapView) -> Player:
-	for one in view.actors.get_children():
+	for one in view.actors.get_parent().get_children():
 		if one is Player:
 			return one
 	return null

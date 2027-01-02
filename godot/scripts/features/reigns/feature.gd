@@ -25,4 +25,5 @@ func every_second(world: World) -> void:
 
 func field_reign(report: HarnessReport) -> String:
 	var about := Depths.floor_of(report.world.map.id)
-	return "%s %d" % [about["reign"], (about.get("sights", []) as Array).size()] if about.has("reign") else ""
+	var lit := LampsAgain.lit(report.world.view)
+	return "%s %d%s" % [about["reign"], (about.get("sights", []) as Array).size(), " lit=%d" % lit if lit > 0 else ""] if about.has("reign") else ""

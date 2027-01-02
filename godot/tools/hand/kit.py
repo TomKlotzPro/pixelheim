@@ -168,6 +168,9 @@ PAINTBOX = {
     'mourning': ['281a3c', '432c55', '63456f', '86658b', 'b08fa8', 'e2cbcb'],
     'grave':   ['231636', '3d2848', '553a59', '75566f', '9f7f8c', 'd0b2ae'],
     'porphyry': ['24131f', '46242d', '6c3735', '95523f', 'bf7f58', 'ecc498'],
+    'onyx':    ['090b17', '161a2b', '252c44', '3b4767', '5d6e95', 'a5b6d6'],
+    'nightfall': ['05060e', '0c1020', '161d34', '26324f', '40527a', '7f95bd'],
+    'lapis':   ['121a40', '1c2b61', '2b438a', '466ab6', '86a8dc'],
     'undertow': ['0b1e29', '17333d', '254b50', '3c6c6a', '719b8d', 'bcd4b7'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the

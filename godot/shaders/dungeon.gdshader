@@ -46,6 +46,14 @@ uniform sampler2D rock : filter_nearest, repeat_enable, hint_default_black;
 uniform sampler2D buried : filter_linear, repeat_disable, hint_default_black;
 uniform vec3 rock_ink = vec3(-1.0);
 uniform vec2 rock_from;
+// Where it is no rock but a drop (LampsAgain): how far it has been left behind
+// by whoever walks over it, in pixels; and what hangs burning in it, added to
+// it, the alpha how many of the others burn before that one does.
+uniform vec2 behind;
+uniform sampler2D burning : filter_nearest, repeat_enable, hint_default_transparent;
+uniform float burn : hint_range(0.0, 1.0) = 0.0;
+// What the floor's own dark takes of a colour, given back to it.
+uniform vec3 over = vec3(1.0);
 // It is whole behind the coping, and goes under by steps, their edges
 // wandering, in this many cells, until the dark has this much of it.
 const float SEEN_TO = 2.0;
@@ -188,12 +196,19 @@ void fragment() {
 		vec3 c = to_display(COLOR.rgb);
 		// What lies caught in the rock is seen a little further in than it is.
 		float takes = 0.7;
+		vec3 more = vec3(0.0);
 		if (distance(c, rock_ink) < 0.002) {
-			vec4 deep = texture(rock, (px + rock_from) / vec2(textureSize(rock, 0)));
+			vec2 into = (px + rock_from - behind) / vec2(textureSize(rock, 0));
+			vec4 deep = texture(rock, into);
 			c = deep.rgb;
 			takes = deep.a;
+			if (burn > 0.0) {
+				vec4 flame = texture(burning, into);
+				float low = step(0.5, hash(vec2(flame.a * 91.0, floor(world_time * 5.0))));
+				more = flame.rgb * over * step(0.01, flame.a) * step(flame.a, burn) * (1.0 - 0.14 * low);
+			}
 		}
-		COLOR.rgb = to_canvas(mix(c, rock_ink, takes * buried_at(px)));
+		COLOR.rgb = to_canvas(mix(c, rock_ink, takes * buried_at(px)) + more);
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
 }

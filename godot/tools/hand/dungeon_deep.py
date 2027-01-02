@@ -577,8 +577,11 @@ def forge(folder=WORLD):
 
 
 def deep(look, folder=WORLD):
-    """Round a look's halls (DungeonArt.deep)."""
-    DEEP[look]().picture().save(os.path.join(folder, look + '_rock.png'))
+    """Round a look's halls (DungeonArt.deep); and what burns in it, where anything does (`light`: what it adds, its alpha how many others burn before it)."""
+    rock = DEEP[look]()
+    rock.picture().save(os.path.join(folder, look + '_rock.png'))
+    if hasattr(rock, 'light'):
+        Image.fromarray(rock.light).save(os.path.join(folder, look + '_rock_lit.png'))
 
 
 if __name__ == '__main__':  # one of them, by day and as the game's dark leaves it: python dungeon_deep.py LOOK OUT.png [SCALE]

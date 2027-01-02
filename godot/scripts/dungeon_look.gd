@@ -39,6 +39,7 @@ const STANDS := {
 	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"wax": {"barrel": ["candles_1", "candles_2", "candles_3"], "crate": ["tall_candle", "candles_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"night": {"barrel": ["lamps_1", "lamps_2"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"blade": {"barrel": ["swords_1", "barrel", "swords_2", "shields"], "crate": ["shields", "swords_2", "armour_gone"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
@@ -66,6 +67,7 @@ const LITTER := {
 	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
 	"wax": [[0.06, true, ["spilt_1", "spilt_2"]]],
 	"blade": [[0.03, true, ["pebbles"]]],
+	"night": [[0.035, true, ["shards_1", "shards_2"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -90,6 +92,7 @@ const HANGS := {
 	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
 	"wax": [[4, 3, ["shelf_1", "shelf_2", "shelf_3", "shelf_4"]]],
 	"blade": [[4, 1, ["rack", "spout", "rack"]]],
+	"night": [[2, 1, ["hung_1", "hung_2", "hung_3", "hung_4", "hung_5", "hung_6"]]],
 }
 ## Where water stands in the rooms, how many of their open cells lie under it (a
 ## share of its value noise, over this): the sea cave's pools, and the floor of
@@ -615,7 +618,9 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 ## king hung there (HANGS).
 static func _vault(map: MapData, out: Dictionary) -> void:
 	var has_rugs := WorldArt.has(DungeonArt.family(out["look"]), "carpet_1")
-	var let_in := (Depths.floor_of(map.id).get("sights", []) as Array).filter(func(sight: Dictionary) -> bool: return sight.get("on") == "floor")
+	var sights: Array = Depths.floor_of(map.id).get("sights", [])
+	var let_in := sights.filter(func(sight: Dictionary) -> bool: return sight.get("on") == "floor")
+	var on_walls := sights.filter(func(sight: Dictionary) -> bool: return sight.get("on") == "wall")
 	for room: Rect2i in rooms(map):
 		if not has_rugs or let_in.any(func(sight: Dictionary) -> bool: return room.grow(1).has_point(Vector2i(int(sight["x"]), int(sight["y"])))):
 			continue
@@ -641,9 +646,17 @@ static func _vault(map: MapData, out: Dictionary) -> void:
 		if run.size() < 3:
 			continue
 		for cell: Vector2i in run:
+			if on_walls.any(func(sight: Dictionary) -> bool: return _behind(cell, sight, out["look"])):
+				continue
 			for hangs: Array in HANGS[out["look"]]:
 				if posmod(cell.x, hangs[0]) == hangs[1]:
 					_hang(out, cell, hangs[2][cell.x / int(hangs[0]) % hangs[2].size()], "hung")
+
+
+## Whether what hung on `cell` would hang behind a large thing on its wall.
+static func _behind(cell: Vector2i, sight: Dictionary, look: String) -> bool:
+	var at: Array = WorldArt.about(String(sight.get("art", DungeonArt.family(look))), sight["piece"])["at"]
+	return absf(cell.x + 0.5 - float(sight["x"])) * 32.0 < float(at[2]) and absf(cell.y + 1.0 - float(sight["y"])) < 1.5
 
 
 ## A planned floor's rooms (DungeonFloor's), [] for a handcrafted one.

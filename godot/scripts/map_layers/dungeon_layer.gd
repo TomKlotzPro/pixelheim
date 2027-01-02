@@ -16,7 +16,7 @@ const TORCH_FPS := 8.0
 ## of it back (Lights.TORCH_ENERGY on the others' pale stone), how far it
 ## reaches, and how far below its cell's top it lies: before the wall's foot,
 ## on the floor (PIX-221).
-const TORCH_ENERGY := {"sea": 0.95, "mine": 0.85, "coin": 0.9, "blade": 0.95}
+const TORCH_ENERGY := {"sea": 0.95, "mine": 0.85, "coin": 0.9, "blade": 0.95, "night": 0.95}
 ## How much of a red floor's hue the water over it takes, by look.
 const TAKES_HUE := {"blade": 0.9}
 const TORCH_REACH := 92.0
@@ -43,7 +43,7 @@ const WAY_OUT_PLATE := 4.0
 ## pixels: a way on was the darkest thing in the room.
 const STAIR_HUE := {
 	"sea": Color(0.45, 0.95, 0.85), "mine": Color(1.0, 0.72, 0.36), "crypt": Color(0.72, 0.9, 0.5),
-	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42), "noon": Color(1.0, 0.94, 0.72), "coin": Color(1.0, 0.84, 0.42), "wax": Color(1.0, 0.7, 0.42), "blade": Color(1.0, 0.56, 0.28),
+	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42), "noon": Color(1.0, 0.94, 0.72), "coin": Color(1.0, 0.84, 0.42), "wax": Color(1.0, 0.7, 0.42), "blade": Color(1.0, 0.56, 0.28), "night": Color(0.7, 0.82, 1.0),
 }
 const STAIR_REACH := 56.0
 const STAIR_ENERGY := 0.5
@@ -89,6 +89,9 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 	cut.set_shader_parameter("rock_from", DungeonArt.ROCK_FROM.get(data.id, Vector2(hash([data.id, 1]) % 512, hash([data.id, 2]) % 384)))
 	cut.set_shader_parameter("rock_ink", Vector3(painted["dark"].r, painted["dark"].g, painted["dark"].b))
 	cut.set_shader_parameter("buried", ImageTexture.create_from_image(painted["buried"]))
+	if ResourceLoader.exists(DungeonArt.ROCK_LIT % plan["look"]):
+		cut.set_shader_parameter("burning", load(DungeonArt.ROCK_LIT % plan["look"]))
+	view.rock = cut
 	var rock := _laid(painted["rock"], cut)
 	# The rock runs on past the map's edge, lit as the picture's is.
 	var dark := MapView.dark_beyond(data)

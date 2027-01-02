@@ -1700,8 +1700,417 @@ def blade_deep():
     return s
 
 
+# ---- the first king of all: he wanted for nothing, he was afraid of the dark, and he took everybody's lamps
+
+O, D, Z = 'onyx', 'nightfall', 'lapis'
+# A lamp of each sort there was in the country: metal (M m n k), glass (G g d), its wick's place under its ring.
+SORTS = [
+    (('....nnn....', '...n...n...', '...n...n...', '....Mmn....', '...Mmnnk...', '..Mmmmnnk..', '...gggdd...', '..gGggddd..', '..gGgggdd..', '..gggggdd..', '..gggggdd..', '...gggdd...', '...Mmnnk...', '..Mmmmnnk..', '..kkkkkkk..'), (5, 11)),
+    (('....nn....', '...n..n...', '....nn....', '...Mmnk...', '..Mmmnnk..', '.Mmmmnnnk.', '.mggmgdnk.', '.mGgmgdnk.', '.mGgmgdnk.', '.mggmgdnk.', '.mggmgdnk.', '.mggmddnk.', '.Mmmmnnnk.', '..kkkkkk..'), (4, 11)),
+    (('...nnn...', '...n.n...', '....n....', '...Mnk...', '..Mmnnk..', '.Mmmnnkk.', '.MGgdnnk.', '.mGgddnk.', '.mGgddnk.', '.mggddnk.', '.mggddnk.', '.Mmmnnkk.', '..kkkkk..'), (3, 10)),
+    (('....nnn....', '....n.n....', '.....n.....', '...gggdd...', '..gGgngdd..', '.gGgngggdd.', '.gGngggndd.', '.gngggngdd.', '.ngggngddd.', '..ggngddd..', '...nnkkk...', '.....k.....'), (5, 9)),
+]
+
+
+def lantern(c, x, y, sort, metal, had=None, dim=0):
+    """One of them, dead, its ring's middle at (`x`, `y`); `had`: where its wick is told to."""
+    rows, (wx, wy) = SORTS[sort]
+    top = SIZE[RAMP[metal]] - 1
+    x0 = int(x) - len(rows[0]) // 2
+    c.map(x0, int(y), rows, {'M': C(metal, min(top, 4 - dim)), 'm': C(metal, 3 - dim), 'n': C(metal, max(0, 2 - dim)), 'k': C(metal, max(0, 1 - dim)), 'G': C(O, 5 - dim), 'g': C(O, 2), 'd': C(O, 1)})
+    if had is not None:
+        had.append([x0 + wx, int(y) + wy])
+
+
+def moons(b, px, py, phase, r=5.):
+    """The moon as it was that night, in ivory, on its own dark."""
+    yy, xx = np.mgrid[0:b.h, 0:b.w]
+    dx, dy = xx - px, yy - py
+    disc = np.hypot(dx, dy) < r
+    b.fill(np.hypot(dx, dy) < r + 1.2, Y, np.where(dx + dy < 0, 3, 1)); b.fill(np.hypot(dx, dy) < r + .2, Z, 0)
+    full = disc & (np.hypot(dx - phase, dy) >= r) if abs(phase) < 2 * r else disc
+    b.fill(full, K, 3); b.fill(full & (dx + dy < -r * .7), K, 4); b.fill(full & (dx + dy > r * .8), K, 2)
+
+
+def night_rock():
+    """Black stone, polished until it gives back whoever goes by. Along the top he had a sky set in it, with every moon there is, so as never to be without one; along the bottom is a hook for every lamp he took."""
+    b = Band(HIGH)
+    b.fill(b.yy >= 0, O, 1)
+    sky = (b.yy >= 4) & (b.yy < 23)
+    b.fill(sky, Z, 0)
+    b.fill(sky & (b.whole(ring(HIGH, 7, 5, 1801)) > .5), Z, 1)
+    way = np.abs((b.yy - 13) + 4 * np.sin((b.xx - b.my) * 2 * np.pi / W * 2)) - 3.2 - 1.5 * np.sin((b.xx - b.my) * 2 * np.pi / W * 5 + 1)
+    b.fill(sky & (way < 0), Z, 1); b.fill(sky & (way < -2.6), Z, 2)
+    lines = (((16, 9), (22, 7), (27, 11), (25, 17), (18, 18)), ((47, 17), (52, 10), (59, 8), (62, 14)), ((81, 8), (85, 15), (92, 17), (94, 9), (88, 7)), ((112, 18), (117, 12), (124, 15), (127, 8)))
+    for pts in lines:
+        for q in b.each(*pts):
+            for (x0, y0), (x1, y1) in zip(q, q[1:]):
+                b.line(x0, y0, x1, y1, C(Y, 1))
+            for j, (x, y) in enumerate(q):
+                x, y = int(x), int(y)
+                b.rect(x, y, x + 1, y + 1, C(Y, 3)); b.dot(x, y, C(Y, 4))
+                if j % 3 == 0:
+                    b.dot(x + 1, y + 1, C(Y, 1))
+    for x, y in ((3, 6), (14, 15), (30, 20), (33, 7), (35, 18), (45, 7), (56, 19), (65, 20), (66, 8), (78, 18), (80, 13), (98, 19), (99, 7), (109, 8), (110, 15), (121, 20), (1, 19), (51, 6), (73, 6), (105, 20)):
+        for ((px, py),) in b.each((x, y)):
+            b.dot(int(px), int(py), C(Y, 3 if (x + y) % 3 else 4))
+    for i, px in bays(b, 8):
+        moons(b, int(px), 13, (-20, -6.4, -3.4, 4.4)[i % 4])
+    for i, px in bays(b, 24):  # a slab to a bay, and the light it has kept
+        px = int(px)
+        slab = (np.abs(b.xx - px) < 11.6) & (b.yy >= 28) & (b.yy < 48)
+        b.fill(grow(slab), O, 0); b.fill(slab, O, 2)
+        lean = (b.xx - px) + (b.yy - 38) * .55
+        b.fill(slab & (np.abs(lean + 5) < 2.4), O, 3); b.fill(slab & (np.abs(lean - .6) < .8), O, 3); b.fill(slab & (lean > 8.5), O, 1)
+        b.fill(slab & ~move(slab, 0, 1), O, 4); b.fill(slab & ~move(slab, 1, 0), O, 3); b.fill(slab & ~move(slab, -1, -1), O, 1)
+        b.map(px - 1, 29, ['.Yy', '.yg', '.y.', '.yg', 'y.g', '.g.'], GILT)
+    for i, px in bays(b, 8):  # between them a shaft, no thicker than a wrist, in a gold ring at either end
+        px = int(px)
+        for j, t in enumerate((0, 2, 5, 3, 2, 1, 0)):
+            b.rect(px - 3 + j, 26, px - 3 + j, 50, C(O, t))
+        for y, w in ((26, 4), (30, 3), (46, 3), (49, 4)):
+            b.rect(px - w, y, px + w, y + 1, C(Y, 2)); b.rect(px - w, y, px, y, C(Y, 4)); b.rect(px + w - 1, y, px + w, y + 1, C(Y, 1)); b.rect(px - w, y + 2, px + w, y + 2, C(O, 0))
+    for y0 in (0, 23):
+        ledge(b, y0, (5, 3, 1, 0) if y0 == 0 else (5, 3, 1), O)
+        b.rect(0, y0 + 1, b.w - 1, y0 + 1, C(Y, 3)); b.rect(0, y0 + 2, b.w - 1, y0 + 2, C(Y, 1))
+    ledge(b, 52, (4, 2, 2, 1), O)
+    out = {**walls(b, C(D, 0)), **rim(coping(O, 2, 1810, trim=(Y, 2))), **ends_of(O, (None, 3, 2, 2, 0, 5, 3, 2, 1, 1, 0), ((0, 5), (1, 3), (23, 5), (24, 3), (52, 4)))}
+
+    f = Band(24)
+    f.fill((f.yy >= 8) & (f.yy < 9), O, 0); f.fill((f.yy >= 9) & (f.yy < 10), Y, 1); f.fill((f.yy >= 9) & (f.yy < 10) & (f.whole(ring(24, 1, 9, 1811)) > .35), Y, 2); f.fill((f.yy >= 10) & (f.yy < 11), O, 0)
+    out['foot'] = strip(f)
+
+    # its floor: black, in slabs as long as a door, a vein through some, and where four of them meet a little gold
+    b = Band(W)
+    b.fill(b.yy >= 0, O, 0)
+    levels = (0, 43, 85, 128)
+    for row, (y0, y1) in enumerate(zip(levels, levels[1:])):
+        for col in range(2):
+            x0 = col * 64 + (row % 2) * 32
+            pts = [(x0 + .8, y0 + .8), (x0 + 63.2, y0 + .8), (x0 + 63.2, y1 - .8), (x0 + .8, y1 - .8)]
+            t = 2 if (row + col) % 2 else 1
+            for q in b.each(*pts):
+                m = poly(b.h, b.w, q)
+                x_, y_ = min(x for x, _ in q), min(y for _, y in q)
+                b.fill(m, O, t)
+                lean = (b.xx - x_) + (b.yy - y_) * .7
+                for at, half in ((26 + col * 9, 6), (38 + col * 9, 1.6)):
+                    b.fill(m & (np.abs(lean - at) < half), O, t + 1)
+                b.fill(m & ~move(m, 0, 1), O, t + 1); b.fill(m & ~move(m, 0, -1), O, 0)
+    for k, q in enumerate(([(6, 38), (14, 30), (18, 20), (28, 12), (30, 4)], [(70, 8), (80, 14), (84, 24), (97, 30), (100, 41)], [(40, 84), (46, 72), (58, 68), (62, 56), (74, 50)], [(100, 60), (110, 66), (112, 76), (122, 83)], [(10, 122), (20, 114), (23, 104), (34, 97)], [(84, 92), (92, 100), (104, 103), (108, 114), (118, 120)])):
+        for line_ in b.each(*q):
+            for (x0, y0), (x1, y1) in zip(line_, line_[1:]):
+                b.line(x0, y0, x1, y1, C(O, 3 if k % 2 else 4))
+    for row, y in enumerate(levels[:3]):
+        for x in ((row % 2) * 32, 64 + (row % 2) * 32):
+            for ((px, py),) in b.each((x, y)):
+                px, py = int(px), int(py)
+                b.map(px - 3, py - 3, ['...k...', '..kYk..', '.kYyyk.', 'kYyyygk', '.kyygk.', '..kgk..', '...k...'], dict(GILT, k=C(O, 0)))
+    out.update(floors(b))
+    out.update(ways(O, (3, 2, 1), 1830))
+    return out
+
+
+def moon_lamp(frame):
+    """A new moon of gold, and what it holds: the lamps he had made for himself, before he went and took the rest."""
+    c, yy, xx = canvas(18, 34)
+    c.rect(8, 21, 9, 29, C(Y, 2)); c.rect(8, 21, 8, 29, C(Y, 3)); c.rect(7, 29, 10, 30, C(Y, 2)); c.rect(7, 29, 9, 29, C(Y, 4)); c.rect(8, 31, 9, 31, C(Y, 1)); c.rect(7, 24, 10, 24, C(Y, 3))
+    horn = (np.hypot(xx - 8.5, yy - 13.5) < 8.2) & (np.hypot(xx - 9.6, yy - 10.6) >= 7.3)
+    c.fill(horn, Y, np.where((xx - 8.5) + (yy - 13) < 1, 3, 2)); c.fill(horn & ~move(horn, 1, 1), Y, 4); c.fill(horn & ~move(horn, -1, -1), Y, 1)
+    c.outline()
+    globe = np.hypot(xx - 9, yy - 10.5) < 4.6
+    c.fill(globe, 'flame', 1); c.fill(np.hypot(xx - 9, yy - 11) < 3.6 - .3 * (frame % 3 == 1), 'flame', 2); c.fill(np.hypot(xx - 9, yy - 11.5) < 2.5 - .3 * (frame % 2), 'flame', 3); c.fill(np.hypot(xx - 9 + (frame % 3 == 2) * .6, yy - 12) < 1.5, 'flame', 4)
+    c.dot(6, 8, C('flame', 4)); c.dot(7, 7, C('flame', 4))
+    c.glow = np.where(globe, c.c, c.glow)
+    return framed(c)
+
+
+METALS = ('tarnish', 'oldcopper', St, 'rust', 'silver', Y)
+
+
+def on_hook(k):
+    """One to a hook, whosever it was."""
+    c, had = Cel(18, 34), []
+    lantern(c, 9, 9, (0, 1, 3, 2, 1, 0)[k], METALS[(0, 1, 2, 3, 4, 1)[k]], had)
+    return hung(c, flames=had)
+
+
+def let_down(k):
+    """One from the edge of his floor, on a chain."""
+    c, had = Cel(13, 17), []
+    lantern(c, 6, 1, k % 4, METALS[(1, 0, 4, 2, 0, 3)[k]], had)
+    c.outline(C(D, 0))
+    return framed(c), {'foot': [6, 1], 'cells': [0, 0], 'lies': 'face', 'flames': had}
+
+
+def wick(frame):
+    """What burns in any of them."""
+    c = Cel(5, 8)
+    c.map(1, 1, (['.a.', '.a.', 'aba', 'bcb', 'bcb', '.b.'], ['...', 'a..', '.ba', 'bcb', 'bcb', '.b.'], ['..a', '.a.', 'ab.', 'bcb', 'bcb', '.b.'])[frame], {'a': C('flame', 2), 'b': C('flame', 3), 'c': C('flame', 4)})
+    return framed(c)
+
+
+def lamps_heap(spots, w, h, cells):
+    """And where there were no more hooks, on top of one another. (ring's x, y, sort, metal), from the back."""
+    c, had = Cel(w, h), []
+    for i, (x, y, sort, metal) in enumerate(spots):
+        one, mine = Cel(w, h), []
+        lantern(one, x, y, sort, METALS[metal], mine)
+        one.outline()
+        c.c = np.where(one.a, one.c, c.c)
+        had = [at for at in had if not one.a[at[1], at[0]]] + mine
+    out, facts = stand(c, cells=cells)
+    ys, xs = np.nonzero(c.a)
+    return out, dict(facts, flames=[[x + 2 - int(xs.min()), y + 2 - int(ys.min())] for x, y in had])
+
+
+def great_heap():
+    """A village to a layer."""
+    g, spots = rng(1850), []
+    for row, (n, half) in enumerate(((2, 6), (4, 13), (5, 18), (6, 23))):
+        for i in range(n):
+            x = 29 - half + 2 * half * i / (n - 1) + g.uniform(-1.4, 1.4)
+            spots.append((x, 1 + row * 8.4 + abs(x - 29) * .09 + g.uniform(-1, 1), int(g.integers(0, 4)), int(g.integers(0, 6))))
+    return lamps_heap(spots, 58, 46, (2, 1))
+
+
+def collar():
+    """The first one they made him. It hangs from three chains now, and there are lamps on it."""
+    c, yy, xx = sheet_of(124, 82)
+    cx, cy, rx, ry, high = 62., 45., 51., 13., 13
+    far = lambda grow_=0: ((xx - cx) / (rx + grow_)) ** 2 + ((yy - cy) / (ry + grow_ * .5)) ** 2
+    hoop = (far() < 1) & (far(-5) >= 1)
+    a = np.degrees(np.arctan2((yy - cy) / ry, (xx - cx) / rx))
+    gap = (a > 44) & (a < 66)
+    # the chains behind, up to where they are made fast
+    for x0, y0 in ((cx - 30, cy - 9), (cx + 34, cy - 8)):
+        for i in range(int(y0)):
+            x = x0 + (cx - x0) * (1 - i / y0) ** 1.0 * .62
+            t = i % 4
+            c.rect(int(x), i, int(x) + 1, i, C(O, (4, 3, 2, 0)[t]))
+    # its far half: one sees the inside, which he had gilded
+    arc = ry * np.sqrt(np.clip(1 - ((xx - cx) / rx) ** 2, 0, 1))
+    inner = (np.abs(xx - cx) < rx - 1) & (yy >= cy - arc) & (yy < np.minimum(cy - arc + high, cy + arc))
+    u = (xx - cx) / rx
+    c.fill(inner, Y, np.select([u < -.8, u < -.5, u < .1, u < .55, u < .8], [1, 2, 3, 2, 1], 0)); c.fill(inner & (yy < cy - arc + 4), Y, np.select([u < -.5, u < .1, u < .55], [1, 2, 1], 0))
+    c.fill((far() < 1) & (far(-3.4) >= 1) & (yy <= cy), St, np.where(xx < cx, 4, 3)); c.fill((far(-3.4) < 1) & (far(-4.4) >= 1) & (yy <= cy), 'ink', 0)
+    # its near half, iron as thick as a door
+    front = np.zeros_like(hoop)
+    for i in range(high):
+        front |= move((far() < 1) & (far(-3.4) >= 1) & (yy > cy) & ~gap, 0, i)
+    c.fill(front, 'blackiron', np.select([xx < cx - 44, xx < cx - 20, xx < cx + 6, xx < cx + 34], [2, 3, 2, 2], 1))
+    c.fill(front & (xx > cx - 40) & (xx < cx - 34), 'blackiron', 4)
+    lip = (far() < 1) & (far(-3.4) >= 1) & (yy > cy) & ~gap
+    c.fill(lip, St, np.where(xx < cx - 6, 5, np.where(xx < cx + 20, 4, 3)))
+    low = front & ~move(front, 0, -2)
+    c.fill(low, Y, np.where(xx < cx, 3, 2)); c.fill(front & ~move(front, 0, -1), Y, 1)
+    for deg in (160, 140, 121, 104, 88, 73, 34, 18):  # rivets, and a crown between each and the next, in case anybody should wonder whose
+        x, y = cx + rx * np.cos(np.radians(deg)), cy + ry * np.sin(np.radians(deg)) + 5
+        c.rect(int(x) - 1, int(y), int(x), int(y) + 1, C(St, 5)); c.rect(int(x), int(y) + 2, int(x) + 1, int(y) + 2, C('blackiron', 0))
+    for deg in (131, 96):
+        x, y = int(cx + rx * np.cos(np.radians(deg))), int(cy + ry * np.sin(np.radians(deg)) + 4)
+        c.map(x - 4, y, ['Y..Y..Y', 'Yy.Y.yg', 'YyyYyyg', '.yyyyg.'], GILT)
+    for s_, deg in ((1, 44), (-1, 66)):  # where it opens: an eye of iron on either end, and the pin out of it
+        x, y = int(cx + rx * np.cos(np.radians(deg))), int(cy + ry * np.sin(np.radians(deg)))
+        c.rect(x - 2, y + 1, x + 2, y + 11, C(St, 2)); c.rect(x - 2, y + 1, x - 2, y + 11, C(St, 4)); c.rect(x + 2, y + 1, x + 2, y + 11, C(St, 1))
+        for k in (3, 8):
+            c.rect(x - 1, y + k, x + 1, y + k + 1, C('blackiron', 0))
+    x, y = int(cx + rx * np.cos(np.radians(66))), int(cy + ry * np.sin(np.radians(66)))
+    for i in range(6):
+        c.rect(x + 5 + (i % 2), y + 9 + i * 2, x + 6, y + 10 + i * 2, C(St, 4 - i % 2))
+    c.rect(x + 4, y + 21, x + 7, y + 28, C(St, 3)); c.rect(x + 4, y + 21, x + 4, y + 28, C(St, 5)); c.rect(x + 7, y + 22, x + 7, y + 28, C(St, 1))
+    c.outline()
+    # the chain in front
+    x0, y0 = cx - 2, cy + ry - 2
+    had = []
+    for deg in (196, 222, 250, 290, 318, 344, 168, 149, 128, 108, 88, 26, 8):  # a pan, a stub, a wick: thirteen of them
+        x, y = int(cx + (rx - 1.8) * np.cos(np.radians(deg))), int(cy + (ry - 1) * np.sin(np.radians(deg)))
+        c.rect(x - 3, y, x + 3, y, C(Y, 3)); c.rect(x - 2, y + 1, x + 2, y + 1, C(Y, 1)); c.rect(x - 3, y, x - 1, y, C(Y, 4))
+        c.rect(x - 1, y - 5, x + 1, y - 1, C(K, 3)); c.rect(x - 1, y - 5, x - 1, y - 1, C(K, 4)); c.rect(x + 1, y - 4, x + 1, y - 1, C(K, 1))
+        had.append([x, y - 6])
+    for i in range(int(y0) - 6):
+        t = i % 4
+        x = int(cx - 1)
+        c.rect(x - 1, i, x + 1, i, (INK, C(St, 4), C(St, 3), C(St, 2))[t]); c.dot(x, i, (C(St, 5), C(St, 3), C('blackiron', 0), C('blackiron', 0))[t])
+    return framed(c), {'foot': [62, 81], 'flames': had}
+
+
+def sky_floor():
+    """The sky, as it was on the night he had it made, let into the floor: lapis and gold, and a nail through every star. One nail is out."""
+    c, yy, xx = sheet_of(132, 108)
+    cx, cy, flat = 65.5, 53.5, 1.24
+    d = np.hypot(xx - cx, (yy - cy) * flat)
+    lit_ = (-(xx - cx) * .6 - (yy - cy) * .8) / np.maximum(d, 1)
+    a = np.degrees(np.arctan2((yy - cy) * flat, xx - cx)) % 360
+    c.fill(d < 65, O, 0)
+    c.fill(d < 64, Y, np.where(lit_ > .2, 2, 3)); c.fill(d < 62, Y, 1); c.fill(d < 61, O, 1)
+    c.fill((d > 55) & (d < 60) & (a % 7.5 < 1), Y, 1)
+    c.fill(d < 50.5, Y, np.where(lit_ > .2, 1, 3)); c.fill(d < 49, Z, 0)
+    n = ring(c.h, 5, 6, 1861, c.w)
+    inside = d < 49
+    band = np.abs((yy - cy) * 1.1 + (xx - cx) * .42 + 7 * np.sin((xx - cx) * .07)) + 9 * (n - .5)
+    c.fill(inside & (n > .55), Z, 1); c.fill(inside & (band < 11), Z, 1); c.fill(inside & (band < 5), Z, 2)
+    for r, t in ((33, 1), (17, 1)):
+        c.fill((np.abs(d - r) < .6) & ((a * r).astype(int) % 120 < 80), Y, t)
+    c.fill((np.abs(np.hypot(xx - cx - 9, (yy - cy + 7) * flat) - 30) < .6) & inside, Z, 3)
+    for k in range(12):  # every moon of a month, round the edge
+        x, y = cx + 55.5 * np.cos(np.radians(k * 30 - 90)), cy + 55.5 / flat * np.sin(np.radians(k * 30 - 90))
+        moons(c, x, y, (0, 1.8, 3.6, 5, 6.4, 20, 20, -6.4, -5, -3.6, -1.8, -.9)[k] or .01, 3.6)
+    nails = []
+    figures = (((-37, 5), (-31, -3), (-23, -6), (-15, -3), (-9, 4), (-1, 7), (7, 3), (13, -5), (22, -9), (30, -6), (35, 0)), ((-15, -3), (-17, -17), (-8, -23), (-1, 7)), ((7, 3), (10, -17), (19, -24), (22, -9)),
+               ((-22, 22), (-20, 15), (-15, 20), (-11, 13), (-7, 20), (-2, 15), (-3, 23), (-22, 22)), ((16, 13), (16, 24), (25, 24), (25, 13), (20, 8), (16, 13)))
+    for pts in figures:
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            c.line(round(cx + x0), round(cy + y0), round(cx + x1), round(cy + y1), C(Y, 1))
+    for f, pts in enumerate(figures):
+        for i, (x, y) in enumerate(pts):
+            x, y = round(cx + x), round(cy + y)
+            if [x, y] in nails:
+                continue
+            if f == 3 and i == 2:  # this one
+                c.rect(x, y, x + 1, y + 1, INK); c.dot(x + 1, y + 1, C(Z, 3))
+                continue
+            c.rect(x - 1, y - 1, x + 2, y + 2, C(Z, 0)); c.rect(x, y, x + 1, y + 1, C(Y, 3)); c.dot(x, y, C(Y, 4)); c.dot(x + 1, y + 1, C(Y, 2))
+            nails.append([x, y])
+    g = rng(1862)
+    for i in range(70):
+        x, y = int(g.uniform(18, 114)), int(g.uniform(12, 96))
+        if np.hypot(x - cx, (y - cy) * flat) < 46 and c.c[y, x] // 8 == RAMP[Z]:
+            c.dot(x, y, C(Y, 3) if i % 4 == 0 else C(K, 2) if i % 2 else C(Z, 4))
+    return framed(c), {'foot': [66, 107], 'cells': [0, 0], 'lies': 'floor', 'glints': nails}
+
+
+def ladder():
+    """There was somebody whose work it was to light them. This is as high as the ladder went."""
+    c, yy, xx = sheet_of(34, 76)
+    for i in range(70):
+        y = 74 - i
+        u = i / 70.
+        x0, x1 = 7 + u * 5, 23 - u * 3
+        for x, t in ((x0, 4), (x0 + 1, 3), (x0 + 2, 1), (x1, 3), (x1 + 1, 2), (x1 + 2, 1)):
+            c.dot(int(x), y, C('soil', t))
+        if i % 9 == 5 and i not in (32, 59):
+            c.rect(int(x0) + 3, y, int(x1) - 1, y, C('soil', 4)); c.rect(int(x0) + 3, y + 1, int(x1) - 1, y + 1, C('soil', 2))
+        if i == 32:
+            c.rect(int(x0) + 3, y, int(x0) + 6, y, C('soil', 4)); c.rect(int(x0) + 5, y + 1, int(x0) + 7, y + 2, C('soil', 2))
+    for i in range(58):  # his pole, and the stub of wax on it
+        x = 28 - i * .1
+        c.dot(int(x), 74 - i, C('umber', 3)); c.dot(int(x) + 1, 74 - i, C('umber', 1))
+    c.map(19, 12, ['..aa.', '.a..a', '....b', 'w..bb', 'W.bb.', 'Wbb..'], {'a': C(St, 4), 'b': C(St, 2), 'w': C('ember', 3), 'W': C(K, 3)})
+    c.outline()
+    return framed(c), {'foot': [16, 75]}
+
+
+def shards(seed):
+    c = Cel(18, 18)
+    g = rng(seed)
+    for i in range(5):
+        x, y = int(g.integers(3, 14)), int(g.integers(5, 14))
+        c.map(x, y, (['ab', '.b'], ['a.', 'bb'], ['b'], ['.a', 'ab'])[int(g.integers(0, 4))], {'a': C(O, 5), 'b': C(Z, 3)})
+    c.rect(8, 12, 10, 12, C(Y, 3)); c.dot(10, 13, C(Y, 1))
+    return laid(c)
+
+
+def near_one(kind):
+    """One that hangs close by: as large as a door, and out."""
+    c, yy, xx = sheet_of(34, 62)
+    for y in range(0, 16):
+        c.rect(16, y, 17, y, C(D, (3, 4, 2, 1)[y % 4]))
+    c.fill((np.hypot(xx - 16.5, yy - 17) < 4) & (np.hypot(xx - 16.5, yy - 17) > 2), D, 3)
+    if kind == 0:
+        solid(c, D, (3, (16, 20), (4, 30), (29, 30)), (4, (16, 20), (4, 30), (12, 30)), (2, (18, 20), (29, 30), (22, 30)), (3, (3, 30), (30, 30), (30, 33), (3, 33)), (1, (5, 34), (28, 34), (27, 54), (6, 54)))
+        c.rect(3, 30, 20, 30, C(D, 5)); c.rect(3, 33, 30, 33, C(D, 1))
+        for x in (5, 16, 27):
+            c.rect(x, 34, x + 1, 54, C(D, 3)); c.rect(x, 34, x, 54, C(D, 4))
+        c.rect(5, 44, 28, 44, C(D, 3)); solid(c, D, (2, (8, 35), (12, 35), (8, 42)), (2, (19, 46), (23, 46), (19, 52)))
+        solid(c, D, (3, (3, 55), (30, 55), (28, 59), (5, 59))); c.rect(3, 55, 20, 55, C(D, 5)); c.rect(5, 59, 28, 59, C(D, 1))
+    else:
+        m = np.hypot((xx - 16.5) / 12.5, (yy - 40) / 14.) < 1
+        c.fill(m, D, 1); c.fill(m & (np.hypot((xx - 11.5) / 5., (yy - 35) / 7.) < 1), D, 2); c.rect(8, 31, 9, 36, C(D, 4)); c.dot(10, 30, C(D, 4))
+        for r in (12.3, 5.4):
+            c.fill((np.abs(np.hypot((xx - 16.5) / (r / 12.5) / 12.5, (yy - 40) / 14.) - 1) < .09) & m, D, 3)
+        c.rect(5, 39, 28, 40, C(D, 3)); c.rect(5, 39, 18, 39, C(D, 4))
+        solid(c, D, (3, (12, 21), (21, 21), (24, 27), (9, 27))); c.rect(12, 21, 18, 21, C(D, 5)); c.rect(9, 27, 24, 27, C(D, 1))
+        solid(c, D, (3, (9, 53), (24, 53), (22, 57), (11, 57))); c.rect(9, 53, 18, 53, C(D, 5)); c.rect(15, 58, 18, 60, C(D, 2))
+    return c
+
+
+def night_things():
+    had = vault_things()
+    out = {**common(O, Y), 'throne': had['throne'], 'gold_heap': had['gold_heap'], 'strongbox': MORE.strongbox(),
+           'collar': collar(), 'sky': sky_floor(), 'ladder': ladder(), 'heap': great_heap(),
+           'lamps_1': lamps_heap(((12, 6, 1, 1), (22, 5, 0, 0), (9, 14, 3, 2), (18, 15, 2, 3), (27, 14, 1, 4)), 36, 34, (1, 1)), 'lamps_2': lamps_heap(((17, 1, 0, 4), (10, 9, 2, 0), (23, 10, 3, 1), (15, 15, 1, 2), (26, 16, 0, 3)), 36, 34, (1, 1)),
+           'shards_1': shards(1870), 'shards_2': shards(1874), 'wick': ([wick(k) for k in range(3)], {'foot': [2, 7], 'cells': [0, 0], 'lies': 'face'}),
+           **held(None, lambda: near_one(0), lambda: near_one(1), lambda: near_one(0))}
+    out['lamp'] = ([moon_lamp(k) for k in range(6)], dict(LAMP, flame=[9, 11]))
+    out.update({'hung_%d' % (k + 1): on_hook(k) for k in range(6)})
+    out.update({'drop_%d' % (k + 1): let_down(k) for k in range(6)})
+    return out
+
+
+def night_deep():
+    """Nothing, and a long way down. What holds all of it up; and on every chain the country had, everybody's lamps, as far as there is anything."""
+    s, g = Section(D), rng(1900)
+    s.lay(s.yy >= 0, 0)
+    piers = ((58, 34), (224, 42), (396, 30))
+    for (x, w), (x2, w2) in zip(piers, piers[1:] + ((piers[0][0] + WIDE, piers[0][1]),)):
+        half = (x2 - x - (w + w2) / 2) / 2.
+        mid = x + w / 2. + half
+        dx = near(s.xx - mid, WIDE)
+        for y0 in (70, 262):
+            dy = near(s.yy - y0, TALL)
+            tall = half * .72
+            over = (np.abs(dx) < half + 1) & (dy > -26) & (dy < tall) & ((dy < 0) | (np.hypot(dx / half, (dy - tall) / tall) > 1))
+            s.lay(over, 1); s.lay(over & (np.hypot(dx / half, (dy - tall) / tall) < 1.06) & (dy >= 0), 2); s.lay((np.abs(dx) < half + 1) & (dy > -26) & (dy < -22), 2)
+    for x, w in piers:
+        off = near(s.xx - x, WIDE)
+        s.lay(np.abs(off) < w / 2., 1); s.lay((off > -w / 2.) & (off < -w / 2. + 3), 2); s.lay((off > -w * .16) & (off < -w * .16 + 1.5), 0); s.lay((off > w * .2) & (off < w * .2 + 1.5), 0)
+        for y0 in (70, 262):
+            m = (np.abs(off) < w / 2. + 4) & (np.abs(near(s.yy - y0 - 2, TALL)) < 5)
+            s.lay(m, 1); s.lay(m & (near(s.yy - y0 - 2, TALL) < -3), 2)
+    s.under[:] = .8
+    light = np.zeros((TALL, WIDE, 4))
+    spots, tries = [], 0
+    while len(spots) < 138 and tries < 9000:
+        tries += 1
+        n = len(spots)
+        size = 2 if n < 16 else 1 if n < 52 else 0
+        x, y = g.uniform(0, WIDE), g.uniform(0, TALL)
+        if all(abs(float(near(np.array(x - q[0]), WIDE))) + abs(float(near(np.array(y - q[1]), TALL))) * .8 > (15, 24, 38)[max(size, q[2])] * (1 if size == q[2] else .7) for q in spots):
+            spots.append((x, y, size))
+    order = g.permutation(len(spots))
+    for i, (x, y, size) in enumerate(spots):
+        x, y = int(x), int(y)
+        long = int(g.uniform(30, 60) * (size + 1.4))
+        for k in range(long):  # its chain, a link and a gap, until one loses it
+            t = (1, 2, 2)[size] - (k > long * .4) - (k > long * .8) * (size > 0)
+            if t > 0 and (k % 4 < 3 or t == 1):
+                yy_, xx_ = (y - k) % TALL, x % WIDE
+                if s.c[yy_, xx_] // 8 == RAMP[D] and s.c[yy_, xx_] % 8 < 3:
+                    s.c[yy_, xx_] = C(D, max(t, s.c[yy_, xx_] % 8 + 1)); s.under[yy_, xx_] = .62
+        rows = ((('mn', 'gk'),), (('.n.', 'mmk', 'Ggk', 'ggk', 'mnk'),), (('..nn..', '..nn..', '.mmnk.', 'mmmnnk', '.Gggd.', '.Gggd.', '.gggd.', 'mmmnnk', '.kkkk.'),))[size][0]
+        key_ = {'m': 4 - (size == 0), 'n': 3, 'k': 2, 'G': 5 if size else 3, 'g': 2, 'd': 1}
+        w, h = len(rows[0]), len(rows)
+        for j, line_ in enumerate(rows):
+            for m, ch in enumerate(line_):
+                if ch != '.':
+                    yy_, xx_ = (y + j) % TALL, (x - w // 2 + m) % WIDE
+                    s.c[yy_, xx_] = C(D, key_[ch]); s.under[yy_, xx_] = .5
+        # and lit: what it adds to the dark
+        wy = y + (1, 2.5, 5)[size]
+        dd = np.hypot(near(s.xx - x + (.5 if size != 1 else 0), WIDE), near(s.yy - wy, TALL))
+        add = np.zeros((TALL, WIDE, 3))
+        for r, rgb in (((8, (9, 6, 1)), (5, (28, 20, 5)), (2.6, (80, 58, 18)), (1.3, (255, 210, 112))), ((13, (9, 6, 1)), (8.5, (30, 21, 6)), (4.4, (88, 64, 20)), (1.7, (255, 220, 128))), ((19, (9, 6, 1)), (12.5, (32, 23, 6)), (7, (84, 61, 20)), (2.7, (255, 226, 144))))[size]:
+            add[dd < r] = rgb
+        more = add.sum(2) > light[..., :3].sum(2)
+        light[more, :3] = add[more]; light[more, 3] = 8 + 240 * (order[i] + 1) / len(spots)
+    s.light = light.round().astype(np.uint8)
+    return s
+
+
 # A king's walls, his things, the rock behind them, and what his floor is strewn with.
 KINGS = {'noon': (noon_rock, noon_things, noon_deep, ('broken_1', 'broken_2', 'crack_1', 'crack_2', 'crack_3')),
          'coin': (coin_rock, coin_things, coin_deep, ('crack_1', 'crack_2', 'crack_3', 'coins_2')),
          'wax': (wax_rock, wax_things, wax_deep, ('broken_1', 'crack_1', 'crack_2', 'crack_3')),
-         'blade': (blade_rock, blade_things, blade_deep, ('broken_1', 'broken_2', 'crack_1', 'crack_2', 'crack_3'))}
+         'blade': (blade_rock, blade_things, blade_deep, ('broken_1', 'broken_2', 'crack_1', 'crack_2', 'crack_3')),
+         'night': (night_rock, night_things, night_deep, ('crack_1', 'crack_2', 'crack_3'))}

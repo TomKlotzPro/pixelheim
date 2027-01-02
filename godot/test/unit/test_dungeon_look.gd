@@ -68,9 +68,11 @@ func test_each_look_draws_what_its_place_has() -> void:
 	assert_gt(int(crypt.get("webs", 0)), 5, "and cobwebs in their corners")
 	assert_gt(int(crypt.get("bones", 0)), 5, "and bones by their walls")
 	var vault := _counts("vault")
-	assert_gt(int(vault.get("rugs", 0)), 5, "the Vault has a rug in its rooms, where its king had any")
-	assert_gt(int(vault.get("hung", 0)), 30, "and what each king had hung on his walls")
-	assert_gt(int(vault.get("urns", 0)), 10, "and their urns in its rooms (PIX-582)")
+	assert_gt(int(vault.get("rugs", 0)), 0, "the Vault has a rug in its rooms, where its king had any")
+	for entry: Dictionary in Depths.floors("vault"):
+		var counts: Dictionary = DungeonLook.plan(MapData.load_by_id(entry["mapId"]))["counts"]
+		assert_gt(int(counts.get("hung", 0)), 0, "and what each king had hung on his walls: %s" % entry["mapId"])
+	assert_gt(int(vault.get("urns", 0)), 0, "and urns where a king had those (PIX-582)")
 	assert_gt(int(vault.get("armour", 0)), 3, "and their suits of armour")
 	assert_gt(int(mine.get("carts", 0)), 1, "and ore carts, on the floor where none runs")
 

@@ -575,7 +575,31 @@
           "forged": 3,
           "find": "vault_hoard",
           "boss": "hollow_king",
-          "light": [0.44, 0.33, 0.2],
+          "reign": "night",
+          "light": [0.5, 0.56, 0.84],
+          "lamps": [1.0, 0.78, 0.46],
+          "unlit": [{"x": 26, "y": 4}, {"x": 30, "y": 4}],
+          "sights": [
+            {"x": 4, "y": 9, "note": "The first king was afraid of the dark, so he took everybody's lamps. Then nobody could see to come and light them."},
+            {"piece": "heap", "x": 3, "y": 12, "on": "stand", "instead": [{"x": 2, "y": 11}, {"x": 3, "y": 11}]},
+            {"piece": "ladder", "x": 15.6, "y": 4.1, "on": "wall"},
+            {
+              "piece": "sky",
+              "x": 15.5,
+              "y": 11.9,
+              "on": "floor",
+              "near": 5.5,
+              "note": "He had the sky put in the floor, with a nail through every star, so that none of them could go out."
+            },
+            {
+              "piece": "collar",
+              "x": 28.5,
+              "y": 5,
+              "on": "wall",
+              "near": 5,
+              "note": "The first collar they made. Nobody had wanted to do the measuring, so it came out too small. He had lamps put on it."
+            }
+          ],
           "plan": {
             "seed": 2575,
             "packs": [{"monsterId": "imp", "size": 2}, {"monsterId": "boneknight", "size": 3}, {"monsterId": "boneknight", "size": 2}],
