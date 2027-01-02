@@ -121,6 +121,8 @@ func _show(figure: Node2D, sprite: Node2D) -> void:
 
 ## Felled, opened up or taken down: its picture goes with it.
 func _gone(figure: Node2D) -> void:
+	# Out of sight at once: a drawing asked for this frame would be of nobody.
+	(shown[figure] as Node2D).hide()
 	(shown[figure] as Node2D).queue_free()
 	shown.erase(figure)
 	moving.erase(figure)

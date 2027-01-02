@@ -59,6 +59,19 @@ func test_nobody_is_left_behind_in_the_water_of_the_map_just_left() -> void:
 	hero.free()
 
 
+func test_one_freed_as_it_comes_is_never_drawn() -> void:
+	var mirror: WaterMirror = WaterMirror.new(_mirrored("overworld"))
+	add_child_autofree(mirror)
+	var stone := Node2D.new()
+	add_child(stone)
+	mirror._show(stone, stone)
+	var shown: Node2D = mirror.shown[stone]
+	stone.free()
+	assert_false(shown.visible)
+	await get_tree().process_frame
+	assert_engine_error_count(0)
+
+
 ## A farm animal is its own picture and walks about: shown as the folk are,
 ## not as a stone (which took its shadow for it).
 func test_a_sheep_on_the_bank_shows() -> void:
