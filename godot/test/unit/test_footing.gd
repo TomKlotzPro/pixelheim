@@ -4,8 +4,9 @@ extends GutTest
 ## by its own hand, right by itself, and the player found them one at a time
 ## (Tom, 2027-01-02). So every map is drawn here as a new hero finds it and as
 ## they leave it, everything built, asked and brought home, and the ground each
-## thing takes is read off its picture (Footing), whoever laid it. What hides or
-## crowds another is for the eye: tools/footing.py points at it.
+## thing takes is read off its picture (Footing), whoever laid it; what one reads,
+## opens or picks up is not lost behind another either (a chest under the shafts'
+## black rock). What else hides or crowds is for the eye: tools/footing.py points.
 
 ## Two things may lean on each other, a pile against a wall: by a quarter of the
 ## narrower one's ground.
@@ -49,10 +50,11 @@ func test_in_the_village_at_every_age() -> void:
 
 
 ## Everything there is to build, to ask, to answer and to bring home, with the
-## first answer to each question, then the second, then the third.
+## first answer to each question, then the second, then the third, the shops
+## grown by then.
 func test_with_everything_done() -> void:
 	for nth in 3:
-		for age in [2, 3, Town.MAX_TIER]:
+		for age: int in [2, 3, Town.MAX_TIER] if nth == 0 else [Town.MAX_TIER]:
 			_all_done(age, nth)
 			_alone("town", "at age %d, everything done, answer %d" % [age, nth])
 		if nth == 0:
@@ -82,6 +84,9 @@ func _all_done(age: int, nth: int) -> void:
 		works += [Royal.ROAD, Royal.MARKET, Royal.WALLS, Royal.YARD, Royal.GARDENS, "statue_of_the_five"]
 		for place: Dictionary in Realm.places():
 			(town.realm.get_or_add("joined", {}) as Dictionary)[place["id"]] = {"day": 1, "kept": true}
+		for shop: String in ["town_shop", "town_smith", "town_alchemist"] if nth > 0 else []:
+			town.properties.append(shop)
+			GameState.holdings.investments()["expansions"].append(shop)
 		for place: String in Routes.places():
 			Routes.tally(GameState.post, place, "bram", 9)
 		Routes.raise_signs(GameState.post)
@@ -95,7 +100,8 @@ func _nth(options: Array, nth: int) -> Dictionary:
 	return options[mini(nth, options.size() - 1)]
 
 
-## No two things set down on map `id` stand on the same ground.
+## No two things set down on map `id` stand on the same ground, and what one has
+## to see there is seen.
 func _alone(id: String, when: String) -> void:
 	KeptGround.forget()
 	var town := GameState.settlement
@@ -139,8 +145,7 @@ func _of_one(one: Dictionary, other: Dictionary) -> bool:
 			or (_run.search(one["name"]) != null and _run.search(other["name"]) != null)
 
 
-## Whether `thing` hangs on `house`'s face: drawn wholly over it, its foot no
-## lower than the wall's.
+## Whether `thing` hangs on `house`'s face: drawn before it, wholly within it.
 func _on_face(house: Dictionary, thing: Dictionary) -> bool:
 	return (house["box"] as Rect2).encloses(thing["box"]) and thing["y"] >= house["y"] - DEEP
 
