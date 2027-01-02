@@ -45757,7 +45757,7 @@ msgid "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was 
 msgstr ""
 
 #: assets/data/tale_isle_letters.json
-msgid "That's %d. The sea has better manners than that. Six, and we'll see what they weigh."
+msgid "That's %s. The sea has better manners than that. Six, and we'll see what they weigh."
 msgstr ""
 
 #: assets/data/tale_isle_letters.json
@@ -51814,6 +51814,10 @@ msgstr ""
 
 #: scripts/features/isle_letters/feature.gd
 msgid "+%d gold"
+msgstr ""
+
+#: scripts/features/isle_letters/feature.gd
+msgid "five"
 msgstr ""
 
 #: scripts/features/isle_letters/tideline.gd

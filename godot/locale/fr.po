@@ -45757,8 +45757,8 @@ msgid "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was 
 msgstr "Ça, c'est moi. (Il la lit, appuyé.) « Veuillez descendre de ma clôture. Elle était droite quand je l'ai achetée. »"
 
 #: assets/data/tale_isle_letters.json
-msgid "That's %d. The sea has better manners than that. Six, and we'll see what they weigh."
-msgstr "Ça fait %d. La mer a de meilleures manières que ça. Six, et on verra ce qu'elles pèsent."
+msgid "That's %s. The sea has better manners than that. Six, and we'll see what they weigh."
+msgstr "Ça fait %s. La mer a de meilleures manières que ça. Six, et on verra ce qu'elles pèsent."
 
 #: assets/data/tale_isle_letters.json
 msgid "That's for my dad, that is. He leaned as well. (He stands up straight. He thinks better of it.)"
@@ -51815,6 +51815,10 @@ msgstr "(Sur l'enveloppe :) « %s. »"
 #: scripts/features/isle_letters/feature.gd
 msgid "+%d gold"
 msgstr "+%d or"
+
+#: scripts/features/isle_letters/feature.gd
+msgid "five"
+msgstr "cinq"
 
 #: scripts/features/isle_letters/tideline.gd
 msgid "The sea has one back"

@@ -200,7 +200,7 @@
     "sorry": "Sorry? So it ought to be. But it isn't."
   },
   "says": {
-    "few": ["That's %d. The sea has better manners than that. Six, and we'll see what they weigh."],
+    "few": ["That's %s. The sea has better manners than that. Six, and we'll see what they weigh."],
     "none": ["Down there, where it's wet. It puts them down with one wave and takes them back with the next."],
     "give_one": ["One a day. Those are the rules. I wrote the rules. This one's only fifty years late."],
     "give": ["%d today. The rules are getting old. So am I. Well, go on. Read me the fronts."],

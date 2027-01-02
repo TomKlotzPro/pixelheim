@@ -46,7 +46,7 @@ func interact(world: World, cell: Vector2i) -> bool:
 			if tide.arms >= LostLetters.WANTS:
 				_weigh(world, npc, 1 if LostLetters.delivered(GameState).is_empty() else ASKS)
 			else:
-				_say(world, npc, says["none"] if tide.arms == 0 else [says["few"][0] % tide.arms])
+				_say(world, npc, says["none"] if tide.arms == 0 else [says["few"][0] % [Text.t("one"), Text.t("two"), Text.t("three"), Text.t("four"), Text.t("five")][tide.arms - 1]])
 		"yours":
 			_say(world, npc, says["yours"], func() -> void:
 				_say(world, {"id": "letter", "name": ""}, says["letter"], func() -> void:
