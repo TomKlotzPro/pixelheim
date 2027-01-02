@@ -58,6 +58,8 @@ func before_each() -> void:
 	GameState.pack = _lent.pack
 	GameState.settlement = _lent.settlement
 	GameState.progression = _lent.progression
+	# Crowned, for the council table to have its ribbons.
+	GameState.mark_seen(Crowning.CROWNED)
 	GameState.progression.quests.merge({
 		"slime_trouble": {"progress": 2, "done": false},
 		"cheese_run": {"progress": 0, "done": false},

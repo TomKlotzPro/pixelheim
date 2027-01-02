@@ -10,6 +10,7 @@ const Plugin := preload("res://scripts/features/realm_map/feature.gd")
 
 func before_each() -> void:
 	GameState.new_game("Tom", "warrior")
+	GameState.mark_seen(Crowning.CROWNED)
 	GameState.pack.gold = 9000
 	GameState.world.steps = 3 * 1440 + 480
 	for name: String in ["captain", "nan"]:

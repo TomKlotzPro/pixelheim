@@ -71,6 +71,7 @@
       "id": "town_star",
       "mapId": "town",
       "door": [6, 18],
+      "settler": "frost_aske",
       "name": "Aske's house",
       "shell": "star",
       "yard": {
@@ -202,10 +203,11 @@
       "sheet": "indoors_maren",
       "reads": {
         "wall_drawings": "The class has drawn you eleven times. Each time the crown gets smaller and the bag gets bigger.",
-        "map_reach": "The Reach, by the whole class. The dragon smiles and the mayor is a potato; Ana says neither is a mistake.",
+        "map_reach": "The Reach, by the whole class. The dragon takes up half of it and the mayor is a potato; Ana says neither is a mistake.",
         "board_frogs": "Ten and a half frogs in chalk, by way of saying sorry. From the seventh on they are smiling.",
         "bucket_leak": "The bucket is the school's. The leak is still yours, from when you lived here."
-      }
+      },
+      "since": {"bells_collar": {"map_reach": "The Reach, by the whole class. The dragon smiles and the mayor is a potato; Ana says neither is a mistake."}}
     }
   ]
 }

@@ -1,0 +1,3 @@
+# The practice ground's harness flags: `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--practice | <candles,straw,targets>:<play,bot[:s],badly,done> | that exercise of practice.json on the practice ground (Practice): play begins it, for the keys; bot plays it to its end, bot:9 its first nine seconds alone; badly, as somebody who isn't looking would; done, the day's were done already; the report's practice= | practice | 679

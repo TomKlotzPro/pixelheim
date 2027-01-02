@@ -74,6 +74,7 @@ func _play() -> void:
 	await held.finished
 	var box := DialogueBox.new()
 	box.npc = {"id": "tale", "name": one["name"], "sprite": one["sprite"], "lines": one["lines"]}
+	world.interaction.talks.offer(box, one.get("choices", []))
 	if one.has("dog"):
 		box.turned.connect(func() -> void:
 			if box.page == int(one["dog"]) and _dog == null:

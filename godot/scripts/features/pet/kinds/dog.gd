@@ -29,7 +29,7 @@ var _glow: PointLight2D
 func wear(at_age: int) -> void:
 	super(at_age)
 	if _glow == null and HEADS[age] == 3:
-		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, Lights.EMBER, Lights.EMBER_ENERGY)
+		_glow = Lights.make(Vector2(0, head_y() / 2.0), GLOWS, Lights.EMBER, Lights.EMBER_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
 
@@ -78,7 +78,7 @@ func _errand(delta: float) -> bool:
 
 
 func _give() -> void:
-	world.fx.show_gains(_brings["gains"], global_position + Vector2(0, _top()), true, true)
+	world.fx.show_gains(_brings["gains"], global_position + Vector2(0, head_y()), true, true)
 	_brings = {}
 
 
@@ -102,7 +102,7 @@ func steps_in(damage: int) -> bool:
 			or GameClock.played() < _next_step_in or global_position.distance_to(world.player.global_position) > STEPS_IN:
 		return false
 	_next_step_in = GameClock.played() + STEPS_IN_EVERY
-	world.fx.float_text(Text.t("%s steps in") % called, global_position + Vector2(0, _top()), BLOW)
+	world.fx.float_text(Text.t("%s steps in") % called, global_position + Vector2(0, head_y()), BLOW)
 	world.fx.dust(global_position)
 	take_hit(damage)
 	return true

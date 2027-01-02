@@ -80,12 +80,13 @@ func test_the_recruits_ask_what_their_quests_ask() -> void:
 			assert_false(RegEx.create_from_string("\\d+ gold").search(line) != null, "%s asks no price: %s" % [recruit["id"], line])
 
 
-func test_the_fountains_age_says_it_wants_the_scale() -> void:
+## A hero who lets Fafnyr sleep sees a City all the same: nothing any age is
+## built of comes from him, and none says it does.
+func test_no_age_waits_for_the_dragon() -> void:
 	for age: Dictionary in Town.ages():
 		for project: Dictionary in age["projects"]:
-			if project["cost"].get("items", {}).has("dragon_scale"):
-				var line: String = age["requires"][0]["line"]
-				assert_string_contains(line, "scale", "age %d tells of the scale" % age["tier"])
+			assert_false(project["cost"].get("items", {}).has("dragon_scale"), project["id"])
+		assert_false("scale" in JSON.stringify(age["requires"]), "age %d" % age["tier"])
 
 
 var _decks := {}
@@ -223,7 +224,7 @@ func test_the_boards_card_names_where_its_reeds_grow() -> void:
 	var asked: Dictionary = Town.project("the_inn")["cost"]["items"]
 	assert_eq(Economy.growing_lines(asked, {}), ["Marsh Reed: the Sunken Marsh."] as Array[String])
 	assert_eq(Economy.growing_lines(asked, {"marsh_reed": 3}), [] as Array[String], "with the reeds, nothing more to say")
-	assert_eq(Economy.growing_lines({"wolf_pelt": 1}, {}), [] as Array[String], "no patch grows a pelt")
+	assert_eq(Economy.growing_lines({"wolf_pelt": 1}, {}), ["Wolf Pelt: sold by Merchant Odo."] as Array[String], "no patch grows a pelt: who sells it")
 
 
 ## A place a card names can be found on the map (PIX-560): every region a
@@ -322,5 +323,5 @@ func test_every_reed_grows_out_of_every_camps_sight() -> void:
 			assert_gt(cell.x, 20, "day %d's reed %s in the marsh's east" % [day, cell])
 			for home: Vector2i in homes:
 				assert_gt(maxi(absi(home.x - cell.x), absi(home.y - cell.y)), sight, "day %d's reed %s by the camp at %s" % [day, cell, home])
-	# Hortense's cart stands in a corner of it (Tracks).
-	assert_gt(grown.size(), 115, "the east's whole stretch grows them in turn")
+	# Hortense's cart stands in a corner of it (Tracks), her meadow in another (Drill).
+	assert_gt(grown.size(), 110, "the east's whole stretch grows them in turn")

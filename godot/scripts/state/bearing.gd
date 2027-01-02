@@ -36,6 +36,10 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var tale := Tales.lead(told, GameState)
 		if not tale.is_empty() and Tales.mornings(told, GameState) == 0:
 			return Gates.detour(tale, progression, settlement, items, discovered).merged({"row": tale["row"]})
+		# Somebody who needs the hero today (Needs).
+		var need := Needs.lead(progression.tracked.trim_prefix(Needs.KEY), GameState) if progression.tracked.begins_with(Needs.KEY) else {}
+		if not need.is_empty():
+			return Gates.detour(need, progression, settlement, items, discovered).merged({"row": need["row"]})
 		# A notice on the bounty board, followed while its quarry lives.
 		var named := Hunts.named(progression.tracked)
 		if not named.is_empty() and Hunts.on_board(named) and Hunts.status(named, board_floors(progression, settlement), progression.hunted) == "wanted":
@@ -532,6 +536,20 @@ static func way_out(from_map: String, to_map: String) -> Vector2i:
 				return first[next]
 			queue.append(next)
 	return NOWHERE
+
+
+## How many doors away from `from_map` every other map is, {map: doors}: what is
+## nearest stands first on the journal's page of who needs the hero.
+static func doors_from(from_map: String) -> Dictionary[String, int]:
+	var far: Dictionary[String, int] = {from_map: 0}
+	var queue: Array[String] = [from_map]
+	while not queue.is_empty():
+		var here: String = queue.pop_front()
+		for next: String in _doors_of(here):
+			if not far.has(next):
+				far[next] = far[here] + 1
+				queue.append(next)
+	return far
 
 
 ## Where a door way_out found on `map_id` leads: the map behind it, "" for

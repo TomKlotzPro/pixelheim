@@ -1,0 +1,4 @@
+# The desk's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+desk | the right hand's desk in the town hall (Desk): who waits at it, how many of them are there, what was answered and, in the village, what that laid out: kite; here 2; given bucket:own; laid bucket

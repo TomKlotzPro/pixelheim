@@ -57,7 +57,8 @@ func every_second(world: World) -> void:
 	if told or _stands() in ["den", "coats", "tell"]:
 		_make_den(world)
 	var dog := _dog(world)
-	if dog == null or is_instance_valid(_run):
+	# (Unmarked, somebody else has him: Bram's flock.)
+	if dog == null or dog.unmarked or is_instance_valid(_run):
 		return
 	if _stands() == "home" and not is_instance_valid(_heel):
 		# Out of a house he was left before, he is by the door.
@@ -279,6 +280,7 @@ func _give_back(world: World, by: Dictionary) -> bool:
 			_heel.look_off()
 		var box := DialogueBox.new()
 		box.npc = {"id": "tale", "name": by["npc"]["name"], "sprite": by["npc"]["sprite"], "lines": [things[i]["said"]]}
+		world.interaction.talks.offer(box, things[i].get("choices", []))
 		world.interaction.talks.once_heard(func() -> void:
 			Tales.keep(ID, "home", Tales.kept(ID, "home", GameState, []) + [things[i]["id"]], GameState)
 			_all_home())

@@ -1,0 +1,22 @@
+{
+  "aimed": {"at": [60, 80, 36, 19], "frames": 1, "foot": [18, 9]},
+  "flame": {"at": [0, 80, 15, 20], "frames": 4, "foot": [7, 17]},
+  "ground": {"at": [0, 0, 84, 80], "frames": 1, "foot": [42, 40]},
+  "lid": {"at": [884, 0, 26, 26], "frames": 4, "foot": [13, 13]},
+  "man": {"at": [104, 0, 42, 48], "frames": 4, "foot": [21, 44]},
+  "mitt": {"at": [96, 80, 17, 17], "frames": 1, "foot": [8, 8]},
+  "pole": {"at": [84, 0, 20, 50], "frames": 1, "foot": [11, 46]},
+  "rest_lid": {"at": [272, 0, 32, 44], "frames": 1, "foot": [16, 40]},
+  "rest_straw": {"at": [304, 0, 34, 44], "frames": 1, "foot": [17, 40]},
+  "ropes_1": {"at": [338, 0, 76, 34], "frames": 1, "foot": [38, 31]},
+  "ropes_2": {"at": [414, 0, 76, 34], "frames": 1, "foot": [38, 31]},
+  "ropes_3": {"at": [490, 0, 76, 34], "frames": 1, "foot": [38, 31]},
+  "smoke": {"at": [566, 0, 17, 32], "frames": 8, "foot": [8, 29]},
+  "stone_0": {"at": [702, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -17},
+  "stone_1": {"at": [728, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -14},
+  "stone_2": {"at": [754, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -19},
+  "stone_3": {"at": [780, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -16},
+  "stone_4": {"at": [806, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -13},
+  "stone_5": {"at": [832, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -18},
+  "stone_6": {"at": [858, 0, 26, 32], "frames": 1, "foot": [13, 29], "wick": -15}
+}

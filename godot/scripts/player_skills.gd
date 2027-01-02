@@ -62,6 +62,9 @@ func cast(index: int) -> void:
 		hero.refuse("No skill on that key yet. Learn more, or set the keys, in Skills.", index)
 		return
 	var skill: Dictionary = skills[index]
+	if hero.swing.mark != null and skill["kind"] == "damage":
+		_practise(skill)
+		return
 	var block := Skills.cast_block(GameState.hero, skill)
 	if block != "":
 		hero.refuse(block, index, func() -> bool: return Skills.cast_block(GameState.hero, skill) == block)
@@ -105,6 +108,15 @@ func cast(index: int) -> void:
 	if skill["kind"] != "heal" or hero.world.foes.in_fight():
 		hero.world.stage.prologue_did("skill")
 	GameState.training.pay_for_skill(skill)
+	_take_turn()
+	if landing != hero.global_position:
+		_step_to(landing, by, skill, targets, open)
+		return
+	_unleash(skill, targets)
+
+
+## The skills' shared turn taken, the hero rooted in the cast.
+func _take_turn() -> void:
 	skill_ready = false
 	turn = SKILL_TURN * (1.0 - float(HeroRules.passives(GameState.hero, GameState.pack)["castHaste"]))
 	_skill_ready_at = GameClock.played() + turn
@@ -113,10 +125,24 @@ func cast(index: int) -> void:
 	hero.casting = true
 	hero.swing.craft.drop()
 	hero.velocity = Vector2.ZERO
-	if landing != hero.global_position:
-		_step_to(landing, by, skill, targets, open)
-		return
-	_unleash(skill, targets)
+
+
+## A strike on what is aimed at on the practice ground (PlayerSwing.mark): all of it to be
+## seen, no price and nobody hurt.
+func _practise(skill: Dictionary) -> void:
+	var swing := hero.swing
+	_take_turn()
+	hero.face(swing.mark.global_position - hero.global_position)
+	hero.drawing.play(hero.art["attack"])
+	Sound.play(Sound.cast_for(String(skill["name"])))
+	var waits := hero.world.fx.skills.cast(skill, hero, [swing.mark])
+	# By id: the exercise may be over before it lands.
+	var aimed := swing.mark.get_instance_id()
+	hero.after(0.15 if waits.is_empty() else waits[0], func() -> void:
+		var there := instance_from_id(aimed) as Node2D
+		if swing.mark != null and there != null:
+			swing.mark = there
+			swing.strikes(Reach.targets.bind(skill)))
 
 
 ## The cast going off: the heal on the hero, the strike on `targets`, or

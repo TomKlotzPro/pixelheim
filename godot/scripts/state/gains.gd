@@ -11,7 +11,8 @@ extends RefCounted
 ## Pure, no nodes: Spoils fills a win as it pays, WorldFx draws it, and the
 ## rules (what a win holds, how two merge, what each row reads, when two
 ## wins rise as one) are tested without a world. A win is
-## {"xp": int, "gold": int, "items": [{"id", "count", "rarity", "name"}]}.
+## {"xp": int, "gold": int, "items": [{"id", "count", "rarity", "name"}]}, and
+## "thanks": int where somebody said it (Thanks).
 
 ## Wins this close together rise as one (PIX-245): a pack felled in a few
 ## blows shows "+36 XP" once, not three "+12 XP" over each other. Seconds
@@ -56,6 +57,8 @@ static func _add(gains: Dictionary, item: Dictionary) -> void:
 static func merge(into: Dictionary, more: Dictionary) -> Dictionary:
 	into["xp"] = int(into["xp"]) + int(more.get("xp", 0))
 	into["gold"] = int(into["gold"]) + int(more.get("gold", 0))
+	if more.has("thanks"):
+		into["thanks"] = int(into.get("thanks", 0)) + int(more["thanks"])
 	for item: Dictionary in more.get("items", []):
 		_add(into, item)
 	return into
@@ -63,12 +66,12 @@ static func merge(into: Dictionary, more: Dictionary) -> Dictionary:
 
 ## Whether a win holds nothing to show.
 static func is_empty(gains: Dictionary) -> bool:
-	return int(gains.get("xp", 0)) <= 0 and int(gains.get("gold", 0)) <= 0 and gains.get("items", []).is_empty()
+	return int(gains.get("xp", 0)) <= 0 and int(gains.get("gold", 0)) <= 0 and int(gains.get("thanks", 0)) <= 0 and gains.get("items", []).is_empty()
 
 
-## The rows a win floats as, from the bottom up: the purse, then each item.
-## Each is {"key" (what a merged win updates in place), "text", "tone" (xp,
-## gold, or the item's rank: common, fine, epic, unique) and "item" (the item's
+## The rows a win floats as, from the bottom up: the purse, each item, then the
+## thanks. Each is {"key" (what a merged win updates in place), "text", "tone" (xp,
+## gold, thanks, or the item's rank: common, fine, epic, unique) and "item" (the item's
 ## id, for its icon; "" for the purse)}; the purse's gold carries its XP as
 ## "then" ("+36 gold · +7 XP"), XP alone is a row of its own. Nothing won is
 ## no row: never "+0 gold".
@@ -92,6 +95,9 @@ static func rows(gains: Dictionary) -> Array[Dictionary]:
 			"text": String(item["name"]) if count == 1 else Text.t("%s x%d") % [item["name"], count],
 			"tone": String(item["rarity"]), "item": String(item["id"]),
 		})
+	var thanks := int(gains.get("thanks", 0))
+	if thanks > 0:
+		out.append({"key": "thanks", "text": Text.t("+1 thanks") if thanks == 1 else Text.t("+%d thanks") % thanks, "tone": "thanks", "item": ""})
 	return out
 
 

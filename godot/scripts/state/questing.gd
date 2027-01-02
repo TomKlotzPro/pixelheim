@@ -24,6 +24,8 @@ var heard_out := true
 ## shown), so the plate at its close doesn't say them again; any other
 ## hand-in's plate has them. Not saved.
 var thanked := ""
+## The quest whose gold the hero has just told its giver to keep (KeepIt). Not saved.
+var left := ""
 
 
 ## What each accepted delivery had at the last look (PIX-206), so a pickup
@@ -203,6 +205,9 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
+			# Led to them as somebody who needs the hero (Needs), one is led on by it.
+			if owner.progression.tracked == Needs.KEY + quest["id"]:
+				owner.progression.tracked = quest["id"]
 			# What the giver hands over to work with, unless it's made already
 			# (three errands asked for reeds, one after another).
 			if progress < int(asked["count"]):
@@ -233,7 +238,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# Handed in, it's no longer followed (PIX-239): the story leads.
 			Journal.let_go(owner.progression)
 			var reward: Dictionary = quest["reward"]
-			var gold := owner.pack.earn(int(reward["gold"]))
+			var gold := owner.pack.earn(0 if left == quest["id"] else int(reward["gold"]))
 			var level_line := owner.spoils.earn_xp(int(reward["xp"]))
 			if reward.has("itemId"):
 				_give(reward["itemId"])
@@ -372,13 +377,14 @@ func deliver(npc_id: String) -> String:
 	if not paid.is_empty():
 		done = Text.t("Delivered: %s. %s.") % [quest["name"], ", ".join(paid)]
 	# What comes home with the answer (PIX-254: Wenna's rope for the river
-	# bridge, mended at the board), a story beat in the log.
-	if quest.has("postscript"):
+	# bridge, mended at the board), a story beat in the log. Nothing where the
+	# mayor's crew has mended it already.
+	if quest.has("postscript") and not Gates.is_open(Gates.by_id("bridge"), owner.progression, owner.settlement, owner.world.discovered):
 		owner.noted.emit([String(quest["postscript"])])
 	# Maren's first letter in Wenna's hands: word goes round that Pixelheim
 	# has a courier, and the post box goes up on the square (PIX-320).
 	if not post_was_open and owner.posting.is_open():
-		owner.noted.emit([Post.opened_line()])
+		owner.noted.emit([Post.opened_line(owner.progression)])
 	# The keepsake already home, the family comes too (PIX-255: Wenna).
 	for line: String in owner.holdings.come_home():
 		done += " " + line
@@ -407,6 +413,7 @@ func choose(quest_id: String, option_id: String) -> String:
 	# The giver's "after" waits for the next day (Quests.after_choice).
 	entry["chosenOn"] = Gathering.day_of(owner.world.steps)
 	owner.last_deed = {"kind": "choice", "of": "%s:%s" % [quest_id, option_id]}
+	Pebbles.did("%s:%s" % [quest_id, option_id], owner)
 	Journal.let_go(owner.progression)
 	var reward: Dictionary = option["reward"]
 	var gold := owner.pack.earn(int(reward.get("gold", 0)))
@@ -468,6 +475,7 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 	if option.is_empty() or owner.world.wayside.has(moment_id):
 		return ""
 	owner.world.wayside[moment_id] = Gathering.day_of(owner.world.steps)
+	Pebbles.did(WaysideMoments.deed(moment_id, option_id), owner)
 	if moment.get("news", false):
 		owner.last_deed = {"kind": "wayside", "of": moment_id}
 	var reward: Dictionary = option["reward"]
@@ -870,8 +878,8 @@ func bells_dawn() -> void:
 
 ## The morning after the Night of Bells: the night over, the clock at its
 ## dawn, the song done, the levels the night earned, and the scale he left
-## in the fountain it builds (only now: it came up behind him mid-scene).
-## Returns what's said.
+## in the fountain, or the fountain it builds (only now: it came up behind him
+## mid-scene). Returns what's said.
 func bells_day() -> Array[String]:
 	owner.progression.bells = Bells.NONE
 	owner.progression.bells_lit.clear()
@@ -886,6 +894,8 @@ func bells_day() -> Array[String]:
 	var built := owner.holdings.scale_in_fountain()
 	if built != "":
 		said.append(built)
+	else:
+		owner.reveals.append("scale:")
 	owner.pack_changed()
 	owner.save_now()
 	return said

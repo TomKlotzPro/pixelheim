@@ -45,7 +45,7 @@ func commission_buff(kind: String) -> float:
 ## built (the town redraws as the hero next sees it), and the last of an age
 ## raises the town to that age. Returns the ledger's line, "" if it can't.
 func fund_project(project_id: String) -> String:
-	if Town.project_blocker(project_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items) != "":
+	if Share.late(owner) != "" or Town.project_blocker(project_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items) != "":
 		return ""
 	var entry := Town.project(project_id)
 	owner.pack.gold -= int(entry["cost"]["gold"])
@@ -55,10 +55,11 @@ func fund_project(project_id: String) -> String:
 
 
 ## Fafnyr's scale in the fountain (PIX-253 step 9): he leaves it in the
-## basin as he goes free at the end of the Night of Bells, and the fountain
-## stands - the masons had the rest of it ready long since - as if funded:
-## its stop on the town's tour, and the Town once its age is whole. Nothing
-## when it stands already. Returns the line, "" for none.
+## basin as he goes free at the end of the Night of Bells, where it lies from
+## then on (PropsLayer.sink_scale). Nobody had paid for the fountain yet: it
+## stands for the scale - the masons had the rest of it ready long since - as
+## if funded, its stop on the town's tour, and the Town once its age is whole.
+## Nothing when it stands already. Returns the line, "" for none.
 func scale_in_fountain() -> String:
 	var project_id := String(Bells.data()["fountain"])
 	if project_built(project_id):
@@ -97,7 +98,7 @@ func _raise(project_id: String, there := false) -> String:
 ## (PIX-322), or a townsfolk's wish stands the next morning (PIX-642).
 ## Returns the ledger's line, "" if it can't.
 func fund_work(work_id: String) -> String:
-	if Town.work_blocker(work_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items, owner.post) != "":
+	if Share.late(owner) != "" or Town.work_blocker(work_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items, owner.post) != "":
 		return ""
 	var entry := Town.work(work_id)
 	owner.pack.gold -= int(entry["cost"]["gold"])
@@ -107,6 +108,7 @@ func fund_work(work_id: String) -> String:
 		# A townsfolk's wish (PIX-642) is built overnight: kept by the day
 		# it was funded, it stands from the next morning.
 		owner.settlement.wishes[work_id] = Gathering.day_of(owner.world.steps)
+		Thanks.teach("wish", owner)
 	else:
 		# Kept with the projects, so a save from before them keeps the ages
 		# its tier had reached (done_projects).
@@ -168,14 +170,20 @@ func till(map_id: String) -> Dictionary:
 
 ## Empties a property's till into the purse; what it held.
 func collect_till(map_id: String) -> int:
+	var gold := empty_till(map_id)
+	if gold > 0:
+		owner.pack.gold += gold
+		owner.pack_changed()
+	return gold
+
+
+## The same for whoever came for it (Takings): only out of the till.
+func empty_till(map_id: String) -> int:
 	if map_id not in owner.settlement.properties:
 		return 0
 	var entry := till(map_id)
 	var gold := int(entry["gold"])
-	if gold > 0:
-		owner.pack.gold += gold
-		entry["gold"] = 0
-		owner.pack_changed()
+	entry["gold"] = 0
 	return gold
 
 
@@ -189,6 +197,22 @@ func expand_property(map_id: String) -> bool:
 	inv["expansions"].append(map_id)
 	owner.pack_changed()
 	return true
+
+
+## Whether the business `map_id` is the hero's and has had its wing built: from
+## the street (HouseArt) and behind its door (MapData.load_tiered).
+func grown(map_id: String) -> bool:
+	return map_id in Town.grown(owner.settlement)
+
+
+## The wings the hero hasn't seen go up yet: just paid for, or in a game saved
+## when one was only more rent. `seen`: they are about to.
+func unseen_wings(seen := false) -> Array:
+	var out := Town.grown(owner.settlement).filter(func(map_id: String) -> bool: return "wing:" + map_id not in owner.progression.story_seen)
+	if seen:
+		for map_id: String in out:
+			owner.mark_seen("wing:" + map_id)
+	return out
 
 
 func steps_now() -> int:
@@ -242,15 +266,21 @@ func fund_venture() -> bool:
 
 ## COLLECT_VENTURE once it's back: {won, payout} or {} if not ready.
 func collect_venture() -> Dictionary:
+	var outcome := settle_venture()
+	if not outcome.is_empty():
+		owner.pack.gold += int(outcome["payout"])
+		owner.pack_changed()
+	return outcome
+
+
+## The same for whoever came for it (Takings): only off Mirelle's table.
+func settle_venture() -> Dictionary:
 	var inv := investments()
 	var venture: Dictionary = inv.get("venture", {})
 	if venture.is_empty() or not Town.venture_ready(venture["at"], steps_now()):
 		return {}
-	var outcome := Town.venture_outcome(venture["stake"], venture["at"])
-	owner.pack.gold += outcome["payout"]
 	inv.erase("venture")
-	owner.pack_changed()
-	return outcome
+	return Town.venture_outcome(venture["stake"], venture["at"])
 
 
 func _savings_now(savings: Dictionary) -> int:
@@ -309,15 +339,15 @@ func come_home(quiet := false) -> Array[String]:
 	return said
 
 
-## The age the town builds next, opened by the story (PIX-253 step 5: the
-## Village, as Old Pell comes home with the ingot): its asks all met,
-## nothing of it built yet, and words for it (town.json `opens`), so the
-## town's tour ends at the board saying so - or as the age before it is
-## finished, for a hero who brought Pell home first. Nothing once any of it
-## is built.
+## The age the town builds next, its thanks all there, whatever brought them
+## (Old Pell home with the ingot, a letter handed over): nothing of it built
+## yet, and words for it (town.json `opens`), so the town's tour ends at the
+## board saying so - or as the age before it is finished, for a hero whose
+## thanks came first. Once: nothing when it has been told (Stage.play_reveals
+## keeps it in the story ledger), or any of it is built.
 func note_age_open() -> void:
 	var tier_number := Town.current_age(owner.settlement)
-	if tier_number <= 0 or not Town.age(tier_number).has("opens"):
+	if tier_number <= 0 or not Town.age(tier_number).has("opens") or owner.has_seen("opens:%d" % tier_number):
 		return
 	if not Town.age_blockers(tier_number, owner.progression, owner.settlement).is_empty():
 		return

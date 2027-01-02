@@ -81,7 +81,7 @@ func wear(at_age: int) -> void:
 		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.ICE, GLOW_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
-	_glow.position.y = _top() / 2.0
+	_glow.position.y = head_y() / 2.0
 	Lights.reach(_glow, GLOWS[age])
 
 
@@ -96,7 +96,7 @@ func _physics_process(delta: float) -> void:
 	if _lies_there <= 0.0:
 		get_up(UP_AGAIN)
 		glad()
-		world.fx.float_text(Text.t("%s was only pretending") % called, global_position + Vector2(0, _top("joy")), UiStyle.GOLD)
+		world.fx.float_text(Text.t("%s was only pretending") % called, global_position + Vector2(0, head_y("joy")), UiStyle.GOLD)
 
 
 ## The last one's feet leave a light where they were.
@@ -259,7 +259,7 @@ func _shine() -> void:
 ## (`several_tails`).
 func _call_tails() -> void:
 	_spent = true
-	world.fx.skill_flash(global_position + Vector2(0, _top() / 2.0), Lights.ICE)
+	world.fx.skill_flash(global_position + Vector2(0, head_y() / 2.0), Lights.ICE)
 	var by := {"key": "several_tails", "stat": HeroRules.weapon_stat(GameState.pack, GameState.hero), "summon": {"row": OF_LIGHT, "seconds": TAILS_S}}
 	for nth in TAILS:
 		var one := Summoned.come(by, world.player)

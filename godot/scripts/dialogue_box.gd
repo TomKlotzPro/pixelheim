@@ -365,7 +365,12 @@ func _pick(index: int) -> void:
 
 
 func _show() -> void:
-	text.text = npc["lines"][page]
+	text.text = Standing.addressed(npc["lines"][page])
+	# A quarrel (Desk): who says each line, their name and face with it.
+	if npc.has("turns"):
+		npc.merge(npc["turns"][page], true)
+		(tab.get_child(0) as Label).text = npc["name"]
+		tab.reset_size()
 	if face != null:
 		face.texture = Faces.of(_speaker(), text.text, npc.get("smiles", []), npc.get("grave", []))
 		_stir(-FACE_PX, Tween.EASE_IN)

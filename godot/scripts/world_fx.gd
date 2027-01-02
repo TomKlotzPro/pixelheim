@@ -173,21 +173,39 @@ func float_text(text: String, at: Vector2, color: Color, big := false, who: Node
 	_rise(label, tween, rise if rise >= 0.0 else (16.0 if big else 12.0), 1.8 if big else 0.6)
 
 
-## How long what somebody says to the hero going by stays (Regard), and how far
-## it rises: small, never burst in, and there to be read.
+## How long what somebody says to the hero going by stays (Regard), a long line
+## longer, and how far it rises: small, never burst in, and there to be read.
 const SAID_S := 1.6
+const SAID_MOST_S := 3.0
 const SAID_RISES := 5.0
+## How far up it may step over what was won there, how far from the screen's
+## edge it keeps, and how far past that edge somebody is still heard.
+const SAID_LIFT := 64.0
+const SAID_EDGE := 4.0
+const SAID_FROM := 48.0
+## From one line of a floating word to the next: the face's own and a Label's spacing.
+const LINE_APART := 3.0
 
 
 ## `text`, said over a head by somebody the hero passes, its top at `at` as
-## float_text's.
+## float_text's: a long one on several lines, the last of them there, and all of
+## it on the screen, whoever stands at its edge.
 func say(text: String, at: Vector2) -> void:
-	var label := _floating(text, UiStyle.CREAM)
-	label.position = Vector2(Ink.centred(_ink(label), at.x), roundf(at.y))
+	var words := Standing.addressed(text)
+	var label := _floating(words if "\n" in words else BanquetScene.in_lines(words), UiStyle.CREAM)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var ink := _ink(label)
+	label.position = Vector2(Ink.centred(ink, at.x), roundf(at.y - (label.text.count("\n") - words.count("\n")) * _line() * CameraRig.LABEL_SCALE))
+	var seen := _view().grow(-SAID_EDGE)
+	if seen.grow(SAID_FROM).has_point(at):
+		var least := seen.position - ink.position
+		label.position.x = roundf(clampf(label.position.x, least.x, maxf(least.x, seen.end.x - ink.end.x)))
+		label.position.y = ceilf(maxf(label.position.y, least.y + SAID_RISES))
 	label.z_index = Foes.OVER_TAGS
 	label.set_meta("born", label.position.y)
+	label.set_meta("most", SAID_LIFT)
 	_stand(label)
-	_rise(label, label.create_tween().set_parallel(), SAID_RISES, SAID_S)
+	_rise(label, label.create_tween().set_parallel(), SAID_RISES, clampf(words.length() / BanquetScene.LETTERS, SAID_S, SAID_MOST_S))
 
 
 ## `text` over a head whose top is `at`, there till whoever asked takes it away
@@ -303,6 +321,9 @@ func keep_clear(reserved: Array[Rect2], over: Array[Rect2] = [], figures: Array[
 		if not others.is_empty():
 			var risen := float(word.get_meta("came", word.position.y)) - word.position.y
 			ceiling = minf(ceiling, TextBudget.room_under(others, Rect2(rect.position + Vector2(0, risen), rect.size), margin) - risen)
+		# What is said is read whole: never up past the top of the screen.
+		if word.has_meta("most") and _view().has_area():
+			ceiling = minf(ceiling, maxf(0.0, rect.position.y - _view().position.y))
 		lifted = minf(up, ceiling)
 		(stand as Node2D).position.y = -lifted
 		rect.position.y -= lifted
@@ -418,6 +439,14 @@ func shown() -> Array[Rect2]:
 	return out
 
 
+## Every word over the world taken away: with the world held (a scene, a box) they would
+## hang there all through it.
+func hush() -> void:
+	for stand in get_children():
+		if stand.has_meta("word"):
+			stand.queue_free()
+
+
 ## Where what rises over the world may still go (PIX-345: the Victory card
 ## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.
@@ -520,10 +549,21 @@ static func _ink(label: Label) -> Rect2:
 
 
 ## The pixels a floating word draws (its outline apart), in the world's
-## pixels from its label's top left: the face's ink at the label scale.
+## pixels from its label's top left: the face's ink at the label scale, each of
+## its lines in the middle of the widest.
 static func ink_of(text: String) -> Rect2:
-	var ink := Ink.of_text(text, UiStyle.bold_font(), FLOAT_PX)
+	var lines := text.split("\n")
+	var wides := Array(lines).map(func(line: String) -> float: return _measure(line).x / CameraRig.LABEL_SCALE)
+	var ink := Rect2()
+	for i in lines.size():
+		var line := Ink.of_text(lines[i], UiStyle.bold_font(), FLOAT_PX)
+		line.position += Vector2((wides.max() - wides[i]) / 2.0, i * _line())
+		ink = ink.merge(line) if i > 0 else line
 	return Rect2(ink.position * CameraRig.LABEL_SCALE, ink.size * CameraRig.LABEL_SCALE)
+
+
+static func _line() -> float:
+	return UiStyle.bold_font().get_height(FLOAT_PX) + LINE_APART
 
 
 ## The face's own measure of `text`, in the world's pixels.
@@ -726,6 +766,15 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 	_hold(win, tallied)
 
 
+## The `gold` a talk has brought, over the hero once its `box` is closed, unless the world
+## goes with it; nothing for none, nor for what they were told to keep (KeepIt).
+func earned(gold: int, box: Node) -> void:
+	box.tree_exited.connect(func() -> void:
+		if gold > 0 and not box.has_meta(KeepIt.KEPT) and is_instance_valid(world) and world.is_inside_tree():
+			Sound.play("coin_gain")
+			show_gains({"gold": gold}, world.player.global_position + OVER_HERO, true, true))
+
+
 ## What a chest or a find on the ground at `feet` held: one of a kind comes up
 ## out of it, named, and hangs there in its light (LootPop.keepsake); anything
 ## else floats up `over` it as any win does.
@@ -858,7 +907,7 @@ func _lay_out(win: Dictionary) -> void:
 
 
 ## One row of a win: its mark (an item's icon when there's art for it, the
-## purse's coin for gold) and its words in the row's colour, about the row's
+## purse's coin for gold, a folded note for a thanks) and its words in the row's colour, about the row's
 ## foot so it bursts about its middle; the purse's XP after its gold in the
 ## XP's own colour (PIX-340: "+36 gold · +7 XP", one line).
 func _gain_row(row: Dictionary) -> Node2D:
@@ -875,12 +924,15 @@ func _gain_row(row: Dictionary) -> Node2D:
 		art = ItemIcons.texture(row["item"])
 	elif row["tone"] == "gold":
 		art = UiStyle.coin()
+	elif row["tone"] == "thanks":
+		# The folded note of the journal's pages, a pixel of it one of the world's.
+		art = Ink.part(Book.texture("journal/thanks"), Rect2(0, 4, 11, 8))
 	if art != null:
 		var icon := Sprite2D.new()
 		icon.name = "icon"
 		icon.texture = art
 		icon.centered = false
-		icon.scale = Vector2.ONE * GAIN_ICON
+		icon.scale = Vector2.ONE * (1.0 if row["tone"] == "thanks" else GAIN_ICON)
 		# Bright at night, as the words are (PIX-221).
 		icon.material = Lights.unshaded()
 		line.add_child(icon)
@@ -907,7 +959,7 @@ func _fit_row(line: Node2D) -> void:
 	var indent := side + 2.0 if icon != null else 0.0
 	var left := Ink.centred(Rect2(0, 0, indent + ink.size.x + after, 0), 0.0)
 	if icon != null:
-		icon.position = Vector2(left, -roundf((words.y + side) / 2.0))
+		icon.position = Vector2(left, -roundf((words.y + icon.texture.get_size().y * icon.scale.y) / 2.0))
 	label.position = Vector2(left + indent - ink.position.x, -words.y)
 	if then != null:
 		then.size = then.get_minimum_size()

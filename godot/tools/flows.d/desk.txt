@@ -1,0 +1,13 @@
+# The right hand's desk in the town hall (features/desk): its flows, as in tools/flows.txt.
+# E at the desk hears the two who wait there, a line each, and the first answer settles it: it is written down, and they make for the door.
+desk-hear | --map town_hall --at 16,5 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --day 2 --hour 9:00 --keys e,wait,e,wait,e,wait,1,wait,e,wait --wait 0.4 | open=none desk=nobody;.here.[0-2];.given.bucket:own;.laid.nothing | town story rooms
+# The morning after, nobody: E is what one finds on it.
+desk-empty | --map town_hall --at 16,5 --town-tier 2 --house-tier 1 --seen standing:1,standing:2,desk:bucket:own --day 3 --hour 9:00 --keys e --wait 0.4 | open=none desk=nobody;.here.0;.given.bucket:own;.laid.nothing | town story rooms
+# Before the village calls them its right hand there is no desk.
+desk-before | --map town_hall --at 16,5 --town-tier 2 --seen standing:1 --day 2 --hour 9:00 | desk= | town story rooms
+# Every quarrel settled leaves something out in the village.
+desk-village | --map town --at 31,16 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --desk rail:bench --day 3 --hour 9:00 | desk=.*laid.bucket_forge.school_slate.washing_1.beehive.signpost.bench_wide | town story
+# A gate on the grass pays at once, and stands there until it is put right; then it is down.
+desk-toll | --map town_hall --at 16,5 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --desk grass --day 10 --hour 9:00 --keys e,wait,e,wait,s,s,s,wait,e,wait,e,wait --wait 0.4 | open=none desk=.*given.*grass:toll.* gold=120 pebbles=0:-1/1.last.desk:grass:toll:black | town story rooms
+desk-toll-stands | --map town --at 31,16 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --desk grass:toll --pebbles desk:grass:toll --day 3 --hour 9:00 | desk=.*laid.*gate_shut.* | town story
+desk-toll-gone | --map town --at 31,16 --town-tier 2 --house-tier 1 --seen standing:1,standing:2 --desk grass:toll --pebbles desk:grass:toll:righted --day 3 --hour 9:00 | desk=.*given.*grass:toll.*laid.((?!gate_shut).)* | town story

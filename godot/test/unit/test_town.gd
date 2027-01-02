@@ -88,6 +88,14 @@ func test_rent_fills_a_till_by_the_day() -> void:
 	assert_gt(int(state.holdings.till("town_shop")["earned"]), 300, "the Holdings count all it earned")
 
 
+## Whoever buys one is told at once what it pays and where the money waits.
+func test_every_keeper_says_what_their_business_pays() -> void:
+	for map_id: String in Town.deeds():
+		var said := String(Town.deeds()[map_id]["sold"]) % Town.daily_rent(map_id, false, 4)
+		assert_string_contains(said, " %d gold a day" % Town.daily_rent(map_id, false, 4))
+		assert_string_contains(said, "the shop", "%s: and where it is to be had" % map_id)
+
+
 func test_an_owner_pays_less_and_gets_the_days_pick() -> void:
 	state.world.map_id = "town_shop"
 	state.pack.gold = 100000
@@ -109,24 +117,25 @@ func test_a_project_waits_for_its_age_then_for_its_price() -> void:
 	state.settlement.town_tier = 1
 	var blocker := func() -> String:
 		return Town.project_blocker("street_lamps", state.progression, state.settlement, state.pack.gold, state.pack.items)
-	assert_string_contains(blocker.call(), "two of the relics", "PIX-204: no floor named while the gate is barred")
+	assert_string_contains(blocker.call(), "Twenty thanks", "its age is not open yet")
 	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
-	assert_string_contains(blocker.call(), "settler")
+	assert_string_contains(blocker.call(), "Twenty thanks", "two keepsakes alone don't make a Village")
 	state.settlement.settlers.append("settler_iva")
+	state.settlement.settlers.append("saltmere_wenna")
 	state.pack.gold = 100
 	assert_eq(blocker.call(), "The treasury asks 150 gold.")
 	state.pack.gold = 1000
 	assert_eq(blocker.call(), "It takes 3\u00a0×\u00a0Marsh Reed.")
 	state.pack.items["marsh_reed"] = 3
 	assert_eq(blocker.call(), "")
-	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, 99999, {"dragon_scale": 9}), "Finish the Village")
+	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, 99999, {"sea_glass": 9}), "Finish the Village")
 
 
 func test_the_last_project_of_an_age_raises_the_town() -> void:
 	state.new_game("Robin", "warrior")
 	state.settlement.town_tier = 1
 	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
-	state.settlement.settlers.append("settler_iva")
+	state.settlement.settlers.append_array(["settler_iva", "saltmere_wenna"])
 	state.pack.gold = 5000
 	state.pack.items.merge({"marsh_reed": 8, "wolf_pelt": 2})
 	assert_eq(state.holdings.fund_project("street_lamps"), "Street lamps: built. Go and see.")
@@ -220,9 +229,35 @@ func test_expansions_cost_once_on_owned_businesses() -> void:
 	state.pack.gold = 5000
 	assert_false(state.holdings.expand_property("town_shop"), "not owned")
 	state.settlement.properties.append("town_shop")
+	assert_false(state.holdings.grown("town_shop"), "bought, and no bigger yet")
 	assert_true(state.holdings.expand_property("town_shop"))
 	assert_false(state.holdings.expand_property("town_shop"), "once")
 	assert_eq(state.pack.gold, 4000)
+	assert_true(state.holdings.grown("town_shop"), "its wing stands")
+	assert_has(Town.raised(state.settlement), "town_shop")
+	assert_does_not_have(Town.done_projects(state.settlement), "town_shop", "and the board knows nothing of it")
+
+
+## A wing goes up before its owner's eyes once, whether it was paid for a minute
+## ago or in a game saved when it was only more rent: nothing says so but the
+## ledger of what has been seen.
+func test_a_wing_is_seen_going_up_once() -> void:
+	state.settlement.properties.append("town_smith")
+	state.settlement.investments = {"expansions": ["town_smith", "town_shop"]}
+	assert_eq(state.holdings.unseen_wings(), ["town_smith"], "of what is the hero's")
+	assert_eq(state.holdings.unseen_wings(true), ["town_smith"], "still to be seen till then")
+	assert_eq(state.holdings.unseen_wings(), [], "and never again")
+
+
+
+## A business grown opens on its bigger room once that is drawn, and is still
+## the same place to whoever asks where the hero is.
+func test_a_grown_business_opens_on_its_bigger_room() -> void:
+	for map_id: String in Town.deeds():
+		var wide := MapData.load_tiered(map_id, [map_id], 1)
+		assert_eq(wide.id, map_id)
+		assert_eq(wide.variant, "@2" if FileAccess.file_exists("res://assets/maps/%s@2.json" % map_id) else "", map_id)
+		assert_eq(MapData.load_tiered(map_id, [], 1).variant, "", "%s, as it was till then" % map_id)
 
 
 ## The bank's page says when the caravan is back by the clock the HUD shows,

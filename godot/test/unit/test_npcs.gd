@@ -24,9 +24,9 @@ func test_town_folk_follow_the_town_tier() -> void:
 func test_recruits_wait_in_the_wilds_until_they_settle() -> void:
 	# Bertil lives in the Deepwood (PIX-584): he stays when Loras goes.
 	var waiting := Npcs.on_map("deepwood", 1, [])
-	assert_eq(_ids(waiting), ["deep_bertil", "settler_loras"])
-	assert_eq(Vector2i(waiting[1]["x"], waiting[1]["y"]), Vector2i(6, 24))
-	assert_eq(_ids(Npcs.on_map("deepwood", 1, ["settler_loras"])), ["deep_bertil"])
+	assert_eq(_ids(waiting), ["deep_bertil", "mercy_dob", "settler_loras"])
+	assert_eq(Vector2i(waiting[2]["x"], waiting[2]["y"]), Vector2i(6, 24))
+	assert_eq(_ids(Npcs.on_map("deepwood", 1, ["settler_loras"])), ["deep_bertil", "mercy_dob"])
 	assert_has(_ids(Npcs.on_map("town", 1, ["settler_loras"])), "settler_loras")
 
 
@@ -244,13 +244,16 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					if String(when["sceneId"]).begins_with(Tales.KEY):
 						assert_false(Tales.by_id(String(when["sceneId"]).trim_prefix(Tales.KEY)).is_empty(), "%s: a tale told" % npc["id"])
 						continue
-					assert_has(hired + told + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, one of the guard hired, or a word said" % npc["id"])
+					var back: Array = Mercy.folk().map(func(each: Dictionary) -> String: return Mercy.pebble(each["id"], "back"))
+					assert_has(hired + told + back + [Bells.collar_id(), String(Company.data()["sceneId"])], String(when["sceneId"]), "%s: the dragon freed, Bram home from his chapter, one of the guard hired, one who gave up been back, or a word said" % npc["id"])
 				"settler":
 					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])
 				"joined", "kept", "owed":
 					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
 				"chosen":
 					pass
+				"righted":
+					assert_true(Pebbles.deed(when["deed"]).has("right"), "%s: a hard deed, put right" % npc["id"])
 				_:
 					fail_test("%s: a beat of no kind we know: %s" % [npc["id"], when["kind"]])
 			assert_false(entry["lines"].is_empty(), "%s says something" % npc["id"])
@@ -406,6 +409,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"joined":
 					# A place that is the crown's now (Realm).
 					assert_false(Realm.place(of).is_empty(), where)
+				"desk":
+					# What the right hand settled at the small desk (Desk).
+					assert_true(Desk.answers().has("desk:" + of), where)
 				"court":
 					# What the crown decided (Court).
 					assert_true(Court.answers().has("court:" + of), where)
@@ -427,6 +433,9 @@ func test_every_deed_line_is_a_real_deed() -> void:
 				"royal":
 					# A work of the crown's, ordered (Royal).
 					assert_false(Royal.work(of).is_empty(), where)
+				"share":
+					# The hero's share left to the village, or asked for twice (Share).
+					assert_true(of == "" or not Pebbles.deed("share:" + of).is_empty(), where)
 				_:
 					fail_test("%s: a deed of no kind we know" % where)
 			var line: String = own[key]

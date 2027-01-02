@@ -13,7 +13,8 @@ extends RefCounted
 ## last column stands its `cost` in gold, or a `price` in words (owned, max,
 ## done); by its name its `tag` (worn, junk) and its `note` (a gem, a level).
 ## At Buy and Sell it also has the `item_id` and the `piece` its card
-## measures, and the `count` of a stack.
+## measures, and the `count` of a stack; one that only borrows an item's icon says
+## `no_thing`, and has no weight.
 
 ## The counter it is a tab of.
 var counter: ShopScreen

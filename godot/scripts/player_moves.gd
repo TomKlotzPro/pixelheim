@@ -93,6 +93,8 @@ func pace_now() -> float:
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if hero.carrying != null:
 		pace *= hero.carry_pace
+	# A stove on their back (Loads).
+	pace *= Loads.pace(GameState.post)
 	var on := Packs.cell_of(hero.global_position)
 	pace *= float(hero.world.map.drag.get(on, 1.0)) * Blizzard.pace
 	# The crown's road is quicker to walk (Royal).
@@ -309,9 +311,10 @@ func _inside(heading: Vector2) -> Array:
 		return feet.intersects(Rect2(at - Enemy.FEET / 2.0, Enemy.FEET)) and heading.dot((at - feet.get_center()).normalized()) < 0.5)
 
 
-## Past a swing's strike, or with the bow still drawn, a roll takes over.
+## Past a swing's strike, or with the bow still drawn, a roll takes over; never
+## under a load that slows them.
 func can_dodge() -> bool:
-	return hero.can_act() and dodge_ready and (not hero.attacking or hero.swing.drawn or hero.swing.past_strike())
+	return hero.can_act() and dodge_ready and Loads.pace(GameState.post) >= 1.0 and (not hero.attacking or hero.swing.drawn or hero.swing.past_strike())
 
 
 ## A quick roll the way the hero is heading (or facing): a burst of speed and

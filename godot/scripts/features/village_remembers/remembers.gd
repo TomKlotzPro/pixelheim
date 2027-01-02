@@ -177,7 +177,7 @@ static func show_dragon(view: MapView, up: bool) -> void:
 		dragon.add_to_group("decor")
 		var forge := forge_of(view)
 		if forge != null:
-			var slates := HouseArt.point("smith", Vector2.ZERO, HouseArt.about("smith")["roof"])
+			var slates := HouseArt.point(forge_piece(view), Vector2.ZERO, HouseArt.about("smith")["roof"])
 			dragon.position.x = slates.x
 			dragon.offset.y += slates.y
 			dragon.material = MapLayer.see_through_material()
@@ -189,6 +189,12 @@ static func show_dragon(view: MapView, up: bool) -> void:
 		view.set_meta("forge_dragon", dragon)
 	if dragon != null:
 		dragon.visible = up
+
+
+## The picture it wears, its wing up or not: what hangs on it is placed from
+## that one's foot (HouseArt.point).
+static func forge_piece(view: MapView) -> String:
+	return "smith" + (HouseArt.GROWN if view.homes.any(func(house: Dictionary) -> bool: return house["piece"] == "smith" + HouseArt.GROWN) else "")
 
 
 ## Hilda's forge as it stands, null while it is a ruin.

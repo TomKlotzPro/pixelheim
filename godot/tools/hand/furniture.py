@@ -5,6 +5,7 @@ import sys
 from things_shapes import *
 from masonry import rubble
 from rooms import strokes, nudge
+from named import GIVEN
 
 # ---- letters for what is placed by hand, one a tone, from dark to light; * + - ~ shine
 K = key(timber='012345', cocoa='ABCDE', blackiron='abcde', ash='.fghij', ivory='pqrst', wine='FGHIJ', tar='uvwxyz', moss='KLMNO', rust='UVWXYZ', gilt='6789=')
@@ -1034,6 +1035,53 @@ def desk():
     return stand(c, 2, 1, flame=f)
 
 
+def desk_small():
+    """The right hand's: deal, one drawer, its short leg stood on a law. The ink has dried; the ruler is the mayor's."""
+    c, yy, xx, cx, y1 = piece(2, 1, 8)
+    c.rect(6, 15, 27, 20, C(OAK, 0)); leg(c, 4, 15, y1, 3, OAK, 3); leg(c, 26, 15, y1 - 3, 3, OAK, 2)
+    c.rect(24, y1 - 2, 31, y1, C('wine', 2)); c.rect(24, y1 - 2, 31, y1 - 2, C('wine', 3)); c.rect(25, y1 - 1, 31, y1 - 1, C('ivory', 3)); c.rect(24, y1, 31, y1, C('wine', 1))
+    panel(c, 10, 15, 22, 20, OAK, 2); c.rect(15, 17, 17, 17, C('gilt', 3)); c.rect(15, 18, 17, 18, C('gilt', 1))
+    top(c, 2, 7, 30, 12, 31, 2, OAK, 4)
+    c.map(6, 7, ['.sssssss', 'srrqrrrs', 'srqrrqs.', 'ssssss..'], K)
+    c.rect(15, 11, 23, 11, C('thatch', 4)); c.rect(15, 12, 23, 12, C('thatch', 2))
+    for x in (17, 19, 21):
+        c.dot(x, 11, C('thatch', 1))
+    c.map(18, 7, ['.w.', 'wvw', 'vvu'], K); c.line(19, 7, 22, 3, C('ivory', 3)); c.dot(22, 3, C('ivory', 4))
+    c.rect(25, 10, 29, 10, C('gilt', 2)); f = candle(c, 26, 9, 2)
+    return stand(c, 2, 1, flame=f)
+
+
+def named(name):
+    """What the mayor gave with a name, on a nail at home (named.py)."""
+    draw, w, h = GIVEN[name]
+    wide = 1 + (w > 14)
+    c = Cel(wide * 16 + 2, 34)
+    x, y = (c.w - w) // 2, (11 if h < 20 else 6)
+    draw(c, x, y)
+    c.rect(c.w // 2 - 1, y - 2, c.w // 2, y - 2, C(IRON, 4)); c.rect(c.w // 2 - 1, y - 1, c.w // 2, y - 1, C(IRON, 2))
+    return hang(c, wide)
+
+
+def named_two():
+    """The first two on one nail's width of wall, where a hut has no more."""
+    c = Cel(18, 34)
+    GIVEN['page'][0](c, 1, 9); c.dot(6, 9, C(IRON, 2)); c.dot(6, 8, C(IRON, 4))
+    GIVEN['key'][0](c, 9, 15)
+    c.rect(12, 13, 13, 13, C(IRON, 4)); c.rect(12, 14, 13, 14, C(IRON, 2))
+    return hang(c, 1)
+
+
+def named_three():
+    """All three together, for as long as the hero lives there: the page, and the key and the whistle under it."""
+    c = Cel(22, 34)
+    GIVEN['page'][0](c, 5, 4); c.rect(10, 2, 11, 2, C(IRON, 4)); c.rect(10, 3, 11, 3, C(IRON, 2))
+    for x, draw in ((1, 'key'), (11, 'whistle')):
+        GIVEN[draw][0](c, x, 19)
+        mid = x + GIVEN[draw][1] // 2
+        c.rect(mid, 17, mid + 1, 17, C(IRON, 4)); c.rect(mid, 18, mid + 1, 18, C(IRON, 2))
+    return hang(c, 1)
+
+
 def desk_reading():
     """Three nights of the same page: the folio, the brass ring she measures with, tallow on everything."""
     c, yy, xx, cx, y1 = piece(3, 2, 10)
@@ -1614,6 +1662,7 @@ def herb_bed():
 def laid():
     return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'herb_bed': herb_bed(),
             'coal_bed': stand([coal_bed(i) for i in range(4)], 3, 1, flame=[24, 9]),
+            'desk_small': desk_small(), **{'named_' + name: named(name) for name in GIVEN}, 'named_two': named_two(), 'named_three': named_three(),
             'desk_orders': desk_orders(False), 'desk_orders_shut': desk_orders(True), 'desk_counting': desk_counting(), 'notice_dagger': notice_dagger()}
 
 

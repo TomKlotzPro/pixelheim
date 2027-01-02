@@ -59,7 +59,7 @@ const PLACES := {
 	"chest": [Vector2i(26, 30), Vector2(-5, -8)],
 	"notices": [Vector2i(36, 21), Vector2(4, -8)],
 	"wanted": [Vector2i(47, 22), Vector2(-4, -8)],
-	"cask": [Vector2i(28, 18), Vector2(5, -8)],
+	"cask": [Vector2i(20, 25), Vector2(5, -8)],
 	"bench": [Vector2i(31, 26), Vector2(-4, -8)],
 	"bed": [Vector2i(59, 30), Vector2(6, -8)],
 	"far_lamp": [Vector2i(49, 30), Vector2(0, -3)],

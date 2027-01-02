@@ -15,7 +15,7 @@ PAPER = ['fff6d6', 'f6e2b0', 'e2c48c', 'bc9664', '8a6848']
 RED = ['d8583c', 'b83a38', '8a2a38', '5a1c30']
 WINE = ['9c4a44', '6a2c3a', '4c2032']
 WAX = ['fffbe6', 'f4e2c0', 'd0ac90']
-CROWN = ['.....l.....', 'l....g....g', 'gl..lgg..gg', 'glg.lgg.ggG', 'gllglgggggG', 'ggggggggggG', 'GGGGGGGGGGG', 'gggggggggGG']
+LETTER = ['lllllllllll', 'dllllllllld', 'ldllllllldl', 'lldllllldll', 'llldlrldlll', 'llllrrrllll', 'lllllrlllll', 'ddddddddddd']
 GUARD = ('captain', 'twins', 'nan', 'john', 'wick')
 
 def at(x, z, up=0):
@@ -126,10 +126,10 @@ def view(who=()):
         if y % 9 == 0 or (x + j % 2 * 9) % 18 == 0: p.step({(x, y)}, WALL, 1)
         elif y % 9 == 1 and (x * 5 + j) % 13 < 6: p.step({(x, y)}, WALL, -1)
     fl = {q for q in t if q[1] >= 61}; p.tone(fl, FLOOR, lambda x, y: .6 + lit(x, y - 8) / 21 + flat(x, y) * .8 - .4); p.step({q for q in fl if math.floor((q[0] - 94) / (q[1] - 21) * 3.1) != math.floor((q[0] - 93) / (q[1] - 21) * 3.1)}, FLOOR, 1)
-    # two windows on the night, the moon in one and the keep in the other; between them the crown's colours
+    # two windows on the night, the moon in one and the keep in the other; between them the letter on its cloth
     a, b = window(p, 38, t), window(p, 150, t); m = oval(36, 19, 3.6, 3.6) & a; p.veil(oval(36, 19, 6, 6) & a, 'a8b8e0', .3); p.put(m, 'fdf6dc'); p.put(oval(37.4, 20.2, 1.4, 1.2) & m, 'e0d8c4'); p.put({(42, 28), (34, 31), (40, 14), (152, 14), (146, 22), (155, 27)}, 'dfe8f8')
     k = (box(147, 30, 153, 46) | poly((146, 30), (150, 21), (154, 30)) | box(143, 38, 157, 46)) & b; p.put(k, '191f42'); p.put({(149, 34), (149, 35), (145, 41), (154, 41), (154, 42)}, 'ffc860'); leads(p, 38, a - m); leads(p, 150, b - k)
-    bn = fill([(83, 4, 1), (106, 4, 1), (106, 36, 1), (94.5, 41, 1), (83, 36, 1)]) & t; p.put(near(bn) & t, K); p.tone(bn, RED, lambda x, y: 1.35 + math.sin((x - 81) * .56) * .8); p.put({q for q in bn if q[1] in (6, 7) or q[0] in (84, 104)}, BRASS[2]); p.rows(89, 16, CROWN, {'l': BRASS[0], 'g': BRASS[1], 'G': BRASS[2]})
+    bn = fill([(83, 4, 1), (106, 4, 1), (106, 36, 1), (94.5, 41, 1), (83, 36, 1)]) & t; p.put(near(bn) & t, K); p.tone(bn, RED, lambda x, y: 1.35 + math.sin((x - 81) * .56) * .8); p.put({q for q in bn if q[1] in (6, 7) or q[0] in (84, 104)}, BRASS[2]); p.rows(89, 16, LETTER, {'l': PAPER[0], 'd': PAPER[2], 'r': RED[1]})
     # the council's chairs, and who sits in the last
     for s in (-1, 1): side_chair(p, s, 1.86, 2.34, t); side_chair(p, s, 1.22, 1.56, t)
     w = OAK[1:]; bk = fill([(83, 64, 1), (83, 38, 1), (87, 35), (94.5, 33.6), (102, 35), (106, 38, 1), (106, 64, 1)]); p.ink(bk, w, K, 2); inn = box(86, 41, 103, 64); p.put(inn, WINE[1]); p.put(rim(inn, 0, -1) | rim(inn, -1, 0), WINE[2]); p.put({(x, y) for x, y in inn if (x + y) % 6 == 0 and (x - y) % 6 == 0}, WINE[0]); [p.ink(oval(x, 36.5, 2, 2), BRASS, K, 1) for x in (83.5, 105.5)]

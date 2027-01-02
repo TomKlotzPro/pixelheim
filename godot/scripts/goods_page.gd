@@ -321,7 +321,7 @@ func _narrowed(whole: TextureRect, less: int) -> Control:
 ## say, `pick` takes the one pressed. `signs` has a stamp to go after the
 ## word of some of them, by their place. As large as leaves them all on the
 ## page.
-func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> void:
+func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}, lit_at := tab) -> void:
 	var on := sheet("tabs")
 	Layout.clear(on)
 	var px := int(m["size"]) + 1
@@ -339,7 +339,7 @@ func show_ribbons(m: Dictionary, names: Array, pick: Callable, signs := {}) -> v
 			wide.append(roundf(Book.wide(Text.t(names[at]), px, true) / Book.PX) + after[at] + 2.0 * pad)
 			x -= wide[at] + float(m["gap"])
 	for at in names.size():
-		var open := at == tab
+		var open := at == lit_at
 		var middle := float(m["middle_open" if open else "middle"])
 		var chip := Control.new()
 		chip.position = Vector2(x, 0) * Book.PX

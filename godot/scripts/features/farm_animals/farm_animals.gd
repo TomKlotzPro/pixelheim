@@ -23,18 +23,20 @@ const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
 ## lane between the two cottages and their gardens; the yard behind the
-## house by the inn; the meadow by the east lawn's garden; the field along
-## the river's bank, a column short of the water (a cow is wider than its
-## cell: on the bank's last column its tail stood in the river).
+## house by the inn; the meadow by the east lawn's garden; the field between
+## that garden and where one practises (PracticeGround), a column short of the
+## water (a cow is wider than its cell: on the bank's last column its tail
+## stood in the river).
 const MARENS_YARD := Rect2i(18, 4, 8, 2)
 const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(63, 21, 3, 9)
+const RIVER_FIELD := Rect2i(58, 26, 4, 4)
 ## Where the sheep graze once the Royal Gardens have their meadow; with the
-## cows instead if the crown's recruits shoot there (Yards.WORKS).
+## cows and to the bank instead if the crown's recruits shoot there (Yards.WORKS).
 const RIVERSIDE := Rect2i(62, 28, 4, 6)
+const TO_THE_BANK := Rect2i(58, 26, 8, 4)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
@@ -71,7 +73,7 @@ const HERD := [
 ## wall, loose (a fence there closed the way round the town), and in the
 ## farmstead's yard.
 const NORTH_PASTURE := Rect2i(57, 36, 3, 4)
-const ORCHARD := Rect2i(34, 58, 12, 4)
+const ORCHARD := Rect2i(37, 58, 9, 4)
 const FARMYARD := Rect2i(57, 59, 5, 1)
 const REACH := [
 	{"sheet": "sheep", "pen": NORTH_PASTURE, "age": 2},
@@ -88,7 +90,7 @@ const HERDS := {"town": HERD, "overworld": REACH}
 ## Wren's horse, at every age: beside Wren on the Reach until they move in
 ## (npcs.json), then by their post in the town.
 const WREN := "settler_wren"
-const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(35, 3, 2, 4)}
+const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(42, 8, 2, 2)}
 
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
@@ -109,7 +111,7 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var pen: Rect2i = entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
-			area = _grazing(map, kept, RIVER_FIELD if kept.has(Yards.DUMMY) else RIVERSIDE)
+			area = _grazing(map, kept, TO_THE_BANK if kept.has(Yards.DUMMY) else RIVERSIDE)
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]
@@ -160,6 +162,7 @@ static func kept_on(map: MapData, decks: Variant, pieces: Array) -> Dictionary:
 	var out := Hamlet.kept_on(map, decks)
 	if map.id == "town":
 		out.merge(Yards.kept())
+		out.merge(PracticeGround.cells())
 	for piece: Dictionary in pieces:
 		for cell: Vector2i in piece["cells"]:
 			out[cell] = true
@@ -206,6 +209,9 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.actors.add_child(flocks)
 			view.set_meta("sparrows", flocks)
 		var herd := plan_herd(view.data, GameState.town_tier(), kept, GameState.settlement.settlers)
+		# Put in by the hero today (the hand lent to Bram), they stay in.
+		if view.data.id == "town" and Hands.lent("flock", GameState):
+			herd = herd.filter(func(one: Dictionary) -> bool: return one["kind"] != "sheep")
 		if herd.is_empty():
 			return
 		var node := Herd.new(herd, view.actors)

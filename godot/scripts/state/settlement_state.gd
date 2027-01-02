@@ -38,6 +38,25 @@ var banquet := {}
 ## The villagers' tales under way and told (Tales), by id: {beat, day, begun,
 ## answers, kept}; saved only once one is begun or put off.
 var tales := {}
+## The day's small work people thanked the hero for (Thanks.KEPT), by kind: how
+## many of each; saved only once there is one.
+var thanks := {}
+## The last few thanks, the newest first, each "kind:whose" (Thanks.last); saved only
+## once there is one.
+var notes: Array[String] = []
+## The last day a hand was lent, by job (Hands); saved only once one was.
+var hands := {}
+## The day the hero last practised and how many times (Practice); saved only once they have.
+var practice := {}
+## What the hero knows each place lacks and what each had of it today (Wants); saved
+## only once something was heard.
+var wants := {}
+## The hero's share of the village's purse (Share): {day, thanks, waits}; saved
+## only once they have one.
+var share := {}
+## What Prudence brings in from the hero's tills (Takings): {day, bag, mat, brought};
+## saved only once she has gone round.
+var takings := {}
 ## Additive web fields: null means absent.
 var bard_song: Variant = null
 var investments: Variant = null
@@ -58,6 +77,13 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.pets = data.get("pets", {}).duplicate(true)
 	town.banquet = data.get("banquet", {}).duplicate(true)
 	town.tales = data.get("tales", {}).duplicate(true)
+	town.thanks = data.get("thanks", {}).duplicate()
+	town.notes.assign(data.get("notes", []))
+	town.hands = data.get("hands", {}).duplicate()
+	town.practice = data.get("practice", {}).duplicate()
+	town.wants = data.get("wants", {}).duplicate()
+	town.share = data.get("share", {}).duplicate()
+	town.takings = data.get("takings", {}).duplicate()
 	return town
 
 
@@ -84,3 +110,17 @@ func write_into(state: Dictionary) -> void:
 		state["banquet"] = banquet.duplicate(true)
 	if not tales.is_empty():
 		state["tales"] = tales.duplicate(true)
+	if not thanks.is_empty():
+		state["thanks"] = thanks.duplicate()
+	if not notes.is_empty():
+		state["notes"] = notes.duplicate()
+	if not hands.is_empty():
+		state["hands"] = hands.duplicate()
+	if not practice.is_empty():
+		state["practice"] = practice.duplicate()
+	if not wants.is_empty():
+		state["wants"] = wants.duplicate()
+	if not share.is_empty():
+		state["share"] = share.duplicate()
+	if not takings.is_empty():
+		state["takings"] = takings.duplicate()

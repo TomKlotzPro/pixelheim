@@ -244,6 +244,28 @@ QUARTER['prudence'] = dict(
     held={0: [('frame', 'c', 0)], 1: [('frame_s', 'r', 0)]}, give='l',
     task=[{}, {'r': [(28, 29), (32, 32), (28, 31)], 'front': 'r', 'head': (0, 1)}, {'r': [(28, 29), (32, 32), (26, 31)], 'front': 'r', 'head': (0, 1), 'face': 'shut'}, {'head': (0, 1)}])
 
+# Out for the hero's takings (Takings): the ledger left at home, a satchel at her hip, flat as she sets out and round as she
+# comes back (its first five rows are her collar and the strap), and a purse in the hand she holds out.
+STRAP = {0: R('..WWffWw....... .ttWWWw........ ..ttww......... ...ttu......... ....ttu........'),
+         1: R('....tuWf..... ....tuWWw.... ....tu....... ...tu........ ...tu........'),
+         2: R('.......WWWWWw.. ...........ut.. ..........ut... .........ut.... ........ut.....')}
+FLAT = {0: R('.....ttukkkk... ......tkTtttk.. ......kTtttuk.. ......kttyuUk.. ......kuttuUk.. .......kkkkk...'),
+        1: R('..kkkkk...... .kTtttuk..... .kttyuUk..... .kuttuUk..... ..kkkkk......'),
+        2: R('...kkkkut...... ..kTttku....... ..kTttuk....... ..ktttuk....... ..kuttUk....... ...kkkk........')}
+ROUND = {0: R('.....ttukkkkk.. ......tkTTTTtk. ......kTtttttuk ......ktttyttuk ......ktttyyuUk ......kuttttuUk .......kuuuUUk. ........kkkkk..'),
+         1: R('.kkkkkkk..... kTTttttuk.... kTtttttuk.... kttyytuUk.... kutttuuUk.... .kuuuUUk..... ..kkkkk......'),
+         2: R('..kkkkkut...... .kTTtttku...... kTtttttuk...... kttttttuk...... kutttuuUk...... kuuttuuUk...... .kuuuUUk....... ..kkkkk........')}
+
+
+def satchelled(bag):
+    """Her own drawing with the satchel on it, and nothing in her hands."""
+    own = {k: v for k, v in QUARTER['prudence'].items() if k not in ('rest', 'held', 'task')}
+    return {**own, 'over': {f: (x, 0, STRAP[f] + bag[f]) for f, x in ((0, -5), (1, -6), (2, -10))}, 'gives': 'purse',
+            'props': {'purse': (R('..y.y.. ...t... ..tTt.. .tTttu. tTtttuu tttyuuU .uuuUU.'), (3, 1))}}
+
+
+QUARTER['prudence_out'], QUARTER['prudence_laden'] = satchelled(FLAT), satchelled(ROUND)
+
 # A coat's skirts, and a scarf over its collar: somebody has knitted it in the colour of a lamp.
 COAT = {0: (-4, 4, R('.AAabbb. .AaYabb. AAaaabbb AaaYabbB')), 1: (0, 4, R('AAab AaaB AaabB AaabB')), 2: (-4, 4, R('.AAaabb. .AaaabB. AAaaabbB AaaaabbB'))}
 SCARF = {0: (-4, 0, R('.yYYYYy. ..yoYo.. ....yY.. ....oy..')), 1: (-4, 0, R('.yYYyo.. ..yY....')), 2: (-4, 0, R('.yYYYYy. '))}

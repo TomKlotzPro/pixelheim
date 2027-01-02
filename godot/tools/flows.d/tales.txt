@@ -14,4 +14,4 @@ tale-followed | --map mountain_road --at 17,26 --day 3 --hour 11:00 --seen maren
 # Once it is told its page says so, and the village keeps something of it.
 tale-journal | --map town --town-tier 4 --day 3 --hour 11:00 --seen maren_confession --tale last_bucket:told journal | tale=last_bucket:told open=journal_screen | story screen
 # Heard to its end, it is told, and the plate says what it paid.
-tale-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket:tell --talk-to settler_tomas --keys e,wait,e,wait | tale=last_bucket:told open=none | town story
+tale-told | --map town --town-tier 4 --day 3 --hour 11:00 --tale last_bucket:tell --talk-to settler_tomas --keys e,wait,down,down,wait,e,wait,e,wait | tale=last_bucket:told pebbles=0:1/1.last.tale:last_bucket:torrent:white open=none | town story

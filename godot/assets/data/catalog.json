@@ -343,7 +343,8 @@
       "weight": 5,
       "value": 12,
       "description": "Rolls beautifully downhill.",
-      "restoreHp": 15
+      "restoreHp": 15,
+      "standsFor": "trade_cheese"
     },
     "branns_lunch": {
       "name": "Brann's Lunch",
@@ -961,6 +962,78 @@
       "value": 20,
       "description": "Baked for the festival, won at the ring toss, eaten far too fast.",
       "restoreHp": 50
+    },
+    "trade_cheese": {
+      "name": "Bram's Cheese",
+      "category": "misc",
+      "sprite": "cheese",
+      "weight": 3,
+      "value": 8,
+      "trade": true,
+      "description": "A whole wheel, less one slice. Bram says that's how he checks it."
+    },
+    "trade_wool": {
+      "name": "Mira's Wool",
+      "category": "misc",
+      "sprite": "pelt",
+      "weight": 3,
+      "value": 14,
+      "trade": true,
+      "description": "A bale, carded by Mira. It smells of a sheep with opinions."
+    },
+    "trade_herring": {
+      "name": "Salt Herring",
+      "category": "misc",
+      "sprite": "fish",
+      "weight": 4,
+      "value": 8,
+      "trade": true,
+      "description": "A barrel from Saltmere. One lid for the fish, one for the smell."
+    },
+    "trade_lemons": {
+      "name": "Lemons",
+      "category": "misc",
+      "sprite": "apple",
+      "weight": 3,
+      "value": 24,
+      "trade": true,
+      "description": "From over the sea. Marta sold them as yellow onions until somebody bit one."
+    },
+    "trade_oil": {
+      "name": "Lamp Oil",
+      "category": "misc",
+      "sprite": "potion",
+      "weight": 3,
+      "value": 12,
+      "trade": true,
+      "description": "Out of Blackiron's black shale. Keep it away from whatever you lit to read this."
+    },
+    "trade_honey": {
+      "name": "Mirefen Honey",
+      "category": "misc",
+      "sprite": "potion",
+      "weight": 2,
+      "value": 10,
+      "trade": true,
+      "description": "Old Pike says his bees have never stung a customer. He has had two."
+    },
+    "trade_cider": {
+      "name": "Greyhold Cider",
+      "category": "misc",
+      "sprite": "potion",
+      "weight": 4,
+      "value": 14,
+      "trade": true,
+      "description": "From the fort's own orchard. It stood through the siege, and it tastes like it."
+    },
+    "trade_furs": {
+      "name": "Frostgate Furs",
+      "category": "misc",
+      "sprite": "pelt",
+      "weight": 3,
+      "value": 20,
+      "trade": true,
+      "description": "Off Gunnar's wagon. Nothing in it was ever a yeti. He checks."
     },
     "sea_glass": {
       "name": "Sea Glass",

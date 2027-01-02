@@ -148,6 +148,35 @@ func shoo(hero: Vector2i, cell: Vector2i) -> void:
 			Sound.play("animal_%s" % animal["kind"])
 
 
+## How the hens take the hero on `hero` (Pebbles): to them, 1, whom people love; off, -1,
+## from one they fear; and 0, as hens. Within so many cells of them, and faster.
+const SEES := 4.0
+const HURRIES := 1.8
+
+
+func hens_see(hero: Vector2i, how: int) -> void:
+	for animal in animals:
+		if animal["kind"] not in ["hen", "chick"]:
+			continue
+		animal.erase("sees")
+		if how != 0 and not asleep and Vector2(animal["cell"] - hero).length() <= SEES:
+			animal["sees"] = [hero, how]
+			animal["wait"] = minf(animal["wait"], 0.4 * animal["sprite"].speed_scale)
+
+
+## The cell beside `animal` it goes to for the hero it sees: no nearer than beside them,
+## where it stands if none is better.
+func _for_hero(animal: Dictionary) -> Vector2i:
+	var hero: Vector2i = animal["sees"][0]
+	var how: int = animal["sees"][1]
+	var best: Vector2i = animal["cell"]
+	for way: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var next: Vector2i = animal["cell"] + way
+		if next in animal["area"] and not _taken.has(next) and next != hero and how * (next - hero).length_squared() < how * (best - hero).length_squared():
+			best = next
+	return best
+
+
 ## A frame of one animal's day: walking on to its goal, or standing until
 ## it steps again.
 func _live(animal: Dictionary, delta: float) -> void:
@@ -167,13 +196,14 @@ func _live(animal: Dictionary, delta: float) -> void:
 			animal.erase("goal")
 			animal.erase("shooed")
 			animal["wait"] = (animal["dice"] as RandomNumberGenerator).randf_range(STAND.x, STAND.y)
+			sprite.speed_scale = animal["calm"]
 			_pose(sprite, "sleep" if asleep else "idle")
 		return
 	animal["wait"] -= delta
 	if animal["wait"] > 0.0:
 		return
 	var cell: Vector2i = animal["cell"]
-	var next := FarmAnimals.step(animal["area"], cell, _taken, animal["dice"])
+	var next := _for_hero(animal) if animal.has("sees") else FarmAnimals.step(animal["area"], cell, _taken, animal["dice"])
 	if next == cell or FarmAnimals.elbowed(animal["kind"], next, _taken, cell) or body.test_move(body.global_transform, Vector2(next - cell) * MapView.TILE):
 		animal["wait"] = STAND.x
 		return
@@ -186,6 +216,7 @@ func _set_off(animal: Dictionary, next: Vector2i) -> void:
 	var cell: Vector2i = animal["cell"]
 	_taken[next] = true
 	animal["goal"] = next
+	sprite.speed_scale = animal.get_or_add("calm", sprite.speed_scale) * (HURRIES if animal.has("sees") else 1.0)
 	_pose(sprite, "walk", Gait.dir_of(next - cell))
 
 

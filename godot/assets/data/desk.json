@@ -1,0 +1,138 @@
+{
+  "about": "The right hand's desk in the town hall (Desk): the quarrels too small for a mayor, two people each (`who`), one case a morning at most, from `from` to `to` o'clock, never two mornings running, in this order; the first is there the day the desk is, till `first`. `needs`, how the list of who needs the hero says it; `talk`, who of the two says what (0 or 1); an answer (`options`: its button, who says what to it) lays something out in the village (Yards.RULINGS, by desk:<case>:<answer>), and both speak of it afterwards (npcs.json's deedLines). `mine` and `yours`, where the two stand before the desk and say `aside` until they are heard. `busy`, the mayor's, who isn't listening; `empty`, what one finds at the desk with nobody there.",
+  "from": 6,
+  "to": 13,
+  "first": 20,
+  "mine": {"x": 15, "y": 6, "face": "right"},
+  "yours": {"x": 18, "y": 6, "face": "left"},
+  "aside": ["We're next. Well, I am.", "We're next. I was here first."],
+  "waits": "%s and %s are at your desk in the town hall, not speaking to each other.",
+  "busy": [
+    "Me? I can't hear a thing. I'm counting. (The ledger is upside down.)",
+    "A quarrel? What quarrel? (He turns the page very loudly.) Your desk is the small one."
+  ],
+  "empty": [
+    "Your desk. One leg's too short. The mayor has put a law under it.",
+    "Nobody this morning. The ink has dried up again.",
+    "In the drawer: a ruler, some string, half a biscuit. The other half was yesterday.",
+    "From here one can see what the mayor is writing. It's a boat."
+  ],
+  "cases": [
+    {
+      "id": "bucket",
+      "who": ["villager_ana", "smith"],
+      "needs": "Settle it between Ana and Hilda: one bucket, two of them",
+      "talk": [[0, "There's one bucket at the well. One. She takes it every morning."], [1, "I bring it back."], [0, "It comes back HOT."]],
+      "options": [
+        {
+          "id": "own",
+          "label": "A bucket for the forge",
+          "line": [1, "My own bucket. (She's trying to look as if it were nothing.) I'll paint an anvil on it."]
+        },
+        {
+          "id": "fill",
+          "label": "Whoever warms it fills it, for everybody",
+          "line": [1, "Every morning? For the whole village? ...Before they're up, then. Nobody has to know."]
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "who": ["kid_pip", "kid_nell"],
+      "needs": "Settle it between Pip and Nell: whose kite it is",
+      "talk": [[0, "It's my kite. I found it!"], [1, "In a tree! And who climbed the tree?"], [0, "I said WHICH tree."]],
+      "options": [
+        {"id": "turns", "label": "Take turns, and write them down", "line": [1, "I'll do the writing. ...How do you write that he's had four turns already?"]},
+        {"id": "two", "label": "Make two small ones out of it", "line": [0, "TWO? Then we can race them! Mine's the one that wins."]}
+      ]
+    },
+    {
+      "id": "steam",
+      "who": ["settler_mira", "alchemist_vex"],
+      "needs": "Settle it between Mira and Vex: whose fault green is",
+      "talk": [
+        [0, "Her kettle steams in through my window. I had twelve yards of white wool."],
+        [1, "And now you've twelve yards of green, child. I don't even charge."]
+      ],
+      "options": [
+        {
+          "id": "river",
+          "label": "Dry the wool down by the river",
+          "line": [0, "Right down there, every washday? (She looks at her wool.) ...It'll see some sun. So will I."]
+        },
+        {
+          "id": "green",
+          "label": "Call it Pixelheim green, and sell it",
+          "line": [0, "Pixelheim green. (She holds it up to the light.) ...Could she do me a blue?"]
+        }
+      ]
+    },
+    {
+      "id": "bees",
+      "who": ["shrine_keeper", "villager_ana"],
+      "needs": "Settle it between Old Hessa and Ana: the bees at the shrine",
+      "talk": [
+        [0, "Her bees come up to the shrine. People come there for the quiet."],
+        [1, "They like the humming! It hums, they hum. They think it's a very big bee."]
+      ],
+      "options": [
+        {
+          "id": "stay",
+          "label": "Let them stay, and give them a hive",
+          "line": [0, "In the shrine's own yard. (She listens.) ...It's the same note. I'd never noticed."]
+        },
+        {
+          "id": "home",
+          "label": "Plant them something better at home",
+          "line": [1, "Better than a shrine? (She counts on her fingers.) Marigolds! Nobody says no to a marigold."]
+        }
+      ]
+    },
+    {
+      "id": "grass",
+      "who": ["elder", "shopkeeper"],
+      "needs": "Settle it between Maren and Odo: the path across the grass",
+      "talk": [
+        [0, "Everybody cuts across the grass to get to his shop. There's a path there now. Nobody ever planted a path."],
+        [1, "The shortest way to a bargain! You can't argue with FEET!"]
+      ],
+      "options": [
+        {"id": "sign", "label": "It's a path now. Give it a signpost", "line": [1, "A SIGNPOST? With my name on it? ...With my name and an ARROW?"]},
+        {
+          "id": "scarecrow",
+          "label": "Stand a scarecrow in the middle",
+          "line": [0, "It won't scare anybody. But they'll go round. One doesn't walk through somebody."]
+        },
+        {
+          "id": "toll",
+          "label": "Put a gate on it. A penny a head, for me",
+          "gold": 90,
+          "line": [0, "(Maren looks at you for some time.) I had asked for a scarecrow. I see they've sent one."]
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "who": ["innkeeper", "villager_bram"],
+      "needs": "Settle it between Sela and Bram: the rail he leans on",
+      "talk": [[0, "He leans on my rail. All day. Since spring. It leans back, now."], [1, "It's a good rail. It listens."]],
+      "options": [
+        {
+          "id": "wood",
+          "label": "He pays rent for it, in firewood",
+          "line": [1, "Rent? For leaning? (He thinks it over, leaning.) ...Firewood, then. I can lean on that on the way."]
+        },
+        {
+          "id": "bench",
+          "label": "He mends it, and gets a bench",
+          "line": [0, "A bench. By the door, where I can see him. (She's nearly smiling.) He can watch the rail from there."]
+        },
+        {
+          "id": "stop",
+          "label": "He stops leaning",
+          "line": [1, "Stops? (He takes his elbow off the desk. He looks at it. It has nowhere to go.) ...Since when do people just STAND?"]
+        }
+      ]
+    }
+  ]
+}

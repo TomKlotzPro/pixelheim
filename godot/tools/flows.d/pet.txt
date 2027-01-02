@@ -8,7 +8,7 @@
 # points at it.
 pet-walks | --map town --at 40,27 --pet dog:0:fawn:Biscuit --walk r,r,l,l,l,d --wait 1.5 | map=town pet=dog:0:up:100%:[12]\.\d:idle | town
 pet-door | --map overworld --at 49,38 --pet cat:1:grey:Soot --walk d,d,d,d --wait 1.5 | map=town pet=cat:1:up:100%:[12]\.\d:idle | travel town
-pet-line | --map blackiron --at 52,30 seamless --pet dog:3:black:Biscuit --walk r,r,r,r,r --wait 1.5 | map=overworld pet=dog:3:up:100%:0\.9:idle | travel field
+pet-line | --map blackiron --at 52,30 seamless --pet dog:3:black:Biscuit --walk r,r,r,r,r --wait 1.5 | map=overworld pet=dog:3:up:100%:[12]\.\d:idle | travel field
 pet-sits | --map town --at 40,27 --pet dog:4:russet:Biscuit --wait 8 | pet=dog:4:up:100%:[12]\.\d:sit | town
 pet-sleeps | --map town_inn --pet cat:0:black:Soot --wait 21 | map=town_inn pet=cat:0:up:100%:[12]\.\d:sleep | rooms town
 pet-bed | --map town_inn --pet dog:2:fawn:Biscuit sleep --wait 2 | map=town_inn pet=dog:2:up:100%:[12]\.\d:sleep | rooms town

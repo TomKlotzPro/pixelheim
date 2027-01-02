@@ -367,13 +367,13 @@ func have_seen_row(id: String) -> void:
 
 ## What "Put it all away" takes out of the pack: materials and odd things.
 ## What one eats or drinks stays with the hero, and so do the lantern that
-## lights their way and what a quest or the story waits for. Asked for one
-## category alone, all of that one but those.
+## lights their way, the trade's goods and what a quest or the story waits
+## for. Asked for one category alone, all of that one but those.
 func to_put_away(of := "misc") -> Array[String]:
 	var out: Array[String] = []
 	for item_id: String in owner.pack.items:
 		var costs := {item_id: int(owner.pack.items[item_id])}
-		if under(of, item_id) and item_id != Lights.HAND_LANTERN \
+		if under(of, item_id) and item_id != Lights.HAND_LANTERN and not Wants.is_bulky(item_id) \
 			and owner.questing.delivery_dip(costs).is_empty() and owner.questing.story_dip("barrel", costs).is_empty():
 			out.append(item_id)
 	return out

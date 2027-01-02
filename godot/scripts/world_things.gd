@@ -206,12 +206,12 @@ func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 ## middle alone), with the hero up against one of its posts, or hiding them,
 ## who stand behind it in its own cell (the hint said E, and E did nothing),
 ## unless what stands there answers for itself: the post box, by the bounty
-## board.
+## board, or the first of the morning's loads (E opened the board).
 func meant(cell: Vector2i) -> Vector2i:
 	for kind in rows:
 		if rows[kind].has("wide"):
 			for by: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT, world.player_cell, world.player_cell + Vector2i.LEFT, world.player_cell + Vector2i.RIGHT]:
-				if rows[kind]["on"].call(by) and takes(cell) == &"":
+				if rows[kind]["on"].call(by) and takes(cell) == &"" and LoadsLayer.at(world.view, cell).get("what", "brought") == "brought":
 					return by
 	return cell
 
@@ -560,8 +560,16 @@ func _open_ledger(cell: Vector2i) -> void:
 	if _ledger_at(cell) == "hall":
 		world.add_child(preload("res://scripts/town_hall_screen.gd").new())
 	else:
-		world.add_child(preload("res://scripts/bank_screen.gd").new())
-		world.hud.hint("bank")
+		open_bank()
+
+
+## Mirelle's bank, from her table or a word with her: a wing paid for goes up as
+## it closes.
+func open_bank() -> void:
+	var bank := preload("res://scripts/bank_screen.gd").new()
+	bank.tree_exited.connect(world.stage.after_board)
+	world.add_child(bank)
+	world.hud.hint("bank")
 
 
 ## Whether a post box stands on `cell`: the square's, or a waystation's.

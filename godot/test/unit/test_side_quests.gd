@@ -34,6 +34,17 @@ func test_the_town_sends_the_hero_out_once_maren_has_asked() -> void:
 	assert_string_contains(state.questing.resolve_quests("smith"), "Black Iron for the Forge")
 
 
+## Whoever lets the story wait is asked all the same, by the name the village
+## gives them, as the roads there open to it.
+func test_a_name_in_the_village_opens_a_favour_too() -> void:
+	for quest: Dictionary in Quests.all().filter(func(each: Dictionary) -> bool: return each.has("orRank")):
+		state.progression.story_seen.clear()
+		for rank in range(1, int(quest["orRank"]) + 1):
+			assert_false(state.questing.quest_open(quest), "%s: not at rank %d" % [quest["id"], rank - 1])
+			state.mark_seen(Standing.seen_id(rank))
+		assert_true(state.questing.quest_open(quest), quest["id"])
+
+
 func test_a_hubs_side_quest_waits_for_its_first_word() -> void:
 	assert_eq(state.questing.resolve_quests("saltmere_rook"), "", "Rook waits until Wenna's smugglers are dealt with")
 	state.progression.quests["wenna_smugglers"] = {"progress": 3, "done": true}

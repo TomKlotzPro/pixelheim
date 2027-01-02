@@ -185,7 +185,7 @@ static func news(on: World, camp: Dictionary) -> void:
 
 
 static func _report_of(camp: Dictionary) -> String:
-	return Text.t("%s: \"%s\"") % [Guard.one(camp["lead"])["name"], camp["report"]]
+	return Text.t("%s: \"%s\"") % [Guard.one(camp["lead"])["name"], Standing.addressed(camp["report"])]
 
 
 # --- The word -----------------------------------------------------------------
@@ -225,7 +225,7 @@ func begin() -> void:
 	GameState.mark_dirty()
 	_since = 0.0
 	Sound.play("boss_sighted")
-	captain.say(Battles.data()["charge"][0], true)
+	captain.say(Battles.data()["charge"][0] if GameState.has_seen(Crowning.CROWNED) else Text.t("For Pixelheim!"), true)
 	_rise()
 	soldiers[1].say(Battles.data()["charge"][1])
 	soldiers[3].say(Battles.data()["charge"][2])

@@ -143,9 +143,8 @@ func field_reading() -> String:
 
 func field_status() -> String:
 	for node in world.get_children():
-		var hall := node as TownHallScreen
-		if hall != null:
-			return hall.status.text
+		if node is TownHallScreen or node is ShopScreen:
+			return (node as GoodsPage).status.text
 	return ""
 
 

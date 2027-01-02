@@ -238,7 +238,7 @@ static func plan(map: MapData, kept: Dictionary, grown: Array[Dictionary] = []) 
 		# Gunnar's lodge with its walls up blocks the open ground under its
 		# roof too, as a waystation's hut (PIX-557's review: a hero behind it
 		# was lost, a barrel hidden).
-		if entry.get("art", "") in ["lodge_half", "lodge_up"]:
+		if entry.get("art", "") in ["lodge_half", "lodge_up", "guard_town"]:
 			piece["cells"] = Routes.hut_cells(map, entry["cell"])
 		if piece["kind"] == "stand":
 			if not fits(map, piece["cells"], kept, blocks, entry.get("paved", false), entry.get("hedge", false)):

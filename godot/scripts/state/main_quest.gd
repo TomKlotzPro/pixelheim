@@ -84,6 +84,9 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			return when["settlerId"] in settlement.settlers
 		"settlers":
 			return settlement.settlers.size() >= int(when["count"])
+		"animal":
+			# One of Hortense's walks with the hero (Pets).
+			return Pets.beside(settlement) != ""
 		"project":
 			return when["projectId"] in Town.done_projects(settlement)
 		"seen":
@@ -137,6 +140,9 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			# A step the story hasn't written yet (PIX-253 steps 8 and 9
 			# had home waiting so, until step 10 wrote it): never met.
 			return false
+		"road":
+			# A gate open to this hero, by the story or by their name (Gates).
+			return Gates.is_open(Gates.by_id(when["gateId"]), progression, settlement, GameState.world.discovered)
 		"chapterDone":
 			# A whole chapter told (PIX-257: the Night of Bells, the dragon
 			# freed, opens the Kings' Vault).
@@ -183,6 +189,22 @@ static func chapter_at(progression: ProgressionState, settlement: SettlementStat
 		return 0
 	var next := next_step(progression, settlement)
 	return int(next["chapter_number"]) if not next.is_empty() else chapters().size() + 1
+
+
+## The number a chapter is told by. Maren's letters go out in any order, so their
+## chapters are counted as they were begun (their pages lie in the ledger in that
+## order; one begun before there were pages goes by its place): nobody reads
+## « Chapter 3 » before a 2.
+static func told_as(number: int, progression: ProgressionState, settlement: SettlementState) -> int:
+	var roads := range(1, chapters().size() + 1).filter(func(at: int) -> bool: return chapters()[at - 1].get("anyOrder", false))
+	if number not in roads:
+		return number
+	var reach := _reach(steps(), progression, settlement)
+	var own := progression.story_seen.find(card_id(number))
+	var before := roads.filter(func(at: int) -> bool:
+		var page := progression.story_seen.find(card_id(at))
+		return at != number and (page < own or own < 0 if page >= 0 else at < number and reach.has(at)))
+	return int(roads[0]) + before.size()
 
 
 ## How far the story has gone: the place of the last step met that is no errand

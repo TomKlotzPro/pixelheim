@@ -106,7 +106,7 @@ func _is_scene() -> bool:
 func _open() -> void:
 	layer = 4
 	_put_hud_aside()
-	_say_keys(Text.t("{key:interact}  next      Esc  leave"))
+	_say_keys("{key:interact}  next      Esc  leave")
 	world.camera_rig.follows = false
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	world.lights.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -451,7 +451,7 @@ func _dance(figure: String, pace: float) -> void:
 	if _call != null:
 		_call.queue_free()
 		_call = null
-	_say_keys(Text.t("{key:interact}  next      Esc  leave"))
+	_say_keys("{key:interact}  next      Esc  leave")
 
 
 ## Where step `index` lands, seen from the hero's start.

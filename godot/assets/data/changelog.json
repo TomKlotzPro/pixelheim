@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.535.0",
+      "date": "2027-01-02",
+      "codename": "One Thank-You at a Time",
+      "notes": [
+        "You rise in Pixelheim by what you do for people, and the letters are only one way of it: a load carried, a quarrel settled, a hand lent and a wish granted are thanks, and the village counts them",
+        "Each name the village gives you opens something, and sooner than before: a house, the small quarrels, a captain and the first camps, then the court, the crown and a flag",
+        "The letters wait for you. Their chapters can be told in any order, and the last night comes only once you have carried the fifth one where it goes",
+        "Three loads wait by the post box each morning, to be carried on your back and by the road: a cake, a clock, a cello, a hen that does not want to go",
+        "Every village chalks on a slate what it lacks. Bring it there from where there is plenty: the first few of the day are paid dear",
+        "Seven people could do with a hand, a minute or so each: Hilda's hammer, Sela's tables, Pip's post, Bram's sheep, Brin's crates, Perrine's ovens and Osmund's hat. Done beautifully, it pays beautifully",
+        "From the day you are the mayor's right hand, the village gives you your part of its purse: it lies on your doormat in the morning",
+        "The journal has two pages more: People, who needs what and where, and the Ladder, what each name asks and what it gives",
+        "Kind or hard: a jar stands on Sela's counter, and every choice of yours that people talk about puts a pebble in it, white or black. What they say of you changes the prices, the greetings, your doorstep and who runs from you on the road; each side has things the other never sees, and what was done can be put right",
+        "A purse lies by the road with a name on it, the last of a band puts its hands up, and a counter can be leaned on: nobody tells you what to do about it",
+        "A business you enlarge is really enlarged: a second awning and a loft at Odo's, a second forge at Hilda's, a glasshouse at Vex's, seen going up from the street and to be walked into",
+        "Prudence can be given a satchel: every morning she goes round your tills and brings you the takings. And the deed says at last what a business pays, and where the money waits",
+        "Learn without a fight: by the river, candles, straw men or painted lids, by what you carry, three times a day",
+        "And your animal learns in Hortense's meadow, outside the south-west corner of the wall: a stick to catch, a straw man to duck, a rope to pull against a mule"
+      ]
+    },
+    {
       "version": "0.534.2",
       "date": "2027-01-02",
       "codename": "Quiet Eyes",

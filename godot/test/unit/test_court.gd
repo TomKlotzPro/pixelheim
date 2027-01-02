@@ -82,7 +82,7 @@ func test_an_answer_is_kept_and_seen() -> void:
 		var option: Dictionary = Court.answers()[ruling]["option"]
 		assert_true(option.has("post") or option.has("gives") or ruling in laid or not Realm.place(ruling.get_slice(":", 1)).is_empty(), "%s is seen" % ruling)
 	for ruling: String in laid:
-		assert_true(Court.answers().has(ruling), "%s is an answer" % ruling)
+		assert_true(Court.answers().has(ruling) or ruling in Desk.answers() or ruling in Share.words()["bought"] + [OneSide.NELL], "%s is an answer" % ruling)
 
 
 func test_mira_is_first_and_her_mantle_is_worn() -> void:

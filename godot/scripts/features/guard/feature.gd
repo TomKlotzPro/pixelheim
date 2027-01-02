@@ -1,9 +1,9 @@
 extends Feature
 ## areas: town rooms night +town_house*
-## The crown's guard about the village (Guard): the council table in the
-## castle's hall opens on whom to sign for (CouncilScreen), the captain's
-## morning report is E's on them, and Young Wick walks the streets by night
-## with a lantern.
+## The guard about the village (Guard): the council table, in the town's hall or
+## the castle's, opens on whom to sign for (CouncilScreen), the captain's morning
+## report is E's on them, and Young Wick walks the streets by night with a
+## lantern.
 
 const WATCHMAN := "guard_wick"
 ## The night's round: the old castle, the square and the market, over the bridge
@@ -13,6 +13,8 @@ const ROUND: Array[Vector2i] = [
 	Vector2i(20, 27), Vector2i(33, 27), Vector2i(40, 27), Vector2i(49, 26), Vector2i(75, 21), Vector2i(96, 21), Vector2i(122, 28), Vector2i(140, 28), Vector2i(140, 21),
 	Vector2i(96, 21), Vector2i(75, 21), Vector2i(49, 12), Vector2i(40, 12), Vector2i(33, 12), Vector2i(20, 12), Vector2i(20, 20),
 ]
+## Where the village ends until there is a castle to walk round.
+const VILLAGE_ENDS := 76
 ## His lantern's light: its height over his feet, its reach.
 const LANTERN := Vector2(-12, -10)
 const LANTERN_REACH := 78.0
@@ -31,14 +33,16 @@ func every_second(world: World) -> void:
 			light.name = "lantern"
 			villager.add_child(light)
 		if not villager.away and villager.gather_at in [Npc.NOWHERE, villager.cell]:
-			_corner = (_corner + 1) % ROUND.size()
-			villager.gather_at = ROUND[_corner]
+			# Up the avenue and round its fountain once there is a castle there.
+			var round_ := ROUND.filter(func(corner: Vector2i) -> bool: return corner.x < VILLAGE_ENDS or Crowning.lives_in_castle(GameState.settlement))
+			_corner = (_corner + 1) % round_.size()
+			villager.gather_at = round_[_corner]
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _table(world, cell):
 		return null
-	var stands := RoomArt.in_hall(world, "table_council")
+	var stands := RoomArt.at_council(world, "table_council")
 	return Rect2(stands.position * MapView.TILE, stands.size * MapView.TILE)
 
 
@@ -59,10 +63,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 	return true
 
 
-## Whether `cell` is the castle's council table: before the crown, for its
-## banquets alone.
+## Whether `cell` is the council's table, with something to sign on it.
 static func _table(world: World, cell: Vector2i) -> bool:
-	return RoomArt.in_hall(world, "table_council").has_point(cell)
+	return RoomArt.at_council(world, "table_council").has_point(cell) and not CouncilScreen.ribbons().is_empty()
 
 
 # --- The report's fields, by name ---------------------------------------------

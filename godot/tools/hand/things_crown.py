@@ -42,7 +42,9 @@ yyyyyyygg'''.split(), 'feather': '''
 ..g.......
 .g........
 g.........'''.split()}
-GOLD = {'y': C('amber', 4), 'Y': C('amber', 5), 'g': C('amber', 3)}
+# Pixelheim's own, before there is a crown: a letter, as its guards wear it; its flap's fold one unbroken line, or it is a face
+LETTER = ['vWWWWWWWv', 'WvWWWWWvw', 'WWvWWWvWw', 'WWWvrvWWw', 'WWWWrWWWw', 'WWWWWWWWw', 'wwwwwwwww']
+GOLD = {'y': C('amber', 4), 'Y': C('amber', 5), 'g': C('amber', 3), 'W': C('plaster', 5), 'w': C('plaster', 3), 'v': C('plaster', 2), 'r': C('red', 3)}
 STEEL = key(slate='012345')
 
 
@@ -56,7 +58,7 @@ def standard(cloth='red', device='crown'):
     plank(c, x - 8, y0 - 2, x + 8, y0 - 1, 3, O)
     for ex in (x - 9, x + 9):
         c.rect(ex, y0 - 2, ex, y0 - 1, C('amber', 4 if ex < x else 2))
-    ramp, borne = CLOTHS[cloth], BORNE[device]
+    ramp, borne = CLOTHS[cloth], LETTER if device == 'letter' else BORNE[device]
     def hung(n):
         for i in range(15):
             t = (2, 3, 3, 2, 2, 1, 2, 3, 3, 2, 2, 2, 1, 2, 1)[i]
@@ -117,13 +119,13 @@ dccccbbaa..
 ..baaaa....""".split()
 
 
-def supply_crates(cloth='red'):
-    """A week of the crown's dinners: a crate with its mark on it, two sacks, and a kettle that has seen more war than any of them."""
+def supply_crates(cloth='red', mark=('R.R.R', 'RRRRR', 'rrrrr')):
+    """A week of the company's dinners: a crate with its mark on it, two sacks, and a kettle that has seen more war than any of them."""
     c, yy, xx = canvas(44, 46)
     g = 38
     lay(c, bag, 27, g - 1, 5.8, 7.4, -1, False, False)
     lay(c, crate_box, 7, g - 11, 15, 12, 7)
-    c.map(11, g - 8, ['R.R.R', 'RRRRR', 'rrrrr'], {'R': C(*CLOTHS[cloth][2]), 'r': C('red', 0) if cloth == 'red' else C(*CLOTHS[cloth][2])})
+    c.map(11, g - 8, mark, GOLD | {'r': C('red', 2)} if mark[0][0] == 'W' else {'R': C(*CLOTHS[cloth][2]), 'r': C('red', 0) if cloth == 'red' else C(*CLOTHS[cloth][2])})
     lay(c, bag, 24, g, 5.2, 5.4, 1, True, False)
     lay(c, lambda n: n.map(9, g - 23, KETTLE, key(oldcopper='.abcd') | {'k': C('blackiron', 3)}))
     ink(c)
@@ -232,4 +234,6 @@ def five_in_bronze():
 def pieces():
     flags = {'standard_%s_%s' % (cloth, device): standard(cloth, device) for cloth in CLOTHS for device in BORNE}
     arms = {'%s_%s' % (draw.__name__, cloth): draw(cloth) for draw in (spear_rack, supply_crates) for cloth in CLOTHS}
+    flags['standard_red_letter'] = standard('red', 'letter')
+    arms['supply_crates_letter'] = supply_crates(mark=('WWWWWW', 'WvWWvw', 'WWrrWw', 'wwwwwv'))
     return dict(flags, **arms, standard_crown=standard(), spear_rack=spear_rack(), supply_crates=supply_crates(), straw_dummy=straw_dummy(), archery_butt=archery_butt(), five_in_bronze=five_in_bronze())

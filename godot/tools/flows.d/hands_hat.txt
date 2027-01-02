@@ -1,0 +1,8 @@
+# The hat on the square (Hands, Busking): once One Coin Short is told, Osmund stands by it with the
+# roll of paper, and E on it asks. The bot turns the handle as each hole goes in: superb, one coin
+# short of 200. Left by pushing off it can be begun again and nothing is paid. Before the tale the
+# square has no hat, nor on a day of its own.
+hands-hat-ready | --map town --at 38,30 --town-tier 4 --day 3 --hour 11:00 --tale duet:told --keys s,e,wait --wait 0.5 | hand=.*hat.waits@38,31.* speaker=hand | town story
+hands-hat-played | --map town --at 38,30 --town-tier 4 --day 3 --hour 11:00 --tale duet:told --hand hat:bot | hand=hat.superb.\+199 gold=229 speaker=hand | town story
+hands-hat-left | --map town --at 38,30 --town-tier 4 --day 3 --hour 11:00 --tale duet:told --hand hat:play --wait 2 --then-walk d,d,d,d --wait 1.5 | hand=.*hat.waits@38,31.* gold=30 open=none | town
+hands-hat-untold | --map town --at 38,30 --town-tier 4 --day 3 --hour 11:00 --keys s,e,wait --wait 0.5 | open=none hand=((?!hat).)* | town story

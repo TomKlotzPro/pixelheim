@@ -1,5 +1,5 @@
 class_name JournalPost
-extends RefCounted
+extends JournalPage
 ## areas: quest
 ## The journal's Post: what the box on the square holds this morning, then the
 ## pieces carried, sealed, and those delivered, newest first; the chosen one
@@ -7,11 +7,14 @@ extends RefCounted
 
 const LEFT_ENDS := JournalScreen.LEFT_ENDS
 
-var journal: JournalScreen
+
+## Once the Post is open.
+func there() -> bool:
+	return GameState.posting.is_open()
 
 
-func _init(of: JournalScreen) -> void:
-	journal = of
+func use() -> Array:
+	return [] if Postcards.kept().is_empty() else ["{key:interact}  your postcards", show_cards]
 
 
 func fill() -> void:
@@ -48,7 +51,7 @@ func fill() -> void:
 	if pages.is_empty():
 		# Nothing to read yet: the notice the Post went up with.
 		journal.tin.stretch(journal.about, "letters/sheet", Vector2(253, 52), 0.0, 100.0)
-		BookSheet.write(journal.about, Post.opened_line(), [263, 60, 104, 0], journal.sizes([20, 18]), UiStyle.INK, false, "left", 9)
+		BookSheet.write(journal.about, Post.opened_line(GameState.progression), [263, 60, 104, 0], journal.sizes([20, 18]), UiStyle.INK, false, "left", 9)
 		return
 	journal.choose(0)
 
@@ -73,7 +76,7 @@ func show_cards() -> void:
 ## The chosen piece: sealed, what its outside says (a courier never reads
 ## the post); delivered, its words beside its sender's face, and what was
 ## said as it was handed over. Its thread, and where it goes or went.
-func show_piece() -> void:
+func show_chosen() -> void:
 	var about := journal.about
 	Layout.clear(about)
 	var entry: Dictionary = journal.pages[journal.selected]["entry"]

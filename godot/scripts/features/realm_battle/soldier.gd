@@ -363,7 +363,7 @@ func get_up(_with: float) -> void:
 
 ## A word over their head.
 func say(words: String, big := false) -> void:
-	world.fx.float_text(words, global_position + Player.OVER, WORDS, big, self)
+	world.fx.float_text(Standing.addressed(words), global_position + Player.OVER, WORDS, big, self)
 
 
 ## Up in the air and down again, twice.

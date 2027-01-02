@@ -491,7 +491,7 @@ SHIRT = '''
 
 
 def washing(which):
-    """Monday's: the sheet; the shirt and what goes over it; or a length of cloth home from the dyer's. Its box of cloth swings, the posts don't."""
+    """Monday's: the sheet; the shirt and what goes over it; or a length of cloth home from the dyer's; or twelve yards that were white (Desk). Its box of cloth swings, the posts don't."""
     w, h = 62, 42
     c, yy, xx = canvas(w, h)
     x0, x1, g = 8, 51, 36
@@ -513,6 +513,10 @@ def washing(which):
         lay(c, hung, rope, 12, 21, 18, 'slate', 3, 0, 70)
         lay(c, hung, rope, 37, 9, 12, 'thatch', 3, 4)
         pegs = (13, 20, 27, 32, 38, 44)
+    if which == 4:
+        lay(c, hung, rope, 12, 9, 13, P, 4, .6)
+        lay(c, hung, rope, 24, 21, 17, 'moss', 3, 2, 70)
+        pegs = (13, 19, 25, 34, 43)
     for x, lean in ((x0 - 2, 0), (x1 - 1, 1)):                  # the second post has given a little
         for y in range(5, g + 1):
             o = lean * (y < 16)
@@ -1011,7 +1015,8 @@ def beehive():
 
 # ------------------------------------------------------------------ tools, where the work stopped
 
-def bucket():
+def bucket(own=False):
+    """`own`, the forge's: an anvil painted on it, so that nobody asks (Desk)."""
     c, yy, xx = canvas(20, 24)
     cx, g = 9, 18
     rod(c, arc(cx, 10, 4.6, 180, 0, squash=.9), .7, IRON, 3)
@@ -1022,6 +1027,8 @@ def bucket():
             c.dot(x, y, C(IRON, 3 if f < 0 else 2) if y in (12, 16) else C(O, (4 if f < -.4 else 3 if f < .3 else 2 if f < .75 else 1) - (x % 3 == 0)))
     solid(c, ellipse(24, 20, cx, 10, 5.2, 1.7), O, 4, 1); c.fill(ellipse(24, 20, cx, 10, 4, .9), 'water', 1); c.rect(cx - 3, 10, cx - 1, 10, C('water', 3))
     c.rect(cx - 3, 17, cx - 2, 17, C('umber', 1))
+    if own:
+        c.map(cx - 3, 13, ['55555.', '.5554.', '..44..', '.4444.'], key(plaster='012345'))
     ink(c)
     return done(c, cx)
 
@@ -1253,7 +1260,7 @@ def trough():
     moss(c, 13, 21, 5); moss(c, 30, 16, 3)
     ink(c)
     tuft(c, 5, g, 2); tuft(c, 20, g, 3)
-    return done(c, 19)
+    return done(c, 19, mouths=[[13, 11], [26, 12]])
 
 
 # ------------------------------------------------------------------ for the children
@@ -1615,6 +1622,24 @@ def window_box_cat():
     return done(c, 13)
 
 
+def kites_two():
+    """One kite made into two (Desk): the same aprons, half each, on a stick apiece till there's a wind."""
+    c, yy, xx = canvas(44, 44)
+    for cx, cy, g, left, right, way in ((12, 12, 37, 'wine', LINEN, -1), (29, 16, 38, LINEN, 'wine', 1)):
+        rod(c, [(cx, cy + 4), (cx + way, g)], .8, O, 3)
+        pts = [(cx + way * (4 + round(1.6 * np.sin(i / 1.7))), cy + 7 + i) for i in range(11)]
+        lay(c, lambda n: [n.dot(x, y, C(LINEN, 4)) for x, y in pts] and [n.map(pts[i][0] - 1, pts[i][1], ['oOo', 'o.o'], {'o': C(r, t), 'O': C(r, t - 1)}) for i, r, t in ((4, 'wine', 3), (9, LINEN, 5))])
+        def sail(n):
+            m = poly(44, 44, [(cx, cy - 9), (cx + 6, cy - 1), (cx, cy + 9), (cx - 6, cy - 1)])
+            for side, ramp in ((xx < cx, left), (xx >= cx, right)):
+                n.fill(m & side, ramp, np.where(yy < cy - 1, 4, 3) + (ramp == LINEN))
+            n.fill(m & (xx == cx), O, 2); n.fill(m & (yy == cy - 1), O, 2)
+        lay(c, sail)
+    ink(c)
+    tuft(c, 15, 38, 2); tuft(c, 32, 39, 2)
+    return done(c, 21)
+
+
 def pieces():
     p = dict(barrel=barrel(), barrel_open=barrel('open'), barrel_apples=barrel('apples'), crate=crate(), crate_open=crate_open(), crate_open_2=crate_open('turnips'), crates_stack=crates_stack(),
              sack=sack(), sacks=sacks(), basket=basket(), cart=cart(), post_box=post_box(), signpost=signpost(), chest=chest(), chest_open=chest(True), scarecrow=scarecrow(),
@@ -1629,6 +1654,7 @@ def pieces():
         p['fence_5_' + kind], p['fence_5_%s_snow' % kind] = fence(5, False, kind), fence(5, True, kind)
     p.update(tag_bell=tag_bell(), hopscotch=hopscotch(), school_slate=school_slate(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
+    p.update(washing_green=washing(4), bucket_forge=bucket(True), kites_two=kites_two())
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
     for name, n, tools in (('1', 1, False), ('1_2', 1, True), ('2', 2, False), ('3', 3, False), ('4', 4, False)):

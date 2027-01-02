@@ -111,6 +111,41 @@
       ["crates_stack", 17, 9]
     ]
   },
+  "town_shop@2": {
+    "shell": "shop_2",
+    "sheet": "wings",
+    "grown_from": "town_shop",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "3": "cobbles"},
+      "things": [
+        ["crates_stack", 0.7, 3.7],
+        ["crate_open", -0.6, 4.1],
+        ["sacks", 0.3, 5.9],
+        ["handcart", -1.4, 8.6],
+        ["barrel_apples", 27.0, 3.4],
+        ["barrel", 28.2, 3.8],
+        ["cart", 28.9, 7.7],
+        ["crate", 26.8, 9.6],
+        ["bush_2", 30.0, 10.4],
+        ["bush_1", -2.7, 11.0],
+        ["flowerbed_yellow", 6.6, 12.1],
+        ["flowerbed_red_2", 10.6, 12.1],
+        ["signpost", 12.6, 13.5]
+      ]
+    },
+    "pieces": [
+      ["window", 23, 0, 6],
+      ["shelf_rail", 19, 2],
+      ["crate", 23, 2],
+      ["barrel", 24, 2],
+      ["counter_lanterns", 21, 5],
+      ["post_oak", 18, 9],
+      ["crates_stack", 19, 9, 4],
+      ["buckets", 20, 9, 6],
+      ["oddities", 22, 9]
+    ]
+  },
   "town_smith": {
     "shell": "smith",
     "yard": {
@@ -158,6 +193,41 @@
       ["bench", 11, 9],
       ["barrel", 16, 9, -4],
       ["crate", 17, 9]
+    ]
+  },
+  "town_smith@2": {
+    "shell": "smith_2",
+    "sheet": "wings",
+    "grown_from": "town_smith",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "4": "cobbles"},
+      "things": [
+        ["woodpile", -0.4, 3.9],
+        ["chopping_block", -2.2, 5.4],
+        ["barrel", 0.7, 6.4],
+        ["grindstone", -0.3, 9.4],
+        ["trough", 28.0, 3.4],
+        ["anvil", 27.1, 6.0],
+        ["wheelbarrow", 28.4, 8.6],
+        ["stump_1", 30.2, 6.4],
+        ["bush_3", -2.9, 11.2],
+        ["tubs", 11.4, 13.4],
+        ["bucket", 12.8, 13.1],
+        ["bush_1", 30.2, 11.2]
+      ]
+    },
+    "pieces": [
+      ["window_stone", 23, 0, 8],
+      ["forge_hearth_2", 20, 2],
+      ["grindstone", 24, 2, -4],
+      ["anvil_in", 21, 4, 4],
+      ["quench_tub", 20, 4, 2],
+      ["bench_apprentice", 23, 6],
+      ["stool", 23, 7, 8],
+      ["post_pier", 18, 9],
+      ["rack_finished", 20, 9],
+      ["coal_bin", 24, 9]
     ]
   },
   "town_alchemist": {
@@ -214,6 +284,44 @@
       ["plant_1", 17, 9]
     ]
   },
+  "town_alchemist@2": {
+    "shell": "alchemist_2",
+    "sheet": "wings",
+    "grown_from": "town_alchemist",
+    "yard": {
+      "land": "grass",
+      "paving": {"2": "gravel", "4": "cobbles"},
+      "things": [
+        ["beehive", 0.4, 3.4],
+        ["beehive", -1.3, 4.4],
+        ["beehive", -2.8, 3.2],
+        ["flower_lilac_1", 0.2, 5.2],
+        ["flower_blue_1", -1.6, 6.2],
+        ["fern_1", -1.6, 9.2],
+        ["mushroom_1", 0.4, 8.0],
+        ["mushroom_3", 0.9, 8.5],
+        ["planter_2", 27.0, 3.4],
+        ["planter_3", 28.2, 3.4],
+        ["planter", 27.6, 5.4],
+        ["flower_lilac_2", 29.4, 5.4],
+        ["fern_2", 29.6, 9.2],
+        ["bush_berry", 27.8, 9.4],
+        ["flowerbed_blue", 6.6, 12.1],
+        ["flowerbed_blue_2", 10.6, 12.1],
+        ["sundial", 12.6, 13.3]
+      ]
+    },
+    "pieces": [
+      ["glass_wall_vex", 19, 0],
+      ["herb_trough_1", 19, 2],
+      ["herb_trough_2", 21, 2],
+      ["plant_great", 24, 2],
+      ["herb_bed", 19, 5],
+      ["post_oak_ivy", 18, 9],
+      ["potting_table", 20, 9],
+      ["still_small", 24, 9]
+    ]
+  },
   "town_hall": {
     "shell": "hall",
     "yard": {
@@ -266,6 +374,8 @@
       ["plant_1", 27, 9]
     ],
     "improved": {
+      "council:1": [["map_realm", 3, 6]],
+      "desk:1": [["desk_small", 15, 4]],
       "evening:1": [["table_feast", 9, 7], ["table_feast_2", 12, 7]],
       "gifts:1": [["gift_boat", 6, 3], ["gift_ore", 16, 2], ["gift_shield", 26, 0], ["gift_ice", 27, 7]]
     }
@@ -432,7 +542,7 @@
       ]
     },
     "pieces": [
-      ["window", 2, 0, 2],
+      ["window", 2, 0],
       ["wall_lamp", 3, 0, 6],
       ["coat_pegs", 4, 0, 8],
       ["wall_map_small", 11, 0, -6],
@@ -452,6 +562,9 @@
       ["boots", 9, 9, 4]
     ],
     "improved": {
+      "named:1": [["named_page", 5, 0, 7]],
+      "named:2": [["named_two", 5, 0, 7]],
+      "named:3": [["named_three", 5, 0, 7]],
       "stands:1": [["outfit_stand", 3, 5, -1, 3]],
       "bed:1": [["bed_plain", 2, 2]],
       "hearth:1": [["hearth_home_pot", 7, 2]],
@@ -460,7 +573,7 @@
       "herbs:1": [["shelf_herbs", 11, 5]],
       "strongbox:1": [["strongbox", 5, 9, 3]],
       "barrel:1": [["casks", 3, 9, 2]],
-      "jewels:1": [["jewel_table", 3, 2, 9]]
+      "jewels:1": [["jewel_table", 3, 2, 6]]
     }
   },
   "town_house@2": {
@@ -489,7 +602,7 @@
       ["wall_lamp", 10, 0, 2],
       ["wall_map", 15, 0, 4],
       ["wall_lamp", 19, 0, 3],
-      ["window", 21, 0, 4],
+      ["window", 21, 0, 10],
       ["rug_green", 5, 3, 8],
       ["rug_diamond", 10, 6, 8],
       ["door_mat", 8, 9],
@@ -517,6 +630,10 @@
       ["sacks_in", 22, 9]
     ],
     "improved": {
+      "named:1": [["named_page", 2, 0, 4]],
+      "named:2": [["named_page", 2, 0, 2], ["named_key", 3, 0, 2]],
+      "named:3": [["named_three", 2, 0, 8]],
+      "named:4": [["named_three", 2, 0, 8], ["named_ledger", 20, 0, -5]],
       "stands:1": [["outfit_stand", 3, 7, -1, 2]],
       "stands:2": [["outfit_stand", 3, 7, -1, 2], ["outfit_stand", 5, 7, -1, 2]],
       "bed:1": [["bed_plain", 2, 2]],
@@ -592,12 +709,16 @@
       ["milk_churn", 14, 9, 6]
     ],
     "improved": {
+      "named:1": [["named_page", 3, 0, 8]],
+      "named:2": [["named_two", 3, 0, 8]],
+      "named:3": [["named_three", 3, 0, 8]],
+      "named:4": [["named_three", 3, 0, 8], ["named_ledger", 20, 0, 13]],
       "stands:1": [["outfit_stand", 3, 7, -1, 2]],
       "stands:2": [["outfit_stand", 3, 7, -1, 2], ["outfit_stand", 5, 7, -1, 2]],
       "stands:3": [["outfit_stand", 3, 7, -1, 2], ["outfit_stand", 5, 7, -1, 2], ["outfit_stand", 7, 7, -1, 2]],
       "bed:1": [["bed_plain", 2, 2]],
       "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2, 3]],
-      "bed:3": [["bed_canopy", 2, 2, 3], ["shelf_narrow_2", 4, 2, -7]],
+      "bed:3": [["bed_canopy", 2, 2, 3], ["nightstand", 4, 2, -7]],
       "hearth:1": [["hearth_home_pot", 7, 2]],
       "hearth:2": [["hearth_home_pot", 7, 2], ["shelf_bread", 9, 2, 6]],
       "study:1": [["shelf_books", 26, 5]],
@@ -683,6 +804,10 @@
       ["plant_2", 26, 19]
     ],
     "improved": {
+      "named:1": [["named_page", 5, 0]],
+      "named:2": [["named_two", 5, 0]],
+      "named:3": [["named_two", 5, 0], ["named_whistle", 29, 0]],
+      "named:4": [["named_two", 5, 0], ["named_whistle", 29, 0], ["named_ledger", 35, 0]],
       "evening:1": [["table_feast", 14, 8], ["table_feast_2", 22, 8], ["table_feast_2", 14, 12], ["table_feast", 22, 12]],
       "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 27, 3]],
       "banquet:1": [

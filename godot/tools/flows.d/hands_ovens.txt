@@ -1,0 +1,8 @@
+# The morning's second bake (Hands, OvenScreen by day): once One Night Off is told, the dough rises in
+# its trough before the shop and E on it asks. The bot pushes as it is full, bakes what was asked for
+# and has each loaf out as it turns gold: superb, and whoever ordered says so all day. Left with Esc
+# it can be begun again and nothing is paid. Before the tale there is no trough.
+hands-ovens-ready | --map town --at 90,31 --town-tier 4 --day 3 --hour 09:00 --tale bakery:told --keys w,e,wait --wait 0.5 | hand=.*ovens.waits@90,30.* speaker=hand | town story
+hands-ovens-baked | --map town --at 90,31 --town-tier 4 --day 3 --hour 09:00 --tale bakery:told --hand ovens:bot | hand=ovens.superb.\+200 gold=230 speaker=hand | town screen story
+hands-ovens-left | --map town --at 90,31 --town-tier 4 --day 3 --hour 09:00 --tale bakery:told --hand ovens:play --wait 1 --keys esc --wait 1 | hand=.*ovens.waits@90,30.* gold=30 open=none | town screen
+hands-ovens-untold | --map town --at 90,31 --town-tier 4 --day 3 --hour 09:00 --keys w,e,wait --wait 0.5 | open=none hand=((?!ovens).)* | town story

@@ -1,0 +1,43 @@
+# What doesn't fit in the satchel (features/loads): its flows, as in tools/flows.txt.
+# The day's three by the post box, and the word of whoever sends the one they face.
+loads-word | --map town --town-tier 2 --day 3 --hour 11:00 --at 48,20 --loads cake,ladder,bust --keys s,e,wait --wait 0.4 overflow --lang en | open=dialogue_box said=It's a wedding cake.* answers=Take it / Not now loads=waits cake@48,21, waits ladder@50,22, waits bust@52,22 overflow=0 | town
+# Taken, it is on their back and its place by the box empty; the arrow leads to whom it is for.
+loads-taken | --map town --town-tier 2 --day 3 --hour 11:00 --at 48,20 --loads cake,ladder,bust --keys s,e,1,wait --wait 0.4 --lang en | open=none loads=carried cake 77, waits ladder@50,22, waits bust@52,22 nextsays=Carry Sela's cake.* | town
+# From the box to whoever waits for it: Vex's box up to the Mayor in his hall, unopened; it stands there, paid and thanked for.
+loads-brought | --map town --town-tier 2 --day 3 --hour 11:00 --at 47,21 --loads bet,ladder,bust --keys d,e,1,wait --then-walk l,l,d,l,l,l,l,u,u,u,u,u,r,e,e --wait 0.6 --lang en | map=town_hall open=none loads=brought bet@\d+,\d+, paid bet \+55 gold=85 thanks=1.* | town travel rooms
+# Left in the middle of their thanks: the purse is paid, and nothing is drawn over a world that has gone.
+loads-thanked | --map town --town-tier 2 --day 3 --hour 11:00 --at 47,21 --loads bet,ladder,bust --keys d,e,1,wait --then-walk l,l,d,l,l,l,l,u,u,u,u,u,r,e --wait 0.6 --lang en | map=town_hall open=dialogue_box loads=.*paid bet \+55 gold=85 | town travel rooms
+# In another region, to Ola on her quay.
+loads-brought-far | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e --wait 0.6 --lang en | open=none loads=brought clock@\d+,\d+, paid clock \+198 gold=228 thanks=1.* | town travel
+# What one does for people teaches too: its XP floats with what it paid and its thanks.
+loads-teach | --map saltmere --town-tier 2 --level 8 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e,wait --wait 1.4 --lang en | open=none loads=brought clock.* floats=.*\+38 XP.*\+1 thanks | town travel
+# Asleep, she is not woken for it.
+loads-asleep | --map home_nets --at 13,5 --town-tier 2 --day 3 --hour 23:30 --loads clock:carried --keys d,e,wait --wait 0.4 --lang en | loads=carried clock 198 plate=\(Asleep.* thanks=0.* | town rooms night
+# Set down on open ground and, being shut, asked about: opened, it is a story, and pays the less.
+loads-opened | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,23 --loads bet:carried --keys d,e,wait,e,s,s,e,wait --wait 0.4 --lang en | open=dialogue_box said=\(A smaller box.* loads=down bet@\d+,\d+.* | town
+# A cake on their back in a roll: chipped, it says so and pays less, and is carried on.
+loads-chipped | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,24 --loads cake:carried --keys d,shift,wait --wait 0.4 --lang en | open=none loads=carried cake 65 hurt.* | town combat
+# What is heavy lets nobody roll; what is alive gets down for the flowers, and is caught or comes back by itself.
+loads-heavy | --map town --town-tier 2 --day 3 --hour 11:00 --loads stove:carried --keys shift --wait 0.4 --lang en | cell=\(40, 30\) loads=carried stove 77,.* | town combat
+loads-alive | --map town --town-tier 2 --day 3 --hour 11:00 --at 28,29 --loads madam:carried --then-walk d,d,l,l,d,r,r,u,l,d,l,l,l --lang en | open=none loads=out of its basket, carried madam 66 hurt.* | town
+# The hero gone on without it, a hen would rather ride.
+loads-alive-left | --map town --town-tier 2 --day 3 --hour 11:00 --at 28,29 --loads madam:carried --then-walk d,d,l,l,d,r,r,u,l,d,l,l,l,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r --lang en | open=none loads=carried madam 66 hurt.* | town
+# A ladder turned beside the fish stall: into it.
+loads-swing | --map town --town-tier 2 --day 3 --hour 11:00 --at 45,25 --loads ladder:carried --then-walk r,d --wait 0.2 --lang en | loads=carried ladder 59 hurt.* | town
+# The Mayor's clock has its place in Ola's house, from the day after it came.
+loads-clock | --map home_nets --town-tier 2 --day 3 --hour 11:00 --loads clock:brought --lang en | loads=brought clock@13,2 | town rooms
+# Felled with a cake on their back: it is the worse for it, and wakes at the inn with them.
+loads-felled | --map overworld --town-tier 2 --day 3 --hour 11:00 --loads cake:carried die --lang en | loads=carried cake 65 hurt.* | combat
+# On their dragon it rides along.
+loads-aloft | --map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly l:4,hover:2 --day 3 --hour 11:00 --loads clock:carried --lang en | loads=carried clock 90.* | travel field
+# Opened already, a third thing can be done with it: kept, and the arrow leads to Rook.
+loads-kept | --map town --town-tier 2 --day 3 --hour 11:00 --at 41,23 --loads bet:carried:hurt --keys d,e,wait,e,s,s,e,wait --wait 0.4 --lang en | open=none loads=carried bet \d+ kept.* plate=.*buys a box and never asks.* | town story
+# Rook buys it, at twice the carriage, and it is a black pebble.
+loads-fence | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 13,20 --loads keys:kept --keys w,e,1,wait --wait 0.5 --lang en | open=none gold=602 loads=paid keys \+572 pebbles=.*last parcel:keys:black | travel story
+# And whoever it was for is waiting for it.
+loads-waited | --map mirefen --town-tier 2 --day 3 --hour 11:00 --at 27,27 --pebbles parcel:fares --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box said=Sela says there's a box coming for me\..* | travel story
+# The map takes nobody anywhere with one on their back: it goes by the road.
+loads-by-road | --map town --routes saltmere:6 --built waystation_saltmere --day 3 --hour 11:00 --loads cake:carried waypoints worldmap --choose waystation_saltmere --keys e --wait 0.6 --lang en | map=town open=none plate=Not with this on your back.* | town travel
+# Hessa, with less than the hero, may be told to keep it: she says no, then yes; and not before they are the richer.
+loads-keep-it | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 200 --loads madam:carried --walk u --keys e,wait,down,down,e,wait,e,wait --wait 0.6 --lang en | open=none gold=200 loads=brought madam.* pebbles=0:1/1.last.keep:shrine_keeper:white | town
+loads-too-poor | --map town --town-tier 2 --day 3 --hour 11:00 --at 8,7 --purse 5 --loads madam:carried --walk u --keys e,wait,e,wait --wait 0.6 --lang en | open=none gold=71 loads=brought madam.* | town

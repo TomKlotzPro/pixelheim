@@ -55,6 +55,21 @@ func test_a_win_reads_its_purse_on_one_line_then_each_item() -> void:
 	assert_eq([_texts(win)[0], Gains.rows(win)[0]["tone"]], ["+12 XP", "xp"], "XP alone is a line of its own")
 
 
+## A thanks rises with the gold it came with, over it, a folded note beside it; two at
+## once are one line.
+func test_a_thanks_rises_with_the_gold_it_came_with() -> void:
+	var fx := WorldFx.new()
+	add_child_autofree(fx)
+	fx.show_gains({"gold": 39}, Vector2(100, 50), true, true)
+	fx.show_gains({"thanks": 1}, Vector2(104, 50))
+	fx.show_gains({"thanks": 2}, Vector2(104, 50))
+	assert_eq(fx._rising.size(), 1)
+	assert_eq(_texts(fx._rising[0]["gains"]), ["+39 gold", "+3 thanks"])
+	assert_eq(_texts({"xp": 0, "gold": 0, "items": [], "thanks": 1}), ["+1 thanks"])
+	assert_not_null((fx._rising[0]["rows"]["thanks"] as Node2D).get_node(^"icon"))
+	assert_true(Gains.is_empty({"thanks": 0}))
+
+
 func test_nothing_won_is_no_row() -> void:
 	var win := Gains.none()
 	assert_true(Gains.is_empty(win))
@@ -250,6 +265,28 @@ func test_a_tall_win_keeps_its_top_row_in_view() -> void:
 		var risen := high + (0.0 if still else float(win["top"]) - box.position.y)
 		assert_gte(risen, fx.seen.position.y, "its top row in view, motion reduced: %s" % still)
 	GameState.settings.reduce_motion = was
+
+
+## Somebody by the edge of the screen was heard by half: what is said is whole on
+## it, in lines when it is long, and never on the lines of what was won there.
+func test_what_is_said_is_read_whole() -> void:
+	var fx: ViewedFx = add_child_autofree(ViewedFx.new())
+	fx.seen = Rect2(0, 0, 427, 220)
+	var long := "Mind the tulips, Majesty. They have only just forgiven the last one who came."
+	for at: Vector2 in [Vector2(6, 100), Vector2(424, 100), Vector2(200, 8)]:
+		fx.say(long, at)
+		var word: Label = fx.get_child(-1).get_meta("word")
+		assert_gt(word.text.count("\n"), 0, "a long one in lines")
+		assert_true(fx.seen.encloses(WorldFx._drawn(word)), "said at %s: %s" % [at, WorldFx._drawn(word)])
+	var prizes := Gains.none()
+	prizes["gold"] = 40
+	for item: String in ["wolf_pelt", "apple", "forest_herb"]:
+		Gains.add_item(prizes, item)
+	fx.show_gains(prizes, Vector2(200, 160), true, true)
+	fx.say("I'm counting.", Vector2(200, 130))
+	var said: Label = fx.get_child(-1).get_meta("word")
+	for row in WorldFx._rows_drawn(fx._rising[-1]):
+		assert_false(row.intersects(WorldFx._drawn(said)), "%s clear of %s" % [WorldFx._drawn(said), row])
 
 
 ## PIX-689: the blow that made the Hollow Captain stand down hung half

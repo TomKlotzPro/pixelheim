@@ -90,6 +90,20 @@ func test_a_fight_is_timed_by_the_clock_that_waits() -> void:
 	assert_eq(seen, FIGHT.size())
 
 
+## `since` counts by `played`: a stamp `seconds` took is ahead of it once any screen has
+## been open, and reads as long ago at every frame (Snikt, left behind, said his
+## « Wait » sixty times a second).
+func test_what_since_reads_was_stamped_by_the_same_clock() -> void:
+	var asked := RegEx.create_from_string("GameClock\\.since\\((\\w+)\\)")
+	var scripts := _scripts("res://scripts")
+	var seen := 0
+	for path: String in scripts:
+		for found in asked.search_all(scripts[path]):
+			seen += 1
+			assert_false(scripts[path].contains(found.get_string(1) + " = GameClock.seconds()"), "%s: %s" % [path, found.get_string(1)])
+	assert_gt(seen, 3)
+
+
 func test_a_harness_run_throws_the_same_dice() -> void:
 	var source := FileAccess.get_file_as_string("res://scripts/harness_boot.gd")
 	assert_string_contains(source, "seed(GameState.HARNESS_SEED +")

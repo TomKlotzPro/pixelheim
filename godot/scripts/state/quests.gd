@@ -197,14 +197,16 @@ static func after_choice(giver: String, entries: Dictionary, today := -1) -> Str
 
 ## Whether a quest may be offered yet (PIX-171): side quests open as the
 ## story moves on - "opensAfter" names a main quest step (met, or left
-## behind), or another quest that must be done first. None on the Night of
+## behind), or another quest that must be done first - or, for whoever lets the
+## story wait, with the name the village gives them ("orRank", Standing.rank),
+## as the roads there do (Gates). None on the Night of
 ## Ash (PIX-426): a word that night is only ever the night's, so no "!" or
 ## map mark may promise one.
 static func is_open(quest: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
 	if progression.prologue != Prologue.DONE:
 		return false
 	var after: String = quest.get("opensAfter", "")
-	if after == "":
+	if after == "" or quest.has("orRank") and Standing.rank(progression, settlement) >= int(quest["orRank"]):
 		return true
 	var step := MainQuest.step(after)
 	if not step.is_empty():

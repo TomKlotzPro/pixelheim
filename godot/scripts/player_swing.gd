@@ -46,6 +46,9 @@ var drawn := false
 var _full_told := false
 ## This swing's arrow or bolt was drawn.
 var _loosed := false
+## What the hero aims at on the practice ground (PracticePlay): a shot flies to it, and a
+## spell goes off on it for nothing, as on a foe. Null anywhere else.
+var mark: Node2D
 ## For the harness's report: finishers and counter-blows landed.
 var finishers := 0
 var counters := 0
@@ -215,7 +218,7 @@ func _loose() -> void:
 	var at := hero.global_position
 	var frame_seconds := sprite.sprite_frames.get_frame_duration(sprite.animation, sprite.frame) / (sprite.sprite_frames.get_animation_speed(sprite.animation) * maxf(absf(sprite.get_playing_speed()), 0.01))
 	var in_reach := struck()
-	var foe: Node2D = null if in_reach.is_empty() else in_reach[0]
+	var foe: Node2D = mark if in_reach.is_empty() else in_reach[0]
 	var miss := at + HANDS + hero.facing * Reach.px(reach())
 	var own := String(blow.get("fly", ""))
 	# A piercing bolt flies on through its foe as far as it reaches.

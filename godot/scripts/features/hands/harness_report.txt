@@ -1,0 +1,4 @@
+# The hands lent's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+hand | the jobs lying ready on the map and where (forge waits@6,3, or lent), the one being played, or how the last went and what it paid (Hands): forge superb +35

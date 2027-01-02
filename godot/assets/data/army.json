@@ -1,0 +1,12 @@
+{
+  "about": "Who stands beside the hero when the dragon comes, or when they go to him (Army): `groups`, in the order they line up. Each is there once its `when` holds (a main quest step's kind of condition, all of them); `order` is what the hero calls out for them, `does` how they hold him. They hold him, nobody hurts him. The people drawn, their places and their words are the night's (world_bells.gd) and the march's.",
+  "groups": [
+    {"id": "guard", "name": "Pixelheim's guard", "order": "Shields!", "does": "shields", "when": [{"kind": "guards", "count": 2}]},
+    {"id": "recruits", "name": "The recruits", "order": "Bucket chain!", "does": "water", "when": [{"kind": "project", "projectId": "muster_yard"}]},
+    {"id": "saltmere", "name": "Saltmere's boats", "order": "Nets!", "does": "nets", "when": [{"kind": "joined", "placeId": "saltmere"}]},
+    {"id": "blackiron", "name": "Blackiron's crew", "order": "Chains!", "does": "chains", "when": [{"kind": "joined", "placeId": "blackiron"}]},
+    {"id": "mirefen", "name": "The Mirefen's people", "order": "Smoke!", "does": "smoke", "when": [{"kind": "joined", "placeId": "mirefen"}]},
+    {"id": "greyhold", "name": "Greyhold's wall", "order": "Hold the line!", "does": "wall", "when": [{"kind": "joined", "placeId": "greyhold"}]},
+    {"id": "frostgate", "name": "The Frostgate's sledges", "order": "Snow!", "does": "snow", "when": [{"kind": "joined", "placeId": "frostgate"}]}
+  ]
+}

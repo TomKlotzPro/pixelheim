@@ -713,6 +713,17 @@ KKKKKKKKKKKKK
 .....KtKs....
 .....KKKsss..
 """
+# Pixelheim's own sign, before there is a crown: a letter, sealed.
+LETTER = """
+.......
+WgWWWgW
+WWgrgWW
+WWWrWWW
+WWWWWWW
+ggggggg
+.......
+.......
+"""
 # The four cloths and what goes on them (tools/hand/places_walls.py's CLOTHS
 # and DEVICES, in the map's inks).
 CLOTHS = {
@@ -915,7 +926,7 @@ def dyed(rows: str, cloth: str) -> Image.Image:
 
 def standard(cloth: str, device: str) -> Image.Image:
     art = dyed(STANDARD, cloth)
-    art.alpha_composite(drawn(DEVICES[device]), (3, 6))
+    art.alpha_composite(drawn(DEVICES.get(device, LETTER)), (3, 6))
     return art
 
 
@@ -1236,7 +1247,7 @@ ROWS = [
     ("mark", [drawn(rows) for rows in MARKS]),
     ("compass", [compass(30)]),
     ("camp", [dyed(CAMP, cloth) for cloth in CLOTHS]),
-    ("standard", [standard(cloth, device) for cloth in CLOTHS for device in DEVICES]),
+    ("standard", [standard(cloth, device) for cloth in CLOTHS for device in DEVICES] + [standard("red", "letter")]),
     ("flag", [flag(cloth) for cloth in CLOTHS]),
     ("arms", [arms(device) for device in DEVICES]),
     ("scroll", [scroll(part) for part in ("left", "middle", "right")]),

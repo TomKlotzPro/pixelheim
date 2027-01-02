@@ -81,11 +81,12 @@ func test_the_roll_is_called_once_each_winter() -> void:
 	assert_false(BackPay.again(state), "not the day after")
 
 
-## Another line for a thing of theirs is for a thing that is there, and after a letter that is.
+## Another line for a thing of theirs is for a thing that is there, and after a letter that
+## is, or for the coppers kept.
 func test_what_a_home_says_since_is_met() -> void:
 	var table: Dictionary = Homes.of("home_watch_west")["since"]
 	for what: String in table:
-		assert_false(BackPay.letter(what.get_slice(":", 2)).is_empty(), what)
+		assert_true(what == BackPay.COPPERS or not BackPay.letter(what.get_slice(":", 2)).is_empty(), what)
 		for piece: String in table[what]:
 			assert_has(Homes.of("home_watch_west")["reads"], piece)
 

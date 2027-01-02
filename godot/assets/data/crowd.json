@@ -1,5 +1,5 @@
 {
-  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) in which `seasons` (the calendar's; \"\" for a run without one) and between which hours they are about (`feast`: their hours on a season's feast, which has the festival's table and ring), the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them. The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands, or which keepsake is home: `needs`; `till` another does), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with.",
+  "about": "The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands: `needs`), on which days (plain, market or fete; when unsaid, every day but a festival's) in which `seasons` (the calendar's; \"\" for a run without one) and between which hours they are about (`feast`: their hours on a season's feast, which has the festival's table and ring), the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with. With a `who`, not somebody new but that villager, called there for the day; `unless` they live in town, the row stands in for them. The town's nameless folk (Crowd): who they are drawn as, where they stand (x, y; a `lean` in pixels) or sit (`seat`: the foot of what they sit on, in the map's pixels, `rise` higher or lower than a stool), which way they face, what they do there (`pose`: task, sit or dance, or stand grave, the head bowed, or glad; `ring`: whose turn round the fire), at which ages of the town (and once which of its works stands, which shop has its wing, or which keepsake is home: `needs`; `till` another does), on which days (plain, market or fete; when unsaid, every day but a festival's) and between which hours they are about, the stall they keep (`keeps`, its `counter`'s cells) and the one line they answer with.",
   "folk": [
     {
       "id": "crowd_grocer",
@@ -661,6 +661,73 @@
       "pose": "idle",
       "hours": [11, 12.5],
       "line": "Bertha's doing very well. I've asked the forge to be careful."
+    },
+    {
+      "id": "wing_shop_fore",
+      "sprite": "pit_fore",
+      "mapId": "town_shop",
+      "x": 22,
+      "y": 6,
+      "face": "up",
+      "pose": "idle",
+      "ages": [1, 4],
+      "needs": "town_shop",
+      "hours": [9, 16],
+      "line": "Five lanterns. There are six of us. I'm deciding who I like least."
+    },
+    {
+      "id": "wing_shop_grey",
+      "sprite": "crowd_grey",
+      "mapId": "town_shop",
+      "x": 20,
+      "y": 3,
+      "face": "up",
+      "pose": "idle",
+      "ages": [1, 4],
+      "needs": "town_shop",
+      "days": ["market"],
+      "hours": [9, 17],
+      "line": "They're all the same pot. I've been choosing since nine."
+    },
+    {
+      "id": "wing_smith_tall",
+      "sprite": "pit_tall",
+      "mapId": "town_smith",
+      "x": 23,
+      "y": 9,
+      "face": "left",
+      "pose": "idle",
+      "ages": [1, 4],
+      "needs": "town_smith",
+      "hours": [8, 17],
+      "line": "The hinge is mine. I like to look at it a while before I pay."
+    },
+    {
+      "id": "wing_alchemist_lass",
+      "sprite": "pit_lass",
+      "mapId": "town_alchemist",
+      "x": 21,
+      "y": 4,
+      "face": "up",
+      "pose": "idle",
+      "ages": [1, 4],
+      "needs": "town_alchemist",
+      "hours": [10, 17],
+      "line": "I work where there are no windows. So I come and stand in this one."
+    },
+    {
+      "id": "wing_alchemist_shawl",
+      "sprite": "crowd_shawl",
+      "mapId": "town_alchemist",
+      "x": 24,
+      "y": 4,
+      "face": "up",
+      "pose": "idle",
+      "ages": [1, 4],
+      "needs": "town_alchemist",
+      "days": ["market"],
+      "hours": [9, 17],
+      "line": "It was smaller last week. I've started standing further back."
     }
   ]
 }

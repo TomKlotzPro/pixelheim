@@ -154,4 +154,6 @@ func step_cheese(h: Harness) -> void:
 
 func field_cheese(report: HarnessReport) -> String:
 	var stage := CheeseStage.on(report.world.view)
-	return (stage.describe() if stage != null else "") + (" best %d" % int(Tales.kept(CheeseStage.ID, "best", GameState, 0)) if CheeseProps.raced() else "")
+	# The street is cleared once nobody sees it: how it ended is still known.
+	var ended := String(Tales.kept(CheeseStage.ID, "ended", GameState, ""))
+	return (stage.describe() if stage != null else "told " + ended if ended != "" else "") + (" best %d" % int(Tales.kept(CheeseStage.ID, "best", GameState, 0)) if CheeseProps.raced() else "")

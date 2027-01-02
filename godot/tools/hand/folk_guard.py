@@ -93,8 +93,8 @@ GUARD['guard_wick'] = guard('LLsSSSSSsj. LLfffffffj. Llf^fff^fj. Llfefffefj. WWp
 
 # ---------------------------------------------------------------- the recruits: forty of them, nine helmets
 def recruit(**who):
-    """The same cloth with the crown on it, and whatever was left in the chest."""
-    return dict(dict(build='man', A=('red', 3), C=('soot', 3), sleeve='543', line='1', over={0: (-3, 2, R('Y.YY.Y YyYYyY oooooo')), 2: LETTERED[2]}), **who)
+    """The same cloth, and whatever was left in the chest."""
+    return dict(dict(build='man', A=('red', 3), C=('soot', 3), sleeve='543', line='1', over=LETTERED), **who)
 
 
 # The free hand to the brow, towards us, to the side and from behind; whoever has none free, the blade up before the face.
