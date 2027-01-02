@@ -420,12 +420,13 @@ static func _blank(title: String, step: String) -> Dictionary:
 
 ## At `cell` of `map_id` (NOWHERE: somewhere on that map), named by its place:
 ## a dungeon's floor as the plate on arriving names it (PIX-614: "in the sea
-## cave - The Tidecaller's Grotto" named one cave two ways).
+## cave - The Tidecaller's Grotto" named one cave two ways), and an isle by its own.
 static func _at(lead: Dictionary, map_id: String, cell: Vector2i) -> void:
 	lead["map_id"] = map_id
 	lead["cell"] = cell
 	var floor_named := Depths.floor_line(map_id)
-	lead["place"] = floor_named if floor_named != "" else Catalog.place_name(map_id)
+	var isle := Offing.isle_at(cell) if map_id == Offing.MAP else ""
+	lead["place"] = Offing.name_of(isle) if isle != "" else floor_named if floor_named != "" else Catalog.place_name(map_id)
 
 
 ## At where the first of `needs` (item -> how many) the pack is short of

@@ -86,6 +86,9 @@ func test_he_waits_for_a_hero_left_behind() -> void:
 func test_the_lesson_takes_each_step_in_its_turn() -> void:
 	var lesson := SailLesson.new()
 	for _tick in 40:
+		lesson.tick(0.05, 0.0, 200.0, true, false)
+	assert_eq(lesson.now(), "out", "nothing to run on before the wind, in the bay")
+	for _tick in 40:
 		lesson.tick(0.05, PI, 150.0, true)
 	assert_eq(lesson.now(), "with", "against the wind first teaches nothing")
 	for each: Array in [[0.0, 200.0, false, "against"], [PI, 120.0, false, "full"], [0.0, 190.0, true, "round"]]:

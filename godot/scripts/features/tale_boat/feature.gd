@@ -188,7 +188,8 @@ func lead(world: World) -> Dictionary:
 		return {}
 	var aboard := _aboard()
 	if aboard != null:
-		return Bearing.at_place(Tales.by_id(TaleBoat.ID)["title"], aboard.asks(), Offing.BAY if aboard.homeward() else "", Offing.JETTY if aboard.homeward() else Bearing.NOWHERE)
+		var to: Array = [Offing.BAY, Offing.JETTY] if aboard.homeward() else [Offing.MAP, SailLesson.OUT] if aboard.race == null and aboard.lesson.now() == "out" else ["", Bearing.NOWHERE]
+		return Bearing.at_place(Tales.by_id(TaleBoat.ID)["title"], aboard.asks(), to[0], to[1])
 	var scene := MastScene.on(world.view) if world.map.id == Offing.BAY else null
 	return scene.lead() if scene != null else {}
 
@@ -254,6 +255,8 @@ func step_lesson(h: Harness) -> void:
 				# Flatter than a round: the shore is near behind the bell.
 				var off := (PikeAboard.in_bay(Boat.here) - BellRound.BELL) * Vector2(1.0, 1.6)
 				world.player.scripted_dir = ((off.orthogonal().normalized() - off.normalized() * clampf((off.length() - 64.0) / 30.0, -1.0, 1.0)) / Vector2(1.0, 1.6)).normalized()
+			"out":
+				world.player.scripted_dir = Vector2.DOWN
 			"with":
 				world.player.scripted_dir = Vector2.RIGHT
 			"against", "full":
