@@ -40,7 +40,7 @@ func test_a_press_moves_a_sum_by_a_round_tenth() -> void:
 
 
 ## The page opens on half the purse to put in and all the pot to take out; left
-## and right, or a hand on the line, choose another, E moves it, and it stays.
+## and right, or a hand on the line, choose another, and E moves it.
 func test_the_page_moves_the_sum_chosen() -> void:
 	GameState.pack.gold = 2000
 	var bank := BankScreen.new()
@@ -51,7 +51,7 @@ func test_the_page_moves_the_sum_chosen() -> void:
 	assert_eq(bank.rows[0]["sum"], 800, "the first press only chose the row")
 	_press(bank, &"interact")
 	assert_eq([GameState.pack.gold, GameState.holdings.banked()], [1200, 800])
-	assert_eq([bank.rows[0]["sum"], bank.rows[1]["sum"]], [800, 800], "the last sum stays, and all comes out")
+	assert_eq([bank.rows[0]["sum"], bank.rows[1]["sum"]], [600, 800], "half of what is left next, never the whole purse; and all comes out")
 	var out := bank.book.get_node("sum_withdraw") as SumSlider
 	assert_true(out.visible)
 	var click := InputEventMouseButton.new()
