@@ -103,6 +103,9 @@ static func _person(line: Dictionary) -> Dictionary:
 	var columns := {}
 	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death", "roll", "reach", "throw"]:
 		columns[action] = rig[OF.get(action, action)]
+	# The hero alone rides (features/horse): no other sheet has those columns.
+	if line.is_empty():
+		columns["ride"] = rig["ride"]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
 		var at := int(rig["sword"]["at"]) + int(line["task"])
@@ -124,10 +127,13 @@ static func _person(line: Dictionary) -> Dictionary:
 	return {"cell": rig["cell"], "foot": [rig["cell"] / 2, rig["ground"]], "columns": columns, "level": true}
 
 
-## The rig's column a person's `frame` of `action` is drawn in.
+## The rig's column a person's `frame` of `action` is drawn in: its last, for one
+## past it. A sprite tells of its new animation while its frame is still the old
+## one's (a blow's sixth, as they walk off), and a column no way has drawn was asked for.
 static func drawn(action: String, frame: int) -> int:
 	var played: Array = BLOWS.get(action, BREATHS if action == "idle" else [])
-	return int(table(RIG)[OF.get(action, action)]["at"]) + (int(played[frame][0]) if frame < played.size() else frame)
+	var row: Dictionary = table(RIG)[OF.get(action, action)]
+	return int(row["at"]) + (int(played[frame][0]) if frame < played.size() else mini(frame, int(row["frames"]) - 1))
 
 
 static func texture(spec: Dictionary) -> Texture2D:

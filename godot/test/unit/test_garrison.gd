@@ -3,6 +3,8 @@ extends GutTest
 ## register, that each can be told by his remark, and that no wrong name can
 ## lock the way.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
 
 func _progression(seen := [], hunted := []) -> ProgressionState:
 	var out := ProgressionState.new()
@@ -66,6 +68,16 @@ func test_each_told_stays_told_and_the_last_ends_the_watch() -> void:
 		assert_false(Garrison.over(progression))
 		progression.story_seen.append(Garrison.LEDGER + String(men[i]["id"]))
 	assert_true(Garrison.over(progression))
+
+
+## Sent to his rest, each teaches what felling him would have, once.
+func test_a_name_teaches_as_a_fight_does() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Wren", "warrior")
+	var id := String(Garrison.soldiers()[0]["id"])
+	assert_gt(Garrison.taught(1), 0)
+	assert_eq(state.questing.relieve(id), Garrison.taught(1))
+	assert_eq(state.questing.relieve(id), 0, "told once")
 
 
 func test_the_journal_leads_to_whoever_still_stands() -> void:

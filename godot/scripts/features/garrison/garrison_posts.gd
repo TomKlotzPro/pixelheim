@@ -52,6 +52,8 @@ class Station:
 	var frame := -1
 	## Called by his name, and on his way.
 	var going := false
+	## What it taught to send him there, shown as he goes.
+	var taught := 0
 
 
 var view: MapView
@@ -287,7 +289,7 @@ func answer(world: World, post: Station, id: String) -> void:
 ## His own name: heels together, a line to the living, the helmet off; and he
 ## goes out like a lamp. It is so in the ledger from his name on.
 func _relieve(world: World, post: Station) -> void:
-	GameState.questing.relieve(post.who["id"])
+	post.taught = GameState.questing.relieve(post.who["id"])
 	post.going = true
 	await _give_room(world.player, post.at)
 	_show(post, PRESENT)
@@ -327,6 +329,7 @@ func _go(world: World, post: Station) -> void:
 	tween.tween_property(post.man, "modulate", Color(1.0, 0.8, 0.5, 0.0), 1.1).set_ease(Tween.EASE_IN)
 	tween.parallel().tween_property(post.man.get_node(^"glow"), "energy", 0.0, 1.1)
 	tween.tween_callback(func() -> void:
+		world.fx.show_gains(Gains.none().merged({"xp": post.taught}, true), post.at, false)
 		post.man.queue_free()
 		post.man = null
 		post.going = false

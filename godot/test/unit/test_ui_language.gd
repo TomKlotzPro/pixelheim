@@ -71,6 +71,8 @@ func test_gold_is_shown_one_way() -> void:
 	assert_eq((purse.get_node("sum") as Label).text, "42")
 	UiStyle.purse_set(purse, 7)
 	assert_eq((purse.get_node("sum") as Label).text, "7")
+	UiStyle.purse_set(purse, 999999)
+	assert_eq((purse.get_node("sum") as Label).text, "999,999", "written as the pack writes it")
 
 
 func test_a_buttons_key_stands_on_a_keycap() -> void:

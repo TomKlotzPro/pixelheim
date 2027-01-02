@@ -41,7 +41,7 @@ func test_every_rendered_sound_is_shipped() -> void:
 			# A one-shot the packs fill is an event's, not a render (PIX-414).
 			for variant in int(doc["ambience"][place][index].get("variants", 0)):
 				assert_true(ResourceLoader.exists("res://assets/audio/ambience/%s_%d_%d.wav" % [place, index, variant]))
-	assert_eq(stingers.size(), 27, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water, a postcard's shutter, the boat's sail and Undertow's bell, every one some moment's")
+	assert_eq(stingers.size(), 29, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water, a postcard's shutter, the boat's sail, Undertow's bell, the whistle for Tomorrow and his answer, every one some moment's")
 	assert_eq(doc["tracks"].size(), 21, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498), the Offing's")
 
 
@@ -772,6 +772,17 @@ func test_without_the_packs_every_event_plays_its_own() -> void:
 	for event: String in Sound._paid:
 		for take: String in Sound._paid[event]:
 			assert_true(ResourceLoader.exists("res://assets/audio/%s.wav" % take), take)
+
+
+## One asked at its own pitch is heard at it, whichever foot and however it
+## varies: some ninety of them, the trades' most of all, were played plain.
+func test_a_pitch_asked_for_is_heard() -> void:
+	Sound._played_at.clear()
+	Sound.play("step_grass", true, 2.0)
+	Sound.play("hit_blade", true, 0.5)
+	for heard: Array in [["step_grass", 1.7, 2.1], ["hit_blade", 0.4, 0.6]]:
+		var pool: Array = Sound._pools[Sound._doc["events"][heard[0]]["family"]]
+		assert_true(pool.any(func(voice: AudioStreamPlayer) -> bool: return voice.pitch_scale > heard[1] and voice.pitch_scale < heard[2]), heard[0])
 
 
 ## PIX-411: every ground the hero can walk on has its step, one of the

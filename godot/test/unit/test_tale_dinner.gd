@@ -98,3 +98,22 @@ func test_what_he_was_taught_is_saved() -> void:
 	var read: Variant = JSON.parse_string(JSON.stringify(state.settlement.tales))
 	state.settlement.tales = read
 	assert_eq(SniktDinner.asks(state)["id"], "bring")
+
+
+class Table extends DinnerStage:
+	func _open() -> void:
+		pass
+
+
+## Asked for the next lesson where the last one left them, the hero was led
+## along no way at all: the engine cried over the middle of nothing.
+func test_who_stands_there_already_is_led_nowhere() -> void:
+	var table: Table = add_child_autofree(Table.new())
+	var line := Curve2D.new()
+	for end in 2:
+		line.add_point(Vector2(40, 40))
+	var heard := [0, 0]
+	table._lead(line, func(_at: Vector2) -> void: heard[0] += 1, func() -> void: heard[1] += 1)
+	for frame in 3:
+		await get_tree().process_frame
+	assert_eq(heard, [0, 1], "no step, and they are there")

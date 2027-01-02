@@ -56,6 +56,7 @@ func press_skill(index: int) -> void:
 func cast(index: int) -> void:
 	if not can_cast():
 		return
+	hero.get_down()
 	# The skill on that key of the dock, not the Nth one known.
 	var skills := Skills.docked(GameState.hero)
 	if index >= skills.size() or skills[index].is_empty():

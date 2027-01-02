@@ -50,6 +50,9 @@ const STANDING := ["shrine", "cave", "door"]
 ## two camps, so a camp is fought only by who seeks it. Its deck stays whole
 ## (what the dressing keeps open, Hamlet.kept_on), so nothing else moves.
 const CLEAR_OF_CAMPS := ["marsh"]
+## What a cell deeper in a foe's sight weighs when the nearest patch is sought,
+## in cells of walk: more than any map is wide, so it comes last.
+const IN_SIGHT := 100.0
 
 
 static func rules() -> Dictionary:
@@ -256,16 +259,25 @@ static func is_ready(world: WorldState, spot_id: String) -> bool:
 ## {"cell": the one ready to pick nearest `from` (Bearing.NOWHERE for none),
 ## "grew": whether the day dealt any here}. With none ready, the HUD says
 ## all are picked only where some grew (PIX-560: a frost lily's two homes
-## take turns, and the pass said so on the ice cave's day).
-static func nearest_ready(patches: Dictionary, item_id: String, world: WorldState, from: Vector2i) -> Dictionary:
+## take turns, and the pass said so on the ice cave's day). Those in sight of
+## a foe a match for the hero (`foes`: their homes, Foes.to_go_round) come
+## last, the deeper in the later: the Drowned Knight comes out just as the
+## street lamps ask for three reeds, and the second it led to was at his feet.
+static func nearest_ready(patches: Dictionary, item_id: String, world: WorldState, from: Vector2i, foes: Array[Vector2i] = []) -> Dictionary:
 	var out := {"cell": Bearing.NOWHERE, "grew": false}
+	var least := INF
 	for cell: Vector2i in patches:
 		var patch: Dictionary = patches[cell]
 		if patch["item"] != item_id:
 			continue
 		out["grew"] = true
-		var nearest: Vector2i = out["cell"]
-		if is_ready(world, patch["id"]) and (nearest == Bearing.NOWHERE or (cell - from).length_squared() < (nearest - from).length_squared()):
+		if not is_ready(world, patch["id"]):
+			continue
+		var far := from.distance_to(cell)
+		for home in foes:
+			far += maxf(0.0, camp_sight() - home.distance_to(cell)) * IN_SIGHT
+		if far < least:
+			least = far
 			out["cell"] = cell
 	return out
 

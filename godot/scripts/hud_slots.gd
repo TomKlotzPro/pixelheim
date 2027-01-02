@@ -266,6 +266,13 @@ func _show_pockets() -> void:
 		var waits := wait > 0.0 and Upkeep.is_mending(Catalog.item(id))
 		var art: TextureRect = pocket["art"]
 		art.position.y = 8.0 + (veil_height(26.0, turn - wait, turn) if waits else 0.0)
+		# Low on health, the flask beats with the bar: the eye goes from one to
+		# the other, and a player who forgot the key finds it.
+		if index == 0 and id != "":
+			var calls := left > 0 and not waits and HudCorner.low_hp(hero.hp, int(hero.stats["maxHp"]))
+			var beat := 0.0 if not calls else 1.0 if GameState.settings.reduce_motion else HudCorner.beat()
+			art.position.y -= 0.0 if GameState.settings.reduce_motion else roundf(2.0 * beat)
+			art.self_modulate = Color.WHITE.lerp(Color(1.6, 1.5, 1.5), beat)
 		var slip: Array = _holds[index]["slip"]
 		var shown := [id, left, slip, waits]
 		if shown == _pockets_shown[index]:

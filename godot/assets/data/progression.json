@@ -235,7 +235,7 @@
       "reward": {"gold": 90, "xp": 25, "itemId": "ember_shard"},
       "accepted": "Garrick's lot at Blackiron dig the best iron in the Reach. Bring me three lumps of it and I'll show you what a forge is for.",
       "completed": "Feel the weight of that. I'll make something worth it - and take these embers, I've no use for fire I didn't light.",
-      "opensAfter": "relics_taken",
+      "opensAfter": "ladle",
       "orRank": 2
     },
     {
@@ -428,7 +428,7 @@
       "reward": {"gold": 60, "xp": 35, "itemId": "gem"},
       "accepted": "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home.",
       "completed": "That's his. The tower's worn right off it from his thumb. Thank you. He kept this for a rainy day, and it's raining.",
-      "opensAfter": "relics_taken",
+      "opensAfter": "ingot",
       "orRank": 2
     },
     {
@@ -440,7 +440,7 @@
       "reward": {"gold": 40, "xp": 20, "itemId": "cheese_wheel"},
       "accepted": "The miners at Blackiron age a cheese down the shafts. Black rind, they say, and it hums. I need it. For science.",
       "completed": "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fair trade between cheese people.",
-      "opensAfter": "relics_taken",
+      "opensAfter": "ladle",
       "orRank": 2
     },
     {
@@ -474,7 +474,7 @@
       "reward": {"gold": 60, "xp": 35, "itemId": "elixir"},
       "accepted": "Yeti fur spins into the warmest thread there is. The Frostgate's full of yetis, I hear. Two pelts' worth?",
       "completed": "Smells awful. Spins beautifully. Here - a little something from my stores while I get weaving.",
-      "opensAfter": "relics_taken",
+      "opensAfter": "shield",
       "orRank": 3
     },
     {

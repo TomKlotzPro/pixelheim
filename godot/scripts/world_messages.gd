@@ -714,6 +714,14 @@ func _drop_past() -> void:
 			past = world != null and world.hud != null and not world.hud.hints.hint_there(entry["hint"])
 			# The roll's, cut short, came back over the slime it was about, dead.
 			past = past or (not entry.has("chip") and entry.get("fallen", _fallen()) < _fallen())
+			# A fight's that the fight never let show is for the next one, unseen:
+			# behind « Not enough MP » the roll's came up over the Tidecaller's
+			# empty hall, what he left and the way out waiting behind it.
+			if entry["hint"] in HudHints.OF_A_FIGHT and not entry.has("since") and world != null and world.foes != null:
+				if world.foes.in_fight(Foes.CALM_S):
+					entry["fought"] = true
+				else:
+					past = past or entry.has("fought")
 		elif entry.has("map"):
 			past = world.map.id != entry["map"] or (entry.has("fight") and world.player != null and world.player.dead)
 		elif entry.has("at"):

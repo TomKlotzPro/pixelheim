@@ -211,6 +211,28 @@ def shutter():
     return mix(int(0.2 * FX_RATE), *parts)
 
 
+def whistle():
+    """Two fingers and a breath for Tomorrow (features/horse): up a fifth, held, and let fall, a little air round it."""
+    rng = random.Random(4)
+    parts = []
+    for at, long, f0, f1, loud in [(0.0, 0.13, 1180, 1620, 0.8), (0.12, 0.2, 1620, 1660, 1.0), (0.31, 0.19, 1640, 1120, 0.7)]:
+        parts.append((at, tone(long, "triangle", f0, f1, loud, FX_RATE, attack=0.03, release=0.5, vibrato=0.006), FX_RATE))
+        parts.append((at, [0.25 * s for s in through(tone(long, "noise", 9000, 9000, loud, FX_RATE, attack=0.03, release=0.6, rng=rng), 1700, 500)], FX_RATE))
+    return mix(int(0.55 * FX_RATE), *parts)
+
+
+def snort():
+    """Tomorrow pulling up: a breath let out through loose lips, a flutter that slows."""
+    rng = random.Random(11)
+    air = through(tone(0.5, "noise", 5200, 2600, 1.0, FX_RATE, attack=0.03, release=0.95, rng=rng), 420, 360)
+    nose = through(tone(0.5, "noise", 7000, 4200, 0.5, FX_RATE, attack=0.02, release=0.9, rng=rng), 1150, 700)
+    out, phase = [], 0.0
+    for i, s in enumerate(air):
+        phase += (27 - 11 * i / len(air)) / FX_RATE
+        out.append((s + nose[i]) * (0.25 + 0.75 * abs(math.sin(math.pi * phase))))
+    return mix(int(0.5 * FX_RATE), (0.0, out, FX_RATE))
+
+
 def sail():
     """The boat's sail let fall from its yard (Boat): cloth running out in soft claps, closer and closer, the last of them
     the wind in it. Its light is where the packs' cloth in the wind has its own, from 750 to 2600 Hz."""
@@ -453,6 +475,8 @@ def main():
     write(os.path.join(AUDIO, "sfx", "duck.wav"), duck(), FX_RATE, 1500)
     write(os.path.join(AUDIO, "sfx", "shutter.wav"), shutter(), FX_RATE, 1500)
     write(os.path.join(AUDIO, "sfx", "sail.wav"), sail(), FX_RATE, 1500)
+    write(os.path.join(AUDIO, "sfx", "whistle.wav"), whistle(), FX_RATE, 1300)
+    write(os.path.join(AUDIO, "sfx", "snort.wav"), snort(), FX_RATE, 1500)
     makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "chimes": (chimes, 520), "fire": (fire, 760)}
     for name, extra in doc["ambienceExtras"].items():
         make, peak = makers[name]

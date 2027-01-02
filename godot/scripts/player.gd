@@ -46,6 +46,9 @@ var dodging := false
 var stepping := false
 ## In the air on their own dragon (Ride): nothing on the ground touches them.
 var aloft := false
+## Whose back they are on (features/horse), null on their own feet. Whatever else they
+## do gets them down first, in the same press.
+var mount: Tomorrow
 ## What the hero drinks now, an item id, "" for nothing: they walk slowly and
 ## can't swing, roll or cast till it is down.
 var drinking := ""
@@ -130,6 +133,9 @@ func _physics_process(delta: float) -> void:
 		# Its tween carries the hero; the roll's trail behind them.
 		drawing.trail()
 		return
+	if mount != null:
+		moves.ride(delta)
+		return
 	if moves.on_ice(delta):
 		return
 	if dodging:
@@ -163,6 +169,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("dodge"):
 		get_viewport().set_input_as_handled()
 		press(moves.can_dodge, moves.dodge.bind(heading()))
+		return
+	if event.is_action_pressed("whistle") and Horseback.lent(GameState):
+		get_viewport().set_input_as_handled()
+		HorseFeature.whistle(world)
 		return
 	for slot in Controls.QUICK.size():
 		if event.is_action_pressed(Controls.QUICK[slot]):
@@ -298,9 +308,17 @@ func _held_by_stun() -> bool:
 	return true
 
 
+## On their own feet, whoever carried them: the first thing a blow, a roll, a skill, a
+## drink and a word do.
+func get_down() -> void:
+	if mount != null:
+		mount.get_down()
+
+
 func die() -> void:
 	if lasting.rises():
 		return
+	get_down()
 	lasting.clear()
 	dead = true
 	refused = ""

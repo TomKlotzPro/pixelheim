@@ -704,7 +704,7 @@ static func purse(amount: int, font_size := 16, color := GOLD) -> HBoxContainer:
 
 ## A purse's sum, changed.
 static func purse_set(purse_row: HBoxContainer, amount: int) -> void:
-	(purse_row.get_node("sum") as Label).text = str(amount)
+	(purse_row.get_node("sum") as Label).text = Text.thousands(amount)
 
 
 ## A heading in the bold cut: from 18 a screen's title, at BIG; below, a

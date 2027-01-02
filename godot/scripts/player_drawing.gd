@@ -33,6 +33,11 @@ var squash := Vector2.ONE:
 	set(value):
 		squash = value
 		_shape()
+## Where the saddle has them, off the ground they'd stand on (Tomorrow); ZERO on foot.
+var seat := Vector2.ZERO:
+	set(value):
+		seat = value
+		_shape()
 ## The lantern in the hero's hand and its glass, lit when the lamps are: the
 ## pool round them always has a source to see.
 var held: Sprite2D
@@ -134,7 +139,7 @@ func _lay_shadow() -> void:
 	if _shadow != null:
 		_shadow.free()
 	_shadow = EnemyDrawing.ground_shadow(hero.sprite, 1.0, Figures.lift(hero.art))
-	_shadow.visible = hero.sprite.visible and not hero.dead
+	_shadow.visible = hero.sprite.visible and not hero.dead and hero.mount == null
 	hero.add_child(_shadow)
 	hero.move_child(_shadow, hero.sprite.get_index())
 
@@ -149,6 +154,9 @@ func show_shadow(shown: bool) -> void:
 ## the hero out of it. The hero stands the way the walk left them, a diagonal
 ## too; a swing, a hurt or a fall turns them to the way they face.
 func play(anim: String, pace := 1.0) -> void:
+	# In the saddle they sit as he goes, and nothing else (Tomorrow).
+	if hero.mount != null:
+		return
 	hero.gait.halt()
 	var way := hero.dir_name()
 	if anim == "idle":
@@ -211,6 +219,16 @@ func springing() -> bool:
 	return _spring != null and _spring.is_running()
 
 
+## Down from the saddle at `from`, in one hop.
+func let_down(from: Vector2) -> void:
+	seat = Vector2.ZERO
+	if GameState.settings.reduce_motion:
+		return
+	var down := func(t: float) -> void: seat = from * (1.0 - t) + Vector2(0, -Tomorrow.HOP * sin(PI * t))
+	down.call(0.0)
+	hero.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS).tween_method(down, 0.0, 1.0, Tomorrow.DOWN_S)
+
+
 ## Out of a squash at once, its lean too.
 func straighten() -> void:
 	if _spring != null:
@@ -225,7 +243,7 @@ func _shape() -> void:
 	if hero.sprite == null:
 		return
 	hero.sprite.scale = squash
-	hero.sprite.position.y = Figures.lift(hero.art) + Figures.feet(hero.art) * (1.0 - squash.y)
+	hero.sprite.position = Vector2(seat.x, seat.y + Figures.lift(hero.art) + Figures.feet(hero.art) * (1.0 - squash.y))
 
 
 ## The Tin Lantern at the hero's belt, where this frame has it

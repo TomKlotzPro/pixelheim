@@ -190,10 +190,10 @@ func _point(beat: float) -> void:
 
 ## Where the arrow keeps to: the screen itself (a phone's is wider than the
 ## layout, a tablet's taller) inside its inset, above the words over the
-## dock, never of a negative size.
+## dock, and never so low that what is in sight (SEEN inside it) is less than nothing.
 func arrow_area() -> Rect2:
 	var area := Rect2(-hud.root.offset, Touch.view_size(hud.world)).grow(-ARROW_INSET)
-	area.end.y = maxf(area.position.y, hud.words_top() - 4.0 - ARROW_INSET)
+	area.end.y = maxf(area.position.y + 2.0 * SEEN, hud.words_top() - 4.0 - ARROW_INSET)
 	return area
 
 

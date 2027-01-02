@@ -1,0 +1,4 @@
+# Somebody who presses everything (--monkey, scripts/monkey.gd), two short runs: what they find is a MONKEY line in the
+# output, and must be nothing. tools/monkey.py plays many more.
+monkey-hamlet | --map town --town-tier 1 --house-tier 1 --level 5 --purse 2000 --day 4 --calendar hurt --slots res://test/fixtures/slots_room --monkey 1:40 | monkey=0 found.* | screen town
+monkey-ash | --prologue 1 --calendar hurt --slots res://test/fixtures/slots_room --monkey 2:40 | monkey=0 found.* | screen story combat

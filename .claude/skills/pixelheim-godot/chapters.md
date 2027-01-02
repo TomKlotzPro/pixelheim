@@ -32,3 +32,7 @@ Each chapter plays once in its own way: none is a walk to a great foe any more, 
 
 Their flows have the features' names in `tools/flows.d/`.
 - The sledge: `SledgeRun.gap` is how far behind Rimefang is; `GALLOPS`, `FINDS` and `TIRES` set the chase, and `test_sledge` holds who is caught.
+
+The Frostgate under its lights is `features/frostvale/` (`STANDS`: what it stands on, `CLEAR`: where nothing grows), painted by `tools/hand/frostvale.py`: its snow is `carved_at` (meadow), its lake `deep_ice` (frozen), the lights on everything `shed` (atmosphere).
+
+One elite to a pack at most (`Foes._spawn_pack`); an errand opens no sooner than its road; a fall in the dark wakes at dawn (`Upkeep.wake_at_inn`).

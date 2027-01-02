@@ -605,7 +605,10 @@ func _digit(number: int, corner: Vector2) -> TextureRect:
 ## by the icon itself: every icon of a sheet has the sheet's own RID, and a
 ## shelf of eight things was eight times the first one's hammer.
 static func pencilled(icon: Texture2D, state: String) -> Texture2D:
-	var key := [icon, state]
+	# By what a cut shows: an animal's pictures are cut anew at every key on its
+	# page, each drawn again and kept for good.
+	var cut := icon as AtlasTexture
+	var key := [icon, state] if cut == null else [cut.atlas, cut.region, state]
 	if _pencilled.has(key):
 		return _pencilled[key]
 	var from := Ink.pixels(icon)

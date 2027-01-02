@@ -89,8 +89,8 @@ func update_nameplate() -> void:
 	# behind the way out's plate): a win reads once, the plate stays.
 	var rect := get_global_rect()
 	var behind := hud.world.fx != null and hud.world.fx.shown().any(func(risen: Rect2) -> bool: return hud.to_screen(risen).intersects(rect))
-	# And under the place's own card, come out of a door by the village's name.
-	behind = behind or (is_instance_valid(hud.cards.place_card) and hud.cards.place_card.get_global_rect().intersects(rect))
+	# And while the place's own card is up: one name at a time, come out of a door.
+	behind = behind or is_instance_valid(hud.cards.place_card)
 	var alpha := 0.0 if behind else 1.0
 	modulate.a = alpha if GameState.settings.reduce_motion else move_toward(modulate.a, alpha, get_process_delta_time() / PLATE_FADE_S)
 

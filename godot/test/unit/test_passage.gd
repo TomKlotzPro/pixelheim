@@ -573,6 +573,29 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		world.free()
 
 
+## Another hero taken up from Saves while a door still waited on its map: they
+## were sent on through it, and saved on its other side.
+func test_a_door_left_waiting_takes_nobody_through() -> void:
+	for how: int in [Passage.DOOR, Passage.DARK]:
+		var world := _world()
+		var place := _map("deepwood")
+		var ahead: HeldAhead = autofree(HeldAhead.new())
+		ahead.view = MapView.new(place, world.actors)
+		world.arrival._ahead = ahead
+		var was: Array = [GameState.world.map_id, GameState.world.cell]
+		var over: Array = []
+		var run := func() -> void: over.append(await world.go(place, THERE, how))
+		run.call()
+		await wait_seconds(0.4)
+		world.arrival.over = true
+		ahead.drawn = true
+		await wait_seconds(0.3)
+		assert_eq(over, [false], "%d: nobody came" % how)
+		assert_eq([GameState.world.map_id, GameState.world.cell], was, "%d: nor is anybody kept there" % how)
+		world.arrival._ahead = null
+		world.free()
+
+
 ## A treat given on the animal's page left the Menu's « +1 » standing, and a
 ## click on it found nothing (Tom): what waits is counted again as a page is left.
 func test_what_waits_is_counted_again_as_a_page_is_left() -> void:
@@ -582,6 +605,23 @@ func test_what_waits_is_counted_again_as_a_page_is_left() -> void:
 	assert_eq((world.hud.dock as SpyDock).counted, 0)
 	world.notification(Node.NOTIFICATION_UNPAUSED)
 	assert_eq((world.hud.dock as SpyDock).counted, 1)
+	world.free()
+
+
+## The great map opened on the way in: the town's tour came up under it, they
+## flew off from it, and the tour stood over the place they landed in.
+func test_the_news_waits_for_the_page_they_opened_on_the_way_in() -> void:
+	var world := _world()
+	var page := Screen.new()
+	add_child(page)
+	world.arrival._tell_news()
+	for frame in 2:
+		await get_tree().process_frame
+	assert_eq((world.stage as SpyStage).shown, 0)
+	page.close()
+	for frame in 2:
+		await get_tree().process_frame
+	assert_eq((world.stage as SpyStage).shown, 1)
 	world.free()
 
 

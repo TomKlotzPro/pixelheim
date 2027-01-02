@@ -22,16 +22,31 @@ func test_every_opening_names_a_real_step_or_quest() -> void:
 		assert_true(not MainQuest.step(after).is_empty() or not Quests.by_id(after).is_empty(), "%s opens after %s" % [quest["id"], after])
 
 
-func test_the_town_sends_the_hero_out_once_maren_has_asked() -> void:
+## Hilda thanked for the buckler, asked for iron from two chapters on and had a
+## ploughshare to make, in one breath: each waits for its chapter.
+func test_hilda_asks_for_black_iron_as_its_chapter_comes() -> void:
 	state.progression.quests["hildas_buckler"] = {"progress": 1, "done": true}
 	var quest := Quests.by_id("hildas_ore")
-	assert_false(state.questing.quest_open(quest), "the relics aren't asked for yet")
+	state.questing.resolve_quests("elder")
+	assert_false(state.questing.quest_open(quest), "Saltmere comes before Blackiron")
 	assert_eq(state.questing.resolve_quests("smith"), "", "Hilda has nothing to ask")
 	assert_false(Quests.awaits_word("smith", state.progression.quests, state.pack.items, state.questing.quest_open), "so she opens her counter")
-	state.questing.resolve_quests("elder")
+	state.progression.hunted.append("tidecaller")
 	assert_true(state.questing.quest_open(quest))
 	assert_true(Quests.awaits_word("smith", state.progression.quests, state.pack.items, state.questing.quest_open))
 	assert_string_contains(state.questing.resolve_quests("smith"), "Black Iron for the Forge")
+
+
+## An errand down a road still shut sent the hero to a barricade (Ana's badge,
+## three chapters early): each opens with the road it takes, or after it.
+func test_an_errand_opens_no_sooner_than_its_road() -> void:
+	var steps := MainQuest.steps().map(func(step: Dictionary) -> String: return step["id"])
+	var roads := {"hildas_ore": "bridge", "bram_shaftcheese": "bridge", "ana_badge": "barricade", "mira_fur": "avalanche"}
+	for id: String in roads:
+		var gate := Gates.by_id(roads[id])
+		var errand := Quests.by_id(id)
+		assert_gte(steps.find(errand["opensAfter"]), steps.find(gate["opens"][0]["step"]), "%s waits for the %s" % [id, roads[id]])
+		assert_eq(int(errand["orRank"]), int(gate["named"]["rank"]), "%s: or for the name that opens it" % id)
 
 
 ## Whoever lets the story wait is asked all the same, by the name the village

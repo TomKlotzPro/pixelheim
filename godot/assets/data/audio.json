@@ -279,6 +279,8 @@
     "amb_cart": {"family": "ambience", "takes": []},
     "cave_drip": {"family": "sprinkle", "takes": []},
     "cave_stones": {"family": "sprinkle", "takes": []},
+    "whistle": {"family": "world", "takes": ["sfx/whistle"]},
+    "snort": {"family": "voice", "takes": ["sfx/snort"]},
     "goose": {"family": "world", "takes": ["sfx/duck"]}
   },
   "swings": {"bow": "shoot", "staff": "bolt", "wand": "bolt", "crossbow": "shoot", "scythe": "bolt"},
@@ -586,6 +588,8 @@
     "sfx/stairRise": 0,
     "sfx/crystal": 0,
     "sfx/duck": 0,
+    "sfx/whistle": 0,
+    "sfx/snort": 0,
     "sfx/shutter": 0,
     "sfx/sail": 0,
     "music/title": -1,

@@ -88,6 +88,7 @@ func test_patches_grow_only_on_their_regions_open_ground() -> void:
 				stands.append_array(MineFaces.cells(row, index))
 		stands.append_array(Felling.on_map(map_id).map(Felling.cell_of))
 		stands.append_array(Climb.CAIRNS if map_id == Climb.MAP else [])
+		stands.append_array(Frostvale.taken() if map_id == Frostvale.MAP else [])
 		for region: String in view.patch_decks:
 			var deck: Array = view.patch_decks[region]
 			assert_gt(deck.size(), 30, "%s: %s has room to move its patches" % [map_id, region])

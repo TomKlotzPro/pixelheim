@@ -81,51 +81,19 @@ static func _cells_of(plan: Array[Dictionary]) -> Dictionary:
 	return out
 
 
-## Wren's horse stands on the Reach until Wren moves in, then by their post,
-## off both their places; it leaves the Reach with Wren, and only it.
-func test_wrens_horse_is_where_wren_is() -> void:
+## The post's horse stands by it once Wren has moved in, off Wren's own steps; the one
+## beside them till then is Tomorrow (features/horse).
+func test_the_posts_horse_is_by_the_post() -> void:
 	var horses := func(plan: Array) -> Array: return plan.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "horse")
-	var reach := MapData.load_by_id("overworld")
-	MapView.new(reach, null).plan(reach.spawn)
-	var open := FarmAnimals.kept_on(reach, null, [])
-	assert_eq(horses.call(FarmAnimals.plan_herd(reach, 0, open, [FarmAnimals.WREN])), [], "gone from the Reach")
 	for age in Town.MAX_TIER + 1:
 		var town := _herd(age)
 		assert_eq(horses.call(town["plan"]), [], "age %d: not in the town before Wren" % age)
-		var out := {"overworld": FarmAnimals.plan_herd(reach, age, open), "town": FarmAnimals.plan_herd(town["map"], age, town["kept"], [FarmAnimals.WREN])}
-		for where: String in out:
-			var found: Array = horses.call(out[where])
-			assert_eq(found.size(), 1, "age %d: one horse on %s" % [age, where])
-			for horse: Dictionary in found:
-				assert_gt(horse["area"].size(), 3, "age %d: room to graze on %s, %s" % [age, where, horse["area"]])
-				var wren := Npcs.by_id(FarmAnimals.WREN, [] if where == "overworld" else [FarmAnimals.WREN])
-				for offset in Npcs.LOOP:
-					assert_does_not_have(horse["area"], Vector2i(int(wren["x"]), int(wren["y"])) + offset, "age %d: off Wren's own steps on %s" % [age, where])
-	var actors: Node2D = _screen().get_child(0)
-	var herd := Herd.new(FarmAnimals.plan_herd(reach, Town.MAX_TIER, open), actors)
-	actors.add_child(herd)
-	herd.set_process(false)
-	var horse: Dictionary = herd.animals.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "horse")[0]
-	herd.see_off_horse(reach)
-	assert_false(horse.has("way"), "still there while Wren is")
-	GameState.settlement.settlers.append(FarmAnimals.WREN)
-	herd.see_off_horse(reach)
-	GameState.settlement.settlers.erase(FarmAnimals.WREN)
-	# On foot while anybody sees it, each step beside the last; not gone as one looks.
-	var gate := Bearing.before_way_out(reach, "town")
-	(actors.get_parent() as SubViewport).canvas_transform = Transform2D(0.0, Vector2(160, 90) - Herd.foot(gate))
-	var way: Array = [horse["cell"]] + horse["way"]
-	assert_eq(way.back(), gate, "as far as the village's gate")
-	for i in way.size() - 1:
-		assert_lte((way[i + 1] - way[i]).length_squared(), 2, "a cell at a time")
-	for i in 400:
-		if horse["cell"] != gate:
-			herd._process(0.1)
-	assert_eq(horse["cell"], gate, "walked there")
-	herd._process(0.1)
-	await get_tree().process_frame
-	assert_does_not_have(herd.animals, horse, "and gone with Wren")
-	_assert_cells_kept(herd)
+		var found: Array = horses.call(FarmAnimals.plan_herd(town["map"], age, town["kept"], [FarmAnimals.WREN]))
+		assert_eq(found.size(), 1, "age %d" % age)
+		assert_gt(found[0]["area"].size(), 3, "age %d: room to graze" % age)
+		var wren := Npcs.by_id(FarmAnimals.WREN, [FarmAnimals.WREN])
+		for offset in Npcs.LOOP:
+			assert_does_not_have(found[0]["area"], Vector2i(int(wren["x"]), int(wren["y"])) + offset, "age %d: off Wren's own steps" % age)
 
 
 func test_the_pigs_keep_to_their_sty() -> void:

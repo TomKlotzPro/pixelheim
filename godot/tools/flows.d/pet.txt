@@ -14,7 +14,7 @@ pet-sleeps | --map town_inn --pet cat:0:black:Soot --wait 21 | map=town_inn pet=
 pet-bed | --map town_inn --pet dog:2:fawn:Biscuit sleep --wait 2 | map=town_inn pet=dog:2:up:100%:[12]\.\d:sleep | rooms town
 pet-fights | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit fight kill hurt pack --foe orc | map=overworld pet=dog:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
 pet-pounces | --map overworld --at 70,40 --role mage --level 8 --pet cat:1:grey:Soot fight kill hurt pack --foe orc | map=overworld pet=cat:1:up:\d+%:\d\.\d:\w+ pethelped=[12]\d%:falls0 | combat
-pet-no-shield | --map seacave_grotto --at 23,12 --level 5 --pet dog:4:fawn:Biscuit alone fight kill hurt --foe tidecaller --fps 30 | map=town_inn pet=dog:4:up:100%:[12]\.\d:sleep pethelped=\d+%:falls0 | combat
+pet-no-shield | --map seacave_grotto --at 23,12 --level 4 --pet dog:4:fawn:Biscuit alone fight kill hurt --foe tidecaller --fps 30 | map=town_inn pet=dog:4:up:100%:[12]\.\d:sleep pethelped=\d+%:falls0 | combat
 pet-afar | --map overworld --at 83,50 --role mage --level 8 --pet dragonet:1:ember:Morva fight kill hurt pack --foe orc | map=overworld pet=dragonet:1:up:\d+%:\d\.\d:\w+ pethelped=\d+%:falls0 | combat
 pet-in-the-air | --map overworld --at 83,50 --role warrior --level 21 --pet dragonet:4:ember:Morva fight hurt pack --foe troll --wait 2 | map=overworld pet=dragonet:4:up:100%:\d\.\d:[fwa][a-z]+ | combat
 pet-falls | --map overworld --at 70,40 --role warrior --level 8 --pet dog:1:fawn:Biscuit petdown fight pack --foe orc | map=overworld pet=dog:1:down:0%:\d+\.\d:fallen | combat

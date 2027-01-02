@@ -58,6 +58,10 @@ const STAMPS := {
 	"flag": [691, 33, 46, 4],
 	"arms": [738, 17, 18, 4],
 	"scroll": [757, 22, 33, 3],
+	"hulk": [791, 66, 30, 1],
+	"font": [822, 58, 30, 1],
+	"ore": [853, 50, 47, 1],
+	"table": [901, 222, 32, 1],
 }
 ## The page's rim, px: its ruled border lies out here, over the frame's mat,
 ## so it hides nothing of the map.
@@ -98,6 +102,13 @@ const PROPS := {
 	"rock": ["rock", "boulder"],
 }
 const LARGE := 12.0
+## A set piece's stamp: a boss room's by its map (BossRooms), one over all the
+## cells it blocks; a floor's by what stands on the cell (DungeonFloor.PIECES),
+## as many cells wide. What isn't here is too small to chart.
+const SET_PIECES := {
+	"seacave_grotto": ["font", 4], "shafts_blackseam": ["ore", 4], "cellars_hall": ["table", 14],
+	"wreck": ["hulk", 4], "strongbox": ["box", 1], "boulder": ["boulder", 1],
+}
 ## Each ground's wash on the parchment, and each tone the world gives one
 ## (PunyTerrain.toned_as).
 const WASHES := {
@@ -253,7 +264,7 @@ static func _drawn(sheets: Array[Dictionary], cells: Vector2i, px: float, villag
 				strewn.append([cell, tile, region, 0])
 			elif not tile in PunyTerrain.WATERS and tile != "path" and tile != "floor":
 				# An awning is its house's.
-				built[cell] = ["roof" if tile == "roof_awning" else tile, region]
+				built[cell] = ["roof" if tile == "roof_awning" else tile, region, map.pieces.get(own, map.id)]
 	_run_on(page, sheets, washes, masks, rock, strewn)
 	page.washes = Image.create_from_data(cells.x, cells.y, false, Image.FORMAT_RGBA8, washes.to_byte_array())
 	page.masks = Image.create_from_data(cells.x, cells.y, false, Image.FORMAT_RGBA8, masks.to_byte_array())
@@ -580,11 +591,13 @@ static func _build(page: Chart, built: Dictionary, doors: Dictionary, housed: Di
 		elif tile == "fence" and px >= CLOSE:
 			found.append([1, foot, "fence", box, _sides(built, cell, ["fence"]), index, 0])
 		elif tile == "wreck" and px >= CLOSE:
-			# A set piece (a boss's table, a hull) is one thing, not a boulder a cell.
-			if not blocked.has(cell):
-				var under := _run_of(built, cell, blocked)
-				var at := page_px(under.position, px)
-				found.append([1, foot, "piece", Rect2i(at, page_px(under.end, px) - at).grow(-2), Color.WHITE, index, 0])
+			var what: Array = SET_PIECES.get(String(built[cell][2]).trim_suffix("_2").trim_suffix("_3"), [])
+			if what.is_empty() or blocked.has(cell):
+				continue
+			# One thing, not a boulder a cell.
+			var under := _run_of(built, cell, blocked) if what[1] > 1 and built[cell][2] != "wreck" else Rect2i(cell, Vector2i(what[1], 1))
+			var stood := Vector2(under.position.x + under.size.x / 2.0, under.end.y) * px
+			found.append([1, stood, what[0], _stamp_box(what[0], stood), Color.WHITE, index, 0])
 		elif PROPS.has(tile) and (px >= CLOSE or tile in ["shrine", "stairwell"]):
 			var kind: String = PROPS[tile][int(px >= LARGE)]
 			var middle := foot - Vector2(0, maxf(0.0, (box.size.y - STAMPS[kind][2]) / 2.0))
@@ -762,8 +775,6 @@ class Drawing extends Control:
 					_span(box, each[3], each[5])
 				"crops":
 					_crops(box)
-				"piece":
-					_piece(box)
 				"fence":
 					_fence(box, each[3])
 				_:
@@ -773,11 +784,6 @@ class Drawing extends Control:
 					var tint: Color = each[3]
 					tint.a = 1.0 - each[5] / float(BEYOND + 2)
 					draw_texture_rect_region(SHEET, Rect2(box), Rect2(each[1] * (shape[1] + 1), shape[0], shape[1], shape[2]), tint)
-
-	## A set piece in `box`, in plan: its outline over a wash of ink.
-	func _piece(box: Rect2i) -> void:
-		draw_rect(box, Color(INK, 0.22))
-		draw_rect(Rect2(box).grow(-1), INK, false, 2.0)
 
 	## A house in `box`: its roof over its front, lit from the west as the
 	## mountains are.

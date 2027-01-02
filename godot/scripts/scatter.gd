@@ -12,7 +12,7 @@ class_name Scatter
 const SCATTER := {
 	"mountain": [0, [["rock_1", "rock_2", "rock_3", "rock_4", "boulder"], ["bush_2"], ["fern_1", "fern_2"], ["pine_small_2"], ["bush_1", "bush_3"]]],
 	"grass": [3, [["rock_1", "rock_2", "rock_3"], ["fern_1", "log_1", "fern_2", "bush_3"], ["bush_2", "bush_1"], ["bush_1", "stump_1", "bush_2", "stump_2"]]],
-	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["bush_burnt"]]],
+	"ash": [6, [["rock_burnt_1", "rock_burnt_2"], ["bush_burnt"], ["dead_small_1"], ["dead_small_2"], ["fireweed_1", "fireweed_2", "fireweed_3"]]],
 	"marsh": [10, [["grass_tall_2", "log_1", "grass_tall_1"], ["mire_1", "mire_2"], ["grass_tall_1", "grass_tall_2", "grass_tall_3"]]],
 	"crops": [100, [["wheat_gold_1", "wheat_gold_2", "wheat_gold_3", "wheat_gold_4", "wheat_gold_5"]]],
 }

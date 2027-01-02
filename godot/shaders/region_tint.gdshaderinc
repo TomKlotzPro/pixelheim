@@ -709,7 +709,7 @@ void fragment() {
 		float reach = inland == INLAND_BANK ? float(drawn_back) : plan_read(ice_plan, (ice_shore_at(px) - map_origin) / ice_pixels).r;
 		vec4 ice = ice_over(base.rgb, px, reach, OPEN_ICE);
 		if (ice.a > 0.0) {
-			base.rgb = ice.rgb;
+			base.rgb = deep_ice(ice.rgb, px, reach);
 			iced = true;
 		}
 	}

@@ -80,6 +80,11 @@ func has_place() -> bool:
 	return map == "" or Homes.has(map) or Depths.is_planned(map) or FileAccess.file_exists("res://assets/maps/%s.json" % map)
 
 
+## These as one types them.
+func line() -> String:
+	return " ".join(_found.keys().map(func(flag: String) -> String: return flag if _found[flag] == "" else "%s %s" % [flag, _found[flag]]))
+
+
 ## Whether these were meant for the harness and `--screenshot` is missing: the
 ## real game would open and save over the player's own hero.
 func astray() -> bool:
@@ -96,6 +101,11 @@ static func given() -> HarnessFlags:
 			batch = FileAccess.get_file_as_string(flags.value("--batch")).split("\n", false)
 			next_in_batch()
 	return _given
+
+
+## The run's flags given way to `args`: none, and the game is a player's from there (Monkey).
+static func put_away(args := PackedStringArray()) -> void:
+	_given = HarnessFlags.new(args)
 
 
 ## `--batch <file>`'s flows still to run, `name|harness arguments` a line each

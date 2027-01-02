@@ -447,6 +447,11 @@
       "sprite": "odo",
       "name": "Merchant Odo",
       "once": [
+        {
+          "id": "horse_odo",
+          "when": [{"kind": "seen", "sceneId": "horse:lent"}],
+          "line": "Your horse put his head in at my window. I had four straw hats. I have three, and a brim."
+        },
         {"id": "crowned_shopkeeper", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Majesty! About the gilding: I've had the receipt framed."},
         {
           "id": "after_odo",
@@ -830,6 +835,11 @@
       "name": "Mayor Aldric",
       "once": [
         {
+          "id": "horse_mayor",
+          "when": [{"kind": "seen", "sceneId": "horse:lent"}],
+          "line": "I gave a speech to the north road. Ribbon, scissors, my good hat. Your horse enjoyed the hat."
+        },
+        {
           "id": "crowned_mayor",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "line": "There's a form for crowns. Under 'trade' I put 'courier'. And in the mornings, people will bring you their troubles. Bram's first. It's about cheese."
@@ -1093,6 +1103,7 @@
       "sprite": "child",
       "name": "Pip",
       "once": [
+        {"id": "horse_pip", "when": [{"kind": "seen", "sceneId": "horse:lent"}], "line": "Is that your horse? He ate my hat! Can he do it again?"},
         {"id": "crowned_kid_pip", "when": [{"kind": "seen", "sceneId": "crowned"}], "line": "Do I have to call you Majesty now? Even when we skip stones?"},
         {
           "id": "lamp_pip",
@@ -1590,6 +1601,11 @@
       "name": "Harbourmaster Brin",
       "once": [
         {
+          "id": "horse_brin",
+          "when": [{"kind": "seen", "sceneId": "horse:lent"}],
+          "line": "There was a notice on my jetty, NO HORSES. Your horse read it. Then he ate it."
+        },
+        {
           "id": "after_brin",
           "when": [{"kind": "chosen"}],
           "line": "Ships ask me what's flying about up north. I say it's a dragon, he's all right, he's with the courier. They pay their dues faster now."
@@ -1956,7 +1972,14 @@
         }
       ],
       "shop": "caravan",
-      "knows": {"snowmans_mittens": "Those are Olaf's! He stood guard all winter and never once complained. Best man I ever had."}
+      "knows": {"snowmans_mittens": "Those are Olaf's! He stood guard all winter and never once complained. Best man I ever had."},
+      "once": [
+        {
+          "id": "horse_gunnar",
+          "when": [{"kind": "seen", "sceneId": "horse:lent"}],
+          "line": "That grey of yours ate my good hat. He waited till I'd warmed it."
+        }
+      ]
     },
     {
       "id": "frost_linnea",
@@ -2128,7 +2151,14 @@
         "Bertil. Woodcutter. I've felled every tree in this wood but one, and she's the one Pixelheim needs.",
         "The old oak past the pond, by the trolls' camp. Beams in her for ten houses. If the trolls would ever get up off her roots."
       ],
-      "knows": {"appointment_boots": "My boots! I had an appointment. ...With my bed. I was under it for two days. Keep them. They know the way out."}
+      "knows": {"appointment_boots": "My boots! I had an appointment. ...With my bed. I was under it for two days. Keep them. They know the way out."},
+      "once": [
+        {
+          "id": "horse_bertil",
+          "when": [{"kind": "seen", "sceneId": "horse:lent"}],
+          "line": "I put my hat down on a stump and your horse came by. I still have the stump."
+        }
+      ]
     },
     {
       "id": "constance",
@@ -2731,7 +2761,8 @@
       "ask": {"kind": "deliver", "itemId": "wolf_pelt", "count": 2},
       "meetLines": [
         "Lost my stable to the fire. Been walking travellers' horses by the gate ever since.",
-        "Two wolf pelts for saddle leather and I will run a proper post in town - straight to the square, no gate queue."
+        "Two wolf pelts for saddle leather and I will run a proper post in town - straight to the square, no gate queue.",
+        "And I'd lend you the grey one. He needs somebody new to ignore."
       ],
       "askLine": "Two wolf pelts for the saddles, and the stable is Pixelheim's.",
       "joinedLine": "Leather enough! The post stands by the north road - the square is a whistle away now.",
@@ -2747,6 +2778,7 @@
       },
       "perkUp": "Wren's post: travel to the town gate lands you on the square, and you walk a tenth faster above ground",
       "once": [
+        {"id": "horse_wren", "when": [{"kind": "seen", "sceneId": "horse:comes"}], "line": "He comes when you whistle? ...He never came when I called."},
         {
           "id": "crowned_settler_wren",
           "when": [{"kind": "seen", "sceneId": "crowned"}],

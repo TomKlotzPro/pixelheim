@@ -533,7 +533,8 @@ func _lead(line: Curve2D, step: Callable, arrives: Callable, after := 0.0, times
 	var takes := TourScene.seconds(line.get_baked_length() / (PACE * times))
 	var walk := create_tween()
 	walk.tween_interval(TourScene.seconds(after))
-	if line.point_count > 1:
+	# Nor where they stand already: two points in one place are no way either.
+	if line.get_baked_length() > 0.0:
 		walk.tween_method(func(gone: float) -> void: step.call(line.sample_baked(gone)), 0.0, line.get_baked_length(), takes)
 	walk.tween_callback(arrives)
 	_walks.append(walk)

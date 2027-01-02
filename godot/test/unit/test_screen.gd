@@ -124,6 +124,22 @@ func test_esc_the_menu_key_and_its_own_key_close_it() -> void:
 		assert_true(screen.is_queued_for_deletion(), "%s closes it" % action)
 
 
+class Counted extends Probe:
+	var closed := 0
+
+	func close() -> void:
+		closed += 1
+		super()
+
+
+## Two keys in one long frame: a reveal past its last word was asked for the next.
+func test_a_screen_closed_takes_no_more_keys() -> void:
+	var screen: Counted = add_child_autofree(Counted.new())
+	for press in 2:
+		screen._unhandled_input(_press(&"ui_cancel"))
+	assert_eq(screen.closed, 1)
+
+
 ## « Next » pressed once more at the end of a reveal closed the chapter's page
 ## before a word of it was written. A page that comes by itself takes no key
 ## for a breath, and none while one held as it came is still down.

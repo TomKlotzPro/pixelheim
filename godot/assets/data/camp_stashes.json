@@ -40,8 +40,8 @@
       "said": "A skeleton's drawing of himself, with muscles. Optimistic, and rather good."
     },
     "coast_1": {
-      "loot": {"kind": "item", "itemId": "sea_glass", "qty": 3},
-      "said": "The crabs' collection: a fork, two buttons and one very shiny spoon, in a row."
+      "loot": {"kind": "item", "itemId": "potion_hp", "qty": 1},
+      "said": "In a row: a fork, two buttons, one very shiny spoon. And a potion, still full: \"For whoever takes these back down to it.\""
     },
     "coast_2": {"loot": {"kind": "gold", "amount": 50}, "said": "A pirate's map. X marks the spot. The spot is this tent. He was bad at hiding things."},
     "coast_3": {"loot": {"kind": "item", "itemId": "fresh_fish", "qty": 2}, "said": "Shells sorted by size, then by how much somebody liked them."},

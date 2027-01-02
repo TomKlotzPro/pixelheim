@@ -25,6 +25,8 @@ const vec3 UNDER = vec3(0.78, 0.86, 0.88);
 const vec3 DEEP = vec3(0.64, 0.75, 0.8);
 const vec3 UNDER_SNOW = vec3(0.77, 0.83, 0.93);
 const vec3 DEEP_SNOW = vec3(0.62, 0.7, 0.88);
+// Firs that stand apart in the snow, each with its own shadow on it: so much of this.
+const float APART = 0.45;
 uniform bool snowy = false;
 // Whether the map follows the year (Seasons): in winter its snow's blue too.
 uniform bool year_life = false;
@@ -66,5 +68,5 @@ void fragment() {
 	cover += (value_noise(px / BENDS) - 0.5) * 2.0 * BEND + (value_noise(px / LEAF) - 0.5) * 2.0 * LEAVES;
 	float white = snowy ? 1.0 : (year_life ? season.w : 0.0);
 	vec3 shade = cover > UNDER_AT ? sky_shade(cover > DEEP_AT ? mix(DEEP, DEEP_SNOW, white) : mix(UNDER, UNDER_SNOW, white)) : vec3(1.0);
-	COLOR = vec4(to_canvas(shade), 1.0);
+	COLOR = vec4(to_canvas(snowy ? mix(vec3(1.0), shade, APART) : shade), 1.0);
 }

@@ -235,6 +235,28 @@ func test_the_rolls_tip_does_not_come_back_over_the_fallen() -> void:
 		assert_eq(_up(), "" if fell else "dodge", "%d fallen since" % fell)
 
 
+## The roll's tip, kept off the screen a whole fight by « Not enough MP », came up
+## over the Tidecaller's empty hall. Said before any fight (the road's edge) it
+## still has its turn, and one cut short comes back in full.
+func test_a_tip_the_fight_never_let_show_goes_with_it() -> void:
+	for fought: bool in [true, false]:
+		world.messages.clear()
+		world.messages.flash("Not enough MP.")
+		world.foes.fighting = fought
+		hud.hint("dodge")
+		world.messages.update()
+		world.foes.fighting = false
+		world.messages.message_fade.custom_step(30.0)
+		assert_eq([_up(), "dodge" in GameState.settings.hints_seen], ["", false] if fought else ["dodge", true], "fought: %s" % fought)
+	world.messages.clear()
+	world.foes.fighting = true
+	hud.hint("last_instant")
+	world.messages.log_fight("Greymaw has seen you.")
+	world.foes.fighting = false
+	(world.messages.log_box.get_child(-1).get_meta("fade") as Tween).custom_step(30.0)
+	assert_eq(_up(), "last_instant", "shown already, cut short: in full after it")
+
+
 ## PIX-462: the board's tip, up as the hero walked past to the hall door,
 ## came back after the hall's card, inside, where there is no board.
 func test_the_board_tip_stays_by_the_board() -> void:
@@ -984,6 +1006,9 @@ func test_a_plate_not_laid_out_leaves_the_arrow_room() -> void:
 	world.messages.message_box.position.y = 682.0 - world.messages.message_box.size.y
 	assert_gte(hud.words_top(), 0.0, "on the screen")
 	assert_gte(hud.arrow.arrow_area().size.y, 0.0, "never negative")
+	# Measured before its wrapping words are, a log stands a hand from the top: nor is what lies in sight.
+	world.messages.message_box.position.y = 20.0
+	assert_gte(hud.arrow.arrow_area().grow(-HudArrow.SEEN).size.y, 0.0, "nor what is inside its edge")
 
 
 ## PIX-484: talking to Vex, « Press Q to open your journal. » stayed half

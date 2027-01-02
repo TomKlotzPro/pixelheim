@@ -240,13 +240,6 @@ func headed(named: Array[Dictionary]) -> Dictionary:
 	return over
 
 
-## Whether the page's title alone says where the hero is headed (`named` as
-## `headed` takes it): somewhere on the page, or in a room of its place.
-func titled(named: Array[Dictionary]) -> bool:
-	var to := Catalog.place_name(lead("bearing").get("map_id", ""))
-	return goal_cell() != Bearing.NOWHERE and headed(named).is_empty() and painting.on_page().any(func(sheet: Dictionary) -> bool: return Catalog.place_name(sheet["id"]) == to)
-
-
 ## How far apart (cells) two cells of one door may lie.
 const DOORWAY := 3.0
 

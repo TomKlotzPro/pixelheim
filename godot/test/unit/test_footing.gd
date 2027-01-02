@@ -26,6 +26,11 @@ static var _run := RegEx.create_from_string(RUN)
 static var _told := RegEx.create_from_string(TOLD)
 
 
+## Before the first as well: another file's hero had built by the south road.
+func before_each() -> void:
+	after_each()
+
+
 func after_each() -> void:
 	GameState.new_game("Robin", "warrior")
 	KeptGround.forget()

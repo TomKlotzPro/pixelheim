@@ -1,6 +1,25 @@
 {
   "releases": [
     {
+      "version": "0.541.0",
+      "date": "2027-01-02",
+      "codename": "He's Called Tomorrow",
+      "notes": [
+        "Wren has somebody for you: an old post horse, grey, who looks at you like a letter with no stamp. He's called Tomorrow. Whistle and he comes, anywhere out of doors, and takes you down every road on the map. A blow throws you off. Mind your hat",
+        "On a clear night at the Frostgate the northern lights come down on the snow, the roofs, the firs and you. The drivers have pitched their great tent, the wind has carved the snow, and the lake is black ice one looks down into. Somebody was in the hot spring before you, and would rather not talk",
+        "From the sea cave to Greyhold the way up is fairer: one champion to a pack at most, fewer guards at the foot of the cellars' first stair, and the sea cave's master hits a little less hard",
+        "Fall in the dark and you wake with the morning, not back in the same night. And a fall to somebody much stronger says so",
+        "Each soldier sent to his rest by his own name teaches you as much as a fight would have",
+        "When your life runs low, the potion beats with your heart, over the key that drinks it",
+        "The journal's post page shows the piece you carry, envelope, note or parcel, with its address and the postmark of where it set out",
+        "The charts of the caves are drawn to the end: the wreck, the font, the heart of the ore, the long table where nobody dines any more",
+        "Something flowers on the Ash. It is always the same flower, the first one after a fire",
+        "Three errands no longer send you down a road that is still shut, and the golden arrow leads to the works board too",
+        "A field you have mown stays mown when you come back to your game, and the trades sound as they were meant to, each stroke at its own pitch",
+        "Somebody pressed every key at random for fourteen hours, in a thousand games, and the thirteen things that broke are mended. The worst: another hero, taken up from the saves while a door was opening, went through it in the first one's place"
+      ]
+    },
+    {
       "version": "0.540.0",
       "date": "2027-01-02",
       "codename": "Night Shift",

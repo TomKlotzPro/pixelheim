@@ -201,6 +201,7 @@ const STEPS := [
 	preload("res://scripts/harness_steps/screens.gd"),
 	preload("res://scripts/harness_steps/measure.gd"),
 	preload("res://scripts/harness_steps/strolls.gd"),
+	preload("res://scripts/harness_steps/monkey.gd"),
 ]
 
 ## True while a `play` run's steps go on (PIX-423): PlayBridge holds its

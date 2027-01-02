@@ -77,6 +77,7 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 	world.folk.come_in(come)
 	Companion.keep(world)
 	Pet.keep(world)
+	Tomorrow.keep(world)
 	world.soundscape.refresh()
 
 

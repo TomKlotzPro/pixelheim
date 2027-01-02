@@ -109,6 +109,9 @@ func _ready() -> void:
 			screens.back_to_options()
 	while ShaderWarm.warming:
 		await get_tree().process_frame
+		# Left already, for the world the title starts.
+		if not is_inside_tree():
+			return
 	WorldBoot.shown()
 	WorldBoot.drive(self, flags)
 
@@ -231,7 +234,7 @@ func _process(delta: float) -> void:
 	hud.update_edge()
 	hud.update_companion()
 	stage.tend_escort()
-	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft or NightMarket.lingers(map.id, player_cell) else 1.0))
+	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft or NightMarket.lingers(map.id, player_cell) else Horseback.HOURS if player.mount != null else 1.0))
 	last_player_position = player.position
 	# The dark is the world's own now (PIX-221: the LightRig), not a veil
 	# over it; the veil is left for the dawn's own fades.
@@ -261,7 +264,7 @@ func _process(delta: float) -> void:
 	var cell := Ways.underfoot(map, player.position)
 	# In a feature's shallows the hero wades (PIX-548): by where they stand
 	# now, an arrival in them too.
-	Wading.tread(player, player.sprite, view.data.shallows.has(cell), view.data.shallows_lip)
+	Wading.tread(player, player.sprite if player.mount == null else player.mount.body, view.data.shallows.has(cell), view.data.shallows_lip)
 	if cell == player_cell:
 		# Turned to it from its own step, along the street.
 		if player.heading().y < 0 and not crossing.passing and _at_own_door(cell):
@@ -272,10 +275,12 @@ func _process(delta: float) -> void:
 	if map.portals.has(cell) and not (Rampart.entered(map.grid, cell, player.position) or crossing.gate_at(cell)):
 		return
 	player_cell = cell
-	# A step (step_at), and dust off dry ground, a splash in a bog (PIX-225).
-	Sound.play(step_at(cell))
-	var under: String = view.drawn_as.get(cell, map.tile_at(cell))
-	atmosphere.footfall(player.global_position + Vector2(0, 2), under)
+	# A step (step_at), and dust off dry ground, a splash in a bog (PIX-225); the hooves
+	# under them make their own (Tomorrow).
+	if player.mount == null:
+		Sound.play(step_at(cell))
+		var under: String = view.drawn_as.get(cell, map.tile_at(cell))
+		atmosphere.footfall(player.global_position + Vector2(0, 2), under)
 	GameState.move_to(map, cell, player.facing)
 	# Into a region of the Reach: its name, once (PIX-269).
 	hud.cards.name_place(map, cell)

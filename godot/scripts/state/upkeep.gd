@@ -514,6 +514,10 @@ func sleep_till(until := 0) -> bool:
 func wake_at_inn(region := "", by := {}, among_ours := false, level := 0) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall(among_ours)
+	# Fallen in the dark, they wake with the morning: the same night's road
+	# had them down again within the minute.
+	if not among_ours and DayNight.is_night(owner.world.steps):
+		sleep_till()
 	Hessa.felled(String(by.get("kind", "")), owner)
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
@@ -522,9 +526,13 @@ func wake_at_inn(region := "", by := {}, among_ours := false, level := 0) -> Dic
 		var still := {"inn": Text.t("You wake at the inn, every coin still yours."), "castle": Text.t("You wake in your own bed, every coin still yours.")}
 		said = still.get(inn["woke"], Text.t("You wake beside Sela's tent, every coin still yours.")) \
 				+ " " + Text.t("Nobody goes home from here with an empty purse.")
-	if keeper.is_empty() and level >= owner.hero.level + Bearing.OVER:
-		# In the second sentence's place: the bank can wait.
-		said = "%s. %s" % [said.get_slice(". ", 0), Text.t("That foe was level %d and you are level %d: win some smaller fights first.") % [level, owner.hero.level]]
+	if level >= owner.hero.level + Bearing.OVER:
+		# In the second sentence's place: the bank can wait, and the board. Four
+		# falls in a row to guards two levels up said who had the gold, never why.
+		var why := Text.t("That foe was level %d and you are level %d: win some smaller fights first.") % [level, owner.hero.level]
+		if not keeper.is_empty():
+			why = Text.t("%s has it, level %d to your %d: win some smaller fights first.") % [Grudge.called(keeper), level, owner.hero.level]
+		said = "%s. %s" % [said.get_slice(". ", 0), why]
 	owner.message.emit(said)
 	return inn
 

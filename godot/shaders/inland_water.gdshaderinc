@@ -47,6 +47,8 @@ const float DEPTH_WANDER = 13.0;
 const float DEPTH_BENDS = 40.0;
 // How wide a bank to the side shows its earth, in pixels.
 const float BANK_SIDE = 3.0;
+// How far one map's water runs into the next one's, in pixels.
+const float WATERS_MEET = 76.0;
 // How fast a river's tones slide, and its strokes of light over them (pixels
 // a second); how far apart the strokes lie, across and down.
 const float DRIFT_SPEED = 4.0;
@@ -387,6 +389,18 @@ int inland_water(vec2 at, int year, int over, inout vec3 base) {
 		}
 	}
 	ivec2 cell = ivec2(floor(local_px / CELL));
+	// Where two maps' waters meet, each runs a way into the other in level
+	// strokes: cut on the maps' line, a river changed colour down a ruler. The
+	// strokes slide as the river does, alike on both sides of the line.
+	if (!shallows) {
+		float carried = (value_noise((floor(px) + vec2(floor(world_time * DRIFT_SPEED), 0.0)) / vec2(34.0, 2.5) + 88.1) - 0.5) * 2.0 * WATERS_MEET;
+		vec4 there = mask_texel(ivec2(floor((local_px + vec2(carried, 0.0)) / CELL)));
+		int other = int(round(there.a * 255.0));
+		if (there.r > 0.5 && other / 16 > 0 && other / 16 != tone && other / 16 != TONE_SHALLOWS) {
+			code = other;
+			tone = code / 16;
+		}
+	}
 	bool still = code % 8 == 0;
 	vec2 flow = flow_of(code);
 	vec2 meander = (vec2(value_noise(floor(px) / DEPTH_BENDS + 13.1), value_noise(floor(px) / DEPTH_BENDS + 71.9)) - 0.5) * 2.0 * DEPTH_WANDER;

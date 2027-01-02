@@ -73,20 +73,23 @@ func test_every_layer_lies_on_the_rigs_cells() -> void:
 	for kind: String in ["bodies", "heads", "weapons", "shields"]:
 		for layer: String in said[kind]:
 			assert_eq(HeroArt._image(layer).get_size(), size, layer)
+	# By a painter of its own (tools/hand/hero_beard.py), to be run again with the rig's.
+	assert_eq(HeroArt._image("beard").get_size(), size, "beard")
 
 
 ## Tom: walking to a side and up or down at once, the hero slid, drawn from
-## the front or the side. Three quarters on, every piece is drawn standing and
-## walking, and nothing else is: the rest of those rows weighs nothing.
+## the front or the side. Three quarters on, every piece is drawn standing,
+## walking and in the saddle, and nothing else is: the rest of those rows weighs
+## nothing.
 func test_every_piece_is_drawn_on_the_diagonals_standing_and_walking() -> void:
 	var said := FigureArt.table("hero/hero.json")
 	var rig := FigureArt.table(FigureArt.RIG)
 	var frames := Figures.frames(Figures.plain("warrior"))
 	for way: String in Gait.EIGHT:
-		for action: String in ["idle", "walk"]:
+		for action: String in ["idle", "walk", "ride"]:
 			assert_eq(frames.get_frame_count("%s_%s" % [action, way]), frames.get_frame_count(action + "_down"), "%s %s" % [action, way])
 	var wanted := {}
-	for action: String in ["idle", "walk"]:
+	for action: String in ["idle", "walk", "ride"]:
 		for beat in int(rig[action]["frames"]):
 			wanted[int(rig[action]["at"]) + beat] = true
 	for kind: String in ["bodies", "heads", "weapons", "shields"]:
