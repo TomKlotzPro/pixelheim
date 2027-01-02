@@ -2,8 +2,9 @@ class_name Loading
 extends Control
 ## areas: travel title
 ## The loading touch (PIX-616): the Tin Lantern swinging at the foot of the
-## screen while a map is drawn ahead and takes longer than a door's fade
-## (the Reach's first visit: `touch`), and the courier's table a world
+## screen, where the HUD leaves it bare, while a map is drawn ahead and takes
+## longer than a door's fade (the Reach's first visit: `touch`), and the
+## courier's table a world
 ## started over is built under (a hero begun, a slot played, a language
 ## chosen: `cover`): the page they were chosen on is gone, and the table it
 ## lay on stays till the world is there, dark but for a storm lantern swaying
@@ -21,9 +22,9 @@ const RISE_S := 0.15
 ## The swing: how far each way (radians) and how long there and back.
 const SWING := 0.28
 const SWING_S := 1.5
-## The icon's pixels on the canvas, and how far in from the corner it hangs.
+## The icon's pixels on the canvas, and how far over the HUD's foot its ring is.
 const SCALE := 3.0
-const INSET := Vector2(64, 96)
+const HIGH := 80.0
 ## Over the table: how far above the screen the storm lantern's cord is tied
 ## and how long it is, its sway and how long there and back; the middle of
 ## its flame under its ring, in its own pixels; how high the painting lies,
@@ -44,6 +45,7 @@ const COVER := "loading"
 
 var seconds := 0.0
 var _hanging: Node2D
+var _ring := Vector2.ZERO
 var _table: ColorRect
 var _light := ShaderMaterial.new()
 
@@ -54,6 +56,8 @@ static func touch(world: World) -> Loading:
 	var loading := Loading.new()
 	loading.position = -world.hud.root.offset
 	loading.size = Touch.view_size(world)
+	# In the corner it swung over the book of menus (Tom).
+	loading._ring = world.hud.root.offset + Vector2(world.hud.dock.bare(), HudDock.FOOT - HIGH)
 	world.hud.root.add_child(loading)
 	return loading
 
@@ -104,7 +108,7 @@ func _ready() -> void:
 	if _table != null:
 		_light_table()
 		return
-	_hanging.position = size - INSET
+	_hanging.position = _ring
 	_hanging.modulate.a = 0.0
 	add_child(_hanging)
 	_hang(ItemIcons.large(Lights.HAND_LANTERN), Lights.glow_texture(40, Lights.LAMP, 0.4, 5), Vector2(0, 10) * SCALE)
@@ -181,6 +185,12 @@ func _process(delta: float) -> void:
 	_hanging.modulate.a = shown(seconds)
 	if not still:
 		_hanging.rotation = sin(seconds * TAU / SWING_S) * SWING
+
+
+## Where the lantern swings on the screen, its glow aside.
+func rect() -> Rect2:
+	var high := ItemIcons.large(Lights.HAND_LANTERN).get_height() * SCALE
+	return Rect2(_hanging.global_position - Vector2(high / 2.0, 0), Vector2(high, high))
 
 
 ## How much of the lantern shows `at` seconds into a wait.

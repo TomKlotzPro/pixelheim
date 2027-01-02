@@ -389,7 +389,7 @@
       "value": 10,
       "description": "A pebble of the mountain's anger. Warm forever. Found in the ash fields."
     },
-    "wolf_pelt": {"name": "Wolf Pelt", "category": "misc", "sprite": "pelt", "weight": 3, "value": 40, "description": "The tanner pays well for these."},
+    "wolf_pelt": {"name": "Wolf Pelt", "category": "misc", "sprite": "pelt", "weight": 2, "value": 40, "description": "The tanner pays well for these."},
     "imp_horn": {
       "name": "Imp Horn",
       "category": "misc",
@@ -1155,7 +1155,7 @@
       "name": "Blackiron Ore",
       "category": "misc",
       "sprite": "ore",
-      "weight": 2,
+      "weight": 1,
       "value": 18,
       "description": "Dark, heavy, faintly warm. The Ember Seal was poured from this seam fifty years ago."
     },
@@ -1363,7 +1363,7 @@
       "name": "Yeti Fur",
       "category": "misc",
       "sprite": "pelt",
-      "weight": 2,
+      "weight": 1,
       "value": 22,
       "description": "Thick, white and warm, and it smells exactly like a yeti."
     },

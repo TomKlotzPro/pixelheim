@@ -88,6 +88,10 @@ func _rows() -> Array[Dictionary]:
 				out.append(_all_away())
 			if not spare.is_empty():
 				out.append(_all_gear(spare.size()))
+			if not stored.is_empty():
+				out.append(_all_back())
+			if not GameState.household.stored_gear().is_empty():
+				out.append(_gear_back(GameState.household.stored_gear()))
 			for id: String in pack.items:
 				# A quest's things weigh nothing, and are handed over from the pack.
 				if not Catalog.item(id).get("quest", false):
@@ -162,6 +166,36 @@ func _all_gear(many: int) -> Dictionary:
 		"words": Text.t("Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."),
 		"enabled": true, "action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_gear_away(),
 	}
+
+
+## And the other way: every stack the barrel keeps, in one go, and every piece of
+## gear. Their words say what the hero would then have on their back, since past
+## what they can carry they walk slower.
+func _all_back() -> Dictionary:
+	var stored: Dictionary = GameState.settlement.house["storage"]
+	var many := 0
+	var heavy := 0
+	for id: String in stored:
+		many += int(stored[id])
+		heavy += int(stored[id]) * int(Catalog.item(id).get("weight", 0))
+	return {
+		"icon": art("shared/satchel"), "label": Text.t("Take it all back"), "note": "×%d" % many, "verb": Text.t("take out"),
+		"words": Text.t("Everything the barrel keeps but the gear.") + " " + _would_carry(heavy),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_it_all(),
+	}
+
+
+func _gear_back(kept: Array) -> Dictionary:
+	var heavy := kept.reduce(func(sum: int, piece: Dictionary) -> int: return sum + int(Catalog.item(piece["itemId"]).get("weight", 0)), 0) as int
+	return {
+		"icon": ItemIcons.texture("leather_armor"), "label": Text.t("All the gear in the barrel"), "note": "×%d" % kept.size(), "verb": Text.t("take out"),
+		"words": Text.t("Every weapon and piece of armour the barrel keeps.") + " " + _would_carry(heavy),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_all_gear(),
+	}
+
+
+func _would_carry(more: int) -> String:
+	return Text.t("You would carry %d, and can carry %d.") % [GameState.pack.carried_weight() + more, Skills.carry_capacity(GameState.hero, GameState.pack)]
 
 
 ## One piece of gear on either side of the barrel, as the pack shows it.

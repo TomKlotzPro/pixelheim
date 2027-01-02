@@ -127,6 +127,16 @@ func test_the_barrels_page_moves_gear_a_piece_at_a_time_or_all_at_once() -> void
 	barrel._act()
 	assert_eq(GameState.household.stored_gear().size(), 1)
 	assert_eq(GameState.household.spare_gear().size(), 1)
+	# And all of it back, the pelts by their line and the gear by its own.
+	barrel._select(row_of.call("Take it all back"))
+	assert_string_contains(barrel.rows[barrel.selected]["words"], "You would carry")
+	barrel._act()
+	assert_eq(GameState.pack.items, {"wolf_pelt": 2})
+	assert_eq(row_of.call("Take it all back"), -1, "nothing left to take")
+	assert_eq(GameState.household.stored_gear().size(), 1, "the gear stays till it's asked for")
+	barrel._select(row_of.call("All the gear in the barrel"))
+	barrel._act()
+	assert_eq(GameState.household.stored_gear(), [])
 
 
 ## A piece on the hero.

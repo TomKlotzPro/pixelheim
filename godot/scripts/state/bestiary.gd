@@ -618,9 +618,13 @@ static func _roll_rarity(weights: Dictionary, roll: Callable) -> String:
 	return "common"
 
 
+## How often a foe down leaves the region's material: about one for a pack of
+## three. It was five, and the ore of one walk down the mine was all a mage can
+## carry (Tom).
 static func forage_chance(foraging: int) -> float:
-	return minf(0.95, 0.6 + 0.03 * (foraging - 1))
+	return minf(0.43, 0.25 + 0.02 * (foraging - 1))
 
 
+## How often a patch picked gives a second one.
 static func double_forage_chance(foraging: int) -> float:
 	return minf(0.8, 0.35 + 0.04 * (foraging - 1))

@@ -126,7 +126,7 @@ func step_overloaded() -> void:
 ## over what the hero can carry.
 func _overload() -> void:
 	var over := ceili(Skills.carry_capacity(GameState.hero, GameState.pack) * 1.4) - GameState.pack.carried_weight()
-	GameState.pack.add_item("wolf_pelt", maxi(0, ceili(over / 3.0)))
+	GameState.pack.add_item("wolf_pelt", maxi(0, ceili(over / float(Catalog.item("wolf_pelt")["weight"]))))
 
 
 func step_inventory() -> void:
@@ -308,6 +308,12 @@ func step_loading() -> void:
 	GameState.title_seen = true
 	Loading.cover(h.get_tree(), 0.0)
 	await h.get_tree().create_timer(0.3).timeout
+
+
+## The lantern of a long wait over the world, as it stands.
+func step_waiting() -> void:
+	Loading.touch(world).name = "waiting"
+	await h.get_tree().create_timer(Loading.AFTER_S + Loading.RISE_S + 0.1).timeout
 
 
 ## `--keys` at whatever screen the run opened (talk, --talk-to and title

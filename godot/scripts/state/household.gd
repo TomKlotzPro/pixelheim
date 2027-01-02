@@ -376,6 +376,19 @@ func put_away() -> int:
 	return moved
 
 
+## And back out of it: every stack it keeps, or every piece of gear. How many
+## things came.
+func take_it_all() -> int:
+	var storage: Dictionary = owner.settlement.house["storage"]
+	return storage.keys().reduce(func(sum: int, id: String) -> int:
+		var count := int(storage[id])
+		return sum + (count if take_item(id, count) else 0), 0)
+
+
+func take_all_gear() -> int:
+	return stored_gear().filter(func(piece: Dictionary) -> bool: return take_gear(piece["uid"])).size()
+
+
 func trophies() -> Array:
 	return owner.settlement.house.get("trophies", [])
 
@@ -519,7 +532,7 @@ const FIXTURES: Array[String] = ["bed", "barrel", "shelf", "hearth", "counter", 
 
 ## What E does to a home tile (handleHouseInteract): returns {text, panel}.
 ## Every fixture answers.
-func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
+func house_interact(_cell: Vector2i, tile: String, until := 0) -> Dictionary:
 	if not RoomArt.at_home(owner.world.map_id):
 		return {}
 	match tile:
@@ -529,16 +542,20 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 			var fights := int(Town.rested_terms("fights")) + roundi(home_buff("rested"))
 			owner.settlement.house["rested"] = fights
 			owner.pack_changed()
-			# A night in your own bed, till morning (PIX-246), saved as the
-			# hero wakes (PIX-302 step 4).
-			owner.upkeep.sleep_till_morning()
-			var meal := _warm_meal()
+			# A night in your own bed (PIX-246), saved as the hero wakes
+			# (PIX-302 step 4).
+			var night := owner.upkeep.sleep_till(until)
+			var meal := _warm_meal() if night else ""
 			var stirring := Crowning.lives_in_castle(owner.settlement) and not owner.has_seen(Crowning.CROWNED)
 			if stirring:
 				owner.mark_seen(Crowning.NIGHT)
-			Brood.slept(owner.settlement)
+			if night:
+				Brood.slept(owner.settlement)
 			owner.save_now(owner.SLEPT)
-			var text := Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
+			var text: String = {
+				0: Text.t("You sleep in your own bed till dawn."), 360: Text.t("You sleep in your own bed till noon."),
+				720: Text.t("You sleep in your own bed till evening."), 960: Text.t("You sleep in your own bed till nightfall."),
+			}[until] + " " + Text.t("Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
 				roundi(float(Town.rested_terms("xp")) * 100), fights]
 			if meal != "":
 				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)

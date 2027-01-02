@@ -12,8 +12,9 @@ extends BookPage
 ## are the path's, bare until a camp is looked at on the climb, when they show
 ## that path's twelve skills in pencil, and grown in its own leaves once it is
 ## walked. The arrows go to whatever lies that way on the page, E learns a
-## skill or walks a path, 1-6 puts a known skill on that key of the dock, K or
-## Esc closes. The world holds still meanwhile.
+## skill or walks a path, 1-6 puts a known skill on that key of the dock, or
+## takes it off the one it is on, K or Esc closes. The world holds still
+## meanwhile.
 
 ## How long a skill's leaves take to come in, and its acorn to fall to it.
 const LEARN_S := 0.6
@@ -1014,7 +1015,7 @@ func _stands(cell: Dictionary) -> String:
 	var entry: Dictionary = cell["entry"]
 	if _docked_as(cell) != "":
 		var key := _key_of(_docked_as(cell))
-		return Text.t("On key %d - press 1-6 to move it.") % key if key > 0 else Text.t("Not on the dock - press 1-6 to put it on that key.")
+		return Text.t("On key %d: 1-6 moves it, %d takes it off.") % [key, key] if key > 0 else Text.t("Not on the dock - press 1-6 to put it on that key.")
 	if cell["kind"] == "node":
 		return Text.t("Already learned.") if entry["id"] in GameState.hero.skill_nodes else _why_not(entry)
 	if entry["id"] in HeroRules.walked(GameState.hero):
@@ -1103,11 +1104,12 @@ func _tap_actions() -> Array[Dictionary]:
 	]
 
 
-## The chosen skill onto the key after the one it's on (the first, if none).
+## The chosen skill onto the key after the one it's on: the first if none, and
+## off the dock after the last.
 func _bind_next() -> void:
 	var cell: Dictionary = cells.get(selected, {})
 	var key_id := "path" if cell.get("kind", "") == "path" else String(cell.get("entry", {}).get("id", ""))
-	_bind(_key_of(key_id) % Skills.DOCK_SIZE)
+	_bind(mini(_key_of(key_id), Skills.DOCK_SIZE - 1))
 
 
 ## What `cell` goes on a key as: a known active skill's id, "path" for the
@@ -1121,7 +1123,8 @@ func _docked_as(cell: Dictionary) -> String:
 	return ""
 
 
-## 1-6: the selected known skill (or the walked path's signature) onto that key.
+## 1-6: the selected known skill (or the walked path's signature) onto that
+## key, or off it if it's the one it is on.
 func _bind(index: int) -> void:
 	var cell: Dictionary = cells.get(selected, {})
 	var key := _docked_as(cell)
@@ -1131,7 +1134,7 @@ func _bind(index: int) -> void:
 		return
 	if GameState.training.dock_skill(key, index):
 		Sound.play("skill_docked")
-		status.text = Text.t("%s is on key %d.") % [name, index + 1]
+		status.text = Text.t("%s is on key %d.") % [name, index + 1] if _key_of(key) > 0 else Text.t("%s comes off key %s.") % [name, index + 1]
 	_layout()
 
 

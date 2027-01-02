@@ -1073,7 +1073,7 @@ func test_a_pack_past_the_limit_slows_the_walk_until_it_is_lighter() -> void:
 	lent.new_game("Robin", "warrior")
 	var most := Skills.carry_capacity(lent.hero, lent.pack)
 	assert_eq(Skills.load_pace(lent.hero, lent.pack), 1.0, "a new hero walks whole")
-	lent.pack.add_item("wolf_pelt", (most - lent.pack.carried_weight()) / 3)
+	lent.pack.add_item("wolf_pelt", (most - lent.pack.carried_weight()) / int(Catalog.item("wolf_pelt")["weight"]))
 	assert_lte(lent.pack.carried_weight(), most)
 	assert_eq(Skills.load_pace(lent.hero, lent.pack), 1.0, "up to the limit, whole")
 	lent.pack.add_item("wolf_pelt", 2)
@@ -1097,7 +1097,7 @@ func test_an_overloaded_hero_walks_slower_and_rolls_as_far() -> void:
 	await wait_physics_frames(2)
 	var light := await _walked(hero)
 	var rolled := await _rolled(hero)
-	var pelts: int = (Skills.carry_capacity(lent.hero, lent.pack) - lent.pack.carried_weight()) / 3 + 1
+	var pelts: int = (Skills.carry_capacity(lent.hero, lent.pack) - lent.pack.carried_weight()) / int(Catalog.item("wolf_pelt")["weight"]) + 1
 	lent.pack.add_item("wolf_pelt", pelts)
 	var heavy := await _walked(hero)
 	assert_true(hero.moves.overloaded, "the hero carries too much")
