@@ -61,10 +61,9 @@ func fill() -> void:
 		pages.append({"quest": Letters.fifth_quest(), "delivered": false, "note": Letters.fifth()["note"]})
 	var delivered := pages.filter(func(letter: Dictionary) -> bool: return letter["delivered"]).size()
 	var told := Text.t("Maren's letters - %d of %d delivered") % [delivered, pages.size()]
-	# Her five all in hand, what the roads still have for whoever reads everything (Sit).
-	var left := Sit.left(GameState.progression).size()
-	if left > 0 and left <= Sit.all() - Letters.all().size() - 1:
-		told += ". " + Text.t("Still to read, on the road: %d") % left
+	var roads := Sit.on_the_roads(GameState.progression)
+	if roads > 0:
+		told += "\n" + Text.t("Still to read, on the road: %d") % roads
 	journal.count_line(told, tin.marks["count"])
 	for i in pages.size():
 		journal.press_on(journal.content, tin.marks["letters"][i]["touch"], journal.choose.bind(i))

@@ -345,7 +345,7 @@ func count_line(said: String, mark: Array) -> void:
 	var line_sizes := [24, 22, 20, 18, 17, 16] if large else [18, 17, 16]
 	if Book.wide(said, line_sizes[-1]) > room[2] * Book.PX:
 		room[1] -= 3.0
-	BookSheet.write(content, said, room, line_sizes, UiStyle.FADED, false, "right")
+	BookSheet.write(content, said, room, line_sizes, UiStyle.FADED, false, "right", said.count("\n") + 1)
 
 
 ## A face in its frame, its corner on `mark`; nothing for one nobody drew.
