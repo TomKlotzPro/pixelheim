@@ -187,6 +187,60 @@ func test_the_share_grows_with_the_name_and_with_the_places() -> void:
 	assert_gt(Share.pays(GameState), 300)
 
 
+## Left to the village, a week's buys a thing each time, seen from the next morning, and
+## nothing waits on the mat meanwhile.
+func test_a_weeks_share_left_to_the_village_buys_something() -> void:
+	_called(2)
+	_morning(6)
+	for id: String in Share.words()["bought"]:
+		var day := Gathering.day_of(GameState.world.steps)
+		GameState.settlement.share["waits"] = 1
+		assert_has(Share.answers(GameState), "leave")
+		var gold := GameState.pack.gold
+		assert_eq(Share.write("leave", GameState), 0)
+		assert_eq([GameState.pack.gold, Share.waits(GameState)], [gold, 0])
+		assert_does_not_have(Share.laid(GameState), id, "not overnight yet")
+		assert_eq(Share.answers(GameState), ["take"] as Array[String], "once a week")
+		Thanks.give("load", GameState)
+		assert_false(_morning(day + 1), "it's theirs this week")
+		assert_has(Share.laid(GameState), id)
+		_morning(day + 7)
+	assert_does_not_have(Share.answers(GameState), "leave", "they've run out of ideas")
+
+
+func test_what_it_buys_has_its_place_at_every_age() -> void:
+	for age: int in [2, 3, 4]:
+		var map := MapData.load_tiered("town", Town.projects_through(age), 1)
+		var kept := Hamlet.kept_on(map)
+		kept.merge(Yards.kept())
+		var bought: Array[String] = []
+		bought.assign(Share.words()["bought"])
+		var laid: Array = Hamlet.plan(map, kept, Yards.plan(map, age, false, bought))["pieces"].map(func(piece: Dictionary) -> String: return piece.get("ruling", ""))
+		for id in bought:
+			assert_has(laid, id, "age %d" % age)
+
+
+## Asked for twice, they pay, and nothing is built for a week, unless it's put right.
+func test_a_share_asked_for_twice_holds_up_the_next_roof() -> void:
+	_called(2)
+	_morning(6)
+	GameState.settlement.share["waits"] = 2
+	var gold := GameState.pack.gold
+	assert_eq(Share.write("twice", GameState), 40)
+	assert_eq(GameState.pack.gold, gold + 40)
+	assert_ne(Share.late(GameState), "")
+	assert_eq(GameState.holdings.fund_project("street_lamps"), "", "late")
+	_morning(12)
+	assert_ne(Share.late(GameState), "")
+	assert_does_not_have(Share.answers(GameState), "twice")
+	_morning(13)
+	assert_eq(Share.late(GameState), "")
+	GameState.progression.pebbles[Share.TWICE]["day"] = 13
+	GameState.pack.gold = 5000
+	Pebbles.right(Share.TWICE, GameState)
+	assert_eq(Share.late(GameState), "", "the nails are bought")
+
+
 # ---- the desk ---------------------------------------------------------------------
 
 func _at_desk(day: int, hour: int) -> Dictionary:

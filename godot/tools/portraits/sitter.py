@@ -8,7 +8,7 @@ WHITE, DIM, PUPIL = 'f2e6da', 'c2abac', '23121f'  # everyone's eyes, whatever th
 
 T4 = str.split  # a matter: lit, plain, in the shade, deep
 SKINS = {'pale': T4('ffe9d0 f5d2b0 d6a388 a06a62 5f3b46'), 'fair': T4('ffe2b8 efb988 cc8a64 94554c 5a3340'), 'tan': T4('efbf8a d29864 a66d4d 74463e 492a33'),
-         'brown': T4('d09868 a76d49 7c4c3b 563233 38202b'), 'goblin': T4('c9d08c 98a862 6a7d4e 465740 2a3230'),
+         'brown': T4('d09868 a76d49 7c4c3b 563233 38202b'), 'goblin': T4('c9d08c 98a862 6a7d4e 465740 2a3230'), 'orc': T4('bcc67c 86a052 5c7a48 3d5640 24302e'),
          'hollow': T4('dceff0 a8c9d0 7699ab 4d6883 2f3c58')}
 LINEN, PAGE, SNOW = T4('fff6e0 e8dac6 bcabac 87798c'), T4('fffaea f3e4c0 d3b88c a88760'), T4('fffcf4 e4deea b8aeca 81769c')
 ASH, IRON, COAL, JET = T4('dedadb aaa6ae 77738a 4a465e'), T4('eceaf0 b4b3c0 7f7d92 4c4862'), T4('8f8b9c 5b5769 3f3b4d 292536'), T4('7f7892 4b4559 332d41 211a2c')

@@ -439,6 +439,14 @@ func shown() -> Array[Rect2]:
 	return out
 
 
+## Every word over the world taken away: with the world held (a scene, a box) they would
+## hang there all through it.
+func hush() -> void:
+	for stand in get_children():
+		if stand.has_meta("word"):
+			stand.queue_free()
+
+
 ## Where what rises over the world may still go (PIX-345: the Victory card
 ## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.
@@ -756,6 +764,15 @@ func show_gains(gains: Dictionary, at: Vector2, tallied := true, at_once := fals
 				words.append_array(_rows_drawn(other))
 		_lift_win(win, words, _over)
 	_hold(win, tallied)
+
+
+## The `gold` a talk has brought, over the hero once its `box` is closed, unless the world
+## goes with it; nothing for none, nor for what they were told to keep (KeepIt).
+func earned(gold: int, box: Node) -> void:
+	box.tree_exited.connect(func() -> void:
+		if gold > 0 and not box.has_meta(KeepIt.KEPT) and is_instance_valid(world) and world.is_inside_tree():
+			Sound.play("coin_gain")
+			show_gains({"gold": gold}, world.player.global_position + OVER_HERO, true, true))
 
 
 ## What a chest or a find on the ground at `feet` held: one of a kind comes up

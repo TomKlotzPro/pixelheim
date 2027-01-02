@@ -964,6 +964,13 @@
             "label": "One cheese a year from everybody",
             "line": "In cheese. (He writes it down.) Bram will want to inspect it. All of it.",
             "leans": ["cheese", "penny"]
+          },
+          {
+            "id": "gold",
+            "label": "Ten gold a head",
+            "gold": 600,
+            "line": "Ten gold. (He writes it down very small.) A head. I do have one, Majesty. I'd never thought of it as a mistake.",
+            "leans": ["penny", "stern"]
           }
         ]
       },
@@ -1077,7 +1084,7 @@
     ]
   },
   "share": {
-    "about": "The hero's part of the village's purse (Share): the morning after a day somebody thanked them, a purse on their doormat. `by_rank`: what a day is worth at each of the standings' ranks (5 the crown, 6 a country), `place` more for each place that joined; `most`: how many days' worth can lie there. `labels`: what is written on it.",
+    "about": "The hero's part of the village's purse (Share): the morning after a day somebody thanked them, a purse on their doormat. `by_rank`: what a day is worth at each of the standings' ranks (5 the crown, 6 a country), `place` more for each place that joined; `most`: how many days' worth can lie there. `labels`: what is written on it. Once a week (`every`, in days) there is room on the label to write back (`asks`, `write`): `take` it, `leave` it to the village for the week, which buys one of `bought` with it, a deed each (pebbles.json), or ask for it `twice`, once in a life: then nothing is built for a week (`late`), unless it's put right.",
     "by_rank": [0, 0, 10, 60, 150, 300, 500],
     "place": 25,
     "most": 3,
@@ -1088,7 +1095,16 @@
       "On the label: \"The council voted. The goat abstained.\"",
       "On the label: \"Signed for in your absence, by me, twice.\"",
       "On the label: \"If you find this at the goat's, it was yours.\""
-    ]
+    ],
+    "every": 7,
+    "asks": "On the label: \"Your share. Is it enough?\" They've left room for an answer.",
+    "write": {"take": "Take it", "leave": "Write: \"Keep this week's. Buy something.\"", "twice": "Write: \"No. Where's the other half?\""},
+    "answers": {
+      "leave": "(You hang it back on the mayor's door. Inside, somebody counts it four times, and then somebody cheers.)",
+      "twice": "(You hang it on the mayor's door. By the time you're home there are two purses on the mat.)"
+    },
+    "bought": ["share:well", "share:bench", "share:doves"],
+    "late": "Late. The nails for it went into your second purse, and everybody knows it."
   },
   "takings": {
     "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one; `nothing`: her first round, if no till had anything in it yet. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",

@@ -10,21 +10,22 @@ const EnemyScript := preload("res://scripts/enemy.gd")
 ## alert, chase, cast, pile, homeward, flee, attention), a column each state
 ## it may go to, in the same order.
 const TABLE := [
-	# to:  idle   alert  chase  cast   pile   home   flee   attention
-	[false, true, true, false, true, false, true, true],  # idle: seen, struck, felled, frightened, called by a bell
-	[true, true, true, false, true, false, false, true],  # alert: stands down, seen again, charges, felled, called
-	[true, false, false, true, true, true, true, true],  # chase: stands down, tells a move, felled, gives up, runs with gold, called
-	[true, false, true, false, true, false, false, false],  # cast: stands down, the move done, felled
-	[false, false, true, false, false, false, false, false],  # pile: it rises, nothing else
-	[true, true, true, false, true, false, false, true],  # homeward: home, called to a fight, struck, felled, called by a bell
-	[true, true, true, false, true, true, false, true],  # flee: stands down, cornered, struck or turning back, felled, calmed, called
-	[true, false, true, false, true, true, false, false],  # attention: stands down, struck or back to its fight, felled, dismissed
+	# to:  idle   alert  chase  cast   pile   home   flee   attention yield
+	[false, true, true, false, true, false, true, true, false],  # idle: seen, struck, felled, frightened, called by a bell
+	[true, true, true, false, true, false, false, true, false],  # alert: stands down, seen again, charges, felled, called
+	[true, false, false, true, true, true, true, true, true],  # chase: stands down, tells a move, felled, gives up, runs with gold, called, its hands up
+	[true, false, true, false, true, false, false, false, true],  # cast: stands down, the move done, felled, its hands up
+	[false, false, true, false, false, false, false, false, false],  # pile: it rises, nothing else
+	[true, true, true, false, true, false, false, true, false],  # homeward: home, called to a fight, struck, felled, called by a bell
+	[true, true, true, false, true, true, false, true, false],  # flee: stands down, cornered, struck or turning back, felled, calmed, called
+	[true, false, true, false, true, true, false, false, false],  # attention: stands down, struck or back to its fight, felled, dismissed
+	[false, false, false, false, false, false, true, false, false],  # yield: let go, and off; a blow fells it where it stands
 ]
 
 
 func test_the_names_are_the_ones_the_report_reads() -> void:
-	assert_eq(EnemyState.NAMES, ["idle", "alert", "chase", "cast", "pile", "homeward", "flee", "attention"] as Array[String])
-	assert_eq([EnemyState.IDLE, EnemyState.ALERT, EnemyState.CHASE, EnemyState.CAST, EnemyState.PILE, EnemyState.HOMEWARD, EnemyState.FLEE, EnemyState.ATTENTION], [0, 1, 2, 3, 4, 5, 6, 7], "a name each, in the enum's order")
+	assert_eq(EnemyState.NAMES, ["idle", "alert", "chase", "cast", "pile", "homeward", "flee", "attention", "yield"] as Array[String])
+	assert_eq([EnemyState.IDLE, EnemyState.ALERT, EnemyState.CHASE, EnemyState.CAST, EnemyState.PILE, EnemyState.HOMEWARD, EnemyState.FLEE, EnemyState.ATTENTION, EnemyState.YIELD], [0, 1, 2, 3, 4, 5, 6, 7, 8], "a name each, in the enum's order")
 	for state in EnemyState.NAMES.size():
 		assert_eq(EnemyState.named(EnemyState.name_of(state)), state, EnemyState.name_of(state))
 	assert_eq(EnemyState.name_of(-1), "")
@@ -46,7 +47,7 @@ func test_only_the_alert_starts_over_and_only_a_rise_leaves_the_pile() -> void:
 		assert_eq(EnemyState.allowed(state, state), state == EnemyState.ALERT, EnemyState.name_of(state) + " to itself")
 		assert_eq(EnemyState.allowed(EnemyState.PILE, state), state == EnemyState.CHASE, "pile -> " + EnemyState.name_of(state))
 		# Any state but the pile's own falls to it: a blow, or poison, anywhere.
-		assert_eq(EnemyState.allowed(state, EnemyState.PILE), state != EnemyState.PILE, EnemyState.name_of(state) + " -> pile")
+		assert_eq(EnemyState.allowed(state, EnemyState.PILE), state not in [EnemyState.PILE, EnemyState.YIELD], EnemyState.name_of(state) + " -> pile")
 		# A move is told from the chase alone.
 		assert_eq(EnemyState.allowed(state, EnemyState.CAST), state == EnemyState.CHASE, EnemyState.name_of(state) + " -> cast")
 

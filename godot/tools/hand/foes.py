@@ -15,9 +15,9 @@ from kit import *
 HERE = os.path.join(WORLD, 'foes')
 FRONT, SIDE, BACK = 0, 1, 2
 COLUMNS = {'idle': 4, 'walk': 6, 'windup': 2, 'attack': 3, 'hurt': 1, 'death': 4}
-FPS = {'idle': 4, 'walk': 10, 'windup': 6, 'attack': 12, 'hurt': 8, 'death': 8, 'sit': 3, 'lie': 1}
-# What those that camp do there, after all the rest: by the fire, and asleep on one side.
-CAMP = {'sit': 4, 'lie': 2}
+FPS = {'idle': 4, 'walk': 10, 'windup': 6, 'attack': 12, 'hurt': 8, 'death': 8, 'sit': 3, 'lie': 1, 'yields': 7}
+# What those that camp do there, after all the rest: by the fire, and asleep on one side; and those that can speak, beaten: their hands up, what they held on the ground.
+CAMP = {'sit': 4, 'lie': 2, 'yields': 2}
 
 # A foot's way through a step: how far ahead, how high. The other foot is three frames behind.
 STEP = [(1, 0), (.35, 0), (-.35, 0), (-1, 0), (-.4, 1), (.5, .8)]
@@ -557,6 +557,19 @@ class Foe:
 
     def rests(self, f, p, i):
         """Its own small thing to do by a fire."""
+
+    def yields(self, f, p, i):
+        """Beaten: what it held is at its feet, its hands are as high as they go, and they shake."""
+        k = 1 if f != BACK else -1
+        p.free, p.head = bool(self.both), (i, 1)
+        p.chest = (-(f == SIDE), i)
+        p.down, p.put = self.dropped[f]
+        if f == SIDE:
+            p.hand, p.off, p.level, p.offlevel = (-.6 + .1 * i, -.95), (.95 + .1 * i, -.8), 1, 0
+        else:
+            p.hand, p.off, p.level, p.offlevel = ((-1.02 + .1 * i) * k, -.8), ((1.02 + .1 * i) * k, -.8), 2 - 2 * (f == BACK), 2 - 2 * (f == BACK)
+
+    dropped = {FRONT: ((8, 2, -6), None), SIDE: ((9, 1, 4), None), BACK: ((-8, 0, 186), None)}  # where what it held lies once it yields, either hand
 
     def frame(self, f, anim, i):
         if anim == 'death' and i > 1:

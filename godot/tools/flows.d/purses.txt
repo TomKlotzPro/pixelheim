@@ -1,0 +1,9 @@
+# A purse by the road with a name on it (features/purses): its flows, as in tools/flows.txt.
+# It lies there, and E reads the name on it.
+purse-lies | --map greyhold --at 8,30 --town-tier 4 --day 3 --hour 11:00 alone --lost-purse fenwick --keys s,e,wait --wait 0.5 --lang en | open=dialogue_box purse=fenwick lies said=\(A purse, in the hedge\..*FENWICK'S PAY\. ALL OF IT\.\) | story travel
+# Taken to be handed back, then handed back: how they'd lost it, and a white pebble.
+purse-carried | --map greyhold --at 8,30 --town-tier 4 --day 3 --hour 11:00 alone --lost-purse fenwick --keys s,e,1,wait --wait 0.5 | open=none purse=fenwick:carried | story travel
+purse-back | --map saltmere --at 30,20 --town-tier 4 --day 3 --hour 11:00 alone --lost-purse ola:carried --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box pebbles=.*last purse:ola:back:white purse=ola:back said=\(She weighs it in her hand\.\) I threw it at a gull\..* | story travel
+# Kept: the gold, a black one, and from the next day somebody says something.
+purse-kept | --map greyhold --at 8,30 --town-tier 4 --day 3 --hour 11:00 alone --lost-purse fenwick --keys s,e,s,s,e,wait,wait,wait --wait 0.5 | open=none gold=160 pebbles=.*last purse:fenwick:kept:black purse=fenwick:kept | story travel
+purse-talk | --map saltmere --at 33,20 --town-tier 4 --day 3 --hour 11:00 alone --pebbles purse:ola:kept --keys w,e,wait --wait 0.5 --lang en | open=dialogue_box said=Ola's lost her purse\..* | story travel

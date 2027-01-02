@@ -1,0 +1,75 @@
+{
+  "about": "A purse by a road with a name on it (Purses, features/purses), one in each region outside the Reach's own map, there one day in `oneIn` until it is found: whose it is (`of`, in npcs.json), where it lies, the `gold` in it, what is seen of it (`tag`), and what its owner says as it is given `back`: how they'd lost it. Kept, its gold is the hero's; the two pebbles are pebbles.json's `purse:<id>:back` and `purse:<id>:kept`.",
+  "name": "A purse",
+  "back": "Take it back to them",
+  "kept": "Keep it (%s)",
+  "says": "Give %s their purse back",
+  "carried": "It's in your satchel. Whoever lost it lives round here.",
+  "oneIn": 3,
+  "purses": [
+    {
+      "id": "ola",
+      "of": "saltmere_ola",
+      "mapId": "saltmere",
+      "x": 15,
+      "y": 12,
+      "gold": 60,
+      "tag": "(A purse, in the long grass. It smells of fish. There's a name burnt into the leather: OLA.)",
+      "back": ["(She weighs it in her hand.) I threw it at a gull. He had my herring. ...I hit him, and all. I'd not thought any further than that."]
+    },
+    {
+      "id": "brann",
+      "of": "mines_brann",
+      "mapId": "blackiron",
+      "x": 28,
+      "y": 12,
+      "gold": 80,
+      "tag": "(A purse, behind a stone. It's full of coins and crumbs. Somebody has written on it: BRANN. WAGES.)",
+      "back": ["So THAT's where it was. I've been paying the lads in biscuits for a month. ...Nobody's said a word. Don't tell them."]
+    },
+    {
+      "id": "pike",
+      "of": "mire_pike",
+      "mapId": "mirefen",
+      "x": 15,
+      "y": 26,
+      "gold": 90,
+      "tag": "(A purse, on the dry side of the road. It's soaked. There's a name on it in very old ink: PIKE.)",
+      "back": [
+        "It fell off the boat. I watched it float all the way over. Forty years, and that's the one crossing anybody's made. ...I didn't like to stop it."
+      ]
+    },
+    {
+      "id": "bertil",
+      "of": "deep_bertil",
+      "mapId": "deepwood",
+      "x": 39,
+      "y": 26,
+      "gold": 110,
+      "tag": "(A purse, full of coins and sawdust. There's a name on it, cut with something much too big for the job: BERTIL.)",
+      "back": ["(He takes his hat off.) I hid it in a tree. A good one. Then I felled it. ...I don't know what I was expecting. It's what I do."]
+    },
+    {
+      "id": "fenwick",
+      "of": "greyhold_fenwick",
+      "mapId": "greyhold",
+      "x": 8,
+      "y": 31,
+      "gold": 130,
+      "tag": "(A purse, in the hedge. Somebody has sewn a label on it, very neatly: FENWICK'S PAY. ALL OF IT.)",
+      "back": [
+        "(He looks at it for a while.) « Where did the pay go? » I said. Out loud, in front of everybody. They gave me two years. ...It was in the hedge."
+      ]
+    },
+    {
+      "id": "gunnar",
+      "of": "frost_gunnar",
+      "mapId": "frostgate",
+      "x": 20,
+      "y": 41,
+      "gold": 160,
+      "tag": "(A purse, frozen flat, in the shape of somebody. There's a name on the clasp: GUNNAR.)",
+      "back": ["I sat on it, to keep it warm. You can't feel much, sat down up here. So I thought, good, it's still there. ...I thought that for nine miles."]
+    }
+  ]
+}

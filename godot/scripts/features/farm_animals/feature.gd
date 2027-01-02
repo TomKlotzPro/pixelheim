@@ -16,9 +16,11 @@ func every_second(world: World) -> void:
 		var sparrows: Variant = world.view.get_meta("sparrows")
 		if is_instance_valid(sparrows):
 			sparrows.hero = world.player
+			sparrows.side = Pebbles.side(GameState)
 	var herd: Variant = _herd(world.view)
 	if is_instance_valid(herd):
 		herd.shoo(world.player_cell, world.player_cell + Vector2i(world.player.facing.round()))
+		herd.hens_see(world.player_cell, signi(Pebbles.side(GameState) / 2))
 
 
 ## The town's herd, or null.

@@ -39,7 +39,7 @@ func meet(beside: Dictionary) -> void:
 	var quest_word: bool = Quests.awaits_word(id, GameState.progression.quests, GameState.pack.items, GameState.questing.quest_open) \
 			or not GameState.posting.carried_for(id).is_empty() \
 			or not GameState.questing.letter_for(id).is_empty() \
-			or Tales.word(id, GameState).get("kind", "") == "beat"
+			or Tales.word(id, GameState).get("kind", "") == "beat" or Pebbles.to_right(id, GameState) != ""
 	var at_stall: bool = world.map.id == "town" and npc.has("stall") and npc["mapId"] == "town"
 	# A trader out in the Reach sells from their own pack.
 	var trader: String = npc.get("shop", "")
@@ -88,6 +88,8 @@ static func changes_hands(id: String) -> bool:
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
 ## word of the moment over it when they have one (counter_word).
 func open_shop(tab := "", greeting := "") -> void:
+	if _shut(GameState.trade.active_shop()):
+		return
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.start_tab = tab
 	screen.greeting = greeting
@@ -96,11 +98,21 @@ func open_shop(tab := "", greeting := "") -> void:
 
 ## A stall's counter: the shop as if in its building, until the screen closes.
 func open_stall(shop_id: String, greeting := "") -> void:
+	if _shut(shop_id):
+		return
 	GameState.trade.stall_shop = shop_id
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.greeting = greeting
 	screen.tree_exited.connect(func() -> void: GameState.trade.stall_shop = "")
 	world.add_child(screen)
+
+
+## Nobody behind it today: the note says so, and why (Leaning).
+func _shut(shop_id: String) -> bool:
+	var away := Leaning.stands(shop_id, GameState) == "shut"
+	if away:
+		world.messages.flash(Leaning.of(shop_id)["note"])
+	return away
 
 
 # ---- A word with them -----------------------------------------------------------
@@ -110,6 +122,7 @@ func open_stall(shop_id: String, greeting := "") -> void:
 func talk(npc: Dictionary) -> void:
 	var box := preload("res://scripts/dialogue_box.gd").new()
 	GameState.questing.thanked = ""
+	GameState.questing.left = ""
 	if _night_talk(npc, box) or _story_talk(npc, box):
 		return
 	npc = _since_the_letters(npc)
@@ -125,7 +138,7 @@ func talk(npc: Dictionary) -> void:
 			return
 		if _ask_along(npc, box, true):
 			return
-	if _tale_talk(npc, box):
+	if _tale_talk(npc, box) or _pebble_talk(npc, box) or _side_talk(npc, box):
 		return
 	# The shrine's keeper: what to forget, asked as a question,
 	# after her word on the hero's latest deed (a fall, put down).
@@ -291,12 +304,102 @@ func _tale_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	# As their reply closes, not over it.
 	box.on_choice = func(index: int) -> void:
 		GameState.dialogue_closed.connect(func(_who: String) -> void:
+			var had := GameState.pack.gold
 			Tales.choose(said["tale"], said["id"], options[index]["id"], GameState)
+			if options[index].has("gold"):
+				world.fx.earned(GameState.pack.gold - had, box)
 			# A guess that missed is asked again there and then, « let me think » another time.
 			if said.has("again") and options[index].get("to", "") == said["id"]:
 				talk.call_deferred(npc), CONNECT_ONE_SHOT)
 	_open(box, _saying(npc, said["lines"]).merged({"id": "tale"}, true))
 	return true
+
+
+## `options` put to the hero at the end of what `box` says, each a `label`, the `line` they
+## say to it, the `gold` it brings there and then and the `deed` it is (Pebbles).
+func offer(box: DialogueBox, options: Array) -> void:
+	box.choices = options.map(func(option: Dictionary) -> String: return option["label"])
+	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
+	box.on_choice = func(index: int) -> void:
+		world.fx.earned(GameState.pack.earn(int(options[index].get("gold", 0))), box)
+		GameState.pack_changed()
+		Pebbles.did(options[index].get("deed", ""), GameState)
+
+
+## `who` has paid `gold`, seen over the hero as `box` closes; but somebody with less than
+## the hero may be told to keep it (KeepIt).
+func paid(box: DialogueBox, who: String, gold: int) -> void:
+	_may_keep(box, who, gold, func() -> void: GameState.pack.gold -= gold)
+	world.fx.earned(gold, box)
+
+
+## « Keep your money », at the end of what `box` says of the `gold` `who` pays: they say
+## no, then yes, and it is theirs again (`back`).
+func _may_keep(box: DialogueBox, who: String, gold: int, back: Callable) -> void:
+	var deed := KeepIt.offered(who, gold, GameState)
+	if deed == "":
+		return
+	box.choices = [Text.t("Thank you"), Text.t("Keep your money")]
+	box.replies = ["", Pebbles.deed(deed)["no"]]
+	box.on_choice = func(index: int) -> void:
+		if index == 1:
+			box.set_meta(KeepIt.KEPT, true)
+			back.call()
+			GameState.pack_changed()
+			Pebbles.did(deed, GameState)
+
+
+## The hard deed of the hero's they haven't got over (Pebbles.to_right), once a day:
+## what they say of it, and, with what it costs on them, the hero may put it right.
+## Not under their own id, as a tale's beat.
+func _pebble_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var id := Pebbles.to_right(npc["id"], GameState)
+	if id == "":
+		return false
+	Pebbles.put_off(id, GameState)
+	var asked: Dictionary = Pebbles.deed(id)["right"]
+	if Pebbles.can_right(id, GameState):
+		var cost := Text.coins(int(asked["gold"])) if asked.has("gold") else Text.count(int(asked.get("count", 1)), Catalog.item_name(asked["item"])) if asked.has("item") else ""
+		box.choices = [asked["say"] if cost == "" else Text.t("%s (%s)") % [asked["say"], cost], Text.t("Not today")]
+		box.replies = [asked["line"]]
+		box.on_choice = func(index: int) -> void:
+			if index == 0:
+				Pebbles.right(id, GameState)
+	_open(box, _saying(npc, [asked["asks"]]).merged({"id": "pebble"}, true))
+	return true
+
+
+## What they only say on one side of what people say of the hero (OneSide): Rook, of his
+## back room, and Nell, her notebook out. An errand of theirs comes first.
+func _side_talk(npc: Dictionary, box: DialogueBox) -> bool:
+	var id: String = npc["id"]
+	if not GameState.questing.quest_on_offer(id).is_empty() or not GameState.questing.quest_to_hand_in(id).is_empty() \
+			or not Quests.pending_choice(id, GameState.progression.quests, GameState.pack.items).is_empty():
+		return false
+	var rook: Dictionary = OneSide.data()["rook"]
+	var nell: Dictionary = OneSide.data()["nell"]
+	var lines: Array = []
+	if id == rook["who"] and world.map.id != OneSide.BACK and OneSide.back_room(GameState):
+		lines = rook["cake" if GameState.has_seen(OneSide.CRATE) else "again" if GameState.has_seen(OneSide.ROOK) else "first"]
+		offer(box, rook["offers"])
+		box.on_choice = func(index: int) -> void:
+			GameState.mark_seen(OneSide.ROOK)
+			if index == 0:
+				GameState.dialogue_closed.connect(func(_who: String) -> void: to_back_room(world), CONNECT_ONE_SHOT)
+	elif id == nell["who"] and NellDay.notes > 0 and OneSide.nell_due(GameState):
+		lines = nell["ends"] if NellDay.full() else [nell["busy"]]
+		if NellDay.full():
+			offer(box, nell["offers"])
+			box.on_choice = func(_index: int) -> void: GameState.mark_seen(OneSide.NELL)
+	if lines.is_empty():
+		return false
+	_open(box, _saying(npc, lines).merged({"id": "one_side"}, true))
+	return true
+
+
+static func to_back_room(world: World) -> void:
+	var spawn := Homes.room(OneSide.BACK).spawn
+	world.departure.use_portal({"kind": "map", "mapId": OneSide.BACK, "x": spawn.x, "y": spawn.y})
 
 
 ## A quest that ends in a choice asks it now: its question, an
@@ -360,6 +463,7 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		var ask: Array = [handed["accepted"]] if handed["objective"]["kind"] == "deliver" and not GameState.progression.quests.has(handed["id"]) else []
 		npc = _saying(npc, ask + [Quests.thanks(handed, GameState.progression.hunted)])
 		GameState.questing.thanked = handed["id"]
+		_may_keep(box, npc["id"], int(handed["reward"]["gold"]), func() -> void: GameState.questing.left = handed["id"])
 	elif not word.is_empty():
 		word["heard"].call()
 	elif offer.is_empty() and npc["id"] == Company.data()["npc"] and _ask_along(npc, box, false):
@@ -435,6 +539,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"])), "alone": once.get("alone", false)}
+	# Of a deed kind or hard that wasn't done to them.
+	var seen := Pebbles.word(id, GameState)
+	if not seen.is_empty():
+		return seen
 	# Of a tale told, the first word of the day.
 	var tale := Tales.word(id, GameState)
 	if tale.get("kind", "") == "after" and int(GameState.sky_told.get(Tales.KEY + id, -1)) != Gathering.day_of(GameState.world.steps):
@@ -464,6 +572,8 @@ func _word_of(npc: Dictionary) -> Dictionary:
 ## shop: "" leaves the shop its own greeting.
 func counter_word(npc: Dictionary) -> String:
 	var word := _word_of(npc)
+	if word.is_empty():
+		word = Pebbles.counter(npc["id"], GameState)
 	if word.is_empty():
 		# What another place lacks now, at Odo's; over any other counter, their own.
 		word = Wants.news(GameState) if npc["id"] == "shopkeeper" else Wants.word(npc["id"], GameState)

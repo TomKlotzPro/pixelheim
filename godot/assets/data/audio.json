@@ -218,6 +218,7 @@
     "bell_ring": {"family": "world", "takes": ["sfx/bell"]},
     "forge_ring": {"family": "world", "takes": ["sfx/bell"]},
     "crystal": {"family": "world", "takes": ["sfx/crystal"]},
+    "pebble": {"family": "ui", "takes": ["sfx/crystal"]},
     "hum": {"family": "world", "takes": ["blip/hum"]},
     "hum_low": {"family": "world", "takes": ["blip/hum_low"]},
     "duck": {"family": "world", "takes": ["sfx/duck"]},

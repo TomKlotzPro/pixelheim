@@ -280,6 +280,7 @@ func _give_back(world: World, by: Dictionary) -> bool:
 			_heel.look_off()
 		var box := DialogueBox.new()
 		box.npc = {"id": "tale", "name": by["npc"]["name"], "sprite": by["npc"]["sprite"], "lines": [things[i]["said"]]}
+		world.interaction.talks.offer(box, things[i].get("choices", []))
 		world.interaction.talks.once_heard(func() -> void:
 			Tales.keep(ID, "home", Tales.kept(ID, "home", GameState, []) + [things[i]["id"]], GameState)
 			_all_home())

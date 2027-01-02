@@ -29,6 +29,9 @@ signal noted(lines: Array)
 signal settlers_changed
 ## One of a kind (Uniques) handed over by somebody.
 signal unique_given(item_id: String)
+## A deed kind or hard done, or a hard one put right (Pebbles): its pebble flies to
+## the jar, in its colour.
+signal pebble_laid(deed_id: String)
 ## The hero was made whole (inn, healer): the live body refills too.
 signal healed
 ## Made whole by a rest or a healer (make_whole) and by nothing less: whoever
@@ -483,6 +486,9 @@ func apply(state: Dictionary) -> void:
 	for item_id: String in stored.keys():
 		if Catalog.item(item_id).get("quest", false):
 			household.take_item(item_id, int(stored[item_id]))
+	# Nor did any jar stand on Sela's counter until v0.537: the answers given before
+	# it have their pebbles in it.
+	Pebbles.settle(self)
 	# What the kings took came by the post until v0.529.
 	FourGifts.hand_over(self)
 	# One made while the dawn's scenes played finds the fountain built.

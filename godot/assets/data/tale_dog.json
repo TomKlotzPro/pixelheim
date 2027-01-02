@@ -115,7 +115,16 @@
       "cell": [75, 21],
       "line": "A boot, a very good one. The left.",
       "owner": "mayor",
-      "said": "My left boot! I have governed from behind a desk since spring. We say nothing. (He bows to the boot, very slightly.)"
+      "said": "My left boot! I have governed from behind a desk since spring. (He bows to the boot, very slightly.) We say nothing?",
+      "choices": [
+        {"label": "We say nothing", "line": "(He bows to you as well. Slightly less.)"},
+        {
+          "label": "Nothing costs fifty gold",
+          "gold": 50,
+          "deed": "dog:boot",
+          "line": "Ten gold a toe. (He counts it out, looking at the wall.) Have you ever thought of politics?"
+        }
+      ]
     },
     {
       "id": "glasses",

@@ -169,6 +169,8 @@ const PIECES := [
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+	# The one door nobody has ever seen open (OneSide): a goose's, in the hall's wall.
+	{"art": "oak_door", "cell": Vector2i(37, 19), "wall": true, "by": HALL, "age": 1},
 	# Old Tomas's last bucket, by where he sits of an evening.
 	{"art": "planter_3", "cell": Vector2i(38, 6), "age": 1, "needs": "tale:last_bucket"},
 	# The shed by the practice ground that the mayor calls a barracks, from the
@@ -291,6 +293,7 @@ const RULINGS := [
 	{"art": "bench", "cell": Vector2i(14, 13), "ruling": "court:eggs:gate"},
 	{"art": "gifts", "cell": Vector2i(139, 18), "ruling": "court:tax:none"},
 	{"art": "cheese_tax", "cell": Vector2i(139, 18), "ruling": "court:tax:cheese"},
+	{"art": "chest", "cell": Vector2i(139, 18), "ruling": "court:tax:gold"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
 	{"art": "wardrobe_home", "cell": Vector2i(55, 27), "paved": true, "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
@@ -316,8 +319,16 @@ const RULINGS := [
 	{"art": "flowerbed_yellow_2", "cell": Vector2i(3, 32), "ruling": "desk:bees:home"},
 	{"art": "signpost", "cell": Vector2i(30, 14), "ruling": "desk:grass:sign"},
 	{"art": "scarecrow", "cell": Vector2i(30, 14), "ruling": "desk:grass:scarecrow"},
+	{"art": "gate_shut", "cell": Vector2i(30, 14), "ruling": "desk:grass:toll"},
+	# What a week of the hero's share bought (Share): by Tomas's corner, and on the green.
+	{"art": "well_small", "cell": Vector2i(34, 15), "ruling": "share:well"},
+	{"art": "bench_wide", "cell": Vector2i(64, 32), "ruling": "share:bench"},
+	{"art": "dovecote", "cell": Vector2i(66, 29), "ruling": "share:doves"},
+	# What Nell makes of the hero, kept up every morning (OneSide).
+	{"art": "school_slate", "cell": Vector2i(39, 33), "paved": true, "ruling": "one_side:nell"},
 	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},
 	{"art": "bench_wide", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:bench"},
+	{"art": "planter", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:stop"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard from the kitchen garden down to the river's bank, a dummy two cells from whoever hits it and

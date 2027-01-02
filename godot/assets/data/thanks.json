@@ -6,6 +6,7 @@
     {"id": "load", "worth": 1, "name": "Loads carried", "one": "A load carried"},
     {"id": "want", "worth": 1, "name": "Things found for somebody", "one": "Something found"},
     {"id": "hand", "worth": 1, "name": "Hands lent", "one": "A hand lent"},
+    {"id": "purse", "worth": 1, "name": "Purses handed back", "one": "A purse handed back"},
     {"id": "errand", "worth": 2, "name": "Favours done", "one": "A favour done"},
     {"id": "quarrel", "worth": 1, "name": "Quarrels settled", "one": "A quarrel settled"},
     {"id": "wish", "worth": 1, "name": "Wishes granted", "one": "A wish granted"},

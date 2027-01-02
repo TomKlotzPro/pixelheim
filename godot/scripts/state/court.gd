@@ -37,6 +37,11 @@ static func rulings(seen: Array[String]) -> Array[String]:
 	return out
 
 
+## What they have laid out now: one put right since is taken in again.
+static func laid(state: GameStateScript) -> Array[String]:
+	return Pebbles.still(rulings(state.progression.story_seen), state)
+
+
 ## Whether the hall receives: a crown, a castle, and the morning.
 static func sits(state: GameStateScript) -> bool:
 	var hour := DayNight.minute_of(state.world.steps) / 60.0
@@ -82,7 +87,11 @@ static func rule(state: GameStateScript, hearing: String, option: String) -> voi
 	if rulings(state.progression.story_seen).size() == 1:
 		state.settlement.realm["court"] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "court", "of": "%s:%s" % [hearing, option]}
-	var gift := String(answers()[key(hearing, option)]["option"].get("gives", ""))
+	Pebbles.did(key(hearing, option), state)
+	var answer: Dictionary = answers()[key(hearing, option)]["option"]
+	state.pack.earn(int(answer.get("gold", 0)))
+	state.pack_changed()
+	var gift := String(answer.get("gives", ""))
 	if gift != "":
 		Crowning.put_on(state, gift)
 	if not Realm.place(hearing).is_empty():

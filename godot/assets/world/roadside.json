@@ -1,0 +1,9 @@
+{
+  "roadside_blanket": {"at": [256, 0, 36, 28], "frames": 1, "foot": [17, 25]},
+  "roadside_blankets": {"at": [292, 0, 36, 28], "frames": 1, "foot": [17, 25]},
+  "roadside_cart_mud": {"at": [88, 0, 56, 44], "frames": 1, "foot": [27, 41]},
+  "roadside_cart_out": {"at": [144, 0, 56, 44], "frames": 1, "foot": [27, 41]},
+  "roadside_mud": {"at": [200, 0, 56, 44], "frames": 1, "foot": [27, 41]},
+  "roadside_toll": {"at": [0, 0, 44, 48], "frames": 1, "foot": [15, 44]},
+  "roadside_toll_off": {"at": [44, 0, 44, 48], "frames": 1, "foot": [15, 44]}
+}

@@ -47,7 +47,7 @@ func field_takings(report: HarnessReport) -> String:
 		return ""
 	var on := ClerkRound.of(report.world)
 	return "%s; called at %s; bag %d; mat %d; brought %d%s" % [
-		"at home" if on == null else "%s %s as %s%s" % [on.at, on.stop, on.who.data["sprite"], " unseen" if on.who.away else ""],
+		"in" if on == null else "%s %s as %s%s" % [on.at, on.stop, on.who.data["sprite"], " unseen" if on.who.away else ""],
 		" ".join(ClerkRound.called) if not ClerkRound.called.is_empty() else "nobody's",
 		Takings.bag(GameState), Takings.mat(GameState), int(GameState.settlement.takings.get("brought", 0)),
 		": " + ClerkRound.said if ClerkRound.said != "" else ""]

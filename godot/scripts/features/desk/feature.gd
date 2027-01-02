@@ -83,7 +83,9 @@ func _hear(world: World, case: Dictionary) -> void:
 	box.on_choice = func(index: int) -> void:
 		var option: Dictionary = case["options"][index]
 		box.npc["turns"] = [two[int(option["line"][0])]]
+		var had := GameState.pack.gold
 		Desk.rule(GameState, case["id"], option["id"])
+		world.fx.earned(GameState.pack.gold - had, box)
 		Sound.play("postmark")
 	world.add_child(box)
 

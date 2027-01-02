@@ -147,6 +147,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.progression.prologue_doused.assign([1, 2])
 	game.progression.hunted.assign(["cinderjaw"])
 	game.progression.deeds.assign(["full_set"])
+	game.progression.pebbles = {"rook_captain:split": {"day": 3, "righted": 5}, "court:tax:none": {"day": 4}}
 	game.progression.firsts.assign(["fafnyr_scale"])
 	game.progression.met = {"wolf": 3}
 	game.progression.tricks.assign(["slime", "crab"])

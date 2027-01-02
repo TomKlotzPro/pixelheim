@@ -11,7 +11,7 @@ extends RefCounted
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## What is kept: a load carried, a thing somebody wanted, a hand lent.
-const KEPT: Array[String] = ["load", "want", "hand"]
+const KEPT: Array[String] = ["load", "want", "hand", "purse"]
 ## How many of the last thanks the book remembers.
 const LAST := 5
 
@@ -121,6 +121,9 @@ static func _told(key: String) -> Dictionary:
 		"want":
 			row = Wants.place(id.get_slice(":", 0))
 			return {} if row.is_empty() else _note(kind, row["keeper"], Catalog.item_name(id.get_slice(":", 1)))
+		"purse":
+			row = Purses.one(id)
+			return {} if row.is_empty() else _note(kind, row["of"])
 		"hand":
 			row = Hands.job(id)
 			return {} if row.is_empty() else _note(kind, row["who"])

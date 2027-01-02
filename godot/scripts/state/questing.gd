@@ -24,6 +24,8 @@ var heard_out := true
 ## shown), so the plate at its close doesn't say them again; any other
 ## hand-in's plate has them. Not saved.
 var thanked := ""
+## The quest whose gold the hero has just told its giver to keep (KeepIt). Not saved.
+var left := ""
 
 
 ## What each accepted delivery had at the last look (PIX-206), so a pickup
@@ -236,7 +238,7 @@ func resolve_quests(giver_id: String, take := true) -> String:
 			# Handed in, it's no longer followed (PIX-239): the story leads.
 			Journal.let_go(owner.progression)
 			var reward: Dictionary = quest["reward"]
-			var gold := owner.pack.earn(int(reward["gold"]))
+			var gold := owner.pack.earn(0 if left == quest["id"] else int(reward["gold"]))
 			var level_line := owner.spoils.earn_xp(int(reward["xp"]))
 			if reward.has("itemId"):
 				_give(reward["itemId"])
@@ -411,6 +413,7 @@ func choose(quest_id: String, option_id: String) -> String:
 	# The giver's "after" waits for the next day (Quests.after_choice).
 	entry["chosenOn"] = Gathering.day_of(owner.world.steps)
 	owner.last_deed = {"kind": "choice", "of": "%s:%s" % [quest_id, option_id]}
+	Pebbles.did("%s:%s" % [quest_id, option_id], owner)
 	Journal.let_go(owner.progression)
 	var reward: Dictionary = option["reward"]
 	var gold := owner.pack.earn(int(reward.get("gold", 0)))
@@ -472,6 +475,7 @@ func wayside(moment_id: String, option_id: String, map_id: String) -> String:
 	if option.is_empty() or owner.world.wayside.has(moment_id):
 		return ""
 	owner.world.wayside[moment_id] = Gathering.day_of(owner.world.steps)
+	Pebbles.did(WaysideMoments.deed(moment_id, option_id), owner)
 	if moment.get("news", false):
 		owner.last_deed = {"kind": "wayside", "of": moment_id}
 	var reward: Dictionary = option["reward"]

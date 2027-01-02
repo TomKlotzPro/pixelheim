@@ -1,0 +1,4 @@
+# The leaning's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+leaning | the counters of this map leaned on before today (Leaning): shut with a note, or after, and where its keeper stands: shut shopkeeper@8,2

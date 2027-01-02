@@ -2,7 +2,9 @@ extends Feature
 ## areas: town story night
 ## The village sees the hero go by, once it has a name for them (Regard): the
 ## nearest who is at leisure turns to them and nods, or bows to the crown, and
-## now and then one has a word for them, over their head and gone.
+## now and then one has a word for them, over their head and gone. Whom people
+## love (Pebbles) they come a step to meet; whom they fear, they draw back from,
+## every time; and whoever sits has a word for either.
 
 ## The air a word keeps round it (as MarketDay's cry).
 const AIR := Vector2(4.0, 2.0)
@@ -32,21 +34,29 @@ func stepped(world: World) -> void:
 		_greeted.clear()
 		_said = -INF
 		_last = {}
-	if not in_the_village(world) or not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
+	var side := Pebbles.side(GameState)
+	if not in_the_village(world) or side == 0 and not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
 		return
 	var feet := world.player.position
 	var near: Npc = null
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.position.distance_to(feet) > (Regard.NEAR if near == null else near.position.distance_to(feet)):
 			continue
-		if villager.at_leisure() and GameClock.since(_greeted.get(villager.data["id"], -INF)) >= Regard.AGAIN_S:
+		if (villager.at_leisure() or villager.seated() and not villager.away and absi(side) == 2) and GameClock.since(_greeted.get(villager.data["id"], -INF)) >= (Regard.AFRAID_S if Pebbles.afraid(villager.data["id"], GameState) else Regard.AGAIN_S):
 			near = villager
 	if near == null:
 		return
 	var id := String(near.data["id"])
 	_greeted[id] = GameClock.played()
-	near.greet(feet - near.position, GameState.has_seen(Crowning.CROWNED))
-	_last = {"who": id, "how": "bows" if GameState.has_seen(Crowning.CROWNED) else "nods", "said": ""}
+	var bows := GameState.has_seen(Crowning.CROWNED)
+	var afraid := Pebbles.afraid(id, GameState)
+	# Nobody gets up from Sela's tables for it: a word, over the stew.
+	var up := near.at_leisure()
+	if up and absi(side) == 2:
+		near.step_out(feet - near.position, bows, afraid)
+	elif up:
+		near.greet(feet - near.position, bows)
+	_last = {"who": id, "how": "sits" if not up else "shrinks" if afraid else "%s%s" % ["comes." if side == 2 else "", "bows" if bows else "nods"], "said": ""}
 	if GameClock.since(_said) < Regard.WORD_S:
 		return
 	for words in Regard.words(id, GameState):

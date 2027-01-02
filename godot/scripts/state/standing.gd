@@ -148,8 +148,11 @@ static func at(who: String) -> Vector2:
 ## Its stop on the town's tour (RevealScreen): the mayor come out to say it,
 ## the hero before him, and whoever is about round them.
 static func stop(step: int) -> Dictionary:
+	return _told(all()[step])
+
+
+static func _told(name: Dictionary) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
-	var name: Dictionary = all()[step]
 	return {
 		"at": at("mayor"), "hero": at("hero"), "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
 		"view": _view(),
@@ -175,9 +178,17 @@ static func late() -> Dictionary:
 
 ## And then what comes with the name, handed over in `scene`.
 static func given(step: int, scene: NameScene) -> Dictionary:
-	var name: Dictionary = all()[step]
+	return _gives(all()[step], scene)
+
+
+## Anything else the village gives (OneSide's key), its row as a name's: both stops.
+static func handed(name: Dictionary, scene: NameScene) -> Array[Dictionary]:
+	return [_told(name).merged({"set": scene}), _gives(name, scene)]
+
+
+static func _gives(name: Dictionary, scene: NameScene) -> Dictionary:
 	return {
-		"at": at("mayor"), "view": _view(), "play": scene.give.bind(step), "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
+		"at": at("mayor"), "view": _view(), "play": scene.give.bind(String(name["art"])), "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
 		"line": String(name["thing"]), "detail": String(name["lets"]),
 	}
 

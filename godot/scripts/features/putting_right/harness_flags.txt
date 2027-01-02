@@ -1,0 +1,2 @@
+# Putting right has no harness flag of its own: `--pebbles rook_captain:split` is a hard
+# deed of yesterday's, which its person asks about (`flag | takes | does`, as the core's).

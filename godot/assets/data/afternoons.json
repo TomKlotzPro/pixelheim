@@ -234,6 +234,31 @@
         "villager_bram": "I chased the tax as far as the gate. I've never been so happy to pay anything."
       }
     },
+    "court:tax:gold": {
+      "title": "What is a head?",
+      "step": "Settle who has a head",
+      "at": [34, 12],
+      "do": "word",
+      "folk": [
+        {"who": "prudence", "x": 36, "y": 13, "face": "left"},
+        {"who": "shopkeeper", "x": 34, "y": 12, "face": "right"},
+        {"who": "settler_tomas", "x": 32, "y": 13, "face": "right"}
+      ],
+      "lines": [
+        "Ten gold a head, Majesty. Merchant Odo has come in a very large hat. He says there's nothing under it.",
+        "And Old Tomas says his hasn't worked since spring. I need a ruling. What IS a head?"
+      ],
+      "choices": ["Whatever a hat is on", "Half a head, half price"],
+      "ends": [
+        "(She lifts the hat. She writes: one.) He's paid. He'd like a receipt for the hat.",
+        "Five gold. (She writes it down.) ...Eleven more of them want the half rate. They're rather proud of it."
+      ],
+      "missed": "Prudence counted the heads at six. She counted her own twice, to be fair.",
+      "talk": {
+        "prudence": "Every head counted, and one hat. I've entered the hat under 'sundry'.",
+        "settler_tomas": "Half a head, half price. It's the best bargain I've had out of this head in years."
+      }
+    },
     "court:wardrobe:home": {
       "title": "Four men and a wardrobe",
       "step": "Hold the rope as the wardrobe comes down",
