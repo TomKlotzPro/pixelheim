@@ -100,17 +100,23 @@ def side(drop):
     return {(x, y) for x in range(0, 346) for y in range(round(ridge(x) + drop * min(1, (346 - x) / 120)), H) if x < 346 - max(0, y - 176) * .55}
 
 
+def evening(l, m):
+    """What comes between the boards behind, and lies down across her."""
+    for x, wide in ((26, 20), (126, 32), (236, 17)):
+        band = poly((x, 74), (x + wide, 74), (x + wide + 128, H), (x + 118, H)) & m; l.tint(band, 'ffbe4e', .26); l.tint({q for q in band if q[1] < 150}, 'ffe39a', .2)
+
+
 def wool(l):
     m = side(0)
     for x in range(-4, 344, 7): m |= {q for q in oval(x, ridge(x) + 2, 6 + 3 * rnd(x, 1), 6) if 0 <= q[0] < W}
-    l.put(near(m), LINE); l.put(m, WOOL[3]); locks(l, m, lambda x, y: .1 + (y - ridge(x)) / 46 + max(0, x - 210) / 150, 3, size=9.5)
+    l.put(near(m), LINE); l.put(m, WOOL[3]); locks(l, m, lambda x, y: .1 + (y - ridge(x)) / 46 + max(0, x - 210) / 150, 3, size=9.5); evening(l, m)
 
 
 def bare(l):
     """What was under it: short, clean and warm, in the long marks the blades leave side by side."""
     m = side(THIN); l.ink(m, SKIN[2], LINE); down = lambda x, y: y - ridge(x) - THIN; f = lambda x, y: .1 + down(x, y) / 52 + max(0, x - 200) / 150 + (noise(x / 26, y / 22, 6) - .5) * .9
     l.tone(m, SKIN, f, .45, (22, 3), 2); mark = {(x, y) for x, y in m if (down(x, y) + 2.4 * math.sin(x / 31)) % 11 < 1.2 and noise(x / 13, y / 5, 4) > .3}; l.tone(mark, SKIN, lambda x, y: f(x, y) + .8); l.tone(shift(mark, 0, 1) & m - mark, SKIN, lambda x, y: f(x, y) - .7)
-    l.put(edge(m, 0, -1), SKIN[0])
+    l.put(edge(m, 0, -1), SKIN[0]); evening(l, m)
 
 
 def rolled(l, m, f, seed):
@@ -139,7 +145,7 @@ def ruff(l):
     for i in range(16): m |= oval(281 + 5 * math.sin(i * 1.9) + (1 - math.sin(i / 15 * math.pi)) * 9, 106 + i * 9, 10 + 3 * rnd(i, 1, 9), 8)
     m = {q for q in m if q[1] < H}; left = {q for q in m if q[0] < 300}
     for k in range(5): l.tint(shift(left, -1 - k, 1) - m, '5b3a40', .16)
-    l.put({q for q in near(m) if q[0] > 300 or q[1] < 108}, LINE); l.put({q for q in near(m) if q[0] <= 300 and q[1] >= 108}, WOOL[5]); l.put(m, WOOL[2]); locks(l, m, lambda x, y: -.1 + (y - 104) / 52 + max(0, x - 322) / 34, 31, size=9.5)
+    l.put({q for q in near(m) if q[0] > 300 or q[1] < 108}, LINE); l.put({q for q in near(m) if q[0] <= 300 and q[1] >= 108}, WOOL[5]); l.put(m, WOOL[2]); locks(l, m, lambda x, y: -.1 + (y - 104) / 52 + max(0, x - 322) / 34, 31, size=9.5); evening(l, m)
 
 
 def head(l, look):

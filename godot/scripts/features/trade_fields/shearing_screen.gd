@@ -212,6 +212,10 @@ func _draw_her() -> void:
 			_column("lip", x, 0.0, LIP.y, down - minf(LIP.x, off), her)
 	piece_on(_scene, ART, "ruff", 0, her)
 	piece_on(_scene, ART, "head", 3 if doing == SHOWN or _kicked > 0.0 else 2 if looks() else 1 if _hears >= 0.0 else 0, her)
+	for i in 0 if still else 16:
+		# The dust of it, in what comes between the boards.
+		var mote := Vector2(fposmod(i * 97.0 + _t * (4.0 + i % 3), OF.x), 62.0 + fposmod(i * 53.0 + _t * 1.5, 130.0) + sin(_t * 0.7 + i) * 4.0)
+		_scene.draw_rect(Rect2(mote.round(), Vector2.ONE), Color(1.0, 0.88, 0.56, 0.45 + 0.35 * sin(_t * 1.3 + i * 2.0)))
 	if doing == SHEARS:
 		piece_on(_scene, ART, "curl", 0, _points() + Vector2(7, -12))
 	else:
