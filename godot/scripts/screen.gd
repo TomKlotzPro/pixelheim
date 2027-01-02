@@ -139,7 +139,8 @@ func clicked_again(what: Variant) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not on_top():
+	# Nor one that closed a moment ago: two keys in one frame closed it twice.
+	if not on_top() or is_queued_for_deletion():
 		return
 	if _pad != Controls.pad:
 		_pad = Controls.pad
