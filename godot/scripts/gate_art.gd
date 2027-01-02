@@ -58,7 +58,7 @@ static func _barricade(cells: Array[Vector2i]) -> Array[Dictionary]:
 	for i in cells.size():
 		out.append(piece(cells[i], "things", MapProps.fence(cells, cells[i]), Vector2(4, 0)))
 		if i != cells.size() / 2:
-			out.append(piece(cells[i], "things", "crate", Vector2(-2, 1)))
+			out.append(piece(cells[i], "things", "crate", Vector2(-9, 1)))
 	out.append(piece(cells[cells.size() / 2], "villager", "guard", Vector2(-1, 0)))
 	return out
 

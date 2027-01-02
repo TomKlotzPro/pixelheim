@@ -46,7 +46,7 @@ reed-e | --map overworld --town-tier 0 --seen maren_tin --delivered slime_troubl
 reed-behind | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --at 33,51 --walk l,l --wait 0.5 --lang en | cell=\(30, 51\) floats=Marsh Reed( x2)? patches=21,60;31,42;79,59;[0-9,;]+ | gathering quest hud field
 newcomer | --map town --town-tier 0 --day 3 newcomer --lang en | map=town newcomer=slimes hp[1-9]\d*/42 reed 30,35 lv[1-3] hp[1-9]\d*/\d+ foes lv0 herb slime_trouble herbs_for_vex | gathering quest story combat field town
 # The treasure on the ground is picked as the hero steps on it (PIX-380).
-herb-patch | --map overworld --at 56,59 --walk u --wait 0.5 | cell=\(56, 58\) floats=.+ x3 logged=0 | gathering field
+herb-patch | --map overworld --at 57,59 --walk u --wait 0.5 | cell=\(57, 58\) floats=.+ x3 logged=0 | gathering field
 road-glint | --map overworld --at 40,59 --walk u --wait 0.5 | cell=\(40, 58\) gold=75 floats=\+45 [a-z]+ | gathering field
 # The reed errand clear of the wolves (PIX-690): on a new hero's first day the marsh grows
 # its four reeds out of sight of every camp, in its east by the gate's road (day 1's

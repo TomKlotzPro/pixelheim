@@ -389,7 +389,7 @@
         "where": "By the water, the Mirefen",
         "words": "Somewhere to wait for the ferry. The fen has swallowed four benches so far, one with a man on it.",
         "line": "The carpenter's off to the Mirefen, with long stilts. And a rope, for himself.",
-        "piece": {"art": "ferry_bench", "cell": [24, 27], "lit": true}
+        "piece": {"art": "ferry_bench", "cell": [28, 23], "lit": true}
       }
     },
     {

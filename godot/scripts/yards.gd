@@ -130,7 +130,7 @@ const PIECES := [
 	{"art": "kitchen_garden_1", "cell": Vector2i(58, 31), "flat": true, "age": 2},
 	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 31), "flat": true, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(60, 31), "flat": true, "age": 2},
-	{"art": "chopping_block", "cell": Vector2i(79, 9), "by": FARM, "age": 2},
+	{"art": "chopping_block", "cell": Vector2i(79, 9), "shift": Vector2i(10, 0), "by": FARM, "age": 2},
 	# The Town: the square's rims kept, the lawns worked, the doors lit.
 	{"art": "washing_3", "line": 3, "cell": Vector2i(11, 28), "by": MOSS, "age": 3},
 	{"art": "kitchen_garden_1", "cell": Vector2i(8, 28), "flat": true, "by": THATCH, "age": 3},
@@ -138,7 +138,7 @@ const PIECES := [
 	{"art": "kitchen_garden_1", "cell": Vector2i(16, 28), "flat": true, "by": MOSS, "age": 3},
 	{"art": "woodpile", "cell": Vector2i(12, 31), "shift": Vector2i(-3, 0), "by": MOSS, "age": 3},
 	{"art": "basket", "cell": Vector2i(36, 7), "by": ODO, "age": 3},
-	{"art": "cart", "cell": Vector2i(62, 16), "shift": Vector2i(-4, 0), "by": FORGE, "age": 3},
+	{"art": "cart", "cell": Vector2i(62, 16), "shift": Vector2i(-10, 0), "by": FORGE, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
@@ -189,7 +189,7 @@ const PIECES := [
 	# spears of the guard, and whose marks are on Hilda's lintel.
 	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
 	{"art": "trade_plough_new", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
-	{"art": "trade_spears", "cell": Vector2i(61, 21), "age": 1, "needs": "tale:smithing_2"},
+	{"art": "trade_spears", "cell": Vector2i(58, 21), "age": 1, "needs": "tale:smithing_2"},
 	{"art": "trade_mark", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "till": "tale:smithing_3"},
 	{"art": "trade_marks", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "needs": "tale:smithing_3"},
 	# The one door nobody has ever seen open (OneSide): a goose's, in the hall's wall.
@@ -294,7 +294,7 @@ const WISHES := [
 	{"art": "dye_tubs", "cell": Vector2i(13, 17), "wish": "wish_mira_dye"},
 	{"art": "sundial", "cell": Vector2i(43, 13), "wish": "wish_tomas_sundial"},
 	{"art": "bird_table", "cell": Vector2i(11, 10), "wish": "wish_hessa_birds"},
-	{"art": "flagpole", "cell": Vector2i(34, 16), "shift": Vector2i(6, 0), "wish": "wish_aldric_flag"},
+	{"art": "flagpole", "cell": Vector2i(34, 16), "shift": Vector2i(-4, 6), "wish": "wish_aldric_flag"},
 ]
 ## What the crown's answers lay out (Court), each by the answer's key, on the
 ## spot it is about: the river's bank or beside the castle's stair, the square's
@@ -320,7 +320,7 @@ const RULINGS := [
 	{"art": "wardrobe_home", "cell": Vector2i(59, 28), "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
-	{"art": "anvil_bed", "cell": Vector2i(64, 16), "shift": Vector2i(8, 0), "ruling": "court:anvil:mattress"},
+	{"art": "anvil_bed", "cell": Vector2i(64, 16), "shift": Vector2i(11, 0), "ruling": "court:anvil:mattress"},
 	{"art": "bottle_line", "line": 3, "cell": Vector2i(28, 20), "shift": Vector2i(0, -20), "ruling": "court:anvil:strings"},
 	{"art": "mother_carpet", "cell": Vector2i(74, 20), "flat": true, "ruling": "court:mother:carpet"},
 	{"art": "tea_table", "cell": Vector2i(143, 18), "ruling": "court:mother:tea"},
@@ -452,7 +452,7 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 		if ruling["ruling"] in wishes:
 			out = out.filter(func(entry: Dictionary) -> bool: return entry["cell"] != ruling["cell"])
 	for ruling: Dictionary in RULINGS:
-		if ruling["ruling"] in wishes:
+		if ruling["ruling"] in wishes and ruling.get("till", "") not in wishes:
 			# What was ruled on Odo's cat is before his wing, once that has its ground.
 			out.append(ruling.merged({"wall": true}) if map.tile_at(ruling["cell"]).begins_with("roof") else ruling)
 	# (The guardhouse has the ground of the first straw man.)
