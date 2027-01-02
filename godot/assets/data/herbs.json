@@ -4,7 +4,7 @@
     {
       "id": "nettle",
       "mapId": "town",
-      "cell": [12, 32],
+      "cell": [4, 33],
       "at": [0, 0],
       "manner": "hold",
       "riddle": "At the very end of the river path. It bites whoever dithers. Take hold, and don't let go to say sorry.",

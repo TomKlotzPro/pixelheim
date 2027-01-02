@@ -1,6 +1,6 @@
 # Herbs by the hand (features/trade_herbs): its flows, as in tools/flows.txt.
 # Each of the ten plants picked in its own way, by itself, to its sheet of the herbarium; three by a real E, which the hero beside it must reach.
-herb-nettle | --map town --at 13,33 --town-tier 4 --day 3 --hour 11:00 --herb nettle:bot | herb=sheet nettle | trade town
+herb-nettle | --map town --at 6,34 --town-tier 4 --day 3 --hour 11:00 --herb nettle:bot | herb=sheet nettle | trade town
 herb-lookaway | --map overworld --at 27,60 --town-tier 4 --day 3 --hour 11:00 --herb lookaway:1.4 --keys e --wait 1.6 | herb=sheet lookaway | trade field
 herb-clover | --map overworld --at 76,47 --town-tier 4 --day 3 --hour 11:00 --herb clover:bot | herb=sheet clover | trade field
 herb-grumbler | --map overworld --at 62,60 --town-tier 4 --day 3 --hour 11:00 --herb grumbler:bot | herb=sheet grumbler | trade field
@@ -16,7 +16,7 @@ herb-not-yet | --map town --at 9,7 --town-tier 4 --day 3 --hour 11:00 --pressed 
 herb-lily-asleep | --map overworld --at 87,51 --town-tier 4 --day 3 --hour 11:00 --herb eleven_lily:1 --keys e --wait 0.3 | herb=.*eleven_lily:0.* | trade field
 herb-frost-gone | --map frostgate --at 6,40 --town-tier 4 --day 3 --hour 09:00 --wait 0.5 | herb=frost_fern:0 away | trade town
 # A tap on the nettle, and it bites; nothing is picked.
-herb-tap | --map town --at 13,33 --town-tier 4 --day 3 --hour 11:00 --herb nettle:0.3 --keys e,wait --wait 0.2 | herb=nettle:0 | trade town
+herb-tap | --map town --at 6,34 --town-tier 4 --day 3 --hour 11:00 --herb nettle:0.3 --keys e,wait --wait 0.2 | herb=nettle:0 | trade town
 # Hessa asked about a plant: half a riddle, and the notebook has it.
 herb-riddle | --map town --town-tier 4 --day 3 --hour 11:00 --tale none --talk-to shrine_keeper --keys e,wait,e,wait,s,s,s,e,wait --wait 0.5 overflow | open=dialogue_box overflow=0 | trade town
 herb-page | --map town --town-tier 4 --day 3 --hour 11:00 --pressed nettle,lookaway --seen tale:foraging_1 --notebook foraging:2 --keys s,s,s,e,wait --wait 0.4 overflow --lang fr | herb=sheet nettle overflow=0 | trade screen

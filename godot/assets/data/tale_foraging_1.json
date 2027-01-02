@@ -25,7 +25,7 @@
       "do": "own",
       "text": "Pick the bold nettle at the end of the river path",
       "hint": "Hold on to it. A tap only makes it angry.",
-      "at": {"mapId": "town", "cell": [12, 32]}
+      "at": {"mapId": "town", "cell": [4, 33]}
     },
     {
       "id": "hang",
