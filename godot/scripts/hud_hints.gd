@@ -16,6 +16,8 @@ static var _hint_generation := 0
 ## rise, its bar, its words, the fight's first blows.
 const BOSS_HINT_S := 6.0
 const WALK_AFTER := 4
+## The tips about a foe: how to get out of its way, how to strike harder.
+const OF_A_FIGHT := ["dodge", "fright", "chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant"]
 ## Seconds a new hero has stood where they were set down (hint_walk).
 var _stood := 0
 
@@ -171,14 +173,12 @@ func hints_wait() -> bool:
 ## in the town hall): a foe for the roll, the board in sight for the board.
 ## A hint shows while it is, or not at all, left unseen for the next time.
 func hint_there(seen_id: String) -> bool:
+	if seen_id in OF_A_FIGHT:
+		# How to strike harder, but never while the one no blow counts on
+		# hunts the hero: it sent them back to striking the Seam Warden.
+		var great := hud.world.foes.boss_hunting() as Enemy
+		return hud.world.foes.about() and (seen_id in ["dodge", "fright"] or great == null or not great.named.has("runs"))
 	match seen_id:
-		"dodge", "fright":
-			return hud.world.foes.about()
-		"chain", "smite", "daggers", "draw", "burst", "leap", "pierce", "last_instant":
-			# How to strike harder, but never while the one no blow counts on
-			# hunts the hero: it sent them back to striking the Seam Warden.
-			var great := hud.world.foes.boss_hunting() as Enemy
-			return hud.world.foes.about() and (great == null or not great.named.has("runs"))
 		"walk":
 			var start := Prologue.start()
 			return GameState.progression.prologue == Prologue.SCAVENGER and hud.world.player_cell == Vector2i(start["x"], start["y"])

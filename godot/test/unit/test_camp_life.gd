@@ -55,6 +55,20 @@ func _wrong(world: World, spawn: Dictionary, pack: Array) -> String:
 	return ""
 
 
+## Two elite diggers at the foot of a stair felled a hero of their own level in
+## 26 s: the dice all falling for it, a pack has one elite and no more.
+func test_a_pack_has_one_elite_at_most() -> void:
+	var dice := GameState.roll
+	GameState.roll = func() -> float: return 0.0
+	for id: String in ["overworld", "shafts_gallery"]:
+		var world := _world(MapData.load_by_id(id))
+		for spawn: Dictionary in Bestiary.spawns_on(id):
+			world.foes._spawn_pack(world.map, spawn, false)
+			var elites := get_tree().get_nodes_in_group("mobs").filter(func(mob: Enemy) -> bool: return mob.world == world and mob.spawn_id == spawn["id"] and mob.fighter.get("elite", false))
+			assert_eq(elites.size(), 0 if spawn.has("post") else 1, spawn["id"])
+	GameState.roll = dice
+
+
 func test_every_camp_has_a_place_for_each_of_its_pack() -> void:
 	var camps := 0
 	var wild := {}
