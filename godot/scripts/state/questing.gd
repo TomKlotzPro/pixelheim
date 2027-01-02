@@ -726,7 +726,7 @@ func ask_before_dip(what: String, costs: Dictionary) -> String:
 	_dip_asked = what
 	_dip_asked_at = now
 	if dip.is_empty():
-		return Text.t("The story needs it: %s (%s). Do it again to spend it anyway.") % [story["item"], story["step"]]
+		return Text.t("The story needs it: %s (%s). Do it again to go ahead.") % [story["item"], story["step"]]
 	return Text.t("That uses what %s needs (%s). Do it again to go ahead.") % [dip["quest"], dip["item"]]
 
 
