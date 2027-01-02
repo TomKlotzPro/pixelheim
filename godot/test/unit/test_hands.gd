@@ -22,9 +22,21 @@ func test_every_job_lies_ready_where_one_can_reach_it() -> void:
 			continue
 		for age in range(1, Town.MAX_TIER + 1):
 			var map := MapData.load_tiered(row["mapId"], Town.projects_through(age), 1)
-			var at := HandsThings.spot(row["id"], map)
+			var at := HandsThings.spot(row["id"], map.id)
 			assert_ne(at, HandJob.NOWHERE, "%s, age %d" % [row["id"], age])
 			assert_true([Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP].any(func(by: Vector2i) -> bool: return map.is_walkable(at + by)), "%s, age %d: one stands beside it" % [row["id"], age])
+
+
+## Followed from the journal, a job leads to its thing, not to whoever it belongs to: Sela,
+## spoken to, had not a word of the apron across the room.
+func test_a_job_followed_leads_to_its_thing() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	state.settlement.projects.assign(["the_inn"])
+	state.progression.prologue = Prologue.DONE
+	var lead := Needs.lead("hand:inn", state)
+	assert_eq([lead["map_id"], lead["cell"]], ["town_inn", HandsThings.spot("inn", "town_inn")])
+	assert_true(lead.has("over"), "and the arrow stands over it")
 
 
 ## Bram's meadow is the crown's once it builds there: no sheep to bring in over a hedge.

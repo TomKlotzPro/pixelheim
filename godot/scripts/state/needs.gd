@@ -48,7 +48,8 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 
 static func _leads(need: Dictionary, state: GameStateScript) -> Dictionary:
 	if need.has("cell"):
-		return Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"])
+		var lead := Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"])
+		return lead.merged({"over": need["over"]}) if need.has("over") else lead
 	# What an errand or a tale is about is theirs to say, once one is there.
 	var called := String(Npcs.by_id(need["who"], state.settlement.settlers).get("name", ""))
 	var step: String = Text.t("Go and see %s") % Text.mid(called) if need["kind"] in ["errand", "tale"] and called != "" else need["says"]

@@ -13,7 +13,7 @@ var from := NOWHERE
 
 
 ## Where its thing lies ready on `map`, NOWHERE when the work isn't there.
-static func spot(_map: MapData) -> Vector2i:
+static func spot(_map_id: String) -> Vector2i:
 	return NOWHERE
 
 
