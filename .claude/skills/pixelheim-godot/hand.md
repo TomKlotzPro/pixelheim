@@ -27,8 +27,7 @@ For anything drawn large (a portrait, a plate, a loading picture) the reference 
 - No ruled line where a thing meets the ground, no box round it, no pattern repeating side by side, nothing doubled or mirrored.
 - A house's last stones sit uneven and weeds lean on them (`masonry.rooted`), but never before its step.
 - A dark skin gets the same eyes, lips and teeth as every other: never a caricature.
-- A person's face, the same quiet one for all: eyes one wide and two high (`^` the lash's dark over `e` the iris), low, three pixels apart (columns 4 and 8 of a 13-wide head, its middle on 6); no mouth, no brows but the bushy white ones of the old; one `p` of cheek under each eye; a chin five wide. In profile the eye is a column behind the face's edge and the nose one pixel on the eye's lower row. The hair in few large locks with one gleam (`*`) up-left, no thin strand on the nape; skin (an ear, a cheek) between hair and beard, or it reads as a hood.
-- The chin is the last row of a head in all three facings; rows that hang lower (a beard, a plait) are counted in the look's `drop`, or in bed the covers come up over the eyes. `tools/hand/folk.py` makes the glad face (with the hero, at a festival: a small smile of shade) and the grave one (the Night of Ash) from it, and `sit` in `folk_looks.py` adds the seated frames; `alike` and `capped` lend one head to another.
+- A person's face is quiet: tall dark eyes, no mouth, no brow but an old one's, a breath of cheek, hair in few large locks. How it is typed: the top of `tools/hand/folk.py`, which makes the glad, grave and sleeping faces from it.
 
 ## The scale, all to one
 

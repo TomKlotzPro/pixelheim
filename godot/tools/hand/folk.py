@@ -1,7 +1,15 @@
 """The people of the game: a body to breathe and walk with, for heads and clothes of their own (folk_looks.py).
 `python folk.py [names]` draws <look>.png (and _lit), abed.png (their heads on a pillow) and folk.json in assets/world/folk/: 48 x 48 cells, the ground line at y 40,
 a row a facing (front, side to the right, back); idle 0-3, walk 4-9, give 10-11, the task 12-15 (the front's, or all three rows'),
-glad 16-19 and grave 20-21 (the breath again, with another face), for whoever has a `sit`, seated 22-25, and for whoever has a `lies`, on the ground, two more."""
+glad 16-19 and grave 20-21 (the breath again, with another face), for whoever has a `sit`, seated 22-25, and for whoever has a `lies`, on the ground, two more.
+
+A head, as it is typed (the same quiet face for all, whatever the hair): eyes one wide and two high, `^` the dark of the lash over `e` the
+iris, low, three pixels apart: columns 4 and 8 of a head 13 wide, its middle on 6. No mouth, no brows but the bushy white ones of the old;
+one `p` of cheek under each eye; a chin five wide. In profile the eye is a column behind the face's edge and the nose one pixel on the eye's
+lower row. The hair in few large locks with one gleam (`*`) up-left, no thin strand on the nape; some skin (an ear, a cheek) between hair
+and beard, or it reads as a hood. The chin is the last row in all three facings: rows that hang lower (a beard, a plait) are counted in
+`drop`, or in bed the covers come up over the eyes.
+"""
 import json, os, sys
 from kit import *
 
