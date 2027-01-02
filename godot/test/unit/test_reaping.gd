@@ -132,3 +132,15 @@ func test_whoever_lets_go_when_she_looks_never_hears_her_opinion() -> void:
 		assert_eq(screen.doing, ShearingScreen.SHOWN, "she is shorn all the same")
 		assert_eq(screen.kicks == 0, obeys)
 		hand.release_all()
+
+
+func test_bram_tells_one_hand_from_another_and_never_says_both() -> void:
+	for row: Array in [["farming_1", "mow", "well", "judged"], ["farming_1", "mow", "ill", "roof"], ["farming_2", "shear", "well", "judged"], ["farming_2", "shear", "ill", "pieces"]]:
+		var state: GameStateScript = autofree(GameStateScript.new())
+		state.new_game("Robin", "warrior")
+		Tales.choose(row[0], "ask", "yes", state)
+		Tales.choose(row[0], row[1], row[2], state)
+		assert_eq(Tales.beat(row[0], state)["id"], row[3])
+		Tales.go_on(row[0], state)
+		assert_true(Tales.told(row[0], state))
+	Trades.fresh = {}

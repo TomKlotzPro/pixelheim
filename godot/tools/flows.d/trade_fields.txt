@@ -22,3 +22,5 @@ fields-shear-still | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --
 # The bank by the river: a handful thrown, and what comes up of it by itself.
 fields-sow | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2 --tale farming_3:sow --walk d --keys e --wait 2 | sown=1.of.3.* | trade town field
 fields-sown | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2,tale:farming_3 --sown 3 | sown=3.of.3 traded=.*sheaf.*skeins.* | trade town field
+# A fleece in several pieces, as Bram tells it, and the seal all the same.
+fields-pieces | --map town --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear=ill --talk-to villager_bram --wait 0.6 --lang en | open=dialogue_box said=.*That's.her.back.* tale=.*farming_2:pieces.* | trade town story
