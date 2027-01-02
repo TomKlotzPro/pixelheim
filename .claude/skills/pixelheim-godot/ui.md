@@ -15,6 +15,7 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 | `BookPage` | any other page of the book | `stats_screen.gd` |
 | `FirstPage` | the pages before a game begins | `saves_screen.gd` |
 | `Screen` | a conversation, a scene, the map, a small box over the world | `pause_screen.gd` |
+| `SumSlider` | a sum, on a ruled line | `bank_screen.gd` |
 
 - Build in `_open()`, never `_ready()`: `Screen` has its own, which holds the world, puts the screen on top and eases it in.
 - Answer a key in `_command(event)`: return the call to make, or an empty `Callable()` to let it go on to closing (Esc, the menu key, the right button, `closing_actions`).

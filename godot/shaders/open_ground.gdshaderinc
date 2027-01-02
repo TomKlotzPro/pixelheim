@@ -1,6 +1,6 @@
 // Open ground (PIX-305), for region_tint.gdshaderinc's ground layer
-// (`ground_life`): what the tint mask asks for of each cell, which of his
-// tiles' colours are land (its drawing is meadow.gdshaderinc's), where the
+// (`ground_life`): what the tint mask asks for of each cell, which of the
+// plan's colours are land (its drawing is meadow.gdshaderinc's), where the
 // mire's puddles lie in its murk, and the ripples of light that roll
 // over the long grass when the wind gusts (wind.gdshaderinc's gust, the one
 // the trees lean in).
@@ -80,18 +80,17 @@ float ground_noise(vec2 p) {
 	);
 }
 
-// Shade's grass greens (base, tufts, a cliff's grassy top); not the yellow-
-// green where his grass meets dirt, nor rock, sand or water.
+// The plan's grass (PLAN_GRASS), and a cliff's grassy top.
 bool is_grass(vec3 c) {
 	return c.g > c.r + 0.06 && c.g > c.b * 1.8 && c.g > 0.45;
 }
 
-// Shade's dirt: the road's yellow, its edge's olive, the dirt under a cliff.
+// The plan's dirt (PLAN_DIRT).
 bool is_dirt(vec3 c) {
 	return c.r > 0.58 && c.r > c.g - 0.05 && c.b < 0.36 && c.r - c.b > 0.3;
 }
 
-// The land: his grass, his dirt and the yellows between them.
+// The land: its grass and its dirt.
 bool is_land(vec3 c) {
 	return is_grass(c) || (c.r > 0.58 && c.g > 0.6 && c.b < 0.36);
 }

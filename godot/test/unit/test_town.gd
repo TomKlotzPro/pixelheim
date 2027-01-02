@@ -214,6 +214,25 @@ func test_deposits_keep_interest_apart_and_withdraw_pays_it() -> void:
 	assert_false(state.holdings.investments().has("savings"))
 
 
+## A part taken out takes the interest first, then what was put in, the day's
+## clock running on; whatever is asked, no coin is lost or made.
+func test_a_part_of_the_savings_comes_out_interest_first() -> void:
+	state.pack.gold = 2000
+	state.holdings.bank_deposit(1000)
+	state.world.steps = 1440.0 * 4 + 300
+	assert_eq(state.holdings.banked(), 1020, "four days on 1000")
+	assert_eq(state.holdings.bank_withdraw(15), 15)
+	assert_eq(state.holdings.investments()["savings"], {"principal": 1000, "earned": 5, "at": 5760}, "out of what it earned, the fifth day still running")
+	assert_eq(state.holdings.bank_withdraw(105), 105)
+	assert_eq(state.holdings.investments()["savings"], {"principal": 900, "earned": 0, "at": 5760}, "the last of that, then what was put in")
+	assert_eq(state.holdings.bank_withdraw(0), 0)
+	assert_eq(state.pack.gold + state.holdings.banked(), 2020, "nothing lost, nothing made")
+	assert_eq(state.holdings.bank_withdraw(5000), 900, "more than there is: all there is")
+	assert_eq(state.pack.gold, 2020)
+	assert_false(state.holdings.investments().has("savings"), "and the pot is gone")
+	assert_eq(state.holdings.bank_withdraw(1), 0)
+
+
 func test_one_caravan_at_a_time_sealed_at_departure() -> void:
 	state.pack.gold = 2000
 	state.world.steps = 4321.0

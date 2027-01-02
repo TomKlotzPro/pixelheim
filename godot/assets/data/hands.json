@@ -32,7 +32,7 @@
       },
       "ends": ["It's a shape. I'll find somebody who needs that shape.", "That'll hold. Here.", "I'd sign that. I don't sign things."],
       "enough": "That's the iron done for today. Tomorrow there's more. There's always more.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]]
     },
     {
       "id": "inn",
@@ -85,7 +85,7 @@
         "Somebody left a tip. In THIS village. I'm framing it."
       ],
       "enough": "They're fed. Go on, before they're hungry again.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]]
     },
     {
       "id": "post",
@@ -102,7 +102,7 @@
         "Nobody's cross! Nobody! I'm going to say it was me. Is that all right?"
       ],
       "enough": "Empty! Look. You can see the bottom. There's a sweet.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]],
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]],
       "words": {"mine": "That's from ME! Read it later. Not now!", "last": "Last one. I shook the sack."},
       "people": {
         "elder": {"name": "Maren", "no": "Lovely writing. It isn't for me.", "known": "Maren counts people. Every night! She counted me twice."},
@@ -244,7 +244,7 @@
         "All of them, and not one ran. They've never respected me like that."
       ],
       "enough": "They're in, and they're staying in. I'm sitting on the gate.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]],
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]],
       "cheers": [
         {"villager_bram": "That's Clover. She thinks you're a fence."},
         {"villager_bram": "Walk. They can hear a plan."},
@@ -280,7 +280,7 @@
         "spoon": "Seven spoons. The book says eight. It'll be the book.",
         "clock": "A clock. It's right, too. That's a first for this harbour."
       },
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]]
     },
     {
       "id": "ovens",
@@ -297,7 +297,7 @@
         "(She smells it. BOTH eyes open. They're blue. Nobody knew.) ...Oh. That's how."
       ],
       "enough": "(Asleep.) Six, and nobody crying. Tomorrow there's more flour.",
-      "pays": [[10, 20, 35], [20, 40, 65], [35, 75, 120], [60, 120, 200]]
+      "pays": [[15, 30, 50], [25, 50, 80], [35, 75, 120], [60, 120, 200]]
     },
     {
       "id": "hat",
@@ -329,7 +329,7 @@
         "gudrun": "(She's brought her string.) It's straight.",
         "auberon": "That's our song! I mean mine. I mean ours."
       },
-      "pays": [[9, 19, 34], [19, 39, 64], [34, 74, 119], [59, 119, 199]]
+      "pays": [[14, 29, 49], [24, 49, 79], [34, 74, 119], [59, 119, 199]]
     }
   ]
 }

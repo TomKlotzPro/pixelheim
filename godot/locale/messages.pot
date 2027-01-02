@@ -5921,6 +5921,10 @@ msgid "A leaping beast now lands beside you instead of on you"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A lent hand is better paid in the Hamlet and the Village: a superb job brings in fifty gold, then eighty"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A level gained bursts in gold on the hero with LEVEL UP over their head, the experience line flashes, and the news goes on the message plate instead of slipping into the battle log"
 msgstr ""
 
@@ -7126,6 +7130,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Crossing a threshold announces itself in the battle log: 'Beasts Slayer II'"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Cut Stone"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9345,6 +9353,10 @@ msgid "Maren no longer skips a story: if you went far before visiting her, she t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Maren says it herself from your first name on: her letter has waited fifty years, and can wait until you've had supper"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Maren tells her relic story again if you leave it on its first line, and a click on a conversation turns the page"
 msgstr ""
 
@@ -9402,6 +9414,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it everywhere"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Mirelle has walls at last: a stone house by the river, and behind its door a strongroom whose chests fill with what you put in"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10566,6 +10582,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Puddles gather on the paths and mirror the lamps, and the ground dries over the next hour"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Put in or take out the sum you like: slide the coin along its line, and the page says what stays in your purse"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12889,6 +12909,10 @@ msgid "The ground healed around a lamp now frays where it meets the ash instead 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The ground under your feet is drawn by our own hand, to the last tile: cliffs cut in steps, banks of earth and stone, and the snow that lies over them in winter"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold"
 msgstr ""
 
@@ -14314,6 +14338,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What the village buys with the share you leave it is always in sight: a bench before the bank, a house for the doves by the farm"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -21538,6 +21566,50 @@ msgstr ""
 
 #: assets/data/homes_avenue.json
 msgid "The royal box: a chair on two crates. He bows to it first, every night. It has never once left early."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\""
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Every road on the Reach, and one blue pin. It's at home. You can see it doesn't care for it."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Full, all three, and the lids won't shut. It's yours to the last coin, and you aren't allowed in."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "I put in ten, and I've been watching them ever since. There are eleven now. I haven't touched anything."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "It lived under her table by the hall. It's empty now. Nobody has had the heart to tell it."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Letters of credit. Gold goes in on the left. What comes out on the right is paper, and very sure of itself."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "The blue pin is out on the road. She moves it along every hour, and won't say how she knows."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "The first chest has a floor of coins now. You think you know one or two of them."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Thirty years I dug it up. Now I sit up with it. It's quieter than you'd think, gold."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Three chests, open and empty, behind more iron than there is in the smithy. Mirelle says they aren't empty. They're ready."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Two chests half full, and a start on the third. It's all yours. You may look."
 msgstr ""
 
 #: assets/data/homes_baths.json
@@ -38929,10 +39001,6 @@ msgid "Four. Something in the trees has seen it too."
 msgstr ""
 
 #: assets/data/story.json
-msgid "Ground tiles by Shade (merchant-shade.itch.io)"
-msgstr ""
-
-#: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
 msgstr ""
 
@@ -44865,6 +44933,10 @@ msgid "Court"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr ""
 
@@ -45358,6 +45430,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mirelle's bank"
 msgstr ""
 
 #: assets/data/town.json
@@ -47689,10 +47765,6 @@ msgid "A wing on its east side, as solid as the rest: %d%% more rent, every day 
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "All you put in and all it earned, back in your purse."
-msgstr ""
-
-#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -47709,11 +47781,11 @@ msgid "Collect the caravan"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Deposit %dg"
+msgid "Deposit"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Deposit all"
+msgid "Deposit %dg"
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47741,11 +47813,15 @@ msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work.
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "It is still on the road."
+msgid "In the bank"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Mirelle's bank"
+msgid "In your purse"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "It is still on the road."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47754,10 +47830,6 @@ msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Not a coin to deposit."
-msgstr ""
-
-#: scripts/bank_screen.gd
-msgid "Not enough gold."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47793,6 +47865,14 @@ msgid "Send a caravan"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "The bank keeps %dg."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "The bank keeps nothing."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "The caravan is back. Collect what it brought."
 msgstr ""
 
@@ -47809,11 +47889,31 @@ msgid "The caravan rolls out. Give it half a day on the road."
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Withdraw all"
+msgid "What it earned goes first, then what you put in. The rest goes on earning."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Withdraw"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Withdraw %dg"
 msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Withdrawn: %dg. Mirelle stamps the ledger."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps %dg."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps nothing."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "adjust"
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -48246,6 +48346,10 @@ msgstr ""
 
 #: scripts/council_screen.gd
 msgid "NOT YET"
+msgstr ""
+
+#: scripts/council_screen.gd
+msgid "Not enough gold."
 msgstr ""
 
 #: scripts/council_screen.gd
@@ -51414,10 +51518,6 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "The weather, the birds and the fires. Lower it when a long rain wears on you."
-msgstr ""
-
-#: scripts/options_screen.gd
-msgid "adjust"
 msgstr ""
 
 #: scripts/options_screen.gd

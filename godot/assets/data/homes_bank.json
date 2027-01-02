@@ -1,0 +1,77 @@
+{
+  "about": "Mirelle's bank (Town.BANK), in place of her table by the hall once she has had it put up. `improved`: how full the strongroom stands, and her pin out on the road with a caravan (BankScreen.laid).",
+  "homes": [
+    {
+      "id": "town_bank",
+      "mapId": "town",
+      "door": [59, 30],
+      "name": "Mirelle's bank",
+      "shell": "bank",
+      "size": [20, 11],
+      "way": 10,
+      "sheet": "indoors_bank",
+      "floor": "stone",
+      "yard": {
+        "land": "grass",
+        "door": 10,
+        "paving": {"2": "gravel", "4": "setts"},
+        "things": [["bush_1", -0.6, 5.4], ["bush_2", 21.2, 5.0], ["flowerbed_blue", 6.4, 12.6], ["flowerbed_blue", 14.0, 12.6]]
+      },
+      "pieces": [
+        ["window_barred", 2, 0, 2],
+        ["map_caravan_home", 4, 0, 10],
+        ["letter_boxes", 9, 0, 4],
+        ["sun_bank", 2, 3, 6],
+        ["runner_bank", 10, 6, -8, -1],
+        ["strongroom_0", 12, 2],
+        ["counter_bank", 8, 5],
+        ["bench", 2, 2],
+        ["desk_small", 3, 6],
+        ["chair_right", 13, 6],
+        ["table_round_2", 14, 5],
+        ["chair_left", 16, 6],
+        ["plant_1", 17, 8],
+        ["strongbox", 2, 8]
+      ],
+      "improved": {
+        "strongroom:1": [["strongroom_1", 12, 2]],
+        "strongroom:2": [["strongroom_2", 12, 2]],
+        "strongroom:3": [["strongroom_3", 12, 2]],
+        "caravan:1": [["map_caravan_out", 4, 0, 10]]
+      },
+      "folk": [
+        {"who": "settler_mirelle", "hours": [7, 21], "x": 10, "y": 4, "face": "down", "counter": [[10, 5]]},
+        {
+          "id": "home_bank_saver",
+          "sprite": "crowd_carrier",
+          "hours": [7.5, 20],
+          "x": 4,
+          "y": 3,
+          "face": "right",
+          "line": "I put in ten, and I've been watching them ever since. There are eleven now. I haven't touched anything."
+        },
+        {
+          "id": "home_bank_watch",
+          "sprite": "pit_old",
+          "hours": [20, 7.5],
+          "x": 14,
+          "y": 4,
+          "face": "down",
+          "line": "Thirty years I dug it up. Now I sit up with it. It's quieter than you'd think, gold."
+        }
+      ],
+      "reads": {
+        "strongroom_0": "Three chests, open and empty, behind more iron than there is in the smithy. Mirelle says they aren't empty. They're ready.",
+        "strongroom_1": "The first chest has a floor of coins now. You think you know one or two of them.",
+        "strongroom_2": "Two chests half full, and a start on the third. It's all yours. You may look.",
+        "strongroom_3": "Full, all three, and the lids won't shut. It's yours to the last coin, and you aren't allowed in.",
+        "map_caravan_home": "Every road on the Reach, and one blue pin. It's at home. You can see it doesn't care for it.",
+        "map_caravan_out": "The blue pin is out on the road. She moves it along every hour, and won't say how she knows.",
+        "letter_boxes": "Letters of credit. Gold goes in on the left. What comes out on the right is paper, and very sure of itself.",
+        "desk_small": "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\"",
+        "strongbox": "It lived under her table by the hall. It's empty now. Nobody has had the heart to tell it."
+      },
+      "tucked": [["bench", "window_barred"]]
+    }
+  ]
+}

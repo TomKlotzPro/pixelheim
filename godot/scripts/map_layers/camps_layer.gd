@@ -167,9 +167,9 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 			view.data.covered[tent + Vector2i.UP] = true
 			view.data.covered[tent + Vector2i.UP + Vector2i.RIGHT] = true
 		# Mirelle's counting table by the hall once she's settled, her
-		# ledger open on it (PIX-338).
+		# ledger open on it (PIX-338), until her bank has walls.
 		var desk := Town.bank_desk().position
-		if GameState.holdings.is_settled("settler_mirelle") and view.data.is_walkable(desk) and view.data.is_walkable(desk + Vector2i.DOWN) \
+		if GameState.holdings.bank_at_table() and view.data.is_walkable(desk) and view.data.is_walkable(desk + Vector2i.DOWN) \
 				and not view.camps.has(desk) and not view.camps.has(desk + Vector2i.DOWN):
 			view.camps[desk] = {"kind": "desk"}
 			view.data.covered[desk + Vector2i.DOWN] = true

@@ -3,10 +3,11 @@ screenshot*.png
 screenshot*.png.import
 export/
 flows/
-# Paid art (PIX-133): fetched from the private pixelheim-assets repo, never committed
-# (tools/paid_art.sh fails a check on any that is staged or tracked, PIX-558).
-# Without a trailing slash, so an agent's worktree that links to them
-# (paid_art.sh does) keeps the links out too.
+# Paid art (PIX-133). The game draws none of it any more, but older checkouts
+# still hold these folders and the repository is public: keep the lines, or one
+# `git add -A` there publishes them (tools/paid_art.sh fails a check on any that
+# is staged or tracked, PIX-558). Without a trailing slash, so an agent's
+# worktree that links to them (paid_art.sh does) keeps the links out too.
 /assets/puny/medieval
 /assets/puny/shade
 /assets/puny/gegx

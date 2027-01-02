@@ -12,8 +12,7 @@ godot --path godot            # play (or open godot/ in the Godot editor)
 ### Paid sound
 
 Every picture is drawn for this game and is in this repository
-(`tools/hand/`, `assets/world/`, `assets/ui/`), over the corner tiles of
-Shade's free Puny World (`assets/puny/`, CC0). What is bought is the sound:
+(`tools/hand/`, `assets/world/`, `assets/ui/`). What is bought is the sound:
 Leohpaz's sound packs as the game plays them
 (`retro-rpg/leohpaz/pixelheim/`, PIX-411) and his RPG music
 (`retro-rpg/leohpaz/music/`, PIX-416). Their licence forbids redistributing
@@ -490,7 +489,7 @@ fr.po, and no msgstr has a plain or no-break space where U+202F belongs.
 
 - `scenes/main.tscn` — entry scene; all other nodes are built in code
 - `assets/fonts/` — Alegreya (OFL, cut for the screen by `tools/type_cut.py`) for every word read, the words floating over the world too, Pixeloid (OFL) for the keycaps (`FONTS.txt`)
-- `assets/puny/` — the overworld's corner tiles, from Shade's [Puny World](https://merchant-shade.itch.io/16x16-puny-world), CC0 (`LICENSE.txt`). `scripts/puny_terrain.gd` lays them over the maps (wang corners on the dual grid, read from Shade's Tiled `.tsx`), raises ramparts and bridges, `scripts/skyline.gd` lays the town's own first streets, at their own size, in the village's ring on the overworld, `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the overworld alike, and `shaders/region_tint.gdshader` tones ash and mire
+- `assets/world/ground.png`, `ground.json` — the plan the ground is laid by (`tools/hand/ground.py`): which ground meets which at a corner, a code each, that `shaders/region_tint.gdshaderinc` and what it includes draw the ground over. `scripts/puny_terrain.gd` lays it over the maps (on the dual grid), raises ramparts and bridges, `scripts/skyline.gd` lays the town's own first streets, at their own size, in the village's ring on the overworld, `scripts/rampart.gd` raises Pixelheim's own rampart, one wall in stone with its gatehouse where the road runs through (three wide between two towers, scorched until the Hamlet is built), in town and on the overworld alike, and `shaders/region_tint.gdshader` tones ash and mire
 - `assets/ui/icons/` — every thing small (16 px) and large (28 px), every skill and every small mark, drawn by `tools/hand/icons.py`; `assets/world/spells.png` the fights' effects, by `tools/hand/spells.py`
 - `assets/ui/opening/` — the opening's paintings and the strip of paper under them, drawn by `tools/opening/`; `opening.json` says how each lies and plays
 - `assets/map/ink.png` — the map screen's stamps (mountains, trees, landmarks, marks), drawn by `tools/map_ink.py`

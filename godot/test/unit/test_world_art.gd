@@ -13,8 +13,9 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 	var files := DirAccess.get_files_at(FOLDER) if DirAccess.dir_exists_absolute(FOLDER) else PackedStringArray()
 	for file: String in files:
 		var name := file.get_basename()
-		# The fights' strips stand on no foot: ItemIcons.effect reads them (test_skill_fx).
-		if file.get_extension() != "json" or name == "spells" or not ResourceLoader.exists(WorldArt.SHEET % name):
+		# The fights' strips stand on no foot: ItemIcons.effect reads them (test_skill_fx); nor
+		# do the tiles of the ground's plan, which PunySheet does.
+		if file.get_extension() != "json" or name in ["spells", "ground"] or not ResourceLoader.exists(WorldArt.SHEET % name):
 			continue
 		families += 1
 		var sheet := _image(WorldArt.SHEET % name)
@@ -46,7 +47,7 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 ## the winter's a good part of it is another picture; a sheet of a year's width
 ## that has none in it would be read as if it had (season.gdshaderinc).
 func test_what_stands_outdoors_has_its_year() -> void:
-	for name: String in ["nature", "houses_town", "houses_grown", "houses_homes", "houses_quarter", "houses_hero", "houses_hubs", "houses_castle", "houses_sites", "houses_pets", "things", "places", "royal", "steads", "tents",
+	for name: String in ["nature", "houses_town", "houses_grown", "houses_homes", "houses_quarter", "houses_hero", "houses_hubs", "houses_castle", "houses_sites", "houses_pets", "houses_bank", "things", "places", "royal", "steads", "tents",
 			"headframe", "hill", "neighbours", "quarter_yard", "pets_yard", "signs", "story"]:
 		var sheet := _image(WorldArt.SHEET % name)
 		assert_has(YEARS, sheet.get_width(), name)

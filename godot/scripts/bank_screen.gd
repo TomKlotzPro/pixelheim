@@ -3,11 +3,19 @@ extends LedgerScreen
 ## areas: town
 ## Mirelle's bank (Bank.tsx), open once she has settled in town: a savings
 ## pot that grows by the day-wheel, one caravan at a time, and expansions on
-## owned businesses. Everything resolves from world steps, like the web.
+## owned businesses. Everything resolves from world steps, like the web. What
+## goes in or comes out is a sum chosen on its own row (SumSlider).
 
-const DEPOSITS := [100, 500, 2000]
 ## What the savings hold when the coins on her table stand a pile higher.
 const PILES := [1, 1000, 5000]
+const IN := "Deposit"
+const OUT := "Withdraw"
+
+## The sum last chosen on each of the two rows, for as long as the page is
+## open; none until then, so the one opens on half the purse and the other on
+## all there is.
+var _sums := {}
+var _sliders: Dictionary[String, SumSlider] = {}
 
 
 func _title() -> String:
@@ -19,8 +27,22 @@ func _intro() -> String:
 
 
 func _view() -> String:
+	return "bank_%d" % pile()
+
+
+## How high the savings stand, 0 to 3: on the page, and in her strongroom.
+static func pile() -> int:
 	var held := int((GameState.holdings.investments().get("savings", {}) as Dictionary).get("principal", 0))
-	return "bank_%d" % PILES.filter(func(pile: int) -> bool: return held >= pile).size()
+	return PILES.filter(func(least: int) -> bool: return held >= least).size()
+
+
+## What stands in her bank as the hero has it (homes_bank.json's `improved`): how full
+## the strongroom is, and her pin, out for as long as a caravan is.
+static func laid(map_id: String) -> Dictionary:
+	if map_id != Town.BANK:
+		return {}
+	var venture: Dictionary = GameState.holdings.investments().get("venture", {})
+	return {"strongroom": pile(), "caravan": int(not venture.is_empty() and not Town.venture_ready(venture["at"], GameState.holdings.steps_now()))}
 
 
 func _info() -> String:
@@ -63,29 +85,27 @@ func _info() -> String:
 func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var inv := GameState.holdings.investments()
-	var grows := Text.t("Her savings pay by the day, whether you call or not. Take them back whenever you like.")
-	for amount: int in DEPOSITS:
-		out.append({
-			"label": Text.sum(Text.t("Deposit %dg"), amount), "cost": {}, "gold": amount, "enabled": GameState.pack.gold >= amount,
-			"icon": ItemIcons.texture("gold_pile"), "words": grows, "verb": Text.t("deposit"),
-			"why": "Not enough gold.",
-			"action": func() -> String: return Text.sum(Text.t("Deposited %dg."), amount) if GameState.holdings.bank_deposit(amount) else "",
-		})
 	var purse := GameState.pack.gold
+	var pot := GameState.holdings.banked()
+	var some := mini(_sums.get(IN, SumSlider.half(purse)), purse)
+	var back := mini(_sums.get(OUT, pot), pot)
 	out.append({
-		"label": "Deposit all", "cost": {"gold": purse}, "enabled": purse > 0, "why": "Not a coin to deposit.",
-		"icon": ItemIcons.texture("gold_pile"), "words": grows, "verb": Text.t("deposit"),
+		"label": IN, "name": Text.sum(Text.t("Deposit %dg"), some), "most": purse, "sum": some, "enabled": purse > 0, "why": "Not a coin to deposit.",
+		"icon": ItemIcons.texture("gold_pile"), "words": Text.t("Her savings pay by the day, whether you call or not. Take them back whenever you like."),
+		"verb": Text.t("deposit"), "keeps": _keeps(Text.t("Your purse keeps %dg."), Text.t("Your purse keeps nothing."), purse - some),
+		"after": [Text.t("In the bank"), pot + some],
 		"action": func() -> String:
-			var all := GameState.pack.gold
-			return Text.sum(Text.t("Deposited %dg."), all) if GameState.holdings.bank_deposit(all) else "",
+			_sums[IN] = some
+			return Text.sum(Text.t("Deposited %dg."), some) if GameState.holdings.bank_deposit(some) else "",
 	})
-	var savings: Dictionary = inv.get("savings", {})
 	out.append({
-		"label": "Withdraw all", "enabled": not savings.is_empty(), "why": "Nothing to withdraw.",
-		"verb": Text.t("withdraw"),
-		"icon": ItemIcons.texture("home_strongbox"), "words": Text.t("All you put in and all it earned, back in your purse."),
-		"note": "" if savings.is_empty() else Text.coins(Town.savings_value(savings, GameState.holdings.steps_now(), GameState.holdings.perk_grown("settler_mirelle"))),
-		"action": func() -> String: return Text.sum(Text.t("Withdrawn: %dg. Mirelle stamps the ledger."), GameState.holdings.bank_withdraw()),
+		"label": OUT, "name": Text.sum(Text.t("Withdraw %dg"), back), "most": pot, "sum": back, "enabled": pot > 0, "why": "Nothing to withdraw.",
+		"icon": ItemIcons.texture("home_strongbox"), "words": Text.t("What it earned goes first, then what you put in. The rest goes on earning."),
+		"verb": Text.t("withdraw"), "keeps": _keeps(Text.t("The bank keeps %dg."), Text.t("The bank keeps nothing."), pot - back),
+		"after": [Text.t("In your purse"), purse + back],
+		"action": func() -> String:
+			_sums[OUT] = back
+			return Text.sum(Text.t("Withdrawn: %dg. Mirelle stamps the ledger."), GameState.holdings.bank_withdraw(back)),
 	})
 	var venture: Dictionary = inv.get("venture", {})
 	if venture.is_empty():
@@ -120,3 +140,86 @@ func _rows() -> Array[Dictionary]:
 			"action": func() -> String: return "Paid for. Shut the book and watch it go up." if GameState.holdings.expand_property(map_id) else "",
 		})
 	return out
+
+
+static func _keeps(some: String, none: String, left: int) -> String:
+	return Text.sum(some, left) if left > 0 else none
+
+
+func _card(row: Dictionary) -> Dictionary:
+	var says := super(row)
+	if row.has("sum") and row["enabled"]:
+		says["numbers"] = [{"label": row["after"][0], "now": Text.thousands(row["after"][1])}]
+	return says
+
+
+func _footer() -> String:
+	if not _slides():
+		return super()
+	return "{key:move_up}/{key:move_down}  choose      {key:move_left}/{key:move_right}  adjust      " + "{key:interact}  " + _verb() + "      " + "Esc  close"
+
+
+# ---- the sums --------------------------------------------------------------------------
+
+## The two lines and their coins, over the list and not in its rows, which are
+## made again at each step of a drag.
+func _lay() -> void:
+	super()
+	for label: String in [IN, OUT]:
+		var slider := SumSlider.new()
+		slider.name = "sum_" + label.to_lower()
+		slider.moved.connect(_moved.bind(label))
+		book.add_child(slider)
+		_sliders[label] = slider
+
+
+## Whether left and right move a sum: on a row with one, and money to move.
+func _slides() -> bool:
+	return not resting and rows[selected].has("sum") and rows[selected]["enabled"]
+
+
+func _command(event: InputEvent) -> Callable:
+	for way: int in [-1, 1]:
+		if event.is_action_pressed("move_left" if way < 0 else "move_right", true):
+			if resting:
+				return _select.bind(selected)
+			if _slides():
+				return _step.bind(way)
+	return super(event)
+
+
+func _step(way: int) -> void:
+	var row := rows[selected]
+	_moved(SumSlider.stepped(row["sum"], way, row["most"]), row["label"])
+
+
+## The coin of the row `label` was moved to `sum`, which chooses that row.
+func _moved(sum: int, label: String) -> void:
+	var index := rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == label)
+	var was: int = rows[index]["sum"]
+	_sums[label] = sum
+	if resting or index != selected:
+		_select(index)
+	elif sum != was:
+		status.text = ""
+		Sound.play("ui_tick")
+		_refresh()
+
+
+func show_rows(things: Array[Dictionary], on_row: int) -> void:
+	super(things, on_row)
+	var m: Dictionary = marks["list"]
+	for label in _sliders:
+		var index := things.find_custom(func(row: Dictionary) -> bool: return row["label"] == label)
+		var slider := _sliders[label]
+		slider.visible = index >= first and index < first + int(m["rows"]) and things[index]["enabled"]
+		slider.position = Vector2(m["at"][0] + marks["sum"]["line"][0], m["at"][1] + (index - first) * m["step"] + marks["sum"]["line"][1]) * Book.PX
+		if slider.visible:
+			slider.show_sum(things[index]["sum"], things[index]["most"])
+
+
+func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
+	super(row, one, chosen)
+	if one.has("sum") and one["enabled"]:
+		word(row, marks["sum"]["says"], Text.thousands(one["sum"]), UiStyle.LAMP if chosen else UiStyle.INK, true)
+		word(row, marks["sum"]["keeps"], one["keeps"], UiStyle.FADED)

@@ -31,12 +31,15 @@ static func still(folk: Array) -> Dictionary:
 
 
 ## Who lives on this map now: tier-gated townsfolk and recruits; in somebody's
-## home (Homes), who of them has gone in, and its own.
+## home (Homes), who of them has gone in, whoever keeps it, and its own.
 func folk_of(data: MapData) -> Array:
 	var folk: Array
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		folk = Homes.folk(data.id, _living(street).filter(gone_in.bind(street)), DayNight.minute_of(GameState.world.steps))
+		var about := _living(street)
+		# Whoever keeps it, unless they are out in the street today (Mirelle, an afternoon by the fountain).
+		var keeps := _living(data.id).filter(func(npc: Dictionary) -> bool: return about.all(func(other: Dictionary) -> bool: return other["id"] != npc["id"]))
+		folk = Homes.folk(data.id, about.filter(gone_in.bind(street)) + keeps, DayNight.minute_of(GameState.world.steps), _waited_on())
 	else:
 		folk = _living(data.id)
 	for feature in Features.all():
@@ -89,7 +92,11 @@ static func gone_in(npc: Dictionary, map_id: String) -> bool:
 	if npc.has("hours"):
 		return not Crowd.about(npc, DayNight.minute_of(GameState.world.steps))
 	return bedtime(map_id) and _has_home(npc, map_id) and not Evenings.out(npc, GameState.progression, GameState.settlement, GameState.world.steps) \
-		and npc["id"] not in Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
+		and npc["id"] not in _waited_on()
+
+
+static func _waited_on() -> Array[String]:
+	return Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post)
 
 
 static func _has_home(npc: Dictionary, map_id: String) -> bool:
@@ -366,7 +373,7 @@ func keep_hours(arriving := false) -> void:
 	# who stand put there (PIX-627: one stood between Morvax and the barker).
 	var gathering: bool = map.id == "town" and not night and GameState.progression.prologue == Prologue.DONE \
 		and (DayNight.is_dusk(GameState.world.steps) or fete)
-	var waited := Evenings.waited_on(GameState.progression, GameState.settlement, GameState.pack.items, GameState.world.discovered, GameState.post) if night else ([] as Array[String])
+	var waited := _waited_on() if night else ([] as Array[String])
 	var folk: Array[Npc] = []
 	var standing := {}
 	var taken := {}

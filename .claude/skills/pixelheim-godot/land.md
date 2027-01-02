@@ -5,6 +5,8 @@ Read this to touch the ground, a road, the woods, the water, the snow, a light, 
 ## The ground, a road, a paving
 
 - A map's tile says which ground a cell is (`WorldTiles.GROUND_TILES`, `PunyTerrain.GROUND`: a new tile goes in both). The shader paints it from `ground.py`'s sheets and masks a cell a texel (`KeptGround`): to change grass or paving, change `ground.py`.
+- The plan those shaders read is ours too: `PLAN` and `PAIRS` in `ground.py` make `assets/world/ground.png` and `ground.json`, read by `PunySheet`; `water.py` writes its codes as `PLAN_*` in `paintbox.gdshaderinc`.
+- Cliffs and river banks: `crags.py` paints a corner of `land_sheet.png`, `cliffs.gdshaderinc` lays it by the rock mask of `KeptGround`. After a merge that touched that sheet, run `ground.py` again.
 - **A paved street** is an area in `assets/data/streets.json`: `rect`, `ground`, `from` (the look by the town's age). Its looks are `Streets.LOOKS`, in the order of `LOOKS` in `ground.py`: `test_meadow` and `test_streets` hold both.
 - Keep a row of grass between a street and the water: paving fills its whole cell and would lie on it (`test_streets`).
 - Along open land (`Streets.FRAYED_BY`) a paving is lost stone by stone, the last joints grown over, great flags from the second row too (`stone_gone`); by a house's foot its stones are cut to fit.

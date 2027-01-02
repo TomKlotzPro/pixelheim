@@ -116,7 +116,7 @@ func test_every_tile_the_reach_draws_is_made_ahead() -> void:
 			if PunyTerrain.object_at(look, cell) >= 0:
 				used[PunyTerrain.object_at(look, cell)] = true
 		for tile: int in used:
-			assert_true(terrain.has(tile), "%s draws Puny World tile %d, made ahead" % [map_id, tile])
+			assert_true(terrain.has(tile), "%s draws tile %d, made ahead" % [map_id, tile])
 
 
 ## PIX-659's review, PIX-660: a map stands the woods over the map across a

@@ -1,7 +1,7 @@
 extends GutTest
 ## Bridges cross the water (PIX-235, PIX-236). The web drew a bridge as one
 ## sprite whatever lay round it, so its maps laid spans along a river, out to
-## an island and over a road; Shade's planks run the way PunyTerrain reads
+## an island and over a road; the planks run the way PunyTerrain reads
 ## the span, over the river drawn beneath them. On every map, the village at
 ## every age: a bridge's planks run from walkable land to walkable land, with
 ## water off both its sides and none of its planks on dry ground, and the

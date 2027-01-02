@@ -130,10 +130,11 @@ static func leave(world: World) -> void:
 	PurseThings.lay(world.view)
 
 
-## The step before the door of `place`.
+## The step before the door of `place`: for the bank, hers till Mirelle has one, and
+## hers again once the round is over.
 func _step(place: String) -> Vector2i:
 	for cell: Vector2i in world.map.portals:
-		if world.map.portals[cell].get("mapId", "") == place:
+		if world.map.portals[cell].get("mapId", "") == (Town.BANK if place == Takings.BANK and not over else place):
 			return cell + Vector2i.DOWN
 	return COUNTING_HOUSE
 
