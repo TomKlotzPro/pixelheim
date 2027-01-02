@@ -175,7 +175,7 @@ const PIECES := [
 	{"art": "planter_3", "cell": Vector2i(38, 6), "age": 1, "needs": "tale:last_bucket"},
 	# The shed by the practice ground that the mayor calls a barracks, from the
 	# day there is a captain to sleep in it.
-	{"art": "guard_town", "cell": Vector2i(62, 31), "hedge": true, "age": 3, "needs": Guard.HOUSE},
+	{"art": "guard_town", "cell": Vector2i(62, 31), "shift": Vector2i(7, 0), "hedge": true, "age": 3, "needs": Guard.HOUSE},
 ]
 ## What a festival sets out on the square (no market comes that day,
 ## MarketDay.open): the table everybody brought something to,
@@ -344,7 +344,7 @@ const WORKS := [
 	{"art": "straw_dummy", "cell": DUMMY, "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(54, 35), "work": Royal.YARD},
 	{"art": "archery_butt", "cell": Vector2i(61, 35), "work": Royal.YARD},
-	{"art": "standard_crown", "cell": Vector2i(61, 32), "work": Royal.YARD},
+	{"art": "standard_crown", "cell": Vector2i(58, 32), "work": Royal.YARD},
 ]
 ## Hortense's yard, on the shop's right: its gate is open by the wall, and
 ## the old grove's chest is still where it was.

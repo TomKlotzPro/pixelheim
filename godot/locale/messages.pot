@@ -21185,7 +21185,7 @@ msgid "Your song has forty verses. We live next door."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "A business you own fills its till every day. Open the shop and it's in your purse."
+msgid "A business of yours fills its till every day. Open the shop: it's yours."
 msgstr ""
 
 #: assets/data/hints.json

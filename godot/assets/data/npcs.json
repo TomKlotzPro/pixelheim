@@ -1763,8 +1763,8 @@
           "name": "Captain Fenwick",
           "wander": false,
           "village": {
-            "x": 39,
-            "y": 10,
+            "x": 65,
+            "y": 32,
             "lines": [
               "A red cloak again. I went through the pockets first. No orders. No holes, either.",
               "I asked where the barracks were. The mayor showed me a shed. I've slept in cells. It's a very good shed."
@@ -2158,7 +2158,7 @@
     {
       "id": "guard_john",
       "mapId": "town",
-      "x": 42,
+      "x": 38,
       "y": 8,
       "sprite": "guard_john",
       "name": "Little John",
@@ -2510,7 +2510,7 @@
       "name": "Wren the Stablemaster",
       "sprite": "wren",
       "found": {"mapId": "overworld", "x": 54, "y": 37, "wander": true},
-      "home": {"x": 42, "y": 5, "wander": true},
+      "home": {"x": 42, "y": 6, "wander": false},
       "ask": {"kind": "deliver", "itemId": "wolf_pelt", "count": 2},
       "meetLines": [
         "Lost my stable to the fire. Been walking travellers' horses by the gate ever since.",

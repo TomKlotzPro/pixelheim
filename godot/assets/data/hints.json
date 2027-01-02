@@ -39,7 +39,7 @@
     "text": "Going back? The map (press {key:map}) takes you most of the way for free.",
     "touch": "Going back? The map (Menu) takes you most of the way for free."
   },
-  "deed": {"text": "A business you own fills its till every day. Open the shop and it's in your purse."},
+  "deed": {"text": "A business of yours fills its till every day. Open the shop: it's yours."},
   "slate": {"text": "The slate says what's missed here, and paid well for. Your map remembers."},
   "bank": {"text": "Banked gold earns a little daily and is safe when you fall."},
   "lantern": {"text": "Dark out? Odo sells lanterns: carry one and it lights your way."},

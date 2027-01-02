@@ -300,10 +300,10 @@
     {
       "id": "town_guardhouse",
       "mapId": "town",
-      "door": [36, 9],
+      "door": [63, 31],
       "enter": ["guard_town"],
       "across": 2,
-      "out": [36, 10],
+      "out": [63, 32],
       "name": "The guardhouse",
       "shell": "watch_west",
       "yard": {

@@ -19,8 +19,9 @@ func test_no_two_people_who_meet_look_alike() -> void:
 		var art := Figures.villager(person["sprite"])
 		for map_id: String in person["maps"]:
 			var key := "%s|%s@%s" % [map_id, Figures.look_of(art), art.get("scale", 1.0)]
-			assert_false(seen.has(key), "%s and %s look alike on %s" % [person["id"], seen.get(key, ""), map_id])
-			seen[key] = person["id"]
+			# Hortense at her cart till her shop is built, and in her meadow after, is one person.
+			assert_eq(seen.get(key, person["name"]), person["name"], "%s and somebody else look alike on %s" % [person["id"], map_id])
+			seen[key] = person["name"]
 
 
 func test_everyone_who_talks_stands_at_1x() -> void:
