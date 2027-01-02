@@ -325,6 +325,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		threads[-1].set_meta("x", threads[-1].position.x)
 	# (One that leans takes them along: Sills.tilt.)
 	root.set_meta("smoke", threads)
+	# The old forge at Blackiron's, its fire kept in as well.
+	if piece == "forge_stack":
+		SettlementsLayer.add_smoke_thread(view, point(piece, at, facts["smoke"]), "kiln")
 	for lamp: Array in facts.get("lamps", []):
 		LightsLayer.add_halo(view, point(piece, at, lamp), LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 	if FIRES.has(piece):

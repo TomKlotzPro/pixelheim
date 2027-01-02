@@ -1,15 +1,15 @@
 {
-  "bar": {"at": [742, 0, 32, 11], "frames": 1, "foot": [29, 10], "hand": [26, 2]},
-  "blaze": {"at": [470, 0, 22, 30], "frames": 6, "foot": [10, 29]},
-  "casting": {"at": [219, 0, 124, 37], "frames": 1, "foot": [116, 36], "way": [116, 1]},
+  "bar": {"at": [743, 0, 32, 11], "frames": 1, "foot": [29, 10], "hand": [26, 2]},
+  "blaze": {"at": [471, 0, 22, 30], "frames": 6, "foot": [10, 29]},
+  "casting": {"at": [185, 0, 125, 41], "frames": 1, "foot": [117, 40], "way": [117, 2]},
   "furnace": {"at": [0, 0, 96, 112], "frames": 1, "cells": [5, 2], "foot": [31, 111], "flame": [32, 97], "throat": [32, 5], "lamp": [87, 97]},
-  "ladle_empty": {"at": [602, 0, 25, 24], "frames": 1, "foot": [12, 23], "flame": [12, 4]},
-  "ladle_full": {"at": [627, 0, 25, 24], "frames": 1, "foot": [12, 23], "flame": [12, 4]},
-  "pigs": {"at": [652, 0, 47, 24], "frames": 1, "cells": [3, 1], "foot": [23, 23]},
-  "pit_boots": {"at": [699, 0, 43, 16], "frames": 1, "foot": [22, 15]},
-  "pit_lamp": {"at": [395, 0, 20, 35], "frames": 1, "foot": [12, 34], "flame": [6, 12]},
-  "pit_ring": {"at": [415, 0, 55, 33], "frames": 1, "foot": [27, 32], "flat": true},
-  "pit_washing": {"at": [343, 0, 52, 37], "frames": 1, "foot": [25, 36], "sway": [[5, 8, 41, 22]]},
+  "ladle_empty": {"at": [603, 0, 25, 24], "frames": 1, "foot": [12, 23], "flame": [12, 4]},
+  "ladle_full": {"at": [628, 0, 25, 24], "frames": 1, "foot": [12, 23], "flame": [12, 4]},
+  "pigs": {"at": [653, 0, 47, 24], "frames": 1, "cells": [3, 1], "foot": [23, 23]},
+  "pit_boots": {"at": [700, 0, 43, 16], "frames": 1, "foot": [22, 15]},
+  "pit_lamp": {"at": [396, 0, 20, 35], "frames": 1, "foot": [12, 34], "flame": [6, 12]},
+  "pit_ring": {"at": [416, 0, 55, 33], "frames": 1, "foot": [27, 32], "flat": true},
+  "pit_washing": {"at": [344, 0, 52, 37], "frames": 1, "foot": [25, 36], "sway": [[5, 8, 41, 22]]},
   "slag_heap": {"at": [96, 0, 89, 46], "frames": 1, "cells": [5, 2], "foot": [44, 45]},
-  "slag_poured": {"at": [185, 0, 34, 41], "frames": 1, "foot": [17, 40]}
+  "slag_poured": {"at": [310, 0, 34, 41], "frames": 1, "foot": [17, 40]}
 }

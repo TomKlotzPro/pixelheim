@@ -12,8 +12,9 @@ const FAMILY := "ironworks"
 ## The furnace's foot, and the top the view goes up to (CameraRig.sight).
 const FOOT := Vector2(759, 272)
 const TOP := Vector2(760, 150)
-## The rows of cells the furnace stands on, and the floor lies on.
-const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2), Rect2i(41, 15, 3, 1), Rect2i(49, 23, 5, 2)]
+## The cells it all stands on: the furnace, its floor, its founder and his pot,
+## the pigs, the heap.
+const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2), Rect2i(48, 17, 3, 1), Rect2i(41, 15, 3, 1), Rect2i(49, 23, 5, 2)]
 ## Where no dead tree is drawn: round them, and before them to the road.
 const CLEAR := [Rect2i(39, 13, 14, 6), Rect2i(49, 19, 5, 7)]
 ## The rails to the heap, from the founder's side of the furnace.
@@ -45,6 +46,8 @@ func plan(view: MapView, slices: Slicer) -> void:
 	slices.add("plan_ironworks", func() -> void:
 		for cell in _cells(CLEAR):
 			view.bare[cell] = true
+			if view.solid_scatter.erase(cell):
+				view.data.covered.erase(cell)
 		for cell in taken():
 			view.data.covered[cell] = true)
 

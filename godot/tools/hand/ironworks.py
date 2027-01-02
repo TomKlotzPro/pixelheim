@@ -181,11 +181,13 @@ def casting():
     c, yy, xx = canvas(w, h)
     far, edge = iron_ways()
     n, m = noise(h, w, 7, 12, 5), noise(h, w, 16, 13, 4)
-    bed = (yy >= 4 + n * 3) & (yy <= h - 4 - m * 3) & (xx >= 2 + m * 4) & (xx <= RUN - 6 + n * 4) | (np.abs(xx - RUN) <= 5 + n * 2) & (yy <= SOW + 9) & (yy >= 1)
-    c.fill(bed, 'char', np.select([n < .34, n > .72], [0, 2], 1))
-    c.fill(bed & ((yy + np.round(m * 3)) % 4 == 0) & (n > .4), 'char', 2)
+    # (Its corners are trodden round: a yard, not a carpet.)
+    off = np.hypot(np.clip(np.abs(xx - w * .46) - w * .46 + 13, 0, None), np.clip(np.abs(yy - h / 2) - h / 2 + 13, 0, None)) + n * 5 + m * 4
+    bed = (off < 14.5) | (np.abs(xx - RUN) <= 5 + n * 2) & (yy <= SOW + 9) & (yy >= 1)
+    c.fill(bed, 'umber', np.select([n < .34, n > .72], [1, 3], 2))
+    c.fill(bed & ((yy + np.round(m * 3)) % 4 == 0) & (n > .4), 'umber', 3)
     way = far >= 0
-    c.fill(grow(way) & ~way & bed, 'char', 0); c.fill(move(way, 1, 1) & ~way & bed, 'char', 3)
+    c.fill(grow(way) & ~way, 'umber', 0); c.fill(move(way, 1, 1) & ~way & bed, 'umber', 4)
     lit = way & ~move(way, 1, 1)
     c.fill(way, 'blackiron', 2); c.fill(lit, 'blackiron', 4); c.fill(way & ~move(way, -1, -1), 'blackiron', 1)
     c.fill(lit & (n > .66), 'rust', 3)                             # cold, and rusting as soon as it is

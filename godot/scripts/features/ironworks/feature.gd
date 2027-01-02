@@ -9,20 +9,23 @@ func layers() -> Dictionary[String, MapLayer]:
 	return {"ironworks": Ironworks.new()}
 
 
+## On the hero's map, or on the one drawn beside it: it is seen from the Reach.
 func every_second(world: World) -> void:
-	var iron := Ironworks.of(world.view) as CastingFloor
+	var beside: Dictionary = world.neighbours.drawn.get(Ironworks.MAP, {})
+	var view: MapView = beside["view"] if not beside.is_empty() else world.view
+	var iron := Ironworks.of(view) as CastingFloor
 	if iron == null:
 		return
-	var pot := Ironworks.of(world.view, Ironworks.POT) as SlagPot
+	var pot := Ironworks.of(view, Ironworks.POT) as SlagPot
 	var now := world.lights.time
-	var hero := world.player.position
+	var hero := (pot.get_parent() as Node2D).to_local(world.player.global_position)
 	if HarnessFlags.given().has("--tapped") and iron.tapped == -INF:
 		iron.tap(now, float(HarnessFlags.given().value("--tapped")))
 	iron.keep(now, hero, Seasons.now(GameState).w > 0.5)
 	pot.world = world
 	pot.keep(GameState.world.steps, now)
 	# The top of whichever is nearer, this or the great wheel's (its own feature's).
-	if hero.distance_to(Ironworks.TOP) < hero.distance_to(world.camera_rig.sight):
+	if beside.is_empty() and hero.distance_to(Ironworks.TOP) < hero.distance_to(world.camera_rig.sight):
 		world.camera_rig.sight = Ironworks.TOP
 
 

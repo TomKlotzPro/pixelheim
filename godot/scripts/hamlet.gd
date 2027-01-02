@@ -137,13 +137,13 @@ const DRESSING := {
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
 		# A lamp every few yards from the gate to the furnace, the doors and the
 		# mine: the shift walks it in the dark.
-		{"lamp": true, "cell": Vector2i(46, 28)},
-		{"lamp": true, "cell": Vector2i(46, 23)},
-		{"lamp": true, "cell": Vector2i(37, 18)},
-		{"lamp": true, "cell": Vector2i(29, 18)},
-		{"lamp": true, "cell": Vector2i(14, 18)},
-		{"lamp": true, "cell": Vector2i(25, 13)},
-		{"lamp": true, "cell": Vector2i(28, 10)},
+		{"lamp": true, "cell": Vector2i(46, 28), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(46, 23), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(37, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(29, 18), "look": "beam_left"},
+		{"lamp": true, "cell": Vector2i(14, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(25, 13), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(28, 10), "look": "beam_left"},
 		{"lamp": true, "cell": Vector2i(21, 25), "look": "beam_left"},
 		# What is the miners' own: their washing, their boots, and the one tree
 		# that took, watered by rota, which has a lamp to itself.

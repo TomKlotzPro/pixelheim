@@ -85,6 +85,7 @@ func _init(view: MapView) -> void:
 	MapLayer.cast(view, HEAP, 76, 40)
 	_light = Lights.make(HEAP + Vector2(-26, 0), REACH, Lights.EMBER, 0.0, true)
 	view.props.add_child(_light)
+	keep(GameState.world.steps, 0.0)
 
 
 ## How hot the heap is by the clock, 0 to 1: all red as night falls, dead by dawn.

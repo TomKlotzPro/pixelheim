@@ -15,7 +15,7 @@ const LOOKS := {
 }
 ## Those that hang from another arm than the crook, by map and row: the two
 ## either side of a way are alike.
-const ARMS := {"town": {4: "swan", 19: "beam"}, "greyhold": {13: "swan", 26: "beam", 28: "beam"}, "blackiron": {10: "beam", 13: "beam", 18: "beam", 23: "beam", 28: "beam"}}
+const ARMS := {"town": {4: "swan", 19: "beam"}, "greyhold": {13: "swan", 26: "beam", 28: "beam"}}
 const LIT_FPS := 5.0
 
 

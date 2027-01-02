@@ -23,6 +23,7 @@ const SMOKE := {
 	"camp": {"swell": 0.4, "soot": 0.0, "climb": 36},
 	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
 	"steam": {"swell": 0.6, "soot": -0.6, "climb": 24},
+	"kiln": {"swell": 1.2, "soot": 0.7, "climb": 64, "under": 0.7},
 	"furnace": {"swell": 2.2, "soot": 0.7, "climb": 104, "under": 1.0},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
