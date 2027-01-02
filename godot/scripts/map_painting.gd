@@ -147,11 +147,6 @@ func _lay_out() -> void:
 	rose = _bare_corner()
 
 
-## Whether only the page's title says where the hero is headed (MapPlaces).
-func titled() -> bool:
-	return places.titled(_named)
-
-
 ## Whether the page is blank but for a patch or two: next to nothing of it
 ## seen, and no place on it named.
 func bare() -> bool:

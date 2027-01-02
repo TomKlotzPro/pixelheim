@@ -28,7 +28,11 @@ static func name_for(held: Array, roll: Callable) -> String:
 
 ## How far above its kind it stands: a level or two, by its name, so the
 ## same one is the same after a reload and never climbs with a second fall.
-static func lift(name: String) -> int:
+## Not at all for one whose `level` is over the hero's already: every fall
+## made the next try harder for whoever found it too hard.
+static func lift(name: String, level := 0, hero_level := 0) -> int:
+	if level > hero_level:
+		return 0
 	var lifts: Array = rules()["lift"]
 	return int(lifts[Npcs.id_hash(name) % lifts.size()])
 

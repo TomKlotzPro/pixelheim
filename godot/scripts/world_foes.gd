@@ -593,10 +593,13 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 		# The dice are thrown for it all the same, so the rest of the pack is
 		# who it would have been.
 		# Nor is one posted ever an elite: it stands in the way to be passed.
-		var elite: bool = GameState.roll.call() < elite_chance and not spawn.has("post")
+		# And one to a pack at most: two elite diggers of 585 health at the foot
+		# of a stair felled a hero of their own level in 26 s.
+		var elite: bool = GameState.roll.call() < elite_chance and not spawn.has("post") \
+				and not pack.any(func(mate: Enemy) -> bool: return mate.fighter.get("elite", false))
 		var who := {}
 		if not held.is_empty():
-			lifted += Grudge.lift(held["name"])
+			lifted += Grudge.lift(held["name"], int(Bestiary.monster(kind)["level"]) + lifted, GameState.hero.level)
 			elite = false
 			who = {"name": held["name"], "grudge": held["spawn"]}
 		# A legend is an elite at the hero's level, beaten ground or not.

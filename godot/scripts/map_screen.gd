@@ -60,9 +60,7 @@ var blank: Label
 ## The waypoints, and the legend at their foot.
 var side_column: VBoxContainer
 var title: Label
-## The goal's diamond after the title, where only the title names its place.
-var goal := MapLegend.Swatch.new()
-## Then what the page's own place lacks, as by the other names (MapNames).
+## What the page's own place lacks, as by the other names (MapNames).
 var slates := HBoxContainer.new()
 ## « Map 2 / 6 », between the pen's arrows that turn the page.
 var pager: Control
@@ -82,7 +80,6 @@ func _open() -> void:
 	here = Atlas.outside(world.map).get("mapId", world.map.id)
 	open_book(_named(here), art.marks["title"])
 	title = book.get_node("title")
-	title.add_child(goal)
 	title.add_child(slates)
 	_add_land()
 	_add_side()
@@ -282,8 +279,6 @@ func _show() -> void:
 	blank.visible = painting.bare()
 	# The country's own name is on the page where it has its cartouche.
 	title.text = _named(page) if not painting.country.cartouche.has_area() else Depths.page_title(page)
-	goal.visible = painting.titled()
-	goal.position = Vector2(Layout.words_width(title) + 10.0, roundf((title.get_minimum_size().y - MapLegend.Swatch.SIDE) / 2.0))
 	for slate in slates.get_children():
 		slate.free()
 	for item_id in Wants.on_map(page, GameState):
@@ -293,7 +288,7 @@ func _show() -> void:
 		slate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		slate.custom_minimum_size = slate.texture.get_size() * MapNames.SLATE_PX
 		slates.add_child(slate)
-	slates.position = Vector2(goal.position.x + (MapLegend.Swatch.SIDE + 10.0 if goal.visible else 0.0), 2.0)
+	slates.position = Vector2(Layout.words_width(title) + 10.0, 2.0)
 	pager.visible = pages.size() > 1
 	# "Map" before it: alone beside a dungeon's name it read as its floor.
 	counter.text = Text.t("Map %d / %d") % [pages.find(page) + 1, pages.size()]

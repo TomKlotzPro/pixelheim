@@ -162,6 +162,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	# The board, the project and its price (PIX-614).
 	assert_eq(Bearing.line(lead), "Rebuild Sela's inn at the projects board: 150g and Marsh Reed (1/3) - The Sunken Marsh")
 	assert_eq(lead["map_id"], "overworld", "the marsh west of the gate")
+	assert_false(lead.has("over"), "over the reeds as over any tuft")
 	var purse: int = GameState.pack.gold
 	GameState.pack.gold = 40
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
@@ -170,6 +171,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
 	GameState.pack.gold = purse
 	assert_eq([lead["map_id"], lead["cell"], lead["gather"]], ["town", Town.project_board(), ""], "with the reeds, to the board")
+	assert_gt(float(lead.get("over", 0.0)), float(MapView.TILE), "the arrow stands over it in sight: the square has two")
 	assert_eq(lead["step"], inn["text"])
 	assert_true(Economy.grows_at("wolf_pelt").is_empty(), "no patch grows a pelt")
 
@@ -297,6 +299,29 @@ func test_the_first_reed_grows_clear_of_what_a_new_hero_cannot_face() -> void:
 			var led: Vector2i = Gathering.nearest_ready(Gathering.patches_on(decks, day, map.id), "marsh_reed", WorldState.new(), map.spawn)["cell"]
 			assert_gt(maxi(absi(led.x - home.x), absi(led.y - home.y)), sight, "day %d's first reed, %s, by %s's camp" % [day, led, spawn["id"]])
 	assert_gt(deeper, 0, "the marsh keeps a camp a new hero should fear")
+
+
+## The Drowned Knight comes out in the marsh's east as the street lamps ask for
+## three reeds, and the arrow led to the one at his feet: whatever the day, the
+## three it leads to from the gate, one after the other, are out of his notice.
+func test_the_lamps_three_reeds_are_not_at_the_drowned_knights_feet() -> void:
+	var map := MapData.load_by_id("overworld")
+	var decks := Gathering.decks(map)
+	var lair := Hunts.lair(Hunts.named("drowned_knight"))
+	var homes: Array[Vector2i] = [lair]
+	var notice := float(Packs.rules()["noticeTiles"])
+	var at_his_feet := 0
+	for day in 200:
+		var patches := Gathering.patches_on(decks, day, map.id)
+		var world := WorldState.new()
+		world.steps = day * DayNight.DAY_CYCLE_STEPS + 1.0
+		var here := map.spawn
+		for i in 3:
+			at_his_feet += int(lair.distance_to(Gathering.nearest_ready(patches, "marsh_reed", world, here)["cell"]) <= notice)
+			here = Gathering.nearest_ready(patches, "marsh_reed", world, here, homes)["cell"]
+			assert_gt(lair.distance_to(here), notice, "day %d's reed %d, %s" % [day, i + 1, here])
+			world.gathered_at[patches[here]["id"]] = int(world.steps)
+	assert_gt(at_his_feet, 0, "the nearest would be, some days")
 
 
 ## The reed errand led between camps (PIX-690: the fifth run in which a
