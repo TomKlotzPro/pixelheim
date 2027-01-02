@@ -44730,7 +44730,7 @@ msgstr "Le soc de Bram a rencontré une pierre. La pierre va bien."
 
 #: assets/data/tale_smithing_1.json
 msgid "Forge Bram a ploughshare at Hilda's anvil, and show it to her"
-msgstr "Forgez un soc pour Bram à l'enclume de Hilda, et montrez-le-lui"
+msgstr "Forger un soc pour Bram à l'enclume de Hilda, et le lui montrer"
 
 #: assets/data/tale_smithing_1.json
 msgid "Hilda dropped your ploughshare on the floor, to hear it ring. It rang."
@@ -44782,7 +44782,7 @@ msgstr "Les dix ?"
 
 #: assets/data/tale_smithing_2.json
 msgid "Forge ten spearheads at Hilda's anvil, and show them to her"
-msgstr "Forgez dix fers de lance à l'enclume de Hilda, et montrez-les-lui"
+msgstr "Forger dix fers de lance à l'enclume de Hilda, et les lui montrer"
 
 #: assets/data/tale_smithing_2.json
 msgid "She'll mix them up. She always does."
@@ -44822,11 +44822,11 @@ msgstr "Ne dites pas que c'est pour lui. Laissez-la là où il se prendra les pi
 
 #: assets/data/tale_smithing_3.json
 msgid "Forge a plain sword at Hilda's anvil, and leave it in the captain's way"
-msgstr "Forgez une épée toute simple à l'enclume de Hilda, et laissez-la sur le chemin du capitaine"
+msgstr "Forger une épée toute simple à l'enclume de Hilda, et la laisser sur le chemin du capitaine"
 
 #: assets/data/tale_smithing_3.json
 msgid "Go and see Hilda, who has heard"
-msgstr "Allez voir Hilda, qui a entendu"
+msgstr "Aller voir Hilda, qui a entendu"
 
 #: assets/data/tale_smithing_3.json
 msgid "He won't mention it either. That's rather the trouble."
