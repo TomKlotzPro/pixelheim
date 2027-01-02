@@ -161,6 +161,13 @@ func give_way() -> void:
 		_drop_place_card()
 
 
+## Any other card (the day's, a victory's) is held as the world is while somebody speaks, and
+## stood over them: aside until they have spoken.
+func step_aside(aside: bool) -> void:
+	if card_up():
+		last_card.visible = not aside
+
+
 ## Forgets where the hero has been named and takes its card down at once
 ## (the look book, between shots: a card over every scene would hide it).
 func forget_places() -> void:

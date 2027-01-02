@@ -446,6 +446,7 @@ func _put_dock_aside() -> void:
 	_talks += 1
 	dock.modulate.a = 0.0
 	(get_parent() as World).hud.cards.give_way()
+	(get_parent() as World).hud.cards.step_aside(true)
 
 
 func _exit_tree() -> void:
@@ -455,6 +456,7 @@ func _exit_tree() -> void:
 		var dock := _dock()
 		if _talks == 0 and dock != null:
 			dock.modulate.a = 1.0
+			(get_parent() as World).hud.cards.step_aside(false)
 			var rig: CameraRig = (get_parent() as World).camera_rig
 			if rig != null:
 				rig.take_room_back()
