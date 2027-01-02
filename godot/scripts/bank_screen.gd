@@ -58,9 +58,9 @@ func _info() -> String:
 	else:
 		# What the pot has earned so far, and the most it can (PIX-177).
 		var now := Town.savings_accrued(savings, steps, GameState.holdings.perk_grown("settler_mirelle"))
-		lines.append(Text.t("%dg deposited, %dg earned so far (at most %dg).") % [
+		lines.append(Text.t("%dg deposited, %dg earned so far (at most %dg).").replace("%d", "%s") % [
 			now["principal"], now["earned"], Town.savings_cap(int(now["principal"])),
-		])
+		].map(Text.thousands))
 	lines.append_array(["", Text.t("Caravan")])
 	var venture: Dictionary = inv.get("venture", {})
 	if venture.is_empty():
