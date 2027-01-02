@@ -203,11 +203,11 @@ def w_nettle(bent):
     """Broad toothed leaves in pairs, well apart on a stem that shows between them: drawn narrow and close, it was a little fir."""
     def d(c):
         way = curve((14, 31), (13, 22), (14 + bent * 2, 5 + bent * 2)); stem(c, way, 1.2, .8, 'mire', (4, 3, 2))
-        for y, long, up in ((25, 11.5, 20), (17, 10, 28), (10, 6.5, 36)):
+        for y, long, up in ((25, 8.5, 12), (18, 11.5, 24), (11, 8.5, 34)):
             x = min(way, key=lambda q: abs(q[1] - y))[0]
-            for s in (0, 180): leaf(c, x, y, s + (1 if s == 0 else -1) * (up - bent * 30), long, long * .34, 'pine', (4, 3, 2), teeth=4, vein=False)
+            for s in (0, 180): leaf(c, x, y, s + (1 if s == 0 else -1) * (up - bent * 30), long, long * .36, 'grass', (3, 1, 0), teeth=4, vein=False)
             if y < 20: [c.dot(int(x + s * 3), int(y + 2 + j), C('mire', 4 - j % 2)) for s in (-1, 1) for j in range(3 if s < 0 else 2)]
-        for a in (55, 125, 90): leaf(c, *way[-1], a, 4, 1.5, 'pine', (5, 4, 3), vein=False)
+        for a in (55, 125, 90): leaf(c, *way[-1], a, 4, 1.5, 'grass', (4, 3, 2), vein=False)
     return out(d, 28, 32)
 
 
