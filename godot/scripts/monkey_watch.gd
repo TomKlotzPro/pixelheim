@@ -159,7 +159,9 @@ func _where(world: World) -> void:
 	if hand.tick % 60 == 0 and world.map.style != "cave" and PunyTerrain.is_outdoor(world.map.grid) and not Boat.under_way():
 		var goal := hud.arrow.goal()
 		var there := Packs.cell_of(goal) if goal != Vector2.INF else cell
-		_lasts("the arrow leads where no way goes", there.distance_to(cell) > 2.0 and hud.arrow.way_to(there).is_empty(), 5, "%s %s" % [world.map.id, there], "from %s, %s" % [cell, hud.next.bearing])
+		# The thing itself may fill its cell (the fountain): beside it will do.
+		var beside := [there, there + Vector2i.DOWN, there + Vector2i.UP, there + Vector2i.LEFT, there + Vector2i.RIGHT]
+		_lasts("the arrow leads where no way goes", there.distance_to(cell) > 2.0 and beside.all(func(at: Vector2i) -> bool: return hud.arrow.way_to(at).is_empty()), 5, "%s %s" % [world.map.id, there], "from %s, %s" % [cell, hud.next.bearing])
 	_lasts("nobody sees the hero", not hero.is_visible_in_tree() or hero.sprite.modulate.a < 0.1 or not hero.sprite.visible or not world.camera_rig.in_view(hero.position, MapView.TILE), 600, world.map.id)
 
 
@@ -297,24 +299,28 @@ func sum_up() -> void:
 		var looks: Array = _counts[map]
 		if looks.size() > 2:
 			print("MONKEY-COUNT %s %d looks, nodes %d to %d, orphans %d to %d, ms a frame %.2f to %.2f" % [map, looks.size(), looks[0][0], looks[-1][0], looks[0][1], looks[-1][1], looks[0][2], looks[-1][2]])
-	var orphans := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
-	if orphans > 60:
-		tell("orphans", "%d nodes in no tree" % orphans, _orphans())
+	var orphans := _orphans()
+	if orphans.values().reduce(func(sum: int, one: int) -> int: return sum + one, 0) > 60:
+		tell("orphans", "nodes in no tree: %s" % ", ".join(orphans.keys()), str(orphans))
 	OS.remove_logger(ear)
 	Monkey.said = "%d found, %d presses, %d maps, %d screens" % [found.size(), hand.presses, maps.size(), screens.size()]
 	print("MONKEY-END %s, trail %d, %s%s, been to %s, opened %s" % [Monkey.said, hand.trail, GameState.world.map_id, GameState.world.cell, " ".join(maps.keys()), str(screens)])
 
 
-func _orphans() -> String:
+## What stands in no tree, by its kind; what goes with this frame aside.
+func _orphans() -> Dictionary:
 	var kinds := {}
 	for id in Node.get_orphan_node_ids():
 		var node := instance_from_id(id) as Node
-		if node == null:
+		var top := node
+		while top != null and top.get_parent() != null:
+			top = top.get_parent()
+		if top == null or top.is_queued_for_deletion():
 			continue
 		var script := node.get_script() as Script
 		var kind := script.resource_path.get_file() if script != null else node.get_class()
 		kinds[kind] = int(kinds.get(kind, 0)) + 1
-	return str(kinds)
+	return kinds
 
 
 # ---- Telling ----------------------------------------------------------------------

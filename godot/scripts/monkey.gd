@@ -32,7 +32,7 @@ const IN_THE_WORLD := {
 ## What shuts a page, a talk, a question or a scene, one after the other.
 const WAYS_OUT: Array[String] = ["esc", "e", "esc", "down", "e", "esc", "right", "e", "enter", "esc"]
 const ARROWS := {"up": Vector2.UP, "down": Vector2.DOWN, "left": Vector2.LEFT, "right": Vector2.RIGHT}
-## The world is left and come back to, as a tab closed and opened again, about so often, in seconds.
+## The world is left and come back to, as a tab closed and opened again, about so often, in seconds; twice in a short run.
 const COMES_BACK := 90.0
 
 ## What was found, for the report's line.
@@ -68,6 +68,8 @@ var _straight := 0
 var _ground: AStarGrid2D
 var _ground_of: MapData
 var _back_at := 0
+## Whether that will be in the middle of a page: a talk, a scene, a choice.
+var _back_on_a_page := false
 
 
 func _init(seeded: int, seconds: float, given: HarnessFlags) -> void:
@@ -139,7 +141,8 @@ func report() -> void:
 
 
 func _next_leave() -> int:
-	return tick + roundi(dice.randf_range(0.5, 1.5) * COMES_BACK * Engine.physics_ticks_per_second)
+	_back_on_a_page = dice.randf() < 0.5
+	return tick + roundi(dice.randf_range(0.5, 1.5) * minf(COMES_BACK * Engine.physics_ticks_per_second, ends / 2.5))
 
 
 # ---- On a screen ------------------------------------------------------------------
@@ -149,6 +152,10 @@ func _at(screen: Screen) -> void:
 		on_it = 0
 		_patience = dice.randi_range(3, 50)
 	on_it += 1
+	# The window shut in the middle of a talk or a scene, whatever it had done by then.
+	if _back_on_a_page and tick >= _back_at and world() != null and not GameState.standing_in:
+		_come_back()
+		return
 	if on_it > _patience:
 		if watch.stays(screen, on_it - _patience):
 			return
@@ -173,8 +180,7 @@ func _least(where: String, keys: Dictionary) -> String:
 
 func _about() -> void:
 	var at := world()
-	if tick >= _back_at and not at.crossing.passing:
-		_back_at = _next_leave()
+	if not _back_on_a_page and tick >= _back_at and not at.crossing.passing:
 		_come_back()
 		return
 	if at.player.dead:
@@ -307,6 +313,10 @@ func _walk_to(keys: Array[String]) -> void:
 
 ## The tab closed and opened again: the hero read back from their save, and the world started over round them.
 func _come_back() -> void:
+	_back_at = _next_leave()
+	# A night told is kept nowhere: what comes back is the game from before it.
+	if GameState.told != "":
+		return
 	_note("comes back")
 	_way = []
 	watch.save_and_load()

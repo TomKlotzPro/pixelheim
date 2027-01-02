@@ -39,12 +39,13 @@ PLACES = {
     "cellars_hall": 14, "icecave": 15, "icecave_lake": 15, "icecave_glass": 16, "vault_1": 20, "vault_2": 21, "vault_3": 22, "vault_4": 23, "vault_5": 24, "mine_heart": 18,
 }
 STARTS = {
+    "title": "title", "launch": "title launch",
     **{"ash-%d" % beat: "--prologue %d --role %s" % (beat, ROLES[beat % 7]) for beat in range(1, 10)},
     "first-day": "--map town --town-tier 0 --day 1",
     "first-quests": "--map town --town-tier 0 --day 1 --role mage --seen maren_tin",
     "inn": "--map town --town-tier 0 --built the_inn --day 2 --seen maren_tin --delivered slime_trouble",
     "hamlet": "--map town --town-tier 1 --house-tier 1 --level 5 --purse 2000 --day 4",
-    "village": "--map town --town-tier 2 --house-tier 2 --level 9 --purse 6000 --settlers iva,wren,mirelle --post open --own town_shop --pet cat:1 --day 9 --role ranger",
+    "village": "--map town --town-tier 2 --house-tier 2 --level 9 --purse 6000 --settlers iva,wren,mirelle --post open --own town_shop --pet cat:1:black:Mina --day 9 --role ranger",
     "town": "--map town --town-tier 3 --house-tier 3 --level 14 --purse 12000 --settlers iva,wren,mirelle --post open --own town_shop,town_smith --savings 6000 --day 16 --role cleric",
     "city": "--map town " + CITY + " --post open --own town_shop,town_smith,town_alchemist --pet dog:2:fawn:Biscuit --day 24",
     "home": "--map town_house " + CITY + " --day 24 --role rogue",
