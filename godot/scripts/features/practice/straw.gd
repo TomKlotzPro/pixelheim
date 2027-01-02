@@ -16,7 +16,7 @@ const SWEEP_S := 0.42
 enum { COMING, BETWEEN, ARM, TURNED, DONE }
 
 var turns := StrawTurns.new()
-var men: Array[StrawMan] = []
+var men: Array[Turner] = []
 var turn := COMING
 var turned := -1
 var arm: Arm
@@ -28,7 +28,7 @@ var _bot_waits := 0.0
 
 func _begin() -> void:
 	for i in RING.size():
-		var man := StrawMan.new()
+		var man := Turner.new()
 		man.position = MIDDLE + RING[i]
 		world.actors.add_child(man)
 		man.add_to_group("decor")
@@ -151,7 +151,7 @@ func _bot() -> void:
 
 
 ## A sack of straw on its pivot; its painted side shows when it has turned all the way.
-class StrawMan extends StaticBody2D:
+class Turner extends StaticBody2D:
 	const TURN_FPS := 26.0
 	var _sprite: Sprite2D
 	var _side := 0.0

@@ -261,9 +261,10 @@ func test_the_map_grows_a_new_days_patches_while_the_hero_is_there() -> void:
 ## stands there is moved to the nearest open ground (PatchesLayer._move_patch).
 func _lie(view: MapView, day := -1) -> Dictionary:
 	var dealt: Dictionary = view.patches if day < 0 else Gathering.patches_on(view.patch_decks, day, view.data.id)
+	var hidden := PatchesLayer._hidden(view)
 	var out := {}
 	for cell: Vector2i in dealt:
-		out[dealt[cell]["id"]] = cell if PatchesLayer._open(view, cell) else view.patches.find_key(dealt[cell])
+		out[dealt[cell]["id"]] = cell if PatchesLayer._open(view, cell, hidden) else view.patches.find_key(dealt[cell])
 	return out
 
 
