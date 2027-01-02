@@ -16,6 +16,9 @@ func step_monkey() -> void:
 	GameState.title_seen = true
 	Seasons.held = ""
 	Slicer.each_look = 0.25
+	# Without a screen the window is 64 pixels wide: no click lands, and the
+	# camera sees three cells.
+	h.get_tree().root.size = Vector2i(1280, 720)
 	HarnessFlags.put_away()
 	world.harness = false
 	world.stage.cards = true
