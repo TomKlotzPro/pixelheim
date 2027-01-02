@@ -266,10 +266,11 @@ vec3 ash_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, float push) 
 const vec2 SNOW_SHADE = vec2(0.75, 1.75);
 
 // The Frostgate's, which no summer takes: how much larger its great ridges are
-// than the others, where one tone of it gives way to the next from the crests
+// than the others and how far they wander, in pixels, where one tone of it gives way to the next from the crests
 // down, what a low sun makes of its crests and of its hollows, and how often
 // its crust glitters under a high one (squares of so many pixels, one in so many).
 const float CARVED_WIDE = 0.4;
+const float CARVED_BENT = 90.0;
 const vec4 CARVED = vec4(0.5, 0.17, -0.2, -0.52);
 const vec3 SNOW_GOLD = vec3(1.0, 0.91, 0.74);
 const vec3 SNOW_DUSK = vec3(0.9, 0.93, 1.06);
@@ -278,7 +279,7 @@ const vec2 CRUST_GLINT = vec2(6.0, 0.988);
 // The snow where the wind has all year to carve it: great ridges, the small ones
 // on them, the flats between already blue, and deep in their lee.
 vec3 carved_at(vec2 px, vec3 broad, vec4 fine, float low) {
-	float ridge = snow_crest(px * CARVED_WIDE + 100.0);
+	float ridge = snow_crest((px + (broad.br - 0.5) * CARVED_BENT) * CARVED_WIDE + 100.0);
 	float lies = ridge * 0.85 + snow_crest(px) * 0.5 + (fine.g - 0.5) * 0.16 + (broad.r - 0.5) * 0.5;
 	float gold = smoothstep(1.0, SNOW_SHADE.y, low) * (1.0 - sun.w) * step(0.01, sun.z);
 	if (lies > CARVED.y) {
