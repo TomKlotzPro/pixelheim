@@ -83,7 +83,7 @@ func _exit_tree() -> void:
 	if not is_instance_valid(who) or who.is_queued_for_deletion():
 		return
 	who.data = _before
-	who._dress("")
+	who.dress("")
 	who.rest_face = String(_before.get("face", "down"))
 	who.gather_at = Npc.NOWHERE
 	who.modulate.a = 1.0
@@ -279,4 +279,4 @@ func _give() -> void:
 
 func _look(sprite: String) -> void:
 	who.data["sprite"] = sprite
-	who._dress("")
+	who.dress("")

@@ -149,7 +149,7 @@ func _passed(well: bool) -> void:
 	var gains := Gains.none()
 	gains["xp"] = Drill.teach(town, pet.id, Drill.of_pass(whole, passes, well), GameState.hero.level)
 	if gains["xp"] > 0:
-		world.fx.show_gains(gains, pet.global_position + Vector2(0, pet._top() - _up - 4.0))
+		world.fx.show_gains(gains, pet.global_position + Vector2(0, pet.head_y() - _up - 4.0))
 
 
 ## The hero stands where they are, turned `way`, until let go.

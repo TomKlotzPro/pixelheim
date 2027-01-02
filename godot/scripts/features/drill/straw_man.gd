@@ -99,7 +99,7 @@ func _comes() -> float:
 
 ## Too tall to lie under it.
 func _tall() -> bool:
-	return pet._top("sleep") < -ARMS_UP
+	return pet.head_y("sleep") < -ARMS_UP
 
 
 func _stands_at() -> Vector2:
@@ -218,7 +218,7 @@ func _burst() -> void:
 	_puffed = 0.0
 	_sneezes = SNEEZES_AFTER
 	_puff.position = pet.global_position + Vector2(0, 1)
-	_puff.offset.y = pet._top() / 2.0
+	_puff.offset.y = pet.head_y() / 2.0
 	_puff.show()
 	pet.play("fallen" if not _tall() else "idle")
 	Sound.play("hit_blunt", true, 0.7, -3.0)
@@ -238,7 +238,8 @@ func _clear(delta: float) -> void:
 		_sneezes -= delta
 		if _sneezes <= 0.0:
 			_sneezes = INF
-			Sound.play(Sound.voice_for(pet.id, "attack", "whiff"), true, 1.9, -6.0)
+			var sneeze := Sound.voice_for(pet.id, "attack", "whiff")
+			Sound.play(sneeze, true, 1.9, -6.0)
 			world.fx.dust(pet.global_position + Vector2(_mouth().x, 2))
 			pet.play("windup")
 

@@ -323,7 +323,8 @@ func _dogs(delta: float) -> void:
 ## As the hero's own grown dog does (Pet), a word at a time.
 func _barks() -> void:
 	_next_bark = clock + randf_range(3.5, 6.5)
-	Sound.play(Sound.voice_for("dog", "attack", "whiff"), true, Pet.VOICE[2], Pet.VOICE_DB)
+	var bark := Sound.voice_for("dog", "attack", "whiff")
+	Sound.play(bark, true, Pet.VOICE[2], Pet.VOICE_DB)
 
 
 # --- The gate -----------------------------------------------------------------

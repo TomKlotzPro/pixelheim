@@ -590,18 +590,18 @@ func stroke() -> void:
 	facing = "left" if to.x > 0.0 else "right"
 	_going = false
 	glad()
-	_heart = PetLight.heart(self, Vector2(0, _top("joy") - 9.0))
+	_heart = PetLight.heart(self, Vector2(0, head_y("joy") - 9.0))
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
 
 ## The top of its head as it stands, or at its highest in `act`, from its node.
-func _top(act := "idle") -> float:
+func head_y(act := "idle") -> float:
 	return Ink.crown(sprite.sprite_frames, [Figures.pick(sprite.sprite_frames, act, "down")], sprite.position)
 
 
 ## Where it is drawn, for the E cap over it.
 func figure() -> Rect2:
-	return Rect2(global_position + Vector2(-half, _top()), Vector2(half * 2.0, FigureArt.GROUND - _top()))
+	return Rect2(global_position + Vector2(-half, head_y()), Vector2(half * 2.0, FigureArt.GROUND - head_y()))
 
 
 func grows() -> bool:
@@ -630,7 +630,7 @@ func _tell_level() -> void:
 	if level <= _level or Pets.age(GameState.settlement, id) > age or down():
 		return
 	_level = level
-	world.fx.float_text(Text.t("%s, level %d") % [called, level], global_position + Vector2(0, _top() - 6.0), UiStyle.GOLD, false, self)
+	world.fx.float_text(Text.t("%s, level %d") % [called, level], global_position + Vector2(0, head_y() - 6.0), UiStyle.GOLD, false, self)
 	Sound.play("skill_docked", true, 1.0, VOICE_DB)
 
 

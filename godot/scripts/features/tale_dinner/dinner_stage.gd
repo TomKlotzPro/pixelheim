@@ -134,7 +134,7 @@ func _takes_hat_off() -> void:
 func _dress_him(look: String) -> void:
 	var him := _him()
 	him.data["sprite"] = look
-	him._dress("")
+	him.dress("")
 	if him.seated():
 		him.at_table("rest")
 

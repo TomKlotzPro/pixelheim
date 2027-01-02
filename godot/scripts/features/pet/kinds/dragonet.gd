@@ -41,7 +41,7 @@ func wear(at_age: int) -> void:
 		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.CANDLE, Lights.CANDLE_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
-	_glow.position.y = _top() / 2.0
+	_glow.position.y = head_y() / 2.0
 	Lights.reach(_glow, GLOWS[age])
 
 
