@@ -59128,6 +59128,18 @@ msgstr ""
 msgid "Stand still, and the whole wood lights up. One step, and it goes out."
 msgstr ""
 
+#: scripts/features/frostvale/feature.gd
+msgid "Older than the gate, and nobody knows what the rest of it is doing. Every winter the drivers bring it a scarf."
+msgstr ""
+
+#: scripts/features/frostvale/feature.gd
+msgid "She pulled all of this up here. She isn't pulling anything today."
+msgstr ""
+
+#: scripts/features/frostvale/feature.gd
+msgid "They have seen you. They have decided that they haven't."
+msgstr ""
+
 #: scripts/features/garrison/garrison_posts.gd
 msgid "%d of %d lamps lit. The watch lets nobody down till it's relieved."
 msgstr ""
