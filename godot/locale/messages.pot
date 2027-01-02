@@ -39005,10 +39005,6 @@ msgid "\"The seal only buys time. Fifty years, at most.\""
 msgstr ""
 
 #: assets/data/progression.json
-msgid "(\"Letters that aren't delivered are just paper,\" you say.)"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "(Captain Hale's order book lies open on his table, the ink gone brown. The last page is fifty years old.)"
 msgstr ""
 
@@ -39078,10 +39074,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "(The forge is lit for once, and the tally marks stop at forty-one.) I tell the three about the village. Tam laughs at the cheese."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "(You lift the hearthstone together. Under it is a tin box, and in the tin five letters, addressed in a young woman's hand. The fifth says only \"Morvax\".)"
 msgstr ""
 
 #: assets/data/progression.json
@@ -40538,10 +40530,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Leave the tree be"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Leave those. They were never meant to be sent."
 msgstr ""
 
 #: assets/data/progression.json
@@ -42301,10 +42289,6 @@ msgid "Yetis carried off the caravan's strongbox."
 msgstr ""
 
 #: assets/data/progression.json
-msgid "You came. Good. Mind that beam, it's still warm. My hearthstone's under there somewhere, and I'm too old to lift it alone."
-msgstr ""
-
-#: assets/data/progression.json
 msgid "You carried bad news a long way, and you didn't run from the fire. Stay a while."
 msgstr ""
 
@@ -43677,6 +43661,10 @@ msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it
 msgstr ""
 
 #: assets/data/story.json
+msgid "\"Letters that aren't delivered are just paper,\" you say."
+msgstr ""
+
+#: assets/data/story.json
 msgid "\"Morvax?\" A long breath, somewhere under the road. \"No. Morvax coughs.\""
 msgstr ""
 
@@ -44081,7 +44069,15 @@ msgid "Maren: \"I'm not going to tell you it's all right.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Maren: \"Leave those. They were never meant to be sent.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Maren: \"Not this one.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Maren: \"That's my hearthstone. I'm too old to lift it alone.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -44090,6 +44086,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Maren: \"There was a winter's wood stacked against that wall. You could start there.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Maren: \"You came. Good. Mind that beam, it's still warm.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -44357,6 +44357,10 @@ msgid "Ulla: \"Gate's lit, Captain. Nothing to report.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Under it, a tin box. In the tin, five letters, addressed in a young woman's hand. The fifth says only \"Morvax\"."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Under the Rock"
 msgstr ""
 
@@ -44597,6 +44601,10 @@ msgid "Something that foams, something that holds, something that falls. The bub
 msgstr ""
 
 #: assets/data/tale_alchemy_1.json
+msgid "Take the bubbles to Pip"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
 msgid "That one's called Gerald. He's the bossy one."
 msgstr ""
 
@@ -44665,6 +44673,10 @@ msgid "Plenty of green, and a thing that's made for coming out of. Two drops: sa
 msgstr ""
 
 #: assets/data/tale_alchemy_2.json
+msgid "Take the tonic to Mayor Aldric"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
 msgid "The mayor has a hedge. You'll have stepped over it. He'd like it to be a hedge people look UP at."
 msgstr ""
 
@@ -44730,6 +44742,10 @@ msgstr ""
 
 #: assets/data/tale_alchemy_3.json
 msgid "She'll have been to look. She'll say that she hasn't."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Take the Second Spring to Maren"
 msgstr ""
 
 #: assets/data/tale_alchemy_3.json
@@ -52109,6 +52125,10 @@ msgid "She'll ask about the lining."
 msgstr ""
 
 #: assets/data/tale_sewing_1.json
+msgid "Take the jacket back to Bram"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
 msgid "The table's in her house, at the bottom of the lane."
 msgstr ""
 
@@ -52181,6 +52201,10 @@ msgid "Pip's been jumping off my wall in my good tablecloth. He says it nearly w
 msgstr ""
 
 #: assets/data/tale_sewing_2.json
+msgid "Take the cape to Pip"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
 msgid "Then it's the curtains next. I know that boy."
 msgstr ""
 
@@ -52242,6 +52266,10 @@ msgstr ""
 
 #: assets/data/tale_sewing_3.json
 msgid "She'll want to have heard it from you first."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Take the quilt to Maren"
 msgstr ""
 
 #: assets/data/tale_sewing_3.json

@@ -39005,10 +39005,6 @@ msgid "\"The seal only buys time. Fifty years, at most.\""
 msgstr "« Le sceau ne fait que gagner du temps. Cinquante ans, tout au plus. »"
 
 #: assets/data/progression.json
-msgid "(\"Letters that aren't delivered are just paper,\" you say.)"
-msgstr "(« Une lettre qu'on ne remet pas, ce n'est que du papier », dites-vous.)"
-
-#: assets/data/progression.json
 msgid "(Captain Hale's order book lies open on his table, the ink gone brown. The last page is fifty years old.)"
 msgstr "(Le registre du capitaine Hale est ouvert sur sa table, l'encre a bruni. La dernière page a cinquante ans.)"
 
@@ -39079,10 +39075,6 @@ msgstr "(Le sol tressaute sous vos pieds. La poussière tombe des chevrons, et q
 #: assets/data/progression.json
 msgid "(The forge is lit for once, and the tally marks stop at forty-one.) I tell the three about the village. Tam laughs at the cheese."
 msgstr "(Pour une fois, la forge est allumée, et les bâtons s'arrêtent à quarante et un.) Je raconte le village aux trois. Le fromage fait toujours rire Tam."
-
-#: assets/data/progression.json
-msgid "(You lift the hearthstone together. Under it is a tin box, and in the tin five letters, addressed in a young woman's hand. The fifth says only \"Morvax\".)"
-msgstr "(Vous soulevez la pierre d'âtre ensemble. Dessous, une boîte en fer-blanc, et dans la boîte, cinq lettres adressées d'une main de jeune femme. La cinquième porte seulement « Morvax ».)"
 
 #: assets/data/progression.json
 msgid "...Four of them, then. The fifth has no address."
@@ -40539,10 +40531,6 @@ msgstr "Du cuir pour l'écurie"
 #: assets/data/progression.json
 msgid "Leave the tree be"
 msgstr "Laisser l'arbre tranquille"
-
-#: assets/data/progression.json
-msgid "Leave those. They were never meant to be sent."
-msgstr "Laissez-les. Elles n'étaient pas faites pour être envoyées."
 
 #: assets/data/progression.json
 msgid "Lens brought back"
@@ -42301,10 +42289,6 @@ msgid "Yetis carried off the caravan's strongbox."
 msgstr "Des yétis ont emporté le coffre de la caravane."
 
 #: assets/data/progression.json
-msgid "You came. Good. Mind that beam, it's still warm. My hearthstone's under there somewhere, and I'm too old to lift it alone."
-msgstr "Ah, vous voilà. Bien. Attention à cette poutre, elle est encore chaude. Ma pierre d'âtre est là‑dessous, quelque part, et je suis trop vieille pour la soulever seule."
-
-#: assets/data/progression.json
 msgid "You carried bad news a long way, and you didn't run from the fire. Stay a while."
 msgstr "Vous avez porté de mauvaises nouvelles bien loin, et vous n'avez pas fui le feu. Restez un peu."
 
@@ -43677,6 +43661,10 @@ msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it
 msgstr "« Vous voulez l'or des rois, j'imagine. J'ai passé cent ans couché dessus. »"
 
 #: assets/data/story.json
+msgid "\"Letters that aren't delivered are just paper,\" you say."
+msgstr "« Une lettre qu'on ne remet pas, ce n'est que du papier », dites-vous."
+
+#: assets/data/story.json
 msgid "\"Morvax?\" A long breath, somewhere under the road. \"No. Morvax coughs.\""
 msgstr "« Morvax ? » Un long souffle, quelque part sous la route. « Non. Morvax tousse. »"
 
@@ -44081,8 +44069,16 @@ msgid "Maren: \"I'm not going to tell you it's all right.\""
 msgstr "Maren : « Je ne vais pas vous dire que ce n'est rien. »"
 
 #: assets/data/story.json
+msgid "Maren: \"Leave those. They were never meant to be sent.\""
+msgstr "Maren : « Laissez-les. Elles n'étaient pas faites pour être envoyées. »"
+
+#: assets/data/story.json
 msgid "Maren: \"Not this one.\""
 msgstr "Maren : « Pas celle-là. »"
+
+#: assets/data/story.json
+msgid "Maren: \"That's my hearthstone. I'm too old to lift it alone.\""
+msgstr "Maren : « Voilà ma pierre d'âtre. Je suis trop vieille pour la soulever seule. »"
 
 #: assets/data/story.json
 msgid "Maren: \"That's with the moon.\""
@@ -44091,6 +44087,10 @@ msgstr "Maren : « En comptant la lune. »"
 #: assets/data/story.json
 msgid "Maren: \"There was a winter's wood stacked against that wall. You could start there.\""
 msgstr "Maren : « Il y avait tout un hiver de bois contre ce mur. Vous pourriez commencer par là. »"
+
+#: assets/data/story.json
+msgid "Maren: \"You came. Good. Mind that beam, it's still warm.\""
+msgstr "Maren : « Ah, vous voilà. Bien. Attention à cette poutre, elle est encore chaude. »"
 
 #: assets/data/story.json
 msgid "Morvax goes back up the mountain road to the three, at peace. He comes down on festival days."
@@ -44357,6 +44357,10 @@ msgid "Ulla: \"Gate's lit, Captain. Nothing to report.\""
 msgstr "Ulla : « Porte éclairée, capitaine. Rien à signaler. »"
 
 #: assets/data/story.json
+msgid "Under it, a tin box. In the tin, five letters, addressed in a young woman's hand. The fifth says only \"Morvax\"."
+msgstr "Dessous, une boîte en fer-blanc. Dans la boîte, cinq lettres, adressées d'une main de jeune femme. La cinquième porte seulement « Morvax »."
+
+#: assets/data/story.json
 msgid "Under the Rock"
 msgstr "Sous la roche"
 
@@ -44597,6 +44601,10 @@ msgid "Something that foams, something that holds, something that falls. The bub
 msgstr "Une chose qui mousse, une qui tient, une qui tombe. Les bulles prennent la couleur de ce qu'elles aimeraient."
 
 #: assets/data/tale_alchemy_1.json
+msgid "Take the bubbles to Pip"
+msgstr "Porter les bulles à Pip"
+
+#: assets/data/tale_alchemy_1.json
 msgid "That one's called Gerald. He's the bossy one."
 msgstr "Celle-là s'appelle Gérald. C'est lui qui commande."
 
@@ -44665,6 +44673,10 @@ msgid "Plenty of green, and a thing that's made for coming out of. Two drops: sa
 msgstr "Beaucoup de vert, et une chose faite pour qu'on en sorte. Deux gouttes : à dire deux fois."
 
 #: assets/data/tale_alchemy_2.json
+msgid "Take the tonic to Mayor Aldric"
+msgstr "Porter le tonique au maire Aldric"
+
+#: assets/data/tale_alchemy_2.json
 msgid "The mayor has a hedge. You'll have stepped over it. He'd like it to be a hedge people look UP at."
 msgstr "Le maire a une haie. Vous avez dû l'enjamber. Il en voudrait une qu'on regarde en LEVANT la tête."
 
@@ -44731,6 +44743,10 @@ msgstr "Dites-en un peu plus"
 #: assets/data/tale_alchemy_3.json
 msgid "She'll have been to look. She'll say that she hasn't."
 msgstr "Elle sera allée voir. Elle dira que non."
+
+#: assets/data/tale_alchemy_3.json
+msgid "Take the Second Spring to Maren"
+msgstr "Porter le second printemps à Maren"
 
 #: assets/data/tale_alchemy_3.json
 msgid "Thirty years, and it was the RAINWATER. I'd been using the good water. Take the long spoon. It reaches the bottom. So do you."
@@ -46022,7 +46038,7 @@ msgstr "Vendu, donc. (Un trait bien droit.) « Divers : néant. » Une pre
 
 #: assets/data/tale_boat.json
 msgid "Still no other bank.\nI'll say when I see it."
-msgstr ""
+msgstr "Toujours pas d'autre rive.\nJe le dirai quand je la verrai."
 
 #: assets/data/tale_boat.json
 msgid "Straight south there's a tower made of letters. I shout good night to it. Nobody's written back YET."
@@ -52109,6 +52125,10 @@ msgid "She'll ask about the lining."
 msgstr ""
 
 #: assets/data/tale_sewing_1.json
+msgid "Take the jacket back to Bram"
+msgstr "Rapporter sa veste à Bram"
+
+#: assets/data/tale_sewing_1.json
 msgid "The table's in her house, at the bottom of the lane."
 msgstr ""
 
@@ -52181,6 +52201,10 @@ msgid "Pip's been jumping off my wall in my good tablecloth. He says it nearly w
 msgstr ""
 
 #: assets/data/tale_sewing_2.json
+msgid "Take the cape to Pip"
+msgstr "Porter la cape à Pip"
+
+#: assets/data/tale_sewing_2.json
 msgid "Then it's the curtains next. I know that boy."
 msgstr ""
 
@@ -52243,6 +52267,10 @@ msgstr ""
 #: assets/data/tale_sewing_3.json
 msgid "She'll want to have heard it from you first."
 msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Take the quilt to Maren"
+msgstr "Porter l'édredon à Maren"
 
 #: assets/data/tale_sewing_3.json
 msgid "There's a square for the end of your scarf. Red, from before you could choose."
