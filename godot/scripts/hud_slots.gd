@@ -271,7 +271,7 @@ func _show_pockets() -> void:
 		if index == 0 and id != "":
 			var calls := left > 0 and not waits and HudCorner.low_hp(hero.hp, int(hero.stats["maxHp"]))
 			var beat := 0.0 if not calls else 1.0 if GameState.settings.reduce_motion else HudCorner.beat()
-			art.position.y -= 0.0 if GameState.settings.reduce_motion else roundf(3.0 * beat)
+			art.position.y -= 0.0 if GameState.settings.reduce_motion else roundf(2.0 * beat)
 			art.self_modulate = Color.WHITE.lerp(Color(1.6, 1.5, 1.5), beat)
 		var slip: Array = _holds[index]["slip"]
 		var shown := [id, left, slip, waits]

@@ -289,7 +289,13 @@ func _rest(delta: float) -> void:
 ## The open spot by the hero he makes for.
 func _beside(hero: Player) -> Vector2:
 	var off := global_position.x - hero.global_position.x
-	return _by(hero, signf(off) if absf(off) > 6.0 else 1.0 if hero.facing.x >= 0.0 else -1.0)
+	var side := signf(off) if absf(off) > 6.0 else 1.0 if hero.facing.x >= 0.0 else -1.0
+	# Not where their animal is: a grown dog hid all of him but his nose.
+	if world.pet != null:
+		var pets := world.pet.global_position - hero.global_position
+		if pets.length() < REACH * 1.5 and signf(pets.x) == side:
+			side = -side
+	return _by(hero, side)
 
 
 func _by(hero: Player, side: float) -> Vector2:
