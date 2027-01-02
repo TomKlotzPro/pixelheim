@@ -1,0 +1,21 @@
+# The crown's march on the Ashen Mountain (Ascent, features/march): each stage found with --march and led on with --march-to, by the keys' own ways.
+# The great map has the mountain first while the fifth letter is in the satchel; E on it asks once, and the word given the column stands in the avenue at dusk.
+march-order | --march order --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --map town_house --at 34,7 --keys w,e,wait,e,e,wait,wait,e,wait,e,wait,e,wait,s,e,wait --wait 4 | map=town march=\d+ there; avenue | story town rooms
+# Not yet: nothing has happened, and the map opens again with the mountain still on it.
+march-not-yet | --march order --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --map town_house --at 34,7 --keys w,e,wait,e,e,wait,wait,e,wait,e,wait,e,wait,s,s,e,wait,e,wait,e,wait --wait 1 | map=town_house open=realm_screen march= | story town rooms
+# Down the avenue and out by the north gate to the mountain road.
+march-avenue | --march town --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to town --wait 2 | map=mountain_road march=\d+ there; gate open mobs=0 | story town travel
+# The old kings' gate shuts before so many boots; Blackiron lifts it.
+march-gate | --march road --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to gate | map=mountain_road march=\d+ there; gate up.* | story travel
+# Nobody of Blackiron's here: it wasn't even locked.
+march-gate-without | --march gate --town-tier 4 --house-tier 4 --seen standing:4 --march-to gate | map=mountain_road march=\d+ there; gate up.* | story travel
+# The windy stretch on the Frostgate's rope, and without it.
+march-ledge | --march ledge --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to ledge | map=mountain_road march=\d+ there; gate up.* | story travel
+march-ledge-without | --march ledge --town-tier 4 --house-tier 4 --seen standing:4 --march-to ledge | map=mountain_road march=\d+ there; gate up.* | story travel
+# Morvax has his letter at his own door, and the stair behind his anvil is open.
+march-letter | --march letter --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to road --wait 2 | map=summit march=\d+ there; .* | story travel
+# The three chains, with everybody and with the village alone.
+march-chains | --march summit --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to chains | map=summit march=\d+ there; neck; chains 3 of 3; rivets 0 of 5 | story combat
+march-chains-few | --march summit --town-tier 4 --house-tier 4 --seen standing:4 --march-to chains | map=summit march=\d+ there; neck; chains 3 of 3; rivets 0 of 5 | story combat
+# The five rivets as he lets you, the two scenes, and the morning on the square: the night is over, and it was the march.
+march-rivets | --march rivets --town-tier 4 --house-tier 4 --built muster_yard --seen standing:4,guard:captain,guard:twins,guard:nan,guard:john,guard:wick --joined saltmere,blackiron,mirefen,greyhold,frostgate --march-to home --wait 2 | map=town open=rankup_screen bells=done march= | story combat

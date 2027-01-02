@@ -1,0 +1,46 @@
+# The top of the Ashen Mountain, above the forge and above the clouds: the last place there is to go up to. The old kings paved it
+# and sat there to look at what was theirs; what they kept there is still there, tied to three things they left (SummitBeast).
+# The map is painted whole (SummitView: tools/hand/summit.py the rock and the works, tools/title/summit.py all one sees from it),
+# so its cells only say where one walks: the rock, the kings' floor, the snow; the works (o), the pit (#), and the air (^).
+# Move a work there and here together (SummitView.WORKS; test_summit holds them to each other).
+id summit
+style summit
+spawn 20 26
+portal 20 28 map mountain_road 18 8
+key ^ mountain -
+key . ash -
+key = stone -
+key * snow -
+key o rock -
+key # chasm -
+map
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^**......*..^^^^^^^^^^^^^^
+^^^^^^^^^****.**========.........^^^^^^^
+^^^^^^^***ooooo===========............^^
+^^^^^ooooo..==============oooooo####oooo
+^^^^^^....*==================..########^
+^^^^^^..**===================..########^
+^^^^^^..ooo==================..########^
+^^^^^^..**===================..########^
+^^^^^^*...===================....#####^^
+^^^^^^*....==================.........^^
+^^^^^^^.....================ooo......^^^
+^^^^^^^^..**.====oooo=====.........^^^^^
+^^^^^^^^^**ooooo========.........^^^^^^^
+^^^^^^^^^^^^^^^oo......oo.....^^^^^^^^^^
+^^^^^^^^^^^^^^^^..====..^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^====.^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^====^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^====^^^^^^^^^^^^^^^^^^

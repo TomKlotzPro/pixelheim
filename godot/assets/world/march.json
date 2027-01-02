@@ -1,0 +1,16 @@
+{
+  "banner_blackiron": {"at": [217, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_frostgate": {"at": [341, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_greyhold": {"at": [465, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_guard": {"at": [589, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_mirefen": {"at": [713, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_recruits": {"at": [837, 0, 31, 48], "frames": 4, "foot": [5, 46]},
+  "banner_saltmere": {"at": [0, 98, 31, 48], "frames": 4, "foot": [5, 46]},
+  "bars": {"at": [133, 0, 84, 69], "frames": 1, "foot": [41, 68]},
+  "fire": {"at": [124, 98, 30, 36], "frames": 4, "foot": [14, 33]},
+  "gate": {"at": [0, 0, 133, 98], "frames": 1, "foot": [66, 97]},
+  "stone_1": {"at": [244, 98, 29, 24], "frames": 1, "foot": [14, 23]},
+  "stone_2": {"at": [325, 98, 21, 19], "frames": 1, "foot": [10, 18]},
+  "stone_3": {"at": [346, 98, 14, 13], "frames": 1, "foot": [7, 12]},
+  "torch": {"at": [273, 98, 13, 24], "frames": 4, "foot": [6, 22]}
+}

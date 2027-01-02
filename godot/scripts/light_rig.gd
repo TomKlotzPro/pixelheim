@@ -715,9 +715,10 @@ func _mirror_water(view: Array[Vector2]) -> void:
 
 
 ## The cloud shadows lie on the world under the camera, by day under the
-## sky; under an `overcast` sky there are none.
+## sky; under an `overcast` sky there are none, and the mountain's top is over
+## them.
 func _drift_clouds(view: Array[Vector2], overcast: float) -> void:
-	var amount := (1.0 - dark) * (1.0 - overcast) * CLOUD_SHADE if Lights.under_sky(world.map) and not clear_sky else 0.0
+	var amount := (1.0 - dark) * (1.0 - overcast) * CLOUD_SHADE if Lights.under_sky(world.map) and not clear_sky and world.map.style != MapView.SUMMIT else 0.0
 	clouds.visible = amount > 0.0
 	if not clouds.visible:
 		return

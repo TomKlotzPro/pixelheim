@@ -112,7 +112,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	if progression.prologue != Prologue.DONE:
 		folk = Prologue.folk(map_id)
 	# On the Night of Bells everyone is out at their job (PIX-253 step 9).
-	var bells: bool = progression.bells != Bells.NONE and map_id == "town"
+	var bells: bool = progression.bells not in [Bells.NONE, Bells.MARCH] and map_id == "town"
 	if bells:
 		folk = Bells.folk(settlers, settlement.town_tier)
 	# A festival day's barker runs the ring toss on the square (PIX-159).

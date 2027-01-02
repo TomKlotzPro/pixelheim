@@ -72,7 +72,7 @@ var _watch_left := 0.0
 
 ## Whether the night runs.
 func running() -> bool:
-	return GameState.progression.bells != Bells.NONE
+	return GameState.progression.bells not in [Bells.NONE, Bells.MARCH]
 
 
 func beat() -> int:
@@ -650,6 +650,8 @@ func _raise() -> void:
 ## What bars the ways out of town tonight, "" when nothing does: everyone
 ## holds the square till dawn.
 func barred() -> String:
+	if Ascent.running(GameState.progression):
+		return Ascent.words()["barred"]
 	if not running() or world.map == null or world.map.id != "town":
 		return ""
 	return String(Bells.data()["barred"])
