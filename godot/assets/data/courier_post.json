@@ -489,8 +489,35 @@
       "who": "pirate_agatha",
       "art": "agatha",
       "signs": "Agatha",
-      "says": "The pig says good day. There's nothing under him now, and he lies on it just the same.",
+      "says": "The pig says good day. There's nothing under there any more. It lies on it just the same.",
       "tale": "pirates"
+    },
+    {
+      "id": "trade_left",
+      "slot": "lived",
+      "who": "mines_garrick",
+      "art": "garrick",
+      "signs": "Garrick",
+      "says": "The young ones ask me where the seam comes from. ‘Lower, and to the left,’ I say. As if I'd always known.",
+      "tale": "mining_3"
+    },
+    {
+      "id": "trade_sharp",
+      "slot": "lived",
+      "who": "smith",
+      "art": "forge",
+      "signs": "Hilda",
+      "says": "The captain brought his sword in to be sharpened. It was sharp. He wanted somebody to ask where he got it.",
+      "tale": "smithing_3"
+    },
+    {
+      "id": "trade_oil",
+      "slot": "lived",
+      "who": "gudrun",
+      "art": "gudrun",
+      "signs": "Gudrun",
+      "says": "Somebody has oiled your door. It never needed oil. I've found out who, and we've had a talk.",
+      "tale": "joinery_3"
     },
     {
       "id": "place_gulls",

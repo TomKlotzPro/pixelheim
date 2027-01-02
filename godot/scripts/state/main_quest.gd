@@ -111,8 +111,8 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			# world, a villager's lines, a thread of the Post.
 			return String(progression.quests.get(when["questId"], {}).get("choice", "")) == String(when["option"])
 		"leashed":
-			# The old kings' collar kept on him, for now (Finale).
-			return Finale.leashed(progression)
+			# The old kings' collar kept on him, for now (Finale); `not`, and he is where he likes.
+			return Finale.leashed(progression) != bool(when.get("not", false))
 		"chosen":
 			# Morvax's choice made (PIX-253 step 10): one of his two
 			# endings in the story ledger, or the `ending` named.
