@@ -448,6 +448,16 @@ func hush() -> void:
 			stand.queue_free()
 
 
+## Every word and every win over the world gone at once, with what they told of
+## (RetellFeature.back).
+func drop_all() -> void:
+	hush()
+	for win: Dictionary in _rising:
+		if is_instance_valid(win["box"]):
+			(win["box"] as Node).queue_free()
+	_rising.clear()
+
+
 ## Where what rises over the world may still go (PIX-345: the Victory card
 ## stood on a boss's win; HudCards.title_card stands clear of it): each of shown
 ## up as far as it may yet rise and step up.

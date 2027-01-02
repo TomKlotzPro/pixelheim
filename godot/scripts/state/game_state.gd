@@ -153,8 +153,11 @@ var posting: Posting
 
 var _booted := false
 ## The hero in hand as a save holds them, while the opening shows its village
-## (PIX-575, `stage_opening`); empty otherwise.
+## (PIX-575, `stage_opening`) or a night is only told (`tell`); empty otherwise.
 var _own := {}
+## The way the last night is being told (Retell), "" when what is in hand is the hero's
+## own game.
+var told := ""
 var _unsaved_seconds := 0.0
 ## The play time the last save wrote: leaving writes the time since too.
 var _saved_play := 0.0
@@ -420,7 +423,22 @@ func stage_opening() -> void:
 
 ## Whether the opening's village stands in the hero's place.
 func staged() -> bool:
-	return not _own.is_empty()
+	return not _own.is_empty() and told == ""
+
+
+## The last night told `way` (Retell). The hero's own game is written as it stands and
+## waits aside, whole: from here on every save holds that one, and what is played is a
+## copy with nothing of it in common, which goes as the game is taken up again
+## (`unstage`), another hero is played, or the page is closed.
+func tell(way: String) -> void:
+	if not _own.is_empty():
+		return
+	save_now()
+	var own := to_dict().duplicate(true)
+	apply(SaveCodec.normalize(own.duplicate(true)))
+	_own = own
+	told = way
+	Retell.set_out(self)
 
 
 ## The hero in hand and their pack to read, wherever they wait: the
@@ -436,7 +454,7 @@ func pack_in_hand() -> InventoryState:
 
 ## The hero in hand back in their place, as a load puts them.
 func unstage() -> void:
-	if staged():
+	if not _own.is_empty():
 		apply(SaveCodec.normalize(_own))
 		dirty = false
 
@@ -444,6 +462,7 @@ func unstage() -> void:
 ## Replaces the whole state with a normalized save.
 func apply(state: Dictionary) -> void:
 	_own = {}
+	told = ""
 	# Another hero's deed is no news to this one (PIX-618), nor what they built.
 	last_deed = {}
 	reveals.clear()
@@ -510,8 +529,8 @@ func apply(state: Dictionary) -> void:
 
 ## The whole state as a save holds it: what a slot file or a save code carries.
 func to_dict() -> Dictionary:
-	# Under the opening's village, the hero waiting aside (stage_opening).
-	if staged():
+	# Under the opening's village or a night told, the hero waiting aside.
+	if not _own.is_empty():
 		return _own.duplicate(true)
 	var state := SaveCodec.initial_state()
 	state["hero"] = hero.to_dict()
@@ -539,6 +558,9 @@ func mark_dirty() -> void:
 func save_now(how := MOMENT) -> void:
 	dirty = false
 	_unsaved_seconds = 0.0
+	# Nothing of a night told is kept, and the game it is told in was written as it began.
+	if told != "" and not save_failed:
+		return
 	# The title's stand-in hero is never written; a made or brought hero is.
 	if slot != NO_SLOT and not standing_in and not slots.write(slot, to_dict()):
 		# Nothing landed (a full disk, a folder it can't write: PIX-504): no

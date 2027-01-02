@@ -891,6 +891,9 @@ func bells_day() -> Array[String]:
 	owner.progression.bells_embers = 0
 	owner.world.steps = Bells.morning(owner.world.steps)
 	owner.settlement.bard_song = false
+	# One that is only told pays nothing.
+	if owner.told != "":
+		return [Retell.doc()["kept"]]
 	var line: String = (Ascent.words()["slept"] if Finale.way(owner.progression) == Finale.MARCH else Text.t("Pixelheim held: +%d XP.")) % int(Bells.fafnyr_spec()["xp"])
 	if owner.spoils.grant_levels() > 0:
 		line += " " + Text.t("Level up: you are now level %d.") % owner.hero.level

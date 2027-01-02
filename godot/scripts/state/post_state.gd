@@ -78,9 +78,10 @@ static func from_dict(data: Dictionary) -> PostState:
 	for place: String in toured:
 		post.hubs[place] = int(toured[place])
 	post.loads = data.get("loads", {}).duplicate(true)
-	# One the table no longer has is nobody's to carry, or to thank for.
+	# One the table no longer has is nobody's to carry, or to thank for ("" says a
+	# morning has been drawn: Loads.today).
 	for of: Dictionary in post.loads.values():
-		for id: String in of.keys().filter(func(known: String) -> bool: return Loads.row(known).is_empty()):
+		for id: String in of.keys().filter(func(known: String) -> bool: return known != "" and Loads.row(known).is_empty()):
 			of.erase(id)
 	return post
 

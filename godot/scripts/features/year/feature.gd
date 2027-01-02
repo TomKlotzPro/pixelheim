@@ -32,7 +32,7 @@ func every_second(world: World) -> void:
 	if _on != world.map.id:
 		_on = world.map.id
 		return
-	if Seasons.held != "" or GameState.staged() or not Weather.village_rains() or not world.camera_rig.follows \
+	if Seasons.held != "" or GameState.staged() or GameState.told != "" or not Weather.village_rains() or not world.camera_rig.follows \
 			or Screen.holds() > 0 or world.foes.in_fight() or world.hud.cards.card_up():
 		return
 	var feast := Almanac.feast(GameState.progression, GameState.settlement, day)

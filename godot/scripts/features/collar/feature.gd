@@ -37,9 +37,10 @@ static func stage(world: World) -> SitStage:
 
 
 ## The question once the world is free: no fight, no screen, nothing left to show of the
-## night. A harness run meets it only when it asks.
+## night, and never of a night that is only told (Retell). A harness run meets it only
+## when it asks.
 func every_second(world: World) -> void:
-	if _setting or Screen.holds() > 0 or world.foes.in_fight() or world.player.dead or stage(world) != null \
+	if _setting or GameState.told != "" or Screen.holds() > 0 or world.foes.in_fight() or world.player.dead or stage(world) != null \
 			or (world.harness and not HarnessFlags.given().has("--collar")) or not (world.harness or GameState.reveals.is_empty()) \
 			or not Leash.due(world.map.id, GameState.progression, GameState.world.steps) or _not_yet == Gathering.day_of(GameState.world.steps):
 		return

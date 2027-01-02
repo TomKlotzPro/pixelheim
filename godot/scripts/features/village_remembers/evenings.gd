@@ -7,7 +7,8 @@ class_name Evenings
 ## Mira looks at the colours, Aske keeps a last lamp for later. They used to
 ## go indoors at dark like everyone, and couldn't be found till morning. At
 ## eleven they go home to bed, like the rest (Homes). A
-## place that `needs` a building waits for it. Folk stands them there,
+## place that `needs` a building waits for it, and one with a `when` for the
+## story (Maren at the shrine: Retell). Folk stands them there,
 ## Bearing and the map point there once they are (`at`), and whoever the
 ## hero's lead or a letter in the satchel waits on stays up too
 ## (`waited_on`), so nobody the story needs is ever missing.
@@ -42,6 +43,8 @@ static func goes(npc: Dictionary, progression: ProgressionState, settlement: Set
 	if not npc.has("camp") and day * DayNight.DAY_CYCLE_STEPS + FALLEN < int(settlement.festival.get("until", 0)):
 		return false
 	if evening.has("needs") and evening["needs"] not in Town.done_projects(settlement):
+		return false
+	if evening.has("when") and not MainQuest.holds(evening["when"], progression, settlement):
 		return false
 	return not Choices.seated([npc], "", progression, MarketDay.open(progression, settlement, day)).is_empty()
 

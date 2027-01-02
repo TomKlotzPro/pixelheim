@@ -648,14 +648,20 @@ func _collar(spent: int) -> void:
 ## the hero on the square below it.
 func _day() -> void:
 	var said := GameState.questing.bells_day()
+	put_away()
+	await world.hushed_build(true)
+	world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.CUT)
+	world.messages.log_lines(said)
+
+
+## Nothing of the night left in the world, won or broken off (RetellFeature).
+func put_away() -> void:
 	_dawning = false
 	dragon = null
 	muster = null
 	_show_clock(false)
-	world.camera_rig.follows = true
-	await world.hushed_build(true)
-	world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.CUT)
-	world.messages.log_lines(said)
+	# From as near as ever: the hold stood back from him.
+	world.camera_rig.take_back()
 
 
 ## A hero who falls tonight wakes in the inn's doorway, whole, the beat

@@ -1,0 +1,53 @@
+{
+  "about": "The last night told another way (Retell, features/retell): Maren asks for it at the shrine, any evening once the story is over. `ways`: for each of Finale's, what she `asks` it by while it is left to tell; the hero's answer (`tells`); what she says to it, `sets` when this hero has all it wants, or what she lends in the telling: a `crown`, a crown and people (`nobody`), the people (`alone`), what was never read (`unread`); who was there and says otherwise at its end (`says`, the first of them who lives in the village) and Maren's word on it (`maren`); and its picture in the journal (`name`, `picture`). `any`: what she asks once all three are told. `not`: the answer that puts it off, and her word to it. `stopped` and `fell`: her word when it is broken off, and when the hero fell in it. `kept`: the line as it is over. `pause`: the row that breaks it off, and the menu's last line meanwhile. `page`: the journal's.",
+  "ways": {
+    "march": {
+      "asks": "Tell it again. Did you not go up with the whole Reach behind you?",
+      "tells": "We went up with the whole Reach.",
+      "sets": "At dusk, then, and quietly. Nobody is to wake Pip.",
+      "crown": "You had no crown. You have one tonight.",
+      "nobody": "You had no crown, and nobody behind you. Tonight you have both.",
+      "alone": "You had nobody behind you. Tonight there is somebody from every town.",
+      "says": [
+        {"who": "kid_pip", "line": "I was there! I saw all of it! I was awake the whole time!"},
+        {"who": "innkeeper", "line": "So that's where my bread went. Nobody said a word about bread."}
+      ],
+      "maren": "(Pip slept against the gate till breakfast.) The whole time, Pip. We all saw you.",
+      "name": "Up with the whole Reach",
+      "picture": "The old road, by lantern. Nobody sang, and everybody wanted to."
+    },
+    "sit": {
+      "asks": "Tell it again. Did we not leave the bells be, and put out the lamps?",
+      "tells": "Nobody struck a blow.",
+      "sets": "No bells, then. One lamp, and one cheese.",
+      "unread": "There were things you never read. Tonight you know them by heart.",
+      "says": [{"who": "shopkeeper", "line": "One cheese, is it? Two. I counted the shelf before and I counted it after."}],
+      "maren": "Two cheeses. (Bram has stopped chewing, somewhere.) We'll put that in, next time.",
+      "name": "Nobody struck a blow",
+      "picture": "One lamp, one cheese, and somebody very large, sitting down."
+    },
+    "hold": {
+      "asks": "Tell it again. Did we not hold the square, every one of us?",
+      "tells": "We held the square, all of us.",
+      "sets": "The bell first, then. I'll do the bell. I've always wanted to do the bell.",
+      "alone": "There was only us, that night. Tonight they've all come.",
+      "says": [{"who": "smith", "line": "I stood out there all night with a red-hot poker. Nobody asked me."}],
+      "maren": "I'm asking now, Hilda. ...No, she's off to bed. Forty years I've known her.",
+      "name": "All of us on the square",
+      "picture": "Every lantern, every bucket, and a dragon who only wanted some sleep."
+    }
+  },
+  "any": "Tell it again. Any way you like: I know how it ends. That's why I ask.",
+  "not": {"tells": "Not tonight.", "says": "It'll keep. I'm out here every evening, counting."},
+  "stopped": "Stop there, then. It's a good place to stop. It all still happened the way it happened.",
+  "fell": "No. You never fell, I was there. We'll do that bit again, some other evening.",
+  "kept": "That's one way to tell it. There's a picture of it in your journal, with Maren's letters.",
+  "pause": {"row": "Enough for tonight", "foot": "This is only told. Your own game waits at the shrine, as you left it."},
+  "page": {
+    "title": "The dragon's night",
+    "lived": "It went like this.",
+    "told": "Told at the shrine, of an evening.",
+    "untold": "Nobody has told this one yet.",
+    "where": "Maren asks, at the shrine, of an evening."
+  }
+}

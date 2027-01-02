@@ -3,6 +3,7 @@
   "parts": [
     {"at": "^(changelog|combat|catalog|economy|hints|thanks)/", "never": true},
     {"at": "^(march|last_night|sit)/", "never": true},
+    {"at": "^retell/", "needs": [{"kind": "chosen"}]},
     {"at": "^loads/loads/berthe_up/", "never": true},
     {"at": "^leash/", "needs": [{"kind": "seen", "sceneId": "bells_collar"}]},
     {"at": "^courier_post/", "needs": [{"kind": "chosen"}, {"kind": "seen", "sceneId": "bells_collar"}, {"kind": "questDone", "questId": "maren_relics"}]},
