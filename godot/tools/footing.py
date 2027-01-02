@@ -57,10 +57,12 @@ def scenes():
         out["town-%d" % age] = "--map town --town-tier %d" % age
     for age in range(1, 5):
         out["town-%d-home" % age] = "--map town --town-tier %d --house-tier %d --settlers %s --built %s" % (age, min(age, 3), settlers, wishes + (",town_bank" if age > 2 else ""))
+    told = ",".join("tale:" + file[5:-5] for file in sorted(os.listdir(os.path.join(GODOT, "assets", "data"))) if file.startswith("tale_"))
+    share = "--pebbles " + ",".join(town["share"]["bought"])
     own = "--own town_shop,town_smith,town_alchemist --expanded town_shop,town_smith,town_alchemist --post open"
     for nth in range(3):
-        out["town-4-crown-%d" % nth] = "--map town --town-tier 4 --house-tier 4 --settlers %s --built %s,%s,town_bank,post_house,pet_shop %s --seen standing:4,crowned,crown:king,%s,%s --joined %s --chose %s" % (
-            settlers, wishes, royal, own, guard, ruled[nth], joined, chosen[nth % 2])
+        out["town-4-crown-%d" % nth] = "--map town --town-tier 4 --house-tier 4 --settlers %s --built %s,%s,town_bank,post_house,pet_shop %s --seen standing:4,crowned,crown:king,%s,%s,%s --joined %s --chose %s %s %s" % (
+            settlers, wishes, royal, own, guard, ruled[nth], told if nth else "one_side:nell", joined, chosen[nth % 2], share, "--country postmark:blue:tower" if nth == 2 else "")
     out["town-3-grown"] = "--map town --town-tier 3 --house-tier 3 --settlers %s --built %s,town_bank,post_house,pet_shop %s --chose %s --seen %s" % (settlers, wishes, own, chosen[1], guard)
     for kind, words in {"market": "--day 7", "festival": "festival", "dusk": "--hour 18:30", "night": "--hour 22:30"}.items():
         out["town-4-" + kind] = "--map town --town-tier 4 --house-tier 3 --settlers %s --built %s,town_bank %s" % (settlers, wishes, words)

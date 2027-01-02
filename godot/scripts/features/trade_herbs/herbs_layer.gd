@@ -9,7 +9,7 @@ extends MapLayer
 const ART := HerbPlant.ART
 const HOME := "town"
 const WINDOW := Vector2i(62, 10)
-const WOOL := Vector2i(11, 19)
+const WOOL := Vector2i(11, 17)
 ## The glass the window fern comes up on: an old door in the snow by Linnea's.
 const PANE := Vector2i(6, 38)
 ## The bed's own cells, and the one its foot is in the middle of.
@@ -68,7 +68,7 @@ static func leave(view: MapView) -> void:
 	if came_of("foraging_1") and view.actors.get_node_or_null(^"herb_bunches") == null:
 		stand_on(view, WorldArt.sprite(ART, "bunches"), WINDOW, Vector2(8, 10)).name = "herb_bunches"
 	if came_of("foraging_2") and view.actors.get_node_or_null(^"herb_red_wool") == null:
-		_stand(view, WOOL, "red_wool", Vector2(8, 15))
+		_stand(view, WOOL, "red_wool", Vector2(5, 15))
 		for x in 3:
 			block(view, WOOL + Vector2i(x - 1, 0))
 

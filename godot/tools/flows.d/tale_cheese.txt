@@ -20,4 +20,4 @@ cheese-first-goose | --map town --town-tier 4 --at 40,33 --day 3 --hour 20:30 --
 # The Cheese Roll, as often as one likes, with Pip, or with half the village on the sixth of a season; the slate says who laid hands on it.
 cheese-roll | --map town --town-tier 3 --at 15,12 --day 3 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
 cheese-roll-day | --map town --town-tier 3 --at 15,12 --day 6 --hour 09:00 --tale cheese:told --cheese 1 --wait 2 | cheese=.*best.[1-9].* | town story
-cheese-slate | --map town --town-tier 3 --at 11,14 --day 3 --hour 11:00 --tale cheese:told --walk u --keys e,wait | plate=Hands.* | town story
+cheese-slate | --map town --town-tier 3 --at 16,13 --day 3 --hour 11:00 --tale cheese:told --walk d --keys e,wait | plate=Hands.* | town story
