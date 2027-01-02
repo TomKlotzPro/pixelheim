@@ -59,7 +59,7 @@ static func due(progression: ProgressionState, settlement: SettlementState) -> b
 ## A main quest step of the `bells` kind is met while the night runs past
 ## its beat, or once the night is over.
 static func step_met(when: Dictionary, progression: ProgressionState) -> bool:
-	return progression.bells >= int(when["beat"]) or over(progression)
+	return (progression.bells >= int(when["beat"]) and progression.bells != SIT) or over(progression)
 
 
 static func beat_name(beat: int) -> String:

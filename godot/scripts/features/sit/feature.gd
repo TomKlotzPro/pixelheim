@@ -17,7 +17,8 @@ func flags_after() -> String:
 
 
 ## `--sit <part>`: everything read, everybody home, and the evening at that part
-## ("asked": Maren about to ask).
+## ("asked": Maren about to ask; "last": the one lamp left; "given": the lantern and
+## the cheese in hand).
 func before_first_map(flags: HarnessFlags) -> void:
 	var part := flags.value("--sit")
 	if part == "":
@@ -38,6 +39,14 @@ func before_first_map(flags: HarnessFlags) -> void:
 	if not flags.has("--town-tier"):
 		GameState.settlement.town_tier = 3
 	GameState.holdings.come_home(true)
+	if part in ["last", "given"]:
+		for row in Sit.doors(GameState.settlement.settlers, GameState.town_tier()):
+			GameState.mark_seen(Sit.OUT + row["who"])
+		if part == "given":
+			GameState.mark_seen(Sit.GIVEN)
+		part = Sit.LAMPS
+	if part == "asked":
+		GameState.world.steps = Bells.dusk(GameState.world.steps)
 	if part in Sit.PARTS:
 		GameState.world.steps = Sit.hour(part, GameState.world.steps)
 		for name: String in Sit.PARTS.slice(0, Sit.PARTS.find(part) + 1):
@@ -81,6 +90,7 @@ static func go(world: World, part: String) -> void:
 	Sit.begin(GameState, part)
 	await world.hushed_build(true)
 	await world.go(world.load_map(Sit.PLACES[part]), STARTS[part], Passage.CUT)
+	tend(world)
 
 
 ## The evening's stage on the map the hero is on, null for none.
@@ -113,11 +123,14 @@ static func objective(world: World) -> String:
 func placed(folk: Array, map_id: String) -> Array:
 	if not Sit.on(GameState.progression):
 		return folk
-	return Sit.folk(GameState.settlement.settlers, GameState.town_tier()) if map_id == "town" else []
+	if map_id == Sit.PLACES[Sit.CLIMB]:
+		return Sit.at_the_top(GameState.settlement.settlers, GameState.town_tier())
+	return Sit.folk(GameState.settlement.settlers, GameState.town_tier(), Sit.GIVEN in GameState.progression.story_seen) if map_id == "town" else []
 
 
 func every_second(world: World) -> void:
 	tend(world)
+	stepped(world)
 
 
 func stepped(world: World) -> void:

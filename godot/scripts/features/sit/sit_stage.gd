@@ -14,6 +14,15 @@ func _enter_tree() -> void:
 	add_child(words)
 
 
+## Whatever it changed of the world goes back with it.
+func _exit_tree() -> void:
+	world.lights.hush = 0.0
+	if world.camera_rig.is_inside_tree() and not world.camera_rig.follows:
+		world.camera_rig.take_back()
+	if is_instance_valid(world.hud) and world.hud.root != null:
+		quiet_hud(false)
+
+
 ## The hero come onto another cell.
 func stepped(_cell: Vector2i) -> void:
 	pass

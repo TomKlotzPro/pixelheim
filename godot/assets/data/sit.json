@@ -1,5 +1,5 @@
 {
-  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `lastLamp`: Morvax at his door. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
+  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
   "asked": {
     "lines": [
       "(Maren is standing under the bell with the rope in her hand. She isn't pulling it.)",
@@ -88,12 +88,13 @@
     ["villager_bram", "(He puts a whole wheel under your arm, and doesn't quite let go.) It's the good one. Tell him it's the good one."]
   ],
   "passing": [
-    {"at": [17, 26], "line": "\"Is that a lamp? Put it out. Please. I can't not look at it.\""},
-    {"at": [18, 18], "line": "\"A thing chained a hundred years will burn anything.\""},
-    {"at": [24, 15], "line": "\"You walk like someone with a letter. ...It won't be for me.\""},
-    {"at": [30, 11], "line": "\"We went up. I agreed. I was wrong.\""},
-    {"at": [23, 9], "line": "\"New one by the bridge. Crooked. Tell her.\""}
+    {"at": [17, 24], "line": "\"Is that a lamp? Put it out. Please. I can't not look at it.\""},
+    {"at": [12, 20], "line": "\"A thing chained a hundred years will burn anything.\""},
+    {"at": [19, 17], "line": "\"You walk like someone with a letter. ...It won't be for me.\""},
+    {"at": [25, 13], "line": "\"We went up. I agreed. I was wrong.\""},
+    {"at": [22, 9], "line": "\"New one by the bridge. Crooked. Tell her.\""}
   ],
+  "road": {"begins": "(Up. There is only the one road.)", "goes_on": "(Behind the forge the rock goes on, up into the dark.)"},
   "lastLamp": {
     "who": "mountain_morvax",
     "at": [21, 6],

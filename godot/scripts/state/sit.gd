@@ -19,8 +19,16 @@ const MARK := "sit:"
 ## Maren was told to ring them.
 const RUNG := "sit:rung"
 const OUT := "sit:out:"
-## How long after the evening has begun each part does, in minutes of the clock.
-const HOURS := {LAMPS: 0.0, CLIMB: 110.0, SUMMIT: 200.0, RIVETS: 270.0}
+## The lantern and the cheese in the hero's arms.
+const GIVEN := "sit:given"
+## How long after the evening each part begins, in minutes of the clock.
+const HOURS := {CLIMB: 110.0, SUMMIT: 200.0, RIVETS: 270.0}
+## The share of the day gone by when it does (Bells.night_start).
+const LATE := 0.72
+## The foot of the way out to the gate, where the first two stand, and how far to
+## either side of it.
+const WAY_OUT := Vector2i(40, 12)
+const WAY_WIDE := 2
 ## Where each part is played.
 const PLACES := {LAMPS: "town", CLIMB: "mountain_road", SUMMIT: "summit", RIVETS: "summit", HOME: "town"}
 
@@ -98,25 +106,45 @@ static func dark(settlers: Array, town_tier: int, progression: ProgressionState)
 
 
 ## Everybody out tonight where the evening has them, as villagers: at their doors,
-## those who only watch, and the one with the clapper.
-static func folk(settlers: Array, town_tier: int) -> Array[Dictionary]:
+## those who only watch, and the one with the clapper; once the lamps are out and the
+## lantern `given`, along the way to the gate.
+static func folk(settlers: Array, town_tier: int, given := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var last := holder(settlers, town_tier)
 	for row: Dictionary in doors(settlers, town_tier) + [last] + doc()["watch"]:
 		var npc := Bells.person(row, settlers, town_tier).duplicate()
 		if npc.is_empty() or (row != last and row["who"] == last.get("who", "")):
 			continue
-		npc.merge({"mapId": "town", "x": int(row["at"][0]), "y": int(row["at"][1]), "wander": false, "lines": [row["line"]], "face": row.get("face", "down")}, true)
+		var at := Vector2i(row["at"][0], row["at"][1])
+		var face := String(row.get("face", "down"))
+		if given:
+			var west := out.size() % 2 == 0
+			at = Vector2i(WAY_OUT.x + (-WAY_WIDE if west else WAY_WIDE), WAY_OUT.y - out.size() / 2)
+			face = "right" if west else "left"
+		npc.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [row["line"]], "face": face}, true)
 		npc.erase("stall")
 		out.append(npc)
 	return out
 
 
+## Who is at the top of the road: Morvax, by his forge, wherever he lives by now.
+static func at_the_top(settlers: Array, town_tier: int) -> Array[Dictionary]:
+	var row: Dictionary = doc()["lastLamp"]
+	var him := Bells.person(row, settlers, town_tier)
+	if him.is_empty():
+		him = Npcs.by_id(row["who"], settlers)
+	return [him.merged({"mapId": PLACES[CLIMB], "x": int(row["at"][0]), "y": int(row["at"][1]), "wander": false, "lines": row["lines"], "face": "down"}, true)]
+
+
 ## The clock as `name` begins, from `steps`: the lamps late in the evening, the road
 ## by the deep of the night, the summit in its last hours, home at sunrise.
 static func hour(name: String, steps: float) -> float:
-	var night := Bells.night_start(steps)
-	return Bells.morning(night) if name == HOME else maxf(steps, night + HOURS[name])
+	if name == LAMPS:
+		return Bells.night_start(steps)
+	if name == HOME:
+		return Bells.morning(steps)
+	var day := float(DayNight.DAY_CYCLE_STEPS)
+	return maxf(steps, (floorf(steps / day) + LATE) * day + HOURS[name])
 
 
 ## The next part begun, at its hour.

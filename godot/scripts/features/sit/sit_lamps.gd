@@ -13,6 +13,11 @@ const REACH := 62.0
 ## A door takes the street lamps within so many cells of it.
 const TAKES := 11.0
 const INK := Color(1.0, 0.74, 0.4)
+## How long they look up; how dark it is without a lamp (LightRig.hush); and the row
+## of the gate's arch.
+const STARS_S := 13.0
+const DARKER := 0.8
+const GATE_ROW := 4
 ## How long each way with a lamp takes, and how its light goes (_put_out).
 const WAYS := {"snuff": 0.12, "pinch": 0.3, "blow": 0.9, "cover": 2.2, "down": 2.8}
 
@@ -20,10 +25,17 @@ const WAYS := {"snuff": 0.12, "pinch": 0.3, "blow": 0.9, "cover": 2.2, "down": 2
 var _lit := {}
 var _last := {}
 var _music := SitMusic.new()
+var _leaves := false
+var _bowed: Array[Npc] = []
 
 
 func _ready() -> void:
 	add_child(_music)
+	if Sit.GIVEN in GameState.progression.story_seen:
+		_music.thin(1, 1)
+		_all_dark()
+		_off()
+		return
 	_music.thin(dark(), all())
 	for row in rows():
 		if Sit.is_out(row["who"], GameState.progression):
@@ -64,6 +76,11 @@ func _stand(at: Vector2) -> Dictionary:
 
 func interact(cell: Vector2i) -> bool:
 	if busy:
+		return true
+	if _leaves:
+		var near: Npc = world.folk.beside().get("who")
+		if near != null and not near.greeting:
+			near.greet(world.player.global_position - near.position, true)
 		return true
 	if _left() == 0 and _by_last(cell):
 		_end()
@@ -138,8 +155,9 @@ func _put_out(of: Dictionary, way: String) -> void:
 	world.view.props.add_child(SitSmoke.new(lamp.position - Vector2(0, 11)))
 
 
-## Its house and the street lamps near it, one after another from the door out; at
-## once for a lamp put out before this map was drawn (`told`).
+## Its house and the street lamps near it, one after another from the door out, and
+## with the last door whatever still burns; at once for a lamp put out before this
+## map was drawn (`told`).
 func _darken(row: Dictionary, told: bool) -> void:
 	var door := Vector2(row["door"][0], row["door"][1])
 	var gone: Array = []
@@ -149,7 +167,8 @@ func _darken(row: Dictionary, told: bool) -> void:
 	for lamp: Dictionary in world.view.lamps:
 		if is_instance_valid(lamp["flame"]) and not lamp.get("out", false):
 			gone.append([door.distance_to(lamp["cell"]) + 3.0, lamp])
-	gone = gone.filter(func(one: Array) -> bool: return one[0] <= TAKES)
+	var reach := TAKES if dark() < all() else INF
+	gone = gone.filter(func(one: Array) -> bool: return one[0] <= reach)
 	gone.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for one: Array in gone:
 		if not told and not still():
@@ -157,21 +176,108 @@ func _darken(row: Dictionary, told: bool) -> void:
 		LightsLayer.put_out(world.view, one[1])
 
 
-## The last lamp is out: everything else that burns in the village goes with it.
+## The last lamp is out: everything else that burns in the village goes with it, and
+## for a while there is only the night. Then somebody looks up.
 func _end() -> void:
 	busy = true
 	hold_hero(true)
+	words.hush()
+	quiet_hud(true)
 	world.player.drawing.reach()
 	await _put_out(_last, "pinch")
 	_music.thin(1, 1)
+	_all_dark()
+	await wait(3.4)
+	var sky := SitSky.new()
+	sky.folk = _backs()
+	add_child(sky)
+	_look_off(MapView.TILE * -7.0, SitSky.COMES_S)
+	_under_the_stars()
+	await sky.look_up(STARS_S)
+	_look_off(0.0, SitSky.GOES_S)
+	await sky.look_down()
+	world.camera_rig.take_back()
+	_give()
+
+
+## What is said under them.
+func _under_the_stars() -> void:
+	await wait(SitSky.COMES_S + 1.8)
+	await words.say(Sit.doc()["stars"][0], true)
+	await wait(0.8)
+	words.say(Sit.doc()["stars"][1], true)
+
+
+## Every window and lamp out, the hero's own too, and the night as dark as it is.
+func _all_dark() -> void:
 	for pane in world.view.panes:
 		LightsLayer.put_out(world.view, pane)
 	LightsLayer.lamps_out(world.view)
-	quiet_hud(true)
+	world.lights.lantern.set_meta("unlit", true)
+	create_tween().tween_property(world.lights, "hush", DARKER, 0.0 if still() else 2.0)
+
+
+## The view so far up off the hero, in the map's pixels.
+func _look_off(up: float, seconds: float) -> void:
+	var rig := world.camera_rig
+	rig.follows = false
+	if not still():
+		create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_property(rig.camera, "global_position:y", world.player.position.y + up, seconds)
+
+
+## Everybody's frames, from behind, the hero's first.
+func _backs() -> Array[SpriteFrames]:
+	var out: Array[SpriteFrames] = [world.player.sprite.sprite_frames]
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		if villager.sprite != null and villager.sprite.sprite_frames.has_animation("idle_up") and not villager.is_queued_for_deletion():
+			out.append(villager.sprite.sprite_frames)
+	return out.slice(0, 15)
+
+
+## The lantern and the cheese, and the way to the gate, with everybody along it.
+func _give() -> void:
+	var pages: Array = Sit.doc()["given"]
+	GameState.mark_seen(Sit.GIVEN)
+	GameState.save_now(GameState.QUIET)
+	var box := DialogueBox.new()
+	box.npc = {"id": "sit", "lines": pages.map(func(page: Array) -> String: return page[1]), "turns": pages.map(func(page: Array) -> Dictionary:
+		var who := Npcs.by_id(page[0], [])
+		return {"name": who["name"], "sprite": who["sprite"]})}
+	box.npc.merge(box.npc["turns"][0])
+	box.must_hear = true
+	GameState.dialogue_closed.connect(func(_who: String) -> void: _off(), CONNECT_ONE_SHOT)
+	world.add_child(box)
+
+
+func _off() -> void:
+	SitLoad.give(world.player)
+	Sound.play("lantern_lit", true, 1.0, -6.0)
+	world.folk.respawn()
+	world.folk.keep_hours(true)
+	quiet_hud(false)
+	hold_hero(false)
+	busy = false
+	_leaves = true
+
+
+## Whoever stands along the way out bows as the one lamp goes by, and the gate is
+## the way up.
+func stepped(cell: Vector2i) -> void:
+	if not _leaves or busy:
+		return
+	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+		if villager not in _bowed and absi(villager.cell.y - cell.y) <= 1 and absi(villager.cell.x - cell.x) <= 5:
+			_bowed.append(villager)
+			villager.greet(world.player.global_position - villager.position, true)
+	if cell.y <= GATE_ROW:
+		busy = true
+		SitFeature.go(world, Sit.CLIMB)
 
 
 func lead() -> Dictionary:
 	var place := Sit.doc()["next"] as Dictionary
+	if _leaves:
+		return Bearing.at_place("", place["gate"], "town", Vector2i(40, GATE_ROW))
 	for row in rows():
 		if _lit.has(row["who"]):
 			return Bearing.at_place("", String(place["lamps"]) % [dark(), all()], "town", Vector2i(row["at"][0], row["at"][1]))
@@ -180,4 +286,4 @@ func lead() -> Dictionary:
 
 
 func says() -> String:
-	return "lamps:%d/%d" % [dark(), all()]
+	return "lamps:%d/%d%s" % [dark(), all(), ",given" if _leaves else ""]
