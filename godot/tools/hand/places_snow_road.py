@@ -282,9 +282,12 @@ def kite_tree():
     def kite(n):                                              # one flat cloth on two sticks, a corner of it gone
         m = poly(c.h, c.w, [A, B, D, E]) & ~poly(c.h, c.w, [(34, 13), (28, 14), (26, 17), (27, 19), (23, 22), (26, 28)])
         low = (yy - E[1]) * (B[0] - E[0]) - (xx - E[0]) * (B[1] - E[1]) > 0
-        n.fill(m, 'wine', np.where(low, 2, 3)); n.fill(m & ~low & (xx + yy < 34), 'wine', 4)
-        n.fill(m & low & ~move(low, 0, 1), 'wine', 1)         # the stick's shadow on it
-        n.line(*E, *B, C(GREY, 5)); n.line(*A, *D, C(GREY, 4))
+        right = (yy - A[1]) * (D[0] - A[0]) - (xx - A[0]) * (D[1] - A[1]) < 0
+        red = low == right                                    # in quarters, as it flies (things_village.kite)
+        n.fill(m & red, 'wine', np.where(low, 2, 3)); n.fill(m & ~red, 'drift', np.where(low, 5, 4))
+        under = m & low & ~move(low, 0, 1)                    # the stick's shadow on it
+        n.fill(under & red, 'wine', 1); n.fill(under & ~red, 'drift', 3)
+        n.line(*E, *B, C('oak', 2)); n.line(*A, *D, C('oak', 2))
         n.line(17, 13, 17, 15, C('hide', 4)); n.line(18, 12, 18, 14, C('hide', 5)); n.dot(16, 14, C('hide', 4))   # a patch: it has been mended before
     lay(c, kite)
     tail = slack(18, 29, 24, 36, 0) + slack(24, 37, 21, 46, 0)

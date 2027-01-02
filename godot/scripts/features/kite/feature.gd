@@ -89,6 +89,7 @@ func every_second(world: World) -> void:
 		villager.add_child(_up)
 		if not GameState.settings.reduce_motion:
 			_up.play()
+		return
 
 
 func field_kite(_report: HarnessReport) -> String:
