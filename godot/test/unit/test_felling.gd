@@ -180,3 +180,14 @@ func test_every_kind_is_drawn_every_way() -> void:
 			assert_true(WorldArt.has(FelledLayer.ART, "%s_stem_%s" % [kind, way]) and WorldArt.has(FelledLayer.ART, "%s_crown_%s" % [kind, way]), kind + way)
 			for frame in FellingPlay.FALL_S.size():
 				assert_true(WorldArt.has("fall_%s_summer" % kind, "%s_%d" % [way, frame]), "%s %s %d" % [kind, way, frame])
+
+
+## The prompt asks at every frame: what it is told beforehand leaves no cell out.
+func test_every_cell_one_may_press_e_on_is_known_beforehand() -> void:
+	for row: Dictionary in Felling.all():
+		var about := Felling.about(row["mapId"])
+		assert_true(about.has(Felling.cell_of(row)), row["id"])
+		for way: String in row["lies"]:
+			assert_true(Felling.cells(row, way).all(func(cell: Vector2i) -> bool: return about.has(cell)), "%s %s" % [row["id"], way])
+	assert_true(Felling.about("overworld").has(Felling.cell_of(Felling.grove()[0])), "the pegs of the young wood")
+	assert_true(Felling.about("town_house").is_empty())

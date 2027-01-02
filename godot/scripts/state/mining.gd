@@ -210,6 +210,17 @@ static func faces() -> Array:
 	return Text.doc("mining")["faces"]
 
 
+static var _rocky := {}
+
+
+## Whether any face is on that map: asked at every frame, worked out once.
+static func has_rock(map_id: String) -> bool:
+	if _rocky.is_empty():
+		for row: Dictionary in faces():
+			_rocky[row["mapId"]] = true
+	return _rocky.has(map_id)
+
+
 static func face(id: String) -> Dictionary:
 	return Catalog.one(faces(), id)
 

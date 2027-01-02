@@ -21173,6 +21173,10 @@ msgid "There."
 msgstr ""
 
 #: assets/data/hands.json
+msgid "There. Where I tap."
+msgstr ""
+
+#: assets/data/hands.json
 msgid "They got out. I think they've made a friend on the inside."
 msgstr ""
 

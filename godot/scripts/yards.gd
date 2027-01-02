@@ -177,8 +177,8 @@ const PIECES := [
 	{"art": "trade_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
 	# And what came out of the forge: Bram's plough, before his new share and after, the ten
 	# spears of the guard, and whose marks are on Hilda's lintel.
-	{"art": "trade_plough", "cell": Vector2i(27, 32), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
-	{"art": "trade_plough_new", "cell": Vector2i(27, 32), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
+	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
+	{"art": "trade_plough_new", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
 	{"art": "trade_spears", "cell": Vector2i(61, 21), "age": 1, "needs": "tale:smithing_2"},
 	{"art": "trade_mark", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "till": "tale:smithing_3"},
 	{"art": "trade_marks", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "needs": "tale:smithing_3"},

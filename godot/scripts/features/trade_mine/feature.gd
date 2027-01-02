@@ -55,6 +55,8 @@ static func _before(world: World, id: String) -> bool:
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
+	if not Mining.has_rock(world.map.id):
+		return null
 	if MineFaces.at(world.map, cell).is_empty() and not _way_in(world.map, cell) and not _cart(world.map, cell):
 		return null
 	return Rect2(Vector2(cell) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE))

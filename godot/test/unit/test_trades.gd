@@ -69,6 +69,9 @@ func test_a_save_of_before_keeps_every_recipe_it_could_make() -> void:
 		for other: String in ["joinery", "sewing"]:
 			assert_gte(int(hero.jobs[other]["level"]), level, "%s came out of the forge" % other)
 		assert_eq(Trades.step("mining", hero), Trades.UNTAUGHT, "nobody has shown them")
+		# What the forge used to make and Gudrun makes now, at the level it had.
+		for piece: Array in [["emberwood_staff", 4], ["greenwood_buckler", 6], ["deeproot_bow", 7]]:
+			assert_true(level < piece[1] or BenchWall.knows(Economy.recipe("craft_" + piece[0]), hero), "%s at %d" % [piece[0], level])
 		var once := hero.jobs.duplicate(true)
 		Trades.settle(hero)
 		assert_eq(hero.jobs, once, "settled once and for all")

@@ -197,6 +197,7 @@ func _land() -> void:
 			Sound.play("hit_blunt", true, 0.8, -3.0)
 			over.sparks(where, 3, 0.4)
 			winced = 0.0
+			_says("amiss")
 		Forging.TOO_COLD:
 			Sound.play("ui_deny", true, 1.0, -4.0)
 			Sound.play("hit_blocked", true, 1.0, -4.0)

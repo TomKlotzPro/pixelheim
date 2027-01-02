@@ -110,6 +110,9 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if play != null:
 		var target := play.target()
 		return target if target.has_area() else null
+	var about := Felling.about(world.map.id)
+	if not about.has(cell) and not about.has(world.player_cell):
+		return null
 	var here := Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE)
 	var row := _row_at(world, cell)
 	if not row.is_empty():

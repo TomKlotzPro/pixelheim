@@ -73,6 +73,26 @@ static func under(row: Dictionary) -> Array[Vector2i]:
 	return out
 
 
+static var _about := {}
+
+
+## Every cell of a map a marked tree, its trunk whatever way it goes, a peg or what a bridge leads to is
+## ever on: worked out once, for what asks at every frame.
+static func about(map_id: String) -> Dictionary:
+	if not _about.has(map_id):
+		var cells_of := {}
+		for row: Dictionary in on_map(map_id) + grove().filter(func(one: Dictionary) -> bool: return one["mapId"] == map_id):
+			cells_of[cell_of(row)] = true
+			for way: String in row.get("lies", {}):
+				for cell in cells(row, way):
+					cells_of[cell] = true
+		for row: Dictionary in Text.doc("felling")["finds"] + Text.doc("felling")["stands"]:
+			for cell in under(row) if row["mapId"] == map_id else [] as Array[Vector2i]:
+				cells_of[cell] = true
+		_about[map_id] = cells_of
+	return _about[map_id]
+
+
 ## The side of a trunk `from` it points to: the way a tree goes that is notched there.
 static func side(from: Vector2) -> String:
 	if absf(from.x) > absf(from.y):
