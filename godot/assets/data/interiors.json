@@ -434,7 +434,7 @@
       ]
     },
     "pieces": [
-      ["window", 2, 0, 2],
+      ["window", 2, 0],
       ["wall_lamp", 3, 0, 6],
       ["coat_pegs", 4, 0, 8],
       ["wall_map_small", 11, 0, -6],
@@ -465,7 +465,7 @@
       "herbs:1": [["shelf_herbs", 11, 5]],
       "strongbox:1": [["strongbox", 5, 9, 3]],
       "barrel:1": [["casks", 3, 9, 2]],
-      "jewels:1": [["jewel_table", 3, 2, 4]]
+      "jewels:1": [["jewel_table", 3, 2, 6]]
     }
   },
   "town_house@2": {
@@ -494,7 +494,7 @@
       ["wall_lamp", 10, 0, 2],
       ["wall_map", 15, 0, 4],
       ["wall_lamp", 19, 0, 3],
-      ["window", 21, 0, 4],
+      ["window", 21, 0, 10],
       ["rug_green", 5, 3, 8],
       ["rug_diamond", 10, 6, 8],
       ["door_mat", 8, 9],
@@ -506,7 +506,7 @@
       ["armchair", 9, 4, 2, 4],
       ["shelf_own", 12, 2],
       ["bench", 2, 5, 0, -6],
-      ["plant_1", 23, 3],
+      ["plant_1", 23, 2],
       ["post_lamp", 15, 6, 6],
       ["counter_bench", 17, 5],
       ["stool", 18, 6, 0, 3],
@@ -525,7 +525,7 @@
       "named:1": [["named_page", 2, 0, 4]],
       "named:2": [["named_page", 2, 0, 2], ["named_key", 3, 0, 2]],
       "named:3": [["named_three", 2, 0, 8]],
-      "named:4": [["named_three", 2, 0, 8], ["named_ledger", 22, 0, 6]],
+      "named:4": [["named_three", 2, 0, 8], ["named_ledger", 20, 0, -5]],
       "stands:1": [["outfit_stand", 3, 7, -1, 2]],
       "stands:2": [["outfit_stand", 3, 7, -1, 2], ["outfit_stand", 5, 7, -1, 2]],
       "bed:1": [["bed_plain", 2, 2]],
@@ -610,7 +610,7 @@
       "stands:3": [["outfit_stand", 3, 7, -1, 2], ["outfit_stand", 5, 7, -1, 2], ["outfit_stand", 7, 7, -1, 2]],
       "bed:1": [["bed_plain", 2, 2]],
       "bed:2": [["bed_good", 2, 2], ["nightstand", 3, 2, 3]],
-      "bed:3": [["bed_canopy", 2, 2, 3]],
+      "bed:3": [["bed_canopy", 2, 2, 3], ["nightstand", 4, 2, -7]],
       "hearth:1": [["hearth_home_pot", 7, 2]],
       "hearth:2": [["hearth_home_pot", 7, 2], ["shelf_bread", 9, 2, 6]],
       "study:1": [["shelf_books", 26, 5]],
