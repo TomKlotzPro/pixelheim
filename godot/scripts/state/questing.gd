@@ -608,13 +608,19 @@ func _lying(asked: Dictionary) -> int:
 
 ## The soldier `id` of Greyhold's garrison told that the watch is over: kept in
 ## the story ledger, and counted for whoever asked for the old guard's rest.
-func relieve(id: String) -> void:
+## The XP it taught, 0 told twice.
+func relieve(id: String) -> int:
 	if Garrison.relieved(id, owner.progression):
-		return
+		return 0
 	owner.mark_seen(Garrison.LEDGER + id)
 	var lines := owner.spoils.count_for_quests({"id": Garrison.GUARD})
+	var xp := Garrison.taught(owner.hero.level)
+	var level_line := owner.spoils.earn_xp(xp)
+	if level_line != "":
+		lines.append(level_line)
 	if not lines.is_empty():
 		owner.noted.emit(lines)
+	return xp
 
 
 ## Deliveries' progress as their items come and go: "Reeds: 2/3." in the
