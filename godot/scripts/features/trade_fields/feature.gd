@@ -9,6 +9,8 @@ extends Feature
 const STANDS_S := 0.36
 const STRAW := [Color("ffe9a0"), Color("f0c860"), Color("c89040")]
 const SUN := [Color(1.0, 0.94, 0.7, 0.8), Color(1.0, 0.86, 0.5, 0.6)]
+## Six in the evening, in steps from the morning's first: when the last of it is down.
+const DONE_AT := 720.0
 
 ## The last one's swings lost and its grade, for the report.
 var _went := ""
@@ -26,11 +28,9 @@ static func _today() -> int:
 	return Gathering.day_of(GameState.world.steps)
 
 
-## The field whose scythe is there, or right where the hero stands: its fence is thin, and one
-## comes up against it.
 static func _scythe_at(world: World, cell: Vector2i) -> Dictionary:
 	for row: Dictionary in Reaping.on_map(world.map.id):
-		if Reaping.cell_of(row["scythe"]) in [cell, Packs.cell_of(world.player.position)]:
+		if Reaping.cell_of(row["scythe"]) == cell:
 			return row
 	return {}
 
@@ -40,6 +40,16 @@ static func _handful(world: World, cell: Vector2i) -> int:
 	if world.map.id != Reaping.strip()["mapId"] or Tales.beat(Reaping.strip()["tale"], GameState).get("id", "") != "sow":
 		return -1
 	return Reaping.handful(cell, GameState.world.mown)
+
+
+## Perrine's, once Bram has shown how it's done: the same field, when it has come back by itself.
+## It stands there till somebody feels like it.
+func needs(state: Node) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for row: Dictionary in Reaping.all() if Tales.told("farming_1", state) else []:
+		if Reaping.look(row["id"], state.world.mown, Gathering.day_of(state.world.steps)) == "gold":
+			out.append({"id": "want:" + row["id"], "kind": "want", "who": row["for"], "says": row["asks"], "way": Bearing.at_place.bind(row["asks"], row["why"], row["mapId"], Reaping.cell_of(row["scythe"])), "pays": int(row["pays"][Afternoons.GOOD]), "worth": Needs.worth("want"), "taken": false})
+	return out
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
@@ -65,6 +75,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var look := Reaping.look(row["id"], GameState.world.mown, _today())
 	if not Tales.begun("farming_1", GameState) and not Tales.told("farming_1", GameState):
 		look = "untaught"
+	elif look == "gold" and DayNight.is_night(GameState.world.steps):
+		look = "dark"
 	if look == "gold":
 		start(world, row)
 	else:
@@ -84,6 +96,9 @@ func _ended(how: int, world: World, row: Dictionary, screen: ReapingScreen) -> v
 	if how == Afternoons.MISSED:
 		return
 	GameState.world.mown[row["id"]] = {"day": _today(), "grade": how, "nest": screen.nest_stands}
+	# It took what there was of the afternoon: the village is in the same light.
+	GameState.world.steps = maxf(GameState.world.steps, _today() * DayNight.DAY_CYCLE_STEPS + DONE_AT)
+	world.folk.keep_hours()
 	Trades.keep(Reaping.TRADE, "wheat", how, GameState.hero)
 	Trades.find(Reaping.TRADE, "hare", GameState.hero)
 	if screen.nest_stands:
@@ -91,6 +106,8 @@ func _ended(how: int, world: World, row: Dictionary, screen: ReapingScreen) -> v
 	_went = "%s %d %s" % [row["id"], screen.lost, ["poor", "good", "superb"][how]]
 	if Tales.at("farming_1", "mow", GameState):
 		Tales.choose("farming_1", "mow", "well" if screen.nest_stands else "ill", GameState)
+	else:
+		Thanks.give("want", GameState)
 	GameState.save_now()
 	_stands(world, row, int(row["pays"][how]))
 
@@ -169,33 +186,28 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 
 ## `--reap bot`, the whole row by itself (`bot-poor`: too early now and then, and through the quail's
-## roof; `bot@6`, its first six seconds alone); `--reap play`, the scythe in hand, for the keys.
+## roof; `bot@6`, its first six seconds alone).
 func step_reap(h: Harness) -> void:
-	var said := h.flags.value("--reap")
-	var screen := start(h.world, Reaping.on_map(h.world.map.id)[0])
-	if said == "play":
-		return
+	await _played(h, start(h.world, Reaping.on_map(h.world.map.id)[0]), h.flags.value("--reap"))
+
+
+## `--shear bot`: the ewe held and shorn by itself; `bot-poor`, by a hand that never looks up;
+## `bot@4`, its first four seconds.
+func step_shear(h: Harness) -> void:
+	Ewe.bring(h.world.view)
+	Ewe.on(h.world).world = h.world
+	await _played(h, Ewe.on(h.world).hold(h.world), h.flags.value("--shear"))
+
+
+## `screen` left to itself, to its end or for the seconds `said` after an @.
+func _played(h: Harness, screen: GestureScreen, said: String) -> void:
 	screen.bot = true
-	screen.careless = "poor" in said
+	screen.set("careless", "poor" in said)
 	var till := GameClock.seconds() + (float(said.get_slice("@", 1)) if "@" in said else 60.0)
 	while is_instance_valid(screen) and not screen.is_queued_for_deletion() and GameClock.seconds() < till:
 		await h.get_tree().process_frame
 	if "@" not in said:
 		await h.get_tree().create_timer(2.6).timeout
-
-
-## `--shear bot`: the ewe held and shorn by itself; `bot@4`, its first four seconds; `play`, for the keys.
-func step_shear(h: Harness) -> void:
-	var said := h.flags.value("--shear")
-	Ewe.bring(h.world.view)
-	Ewe.on(h.world).world = h.world
-	var screen := Ewe.on(h.world).hold(h.world)
-	if screen == null or said == "play":
-		return
-	screen.bot = true
-	var till := GameClock.seconds() + (float(said.get_slice("@", 1)) if "@" in said else 60.0)
-	while is_instance_valid(screen) and not screen.is_queued_for_deletion() and GameClock.seconds() < till:
-		await h.get_tree().process_frame
 
 
 ## The ewe: woolly or shorn, and what she is at.
@@ -209,5 +221,13 @@ func field_mown(report: HarnessReport) -> String:
 		return ""
 	for screen: Node in report.world.get_children():
 		if screen is ReapingScreen and not screen.is_queued_for_deletion():
-			return "%d of %d down, %d lost, beat %.1f%s" % [mini(screen.cut, Reaping.ROW), Reaping.ROW, screen.lost, screen.beat, ", hers stands" if screen.nest_stands else ""]
+			return "%d of %d down, %d lost, beat %.1f, nest %s" % [mini(screen.cut, Reaping.ROW), Reaping.ROW, screen.lost, screen.beat, screen.nest_stands]
 	return _went if _went != "" else Reaping.look(Reaping.on_map(report.world.map.id)[0]["id"], GameState.world.mown, _today())
+
+
+func field_sown(report: HarnessReport) -> String:
+	if report.world.map == null or report.world.map.id != Reaping.strip()["mapId"]:
+		return ""
+	var places: int = Reaping.strip()["at"].size()
+	var sown := range(places).filter(func(i: int) -> bool: return GameState.world.mown.has(Reaping.SOWN + str(i))).size()
+	return "%d of %d" % [sown, places] if sown > 0 else ""

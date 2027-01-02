@@ -70,5 +70,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 
 ## The cloak they wear, "none" till it's sewn.
-func field_cloak(_report: HarnessReport) -> String:
+func field_cloak(report: HarnessReport) -> String:
+	if report.world.map == null:
+		return ""
 	return " ".join(Tailoring.cloak(GameState).values()) if Tailoring.has_cloak(GameState) else "none"

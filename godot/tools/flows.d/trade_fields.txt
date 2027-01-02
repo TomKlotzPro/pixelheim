@@ -2,8 +2,8 @@
 # Nobody has asked yet: the scythe is looked at. Asked for, E takes it, and the keys swing it.
 fields-scythe-before | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --walk d --keys e --wait 0.6 --lang en | mown=gold open=none plate=.*older.than.the.fence.* | trade town field
 fields-scythe | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait --wait 0.4 | mown=0.of.11.down.* open=reaping_screen | trade town screen
-fields-swing | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --reap play --keys wait,wait,e,wait --wait 0.4 | mown=[01].of.11.down,.[01].lost.* open=reaping_screen | trade town screen
-fields-leave | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --reap play --keys wait,esc,wait | mown=gold open=none tale=farming_1:mow.* | trade town screen
+fields-swing | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait,wait,e,wait --wait 0.4 | mown=[01].of.11.down,.[01].lost.* open=reaping_screen | trade town screen
+fields-leave | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait,esc,wait | mown=gold open=none tale=farming_1:mow.* | trade town screen
 # The whole row by itself: her tuft is left, and the sheaves stand up; then in a hurry, and through her roof; then with Reduce motion on.
 fields-reap | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --reap bot | mown=brams_wheat.0.superb tale=farming_1:judged.* floats=.*40.gold.* | trade town field story
 fields-reap-poor | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --reap bot-poor | mown=brams_wheat.[1-9].* tale=farming_1:roof.* | trade town field story
@@ -12,3 +12,15 @@ fields-reap-still | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --w
 fields-stooks | --map town --at 77,22 --town-tier 4 --day 20 --hour 11:00 --mown superb:1 --seen tale:farming_1 --walk d --keys e --wait 0.6 --lang en | mown=stooks plate=.*standing.up.to.dry.* | trade town field
 fields-green | --map town --at 77,22 --town-tier 4 --day 20 --hour 11:00 --mown superb:6 --seen tale:farming_1 --walk d | mown=green | trade town field
 fields-again | --map town --at 77,22 --town-tier 4 --day 20 --hour 11:00 --mown superb:12 --seen tale:farming_1 --walk d | mown=gold | trade town field
+# In the dark the scythe stays where it is.
+fields-dark | --map town --at 77,22 --town-tier 4 --day 3 --hour 23:00 --tale farming_1:mow --walk d --keys e --wait 0.6 --lang en | open=none plate=Not.in.the.dark.* | trade town night
+# The ewe is only wool till somebody asks; held, she is shorn by a hand that looks at her, by one that never does (by the river, for the crown's gardens are laid on her grass), and with Reduce motion on; and she is what one meets afterwards.
+fields-ewe | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 | ewe=woolly.* | trade town
+fields-shear | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot | ewe=shorn.* open=none tale=.*farming_2:judged.* | trade town screen story
+fields-shear-poor | --map town --at 59,34 --town-tier 4 --built royal_gardens --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot-poor | ewe=shorn.* open=none tale=.*farming_2:pieces.* | trade town screen
+fields-shear-still | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot still | ewe=shorn.* open=none | trade town screen
+# The bank by the river: a handful thrown, and what comes up of it by itself.
+fields-sow | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2 --tale farming_3:sow --walk d --keys e --wait 2 | sown=1.of.3.* | trade town field
+fields-sown | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2,tale:farming_3 --sown 3 | sown=3.of.3 traded=.*sheaf.*skeins.* | trade town field
+# A fleece in several pieces, as Bram tells it, and the seal all the same.
+fields-pieces | --map town --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear=ill --talk-to villager_bram --wait 0.6 --lang en | open=dialogue_box said=.*That's.her.back.* tale=.*farming_2:pieces.* | trade town story

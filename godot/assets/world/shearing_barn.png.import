@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwjvxibbfw5b4"
-path="res://.godot/imported/shearing_meadow.png-f3c2aae69e8eca0300a728c4b435b9a3.ctex"
+uid="uid://bv6cjg3ea4pj2"
+path="res://.godot/imported/shearing_barn.png-9fe966b63e6d8f08b266eb25be864e60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/shearing_meadow.png"
-dest_files=["res://.godot/imported/shearing_meadow.png-f3c2aae69e8eca0300a728c4b435b9a3.ctex"]
+source_file="res://assets/world/shearing_barn.png"
+dest_files=["res://.godot/imported/shearing_barn.png-9fe966b63e6d8f08b266eb25be864e60.ctex"]
 
 [params]
 

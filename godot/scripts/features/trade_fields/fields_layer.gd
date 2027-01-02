@@ -42,6 +42,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	for row: Dictionary in Reaping.on_map(view.data.id):
 		slices.add("mown", func() -> void:
 			raise(view, row)
+			block(view, Reaping.cell_of(row["scythe"]))
 			if Reaping.look(row["id"], GameState.world.mown, _today()) == "stooks":
 				for at: Array in row["stooks"]:
 					block(view, Reaping.cell_of(at)))

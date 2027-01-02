@@ -1,4 +1,4 @@
 # Sewing's harness flags: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --cloak | <cloth>[,<hem>,<emblem>] | the hero in their own cloth (HeroArt.CLOTHS), their scarf and whoever serves them; with the other two, in the cloak they sewed of it
---own-cloak | cut|fit[:bot] | Mira's table (SewingScreen), the hero's own cloak under the scissors, or only to be tried on; bot sews it to the end | own_cloak | 665
+--own-cloak | cut|fit[:bot] | Mira's table (SewingScreen), the hero's own cloak under the scissors, or only to be tried on; bot sews it to the end | own_cloak | 743

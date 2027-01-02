@@ -32,23 +32,23 @@ static func on(at: World) -> Ewe:
 
 
 static func shorn() -> bool:
-	return Tales.told(_tale(), GameState) or Tales.beat(_tale(), GameState).get("id", "") == "judged"
+	return Tales.told(_tale(), GameState) or Tales.beat(_tale(), GameState).get("id", "") in ["judged", "pieces"]
 
 
 static func _tale() -> String:
 	return Text.doc("fields")["ewe"]["tale"]
 
 
-## Into her meadow, once Bram has spoken of her or is about to.
+## Onto her grass, once Bram has spoken of her or is about to.
 static func bring(view: MapView) -> void:
 	var row: Dictionary = Text.doc("fields")["ewe"]
 	if view.data.id != row["mapId"] or not view.actors.is_inside_tree() or not (Tales.told("farming_1", GameState) or Tales.begun(row["tale"], GameState)) or view.actors.get_tree().get_first_node_in_group(GROUP) != null:
 		return
 	var ewe := Ewe.new()
 	ewe.add_to_group(GROUP)
-	ewe._pen = Rect2(row["pen"][0], row["pen"][1], row["pen"][2], row["pen"][3])
-	ewe._pen = Rect2(ewe._pen.position * MapView.TILE, ewe._pen.size * MapView.TILE)
-	ewe.position = (ewe._pen.get_center() + Vector2(8, -4)).round()
+	var pen: Array = row["moved" if Royal.GARDENS in GameState.settlement.projects else "pen"]
+	ewe._pen = Rect2(Vector2(pen[0], pen[1]) * MapView.TILE, Vector2(pen[2], pen[3]) * MapView.TILE)
+	ewe.position = ewe._pen.get_center().round()
 	view.actors.add_child(ewe)
 	ewe._dress()
 
@@ -112,7 +112,7 @@ func _turn(next: int, seconds: float) -> void:
 	_till = seconds
 
 
-## Off to the far side of her meadow, without running: she has her dignity.
+## Off to the far side of her grass, without running: she has her dignity.
 func _leave(hero: Player) -> void:
 	var spots: Array[Vector2] = []
 	for i in 9:
@@ -138,7 +138,7 @@ func hold(at: World) -> ShearingScreen:
 			return
 		Trades.keep(Reaping.TRADE, "wool", how, GameState.hero)
 		Trades.find(Reaping.TRADE, "burr", GameState.hero)
-		Tales.go_on(_tale(), GameState)
+		Tales.choose(_tale(), "shear", "well" if how == Afternoons.SUPERB else "ill", GameState)
 		GameState.save_now()
 		_dress()
 		_leave(at.player)

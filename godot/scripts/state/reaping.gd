@@ -12,8 +12,8 @@ const TRADE := "farming"
 const ROW := 11
 const NEAR := 0.16
 ## The beat one starts at, in seconds to and fro, and how slow and how quick one may make it.
-const BEAT := 1.7
-const BEATS := Vector2(1.0, 2.3)
+const BEAT := 1.9
+const BEATS := Vector2(1.2, 2.6)
 ## A row with no more swings lost than this was cut by somebody who knows how.
 const LOST := 2
 ## What the third piece sowed, in WorldState.mown too: each handful by its number.
@@ -96,7 +96,7 @@ static func beat_after(beat: float, phase: float) -> float:
 ## Which swing of the row the quail lives under that day: never the first ones, nor the last,
 ## which have the village behind them.
 static func tuft(today: int) -> int:
-	return 3 + absi(hash("quail %d" % today)) % 4
+	return 3 + absi(hash("quail" + str(today))) % 4
 
 
 static func grade(lost: int, nest_stands: bool) -> int:

@@ -187,7 +187,7 @@ def skeins():
     return roomy(c, 18, 31)
 
 
-BLOOM = {'s': C('leaf', 3), 'S': C('leaf', 4), 'l': C('leaf', 2), 'b': C('blue', 3), 'B': C('blue', 4), 'v': C('blue', 2), 'r': C('red', 3), 'R': C('red', 4), 'x': C('red', 1), 'w': C('plaster', 5), 'W': C('plaster', 4), 'y': C('gold', 4), 'k': INK}
+BLOOM = {'s': C('leaf', 3), 'S': C('leaf', 4), 'l': C('leaf', 2), 'b': C('blue', 2), 'B': C('blue', 3), 'v': C('blue', 1), 'r': C('red', 3), 'R': C('red', 4), 'x': C('red', 1), 'w': C('plaster', 5), 'W': C('plaster', 4), 'y': C('gold', 4), 'k': INK}
 HEADS = {'corn': ('b.b', 'BbB', '.v.'), 'poppy': ('.RR.', 'RRrr', 'RkkR', '.rx.'), 'daisy': ('.w.', 'wyw', '.W.')}
 
 
@@ -210,7 +210,7 @@ def strip(seed, age):
             c.dot(x + (j > tall * .6) * (i % 3 - 1), y - j, BLOOM['S' if j > tall * .5 else 's' if j else 'l'])
         c.dot(x - 1, y - tall // 2, BLOOM['s']); c.dot(x + 1, y - tall // 3, BLOOM['l'])
         if age > 1:
-            kind = HEADS[('corn', 'corn', 'poppy', 'corn', 'daisy')[(i + seed) % 5]]
+            kind = HEADS[('corn', 'corn', 'poppy', 'corn', 'corn', 'corn', 'daisy')[(i + seed) % 7]]
             c.map(x - 1 + (i % 3 - 1), y - tall - len(kind) + 1, kind, BLOOM)
     return cut(c)
 

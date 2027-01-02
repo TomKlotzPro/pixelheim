@@ -30,7 +30,7 @@
       "do": "own",
       "text": "Sow the bank below the south street",
       "hint": "Three places, along the river, below the square. A handful to the left, a handful to the right.",
-      "at": {"mapId": "town", "cell": [42, 35]}
+      "at": {"mapId": "town", "cell": [45, 35]}
     },
     {
       "id": "judged",
