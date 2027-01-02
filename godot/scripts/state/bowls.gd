@@ -38,6 +38,8 @@ var score: Array[int] = [0, 0]
 var to := 7
 ## Whose turn to throw the first ball of the next end.
 var first := OURS
+## The balls each side has lost this end for being seen cheating.
+var fined: Array[int] = [0, 0]
 
 
 func _init(ground: Vector2, until := 7) -> void:
@@ -48,11 +50,24 @@ func _init(ground: Vector2, until := 7) -> void:
 ## A new end: the balls taken up, the pig where it lies now.
 func new_end(where: Vector2) -> void:
 	balls = []
+	fined = [0, 0]
 	pig = where
 
 
 func left(side: int) -> int:
-	return BALLS - balls.filter(func(ball: Dictionary) -> bool: return ball["side"] == side).size()
+	return BALLS - fined[side] - balls.filter(func(ball: Dictionary) -> bool: return ball["side"] == side).size()
+
+
+## `side` seen cheating: its best ball down is off the ground, or one it had in hand. Which
+## of `balls` it was, -1 for none of them.
+func fine(side: int) -> int:
+	var at := balls.find(best(side))
+	if at >= 0:
+		balls.remove_at(at)
+	elif left(side) == 0:
+		return -1
+	fined[side] += 1
+	return at
 
 
 ## Who throws next: whoever doesn't have the point, while they have a ball; -1 when all

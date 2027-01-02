@@ -149,3 +149,34 @@ func test_the_view_walks_over_with_the_hero() -> void:
 		assert_lt(furthest, 6.0, "%s: no jump on the way" % said)
 		assert_true(rig.settled(), "%s: held by the new map alone in the end" % said)
 		assert_almost_eq(rig.view_centre().y, world.player.position.y, 14.0, "%s: and on the hero" % said)
+
+
+## A talk's window takes the foot of the view: whoever stands under it is seen over it, on
+## the map's last rows too, whoever is in sight already moves nothing, and once it is over
+## the view is where it was.
+func test_a_talk_s_window_hides_nobody() -> void:
+	var still: bool = GameState.settings.reduce_motion
+	GameState.settings.reduce_motion = true
+	for each: Array in [[450.0, 530.0, 380.0, true], [880.0, 890.0, 420.0, true], [450.0, 460.0, 490.0, false]]:
+		var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+		world.player = preload("res://test/bare_hero.gd").new()
+		world.add_child(world.player)
+		var rig := PlainRig.new()
+		rig.world = world
+		world.add_child(rig)
+		rig.set_physics_process(false)
+		world.player.position = Vector2(700, each[0])
+		rig.attach(world.player)
+		rig.set_bounds(Rect2(0, 0, 1600, 900))
+		rig.update(1.0 / 60.0)
+		var was := rig.view_centre()
+		var feet := func() -> float: return 360.0 + (float(each[1]) - rig.view_centre().y) * rig.camera.zoom.y
+		assert_eq(feet.call() > each[2], each[3], "%s: under the window, or not" % [each])
+		rig.make_room(each[2], each[1])
+		await wait_process_frames(3)
+		assert_lte(float(feet.call()), float(each[2]), "%s: over it now" % [each])
+		assert_eq(rig.view_centre() == was, not each[3], "%s: and no more than it takes" % [each])
+		rig.take_room_back()
+		await wait_process_frames(3)
+		assert_almost_eq(rig.view_centre(), was, Vector2.ONE * 0.5, "%s: back where it was" % [each])
+	GameState.settings.reduce_motion = still

@@ -64,6 +64,19 @@ func test_whoever_has_not_the_point_throws_and_the_nearest_count() -> void:
 	assert_eq([game.score[0], game.won_by()], [7, Bowls.OURS])
 
 
+func test_whoever_is_seen_cheating_loses_a_ball() -> void:
+	var game := Bowls.new(GROUND)
+	game.new_end(Vector2(200, 40))
+	for one: Array in [[Bowls.OURS, 176], [Bowls.THEIRS, 150], [Bowls.THEIRS, 184]]:
+		game.balls.append({"at": Vector2(one[1], 40), "v": Vector2.ZERO, "z": 0.0, "up": 0.0, "side": one[0], "flies": false, "down": true})
+	assert_eq(game.fine(Bowls.THEIRS), 2, "their best, off the ground")
+	assert_eq([game.holds(), game.left(Bowls.THEIRS)], [Bowls.OURS, 1], "and not back in their hand")
+	assert_eq([game.fine(Bowls.THEIRS), game.fine(Bowls.THEIRS), game.left(Bowls.THEIRS)], [1, -1, 0], "then the other, then the one in hand")
+	assert_eq([game.fine(Bowls.THEIRS), game.left(Bowls.THEIRS)], [-1, 0], "and no more than they have")
+	game.new_end(Vector2(200, 40))
+	assert_eq(game.left(Bowls.THEIRS), Bowls.BALLS)
+
+
 func test_the_pig_lies_down_clear_of_the_balls() -> void:
 	var game := Bowls.new(GROUND)
 	for i in 40:

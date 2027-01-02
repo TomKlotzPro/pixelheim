@@ -1,5 +1,5 @@
 {
-  "about": "Port Slippers' bowls (Bowls, features/isle_pirates): `players`, whom one plays against, one a day in turn: `high` how high they throw (0 rolls, 1 sits), `sure` how far off they come in pixels at the far end, `shoots` how readily they go for a ball of ours, `cheat` what they do when nobody looks (foot, cough, string, ruler), `says` what they say of it all, `cry` what the parrot makes of their cheating, `cup` what one wins of them. `partner` throws the last of our three. `village` the same at home. `pieces`: what each remembers of the map, said as one talks to them (npcs.json's order is nothing).",
+  "about": "Port Slippers' bowls (Bowls, features/isle_pirates): `players`, whom one plays against, one a day in turn: `high` how high they throw (0 rolls, 1 sits), `sure` how far off they come in pixels at the far end, `shoots` how readily they go for a ball of ours, `cheat` what they do when nobody looks (foot, cough, string, ruler), `says` what they say of it all, `cry` what the parrot makes of their cheating, `seen` what he cries as E catches it and who takes a ball off them for it (`captain` on the isle, `home` whoever did it), `cup` what one wins of them. `partner` throws the last of our three. `village` the same at home. `pieces`: what each remembers of the map, said as one talks to them (npcs.json's order is nothing).",
   "players": [
     {
       "id": "pirate_agatha",
@@ -141,6 +141,7 @@
     }
   ],
   "parrot": ["GOOD MOANING!", "WHO WANTS SHOES?", "LAND OH NO!", "PIECES OF CAKE! PIECES OF CAKE!", "ALL HANDS ON DUCK!", "DON'T WAKE THE FIG!"],
+  "seen": {"cry": "CHEEP! CHEEP!", "captain": "Cheating's allowed. Being seen isn't. One ball off.", "home": "Seen. That's a ball off me, then."},
   "hushed": ["Nobody saw that.", "Say nothing.", "...", "It's always been there."],
   "pieces": {"pirate_bastien": "north", "pirate_hugh": "tree", "pirate_odile": "steps", "pirate_noll": "moon", "pirate_fingers": "flat"}
 }
