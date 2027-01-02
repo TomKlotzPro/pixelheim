@@ -25,6 +25,11 @@ func every_second(world: World) -> void:
 	dog.texture = WorldArt.texture(Frostvale.FAMILY, "husky", frame)
 
 
+func field_frostvale(report: HarnessReport) -> String:
+	var signs := Frostvale.signs(report.world.view)
+	return "signs %.2f dog %s" % [signs.modulate.a if signs.visible else 0.0, "looks" if _looked else "sleeps"] if signs != null else ""
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var box := Frostvale.box_at(cell) if world.map != null and world.map.id == Frostvale.MAP else Rect2()
 	return box if box.has_area() else null

@@ -33,14 +33,14 @@ func _init() -> void:
 
 func _draw() -> void:
 	for way: Array in SLEDGES:
-		for at: Dictionary in _along(way, 1.0):
+		for at: Dictionary in along(way, 1.0):
 			for side: int in [-RUNNERS, RUNNERS]:
 				var px: Vector2 = (at["at"] + at["out"] * side).floor()
 				draw_rect(Rect2(px + Vector2(1, 1), Vector2.ONE), LIP)
 				draw_rect(Rect2(px, Vector2.ONE), SHADE)
 	for way: Array in FEET:
 		var right := true
-		for at: Dictionary in _along(way, STRIDE):
+		for at: Dictionary in along(way, STRIDE):
 			right = not right
 			var px: Vector2 = (at["at"] + at["out"] * (-ASIDE if right else ASIDE)).floor()
 			_foot(px + Vector2.DOWN, right, at["out"].x < 0.0, LIP)
@@ -56,7 +56,7 @@ func _foot(px: Vector2, right: bool, up: bool, ink: Color) -> void:
 
 
 ## Every `step` pixels of a way through `cells`: where, and which way is aside.
-static func _along(cells: Array, step: float) -> Array[Dictionary]:
+static func along(cells: Array, step: float) -> Array[Dictionary]:
 	var curve := Curve2D.new()
 	for i in cells.size():
 		var lean: Vector2 = (cells[mini(i + 1, cells.size() - 1)] - cells[maxi(i - 1, 0)]) * MapView.TILE / 6.0

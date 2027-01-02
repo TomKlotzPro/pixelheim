@@ -1,0 +1,10 @@
+# The Frostgate under its lights (scripts/features/frostvale/): a feature's flows,
+# read after tools/flows.txt as its own, a line each as in flows.txt. The gate's
+# signs wake with the northern lights and sleep by day; what E says of the
+# drivers' tent, of their dog, of the bath and of the hand in the lake.
+frost-signs | --map frostgate --at 27,13 --day 3 --hour 23:30 alone | map=frostgate frostvale=signs.1\.00.dog.sleeps | field night
+frost-signs-day | --map frostgate --at 27,13 --day 3 --hour 12:00 alone | map=frostgate frostvale=signs.0\.00.dog.sleeps | field
+frost-tent | --map frostgate --at 33,39 --day 3 --hour 12:00 alone --walk u --keys e --lang en | map=frostgate plate=Nine drivers, one candle.* | field lang
+frost-dog | --map frostgate --at 30,40 --day 3 --hour 12:00 alone --walk u --keys e --lang en | map=frostgate frostvale=signs.0\.00.dog.looks plate=She pulled all of this.* | field lang
+frost-bath | --map frostgate --at 39,9 --day 3 --hour 12:00 alone --walk u --keys e --lang en | map=frostgate plate=They have seen you\..* | field lang
+frost-hand | --map frostgate --at 43,24 --day 3 --hour 12:00 alone --walk u --keys e --lang en | map=frostgate plate=Older than the gate.* | field lang

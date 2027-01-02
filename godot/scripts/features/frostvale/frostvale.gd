@@ -192,29 +192,33 @@ static func _fisher(view: MapView) -> void:
 
 ## The signs on the gate's lintel, which the lit sky wakes (answer).
 static func _marks(view: MapView) -> void:
-	var signs := AnimatedSprite2D.new()
-	signs.name = MARKS
-	signs.sprite_frames = WorldArt.frames(FAMILY, "marks", MARKS_FPS)
-	signs.centered = false
+	var lit := AnimatedSprite2D.new()
+	lit.name = MARKS
+	lit.sprite_frames = WorldArt.frames(FAMILY, "marks", MARKS_FPS)
+	lit.centered = false
 	# A pixel nearer than the gate, for it to be drawn over it.
-	signs.offset = -WorldArt.foot(FAMILY, "marks") - point("marks", "gate", Vector2.DOWN)
-	signs.position = GATE + Vector2.DOWN
-	signs.material = Lights.unshaded()
-	signs.visible = false
-	signs.add_to_group("decor")
-	view.actors.add_child(signs)
-	view.set_meta(MARKS, signs)
+	lit.offset = -WorldArt.foot(FAMILY, "marks") - point("marks", "gate", Vector2.DOWN)
+	lit.position = GATE + Vector2.DOWN
+	lit.material = Lights.unshaded()
+	lit.add_to_group("decor")
+	view.actors.add_child(lit)
+	view.set_meta(MARKS, lit)
 	answer(view, NorthernLights.now())
 	if not GameState.settings.reduce_motion:
-		signs.play()
+		lit.play()
 
 
 ## The gate's signs as bright as the northern lights are `strong`.
 static func answer(view: MapView, strong: float) -> void:
-	var signs: AnimatedSprite2D = view.get_meta(MARKS) if view.has_meta(MARKS) else null
-	if is_instance_valid(signs):
-		signs.visible = strong > 0.0
-		signs.modulate.a = strong
+	var lit := signs(view)
+	if lit != null:
+		lit.visible = strong > 0.0
+		lit.modulate.a = strong
+
+
+## The gate's signs on `view`, or null.
+static func signs(view: MapView) -> AnimatedSprite2D:
+	return view.get_meta(MARKS) if view != null and view.has_meta(MARKS) and is_instance_valid(view.get_meta(MARKS)) else null
 
 
 ## What stands on `cell`, its picture's box, or nothing.
