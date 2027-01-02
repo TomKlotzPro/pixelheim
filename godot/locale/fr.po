@@ -6097,6 +6097,10 @@ msgid "A question's answers stack in a column so long French answers fit, and Ol
 msgstr "Les réponses à une question s'empilent en colonne pour que les longues réponses en français tiennent, et Ola et cinq autres villageois ne marchent plus dans la mer, un toit ou une clôture"
 
 #: assets/data/changelog.json
+msgid "A quick tap is enough again to hop a lava stone, and E speaks to whoever you are facing"
+msgstr "Une petite pression suffit de nouveau pour sauter d'une pierre de lave à l'autre, et E parle à la personne que vous regardez"
+
+#: assets/data/changelog.json
 msgid "A raised guard gleams like polished steel, and a troll that is mending glows green round the edges. Both are worth noticing"
 msgstr "Une garde levée brille comme l'acier poli, et un troll qui se soigne luit de vert sur les bords. Les deux méritent un coup d'œil"
 
@@ -8183,6 +8187,10 @@ msgstr "Les ennemis côte à côte n'empilent plus leurs niveaux : le plus pro
 #: assets/data/changelog.json
 msgid "Foes' blows can't land on the rogue while it crosses, and with no room behind the foe it strikes from where it stands"
 msgstr "Les coups ennemis ne touchent pas le voleur pendant sa traversée, et faute de place derrière l'ennemi il frappe d'où il se tient"
+
+#: assets/data/changelog.json
+msgid "Follow a favour, and the arrow leads to the thing itself: the sheep still out, the apron on its peg, whoever sells what you were asked for"
+msgstr "Suivez un service, et la flèche mène à la chose elle-même : le mouton encore dehors, le tablier à son clou, celui qui vend ce qu'on vous a demandé"
 
 #: assets/data/changelog.json
 msgid "Follow the Cry"
@@ -10709,6 +10717,10 @@ msgid "Recruits leave the map they waited on and walk the town's streets like an
 msgstr "Les recrues quittent la carte où elles attendaient et arpentent les rues de la ville comme n'importe quel enfant du pays"
 
 #: assets/data/changelog.json
+msgid "Reeds and Feathers"
+msgstr "Roseaux et plumes"
+
+#: assets/data/changelog.json
 msgid "Reflections show on the water only, never on the marsh beside it"
 msgstr "Les reflets n'apparaissent que sur l'eau, jamais sur le marais d'à côté"
 
@@ -12137,6 +12149,10 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr "Le Capitaine Creux ne se bat plus jusqu'au bout : épuisez-le et lisez-lui les mots de Maren, il quitte son poste, vous remet le bouclier d'Oskar et s'allonge pour se reposer"
 
 #: assets/data/changelog.json
+msgid "The Hollow King makes you pay for the blows you don't see coming: what you were carrying rolls all the way back"
+msgstr "Le Roi Creux fait payer les coups qu'on ne voit pas venir : ce que vous portiez repart en roulant d'où il vient"
+
+#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr "Le Roi Creux ne tombe plus devant quelqu'un d'immobile : il se protège, marque l'endroit où il va frapper et laisse une ouverture ensuite"
 
@@ -12563,6 +12579,10 @@ msgstr "Le château est réservé au chef de Pixelheim. Dedans : une grande sa
 #: assets/data/changelog.json
 msgid "The castle is one at last: towers, a chapel, a great stair, on its hill above the esplanade. A ruin stands there until you sign the deed. If it was yours already, it waits for you up there with all your things in it"
 msgstr "Le château en est enfin un : des tours, une chapelle, un grand escalier, sur sa colline au-dessus de l'esplanade. Tant que le titre n'est pas signé, c'est une ruine. S'il était déjà à vous, il vous attend là‑haut, avec toutes vos affaires dedans"
+
+#: assets/data/changelog.json
+msgid "The castle's cloths bear the village's letter until you wear the crown, and a City's counters say why they pay more"
+msgstr "Les tentures du château portent la lettre du village tant que vous n'avez pas la couronne, et les comptoirs d'une Cité disent pourquoi ils paient mieux"
 
 #: assets/data/changelog.json
 msgid "The cave at the mountain's base leads below, once the dragon falls"
@@ -13861,6 +13881,10 @@ msgid "Three new feats: Every Thread Tied, Postmaster of the Reach and The Reach
 msgstr "Trois nouveaux hauts faits : Tous les fils noués, Maître de poste de la Marche et La Marche éclairée ; la page des hauts faits défile désormais"
 
 #: assets/data/changelog.json
+msgid "Three of the finest outfits are drawn again, on you, in your pack and on their stand: forged shoulders for the embers, a cape of reeds for the marsh, a mantle of feathers for the night bird"
+msgstr "Trois des plus belles tenues sont redessinées, sur vous, dans votre sac et sur leur porte-armure : des épaules forgées pour la braise, une cape de roseaux pour le marais, un manteau de plumes pour l'oiseau de nuit"
+
+#: assets/data/changelog.json
 msgid "Three pockets for potions by your skills, filled from the pack: H, G and N"
 msgstr "Trois poches à potions près de vos compétences, à remplir depuis le sac : H, G et N"
 
@@ -14429,6 +14453,10 @@ msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"
 msgstr "Là où deux pierres se rencontrent, le bord est arrondi et dentelé, pas tiré à la règle"
 
 #: assets/data/changelog.json
+msgid "Where you practise by the river there is room to move, two lanterns to see by at night, and nobody left in your way"
+msgstr "Là où l'on s'entraîne, près de la rivière, il y a de la place, deux lanternes pour y voir la nuit, et plus personne dans vos jambes"
+
+#: assets/data/changelog.json
 msgid "Where your lamps have healed the land, nothing sleeps under it any more"
 msgstr "Là où vos lampes ont guéri la terre, plus rien ne dort dessous"
 
@@ -14439,6 +14467,10 @@ msgstr "Tant que Pixelheim est encore en cendres, les habitants des autres villa
 #: assets/data/changelog.json
 msgid "Who Has Work"
 msgstr "Qui a du travail"
+
+#: assets/data/changelog.json
+msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
+msgstr "Ceux qui sont venus entendre votre nouveau nom repartent comme tout le monde : un dernier regard, un mot, et chacun rentre à pied"
 
 #: assets/data/changelog.json
 msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
@@ -26755,6 +26787,10 @@ msgstr "Rook paie des tournées. Rook ne paie jamais de tournées. Ce que vous a
 #: assets/data/npcs.json
 msgid "Rope, tar and lamp oil. And fish. Mostly fish."
 msgstr "Cordage, goudron et huile à lampe. Et du poisson. Surtout du poisson."
+
+#: assets/data/npcs.json
+msgid "Roses, where my sheep were! They've the riverbank now. They look at the roses from there. I've had a word with them."
+msgstr "Des roses, là où j'avais mes moutons ! Ils ont la berge, maintenant. De là, ils regardent les roses. Je leur ai parlé."
 
 #: assets/data/npcs.json
 msgid "Royal Cheese Taster. I had it written on a card. I showed the card to a cheese."
@@ -45077,6 +45113,14 @@ msgid "I'd take that hem up, Majesty."
 msgstr "Je reprendrais cet ourlet, Majesté."
 
 #: assets/data/town.json
+msgid "I'll tell whoever missed it. At length."
+msgstr "Je raconterai tout à ceux qui n'étaient pas là. En détail."
+
+#: assets/data/town.json
+msgid "I'm not crying. It's the wind."
+msgstr "Je ne pleure pas. C'est le vent."
+
+#: assets/data/town.json
 msgid "I've a form for that bow."
 msgstr "J'ai un formulaire pour cette révérence."
 
@@ -45323,6 +45367,10 @@ msgstr "D'autres sont venus dire merci. Avec leurs meubles : Pixelheim peut de
 #: assets/data/town.json
 msgid "Mossy roofs on the river's bend. Builders whistle now."
 msgstr "Des toits moussus dans le méandre de la rivière. Les bâtisseurs sifflent, maintenant."
+
+#: assets/data/town.json
+msgid "My mother will want to hear all of this."
+msgstr "Ma mère va vouloir tout savoir."
 
 #: assets/data/town.json
 msgid "My mother's coming, Majesty. In my letters I may have moved into a palace."
@@ -45639,6 +45687,10 @@ msgstr "Bâtir la halte de Saltmere"
 #: assets/data/town.json
 msgid "Red wool, gold thread, winter fur. And a loop for the satchel, because I know you. How long shall I cut it in front?"
 msgstr "Laine rouge, fil d'or, fourrure d'hiver. Et une boucle pour la sacoche, parce que je vous connais. Devant, je coupe à quelle longueur ?"
+
+#: assets/data/town.json
+msgid "Right. Back to work, then."
+msgstr "Bon. Au travail, alors."
 
 #: assets/data/town.json
 msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
@@ -49945,6 +49997,10 @@ msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still
 msgstr "Le bois de Maren, empilé par Fafnyr. Toutes les bûches sont rondes. Celle du dessus est encore tiède."
 
 #: scripts/features/wants/feature.gd
+msgid "%s: %s has some"
+msgstr "%s : %s en a"
+
+#: scripts/features/wants/feature.gd
 msgid "All rubbed out until morning."
 msgstr "Tout est effacé jusqu'à demain matin."
 
@@ -50783,6 +50839,10 @@ msgstr "Qui aurait besoin de vous, aujourd'hui"
 #: scripts/journal_people.gd
 msgid "follow"
 msgstr "suivre"
+
+#: scripts/journal_people.gd
+msgid "one more thanks on the Ladder"
+msgstr "un merci de plus sur l'Échelle"
 
 #: scripts/journal_people.gd
 msgid "others"
@@ -52131,6 +52191,10 @@ msgstr "S'appuyer"
 #: scripts/shop_screen.gd
 msgid "Pays"
 msgstr "Rapporte"
+
+#: scripts/shop_screen.gd
+msgid "Pixelheim is a City: %d%% more"
+msgstr "Pixelheim est une Cité : %d %% de plus"
 
 #: scripts/shop_screen.gd
 msgid "Quench"
