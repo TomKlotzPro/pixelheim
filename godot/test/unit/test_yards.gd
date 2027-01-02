@@ -70,6 +70,28 @@ func test_every_piece_stands_where_it_is_placed_at_every_age() -> void:
 		assert_eq(town["planned"]["pieces"].size(), town["grown"].size())
 
 
+## Loras's verse was pinned up on the very cell of Tam's pot, a board in a fire (Tom,
+## 2027-01-02): what an answer leaves in the town has its cell to itself, whatever
+## else stands by then.
+func test_what_an_answer_leaves_stands_on_nobodys_cell() -> void:
+	var marks: Array[Dictionary] = []
+	for quest: Dictionary in Quests.all():
+		for option: Dictionary in quest.get("choice", {}).get("options", []):
+			if option.get("mark", {}).get("mapId", "") == "town":
+				marks.append(option["mark"])
+	assert_gt(marks.size(), 1)
+	for town in _towns():
+		var taken := {Keepsakes.BY_INN: "Tam's pot", Keepsakes.BY_TENT: "Tam's pot"}
+		for piece: Dictionary in town["planned"]["pieces"]:
+			for cell: Vector2i in piece["cells"] if piece["kind"] not in ["flat", "hung"] else []:
+				taken[cell] = piece.get("art", piece.get("grows", "a lamp"))
+		for mark in marks:
+			var at := Vector2i(int(mark["x"]), int(mark["y"]))
+			assert_false(taken.has(at), "%s over %s" % [at, taken.get(at, "")])
+			for cell: Vector2i in [at, at + Vector2i.DOWN]:
+				assert_true(town["map"].is_walkable(cell), "%s: one can stand there and read it" % cell)
+
+
 ## Nothing of the yards is lost behind a roof (the washing hung behind the
 ## hero's own chimney, planters behind Vex's, the hay behind the steading): no
 ## house in front of a piece covers more than a corner of it, but for the shrub

@@ -345,7 +345,7 @@
             "after": "They clap loudest at the bit where you trip. I've put it in twice.",
             "mark": {
               "mapId": "town",
-              "x": 46,
+              "x": 34,
               "y": 13,
               "look": "notice",
               "lines": [
@@ -363,7 +363,7 @@
             "after": "It's up to seven heads. I haven't added one since Tuesday. The crowd brings its own.",
             "mark": {
               "mapId": "town",
-              "x": 46,
+              "x": 34,
               "y": 13,
               "look": "notice",
               "lines": [

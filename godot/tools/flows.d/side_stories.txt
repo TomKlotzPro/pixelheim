@@ -132,8 +132,8 @@ errand-lily | --map icecave_lake --taken linnea_lilies --level 20 --at 18,15 cle
 # was or made bigger, goes up on the post by the inn.
 errand-wagon | --map deepwood --taken mirelle_caravan --level 20 --at 29,25 clear --keys a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,a,a,a,a,a,a,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait,wait --lang en | cell=\(1[0-5], 2[3-6]\) mobs=1 | quest travel
 errand-verse-ask | --map town --seen maren_tin --settlers loras --delivered loras_lute --ready loras_verse --talk-to settler_loras --keys e --lang en | open=dialogue_box answers=Tell it as it was \(40 gold, 140 XP\) / Make it bigger \(160 gold, 60 XP\) | quest town
-errand-verse-true | --map town --chose loras_verse:true --at 46,14 --keys w,e --wait 0.3 --lang en | marks=loras_verse:true:notice@46,13 plate=Loras's new verse: .THE HERO TRIPPED.* | quest town
-errand-verse-big | --map town --chose loras_verse:big --at 46,14 --keys w,e --wait 0.3 --lang fr | marks=loras_verse:big:notice@46,13 plate=Le nouveau couplet de Loras.*TROIS.* | quest town lang
+errand-verse-true | --map town --chose loras_verse:true --at 34,14 --keys w,e --wait 0.3 --lang en | marks=loras_verse:true:notice@34,13 plate=Loras's new verse: .THE HERO TRIPPED.* | quest town
+errand-verse-big | --map town --chose loras_verse:big --at 34,14 --keys w,e --wait 0.3 --lang fr | marks=loras_verse:big:notice@34,13 plate=Le nouveau couplet de Loras.*TROIS.* | quest town lang
 # PIX-635: pushed up against Rook's strongbox, the hero stood half a cell
 # into the reach of Rook's body beside it (a villager's runs 6 px into the
 # row under them) and walking east stopped dead at his side; they step back
