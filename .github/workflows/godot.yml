@@ -166,7 +166,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
 
@@ -219,7 +219,7 @@ jobs:
       # As many at once as the runner has cores; each result goes to the job's
       # summary. Stopped short of the job's limit (PIX-445), so a stall fails
       # here, its "still running" lines in the log, and the failed runs'
-      # output is kept below. A share takes 8 to 14 minutes.
+      # output is kept below. A share takes 15 to 25 minutes.
       - name: Release flows
         timeout-minutes: 30
         env:
