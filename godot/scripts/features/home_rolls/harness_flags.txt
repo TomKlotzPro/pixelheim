@@ -1,0 +1,3 @@
+# The first morning at home, its harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--rolls |  | the first morning in one's own house: Sela's rolls on the table

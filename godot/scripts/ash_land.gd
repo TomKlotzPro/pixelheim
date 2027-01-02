@@ -63,16 +63,49 @@ const EDGE := 2
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
-## `side` a winch ("winch") or a heap of ore ("ore") at it.
+## `side` a winch ("winch") or a heap of ore ("ore") at it, none where the rock
+## is one's own to open (Mining's faces cover what stands there).
 const WORKINGS := {
 	"blackiron": [
-		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)], "side": "winch"},
-		{"face": Vector2i(40, 10), "rails": [Vector2i(40, 11), Vector2i(29, 11)], "side": "ore"},
-		{"face": Vector2i(33, 15), "rails": [], "side": "winch"},
+		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)]},
+		{"face": Vector2i(40, 10), "rails": [Vector2i(40, 11), Vector2i(29, 11)]},
 		{"face": Vector2i(10, 28), "rails": [Vector2i(10, 29), Vector2i(10, 30), Vector2i(44, 30), Vector2i(44, 29)], "side": "ore"},
 		{"face": Vector2i(44, 28), "rails": [], "side": "winch"},
 	],
 }
+
+## What each map's ground is stained with, by hand: the red of the ore where it
+## is tipped and carted, the black of the coal where it is burnt, the ochre a
+## pool leaves. Each [which of INKS, its middle and how far it reaches, in cells].
+const STAINS := {
+	"blackiron": [
+		# The mine's yard, and down its road.
+		["ore", Vector2(25.5, 7.0), Vector2(5.5, 3.2)], ["ore", Vector2(28.0, 11.5), Vector2(4.5, 2.6)], ["ore", Vector2(33.5, 16.6), Vector2(4.0, 1.7)],
+		# The ore the south rails were laid for.
+		["ore", Vector2(11.0, 30.2), Vector2(5.0, 1.9)], ["ore", Vector2(42.5, 30.6), Vector2(4.5, 1.7)], ["ore", Vector2(6.5, 9.5), Vector2(3.4, 2.4)],
+		# The coal yard, the old forge's, and where the barrows were knocked out.
+		["coal", Vector2(44.0, 15.2), Vector2(5.2, 3.4)], ["coal", Vector2(49.5, 14.0), Vector2(3.4, 2.4)], ["coal", Vector2(4.0, 19.0), Vector2(3.6, 2.6)],
+		["coal", Vector2(13.5, 14.3), Vector2(3.0, 1.7)], ["coal", Vector2(25.5, 28.0), Vector2(4.8, 2.6)], ["coal", Vector2(50.3, 24.0), Vector2(2.4, 3.2)],
+		["ochre", Vector2(17.3, 28.1), Vector2(6.2, 3.5)], ["ochre", Vector2(33.0, 29.0), Vector2(3.4, 1.5)], ["ochre", Vector2(49.5, 9.0), Vector2(2.8, 1.7)],
+	],
+}
+const INKS := ["ore", "coal", "ochre"]
+
+
+## The stains of `map_id` on its `size` cells, one of INKS a channel, a texel a
+## cell: a half where it ends (region_tint.gdshaderinc's land_mined).
+static func stained(map_id: String, size: Vector2i) -> Image:
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGB8)
+	for stain: Array in STAINS[map_id]:
+		var channel := INKS.find(stain[0])
+		for y in size.y:
+			for x in size.x:
+				var deep := clampf(1.5 - ((Vector2(x, y) + Vector2.ONE * 0.5 - stain[1]) / stain[2]).length(), 0.0, 1.0)
+				var was := image.get_pixel(x, y)
+				if deep > was[channel]:
+					was[channel] = deep
+					image.set_pixel(x, y, was)
+	return image
 
 
 ## Whether open ground burns: in a burnt region, or the ash itself where
@@ -448,14 +481,15 @@ static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 			continue
 		# Its winch or its ore at the face, and a cart beside it where the rock
 		# runs on; its slag at the other end.
-		var winch: bool = working["side"] == "winch"
-		_stand(out, _ours(face, "winch" if winch else "ore_heap"))
-		var full := absi(hash(face)) % 3 != 0
-		if _rock(map, bare, face + Vector2i.LEFT):
-			_stand(out, _ours(face + Vector2i.LEFT, "ore_cart_full" if full else "ore_cart"))
-		var far := face + Vector2i(2 if winch else 1, 0)
-		if _rock(map, bare, far):
-			_stand(out, _ours(far, "slag"))
+		var winch: bool = working.get("side", "") == "winch"
+		if working.has("side"):
+			_stand(out, _ours(face, "winch" if winch else "ore_heap"))
+			var full := absi(hash(face)) % 3 != 0
+			if _rock(map, bare, face + Vector2i.LEFT):
+				_stand(out, _ours(face + Vector2i.LEFT, "ore_cart_full" if full else "ore_cart"))
+			var far := face + Vector2i(2 if winch else 1, 0)
+			if _rock(map, bare, far):
+				_stand(out, _ours(far, "slag"))
 		# The rails out from its foot.
 		var line := rail_cells(working["rails"])
 		for i in line.size():

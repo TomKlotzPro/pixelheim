@@ -113,6 +113,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 3. A colour for its stairs in `DungeonLayer.STAIR_HUE`: a look without one stops the drawing.
 4. Its way in: `EntranceArt.LOOKS`. Then `test_dungeon_look`, which fails for a piece nobody drew and for what blocks unseen.
 5. The rock it was cut in, seen past its walls: `<look>_rock.png` (`dungeon_deep.py`), larger than a screen, its alpha how much the dark takes; `DungeonArt.ROCK_FROM`: where in it a floor begins. What lies in it: `dungeon_caught.py`, each look's great thing first, on `DungeonArt.GREAT_ON`'s floor.
+6. The Kings' Vault, a king a floor: `reign`, `light`, `lamps`, `sights` in `depths.json`, painters in `dungeon_reigns.py`, built by `features/reigns`. A light added there goes through `ReignsLayer.strong`, or it burns white in a browser.
 
 - Its walls are strips of that sheet (`dungeon_rock.py`) laid by `DungeonWalls` along the line `DungeonShape` works out from the cells: worn and broken for the looks in `BROKEN`, corners and slants for the built ones.
 - `BlockersLayer.slants` cuts and fills the cells' corners where that line slants, so one walks along it; never by water or black ice.

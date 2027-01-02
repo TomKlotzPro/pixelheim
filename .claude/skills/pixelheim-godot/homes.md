@@ -20,3 +20,4 @@ Forty-two doors, in the village and in the towns beyond it, each with a room of 
 - To look: `--map town_maren --at 8,7 --town-tier 4 --house-tier 4 --hour 20:30`; the word `rooms` enters every one of them; report field `household`. Flows: `homes.txt` and one file a group.
 - Somebody seated: `x`, `y` is a cell to walk to beside the seat, `seat` the foot on the bench's own foot line, with `rise`. A round room: `round_room()` in `indoors_maren.py`. `pose: "sleep"` for a beast said to be asleep.
 - What stands on a floor is drawn in the order of `RoomsLayer.row_of`, its own foot's row.
+- The hero's first morning at home, bread on the table: `features/home_rolls`, `--rolls`, its day kept in `house["rolls"]`.

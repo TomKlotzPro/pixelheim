@@ -49,20 +49,24 @@ const int LAND_SOIL = 11;
 const int LAND_POOL = 12;
 const int LAND_MINE = 13;
 const int LAND_WOOD = 14;
-const int LAND_MARKS = 15;
-const int LAND_BURNT = 17;
-const int LAND_MINED = 18;
-const int LAND_PAVED = 19;
-const int LAND_MOSS = 27;
-const int LAND_STUBBLE = 28;
-const int LAND_CHAR = 29;
+// What stains Blackiron's: its ore, its coal, what its pool leaves.
+const int LAND_ORE = 15;
+const int LAND_COAL = 16;
+const int LAND_OCHRE = 17;
+const int LAND_MARKS = 18;
+const int LAND_BURNT = 20;
+const int LAND_MINED = 21;
+const int LAND_PAVED = 22;
+const int LAND_MOSS = 30;
+const int LAND_STUBBLE = 31;
+const int LAND_CHAR = 32;
 // The grass's through the year, and autumn's leaves.
-const int LAND_SPRING = 30;
-const int LAND_AUTUMN = 31;
-const int LAND_WINTERED = 32;
-const int LAND_LEAVES = 33;
+const int LAND_SPRING = 33;
+const int LAND_AUTUMN = 34;
+const int LAND_WINTERED = 35;
+const int LAND_LEAVES = 36;
 // The stone of a cliff the fire went over (cliffs.gdshaderinc).
-const int LAND_CRAG = 34;
+const int LAND_CRAG = 37;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;
@@ -209,6 +213,8 @@ const float ASH_DRIFTS = 1.45;
 const float ASH_CRACKED = 0.3;
 const float ASH_WORKED = 0.5;
 const float ASH_LEFT = 0.5;
+// Worn this far down, Blackiron's is a path.
+const float MINE_TROD = -0.38;
 
 // Whose ash lies at an art pixel of the plane: west of the Reach's line it is
 // Blackiron's, over red earth, and what lies on it miners left.
@@ -234,8 +240,13 @@ int ash_mark(vec2 px, float side, vec2 from, vec2 kinds, float share, int channe
 // drifts as the wind left them, their crests in the sun and a narrow shade
 // behind, long quiet flats between. `out_px` out of a road (land_at's): what
 // folk tread by it has gone out.
-vec3 ash_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px) {
-	bool mine = land == LAND_MINE;
+vec3 ash_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, float push) {
+	bool mine = land == LAND_MINE || (land > LAND_WOOD && land < LAND_MARKS);
+	if (mine && push + (fine.b - 0.5) * 0.14 + (broad.b - 0.5) * 0.2 < MINE_TROD) {
+		// A way the shift has trodden, of cinders.
+		float worn = 0.7 * broad.g + 0.3 * fine.g;
+		return land_ink(LAND_CINDER, worn > WORN_PALE ? 5 : (worn < WORN_DULL ? 3 : 4));
+	}
 	int code = mine ? ash_mark(px, 128.0, vec2(2.0, 0.0), vec2(2.0), ASH_WORKED, 1) : ash_mark(px, 128.0, vec2(0.0), vec2(2.0), ASH_CRACKED, 1);
 	if (code > 0) {
 		if (!mine && code > 7) {
@@ -336,8 +347,8 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 		// (The season's lies over a road's verge too: no lip at its edge.)
 		return snow_at(px, broad, fine, year == WINTER ? 99.0 : out_px, way);
 	}
-	if (land == LAND_ASH || land == LAND_MINE || land == LAND_CHAR) {
-		return ash_at(px, land, broad, fine, out_px);
+	if (land == LAND_ASH || land == LAND_MINE || land == LAND_CHAR || (land > LAND_WOOD && land < LAND_MARKS)) {
+		return ash_at(px, land, broad, fine, out_px, push);
 	}
 	n -= max(push, 0.0) * DRIFT_PUSH + min(push, 0.0) * DRIFT_PUSH * 0.5;
 	int tone = land == LAND_STUBBLE ? (n < 0.46 ? 3 : 4) : (n < DRIFT_DARK ? 2 : (n > DRIFT_LIGHT ? 4 : 3));

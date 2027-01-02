@@ -2973,6 +2973,10 @@ msgid "Your feet would like to go now. They don't mind where."
 msgstr ""
 
 #: assets/data/brewing.json
+msgid "Your herb, then the reed. The bubbles ask for the third: they go the colour of what they'd like."
+msgstr ""
+
+#: assets/data/brewing.json
 msgid "Your shadow's only just come round the corner."
 msgstr ""
 
@@ -3106,10 +3110,6 @@ msgstr ""
 
 #: assets/data/camp_stashes.json
 msgid "The goblins' suggestion box. One suggestion, in big letters: \"LESS ROCKS.\""
-msgstr ""
-
-#: assets/data/camp_stashes.json
-msgid "The hounds' hoard: one old boot, chewed with love. They will want it back."
 msgstr ""
 
 #: assets/data/camp_stashes.json
@@ -6593,6 +6593,14 @@ msgid "A great wheel stands over Blackiron's mine. It hasn't turned for a long t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A hand on Wren's horse, or on any of the farm's animals, leaves a heart over it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A herb or a reed asked for no longer grows under a bush, and the Relics of the Five, once followed, say where to go"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A hero already past a road finds it open"
 msgstr ""
 
@@ -6782,6 +6790,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A plant or a find hidden just behind you is picked up as you walk past"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A plate Perrine sends back is cooked again at her own oven, two steps away. By day, a camp's fire is cooked on in daylight"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7393,6 +7405,10 @@ msgid "Behind a tree, a wall or a troll, you are hidden for good: a thin line of
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Behind the forge there is a stair the old kings cut. It is barred until the story has been told to its end. After that, go up and see"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: a new part of the game can now live in a single folder that plugs itself in, instead of touching seven shared files; the lamps are the first to move"
 msgstr ""
 
@@ -7490,6 +7506,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Blackiron is mining country: rock faces shored with timber, ore carts, winches, spoil heaps and rails laid between the workings"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Blackiron works by night. Its furnace is never let out: from the road one sees the iron run to the moulds, white, then red, then black, and the founder wheel his slag to the heap. The miners have hung their washing out, and have one apple tree, watered by rota"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9065,7 +9085,15 @@ msgid "From the day you are the mayor's right hand, the village gives you your p
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "From the hill and from the summit, the land lies in its season, white in winter, red in autumn. So does the story's last night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "From the next day the hall is whole again, lit at night, its feast laid"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From the road, before the gate, the village is seen as it is at that very minute: who is at the well, who has gone in"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9489,6 +9517,10 @@ msgid "INKED: every living thing's outline now seals its corners in near-black -
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "If you beat the three slimes before Sela asked for them, she counts them. So does anybody who asks for foes you have just sent packing"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Impact"
 msgstr ""
 
@@ -9634,6 +9666,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the village and on the roads, some fifty things have been moved so that none stands on another, and a chest, a purse or a slate is always there to be seen"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10410,6 +10446,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Next Steps"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Night Shift"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13449,6 +13489,10 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The castle flies a flag of its own, its stained glass is dark at night, and the great hill turns white with the snow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning"
 msgstr ""
 
@@ -13638,6 +13682,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first hour trips you less: the arrow stands over the well, E reaches whoever is corner to corner, and the first errands are said in fewer words"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first morning in a house of your own, something smells of warm bread"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14146,6 +14194,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The pad's Back button opens the dock's menu with a line chosen: every screen, and skills four to six, so a pad player can spend points and reach everything"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The page for a new rank waits for the end of the fight, one Esc is enough to leave a cauldron or an anvil, and E shows the answers when none is chosen yet"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -15021,6 +15073,10 @@ msgid "Under the hood, the pacing model follows each villager's quests in the or
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Under the mountain, the Kings' Vault has a king to a floor, and each left it to his own taste. The first had himself carved, not to scale. The second trusted four people. The fourth died of a cold. Nobody has lit the fifth's lamps since"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay."
 msgstr ""
 
@@ -15330,6 +15386,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "When the point left to spend is for a seal, the Stats page opens on it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "When you talk to somebody, you stand half a step back, and nobody is hidden any more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -19737,7 +19797,27 @@ msgid "%s, just as it is"
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "(Asleep.) ...a lemon... like an apple..."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "(Asleep.) ...another ten minutes. (She has put it in the oven.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...not bread. Leaves. Two lots of leaves..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...that one's the cat's..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...the pan, the pan, the pan..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...turn it when it sings..."
 msgstr ""
 
 #: assets/data/cooking.json
@@ -19909,6 +19989,10 @@ msgid "It's hot. It's hot down there, too. I came up here to get away from it."
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "It's lit. She won't mind. She's asleep."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "It's sweet. My bees would be flattered. I'm not my bees."
 msgstr ""
 
@@ -20062,6 +20146,10 @@ msgstr ""
 
 #: assets/data/cooking.json
 msgid "Three things. What have you got?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Try again, at Perrine's own oven"
 msgstr ""
 
 #: assets/data/cooking.json
@@ -20729,6 +20817,14 @@ msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "All the wax in the country came down here. For thirty years everybody else went to bed at dusk."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "At noon the sun crossed this line, and the court applauded. He thought it was for him."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air."
 msgstr ""
 
@@ -20793,7 +20889,23 @@ msgid "Hands OFF my hoard!"
 msgstr ""
 
 #: assets/data/depths.json
+msgid "He had the sky put in the floor, with a nail through every star, so that none of them could go out."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "He has counted the same hoard for a hundred years, and it's always five short. Get him off his gold, and put them BACK on it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He kept one. It takes six people to lift, so he felt quite safe with it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He sat nine years for this. The dragon at his feet is not to scale."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He slept in his armour, in an iron bed, in a locked room. He died of a cold."
 msgstr ""
 
 #: assets/data/depths.json
@@ -20818,6 +20930,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "It takes four people to open. He never found four he trusted."
 msgstr ""
 
 #: assets/data/depths.json
@@ -20881,6 +20997,10 @@ msgid "Seven notes, and the whole gallery hums. The miners came here to eat thei
 msgstr ""
 
 #: assets/data/depths.json
+msgid "She had asked for a window. There's only mountain behind it, so somebody keeps candles lit there."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr ""
 
@@ -20909,6 +21029,18 @@ msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The first collar they made. Nobody had wanted to do the measuring, so it came out too small. He had lamps put on it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The first king was afraid of the dark, so he took everybody's lamps. Then nobody could see to come and light them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The fourth king down was afraid of swords, so he had everybody's drowned here. Then he stopped going near the water."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
 msgstr ""
 
@@ -20917,7 +21049,23 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The king before him counted everything, and kept a tenth. No rugs: he wanted to hear the thieves coming."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The king before that was afraid to die, and had candles lit against it, day and night. Somebody still lights them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The king's own scales. They lean his way with nothing in them."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The last king had the day brought down through the mountain, so that it would fall on him. A birch has it now."
 msgstr ""
 
 #: assets/data/depths.json
@@ -23810,6 +23958,14 @@ msgstr ""
 
 #: assets/data/hints.json
 msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Thanks make your name, and the journal ({key:journal}) keeps count."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Thanks make your name, and the journal, in the Menu, keeps count."
 msgstr ""
 
 #: assets/data/hints.json
@@ -28993,7 +29149,7 @@ msgid "Ask it. Start where the ore shows."
 msgstr ""
 
 #: assets/data/mining.json
-msgid "Down!"
+msgid "Back!"
 msgstr ""
 
 #: assets/data/mining.json
@@ -30058,6 +30214,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "He mended the rail. Then he sat down to look at it. That was Tuesday."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "He sleeps up there, most days. There's a stair behind the forge, the old kings cut it. I'm past stairs, courier. Sit by him a while, and tell him I waved."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -31821,6 +31981,10 @@ msgid "That collar made two hinges. They're on the henhouse. (She nearly smiles.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "That furnace was burning before my grandfather was born. It has never gone out. Nobody wants to be the one on shift."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "That green glass held a love potion once. I've rinsed it. Mostly."
 msgstr ""
 
@@ -31862,6 +32026,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "That's our tree. There's a rota for watering it. There's a rota because we drowned the first one."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -43621,6 +43789,10 @@ msgid "(He looks at you, and at the sky. Then he lowers a shoulder.)"
 msgstr ""
 
 #: assets/data/sit.json
+msgid "(He lowers a shoulder. It's on his way.)"
+msgstr ""
+
+#: assets/data/sit.json
 msgid "(He puts a whole wheel under your arm, and doesn't quite let go.) It's the good one. Tell him it's the good one."
 msgstr ""
 
@@ -43658,6 +43830,10 @@ msgstr ""
 
 #: assets/data/sit.json
 msgid "(Odo snuffs it with a coin, and looks at the coin.) The dark's on the house."
+msgstr ""
+
+#: assets/data/sit.json
+msgid "(One eye. Then the other. Then all the rest of him.)"
 msgstr ""
 
 #: assets/data/sit.json
@@ -47042,6 +47218,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "Dead again!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Down!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -50721,7 +50901,7 @@ msgid "Ten Thousand and Six"
 msgstr ""
 
 #: assets/data/tale_isle_gulls.json
-msgid "Ten thousand and %d, this morning. I'd like that checked."
+msgid "Ten thousand, and %d more, this morning. I'd like that checked."
 msgstr ""
 
 #: assets/data/tale_isle_gulls.json
@@ -53309,7 +53489,7 @@ msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A house of your own, the day you can pay Odo for it."
+msgid "A house of your own: the one for sale, west of the square."
 msgstr ""
 
 #: assets/data/town.json
@@ -58229,10 +58409,6 @@ msgid "Worn: nothing there"
 msgstr ""
 
 #: scripts/counters/craft_tab.gd
-msgid "%s level %d"
-msgstr ""
-
-#: scripts/counters/craft_tab.gd
 msgid "A lucky brew: %s! %s"
 msgstr ""
 
@@ -58242,6 +58418,10 @@ msgstr ""
 
 #: scripts/counters/craft_tab.gd
 msgid "Not possible right now."
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
+msgid "That one waits for a seal you haven't got."
 msgstr ""
 
 #: scripts/counters/craft_tab.gd
@@ -59026,6 +59206,18 @@ msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "A word from Sela"
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "Crumbs. And a cloth that will have to go back to Sela."
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "They say you've a bed of your own now, so I brought the bread to it. Eat it while it's hot. Your door doesn't shut, by the way. That's how I got in."
 msgstr ""
 
 #: scripts/features/isle_drowned/feature.gd
@@ -60517,18 +60709,6 @@ msgid "%s is waiting for it."
 msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the first seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the second seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the third seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
 msgid "%s: %s, if it's superb"
 msgstr ""
 
@@ -60578,6 +60758,18 @@ msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
 msgid "take it down"
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the first seal is yours."
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the second seal is yours."
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the third seal is yours."
 msgstr ""
 
 #: scripts/features/up_the_hill/feature.gd
@@ -62745,10 +62937,6 @@ msgid "Short by"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "You: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Your pack"
 msgstr ""
 
@@ -63389,14 +63577,6 @@ msgid "Hear what Gudrun has to say"
 msgstr ""
 
 #: scripts/state/economy.gd
-msgid "%s %d (%d/%d XP)"
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "%s %d (mastered)"
-msgstr ""
-
-#: scripts/state/economy.gd
 msgid "%s's reward for %s"
 msgstr ""
 
@@ -63406,10 +63586,6 @@ msgstr ""
 
 #: scripts/state/economy.gd
 msgid "Still missing: %s."
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "That takes %s %d."
 msgstr ""
 
 #: scripts/state/economy.gd
@@ -63590,6 +63766,10 @@ msgstr ""
 
 #: scripts/state/household.gd
 msgid "Somebody is knocking, in the hall. Somebody small."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "Something smells of warm bread."
 msgstr ""
 
 #: scripts/state/household.gd
@@ -63885,7 +64065,7 @@ msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "The story needs it: %s (%s). Do it again to spend it anyway."
+msgid "The story needs it: %s (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/quests.gd
@@ -64545,6 +64725,10 @@ msgid "Rested: more XP for %d fights."
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "That foe was level %d and you are level %d: win some smaller fights first."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "The bottle is full again."
 msgstr ""
 
@@ -64874,6 +65058,10 @@ msgstr ""
 
 #: scripts/ways.gd
 msgid "A big room, a cold hearth, nine empty slates. It's waiting for somebody with four legs."
+msgstr ""
+
+#: scripts/ways.gd
+msgid "Steps, cut by the old kings. The air that comes down them is warm, and it breathes. Not yet."
 msgstr ""
 
 #: scripts/world_bells.gd

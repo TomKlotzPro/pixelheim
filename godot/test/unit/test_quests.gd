@@ -73,6 +73,20 @@ func test_bounties_count_matching_kills_up_to_the_goal() -> void:
 	assert_eq(state.progression.quests["slime_trouble"]["progress"], 3, "never past the goal")
 
 
+## A hero who met Sela's slimes on the way to her was sent back to an empty field.
+func test_foes_that_still_lie_beaten_count_when_they_are_asked_for() -> void:
+	for i in 3:
+		state.spoils.defeat_monster(Bestiary.spawn("slime"), "", "forest_1" if i == 2 else "", 1)
+	state.world.steps += 500
+	state.questing.resolve_quests("innkeeper")
+	assert_eq(state.progression.quests["slime_trouble"]["progress"], 0, "the pack is home again: there are three to beat")
+	state.progression.quests.erase("slime_trouble")
+	state.world.steps -= 1
+	state.questing.resolve_quests("innkeeper")
+	assert_eq(state.progression.quests["slime_trouble"]["progress"], 3, "nobody is left there to beat")
+	assert_string_contains(state.questing.resolve_quests("innkeeper"), "Quest complete: Slime Trouble", "and she pays")
+
+
 func test_turning_in_pays_and_closes_the_quest() -> void:
 	state.questing.resolve_quests("innkeeper")
 	for i in 3:

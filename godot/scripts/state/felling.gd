@@ -62,7 +62,7 @@ static func finds(map_id: String) -> Array:
 
 
 static func stands_about(map_id: String, seen: Array) -> Array:
-	return Text.doc("felling")["stands"].filter(func(row: Dictionary) -> bool: return row["mapId"] == map_id and row["after"] in seen)
+	return Text.doc("felling")["stands"].filter(func(row: Dictionary) -> bool: return row["mapId"] == map_id and row["after"] in seen and not row.get("till", []).any(func(id: String) -> bool: return id in seen))
 
 
 ## The cells `row` of either stands on, from its own to the right.

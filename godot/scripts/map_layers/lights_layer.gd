@@ -62,7 +62,7 @@ func set_night(view: MapView, night: bool) -> void:
 ## before the lamps (DayNight.lit_before_night), then the street lamps.
 static func light_evening(view: MapView, night: bool) -> void:
 	# The hour as the season's sky has it: a winter's lamps are lit sooner.
-	var seen := DayNight.by_season(GameState.world.steps, Seasons.now(GameState))
+	var seen := DayNight.by_season(GameState.world.steps, Seasons.sky(GameState))
 	var dark := night or (DayNight.is_night(seen) and not DayNight.is_night(GameState.world.steps))
 	# A pane a layer keeps dark (`dark`: the hall on the Night of Ash) stays so
 	# as the evening lights the rest one by one, and a wild camp's tent is dark

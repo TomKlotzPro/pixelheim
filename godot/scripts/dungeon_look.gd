@@ -24,8 +24,9 @@ class_name DungeonLook
 ## never on a torch; what stands is drawn on a cell that already blocks.
 ## Everything is dealt by its cell: the same every visit. Pure.
 
-## A dungeon's look by its id (Depths).
-const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "vault"}
+## A dungeon's look by its id (Depths); each of the Vault's floors has its own
+## king's (`reign`), this one its first's.
+const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "noon"}
 ## A cave that is no dungeon's floor, by its map's id.
 const CAVES := {"mine_heart": "ice"}
 ## What a cell that blocks is drawn as, by look: some of what a barrel's and
@@ -35,7 +36,11 @@ const STANDS := {
 	"mine": {"barrel": ["cart_full", "barrel", "cart_empty", "crate"], "crate": ["ore_heap", "ore_heap", "boulder"], "rock": ["boulder", "ore_heap", "boulder"], "winch": ["winch"]},
 	"crypt": {"barrel": ["barrel", "candles", "crate"], "crate": ["crate", "boulder", "candles"], "rock": ["boulder"], "statue": ["statue"], "grille": ["bars"]},
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
-	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"wax": {"barrel": ["candles_1", "candles_2", "candles_3"], "crate": ["tall_candle", "candles_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"night": {"barrel": ["lamps_1", "lamps_2"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"blade": {"barrel": ["swords_1", "barrel", "swords_2", "shields"], "crate": ["shields", "swords_2", "armour_gone"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
@@ -57,7 +62,11 @@ const LITTER := {
 	"mine": [[0.012, false, ["puddle_1"]]],
 	"crypt": [[0.07, true, ["bones_1", "bones_2"]], [0.018, false, ["drain"]], [0.01, false, ["puddle_1"]]],
 	"ice": [[0.012, false, ["plate_2"]]],
-	"vault": [[0.05, true, ["dust_1", "dust_2"]]],
+	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
+	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
+	"wax": [[0.06, true, ["spilt_1", "spilt_2"]]],
+	"blade": [[0.03, true, ["pebbles"]]],
+	"night": [[0.035, true, ["shards_1", "shards_2"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -74,17 +83,26 @@ const STANDARD_SHARE := 0.14
 ## The least of a wall that has a net hung on it, a tool left, or something
 ## caught in its ice, in cells.
 const LONG_WALL := 6
-## Where the Vault's walls have a pilaster, a king's niche or neither, by a
-## cell's place in the eight its stones run over: its lamps and pilasters on
-## the even ones, the kings' banners on BANNERS, and nothing over a niche.
-const BANNERS := [3, 7]
-const PILASTER_EVERY := 4
-## How many of a sea cave's open cells lie under water (a share of its
-## value noise, over this), the noise's scale in cells, and how many
-## faces have weed on them.
-const WATER_ABOVE := 0.63
+## What the Kings' Vault's walls are hung with, by its floors' looks: every
+## how many cells, from which, and the pieces, each in its turn along a wall.
+const HANGS := {
+	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
+	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
+	"wax": [[4, 3, ["shelf_1", "shelf_2", "shelf_3", "shelf_4"]]],
+	"blade": [[4, 1, ["rack", "spout", "rack"]]],
+	"night": [[2, 1, ["hung_1", "hung_2", "hung_3", "hung_4", "hung_5", "hung_6"]]],
+}
+## Where water stands in the rooms, how many of their open cells lie under it (a
+## share of its value noise, over this): the sea cave's pools, and the floor of
+## the king who drowned everybody's swords; the noise's scale in cells, and how
+## many of a sea cave's faces have weed on them.
+const WATER_ABOVE := {"sea": 0.63, "blade": 0.36}
 const WATER_SCALE := 3.6
 const WEED_SHARE := 0.45
+## How many of his water's cells have swords in them: the pieces as wide as three
+## cells where the water is, and the single ones.
+const DROWNED_SHARE := Vector2(0.55, 0.4)
+const DROWNED := Vector2i(6, 4)
 ## How many of the ice cave's faces have icicles, and how many of the
 ## cellars' corners a web.
 const ICICLE_SHARE := 0.4
@@ -114,8 +132,11 @@ const SEA_WAYS := [Tide.FORD, Tide.RAFT, Tide.DEEP]
 
 
 ## The look of the dungeon `map_id` is a floor of, or a cave's own ("" for any other map).
+## One of a dungeon whose floors differ says its own (depths.json's `reign`).
 static func of(map_id: String) -> String:
 	var entry := Depths.floor_of(map_id)
+	if entry.has("reign"):
+		return entry["reign"]
 	return String(LOOKS.get(String(entry.get("dungeon", "")), "")) if not entry.is_empty() else CAVES.get(map_id, "")
 
 
@@ -138,8 +159,11 @@ static func plan(map: MapData) -> Dictionary:
 			_crypt(map, out)
 		"ice":
 			_ice(map, out)
-		"vault":
+		_ when HANGS.has(look):
 			_vault(map, out)
+			if WATER_ABOVE.has(look):
+				_pool(map, clear, out)
+				_drown(out)
 	if look != "mine":
 		# Round the pools, straight over the ice and what the tide floods.
 		for cell: Vector2i in rail_line(map, clear.merged(out["water"]), CROSSED):
@@ -316,11 +340,11 @@ static func _hash01(cell: Vector2i, salt: int) -> float:
 	return float(absi(hash(Vector3i(cell.x, cell.y, salt))) % 10007) / 10007.0
 
 
-## The sea cave: pools where the sea seeps in (the noise), kept off the ways
-## in and out and the cells beside them, and weed at the walls' feet. A pool's
-## cell lies in a square of four: what the passages' cut leaves thinner is a
-## sliver or a point, a shard more than a pool (PIX-571).
-static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+## Pools where water seeps in (the noise), kept off the ways in and out and the
+## cells beside them. A pool's cell lies in a square of four: what the passages'
+## cut leaves thinner is a sliver or a point, a shard more than a pool (PIX-571).
+static func _pool(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+	var above: float = WATER_ABOVE[out["look"]]
 	var wet := {}
 	var kept := {}
 	for cell: Vector2i in clear:
@@ -331,13 +355,29 @@ static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 			continue
 		var seep := noise(Vector2(cell) / WATER_SCALE, 31)
 		# pools() walks the room round the cell: asked of the wet cells only.
-		if seep > WATER_ABOVE and pools(map, cell):
-			var depth := clampf((seep - WATER_ABOVE) / (1.0 - WATER_ABOVE) * 2.0, 0.0, 1.0)
+		if seep > above and pools(map, cell):
+			var depth := clampf((seep - above) / (1.0 - above) * 2.0, 0.0, 1.0)
 			wet[cell] = lerpf(SHALLOWEST, 1.0, depth)
 	for cell: Vector2i in wet:
 		if _squared(wet, cell):
 			out["water"][cell] = wet[cell]
 			_count(out, "water")
+
+
+## Everybody's swords at the bottom of it, never one on the dry: a piece as
+## wide as three cells lies from its cell rightward and up.
+static func _drown(out: Dictionary) -> void:
+	var water: Dictionary = out["water"]
+	for cell: Vector2i in water:
+		var wide := range(9).all(func(i: int) -> bool: return water.has(cell + Vector2i(i % 3, -(i / 3))))
+		if _hash01(cell, 17) < (DROWNED_SHARE.x if wide else DROWNED_SHARE.y):
+			out["flats"][cell] = ("blades_%d" % (1 + absi(hash(cell)) % DROWNED.x)) if wide else ("blade_%d" % (1 + absi(hash(cell)) % DROWNED.y))
+			_count(out, "drowned")
+
+
+## The sea cave: its pools, and weed at the walls' feet.
+static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+	_pool(map, clear, out)
 	for run: Array in face_runs(map):
 		# A net hung to dry and never fetched, two cells wide.
 		var net: Vector2i = run[absi(hash(run[0])) % maxi(run.size() - 1, 1)]
@@ -572,10 +612,16 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 
 ## The Kings' Vault: a carpet over each room (its nine parts by where each cell
 ## stands in it, under where a hero comes in, a chest and the hoard too, never
-## a way), and along its walls, as its stones run, the kings' banners between
-## the pilasters.
+## a way) but one with something let into its floor, and along its walls what its
+## king hung there (HANGS).
 static func _vault(map: MapData, out: Dictionary) -> void:
+	var has_rugs := WorldArt.has(DungeonArt.family(out["look"]), "carpet_1")
+	var sights: Array = Depths.floor_of(map.id).get("sights", [])
+	var let_in := sights.filter(func(sight: Dictionary) -> bool: return sight.get("on") == "floor")
+	var on_walls := sights.filter(func(sight: Dictionary) -> bool: return sight.get("on") == "wall")
 	for room: Rect2i in rooms(map):
+		if not has_rugs or let_in.any(func(sight: Dictionary) -> bool: return room.grow(1).has_point(Vector2i(int(sight["x"]), int(sight["y"])))):
+			continue
 		var rug := room.grow(-RUG_MARGIN)
 		# Between the pillars that stand in its corners.
 		if is_pillar(map.grid, rug.position):
@@ -598,10 +644,17 @@ static func _vault(map: MapData, out: Dictionary) -> void:
 		if run.size() < 3:
 			continue
 		for cell: Vector2i in run:
-			if posmod(cell.x, 8) in BANNERS:
-				_hang(out, cell, "banner", "banners")
-			elif posmod(cell.x, PILASTER_EVERY) == 0:
-				_hang(out, cell, "pilaster")
+			if on_walls.any(func(sight: Dictionary) -> bool: return _behind(cell, sight, out["look"])):
+				continue
+			for hangs: Array in HANGS[out["look"]]:
+				if posmod(cell.x, hangs[0]) == hangs[1]:
+					_hang(out, cell, hangs[2][cell.x / int(hangs[0]) % hangs[2].size()], "hung")
+
+
+## Whether what hung on `cell` would hang behind a large thing on its wall.
+static func _behind(cell: Vector2i, sight: Dictionary, look: String) -> bool:
+	var at: Array = WorldArt.about(String(sight.get("art", DungeonArt.family(look))), sight["piece"])["at"]
+	return absf(cell.x + 0.5 - float(sight["x"])) * 32.0 < float(at[2]) and absf(cell.y + 1.0 - float(sight["y"])) < 1.5
 
 
 ## A planned floor's rooms (DungeonFloor's), [] for a handcrafted one.

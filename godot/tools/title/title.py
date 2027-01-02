@@ -34,9 +34,6 @@ if __name__ == '__main__':
         if n in AGES: json.dump({'lamps': [list(l) for l in valley.LAMPS], 'smoke': [list(q) for q in valley.SMOKE]}, open(KEYS + n + '.json', 'w'))
     # every layer goes out with the same palette, even those not painted again: a colour changed is a key changed
     for n in LAYERS: pickle.load(open(KEYS + n + '.pkl', 'rb')).image().save(OUT + n + '.png')
-    h = Image.new('RGB', (len(PAL), len(HOURS)))
-    for i, v in enumerate(PAL.values()):
-        for j in range(len(HOURS)): h.putpixel((i, j), rgb(v[j]))
-    h.save(OUT + 'hours.png')
+    hours(PAL).save(OUT + 'hours.png')
     ages = [lights(n) for n in AGES]
     json.dump({**PLACES, **ages[4], 'ages': ages[:4]}, open(OUT + 'title.json', 'w'), indent=1); print(len(PAL), 'colours,', len(ages[4]['lamps']), 'lamps')

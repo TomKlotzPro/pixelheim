@@ -373,7 +373,7 @@
         "where": "In the yard, Blackiron",
         "words": "Forty miners, one bucket. They'd like a bath. One, big, with a queue.",
         "line": "The cooper's off to Blackiron. He asked them how big. They said, \"Yes.\"",
-        "piece": {"art": "miners_bath", "cell": [13, 21], "smokes": "steam"}
+        "piece": {"art": "miners_bath", "cell": [24, 24], "smokes": "steam"}
       }
     },
     {
@@ -389,7 +389,7 @@
         "where": "By the water, the Mirefen",
         "words": "Somewhere to wait for the ferry. The fen has swallowed four benches so far, one with a man on it.",
         "line": "The carpenter's off to the Mirefen, with long stilts. And a rope, for himself.",
-        "piece": {"art": "ferry_bench", "cell": [24, 27], "lit": true}
+        "piece": {"art": "ferry_bench", "cell": [28, 23], "lit": true}
       }
     },
     {

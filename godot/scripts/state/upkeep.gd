@@ -508,8 +508,10 @@ func sleep_till(until := 0) -> bool:
 ## The foe that did it keeps the toll (PIX-622: `by`, Foes.feller's {spawn,
 ## kind}), and the waking line names it, with its kind (Grudge.called).
 ## Fallen `among_ours`, in a battle of the realm's, they lose none: the
-## soldiers who bring them back don't go through pockets.
-func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
+## soldiers who bring them back don't go through pockets. One whose `level`
+## stood Bearing.OVER above theirs is told as such: the sea cave's master had
+## a hero of level 4 down in eight seconds, and nothing said why.
+func wake_at_inn(region := "", by := {}, among_ours := false, level := 0) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall(among_ours)
 	Hessa.felled(String(by.get("kind", "")), owner)
@@ -520,6 +522,9 @@ func wake_at_inn(region := "", by := {}, among_ours := false) -> Dictionary:
 		var still := {"inn": Text.t("You wake at the inn, every coin still yours."), "castle": Text.t("You wake in your own bed, every coin still yours.")}
 		said = still.get(inn["woke"], Text.t("You wake beside Sela's tent, every coin still yours.")) \
 				+ " " + Text.t("Nobody goes home from here with an empty purse.")
+	if keeper.is_empty() and level >= owner.hero.level + Bearing.OVER:
+		# In the second sentence's place: the bank can wait.
+		said = "%s. %s" % [said.get_slice(". ", 0), Text.t("That foe was level %d and you are level %d: win some smaller fights first.") % [level, owner.hero.level]]
 	owner.message.emit(said)
 	return inn
 

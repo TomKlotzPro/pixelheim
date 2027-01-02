@@ -188,7 +188,7 @@ func test_the_gate_opens_on_the_road_up_to_the_forge() -> void:
 func test_ash_hounds_and_wyverns_hold_the_road() -> void:
 	var road := MapData.load_by_id("mountain_road")
 	var spawns := Bestiary.spawns_on("mountain_road")
-	assert_eq(spawns.size(), 3)
+	assert_eq(spawns.size(), 2, "the third had the ground the kings' steps go up by")
 	var kinds := {}
 	for spawn: Dictionary in spawns:
 		kinds[spawn["species"]] = true

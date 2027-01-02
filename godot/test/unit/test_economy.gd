@@ -310,8 +310,8 @@ func test_a_refused_craft_says_what_it_lacks() -> void:
 	var green := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 1, "xp": 0}}
 	var stocked := {"fresh_fish": 1, "forest_herb": 2}
 	assert_eq(Economy.craft_refusal(stew, {"forest_herb": 1}, skilled), "Still missing: 1\u00a0×\u00a0Fresh Fish, 1\u00a0×\u00a0Forest Herb.")
-	assert_eq(Economy.craft_refusal(stew, stocked, green), "That takes Cooking 3.")
-	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "That takes Cooking 3. Still missing: 2\u00a0×\u00a0Forest Herb.")
+	assert_eq(Economy.craft_refusal(stew, stocked, green), "Innkeeper Sela shows it once the first seal is yours.")
+	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "Innkeeper Sela shows it once the first seal is yours. Still missing: 2\u00a0×\u00a0Forest Herb.")
 	assert_eq(Economy.craft_refusal(stew, stocked, skilled), "", "it can be made")
 	var potion := Economy.recipe("brew_elixir")
 	var brewer := {"alchemy": {"level": 4, "xp": 0}}

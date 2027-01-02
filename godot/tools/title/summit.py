@@ -133,13 +133,11 @@ def wisps():
 
 def main():
     os.makedirs(OUT, exist_ok=True); drawn = {'sky': sky(), 'land': land(), 'wisps': wisps(), 'front': front()}
-    keys = sorted({c for p in drawn.values() for c in p.px.values()}, key=list(PAL).index); columns = {}
-    for k in keys: columns.setdefault(rgb(PAL[k][0]), len(columns))
-    hours = Image.new('RGB', (len(columns), len(HOURS)))
-    for k in keys:
-        for i, c in enumerate(PAL[k]): hours.putpixel((columns[rgb(PAL[k][0])], i), rgb(c))
+    names = {}
+    for k in sorted({c for p in drawn.values() for c in p.px.values()}, key=list(PAL).index): names[rgb(PAL[k][0])] = k
+    columns = {c: x for x, c in enumerate(names)}
     assert len(columns) < 256
-    hours.save(os.path.join(OUT, 'hours.png'), optimize=True)
+    hours(names.values()).save(os.path.join(OUT, 'hours.png'), optimize=True)
     for name, p in drawn.items(): packed(p.image(), columns, name).save(os.path.join(OUT, name + '.png'), optimize=True)
     with open(os.path.join(OUT, 'summit.json'), 'w', encoding='utf-8') as out: out.write(json.dumps({'horizon': FAR, 'moon': MOON_AT, 'lights': LIGHTS}, separators=(',', ':')) + '\n')
     if len(sys.argv) > 1:

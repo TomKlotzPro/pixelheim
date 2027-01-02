@@ -120,6 +120,13 @@ static func deal_patches(view: MapView, day: int) -> bool:
 	return true
 
 
+## Dealt again, now all that keeps its ground stands (a landmark, a herb's bed, a
+## stead): one in seven grew under one, and one moved was lost to the next.
+static func deal_again(view: MapView) -> void:
+	view.patch_day = -1
+	deal_patches(view, Gathering.day_of(GameState.world.steps))
+
+
 ## Whether a patch may grow on `cell`: nothing grows under what stands, what
 ## the Post's routes put up (PIX-322), the Mirefen's dead trees and huts
 ## (PIX-401), a landmark's walls and bushes (Landmarks); nor on what a feature
@@ -129,9 +136,9 @@ static func _open(view: MapView, cell: Vector2i, hidden: Dictionary) -> bool:
 	return not (view.data.covered.has(cell) or view.drawn_as.has(cell) or view.bare.has(cell) or hidden.has(cell))
 
 
-## The cells behind what stands taller than its own: a landmark's tree, the
-## rampart's towers. On the first day of every game both patches of the first
-## errand's reeds grew there, and nobody saw a blade of them.
+## The cells under what is drawn wider or taller than its own: a landmark's tree
+## or bush, the rampart's towers, an old wall. On the first day of every game both patches of
+## the first errand's reeds grew there, and nobody saw a blade of them.
 static func _hidden(view: MapView) -> Dictionary:
 	var out := {}
 	var towers: Dictionary = view.rampart.get("towers", {})
@@ -141,12 +148,14 @@ static func _hidden(view: MapView) -> Dictionary:
 		if one["piece"] != Landmarks.WELL:
 			var family := HouseArt.family_of(one["piece"])
 			_hide(out, family if family != "" else Woods.FAMILY, one["piece"], one["foot"])
+	for one in view.ruins:
+		_hide(out, Woods.FAMILY if one["piece"] == Ruins.STONE else Ruins.FAMILY, one["piece"], HouseArt.foot_of(Rect2i(one["cell"], Vector2i(one["wide"], 1))))
 	return out
 
 
 static func _hide(cells: Dictionary, family: String, piece: String, foot: Vector2) -> void:
 	var drawn := Rect2(foot - WorldArt.foot(family, piece), WorldArt.size(family, piece))
-	for y in range(floori(drawn.position.y / TILE), floori((foot.y - 1) / TILE)):
+	for y in range(floori(drawn.position.y / TILE), floori((foot.y - 1) / TILE) + 1):
 		for x in range(floori(drawn.position.x / TILE), ceili(drawn.end.x / TILE)):
 			if drawn.has_point(MapView.center(Vector2i(x, y))):
 				cells[Vector2i(x, y)] = true

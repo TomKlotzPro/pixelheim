@@ -286,14 +286,6 @@ static func job_name(job: String) -> String:
 	return Text.t(JOB_NAMES[job]) if JOB_NAMES.has(job) else String(Trades.by_id(job)["name"])
 
 
-## A trade's standing for the Craft tab: "Smithing 2 (15/50 XP)".
-static func job_line(jobs: Dictionary, job: String) -> String:
-	var progress: Dictionary = jobs[job]
-	if int(progress["level"]) >= int(_data()["jobLevelCap"]):
-		return Text.t("%s %d (mastered)") % [job_name(job), progress["level"]]
-	return Text.t("%s %d (%d/%d XP)") % [job_name(job), progress["level"], progress["xp"], job_xp_to_next(progress["level"])]
-
-
 ## How far into the Reach a place lies (PIX-184), in the order a hero takes
 ## it, so the nearest lead comes first: the fields, the coast, the road through
 ## the Ash, the mines, the Deepwood, Greyhold, the Frostgate, then the
@@ -678,7 +670,7 @@ static func craft_refusal(entry: Dictionary, items: Dictionary, jobs: Dictionary
 		return station_hint(job, done) + "."
 	var parts: Array[String] = []
 	if int(jobs[job]["level"]) < int(entry["job"]["level"]):
-		parts.append(Text.t("That takes %s %d.") % [job_name(job), int(entry["job"]["level"])])
+		parts.append(BenchWall.brought_by(entry))
 	var missing := missing_names(entry, items)
 	if not missing.is_empty():
 		parts.append(Text.t("Still missing: %s.") % ", ".join(missing))

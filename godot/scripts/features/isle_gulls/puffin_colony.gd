@@ -8,7 +8,7 @@ extends Node2D
 
 ## Who stands about, in cells and parts of one, and which way they look.
 const STAND: Array = [
-	[Vector2(8.4, 7.6), 1], [Vector2(9.9, 9.8), -1], [Vector2(18.3, 6.6), 1], [Vector2(20.2, 7.4), -1], [Vector2(6.6, 10.4), 1], [Vector2(20.4, 11.6), -1],
+	[Vector2(8.4, 7.6), 1], [Vector2(9.9, 9.8), -1], [Vector2(13.6, 9.4), 1], [Vector2(20.2, 7.4), -1], [Vector2(6.6, 10.4), 1], [Vector2(20.4, 11.6), -1],
 	[Vector2(19.3, 11.2), 1], [Vector2(5.4, 15.4), 1], [Vector2(6.3, 16.2), -1], [Vector2(28.5, 8.3), 1], [Vector2(29.2, 11.2), -1], [Vector2(28.1, 11.6), 1],
 	[Vector2(17.6, 12.6), -1], [Vector2(7.5, 13.2), 1],
 ]

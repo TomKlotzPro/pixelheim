@@ -95,7 +95,8 @@ static var _nights := {}
 static func family_of(piece: String) -> String:
 	if not _family.has(piece):
 		_family[piece] = ""
-		for name: String in FAMILIES:
+		# A chest is a thing of everybody's, though the pirates' isle has its own.
+		for name: String in FAMILIES if not HamletArt.ours(piece) else []:
 			if not WorldArt.about(name, piece).is_empty():
 				_family[piece] = name
 	return _family[piece]
@@ -308,6 +309,11 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		root.add_child(house)
 	for box: Array in facts.get("sway", []):
 		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
+	# The crowned castle's cloths are its country's own, each as it hangs there.
+	for hung: Array in facts.get("hangs", []):
+		var cloth := _part("castle_flags", Realm.flag(GameState.settlement), Rect2i(int(hung[0]), int(hung[1]), int(hung[2]), int(hung[3])), false, FLAG)
+		cloth.offset = Vector2(float(hung[4]), float(hung[5])) - WorldArt.foot(family, piece)
+		root.add_child(cloth)
 	view.actors.add_child(root)
 	if facts.has("water"):
 		# At anchor: no ground under it to lie in its shade.
@@ -325,6 +331,9 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		threads[-1].set_meta("x", threads[-1].position.x)
 	# (One that leans takes them along: Sills.tilt.)
 	root.set_meta("smoke", threads)
+	# The old forge at Blackiron's, its fire kept in as well.
+	if piece == "forge_stack":
+		SettlementsLayer.add_smoke_thread(view, point(piece, at, facts["smoke"]), "kiln")
 	for lamp: Array in facts.get("lamps", []):
 		LightsLayer.add_halo(view, point(piece, at, lamp), LightsLayer.LAMP_HALO, LightsLayer.LAMP_HALO_PEAK)
 	if FIRES.has(piece):

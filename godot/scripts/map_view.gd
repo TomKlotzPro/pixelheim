@@ -149,8 +149,10 @@ var ice_lights: Array[PointLight2D] = []
 ## its machines).
 var dungeon_ground: Node2D
 var dungeon_objects: Node2D
-## Its ground: the tide raises its water.
+## Its ground: the tide raises its water. And the rock round its rooms, under
+## the Vault's last floor a drop with lamps in it (LampsAgain).
 var stone: ShaderMaterial
+var rock: ShaderMaterial
 ## The light through a hole in its roof (RoofGarden), for the air's pass:
 ## {light, way, at, rain}; empty without one.
 var well := {}
@@ -370,6 +372,7 @@ func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 		_layers[part].plan(self, slices)
 	for layer: MapLayer in _feature_layers.values():
 		layer.plan(self, slices)
+	slices.add("plan_patches", PatchesLayer.deal_again.bind(self))
 
 
 ## Draws the map at once: its ground, the blockers and door signs under the

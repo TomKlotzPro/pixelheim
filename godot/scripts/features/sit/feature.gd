@@ -122,7 +122,10 @@ static func tend(world: World) -> void:
 	var part := Sit.part(GameState.progression)
 	if part == "" or world.view == null or Sit.PLACES[part] != world.map.id or stage(world) != null:
 		return
-	var made: SitStage = {Sit.LAMPS: SitLamps, Sit.CLIMB: SitClimb, Sit.SUMMIT: SitSummit, Sit.RIVETS: SitSummit, Sit.FLIGHT: SitFlight, Sit.HOME: SitHome}[part].new()
+	stand(world, {Sit.LAMPS: SitLamps, Sit.CLIMB: SitClimb, Sit.SUMMIT: SitSummit, Sit.RIVETS: SitSummit, Sit.FLIGHT: SitFlight, Sit.HOME: SitHome}[part].new())
+
+
+static func stand(world: World, made: SitStage) -> void:
 	made.name = STAGE
 	made.world = world
 	made.add_to_group("decor")
@@ -145,6 +148,8 @@ func placed(folk: Array, map_id: String) -> Array:
 
 func every_second(world: World) -> void:
 	tend(world)
+	if world.map.id == Sit.PLACES[Sit.SUMMIT] and SitAgain.may() and stage(world) == null:
+		stand(world, SitAgain.new())
 	stepped(world)
 
 

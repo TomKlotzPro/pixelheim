@@ -16,12 +16,16 @@ var escort_lost_at := -100.0
 ## shown top right, red in its last half minute; a lapse closes the chest the
 ## goods went back to.
 var run_clock: PanelContainer
+## The title just reached, its scene still to come (ascend); "" for none.
+var _reached := ""
 
 
 ## How long the world must have been free before a chapter card comes
 ## (PIX-253 step 2): not over a word just said, a fight, a message.
 const CARD_WAIT := 1.2
-var _card_wait := 0.0
+## Full as a world begins: the first morning stood there a second, between the
+## chapter's painting under the loading lamp and the same one on its page.
+var _card_wait := CARD_WAIT
 ## Whether chapter cards come: always in play; in a harness run only once
 ## the run asks (its `chapter` step), so no other run's shot is a card and
 ## a run that sets the story up first shows the card of where it set it.
@@ -34,6 +38,7 @@ var cards := true
 ## shown (MainQuest.card_due). The world runs only while no screen holds it,
 ## so a conversation, a menu or the dawn always comes first.
 func watch_chapters(delta: float) -> void:
+	_play_rank()
 	if not cards:
 		return
 	_card_wait = 0.0 if _is_busy() else _card_wait + delta
@@ -118,9 +123,18 @@ func play_story(scene_id: String, then := Callable()) -> void:
 
 ## The ascension scene: a new title, and at a fork the path cards.
 func ascend(title: String) -> void:
+	_reached = title
+	_play_rank()
+
+
+## It waits out a fight: its page asked for a path, for good, between two blows.
+func _play_rank() -> void:
+	if _reached == "" or world.foes.in_fight(Foes.CALM_S):
+		return
 	Sound.play("ascension")
 	var scene := preload("res://scripts/rankup_screen.gd").new()
-	scene.title = title
+	scene.title = _reached
+	_reached = ""
 	world.add_child(scene)
 
 

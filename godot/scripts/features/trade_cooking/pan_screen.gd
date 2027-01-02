@@ -66,8 +66,10 @@ static func play(world: World, out: bool, by_itself := false, as_well := Afterno
 	screen.name = NODE
 	# Hers are made at her own fire, and Tam's ladle hangs over no other.
 	screen.set_meta("hers", world.map.id == "town_inn")
-	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") else ""
-	screen.hers = Cooking.data()["by"].get(screen.lesson, {})
+	# But a plate sent back, in the street: that one's words are Perrine's, in her sleep.
+	var again := world.map.id == "town"
+	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") or again else ""
+	screen.hers = Cooking.data()["by"].get("again" if again else screen.lesson, {})
 	screen.knows = Trades.step(Cooking.ID, GameState.hero) > Trades.UNTAUGHT
 	screen.bot = by_itself
 	screen.bot_grade = as_well
@@ -121,7 +123,7 @@ func _open() -> void:
 		things.push_front(AGAIN)
 	var behind := Sprite2D.new()
 	behind.centered = false
-	behind.texture = load("res://assets/world/pan_%s.png" % ("camp" if get_meta("out") else "hearth"))
+	behind.texture = load("res://assets/world/pan_%s.png" % ("hearth" if not get_meta("out") else "camp" if DayNight.is_night(GameState.world.steps) else "camp_day"))
 	_put_on(behind)
 	picture = Picture.new()
 	picture.of = self
@@ -233,7 +235,7 @@ func _called(id: String) -> String:
 	if id == AGAIN:
 		return Text.t(words["again"]) % Cooking.name_of(Cooking.again(GameState))
 	var notes: Array = Cooking.stuff(id)["notes"]
-	return Catalog.item_name(id) + ("" if notes.is_empty() else ": " + Cooking.listed(notes))
+	return Catalog.item_name(id) if notes.is_empty() else Text.t("%s: %s") % [Catalog.item_name(id), Cooking.listed(notes)]
 
 
 func _acts() -> void:

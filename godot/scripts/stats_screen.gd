@@ -197,7 +197,7 @@ func _sets(sets: Dictionary) -> void:
 		for at: String in Catalog.set_tiers(set_id):
 			# What more pieces would give, where there is room to say it.
 			if int(at) <= worn or sets.size() == 1:
-				column.add_child(_margin("%s: %s" % [at, Catalog.set_gives(set_id, int(at))], UiStyle.GAIN if int(at) <= worn else UiStyle.FADED))
+				column.add_child(_margin(Text.t("%s: %s") % [at, Catalog.set_gives(set_id, int(at))], UiStyle.GAIN if int(at) <= worn else UiStyle.FADED))
 
 
 ## The corner the armour sets are told in, clear of the tallest horns.

@@ -71,8 +71,6 @@ const DRESSING := {
 		# PIX-400: the jetty's head a quay (its crates and barrels); fish racks
 		# down the beach and a boat drawn up on the point's shore.
 		{"art": "crates_stack", "cell": Vector2i(34, 23)},
-		{"art": "barrel", "cell": Vector2i(35, 23)},
-		{"art": "barrel", "cell": Vector2i(34, 27)},
 		{"art": "fish_rack", "cell": Vector2i(24, 20)},
 		{"art": "fish_rack", "cell": Vector2i(27, 19)},
 		{"art": "boat_pots", "cell": Vector2i(40, 27), "moored": true},
@@ -86,13 +84,12 @@ const DRESSING := {
 		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
 		{"art": "kitchen_garden_2", "cell": Vector2i(13, 24), "flat": true},
 		{"art": "kitchen_garden_3", "cell": Vector2i(14, 24), "flat": true},
-		# The fort lived in (PIX-399): hay and a trough by the stable, stores
+		# The fort lived in (PIX-399): hay by the stable, stores
 		# by the barracks and armour on its stand, racks along the walls, the
 		# smithy's anvil and grindstone, a dummy in the drill yard, a
 		# supply cart in from the west gate.
 		{"grows": "hay_rick", "cell": Vector2i(25, 5)},
 		{"grows": "hay_bale", "cell": Vector2i(26, 5)},
-		{"art": "trough", "cell": Vector2i(33, 6)},
 		{"art": "barrel", "cell": Vector2i(47, 5)},
 		{"art": "crate", "cell": Vector2i(47, 6)},
 		{"art": "armour_1", "cell": Vector2i(47, 8)},
@@ -135,6 +132,24 @@ const DRESSING := {
 		{"art": "forge_stack", "cell": Vector2i(2, 18)},
 		{"art": "slag", "cell": Vector2i(10, 17)},
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
+		# A lamp every few yards from the gate to the furnace, the doors and the
+		# mine: the shift walks it in the dark.
+		{"lamp": true, "cell": Vector2i(51, 29), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(46, 28), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(46, 23), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(37, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(29, 18), "look": "beam_left"},
+		{"lamp": true, "cell": Vector2i(14, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(25, 13), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(28, 10), "look": "beam_left"},
+		{"lamp": true, "cell": Vector2i(21, 25), "look": "beam_left"},
+		# What is the miners' own: their washing, their boots, and the one tree
+		# that took, watered by rota, which has a lamp to itself.
+		{"art": "pit_washing", "line": 3, "cell": Vector2i(9, 20)},
+		{"art": "pit_boots", "wall": true, "cell": Vector2i(20, 15)},
+		{"art": "pit_ring", "flat": true, "cell": Vector2i(24, 28)},
+		{"grows": "orchard_apple", "cell": Vector2i(25, 27)},
+		{"art": "pit_lamp", "lit": true, "cell": Vector2i(27, 27)},
 	],
 }
 ## Who holds a settlement, by map (PIX-399): `by` until the quest `until`

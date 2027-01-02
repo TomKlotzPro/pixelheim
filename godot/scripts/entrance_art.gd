@@ -14,6 +14,8 @@ class_name EntranceArt
 ##   iron two cells tall, studded and banded, in an arch cut in the rock
 ##   under the old kings' carved crown; open, its leaves swung in on the dark
 ##   and the hoard's gold glinting in it;
+## - the old kings' steps behind the forge, up to the mountain's top, a red breath
+##   over the last of them;
 ## - the ice cave's stair down through Liane's floor: frost creeping out
 ##   over the boards and the carpet round it, and the cold's pale light
 ##   coming up it (shaders/stair_frost.gdshader). The Greyhold cellars'
@@ -28,7 +30,7 @@ class_name EntranceArt
 ## A way in by where it leads (its portal's map): the look it's drawn in.
 const LOOKS := {
 	"shafts": "mine", "seacave": "sea_cave", "vault_1": "vault_door",
-	"mountain_road": "mountain_gate", "overworld": "mountain_gate",
+	"mountain_road": "mountain_gate", "overworld": "mountain_gate", "summit": "kings_steps",
 }
 ## The rails out of the mine: how many cells of them.
 const RAILS := 3
@@ -88,6 +90,8 @@ static func plan(map: MapData, way: Dictionary, barred: bool) -> Dictionary:
 			_mine(at, pieces)
 		"sea_cave":
 			pieces.append(_ours(at, "cave_sea"))
+		"kings_steps":
+			pieces.append(_ours(at, look))
 		"mountain_gate":
 			pieces.append(_ours(at, "fort_gate_shut" if barred else "fort_gate_open"))
 			# The gatehouse's front and its torches stand clear (PIX-590: a

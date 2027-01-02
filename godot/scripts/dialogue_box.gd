@@ -27,6 +27,8 @@ const FRAME := 11
 const RISE := 48.0
 ## How far off whoever speaks may stand, in world pixels.
 const EARSHOT := 80.0
+## How high an answer hops when E comes with none lit (_beckon).
+const HOP := 6.0
 
 var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
@@ -49,14 +51,16 @@ var text: Label
 var counter: Label
 var hints: HBoxContainer
 ## The answers to a question, one under another (PIX-331: the shrine's
-## keeper's three, each saying what it costs, ran off a row in French).
-var answers: VBoxContainer
+## keeper's three, each saying what it costs, ran off a row in French); four
+## short ones stand two by two, and the room is seen over them.
+var answers: GridContainer
 var more: TextureRect
 var panel: PanelContainer
 var tab: PanelContainer
 ## The speaker's face, null for a narrator or someone not drawn yet.
 var face: TextureRect
 var _move: Tween
+var _hop: Tween
 ## The dock stands under the window and is put aside while a talk is open
 ## (PIX-669: a French rank's long line made it wider than the window, its
 ## ends out either side of the Kings' Deep stair's question): see-through,
@@ -122,8 +126,9 @@ func _open() -> void:
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(text)
-	answers = VBoxContainer.new()
-	answers.add_theme_constant_override("separation", 6)
+	answers = GridContainer.new()
+	answers.add_theme_constant_override("h_separation", 12)
+	answers.add_theme_constant_override("v_separation", 6)
 	column.add_child(answers)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 14)
@@ -287,13 +292,13 @@ func _command(event: InputEvent) -> Callable:
 				return _pick.bind(index)
 		# Up and down choose an answer, A or E gives it (PIX-215: a pad
 		# had no number keys).
-		for step: Array in [["move_up", -1], ["move_left", -1], ["move_down", 1], ["move_right", 1]]:
+		for step: Array in [["move_up", -answers.columns], ["move_left", -1], ["move_down", answers.columns], ["move_right", 1]]:
 			if event.is_action_pressed(step[0]):
 				return _choose.bind(int(step[1]))
-		# E or A gives the answer chosen; with none chosen yet it waits, so
-		# a page-turning thumb never answers by accident.
-		if choice_focus >= 0 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")):
-			return _pick.bind(choice_focus)
+		# E or A gives the answer chosen; with none chosen yet it only shows
+		# them, so a page-turning thumb never answers by accident.
+		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+			return _pick.bind(choice_focus) if choice_focus >= 0 else _beckon
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 			return _close
 		return Callable()
@@ -335,6 +340,18 @@ func _choose(step: int) -> void:
 	for index in choice_buttons.size():
 		UiStyle.focus(choice_buttons[index], index == choice_focus)
 	_ask_hints()
+
+
+## E with no answer lit: they hop one after another, there to be chosen from.
+func _beckon() -> void:
+	Sound.play("ui_tick")
+	if GameState.settings.reduce_motion or _hop != null and _hop.is_running():
+		return
+	_hop = create_tween().set_parallel()
+	for index in choice_buttons.size():
+		var at := choice_buttons[index].position.y
+		_hop.tween_property(choice_buttons[index], "position:y", at - HOP, 0.08).set_delay(index * 0.07).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		_hop.tween_property(choice_buttons[index], "position:y", at, 0.12).set_delay(index * 0.07 + 0.08).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 
 
 ## The keys that answer too, as a ledger names its own (PIX-614: "Esc not yet"
@@ -392,6 +409,8 @@ func _show() -> void:
 			UiStyle.focus(answer, index == choice_focus)
 			choice_buttons.append(answer)
 			answers.add_child(answer)
+		var short := choice_buttons.all(func(one: Button) -> bool: return one.get_combined_minimum_size().x < SIZE.x * 0.4)
+		answers.columns = 2 if choices.size() > 3 and short else 1
 		_ask_hints()
 	elif last:
 		# Each list in its own call, so the catalogue finds every word (the

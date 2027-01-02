@@ -48,6 +48,11 @@ static func taught(state: GameStateScript) -> bool:
 	return Trades.step(ID, state.hero) > Trades.UNTAUGHT or LESSONS.keys().any(func(tale: String) -> bool: return Tales.begun(tale, state))
 
 
+## Her first plate sent back, the next is made two steps from whom it is for: what the beat says and where (Tales.tells).
+static func second_try(now: Dictionary, state: GameStateScript) -> Dictionary:
+	return data()["again"] if now.get("id", "") == COOK and Tales.kept("cooking_1", "again", state, false) else {}
+
+
 ## The piece under way whose beat is `beat`, "" for none.
 static func lesson(beat: String, state: GameStateScript) -> String:
 	for tale: String in LESSONS:

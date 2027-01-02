@@ -139,11 +139,10 @@ func test_packs_camp_beside_their_homes() -> void:
 			var apart := mini(_apart(fire, tent), _apart(fire, tent + Vector2i.RIGHT))
 			assert_true(apart in [2, 3], "%s: its fire a cell or two clear of its tent" % who)
 			# Its smoke over neither the tent's door nor the bedroll; before
-			# the tent but on the mountain road's third, where the second
-			# camp's tent stands below it (its fire burns behind its own), and
-			# Saltmere's captain's, whose point runs into the sea before his
-			# tent (PIX-601: his fire lay at the water's edge; it burns beside).
-			if spawn["id"] not in ["road_3", "coast_captain"]:
+			# the tent but for Saltmere's captain's, whose point runs into the
+			# sea before his tent (PIX-601: his fire lay at the water's edge;
+			# it burns beside).
+			if spawn["id"] != "coast_captain":
 				assert_gt(fire.y, tent.y, "%s: its fire before its tent" % who)
 			assert_false(fire.x in [tent.x, tent.x + 1], "%s: its fire off its tent's door" % who)
 			assert_gte(_apart(fire, bed), 2, "%s: its fire a cell clear of its bedroll" % who)
@@ -188,11 +187,10 @@ func test_packs_camp_beside_their_homes() -> void:
 							assert_gt(_apart(low, peak), 1, "%s: %s's fire or log at %s clear of its tent's peak" % [who, piece["spawn"], low])
 			assert_true(_apart(bed, tent) <= 1 or _apart(bed, tent + Vector2i.RIGHT) <= 1, "%s: its bedroll by its tent" % who)
 			# Its stash by neither its tent's foot nor right under or over the
-			# bedroll (they read as a stack of bars), but in two pockets that
-			# leave no other place: under the rim of the mountain road's third
-			# and against the wall of Greyhold's first.
+			# bedroll (they read as a stack of bars), but against the wall of
+			# Greyhold's first, a pocket that leaves no other place.
 			var stash: Vector2i = camp.get("stash", Vector2i(-1, -1))
-			if spawn["id"] not in ["road_3", "greyhold_1"]:
+			if spawn["id"] != "greyhold_1":
 				assert_false(stash - tent in [Vector2i.DOWN, Vector2i(1, 1)], "%s: its stash at %s against its tent" % [who, stash])
 				assert_false(stash.x == bed.x and absi(stash.y - bed.y) <= 1, "%s: its stash at %s stacked with its bedroll" % [who, stash])
 			# Nothing to find lost behind it, a house or a way in covered: a tent
@@ -202,8 +200,7 @@ func test_packs_camp_beside_their_homes() -> void:
 					var over := tent + Vector2i(x, -up)
 					assert_false(view.chest_sprites.values().any(func(chest: Node2D) -> bool: return Vector2i(chest.position / MapView.TILE) == over) or stash == over, "%s: a chest at %s behind its tent" % [who, over])
 					assert_false(map.portals.has(over) or houses.any(func(house: Dictionary) -> bool: return (house["rect"] as Rect2i).has_point(over)), "%s: a house or a way in at %s behind its tent" % [who, over])
-					# But the mountain road's third's log: its pocket has no other place.
-					assert_true(not view.camps.has(over) or (spawn["id"] == "road_3" and over == seat), "%s: a camp's piece at %s behind its tent" % [who, over])
+					assert_false(view.camps.has(over), "%s: a camp's piece at %s behind its tent" % [who, over])
 			assert_eq(_apart(seat, fire), 1, "%s: its log by its fire" % who)
 			# PIX-563: off the road, its stash too.
 			for cell: Vector2i in [tent, tent + Vector2i.RIGHT, fire, bed, seat, camp.get("stash", tent)]:
@@ -217,7 +214,7 @@ func test_packs_camp_beside_their_homes() -> void:
 		for cell: Vector2i in view.camps:
 			assert_true(map.covered.has(cell), "a camp at %s blocks" % cell)
 			assert_false(map.portals.has(cell))
-	assert_eq(camps, 37, "37 camps under the sky")
+	assert_eq(camps, 36, "36 camps under the sky")
 
 
 static func _apart(a: Vector2i, b: Vector2i) -> int:

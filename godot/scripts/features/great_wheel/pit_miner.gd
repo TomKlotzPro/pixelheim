@@ -30,6 +30,7 @@ func _init(look: String, step: float, lights: bool) -> void:
 	_sprite.position.y = Figures.lift(worn)
 	_sprite.material = Npc.rim_material()
 	_lit.sprite_frames = FigureArt.lit(worn)
+	_lit.visible = _lit.sprite_frames != null
 	_lit.position = _sprite.position
 	_lit.material = Lights.unshaded()
 	_halo.texture = Lights.glow_texture(HALO, Lights.LAMP, GLOW, 4)
@@ -60,7 +61,7 @@ func walk(at: Vector2, dir: String, delta: float) -> void:
 	elif _gait.rest(delta):
 		_sprite.play(Figures.pick(_sprite.sprite_frames, "idle", dir))
 	# A lamp on the cap isn't seen from behind: only what it lights, before them.
-	_lit.visible = _lit.sprite_frames.has_animation(_sprite.animation)
+	_lit.visible = _lit.sprite_frames != null and _lit.sprite_frames.has_animation(_sprite.animation)
 	_halo.visible = _lit.visible
 	if _lit.visible:
 		_lit.animation = _sprite.animation

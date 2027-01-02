@@ -451,7 +451,7 @@ func light_for(map: MapData) -> Color:
 		return Lights.INDOOR_NIGHT if map.id in RoomArt.WINDOWLESS else Lights.indoor(sky_steps())
 	var open := Lights.outdoor(sky_steps())
 	if map.id in Seasons.LANDS:
-		open = Lights.in_season(open, Seasons.now(GameState))
+		open = Lights.in_season(open, Seasons.sky(GameState))
 	return open.lerp(Lights.ASH_NIGHT.lerp(Lights.ASH_DAWN, ash_dawn), ash_night(map))
 
 
@@ -489,7 +489,7 @@ func steps() -> float:
 
 ## Where they have the sun in the season's sky: a winter's evening falls sooner.
 func sky_steps() -> float:
-	return DayNight.by_season(steps(), Seasons.now(GameState))
+	return DayNight.by_season(steps(), Seasons.sky(GameState))
 
 
 func _process(delta: float) -> void:

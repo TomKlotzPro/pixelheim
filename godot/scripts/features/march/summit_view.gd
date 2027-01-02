@@ -149,8 +149,9 @@ func pose() -> void:
 	if camera != null:
 		_far.position = FAR_AT + ((camera.get_screen_center_position() - view.offset - MIDDLE) * DEPTH).round()
 	var turn := HillPicture.turn_at(minute())
-	_ink.set_shader_parameter("from_row", int(turn.x))
-	_ink.set_shader_parameter("to_row", int(turn.y))
+	var season := HillPicture.season_row()
+	_ink.set_shader_parameter("from_row", season + int(turn.x))
+	_ink.set_shader_parameter("to_row", season + int(turn.y))
 	_ink.set_shader_parameter("turned", turn.z)
 	_wisps.region_rect = Rect2(Vector2(floorf(seconds * DRIFT), 0), Vector2(720, 480))
 	_shine.modulate.a = Lights.flicker(seconds * 0.5, 1.0) * 0.96
@@ -159,7 +160,7 @@ func pose() -> void:
 
 
 func minute() -> float:
-	return fposmod(GameState.world.steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
+	return HillPicture.sky_minute(GameState.world.steps)
 
 
 ## How dark it is out there, 0 by day to 1 by night.

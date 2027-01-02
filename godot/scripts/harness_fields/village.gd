@@ -155,6 +155,11 @@ func field_morvax() -> String:
 	return "%s%s" % [villager.cell, " bench" if villager.data.get("bench", false) else ""]
 
 
+## "greyhold_ulla,crowd_pot_grey".
+func field_past() -> String:
+	return ",".join(world.get_tree().get_nodes_in_group(Folk.PAST).filter(func(figure: Npc) -> bool: return figure.visible).map(func(figure: Npc) -> String: return figure.data["id"]))
+
+
 func field_realm() -> String:
 	var realm := GameState.settlement.realm
 	if realm.is_empty():

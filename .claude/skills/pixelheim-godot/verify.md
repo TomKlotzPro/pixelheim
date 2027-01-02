@@ -34,6 +34,7 @@ godot/tools/shot.sh --lang fr --map town night --shot /tmp/town.png  # a picture
 - **Trust `gut.sh`, not a bare GUT**: GUT skips a file that doesn't parse and still exits 0. `gut.sh` fails on it.
 - **A picture goes through `shot.sh` alone** (or `shots.py`, many at once). On a Mac it has no window at all and no sound (`windowless.py`: the game run as the editor holds one). Any other windowed run comes up over the person's work, and a hook refuses it.
 - **Where the output is kept**: `godot/flows/gut/<n>.txt` for the unit tests, `godot/flows/runs/<name>/` for a flow, `godot/flows/boot/<name>/` for a boot, `godot/flows/check/` for each step of `check.sh`.
+- **After setting anything down on a map**: `python3 tools/footing.py OUT <map>` says what it stands on, hides or crowds (every scene: eight minutes). `test_footing` refuses two things on one ground, and a chest, slate or notice more than half hidden. A piece that finds no room (`Hamlet.fits`) is left out without a word: look for it in the picture.
 - `check.sh full` is all that CI runs without a window. It is for the day CI is down.
 
 ## How `quick` picks its flows

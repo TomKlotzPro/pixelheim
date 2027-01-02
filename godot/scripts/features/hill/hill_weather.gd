@@ -7,7 +7,7 @@ extends RefCounted
 ## its drops cross the view; a thunderstorm lights the village's lamps and
 ## sends a bolt down behind the mountains now and then, its thunder after it;
 ## and once a shower has gone by day a rainbow stands over the valley while
-## the ground dries.
+## the ground dries. In winter it snows over it instead.
 
 ## How grey a shower turns the view, and how much darker a thunderstorm.
 const GREY := 0.86
@@ -16,6 +16,11 @@ const DARK := 0.26
 const DROPS := 170
 const LONG := 6.0
 const FALL_S := Vector2(0.34, 0.6)
+## The flakes: how many, the seconds one takes to come down, and how grey they turn
+## the view.
+const FLAKES := 420
+const DOWN_S := Vector2(5.0, 11.0)
+const SNOW_GREY := 0.5
 ## The curtains, far off, from the clouds down to the foot of the mountains:
 ## where each hangs and how wide, blown along and aslant, in steps of so many
 ## pixels; and their ink.
@@ -42,6 +47,7 @@ const BY_DAY := Vector2(380, 1010)
 var picture: HillPicture
 var rain := 0.0
 var storm := 0.0
+var snow := 0.0
 ## How much of the rainbow shows.
 var bow := 0.0
 var _arcs: ImageTexture
@@ -66,6 +72,7 @@ func read() -> void:
 	var falls := Weather.village_rains()
 	rain = Weather.rain_at(picture.steps) if falls else 0.0
 	storm = Weather.storm_at(picture.steps) if falls else 0.0
+	snow = Weather.snow_at(picture.steps) if falls else 0.0
 	# The ground is as wet as it rains till the shower goes: what is left of it.
 	var sun := picture.minute() > BY_DAY.x and picture.minute() < BY_DAY.y
 	bow = clampf((Weather.wet_at(picture.steps) - rain) * 1.6, 0.0, 1.0) if falls and sun else 0.0
@@ -74,7 +81,7 @@ func read() -> void:
 ## How grey the view is now and how dark: a strike lights it a moment.
 func overcast() -> Vector2:
 	var flash := Weather.flash_light(picture.seconds - _struck, false)
-	return Vector2(rain * GREY * (1.0 - 0.2 * flash), storm * DARK * (1.0 - 0.7 * flash))
+	return Vector2(maxf(rain * GREY * (1.0 - 0.2 * flash), snow * SNOW_GREY), storm * DARK * (1.0 - 0.7 * flash))
 
 
 ## The painting's seconds have gone on: a strike falls, its thunder rolls.
@@ -124,9 +131,9 @@ func draw_behind(on: Node2D) -> void:
 ## Over the mountains and the sea: the shower's curtains, each a wide one and
 ## its heart, their edges ragged.
 func draw_curtains(on: Node2D) -> void:
-	if rain == 0.0:
+	if rain + snow == 0.0:
 		return
-	var ink := Color(CURTAIN, CURTAIN.a * rain)
+	var ink := Color(CURTAIN, CURTAIN.a * maxf(rain, snow))
 	for i in CURTAINS.size():
 		var left := fposmod(CURTAINS[i].x - picture.seconds * BLOWN, TitlePicture.SIZE.x + 160.0) - 60.0
 		for y in range(int(HANG.x), int(HANG.y), STEP):
@@ -136,8 +143,14 @@ func draw_curtains(on: Node2D) -> void:
 				on.draw_rect(Rect2(roundf(left - lean + CURTAINS[i].y * heart + ragged), y, roundf(CURTAINS[i].y * (1.0 - 2.0 * heart)), STEP), ink)
 
 
-## Before it all: the drops.
+## Before it all: the drops, or the flakes, one in five of them near.
 func draw_drops(on: Node2D) -> void:
+	for i in int(FLAKES * snow):
+		var near := i % 5 == 0
+		var part := picture.seconds / (lerpf(DOWN_S.x, DOWN_S.y, fposmod(i * 0.569840, 1.0)) * (0.7 if near else 1.0)) + i * 0.381966
+		var at := Vector2(fposmod(i * 0.754877 + floorf(part) * 0.6180, 1.0) * (TitlePicture.SIZE.x + 80.0), fposmod(part, 1.0) * (TitlePicture.SIZE.y + 20.0) - 10.0)
+		at.x += 7.0 * sin(picture.seconds * 0.8 + i) - at.y * 0.12
+		on.draw_rect(Rect2(at.round(), Vector2.ONE * (2 if near else 1)), Color(1, 1, 1, lerpf(0.85, 0.5, picture.evening() / 2.0)))
 	var ink := Color(0.8, 0.88, 0.97, lerpf(0.55, 0.3, picture.evening() / 2.0))
 	for i in int(DROPS * rain * (1.0 + storm)):
 		# Each its own column, pace and moment, off its number.

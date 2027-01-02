@@ -5,7 +5,10 @@
   "style": "summit",
   "spawn": {"x": 20, "y": 26},
   "portals": [
-    {"x": 20, "y": 28, "to": {"kind": "map", "mapId": "mountain_road", "x": 18, "y": 8}}
+    {"x": 20, "y": 28, "to": {"kind": "map", "mapId": "mountain_road", "x": 22, "y": 3}},
+    {"x": 18, "y": 28, "to": {"kind": "map", "mapId": "mountain_road", "x": 22, "y": 3}},
+    {"x": 19, "y": 28, "to": {"kind": "map", "mapId": "mountain_road", "x": 22, "y": 3}},
+    {"x": 21, "y": 28, "to": {"kind": "map", "mapId": "mountain_road", "x": 22, "y": 3}}
   ],
   "tiles": [
     ["mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain", "mountain"],

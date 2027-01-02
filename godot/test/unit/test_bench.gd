@@ -88,6 +88,15 @@ func test_a_piece_is_bound_and_bathed_as_it_was_chosen() -> void:
 	assert_false(GameState.pack.is_equipped(piece["uid"]))
 
 
+func test_every_grip_and_every_bath_says_what_it_gives() -> void:
+	var bench := _bench(3)
+	bench.take_down(bench.hooks.find_custom(func(hook: Dictionary) -> bool: return hook["entry"]["itemId"] == "beast_cleaver"))
+	for of: int in [BenchScreen.GRIP, BenchScreen.BATH]:
+		for one: Dictionary in bench.choices(of):
+			bench._choose(of, one["id"])
+			assert_string_contains(bench._gives(of), one["name"])
+
+
 ## What is known is made again by threes, and a level gained hangs the wall anew.
 func test_the_hand_stays_on_the_brew_just_made() -> void:
 	GameState.world.map_id = "town_house"

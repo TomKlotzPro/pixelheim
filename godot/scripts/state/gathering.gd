@@ -294,6 +294,10 @@ static func _kept_clear(map: MapData) -> Dictionary:
 	if map.id == Drill.MAP:
 		for i in Drill.MEADOW.get_area():
 			out[Drill.MEADOW.position + Vector2i(i % Drill.MEADOW.size.x, i / Drill.MEADOW.size.x)] = true
+	# What Blackiron's furnace and its heap stand on.
+	if map.id == Ironworks.MAP:
+		for cell in Ironworks.taken():
+			_mark(out, cell, 1)
 	# Where a hut or a lighthouse gone into may stand one day (Homes).
 	for id: String in Homes.all():
 		if Homes.of(id)["mapId"] == map.id and Homes.of(id).has("enter"):

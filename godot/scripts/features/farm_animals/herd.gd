@@ -147,7 +147,7 @@ func shoo(hero: Vector2i, cell: Vector2i) -> void:
 				animal["shooed"] = true
 				_pose(animal["sprite"], "walk")
 			continue
-		if animal["cell"] != cell:
+		if animal["cell"] != cell or is_instance_valid(animal.get("heart")):
 			continue
 		var taken := _taken.duplicate()
 		taken[hero] = true
@@ -157,6 +157,24 @@ func shoo(hero: Vector2i, cell: Vector2i) -> void:
 			_set_off(animal, next)
 			# It says so as it goes (PIX-413): a hen clucks, the bull lows.
 			Sound.play("animal_%s" % animal["kind"])
+
+
+## The hero's hand on the one nearest `cell`, which they face (it may be stepping
+## aside from them): a heart over it, as over their own animal. Whether one was there.
+func stroke(cell: Vector2i) -> bool:
+	var reach := float(MapView.TILE)
+	var under := {}
+	for animal in animals:
+		var off: float = (animal["sprite"] as Node2D).position.distance_to(foot(cell))
+		if off <= reach and not animal.has("way"):
+			reach = off
+			under = animal
+	if under.is_empty():
+		return false
+	var sprite: AnimatedSprite2D = under["sprite"]
+	under["wait"] = maxf(under["wait"], STAND.x)
+	under["heart"] = PetLight.heart(sprite, Vector2(0, Ink.crown(sprite.sprite_frames, [sprite.animation], sprite.offset) - 2.0))
+	return true
 
 
 ## How the hens take the hero on `hero` (Pebbles): to them, 1, whom people love; off, -1,

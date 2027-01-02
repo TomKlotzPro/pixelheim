@@ -12,5 +12,7 @@ hill-still | --map overworld --at 65,61 --walk u --town-tier 0 --hour 12:00 stil
 hill-rain | --map overworld --at 65,61 --walk u --town-tier 3 --day 4 --hour 09:15 still --keys e --wait 1 | open=hill_screen hill=09:1\d day .* rain | travel night screen
 hill-storm | --map overworld --at 65,61 --walk u --town-tier 3 --day 9 --hour 10:30 --keys e --wait 2 | open=hill_screen hill=1[01]:\d\d day age 3 lamps [1-9]\d*/\d+ .* storm | travel night screen
 hill-rainbow | --map overworld --at 65,61 --walk u --town-tier 3 --day 4 --hour 11:35 still --keys e --wait 1 | open=hill_screen hill=11:3\d day .* rainbow | travel night screen
+# In winter the land is white, and it snows over it instead.
+hill-snow | --map overworld --at 65,61 --walk u --town-tier 3 --season winter --hour 10:30 still --keys e --wait 1 | open=hill_screen hill=10:3\d day .* snow | travel night screen
 # On a festival's evening its lanterns go down the river under it.
 hill-lanterns | --map overworld --at 65,61 --walk u --town-tier 3 --day 3 --hour 21:30 festival --keys e --wait 2 | open=hill_screen hill=2[12]:\d\d night age 3 .* lanterns | travel night screen +river-lantern*

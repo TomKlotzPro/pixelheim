@@ -35,7 +35,7 @@ func buy_house() -> String:
 		return ""
 	var cost := Town.deed_cost()
 	if owner.pack.gold < cost:
-		return Text.t("For sale: this house. The deed costs %d gold.") % cost
+		return Text.sum(Text.t("For sale: this house. The deed costs %d gold."), cost)
 	owner.pack.gold -= cost
 	owner.settlement.house["owned"] = true
 	owner.last_deed = {"kind": "house"}
@@ -565,12 +565,16 @@ func house_interact(_cell: Vector2i, tile: String, until := 0) -> Dictionary:
 				owner.mark_seen(Crowning.NIGHT)
 			if night:
 				Brood.slept(owner.settlement)
+			# The first dawn in a house of one's own, somebody has been by before they wake (HomeRolls).
+			var rolls := night and until == 0 and int(owner.settlement.house.get("tier", 1)) == 1 and not owner.settlement.house.has("rolls")
+			if rolls:
+				owner.settlement.house["rolls"] = Gathering.day_of(owner.world.steps)
 			owner.save_now(owner.SLEPT)
 			var text: String = {
 				0: Text.t("You sleep in your own bed till dawn."), 360: Text.t("You sleep in your own bed till noon."),
 				720: Text.t("You sleep in your own bed till evening."), 960: Text.t("You sleep in your own bed till nightfall."),
-			}[until] + " " + Text.t("Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
-				roundi(float(Town.rested_terms("xp")) * 100), fights]
+			}[until] + " " + (Text.t("Something smells of warm bread.") if rolls else Text.t("Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
+				roundi(float(Town.rested_terms("xp")) * 100), fights])
 			if meal != "":
 				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)
 			if stirring:

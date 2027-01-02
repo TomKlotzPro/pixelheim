@@ -115,12 +115,12 @@
           {
             "news": "They've started mending Saltmere's old lighthouse.",
             "line": "Brin says it's only a tower until it's lit. He says it every morning.",
-            "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]
+            "pieces": [{"art": "barrel", "cell": [33, 22]}, {"art": "crate", "cell": [33, 21]}, {"art": "lighthouse_dark", "cell": [35, 29]}]
           },
           {
             "news": "Sea glass in the lantern of Saltmere's lighthouse.",
             "line": "Every pane picked off the beach by Pip, who wants it known.",
-            "pieces": [{"art": "fish_rack", "cell": [38, 23]}, {"art": "fish_rack", "cell": [46, 21]}, {"art": "lighthouse_mended", "cell": [35, 29]}]
+            "pieces": [{"art": "fish_rack", "cell": [38, 23]}, {"art": "lighthouse_mended", "cell": [35, 29]}]
           },
           {
             "news": "Saltmere's lighthouse is lit again.",
@@ -153,12 +153,12 @@
           {
             "news": "Crates come down the road to the miners' camp at Blackiron.",
             "line": "Garrick counts them twice. The post brought more than letters.",
-            "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "barrel", "cell": [37, 22]}, {"art": "crate", "cell": [41, 22]}]
+            "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "crate", "cell": [41, 22]}]
           },
           {
             "news": "A trestle at the miners' camp, ore laid out on it.",
             "line": "Brann calls it a shop. Dagny calls it a table.",
-            "pieces": [{"art": "ore_heap", "cell": [45, 23]}, {"art": "bench_ore", "cell": [38, 22]}]
+            "pieces": [{"art": "ore_heap", "cell": [36, 22]}, {"art": "bench_ore", "cell": [38, 22]}]
           },
           {
             "news": "A stall at the miners' camp, under an awning of its own.",
@@ -228,7 +228,7 @@
           {
             "news": "The lodge's walls are up at Gunnar's camp.",
             "line": "Logs from the pass, and snow on the roof by nightfall.",
-            "pieces": [{"art": "sledge", "cell": [33, 41]}, {"art": "lodge_half", "cell": [37, 38]}]
+            "pieces": [{"art": "sledge", "cell": [42, 40]}, {"art": "lodge_half", "cell": [37, 38]}]
           },
           {
             "news": "Gunnar's lodge is open, a fire in it.",

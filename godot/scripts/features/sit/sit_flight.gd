@@ -44,9 +44,10 @@ var _over := false
 func _ready() -> void:
 	quiet_hud(true)
 	_about = JSON.parse_string(FileAccess.get_file_as_string(DIR + "fafnyr_fly.json"))
-	for i in WAY.size():
-		var leans := (WAY[mini(i + 1, WAY.size() - 1)] - WAY[maxi(i - 1, 0)]) * MapView.TILE / 5.0
-		_curve.add_point(WAY[i] * MapView.TILE, -leans, leans)
+	var way := _goes()
+	for i in way.size():
+		var leans := (way[mini(i + 1, way.size() - 1)] - way[maxi(i - 1, 0)]) * MapView.TILE / 5.0
+		_curve.add_point(way[i] * MapView.TILE, -leans, leans)
 	var hero := world.player
 	hold_hero(true)
 	hero.aloft = true
@@ -64,10 +65,23 @@ func _ready() -> void:
 		add_child(part)
 	for bank: Array in BANKS:
 		_clouds.append(_cloud(Z + 5 if bank == BANKS[1] else SHADOW_Z + 5))
+	_sets_off()
+	_process(0.0)
+
+
+func _goes() -> Array[Vector2]:
+	return WAY
+
+
+## The day comes up as they fly.
+func _sets_off() -> void:
 	Sound.play_theme("dawn")
 	var day := create_tween()
 	day.tween_property(GameState.world, "steps", Sit.sunrise(GameState.world.steps, Sit.MORNING), _curve.get_baked_length() / SPEED)
-	_process(0.0)
+
+
+func _arrives() -> void:
+	SitFeature.go(world, Sit.HOME)
 
 
 func _cloud(z: int) -> ColorRect:
@@ -93,8 +107,10 @@ func _exit_tree() -> void:
 	world.camera_rig.ahead = Vector2.ZERO
 	if is_instance_valid(world.player):
 		world.player.aloft = false
-		world.player.sprite.show()
-		world.player.drawing.show_shadow(true)
+		# Brought down on the square, they are on his back still (SitHome).
+		if SitFeature.stage(world) == null:
+			world.player.sprite.show()
+			world.player.drawing.show_shadow(true)
 
 
 func _process(delta: float) -> void:
@@ -116,7 +132,7 @@ func _process(delta: float) -> void:
 		look.set_shader_parameter("thick", float(BANKS[i][1]))
 	if _gone >= long and not _over:
 		_over = true
-		SitFeature.go(world, Sit.HOME)
+		_arrives()
 
 
 ## Him over `at`, going `way`, with whoever he carries.

@@ -1,7 +1,7 @@
 """A pan over a fire, seen close by (features/trade_cooking/pan_screen.gd): the two fires one cooks at, Sela's hearth and a camp's; the pan and the
 hand that has it; what is cut into it, on its four sides, as it colours; the board, the four little pots, the spoon and the plate.
 
-python -B pan.py [folder]: draws pan_hearth.png, pan_camp.png, pan_table.png, pan.png and pan.json again from nothing, in assets/world/.
+python -B pan.py [folder]: draws pan_hearth.png, pan_camp.png, pan_camp_day.png, pan_table.png, pan.png and pan.json again from nothing, in assets/world/.
 python -B pan.py look OUT.png lays them together."""
 import math
 import os
@@ -20,6 +20,7 @@ FIRE = (214, 196)                                                          # the
 IRON = 'd8cfd4 a39bb0 6f6a88 4b4766 343050 241f3c 191430'.split()
 COPPER = 'ffdca0 f0a868 c87a48 94503e 643744 3e2434'.split()
 NIGHT = '2a3560 33406c 42507a 5b6488 7d7c94 a6929a'.split()
+NOON = '6ea8dc 86bae4 a2cdea c0def0 dceaee f2f0e2'.split()
 CLAY = 'f2d6a8 d8a878 b07f5c 805a50 563f48 382a3c'.split()
 LINEN = 'fffaea f0e2c4 d8c3a4 b09a8c 7e6c78'.split()
 
@@ -69,20 +70,25 @@ def ladle():
     glove(l, 74, 16, 14); return l.image(), (60, 34)
 
 
-def camp():
-    """Out of doors: the dark comes as far as the fire lets it."""
+def camp(night=True):
+    """Out of doors: the dark comes as far as the fire lets it; by day the sun lights it all, and the fire only its stones."""
     l = Layer(W, H); m = box(0, 0, W, H)
-    l.tone(m, NIGHT, lambda x, y: .2 + y / 30 - abs(x - 250) / 420, .8, (46, 3), 7); l.runs(m, 12)
-    for i in range(34): x, y = int(rnd(i, 1, 41) * W), int(rnd(i, 2, 41) ** 1.5 * 74); l.put({(x, y)}, ('c9cfe6', '8f9cc4', 'f4eed8')[i % 3])
-    moon = oval(338, 33, 10, 10) - oval(333, 30, 9, 9.4); l.put(moon, 'f6ecc8')
-    far = 'a79aa0 6f7592 515c80 3f4a72 323c64 262f54'.split(); mid = '6f7b86 4c5c76 36486a 2a3a5c 20304e 182440'.split(); nigh = 'd89a5c 6f6a58 3c5054 28404c 1c3042 141f36'.split()
+    if night:
+        l.tone(m, NIGHT, lambda x, y: .2 + y / 30 - abs(x - 250) / 420, .8, (46, 3), 7); l.runs(m, 12)
+        for i in range(34): x, y = int(rnd(i, 1, 41) * W), int(rnd(i, 2, 41) ** 1.5 * 74); l.put({(x, y)}, ('c9cfe6', '8f9cc4', 'f4eed8')[i % 3])
+        moon = oval(338, 33, 10, 10) - oval(333, 30, 9, 9.4); l.put(moon, 'f6ecc8')
+    else:
+        sky(l, NOON, 166, 7)
+        clearing = box(0, 140, W, 40); l.tone(clearing, 'd6e2b0 bdd394 a3c47c 8cb56c'.split(), lambda x, y: (y - 140) / 40 * 3.4, .9, (24, 2.2), 13); l.runs(clearing, 6)
+        for k, (x, y, r) in enumerate(((96, 44, 24), (300, 62, 18), (392, 30, 20))): cloud(l, x, y, r, ['fffdf2', 'eef4f0', 'cfe2ea', 'b4d2e4'], 5 + k)
+    far = ('a79aa0 6f7592 515c80 3f4a72 323c64 262f54' if night else 'd2ddb4 9cc0a4 7cab9c 639490 527f86 466c7a').split(); mid = ('6f7b86 4c5c76 36486a 2a3a5c 20304e 182440' if night else 'bccf82 85ae74 5f916a 467560 365e5c 2c4a54').split(); nigh = ('d89a5c 6f6a58 3c5054 28404c 1c3042 141f36'.split() if night else FIR)
     for i in range(24): fir(l, i * 19 + rnd(i, 1, 3) * 9 - 6, 138, 56 + rnd(i, 2, 3) * 30, far, 1.6, i)
     for i in range(13): fir(l, i * 36 + rnd(i, 1, 5) * 14 - 10, 156, 84 + rnd(i, 2, 5) * 36, mid, 1.3, 40 + i)
     for x, h, k in ((16, 168, .9), (58, 128, 1.1), (372, 138, 1.5), (412, 176, 1.9)): fir(l, x, 186, h, nigh, k, x)
-    g = {(x, y) for x, y in m if y > 166 + 4 * math.sin(x / 47) + 2 * math.sin(x / 13)}; l.tone(g, 'd8a860 a0864e 6e7048 4a5c48 334850 24364a 1a2640'.split(), lambda x, y: fire_lit(x, y, .58) * 3.1 + .3, 1.5, (18, 2.2), 11); l.runs(g, 5)
+    g = {(x, y) for x, y in m if y > 166 + 4 * math.sin(x / 47) + 2 * math.sin(x / 13)}; l.tone(g, 'd8a860 a0864e 6e7048 4a5c48 334850 24364a 1a2640'.split() if night else GRASS, lambda x, y: fire_lit(x, y, .58) * 3.1 + .3 if night else 1.1 + (y - 166) / 74 * 1.5, 1.5, (18, 2.2), 11); l.runs(g, 5)
     for i in range(150):
         x = int(rnd(i, 1, 9) * W); y = 172 + int(rnd(i, 2, 9) * 66); k = fire_lit(x, y, .58) * 3.1
-        if abs(x - 214) > 76: l.put(stroke([(x, y), (x + (rnd(i, 3, 9) - .5) * 4, y - 3 - rnd(i, 4, 9) * 4)]), ('f0cc78', 'b8a458', '7e8450', '567052', '3c5854', '2c4450')[min(5, int(k + rnd(i, 5, 9)))])
+        if abs(x - 214) > 76: l.put(stroke([(x, y), (x + (rnd(i, 3, 9) - .5) * 4, y - 3 - rnd(i, 4, 9) * 4)]), ('f0cc78', 'b8a458', '7e8450', '567052', '3c5854', '2c4450')[min(5, int(k + rnd(i, 5, 9)))] if night else GRASS[int(rnd(i, 5, 9) * 4)])
     earth = oval(214, 212, 92, 20); l.tone(earth, 'e0a468 b47a52 825848 5c4448 403448'.split(), lambda x, y: math.hypot((x - 214) / 92, (y - 212) / 20) * 4, 1, (13, 2), 3); l.runs(earth, 4)
     for i in range(15):                                                     # the ring of stones
         a = math.pi * (1.02 + i / 14 * .96 * 1.0) if i < 15 else 0; x, y = 214 + math.cos(a) * 84, 212 + math.sin(a) * 17; r = 7 + rnd(i, 1, 6) * 4; s = oval(x, y, r * 1.2, r * .8); l.ink(s, WALL[3], LINE)
@@ -311,4 +317,4 @@ def look(out):
 if __name__ == '__main__':
     if sys.argv[1:2] == ['look']: look(sys.argv[2]); sys.exit()
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    hearth().image().convert('RGB').save(os.path.join(folder, 'pan_hearth.png')); table().image().convert('RGB').save(os.path.join(folder, 'pan_table.png')); camp().image().convert('RGB').save(os.path.join(folder, 'pan_camp.png')); pack('pan', pieces(), folder, 1540)
+    hearth().image().convert('RGB').save(os.path.join(folder, 'pan_hearth.png')); table().image().convert('RGB').save(os.path.join(folder, 'pan_table.png')); camp().image().convert('RGB').save(os.path.join(folder, 'pan_camp.png')); camp(False).image().convert('RGB').save(os.path.join(folder, 'pan_camp_day.png')); pack('pan', pieces(), folder, 1540)

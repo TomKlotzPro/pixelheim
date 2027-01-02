@@ -34,3 +34,4 @@ Each has somebody who teaches it, a gesture of a minute, and three pieces made f
 - Flows: `trades.txt` and one `trade_` file for each. Report fields `bench`, `notebook`, `mine`, `felled`, `dish`, `sheet`, `ewe`, `sown`.
 
 Another piece or another trade: its tales and the people they are for, its teacher's lines, its gesture, its recipes' `job`, `from` for the saves that knew it by another name. Each piece has its flow, and its place in the world.
+- A counter opens on its bench while a lesson or a quest waits there (`CraftTab.open_awaited`). A brew is listed only once found.

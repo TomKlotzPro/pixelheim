@@ -160,5 +160,10 @@
     "still": "Don't move",
     "shoulder": "Climb on"
   },
-  "barred": "The village is dark for you, courier. Up, not away."
+  "barred": "The village is dark for you, courier. Up, not away.",
+  "again": {
+    "about": "The mountain's top any day after the story (SitAgain).",
+    "wakes": "(One eye. Then the other. Then all the rest of him.)",
+    "shoulder": "(He lowers a shoulder. It's on his way.)"
+  }
 }

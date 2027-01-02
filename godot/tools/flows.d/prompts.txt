@@ -22,7 +22,7 @@ bounty-cap | --map town --at 47,23 --keys w --lang en | cell=\(47, 23\) prompt=s
 # the Night of Ash the door says only that it can wait for morning, as the boards do,
 # and wears no cap.
 door-cap | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w --wait 0.3 --zoom play --lang en | cell=\(15, 26\) prompt=shown hudclash=none | town hud
-door-e | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w,e --lang en | cell=\(15, 26\) open=none plate=For sale: this house\. The deed costs 1500 gold\. | town
+door-e | --map town --folk-at villager_ana@16,26 --at 15,26 --keys w,e --lang en | cell=\(15, 26\) open=none plate=For sale: this house\. The deed costs 1,500 gold\. | town
 door-cap-night | --map town --prologue 3 --at 15,26 --keys w --lang en | cell=\(15, 26\) prompt=(?!shown).* | town story
 signpost-cap | --map overworld --routes saltmere:3 --folk-at reach_odile@47,35 --at 46,35 --keys w --wait 0.3 --zoom play --lang en | cell=\(46, 35\) prompt=shown hudclash=none | travel field hud
 lantern-cap | --map town --bells 1 --at 35,25 --keys w --wait 0.3 --zoom play --lang en | cell=\(35, 25\) prompt=shown hudclash=none | story town night hud

@@ -206,3 +206,17 @@ func test_the_weather_is_the_worlds() -> void:
 			assert_gt(picture.lit(), 0, "its lamps are lit")
 		if want[1] == "22:00":
 			assert_false(picture._out({"turn": 0.5}), "no star through the rain")
+
+
+## The hours of every season stand one under the other in both paintings (paint.py's
+## year()), and a winter's evening falls sooner.
+func test_the_painting_has_its_seasons() -> void:
+	for of: String in [TitlePicture.DIR, SummitView.DIR]:
+		assert_eq(load(of + "hours.png").get_height(), 3 * TitlePicture.HOURS.size(), of)
+	var rows := {"spring": 0, "summer": 0, "autumn": 5, "winter": 10}
+	for season: String in rows:
+		Seasons.held = season
+		assert_eq(HillPicture.season_row(), rows[season], season)
+	var dusk := Cutscene.steps_at("17:00")
+	assert_gt(HillPicture.sky_minute(dusk), fposmod(dusk + DayNight.MORNING_MINUTE, DayNight.DAY_CYCLE_STEPS), "later than the clock says, in winter")
+	Seasons.held = Seasons.PLAIN

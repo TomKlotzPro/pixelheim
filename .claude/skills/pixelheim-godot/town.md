@@ -15,7 +15,7 @@ The village is one map, `town`: 156 cells by 44, the old village west of the riv
 | Mirelle's bank | `Town.BANK`, `Holdings.raise_bank`, `homeBuilt`, `Yards.BANK`; a piece's `before` and `unless` | tall: nothing may stand in the two rows behind it (`test_bank`). A house's `court` is paved before its door |
 | Who is called to the square | `Npc.head_back(last_look)` | sends them home; one not in the group `npcs` is freed on arrival |
 | Before the castle | `features/esplanade`, the family `royal` (`royal.py look OUT.png`) | statues, fountain, flags, park, in pairs mirrored on x 131. Whoever stands people there keeps off `Esplanade.blocks` for each of `Esplanade.laid` |
-| The castle outside | `houses_castle.py`: `castle_ruin`, `raised_castle`, `castle_great` | its shadow is in `roofs.py`. Nothing over 288 px high shows: the map ends there. Seen from far as one comes near (`CameraRig.VISTA`), close again for a talk (`come_down`) |
+| The castle outside | `houses_castle.py`: `castle_ruin`, `raised_castle`, `castle_great`, `castle_crowned` (bare: the country's flag hangs over it, `castle_flags`) | its shadow is in `roofs.py`. Nothing over 288 px high shows: the map ends there. Seen from far as one comes near (`CameraRig.VISTA`), close again for a talk (`come_down`) |
 | Its rising, its crowning | `RebuildRise`, `CrownScene`, `EggScene` (both a `TourScene`) | a tour's stop may be `first`, `kept`, `low` or `far`; whoever came from afar walks home (`head_back`). `test_crowning` says who would stand on a piece of the esplanade |
 
 ## Its rooms

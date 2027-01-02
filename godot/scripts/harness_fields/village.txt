@@ -13,6 +13,7 @@ houses | on the town: its age and the houses standing on it, ruins not counted: 
 hub | on a hub's map: its place, the step it has grown to and what of it stands, drawn: saltmere:3:lighthouse (PIX-324)
 lived | on the town (with the paid pack): its age, the market's stalls, wares and cart, the trades' signs and the planters laid (Yards' sets), and its paved cells its traffic has worn: 4:market23,street3,green11,worn258 (PIX-382 step 4)
 morvax | Morvax on the hero's map: his cell, and bench when he keeps his place by the fountain for good, where no bench is drawn since PIX-627 (PIX-253 step 10)
+past | on the road before the village's gate: who of the village is seen past it, by id (Folk.PAST)
 realm | with --freed, --sent or --joined, or once there is any of it: the camps free, where the company is (there at a great one, back from a small one), the places joined, * for a promise still owed: goblins.bones;orcs.there;saltmere*
 rise | with --rise: how far the building on the tour has risen: ruin, rising, built (PIX-264)
 standing | with standing: what the village calls the courier now (its step), how many came to hear it said and the plate it is said on

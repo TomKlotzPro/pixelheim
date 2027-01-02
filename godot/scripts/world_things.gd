@@ -384,16 +384,18 @@ func _read_signpost(cell: Vector2i) -> void:
 # ---- The house, the inn and the stations ----------------------------------------
 
 ## The house's door: its cinders, the way in, or the deed to buy.
-func _house_door(_cell: Vector2i) -> void:
+func _house_door(cell: Vector2i) -> void:
 	if Town.ashes_tent(Town.done_projects(GameState.settlement)).x >= 0:
 		world.messages.flash("Only cinders where the house stood. The board on the square can change that.")
 	elif GameState.household.owns_house():
 		world.departure.enter_house()
 	elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
 		# A big buy asks first.
-		world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
+		world.messages.flash(Controls.say(Text.sum(Text.t("The deed costs %d gold. Press {key:interact} again to sign it."), Town.deed_cost())))
 	else:
 		world.messages.flash(GameState.household.buy_house())
+		if GameState.household.owns_house():
+			SignsLayer.sold(world.view, cell)
 
 
 ## The house's fixtures.

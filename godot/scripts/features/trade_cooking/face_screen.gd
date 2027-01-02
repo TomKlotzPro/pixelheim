@@ -75,6 +75,7 @@ static func eaten(_grade_of: int, screen: FaceScreen) -> void:
 			Tales.go_on(tale, GameState)
 		else:
 			# Back to the fire: there is another pan where that one came from.
+			Tales.keep(tale, "again", true, GameState)
 			Tales.go_on(tale, GameState, Cooking.COOK)
 	GameState.save_now()
 

@@ -37,6 +37,24 @@ func field_entrance() -> String:
 	return ",".join(looks)
 
 
+func field_footing() -> String:
+	if not flags.has("footing") or world.view == null:
+		return ""
+	var things := Footing.of(world.actors)
+	var said := things.map(func(thing: Dictionary) -> Array:
+		var box: Rect2 = thing["box"]
+		var foot: Rect2 = thing["foot"]
+		var cell := Packs.cell_of(foot.get_center() if foot.has_area() else Vector2(box.get_center().x, thing["y"] - 1.0))
+		var hides := Footing.hidden(thing, things)
+		return [thing["name"], roundi(thing["y"]), _whole(box), _whole(foot), world.map.tile_at(cell), int(world.map.is_walkable(cell)), roundi(hides[0] * 100.0), hides[1]])
+	var doors: Array = world.map.portals.keys().map(func(cell: Vector2i) -> Array: return [cell.x, cell.y])
+	return JSON.stringify({"things": said, "doors": doors, "size": [world.map.size.x, world.map.size.y]}).replace(" ", "_")
+
+
+func _whole(rect: Rect2) -> Array:
+	return [roundi(rect.position.x), roundi(rect.position.y), roundi(rect.size.x), roundi(rect.size.y)]
+
+
 func field_frozen() -> String:
 	var view: MapView = world.view
 	if view == null or view.frozen == null:

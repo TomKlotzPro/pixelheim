@@ -27,7 +27,7 @@ sleep | --map town_inn night sleep | map=town_inn cell=\(2, 4\) gold=20 paused=f
 # or not tonight; not tonight and Esc leave the gold where it is. A fallen
 # hero wakes beside these beds with 20.
 inn-bed-asks | --map overworld --at 59,33 --seen maren_tin die --keys a,e --lang en | map=town_inn open=dialogue_box gold=20 said=A night here costs 10 gold\. answers=Sleep till morning / Sleep till noon / Sleep till evening / Sleep till nightfall / Not today | rooms trade
-inn-bed-not-tonight | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,s,s,s,s,s,e --lang en | map=town_inn open=none gold=20 | rooms trade
+inn-bed-not-tonight | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,s,s,s,e --lang en | map=town_inn open=none gold=20 | rooms trade
 inn-bed-esc | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,esc --lang en | map=town_inn open=none gold=20 | rooms trade
 inn-bed-sleeps | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,s,e --lang en | gold=10 | rooms trade
 # E at a cauldron opens its counter on the craft tab (PIX-234), at a forge the bench.

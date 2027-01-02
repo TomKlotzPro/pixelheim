@@ -24,3 +24,13 @@ sit-still | --sit summit --map summit --at 20,25 still --hands wait:3,go.20.19:8
 # Between the black strips Esc goes past what is played, as in any scene, and the evening goes on from there.
 sit-skip-rivets | --sit rivets --map summit --at 20,20 --hands wait:1,e:0.1,wait:2.4,esc:0.1,wait:4 | map=summit sit=summit:lamp,whole,sits,free:lain_free | night story travel
 sit-skip-home | --sit home --map town --at 38,27 --hands wait:2,esc:0.1,wait:3 | map=town sit= bells=done next=morvax_choice | night story town
+# Any day after the story (SitAgain): the old kings' steps behind the forge, shut
+# until then, go up to the top; there one sits as long as one likes, the hours going
+# by, and Fafnyr sleeps there once nothing holds him. E by his shoulder, E again, and
+# he sets whoever asked down on the square.
+sit-again-not-yet | --map mountain_road --at 21,6 --hour 17:10 --hands wait:1,go.22.3:4,w:1.2,wait:1 | map=mountain_road cell=\(22, 3\) | story night travel +mountain_road* +summit*
+sit-again-up | --map mountain_road --at 21,6 --hour 17:10 --sack home:hold:thrown --hands wait:1,go.22.3:4,w:1.2,wait:3,go.20.19:6,e:0.1,wait:3 | map=summit sit=again:sits,sleeps:lain_free | story night travel +mountain_road* +summit*
+sit-again-alone | --map summit --at 20,19 --hour 17:10 --sack home:hold:leash --hands wait:2,e:0.1,wait:3,s:0.3,wait:1 | map=summit sit=again:stands | story night travel +summit*
+sit-again-home | --map summit --at 24,19 --hour 21:10 --sack home:hold:thrown --hands wait:2,e:0.1,wait:6,e:0.1,wait:27 | map=town cell=\(39, 28\) | story night travel town +summit* +overworld* +town-age*
+# And down again on foot, wherever on the stairs: back by the forge.
+sit-again-down | --map summit --at 20,24 --hour 17:10 --sack home:hold:thrown --hands wait:1,go.21.26:5,s:2.5,wait:2 | map=mountain_road cell=\(2\d, \d\) | story night travel +mountain_road* +summit*

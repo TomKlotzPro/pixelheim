@@ -92,13 +92,16 @@ static func kind_of(map: MapData, cell: Vector2i) -> String:
 ## Whether the story keeps a way shut for this hero (`barred` on its
 ## portal): the Ashen Mountain's gate (true) until Maren's promise, the
 ## Kings' Vault's door ("vault", PIX-257) until the dragon is freed, the
-## animals' room ("pets") until the hero has one.
+## animals' room ("pets") until the hero has one, the old kings' steps ("summit")
+## until the dragon's night is over.
 static func barred(target: Dictionary, progression: ProgressionState, settlement: SettlementState) -> bool:
 	var why: Variant = target.get("barred", false)
 	if why is bool:
 		return why and not Relics.gate_open(progression)
 	if str(why) == Vault.DUNGEON:
 		return not Vault.door_open(progression, settlement)
+	if str(why) == Ascent.SUMMIT:
+		return not Bells.over(progression)
 	return str(why) == PetHome.DOOR and not PetHome.open(settlement)
 
 
@@ -107,6 +110,8 @@ static func barred_line(target: Dictionary) -> String:
 	match str(target.get("barred", "")):
 		Vault.DUNGEON:
 			return Vault.barred_line()
+		Ascent.SUMMIT:
+			return Text.t("Steps, cut by the old kings. The air that comes down them is warm, and it breathes. Not yet.")
 		PetHome.DOOR:
 			return Text.t("A big room, a cold hearth, nine empty slates. It's waiting for somebody with four legs.")
 	return Relics.barred_line()

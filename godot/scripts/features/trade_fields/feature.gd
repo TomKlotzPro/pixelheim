@@ -7,6 +7,8 @@ extends Feature
 
 ## The sheaves go up one after another, in seconds each.
 const STANDS_S := 0.36
+## Px: whoever stands so near the scythe has it at hand whichever way they look, nobody else being by.
+const BY_HAND := 26.0
 const STRAW := [Color("ffe9a0"), Color("f0c860"), Color("c89040")]
 const SUN := [Color(1.0, 0.94, 0.7, 0.8), Color(1.0, 0.86, 0.5, 0.6)]
 ## Six in the evening, in steps from the morning's first: when the last of it is down.
@@ -30,7 +32,8 @@ static func _today() -> int:
 
 static func _scythe_at(world: World, cell: Vector2i) -> Dictionary:
 	for row: Dictionary in Reaping.on_map(world.map.id):
-		if Reaping.cell_of(row["scythe"]) == cell:
+		var at := Reaping.cell_of(row["scythe"])
+		if at == cell or MapView.center(at).distance_to(world.player.position) < BY_HAND and world.folk.beside().is_empty():
 			return row
 	return {}
 

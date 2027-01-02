@@ -8,7 +8,7 @@ extends MapLayer
 
 const STONE := Vector2i(50, 13)
 const CRADLE := Vector2i(14, 13)
-const SLATE := Vector2i(11, 13)
+const SLATE := Vector2i(16, 14)
 const GROUP := "cheese_props"
 ## The day of each season the whole village races, the sixth.
 const ROLL := 6
@@ -74,7 +74,7 @@ static func _stand(view: MapView, cell: Vector2i, piece: String, frame := 0) -> 
 	var sprite := WorldArt.sprite(CheeseWheel.ART, piece)
 	sprite.texture = WorldArt.texture(CheeseWheel.ART, piece, frame)
 	sprite.material = see_through_material()
-	var root := stand_on(view, sprite, cell, Vector2(8, 14))
+	var root := stand_on(view, sprite, cell, _foot(piece))
 	root.add_to_group(GROUP)
 	return sprite
 
@@ -88,7 +88,12 @@ static func dent(view: MapView) -> void:
 ## The pixels of the thing in `cell`.
 static func over(cell: Vector2i, piece: String) -> Rect2:
 	var size := Vector2(WorldArt.size(CheeseWheel.ART, piece))
-	return Rect2(Vector2(cell * MapView.TILE) + Vector2(8, 14) - WorldArt.foot(CheeseWheel.ART, piece), size)
+	return Rect2(Vector2(cell * MapView.TILE) + _foot(piece) - WorldArt.foot(CheeseWheel.ART, piece), size)
+
+
+## Where it stands on its cell: the cradle keeps off Ana's gate (Yards.RULINGS), and the slate off the cradle.
+static func _foot(piece: String) -> Vector2:
+	return Vector2({"cradle": 14, "slate": 16}.get(piece, 8), 14)
 
 
 static func reads_slate() -> String:

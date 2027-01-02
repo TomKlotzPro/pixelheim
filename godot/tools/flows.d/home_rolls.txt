@@ -1,0 +1,5 @@
+# The first morning in a house of one's own (features/home_rolls): its flows, as in tools/flows.txt.
+# The first night there, somebody has been by before one wakes; the second is told by what it gives.
+home-rolls | --map town_house --house-tier 1 --at 2,4 --keys w,e,wait,s,e --wait 2 --lang en | map=town_house plate=You.sleep.in.your.own.bed.till.dawn\..Something.smells.of.warm.bread\. rolls=warm | rooms
+home-rolls-had | --map town_house --house-tier 1 --rolls --hour 07:00 --at 3,6 --keys d,e --wait 0.4 --lang en | open=dialogue_box rolls=had | rooms
+home-rolls-crumbs | --map town_house --house-tier 1 --rolls --hour 07:00 --at 3,6 --keys d,e,e,wait,e --wait 0.6 --lang en | plate=Crumbs\..*Sela\. rolls=had | rooms

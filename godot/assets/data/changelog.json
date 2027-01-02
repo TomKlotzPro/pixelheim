@@ -1,6 +1,27 @@
 {
   "releases": [
     {
+      "version": "0.540.0",
+      "date": "2027-01-02",
+      "codename": "Night Shift",
+      "notes": [
+        "Blackiron works by night. Its furnace is never let out: from the road one sees the iron run to the moulds, white, then red, then black, and the founder wheel his slag to the heap. The miners have hung their washing out, and have one apple tree, watered by rota",
+        "Under the mountain, the Kings' Vault has a king to a floor, and each left it to his own taste. The first had himself carved, not to scale. The second trusted four people. The fourth died of a cold. Nobody has lit the fifth's lamps since",
+        "Behind the forge there is a stair the old kings cut. It is barred until the story has been told to its end. After that, go up and see",
+        "From the hill and from the summit, the land lies in its season, white in winter, red in autumn. So does the story's last night",
+        "From the road, before the gate, the village is seen as it is at that very minute: who is at the well, who has gone in",
+        "The first morning in a house of your own, something smells of warm bread",
+        "When you talk to somebody, you stand half a step back, and nobody is hidden any more",
+        "In the village and on the roads, some fifty things have been moved so that none stands on another, and a chest, a purse or a slate is always there to be seen",
+        "If you beat the three slimes before Sela asked for them, she counts them. So does anybody who asks for foes you have just sent packing",
+        "A plate Perrine sends back is cooked again at her own oven, two steps away. By day, a camp's fire is cooked on in daylight",
+        "The page for a new rank waits for the end of the fight, one Esc is enough to leave a cauldron or an anvil, and E shows the answers when none is chosen yet",
+        "A hand on Wren's horse, or on any of the farm's animals, leaves a heart over it",
+        "The castle flies a flag of its own, its stained glass is dark at night, and the great hill turns white with the snow",
+        "A herb or a reed asked for no longer grows under a bush, and the Relics of the Five, once followed, say where to go"
+      ]
+    },
+    {
       "version": "0.539.0",
       "date": "2027-01-02",
       "codename": "Plenty on Your Plate",

@@ -2,6 +2,8 @@
 # Nobody has asked yet: the scythe is looked at. Asked for, E takes it, and the keys swing it.
 fields-scythe-before | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --walk d --keys e --wait 0.6 --lang en | mown=gold open=none plate=.*older.than.the.fence.* | trade town field
 fields-scythe | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait --wait 0.4 | mown=0.of.11.down.* open=reaping_screen | trade town screen
+# From beside it, looking anywhere: it is at hand.
+fields-scythe-beside | --map town --at 76,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --keys e,wait --wait 0.4 | mown=0.of.11.down.* open=reaping_screen | trade town screen
 fields-swing | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait,wait,e,wait --wait 0.4 | mown=[01].of.11.down,.[01].lost.* open=reaping_screen | trade town screen
 fields-leave | --map town --at 77,22 --town-tier 4 --day 3 --hour 11:00 --tale farming_1:mow --walk d --keys e,wait,esc,wait | mown=gold open=none tale=farming_1:mow.* | trade town screen
 # The whole row by itself: her tuft is left, and the sheaves stand up; then in a hurry, and through her roof; then with Reduce motion on.

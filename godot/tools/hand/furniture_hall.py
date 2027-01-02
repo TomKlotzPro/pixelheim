@@ -9,6 +9,7 @@ from furniture_royal import LETTER, LETTER_KEY, S, IRON, OAK
 
 STEEL = key(tar='.fghij')
 DAY = {'sky': ('blue', 4), 'high': ('blue', 3), 'sun': ('gilt', 4), 'glow': ('flame', 3), 'far': ('slate', 2), 'snow': ('mist', 5), 'hill': ('leaf', 3), 'near': ('leaf', 2), 'road': ('gilt', 3), 'base': ('red', 2), 'gem': ('flame', 2)}
+NIGHT = {'sky': ('blue', 1), 'high': ('blue', 0), 'sun': ('gilt', 0), 'glow': ('blue', 2), 'far': ('ink', 2), 'snow': ('blue', 2), 'hill': ('jet', 1), 'near': ('jet', 1), 'road': ('blue', 0), 'base': ('ink', 0)}
 
 
 def pillar_cloth(frame, side, nest=False):
@@ -51,12 +52,15 @@ def window_tall(turned=False, clear=False):
     c.fill(frame, S, 3); c.fill(frame & ~move(frame, 1, 0), S, 5); c.fill(frame & ~move(frame, -1, 0), S, 1); c.fill(frame & ~move(frame, 0, 1), S, 5)
     c.fill(grow(glass), 'ink', 1)
     x = 35 - xx if turned else xx
+    night = np.full(glass.shape, C('jet', 0))                                 # the same with nothing behind it but the moon
     if clear:
         c.fill(glass, 'mist', np.select([yy < 9, yy < 16, yy < 22], [5, 4, 3], 2))
         c.fill(glass & ((x // 5 + yy // 4) % 4 == 0), 'ice', 3)
         c.fill(glass & (((xx + yy) % 8 == 0) | ((xx - yy) % 8 == 3)), 'soot', 2)
         sun = np.hypot(xx - cx, yy - 10)
         c.fill(glass & (sun < 3.4), 'flame', 3); c.fill(glass & (sun < 2.3), 'gilt', 4)
+        lead = ((xx + yy) % 8 == 0) | ((xx - yy) % 8 == 3)
+        night[~lead] = np.where(yy < 9, C('blue', 1), C('blue', 0))[~lead]; night[sun < 2.3] = C('gilt', 0)
     else:
         peak = np.abs(x - 21) * 1.15 + 8
         way = 14 + 5 * np.sin((yy - 15) * .42)
@@ -67,8 +71,11 @@ def window_tall(turned=False, clear=False):
             ramp, t = DAY[name]
             here = left & where
             c.fill(here, ramp, t); c.fill(here & ((x // 5 + yy // 4) % 3 == 0), ramp, max(0, t - 1))              # no two panes of one glass
+            night[here] = C(*NIGHT[name])
             left &= ~where
-        c.fill(glass & ((yy == 17) | (yy == 23) | (yy == 11)), 'soot', 1)
+        bars = glass & ((yy == 17) | (yy == 23) | (yy == 11))
+        c.fill(bars, 'soot', 1); night[bars] = C('jet', 0)
+    c.glow = np.where(glass, night, c.glow)
     c.rect(17, 5, 18, 27, C(S, 3)); c.rect(17, 5, 17, 27, C(S, 5)); c.rect(18, 6, 18, 27, C(S, 1))            # the stone between the two
     c.rect(1, 28, 34, 29, C(S, 4)); c.rect(1, 28, 34, 28, C(S, 5)); c.rect(1, 30, 34, 30, C(S, 0))
     return c, {'foot': [18, 33], 'cells': [2, 0], 'hung': True, 'panes': [6, 5, 24, 22], **({} if clear else {'stained': True})}

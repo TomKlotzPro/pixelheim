@@ -18,7 +18,7 @@ func _own_house(gold := 0) -> void:
 
 
 func test_the_shut_door_sells_the_deed_or_names_the_price() -> void:
-	assert_eq(state.household.buy_house(), "For sale: this house. The deed costs 1500 gold.")
+	assert_eq(state.household.buy_house(), "For sale: this house. The deed costs 1,500 gold.")
 	state.pack.gold = 2000
 	assert_eq(state.household.buy_house(), "The deed is yours. Welcome home.")
 	assert_true(state.household.owns_house())
@@ -171,6 +171,7 @@ func test_fixtures_answer_to_e() -> void:
 	state.world.map_id = "town_house"
 	state.hero.hp = 1
 	state.world.steps = 0.8 * DayNight.DAY_CYCLE_STEPS
+	state.settlement.house["rolls"] = 0
 	var slept: Dictionary = state.household.house_interact(Vector2i.ZERO, "bed")
 	assert_string_starts_with(slept["text"], "You sleep in your own bed till dawn. ")
 	assert_string_ends_with(slept["text"], "+10% XP for your next 30 fights.")
@@ -345,6 +346,22 @@ func test_your_own_bed_leaves_you_well_rested() -> void:
 	state.settlement.house["improvements"] = {"bed": 2}
 	state.household.house_interact(Vector2i.ZERO, "bed")
 	assert_eq(state.settlement.house["rested"], 40, "the feather bed rests you for ten more")
+
+
+## The first dawn in the first house Sela has been by: what a sleep gives goes unsaid for
+## once, and her bread is on the table that day. A nap isn't it, nor a later house's bed.
+func test_the_first_morning_at_home_smells_of_bread() -> void:
+	state.new_game("Robin", "warrior")
+	_own_house()
+	state.world.map_id = "town_house"
+	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "bed", 360)["text"], "Fully restored", "a nap")
+	assert_eq(state.household.house_interact(Vector2i.ZERO, "bed")["text"], "You sleep in your own bed till dawn. Something smells of warm bread.")
+	assert_eq(int(state.settlement.house["rolls"]), Gathering.day_of(state.world.steps))
+	assert_eq(int(SaveCodec.reread(state.to_dict())["house"]["rolls"]), Gathering.day_of(state.world.steps), "kept in the save")
+	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "bed")["text"], "Fully restored", "once")
+	state.settlement.house.erase("rolls")
+	state.settlement.house["tier"] = 2
+	assert_string_contains(state.household.house_interact(Vector2i.ZERO, "bed")["text"], "Fully restored", "the first house alone")
 
 
 ## The hearth's kitchen: a warm meal at dawn for the road, never a second

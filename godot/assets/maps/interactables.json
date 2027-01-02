@@ -85,7 +85,7 @@
     {
       "id": "herb_patch",
       "mapId": "overworld",
-      "x": 56,
+      "x": 57,
       "y": 58,
       "look": "herb",
       "loot": {
@@ -319,8 +319,8 @@
     {
       "id": "shafts_cheese",
       "mapId": "shafts",
-      "x": 19,
-      "y": 6,
+      "x": 18,
+      "y": 7,
       "look": "chest",
       "loot": {
         "kind": "item",

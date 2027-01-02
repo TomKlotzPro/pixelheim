@@ -6,7 +6,10 @@
 id summit
 style summit
 spawn 20 26
-portal 20 28 map mountain_road 18 8
+portal 20 28 map mountain_road 22 3
+portal 18 28 map mountain_road 22 3
+portal 19 28 map mountain_road 22 3
+portal 21 28 map mountain_road 22 3
 key ^ mountain -
 key . ash -
 key = stone -

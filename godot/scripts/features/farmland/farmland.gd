@@ -89,7 +89,7 @@ const PIECES := [
 	{"art": "woodpile", "cell": Vector2i(48, 58), "set": "farmstead", "age": 3},
 	{"art": "well_small", "cell": Vector2i(61, 58), "set": "farmstead", "age": 3},
 	# The City: the full farmland.
-	{"grows": "orchard_pear", "cell": Vector2i(40, 59), "set": "orchard", "age": 4},
+	{"grows": "orchard_pear", "cell": Vector2i(34, 59), "set": "orchard", "age": 4},
 	{"grows": "orchard_plum", "cell": Vector2i(45, 61), "set": "orchard", "age": 4},
 	{"grows": "bush_berry", "cell": Vector2i(46, 58), "set": "orchard", "age": 4},
 	{"art": "handcart", "cell": Vector2i(58, 58), "set": "farmstead", "age": 4},

@@ -113,6 +113,20 @@ func test_somebody_heard_of_is_waiting_for_a_plate() -> void:
 	assert_eq(Cooking.hungry(state), {}, "and is fed once")
 
 
+## The first is made at Sela's fire; one that comes back, two steps from whom it is for, and so the map says.
+func test_a_plate_sent_back_is_tried_again_at_her_own_oven() -> void:
+	Tales.tells["cooking_1"] = Cooking.second_try
+	assert_eq(Cooking.second_try(Tales.beat("cooking_1", state), state), {}, "and her oven is hers while nothing is asked")
+	state.settlement.tales["cooking_1"] = {"beat": "cook", "day": 3}
+	assert_eq(Tales.beat("cooking_1", state)["at"]["mapId"], "town_inn")
+	Tales.keep("cooking_1", "again", true, state)
+	var now := Tales.beat("cooking_1", state)
+	assert_eq(now["at"]["mapId"], "town")
+	assert_eq(now["text"], "Try again, at Perrine's own oven")
+	state.settlement.tales["cooking_1"]["beat"] = "carry"
+	assert_eq(Tales.beat("cooking_1", state)["text"], "Carry the plate to Perrine, at the bakery")
+
+
 # A finger taps a thing to choose it and once more to put it in: the row can't move in between.
 func test_a_row_stays_still_under_a_finger() -> void:
 	for under in 8:

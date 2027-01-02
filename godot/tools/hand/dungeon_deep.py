@@ -451,88 +451,6 @@ def mine_deep():
     return s
 
 
-def vault_deep():
-    """The mountain itself, black and close-grained, with gold running in it: that is why the kings dug here. And what the first of them built, before the others built over it."""
-    s, g = Section('marble'), rng(761)
-    p = np.array([((i + .5 * (j % 2) + g.uniform(-.44, .44)) * WIDE / 7, (j + g.uniform(-.42, .42)) * TALL / 6) for j in range(6) for i in range(7)])
-    d = np.array([(near(s.xx - cx, WIDE) + near(s.yy - cy, TALL) * .3) ** 2 + (near(s.yy - cy, TALL) * 1.35) ** 2 - more for (cx, cy), more in zip(p, g.choice((-500, 0, 700, 1500), len(p)))])
-    k = np.argmin(d, 0)
-    t = g.choice((1, 2, 2, 2, 3), len(p))[k]
-    for i, (cx, cy) in enumerate(p):
-        a = g.uniform(.5, 1.4)
-        lie = near(s.xx - cx, WIDE) * np.cos(a) + near(s.yy - cy, TALL) * np.sin(a)
-        t = np.where((k == i) & (lie > g.uniform(6, 22)), np.maximum(t - 1, 0), np.where((k == i) & (lie < -g.uniform(18, 30)), t + 1, t))
-    s.lay(s.yy >= 0, t)
-    edge = (k != by(k, 1, 0)) | (k != by(k, 0, 1))
-    s.lay(edge & (cloud(9, 12, 762) > .4), 0); s.by(by(edge & (cloud(9, 12, 762) > .4), 1, 1), 1)
-    s.tidy(1)
-    # the gold: two runs of it, thick where the rock gaped
-    gold = np.zeros(s.c.shape, bool)
-    for q, seed in (([(0, 60), (70, 96), (136, 92), (214, 148), (280, 214), (356, 226), (430, 300), (512, 60 + TALL)], 770), ([(318, 0), (352, 48), (414, 74), (440, 126), (498, 158), (528, 210)], 771)):
-        run = broken_line(q, seed, .13, 9)
-        for i in range(0, len(run) - 2, 2):
-            wide = (1, 2, 3, 5, 3, 2)[i // 2 % 6]
-            m = s.trace(run[i:i + 3], (wide, (1, 2, 3, 5, 3, 2)[(i // 2 + 1) % 6]))
-            s.lay(swell(m) & ~gold & ~m, 0); gold |= m
-            if i % 10 == 4:
-                x, y = run[i]
-                gold |= s.trace(broken_line([(x, y), (x + g.uniform(16, 44), y + g.choice((-1, 1)) * g.uniform(18, 52))], seed + i, .2, 8))
-    s.fill(gold, 'oldgold', 2); s.fill(gold & ~by(gold, 0, 1) & (cloud(17, 23, 772) > .4), 'oldgold', 3); s.fill(gold & ~by(gold, 0, -1) & by(gold, 0, 1), 'oldgold', 1)
-    s.under = np.where(gold, .55, 1)
-    # the first king's wall: great blocks, a carved course, pillars that carry nothing now
-    out = [(18, 212), (30, 178), (22, 152), (58, 140), (62, 118), (232, 116), (262, 132), (250, 158), (274, 178), (268, 214), (286, 236), (236, 258), (120, 262), (72, 248)]
-    inside = s.shape(*out)
-    y = 118
-    for row, high in enumerate((16, 15, 9, 17, 16, 17, 16, 17, 16)):
-        x = 8 - row % 2 * 17 + g.uniform(-3, 3)
-        while x < 300:
-            w = g.uniform(26, 40) if row != 2 else 24
-            if inside[int(y + high / 2) % TALL, int(x + w / 2) % WIDE] and (row, int(x) // 40) not in ((4, 2), (6, 5)):
-                s.under[s.shape((x, y), (x + w, y), (x + w, y + high), (x, y + high))] = 1
-                s.lay(s.shape((x - 1, y - 1), (x + w, y - 1), (x + w, y + high), (x - 1, y + high)), 0)
-                block(s, x, y, x + w - 2, y + high - 2, int(g.choice((2, 3, 3))), int(g.integers(0, 9999)), .3)
-                if row == 2:  # its carved course
-                    for i in range(3):
-                        m = s.shape((x + 3 + i * 7, y + 4), (x + 6 + i * 7, y + 1), (x + 9 + i * 7, y + 4), (x + 6 + i * 7, y + 6))
-                        s.lay(m, 1)
-                        if (int(x) + i) % 4 == 0:
-                            s.fill(m & ~by(m, 0, -1), 'oldgold', 3); s.under[m] = .55
-            x += w
-        y += high
-    for x, y0, y1 in ((104, 158, 256), (186, 158, 250)):
-        m = s.shape((x, y0), (x + 15, y0), (x + 15, y1), (x, y1))
-        s.lay(swell(m) & ~m, 0); s.lay(m, 3); s.lay(m & (near(s.xx - x, WIDE) >= 12), 2); s.lay(m & (near(s.xx - x, WIDE) < 1), 4); s.under[m] = 1
-        for dx in (4, 8, 12):
-            s.lay(m & (near(s.xx - x, WIDE) == dx), 1)
-        for dy, more, high in ((0, 3, 4), (4, 1, 3), (y1 - y0 - 5, 3, 5)):
-            c = s.shape((x - more, y0 + dy), (x + 15 + more, y0 + dy), (x + 15 + more, y0 + dy + high), (x - more, y0 + dy + high))
-            s.lay(swell(c) & ~c, 0); s.lay(c, 3); s.lay(c & ~by(c, 0, 1), 4); s.lay(c & ~by(c, 0, -1), 1)
-    # between them a blind arch, bricked up in his son's day
-    x, y = 153, 200
-    dx, dy = near(s.xx - x, WIDE), near(s.yy - y, TALL)
-    far = np.hypot(dx, dy)
-    ringed = (far < 27) & (dy < 1) | (np.abs(dx) < 27) & (dy >= 0) & (dy < 52)
-    hole = (far < 19) & (dy < 1) | (np.abs(dx) < 19) & (dy >= 0) & (dy < 52)
-    s.lay(ringed, 3); s.lay(ringed & ~hole & (np.mod(np.arctan2(dy, dx) * 3.2, 1) < .12) & (dy < 0), 1); s.lay(ringed & ~by(ringed, 0, 1) & ~hole, 4); s.lay(hole, 0)
-    for row in range(8):
-        for i in range(5):
-            x0, y0 = x - 24 + i * 11 + row % 2 * 5, y - 16 + row * 9
-            m = s.shape((x0, y0), (x0 + 9, y0), (x0 + 9, y0 + 7), (x0, y0 + 7)) & hole & ~swell(~hole)
-            if (row, i) not in ((1, 2), (2, 2), (2, 3)):
-                s.lay(m, 1 + (row * 3 + i) % 4 // 3); s.lay(m & ~by(m, 0, 1), 2)
-    # and a second of its halls, of which there is a corner
-    for row, (a, z) in enumerate(((392, 452), (380, 470), (372, 486), (384, 500))):
-        x = a
-        while x < z:
-            w = g.uniform(24, 36)
-            y0 = 322 + row * 16
-            s.lay(s.shape((x - 1, y0 - 1), (x + w, y0 - 1), (x + w, y0 + 16), (x - 1, y0 + 16)), 0)
-            block(s, x, y0, x + w - 2, y0 + 14, int(g.choice((2, 2, 3))), int(g.integers(0, 9999)), .5)
-            s.under[s.shape((x, y0), (x + w, y0), (x + w, y0 + 16), (x, y0 + 16))] = 1
-            x += w
-    return s
-
-
 def forge_deep():
     """The peak Morvax cut his forge in: basalt that cooled in columns, seen on their ends, and in some of the joints it never did cool."""
     b, (y, x) = Band(W), np.mgrid[0:W, 0:W].astype(float)
@@ -568,7 +486,7 @@ def forge_deep():
     return b
 
 
-DEEP = {'sea': sea_deep, 'crypt': crypt_deep, 'mine': mine_deep, 'ice': ice_deep, 'vault': vault_deep}
+DEEP = {'sea': sea_deep, 'crypt': crypt_deep, 'mine': mine_deep, 'ice': ice_deep}
 
 
 def forge(folder=WORLD):
@@ -577,8 +495,11 @@ def forge(folder=WORLD):
 
 
 def deep(look, folder=WORLD):
-    """Round a look's halls (DungeonArt.deep)."""
-    DEEP[look]().picture().save(os.path.join(folder, look + '_rock.png'))
+    """Round a look's halls (DungeonArt.deep); and what burns in it, where anything does (`light`: what it adds, its alpha how many others burn before it)."""
+    rock = DEEP[look]()
+    rock.picture().save(os.path.join(folder, look + '_rock.png'))
+    if hasattr(rock, 'light'):
+        Image.fromarray(rock.light).save(os.path.join(folder, look + '_rock_lit.png'))
 
 
 if __name__ == '__main__':  # one of them, by day and as the game's dark leaves it: python dungeon_deep.py LOOK OUT.png [SCALE]

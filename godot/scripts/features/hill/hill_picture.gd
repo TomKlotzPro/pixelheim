@@ -83,10 +83,11 @@ func _ready() -> void:
 ## The weather with the rest, its drops at every frame.
 func pose() -> void:
 	weather.pass_by()
+	year = season_row()
 	super()
 	for ink: ShaderMaterial in [_ink, _grass]:
 		ink.set_shader_parameter("overcast", weather.overcast())
-	if _drops != null and weather.rain > 0.0:
+	if _drops != null and weather.rain + weather.snow > 0.0:
 		_drops.queue_redraw()
 
 
@@ -105,9 +106,14 @@ static func dragon_home(progression: ProgressionState, settlement: SettlementSta
 	return progression.bells == Bells.NONE and not Bells.due(progression, settlement)
 
 
-## The minute of the day, 0 at midnight (DayNight.minute_of), its seconds too.
+## The minute of the day, 0 at midnight (DayNight.minute_of), its seconds too: where
+## the season's sky has the sun by then.
 func minute() -> float:
-	return fposmod(steps + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
+	return sky_minute(steps)
+
+
+static func sky_minute(at: float) -> float:
+	return fposmod(DayNight.by_season(at, Seasons.sky(GameState)) + DayNight.MORNING_MINUTE, float(DayNight.DAY_CYCLE_STEPS))
 
 
 func between() -> Vector3:
@@ -122,12 +128,19 @@ static func turn_at(at: float) -> Vector3:
 	return Vector3(NIGHT, NIGHT, 0.0)
 
 
+## Where the hours of the land as it is now begin in hours.png, its seasons one under
+## the other (paint.py's year()): this painting's, and the summit's far land (SummitView).
+static func season_row() -> int:
+	var looks := Seasons.now(GameState)
+	return 2 * HOURS.size() if looks.w > 0.5 else HOURS.size() if looks.z > 0.5 else 0
+
+
 ## What it shows, for the harness's report.
 func says() -> String:
 	var at := DayNight.clock(steps)
 	var turn := between()
 	return "%02d:%02d %s age %d lamps %d/%d%s dragon %s" % [at.x, at.y, HOURS[int(turn.x if turn.z < 0.5 else turn.y)], age, lit(), places["lamps"].size(), " lighthouse" if beacon else "", "home" if _asleep() else "away"] + (" northern" if _northern() > 0.0 else "") \
-			+ (" storm" if weather.storm > 0.0 else " rain" if weather.rain > 0.0 else "") + (" rainbow" if weather.bow > 0.0 else "") + (" lanterns" if _afloat() > 0 else "")
+			+ (" storm" if weather.storm > 0.0 else " rain" if weather.rain > 0.0 else " snow" if weather.snow > 0.0 else "") + (" rainbow" if weather.bow > 0.0 else "") + (" lanterns" if _afloat() > 0 else "")
 
 
 func evening() -> float:

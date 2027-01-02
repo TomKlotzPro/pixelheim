@@ -280,6 +280,9 @@ func test_a_few_villagers_are_out_after_dark_on_open_ground() -> void:
 				assert_false(Npcs.near(cell, still), "age %d: %s at nobody's elbow" % [age, id])
 				for board: Vector2i in [Town.project_board(), Town.bounty_board(), Post.box_cell()]:
 					assert_false(Npcs.near(cell, {board: true}), "age %d: %s leaves the boards open" % [age, id])
+				# Ana seemed to sit on the lamp she stood behind.
+				for down in [1, 2]:
+					assert_ne(map.grid.get(cell + Vector2i(0, down), ""), "lamp", "age %d: %s behind no lamp-post" % [age, id])
 			else:
 				var room := MapData.load_by_id(npc["mapId"])
 				assert_true(room.is_walkable(cell), "%s in the room" % id)
@@ -384,6 +387,9 @@ func test_at_the_inn_they_come_in_by_the_door() -> void:
 	guests[0].place_at(guests[0].home)
 	await wait_physics_frames(30)
 	assert_eq(guests[0].position, MapView.center(guests[0].home), "no step carries them back")
+	guests[0]._step_to(guests[0].cell + Vector2i.DOWN)
+	guests[0].led(guests[0].position + Vector2(9, 0), 0.1)
+	assert_false(guests[0]._step.is_valid(), "nor once they are led out of something's way")
 
 
 func test_nobody_the_story_waits_on_is_ever_missing() -> void:

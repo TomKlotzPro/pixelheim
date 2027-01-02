@@ -261,7 +261,7 @@
       "look": "fenna",
       "with": {"name": "Sir Rowan", "look": "rowan", "after": "It's a very good blanket. I don't need it. I'm only holding it."},
       "prop": {"art": "roadside_blanket", "then": {"give": "roadside_blankets", "sell": "roadside_blankets"}},
-      "at": [["overworld", 26, 10, 27, 10], ["overworld", 56, 16, 57, 16], ["frostgate", 31, 42, 32, 42]],
+      "at": [["overworld", 25, 10, 26, 10], ["overworld", 56, 16, 57, 16], ["frostgate", 31, 42, 32, 42]],
       "lines": [
         "We've one blanket, Sir Rowan and me. He says a knight doesn't feel the cold. His armour's chattering.",
         "He gave it to me. I gave it back. We've been at it since dusk. It's very polite, and nobody's warm."

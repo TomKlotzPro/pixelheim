@@ -16,6 +16,63 @@ func spawn_for(data: MapData) -> void:
 	_keep_off = still(folk)
 	for npc: Dictionary in folk:
 		stand_one(npc)
+	_past_the_gate()
+
+
+## The village's people as the road before its gate sees them (Skyline): each a picture at
+## what they do, out of everybody's reach and no part of this map's folk. Walked out past,
+## they are where they were a step ago.
+const PAST := "past_the_gate"
+## And those of the village as it was left, each what _picture takes.
+var _left: Array[Array] = []
+
+
+## The map drawn now about to be taken down.
+func leave() -> void:
+	_left.clear()
+	for villager: Npc in get_tree().get_nodes_in_group("npcs") if world.view != null and world.view.data.id == "town" else []:
+		_left.append([villager.data, villager.cell, villager.rest_face, villager.away, villager.position - villager.place_of(villager.cell)])
+
+
+func _past_the_gate() -> void:
+	get_tree().call_group(PAST, "queue_free")
+	if world.view == null or world.view.skyline.is_empty() or GameState.progression.prologue != Prologue.DONE:
+		return
+	for villager in _left:
+		_picture.callv(villager)
+	for npc: Dictionary in _placed(_living("town"), "town") if _left.is_empty() else []:
+		var cell := out_in_town(npc)
+		_picture(npc, cell if cell != Npc.NOWHERE else Vector2i(npc["x"], npc["y"]), npc.get("face", "down"), cell == Npc.NOWHERE)
+
+
+func _picture(npc: Dictionary, cell: Vector2i, face: String, away: bool, off := Vector2.ZERO) -> void:
+	var at := cell + Skyline.TOWN_AT
+	if not Skyline.shows(world.view.skyline, at):
+		return
+	var figure: Npc = preload("res://scripts/npc.gd").new()
+	figure.world = world
+	# (A `line` of their own: no pace, no mark, no clock.)
+	figure.data = npc.merged({"x": at.x, "y": at.y, "wander": false, "line": "", "face": face}, true)
+	figure.add_to_group("decor")
+	figure.add_to_group(PAST)
+	# (Put where they are by hand, not by the body they have: stand_one.)
+	figure.sync_to_physics = false
+	world.actors.add_child(figure)
+	figure.position += off
+	figure.visible = not away
+
+
+## Where `npc` of the village stands at this hour, in its cells: NOWHERE for in, or gone to
+## the square with the others.
+static func out_in_town(npc: Dictionary) -> Vector2i:
+	if gone_in(npc, "town"):
+		return Npc.NOWHERE
+	var evening := Evenings.cell_on("town", npc, GameState.progression, GameState.settlement, GameState.world.steps)
+	if evening != Npc.NOWHERE:
+		return evening
+	if npc.get("wander", false) and (DayNight.is_dusk(GameState.world.steps) or feasting("town")):
+		return Npc.NOWHERE
+	return Vector2i(npc["x"], npc["y"])
 
 
 ## Where those of `folk` (folk_of) who stand put all day stand, cell ->
@@ -33,17 +90,18 @@ static func still(folk: Array) -> Dictionary:
 ## Who lives on this map now: tier-gated townsfolk and recruits; in somebody's
 ## home (Homes), who of them has gone in, whoever keeps it, and its own.
 func folk_of(data: MapData) -> Array:
-	var folk: Array
-	if Homes.has(data.id):
-		var street := Homes.outside(data.id)
-		var about := _living(street)
-		# Whoever keeps it, unless they are out in the street today (Mirelle, an afternoon by the fountain).
-		var keeps := _living(data.id).filter(func(npc: Dictionary) -> bool: return about.all(func(other: Dictionary) -> bool: return other["id"] != npc["id"]))
-		folk = Homes.folk(data.id, about.filter(gone_in.bind(street)) + keeps, DayNight.minute_of(GameState.world.steps), _waited_on())
-	else:
-		folk = _living(data.id)
+	if not Homes.has(data.id):
+		return _placed(_living(data.id), data.id)
+	var street := Homes.outside(data.id)
+	var about := _living(street)
+	# Whoever keeps it, unless they are out in the street today (Mirelle, an afternoon by the fountain).
+	var keeps := _living(data.id).filter(func(npc: Dictionary) -> bool: return about.all(func(other: Dictionary) -> bool: return other["id"] != npc["id"]))
+	return _placed(Homes.folk(data.id, about.filter(gone_in.bind(street)) + keeps, DayNight.minute_of(GameState.world.steps), _waited_on()), data.id)
+
+
+func _placed(folk: Array, map_id: String) -> Array:
 	for feature in Features.all():
-		folk = feature.placed(folk, data.id)
+		folk = feature.placed(folk, map_id)
 	return folk
 
 
@@ -246,6 +304,18 @@ func come_in(coming: Callable) -> void:
 	_come = coming
 	_coming = 2
 	_arriving.clear()
+	var seen := get_tree().get_nodes_in_group(PAST).filter(func(figure: Npc) -> bool: return figure.visible).map(func(figure: Npc) -> String: return figure.data["id"])
+	_past_the_gate()
+	if seen.is_empty() or world.map.id != "town":
+		return
+	# Those seen past the gate are there as it is walked through.
+	_coming = 0
+	_arriving = folk_of(world.map)
+	_keep_off = still(_arriving)
+	for npc: Dictionary in _arriving.filter(func(npc: Dictionary) -> bool: return npc["id"] in seen):
+		stand_one(npc)
+		_arriving.erase(npc)
+	keep_hours(true)
 
 
 ## The same, waited on until the last of them is there (the village walked into
@@ -387,6 +457,10 @@ func keep_hours(arriving := false) -> void:
 	var fete := feasting(map.id)
 	var night := bedtime(map.id)
 	world.view.set_night(Weather.lamps_lit(world.map, GameState.world.steps))
+	for figure: Npc in get_tree().get_nodes_in_group(PAST):
+		var out := out_in_town(figure.data) != Npc.NOWHERE
+		if figure.visible != out and not world.camera_rig.in_view(figure.position, world.TILE):
+			figure.visible = out
 	# In somebody's home they are who was in as the hero came (Homes.folk).
 	if Homes.has(map.id):
 		GameState.world.evenings.clear()
