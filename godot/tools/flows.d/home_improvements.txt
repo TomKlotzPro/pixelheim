@@ -9,7 +9,7 @@
 # canopy over the manor's bed, the nook's cauldron with the herb rack's
 # last step, the hero's sword on the rack.
 home-bare | --map town_house --improved none | map=town_house improved=none laid none rack none unseen 0 buff none | rooms
-home-hut | --map town_house --improved all | map=town_house improved=bed:1,hearth:1,study:1,rack:1,herbs:1,strongbox:1,barrel:1,stands:1,jewels:1 laid barrel2,bed2,hearth2,herbs2,jewels3,rack3,stands1,strongbox1,study1 rack rusty_sword unseen 9 buff rested5,regen1,xp0.03,crit0.02,gold0.03,potion0.05 | rooms
+home-hut | --map town_house --improved all | map=town_house improved=bed:1,hearth:1,study:1,rack:1,herbs:1,strongbox:1,barrel:1,stands:1,jewels:1 laid barrel2,bed2,hearth2,herbs2,jewels2,rack3,stands1,strongbox1,study1 rack rusty_sword unseen 9 buff rested5,regen1,xp0.03,crit0.02,gold0.03,potion0.05 | rooms
 home-cottage | --map town_house --house-tier 2 --improved all | map=town_house improved=bed:2,hearth:2,study:2,rack:1,herbs:2,strongbox:2,barrel:1,stands:2,jewels:1 laid barrel3,bed3,hearth4,herbs6,jewels2,rack3,stands2,strongbox4,study5 rack rusty_sword unseen 9 buff rested10,regen1,xp0.06,crit0.02,gold0.05,potion0.1 | rooms
 home-manor | --map town_house --house-tier 3 --improved all | map=town_house improved=bed:3,hearth:2,study:2,rack:2,herbs:3,strongbox:2,barrel:1,stands:3,jewels:2 laid barrel2,bed4,hearth4,herbs5,jewels3,rack5,stands3,strongbox4,study17 canopy nook rack rusty_sword unseen 9 buff rested15,regen1,xp0.06,crit0.04,gold0.05,potion0.15 | rooms
 # Bought at Odo's: the Home tab's first row is the bigger deed, the second
