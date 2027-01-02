@@ -162,6 +162,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	# The board, the project and its price (PIX-614).
 	assert_eq(Bearing.line(lead), "Rebuild Sela's inn at the projects board: 150g and Marsh Reed (1/3) - The Sunken Marsh")
 	assert_eq(lead["map_id"], "overworld", "the marsh west of the gate")
+	assert_false(lead.has("over"), "over the reeds as over any tuft")
 	var purse: int = GameState.pack.gold
 	GameState.pack.gold = 40
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
@@ -170,6 +171,7 @@ func test_the_reeds_lead_to_the_marsh_until_the_pack_has_them() -> void:
 	lead = Bearing.of_step(inn, state.progression, state.settlement, {"marsh_reed": 3})
 	GameState.pack.gold = purse
 	assert_eq([lead["map_id"], lead["cell"], lead["gather"]], ["town", Town.project_board(), ""], "with the reeds, to the board")
+	assert_gt(float(lead.get("over", 0.0)), float(MapView.TILE), "the arrow stands over it in sight: the square has two")
 	assert_eq(lead["step"], inn["text"])
 	assert_true(Economy.grows_at("wolf_pelt").is_empty(), "no patch grows a pelt")
 

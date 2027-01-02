@@ -12,6 +12,8 @@ extends RefCounted
 const NOWHERE := Vector2i(-1, -1)
 ## How many levels over the hero's a lead's foes stand before `line` says it.
 const OVER := 2
+## How high over its cell the arrow stands on the projects board, in pixels.
+const BOARD_TALL := 37.0
 ## The house's fourth drawing (MapData.load_tiered).
 const CASTLE := RoomArt.HOME + "@4"
 
@@ -189,6 +191,9 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			var asked: Dictionary = project.get("cost", {}).get("items", {})
 			var price := int(project.get("cost", {}).get("gold", 0))
 			var lacking := _at_growth(lead, asked, _unspoken_for(items, progression))
+			if lacking == "":
+				# One board of two on the square: in sight, the arrow stands over it.
+				lead["over"] = BOARD_TALL
 			if lacking == "" and GameState.pack.gold < price:
 				# All of it in hand but the gold: how much, and how far along.
 				lead["step"] = Text.t("%s: %s") % [step["text"], Text.coins(price)]
