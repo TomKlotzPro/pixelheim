@@ -27,6 +27,19 @@ func test_every_job_lies_ready_where_one_can_reach_it() -> void:
 			assert_true([Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP].any(func(by: Vector2i) -> bool: return map.is_walkable(at + by)), "%s, age %d: one stands beside it" % [row["id"], age])
 
 
+## Bram's meadow is the crown's once it builds there: no sheep to bring in over a hedge.
+func test_no_job_on_ground_given_to_something_else() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	state.settlement.town_tier = Town.MAX_TIER
+	state.progression.prologue = Prologue.DONE
+	assert_true(Hands.there("flock", state))
+	for work: String in [Royal.GARDENS, Royal.YARD]:
+		state.settlement.projects.assign([work])
+		assert_false(Hands.there("flock", state), work)
+		assert_true(Hands.there("post", state), "Pip's post goes on")
+
+
 func test_a_hand_is_lent_once_a_day_paid_and_thanked_for() -> void:
 	var state: GameStateScript = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior")

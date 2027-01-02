@@ -8,7 +8,6 @@ extends Node
 ## to keep: this may end at any step of it, and not a coin is lost.
 
 const Regards := preload("res://scripts/features/regard/feature.gd")
-const Hands := preload("res://scripts/features/hands/feature.gd")
 const NODE := "clerk_round"
 const OUT := "prudence_out"
 const LADEN := "prudence_laden"
@@ -225,7 +224,8 @@ func _put_away() -> void:
 ## Whether the hero stands about: no talk, no fight and no job in hand.
 func _at_nothing() -> bool:
 	return _still >= STILL_S and world.player.can_act() and not world.player.attacking and not world.player.casting \
-			and world.player.carrying == null and Hands.playing(world) == null and not world.foes.in_fight() and not world.has_meta("gathering")
+			and world.player.carrying == null and not world.foes.in_fight() and not world.has_meta("gathering") \
+			and not world.get_children().any(func(node: Node) -> bool: return node is AfternoonPlay and not (node as AfternoonPlay).waiting)
 
 
 ## Up to the hero, once they stand about; until then she waits for it out of sight.

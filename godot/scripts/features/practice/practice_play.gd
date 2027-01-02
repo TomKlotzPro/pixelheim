@@ -12,6 +12,8 @@ const OFF := 6.0 * TILE
 ## Where whoever teaches stands, and where they come from and go back to.
 const STANDS := Vector2(952, 437)
 const COMES := Vector2(806, 437)
+## Where the hero's animal waits meanwhile, by the road: a grown one stood before the candles.
+const PET_WAITS := Vector2i(61, 21)
 ## How long the village's ways have them walk, and what is said stays up.
 const WALK := 74.0
 const SAID_S := 2.0
@@ -32,6 +34,7 @@ func centre() -> Vector2:
 
 ## The day's first, or one after it.
 func _begin() -> void:
+	_clear(true)
 	for row_: Dictionary in Practice.rules()["teachers"]:
 		teacher = _come(row_)
 		if teacher != null:
@@ -42,6 +45,15 @@ func _begin() -> void:
 		world.messages.flash(Practice.rules()["alone"][row["kind"]])
 	else:
 		tell(words[row["kind"]]["how" if first else "again"])
+
+
+## Nothing stands before what has to be seen: the hero's animal, nor the candle on its stone.
+func _clear(on: bool) -> void:
+	if world.pet != null:
+		world.pet.waits_at = PET_WAITS if on else Pet.NO_CELL
+	var candle := world.view.actors.get_node_or_null("practice_" + PracticeGround.CANDLE) as Node2D
+	if candle != null:
+		candle.visible = not on
 
 
 ## Whoever it is of `teachers`, over from their wall, or back from the way home; null when
@@ -101,6 +113,7 @@ func end(grade: int) -> void:
 
 func _leave() -> void:
 	world.player.swing.mark = null
+	_clear(false)
 	if teacher != null and is_instance_valid(teacher):
 		teacher.go_home()
 	super()
