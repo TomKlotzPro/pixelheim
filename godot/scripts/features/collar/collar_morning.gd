@@ -19,11 +19,19 @@ const GOES_UP := 330.0
 ## The way he looks on the square, of SitBeast's sixteen, and how far he walks.
 const TO_US := 7
 const WALK := 128.0
+## How far the sight comes down for the question: the hero and what they hold stand
+## above the box, not behind it.
+const ASKS_LOW := 54.0
 
 var _beast: SitBeast
 var _iron := WorldArt.sprite("story", "collar_open")
 var _close := 0.0
+var _low := 0.0
+var _nears: Tween
 var _asked := false
+## Asked, and the box not up yet.
+var _settling := false
+var _bowed := false
 var _chosen := -1
 var _held := true
 var _has_it := false
@@ -45,7 +53,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	world.camera_rig.camera.global_position = SEES
+	world.camera_rig.camera.global_position = SEES + Vector2(0, _low)
 	world.camera_rig.camera.zoom = world.camera_rig.far().lerp(world.camera_rig.near(), _close)
 	if _held:
 		_iron.position = world.player.position + HELD
@@ -56,9 +64,11 @@ func _process(_delta: float) -> void:
 
 func _arrives() -> void:
 	_looks(Vector2i.UP)
-	var nears := create_tween()
-	nears.tween_property(self, "_close", 1.0, 0.0 if still() else 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_nears = create_tween()
+	_nears.tween_property(self, "_close", 1.0, 0.0 if still() else 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await wait(0.8)
+	if _asked:
+		return
 	_beast.show()
 	await _beast.comes_down(FROM, 0.5 if still() else COMES_S)
 	_lands()
@@ -66,6 +76,7 @@ func _arrives() -> void:
 	_beast.rests("watches_free", true, 0.34)
 	await words.say(Leash.words()["morning"]["comes"][Finale.way(GameState.progression)], true)
 	await _beast.plays_out("hears_free", true, 0.16)
+	_bowed = true
 	await words.say(Leash.words()["morning"]["bows"], true)
 	_ask()
 
@@ -78,19 +89,38 @@ func _lands() -> void:
 			world.fx.dust(HIM + Vector2(side * 34, 4))
 
 
+## The sight `low` by so much, and as near as it gets.
+func _sees(low: float) -> void:
+	_nears.kill()
+	_nears = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	for to: Array in [["_close", 1.0], ["_low", low]]:
+		_nears.tween_property(self, to[0], to[1], 0.0 if still() else SitWords.STRIPS_S)
+
+
+## No key opens anything between the last word and the question.
+func _input(_event: InputEvent) -> void:
+	if _settling:
+		get_viewport().set_input_as_handled()
+
+
 ## The two answers, and neither of them says what to think of it. Esc leaves it for
-## another morning.
+## another morning. The box holds the world: his neck is down, the strips are gone and
+## the hero is in sight before it is up, however much was skipped.
 func _ask() -> void:
 	if _asked:
 		return
 	_asked = true
+	_settling = true
 	words.hush()
 	words.strips_off()
 	_beast.show()
 	_beast.up = 0.0
 	_beast.position = HIM
-	if _beast.play != "hears_free":
+	if not _bowed:
 		_beast.plays_out("hears_free", true, 0.1)
+	_sees(ASKS_LOW)
+	await wait(SitWords.STRIPS_S + 0.1)
+	_settling = false
 	var asks: Dictionary = Leash.words()["morning"]["asks"]
 	var box := DialogueBox.new()
 	box.npc = {"id": "collar", "name": asks["name"], "lines": asks["lines"]}
@@ -103,6 +133,7 @@ func _ask() -> void:
 func _answered() -> void:
 	if not is_inside_tree():
 		return
+	_sees(0.0)
 	if _chosen >= 0:
 		GameState.mark_seen(Finale.THROWN if _chosen == 0 else Finale.LEASH)
 		GameState.save_now()
