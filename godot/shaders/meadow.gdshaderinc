@@ -275,15 +275,16 @@ const vec4 CARVED = vec4(0.5, 0.17, -0.2, -0.52);
 const vec3 SNOW_GOLD = vec3(1.0, 0.91, 0.74);
 const vec3 SNOW_DUSK = vec3(0.9, 0.93, 1.06);
 const vec2 CRUST_GLINT = vec2(6.0, 0.988);
-// The wind never lets it lie: threads of it run along the ground in the gusts. How
-// far apart they start, how few do, how fast they go and how they lean, in pixels.
+// The wind never lets it lie: threads of it run along the ground in the gusts that
+// bend the firs (wind_lean). How far apart they start, how few do, how fast they go
+// and how they lean, in pixels.
 const vec4 BLOWN = vec4(56.0, 0.982, 44.0, 0.3);
 
 bool blown_at(vec2 px) {
 	float row = floor(px.y) - floor(px.x * BLOWN.w);
 	float along = floor(px.x) - floor(world_time * BLOWN.z * (0.8 + 0.4 * ground_hash(vec2(row, 3.7))));
 	float at = mod(along, BLOWN.x);
-	return at < 22.0 && mod(at, 9.0) > 1.0 && ground_hash(vec2(floor(along / BLOWN.x), row)) > BLOWN.y && sin(world_time * 0.23 + px.x * 0.006 + px.y * 0.013) > 0.1;
+	return at < 22.0 && mod(at, 9.0) > 1.0 && ground_hash(vec2(floor(along / BLOWN.x), row)) > BLOWN.y && world_wind * sin(world_time * 0.55 - px.x * 0.011 - px.y * 0.004) > 0.2;
 }
 
 // The snow where the wind has all year to carve it: great ridges, the small ones

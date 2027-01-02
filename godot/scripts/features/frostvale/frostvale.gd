@@ -34,8 +34,8 @@ const RUINS := {"ruin_west": [Vector2(344, 254), -34.0], "ruin_east": [Vector2(6
 ## The cells it all stands on: what one may look at first (box_at); the last is
 ## the one between the eastern ruin and its firs, which nobody could leave.
 const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(41, 24, 1, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4), Rect2i(18, 15, 5, 1), Rect2i(36, 15, 6, 1), Rect2i(40, 14, 1, 1)]
-## Where nothing grows: round them, and before the tent's door.
-const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9), Rect2i(17, 15, 7, 1), Rect2i(35, 15, 8, 1)]
+## Where nothing grows: round them, behind them, and before the tent's door.
+const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(30, 34, 5, 2), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9), Rect2i(17, 14, 7, 2), Rect2i(35, 14, 8, 2)]
 const RIPPLE_FPS := 2.5
 ## The water's own glow by night, and where it smokes.
 const WARMTH := Color(0.3, 0.85, 0.75)
