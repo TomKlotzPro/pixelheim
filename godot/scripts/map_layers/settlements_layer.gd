@@ -219,7 +219,8 @@ static func _decor_hamlet(view: MapView) -> void:
 				if piece.get("lamp", false):
 					# A wayside lamp (PIX-397): the town's street lamp, its foot,
 					# body and light, lit with them at night.
-					PropsLayer.add_puny_prop(view, MapProps.plan({cell: "lamp"})["props"][0])
+					var lamp: Dictionary = MapProps.plan({cell: "lamp"})["props"][0]
+					PropsLayer.add_puny_prop(view, lamp.merged({"look": piece["look"]}) if piece.has("look") else lamp)
 					continue
 				if not TentArt.about(art).is_empty():
 					# Mabel's at Greyhold (TentArt), hung and lit as the camps' are.

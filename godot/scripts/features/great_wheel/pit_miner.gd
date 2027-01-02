@@ -60,7 +60,7 @@ func walk(at: Vector2, dir: String, delta: float) -> void:
 	elif _gait.rest(delta):
 		_sprite.play(Figures.pick(_sprite.sprite_frames, "idle", dir))
 	# A lamp on the cap isn't seen from behind: only what it lights, before them.
-	_lit.visible = _lit.sprite_frames.has_animation(_sprite.animation)
+	_lit.visible = _lit.sprite_frames != null and _lit.sprite_frames.has_animation(_sprite.animation)
 	_halo.visible = _lit.visible
 	if _lit.visible:
 		_lit.animation = _sprite.animation

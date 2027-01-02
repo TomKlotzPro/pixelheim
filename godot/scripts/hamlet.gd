@@ -135,6 +135,16 @@ const DRESSING := {
 		{"art": "forge_stack", "cell": Vector2i(2, 18)},
 		{"art": "slag", "cell": Vector2i(10, 17)},
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
+		# A lamp every few yards from the gate to the furnace, the doors and the
+		# mine: the shift walks it in the dark.
+		{"lamp": true, "cell": Vector2i(46, 28)},
+		{"lamp": true, "cell": Vector2i(46, 23)},
+		{"lamp": true, "cell": Vector2i(37, 18)},
+		{"lamp": true, "cell": Vector2i(29, 18)},
+		{"lamp": true, "cell": Vector2i(14, 18)},
+		{"lamp": true, "cell": Vector2i(25, 13)},
+		{"lamp": true, "cell": Vector2i(28, 10)},
+		{"lamp": true, "cell": Vector2i(21, 25), "look": "beam_left"},
 	],
 }
 ## Who holds a settlement, by map (PIX-399): `by` until the quest `until`

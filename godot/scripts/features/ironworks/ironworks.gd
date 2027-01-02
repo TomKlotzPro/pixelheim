@@ -3,8 +3,9 @@ extends MapLayer
 ## areas: travel field night +blackiron*
 ## Blackiron's ironworks, at the bend of its road: the blast furnace, which is
 ## never let out, its fire in the arch on the ground before it and its smoke lit
-## from under by night, and the floor its iron is run out on (CastingFloor). It
-## burns whatever the story has come to. Only drawn, but for what it stands on.
+## from under by night, the floor its iron is run out on (CastingFloor), and its
+## founder, who wheels the slag to the heap (SlagPot). It burns whatever the story
+## has come to. Only drawn, but for what it all stands on.
 
 const MAP := "blackiron"
 const FAMILY := "ironworks"
@@ -12,9 +13,11 @@ const FAMILY := "ironworks"
 const FOOT := Vector2(759, 272)
 const TOP := Vector2(760, 150)
 ## The rows of cells the furnace stands on, and the floor lies on.
-const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2)]
+const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2), Rect2i(49, 23, 5, 2)]
 ## Where no dead tree is drawn: round them, and before them to the road.
-const CLEAR := Rect2i(39, 13, 14, 6)
+const CLEAR := [Rect2i(39, 13, 14, 6), Rect2i(49, 19, 5, 7)]
+## The rails to the heap, from the founder's side of the furnace.
+const RAILS: Array[Vector2i] = [Vector2i(50, 17), Vector2i(50, 18), Vector2i(50, 19), Vector2i(50, 20), Vector2i(50, 21)]
 ## How far the fire in its arch lights the yard, and how hard; the glow over the
 ## arch, and over its throat.
 const REACH := 128.0
@@ -24,14 +27,15 @@ const THROAT := 40
 const PEAK := 0.3
 const BLAZE_FPS := 9.0
 const META := "casting_floor"
+const POT := "slag_pot"
 
 
 func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id != MAP:
 		return
 	slices.add("plan_ironworks", func() -> void:
-		for i in CLEAR.get_area():
-			view.bare[CLEAR.position + Vector2i(i % CLEAR.size.x, i / CLEAR.size.x)] = true
+		for cell in _cells(CLEAR):
+			view.bare[cell] = true
 		for cell in taken():
 			view.data.covered[cell] = true)
 
@@ -40,17 +44,26 @@ func build(view: MapView, slices: Slicer) -> void:
 	if view.data.id != MAP:
 		return
 	slices.add("ironworks", func() -> void:
+		for i in RAILS.size():
+			var rail := WorldArt.sprite(Rampart.FAMILY, "rail_%d" % DungeonLook.ways_of(RAILS, i))
+			rail.position = Vector2(RAILS[i] * TILE) + Vector2(TILE / 2.0, TILE)
+			rail.add_to_group("decor")
+			view.ground.add_child(rail)
 		_furnace(view)
-		var iron := CastingFloor.new(view, point("flame"))
-		view.set_meta(META, iron)
+		view.set_meta(META, CastingFloor.new(view, point("flame")))
+		view.set_meta(POT, SlagPot.new(view))
 		for cell in taken():
 			block(view, cell))
 
 
 ## The cells nobody walks on.
 static func taken() -> Array[Vector2i]:
+	return _cells(STANDS)
+
+
+static func _cells(rects: Array) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for rect: Rect2i in STANDS:
+	for rect: Rect2i in rects:
 		for i in rect.get_area():
 			out.append(rect.position + Vector2i(i % rect.size.x, i / rect.size.x))
 	return out
@@ -97,6 +110,6 @@ static func _furnace(view: MapView) -> void:
 	SettlementsLayer.add_smoke_thread(view, point("throat") - Vector2(0, 14), "furnace").light_mask = 0
 
 
-## The floor's iron on `view`, or null.
-static func iron_of(view: MapView) -> CastingFloor:
-	return view.get_meta(META) if view != null and view.has_meta(META) and is_instance_valid(view.get_meta(META)) else null
+## The floor's iron on `view`, or its founder's pot, by its meta; or null.
+static func of(view: MapView, meta := META) -> Node:
+	return view.get_meta(meta) if view != null and view.has_meta(meta) and is_instance_valid(view.get_meta(meta)) else null

@@ -223,6 +223,21 @@ def slag_heap():
     return stand(c, 45, [5, 2], soil='slag')
 
 
+def slag_poured():
+    """What has just been tipped down the front of it, over `slag_heap`'s picture."""
+    c, yy, xx = canvas(92, 60)
+    g, n = 54, noise(60, 92, 4, 31, 6)
+    for x0, y0, x1, y1, wide in ((44, g - 37, 41, g - 24, 4.4), (41, g - 25, 47, g - 13, 3.8), (47, g - 14, 44, g - 4, 3), (41, g - 25, 30, g - 15, 2.6), (47, g - 18, 58, g - 9, 2.2)):
+        along = ((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2)
+        at = np.clip(along, 0, 1)
+        off = np.hypot(xx - x0 - (x1 - x0) * at - (n - .5) * 5, (yy - y0 - (y1 - y0) * at) * 1.2)
+        for r, t in ((wide, 1), (wide * .66, 2), (wide * .34, 3)):
+            m = off < r
+            c.fill(m & ((c.c < 0) | (c.c % 8 < t)), 'flame', t)
+    c.glow = np.where(c.a, c.c, -1)
+    return c
+
+
 def pigs():
     """What it is all for: a day's iron in a stack, and a glove somebody will want back."""
     c, yy, xx = canvas(52, 34)
@@ -238,8 +253,51 @@ def pigs():
     return stand(c, 25, [3, 1], soil='slag')
 
 
+def ladle(full):
+    """The pot its slag is wheeled off in, end on to its rails: two fingers thick, and what is in it still has the day to spare."""
+    c, yy, xx = canvas(27, 27)
+    for x in (6, 18):
+        c.rect(x, 22, x + 2, 24, C('blackiron', 1)); c.rect(x, 22, x + 1, 22, C('blackiron', 3))
+    c.rect(4, 20, 22, 21, C('blackiron', 2)); c.rect(4, 20, 17, 20, C('blackiron', 4))
+    pot = (yy >= 8) & (yy <= 20) & (np.abs(xx - 13) <= 9.6 - np.clip(yy - 9, 0, 20) ** 2 * .045)
+    def body(n):
+        iron(n, pot, 4, 2, .62, round_(xx, 13, 9.6))
+        n.rect(3, 12, 23, 13, C('blackiron', 1)); n.rect(3, 12, 15, 12, C('blackiron', 4))                       # the ring it hangs by
+        lip = ellipse(c.h, c.w, 13, 8, 10, 3.2); n.fill(lip, 'blackiron', np.where(xx < 10, 4, 3))
+        inside = ellipse(c.h, c.w, 13, 8, 8, 2.1)
+        n.fill(inside, 'blackiron', 0)
+        if full:
+            hot = ellipse(c.h, c.w, 13, 7, 8, 2.8) | inside
+            n.fill(hot, 'flame', np.where(np.hypot((xx - 11) / 6, (yy - 7) / 2) < .8, 3, 1))
+            n.glow = np.where(hot, C('flame', 2) + (np.hypot((xx - 11) / 6, (yy - 7) / 2) < .9) * 1, n.glow)
+            for x, y, t in ((9, 6, 0), (16, 8, 0), (17, 7, 0)):                                                 # a crust on it
+                n.dot(x, y, C('ember', 2)); n.glow[y, x] = C('flame', 1)
+            drip = (np.abs(xx - 19) < 1) & (yy >= 9) & (yy < 15)
+            n.fill(drip, 'flame', 1); n.glow = np.where(drip, C('flame', 2), n.glow)
+    lay(c, body)
+    if full:
+        rim = (c.glow < 0) & c.a & (c.c != INK) & (yy < 16) & (np.abs(xx - 13) > 5)
+        c.glow = np.where(rim, C('rust', 2) + (yy < 12), c.glow)
+    ink(c)
+    return done(c, 13, flame=[13, 7])
+
+
+def bar():
+    """What he stirs it with: nine feet of iron, and the last one always red."""
+    c, yy, xx = canvas(34, 12)
+    for i in range(28):
+        x, y = 3 + i, 9 - round(i * .2)
+        hot = i < 6
+        c.dot(x, y, C('flame', 2 - i // 3) if hot else C('blackiron', 4)); c.dot(x, y + 1, C('ember', 3) if hot else C('blackiron', 1))
+        if hot:
+            c.glow[y, x] = C('flame', 3 - i // 3); c.glow[y + 1, x] = C('flame', 1)
+    ink(c)
+    return done(c, 30, hand=[27, 4])
+
+
 def pieces():
-    out = {'furnace': furnace(), 'casting': casting(), 'slag_heap': slag_heap(), 'pigs': pigs()}
+    out = {'furnace': furnace(), 'casting': casting(), 'slag_heap': slag_heap(), 'pigs': pigs(), 'ladle_full': ladle(True), 'ladle_empty': ladle(False), 'bar': bar()}
+    out['slag_poured'] = done(slag_poured(), 45)
     flames = [blaze(f) for f in range(6)]
     out['blaze'] = done(flames, 21)
     return out
