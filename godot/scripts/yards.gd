@@ -148,7 +148,6 @@ const PIECES := [
 	{"art": "kitchen_garden_4", "cell": Vector2i(17, 28), "flat": true, "by": MOSS, "age": 4},
 	{"art": "flowerbed_blue", "cell": Vector2i(18, 6), "shift": Vector2i(-4, 0), "by": MAREN, "age": 4},
 	{"art": "flowerbed_yellow", "cell": Vector2i(2, 21), "by": LANE_WEST, "age": 4, "clearing": true},
-	{"art": "barrel", "cell": Vector2i(62, 25), "by": LAWN, "age": 4},
 	{"art": "chopping_block", "cell": Vector2i(10, 15), "shift": Vector2i(4, 0), "by": WEST, "age": 4},
 	{"art": "crate", "cell": Vector2i(10, 17), "shift": Vector2i(3, 0), "by": WEST, "age": 4},
 	{"grows": "hay_rick", "cell": Vector2i(73, 37), "by": STEAD, "age": 4},
