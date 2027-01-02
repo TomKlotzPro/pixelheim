@@ -248,7 +248,7 @@ def arrow_stuck():
                 u = i / 5
                 bands(cel, ball(cel, 13.5 + s * (2 + far * ease(u)), ground - 1 - 3 * u, 2.9 * (1 - .75 * u)), [('soil', 3), ('soil', 4), ('soil', 5)], (0, .9, 1.9))
         frames.append(cel)
-    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [14, 24], 'ground': 3}
+    return {'frames': frames, 'fps': 16, 'glow': False, 'at': [14, 24], 'ground': 3, 'way': 'side'}
 
 
 SPELLS = {f.__name__: f() for f in (meteor, fire_rock, meteor_burst, fire_land, fire_crest, fire_crest_out, falling_shade, falling_arrow, falling_fire_arrow, arrow_stuck)}

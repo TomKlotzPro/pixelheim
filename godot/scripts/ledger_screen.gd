@@ -21,6 +21,7 @@ var resting := true
 ## What the ledger tells, in a window that pages when it runs long (PIX-477).
 var info: Label
 var info_scroll: ScrollContainer
+var _refused := false
 
 
 func _open() -> void:
@@ -187,6 +188,7 @@ func _select(index: int) -> void:
 	resting = false
 	# The last row's answer goes with it (PIX-631, as the counter's, PIX-571).
 	status.text = _word_on_choice()
+	_refused = false
 	Sound.play("ui_tick")
 	_refresh()
 	draw_choice()
@@ -214,8 +216,9 @@ func _do(what: String) -> void:
 		return
 	var row := rows[selected]
 	var asked := Sound.asked
+	_refused = not row["enabled"]
 	status.text = row[what].call() if row["enabled"] else String(row.get("why", "Not possible right now."))
-	if not row["enabled"]:
+	if _refused:
 		Sound.play("ui_deny")
 	elif Sound.asked == asked and status.text != "":
 		# Done, and it made no sound of its own (the bank, the home's shelves).
@@ -266,13 +269,14 @@ func _show_choice() -> void:
 	pull()
 
 
-## What just happened, on a slip pinned over the view's foot.
+## What just happened, on a slip pinned over the view's foot: in ink, the red
+## is a refusal's.
 func _tell() -> void:
 	var on := sheet("news")
 	Layout.clear(on)
 	if status.text != "":
 		var mark: Dictionary = marks["news"]
-		slip(on, "shared/label_on", mark["words"], mark["strip"], Text.t(status.text), float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
+		slip(on, "shared/label_on", mark["words"], mark["strip"], Text.t(status.text), float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP if _refused else UiStyle.INK)
 
 
 func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:

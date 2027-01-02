@@ -20,7 +20,7 @@
         },
         {
           "id": "story_waits",
-          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "townTier", "tier": 1}],
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "project", "projectId": "the_inn"}],
           "until": {"kind": "delivered", "questId": "letter_aske"},
           "alone": true,
           "line": "(She taps your satchel.) Something of mine in there, still. It's waited fifty years, courier. It can wait for your supper. I only like to know it's dry."

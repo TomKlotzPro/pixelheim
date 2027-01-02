@@ -141,6 +141,12 @@ static func lands(weapon: String) -> String:
 	return _look()["lands"].get(weapon, "")
 
 
+## The strip a weapon's plain shot leaves where it falls when it meets nobody
+## ("" for one that only goes out).
+static func missed(weapon: String) -> String:
+	return _look()["missed"].get(weapon, "")
+
+
 ## The strip a landed blow plays, and a `great` one (a crit, a finisher, one
 ## that fells).
 static func impact(great := false) -> String:

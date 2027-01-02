@@ -6,7 +6,7 @@
   "arms_burn": {"on": "stars", "cell": [0, 1520, 56, 44], "frames": 10, "fps": 12, "loop": true, "glow": false, "at": [28, 22], "ground": 14},
   "arms_lit": {"on": "stars", "cell": [1176, 1272, 56, 60], "frames": 11, "fps": 16, "loop": false, "glow": false, "at": [28, 34]},
   "arrow": {"on": "earth", "cell": [1696, 48, 16, 24], "frames": 4, "fps": 14, "loop": true, "glow": false, "at": [8, 10]},
-  "arrow_stuck": {"on": "great", "cell": [608, 116, 24, 32], "frames": 13, "fps": 16, "loop": false, "glow": false, "at": [14, 24], "ground": 3},
+  "arrow_stuck": {"on": "great", "cell": [608, 116, 24, 32], "frames": 13, "fps": 16, "loop": false, "glow": false, "at": [14, 24], "ground": 3, "way": "side"},
   "artery": {"on": "knives", "cell": [0, 456, 40, 44], "frames": 9, "fps": 18, "loop": false, "glow": false, "at": [20, 22], "way": "side", "strikes": 2},
   "aurochs": {"on": "wilds", "cell": [1392, 540, 60, 52], "frames": 6, "fps": 15, "loop": true, "glow": false, "at": [30, 32], "ground": 13, "way": "side"},
   "avalanche": {"on": "frost", "cell": [960, 100, 56, 68], "frames": 8, "fps": 14, "loop": true, "glow": false, "at": [28, 44], "ground": 14, "shaded": 0.5},
