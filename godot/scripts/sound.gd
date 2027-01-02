@@ -634,8 +634,8 @@ func play_off(event: String, away: float) -> void:
 ## last, at its family's level on its family's voices; a rendered stinger a
 ## little different each time unless `vary` is false, a family with "feet"
 ## left foot then right; one played at its own pitch instead is `tuned`
-## (PIX-492: a run of coins, each tick a little higher), off the game's dice
-## with `vary` false; one heard from further off is `db` softer. An event
+## (PIX-492: a run of coins, each tick a little higher; a step let down to a
+## hoof), off the game's dice and no left nor right with `vary` false; one heard from further off is `db` softer. An event
 ## with no take here is silent.
 func play(event: String, vary := true, tuned := 1.0, db := 0.0) -> void:
 	var entry: Dictionary = _doc["events"].get(event, {})
@@ -655,7 +655,7 @@ func play(event: String, vary := true, tuned := 1.0, db := 0.0) -> void:
 	var family: Dictionary = _doc["families"][entry["family"]]
 	var pitch := tuned
 	var level := float(family.get("db", 0.0))
-	if family.has("feet"):
+	if family.has("feet") and vary:
 		_foot = 1 - _foot
 		pitch = float(family["feet"][_foot])
 	elif vary and heard.begins_with("sfx/"):

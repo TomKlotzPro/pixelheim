@@ -17,6 +17,7 @@ const BINDABLE := {
 	"quick_2": ["Potion 2", KEY_G],
 	"quick_3": ["Potion 3", KEY_N],
 	"interact": ["Talk / interact", KEY_E],
+	"whistle": ["Your horse", KEY_F],
 	"inventory": ["Pack", KEY_I],
 	"map": ["World map", KEY_M],
 	"journal": ["Journal", KEY_Q],
@@ -50,7 +51,7 @@ const ALL_DEVICES := -1
 const PAD_BUTTONS := {
 	"interact": JOY_BUTTON_A, "attack": JOY_BUTTON_X, "inventory": JOY_BUTTON_Y, "menu": JOY_BUTTON_START,
 	"dodge": JOY_BUTTON_RIGHT_SHOULDER, "skill_1": JOY_BUTTON_LEFT_SHOULDER, "dock_menu": JOY_BUTTON_BACK,
-	"heal": JOY_BUTTON_RIGHT_STICK, "quick_2": JOY_BUTTON_LEFT_STICK,
+	"heal": JOY_BUTTON_RIGHT_STICK, "quick_2": JOY_BUTTON_LEFT_STICK, "whistle": JOY_BUTTON_B,
 	"move_up": JOY_BUTTON_DPAD_UP, "move_down": JOY_BUTTON_DPAD_DOWN,
 	"move_left": JOY_BUTTON_DPAD_LEFT, "move_right": JOY_BUTTON_DPAD_RIGHT,
 }
@@ -59,7 +60,7 @@ const PAD_TRIGGERS := {"skill_2": JOY_AXIS_TRIGGER_LEFT, "skill_3": JOY_AXIS_TRI
 ## What a keycap reads for an action while the player plays by pad.
 const PAD_NAMES := {
 	"interact": "A", "attack": "X", "inventory": "Y", "menu": "Start", "dodge": "RB",
-	"heal": "R3", "quick_2": "L3", "quick_3": "Back", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back",
+	"heal": "R3", "quick_2": "L3", "quick_3": "Back", "skill_1": "LB", "skill_2": "LT", "skill_3": "RT", "dock_menu": "Back", "whistle": "B",
 	"move_up": "↑", "move_down": "↓", "move_left": "←", "move_right": "→",
 	"map": "Back", "journal": "Back", "stats": "Back", "skills": "Back", "animal": "Back", "codex": "Back", "photo": "Back",
 	"skill_4": "Back", "skill_5": "Back", "skill_6": "Back",
@@ -143,7 +144,7 @@ const SAVES_ACTIONS := ["move_up", "move_down", "interact"]
 ## The captain's register opens in the field (GarrisonPosts), where every
 ## bindable key is in use.
 const FIELD_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "attack", "dodge", "heal", "quick_2", "quick_3", "interact", "inventory", "map",
-	"journal", "stats", "skills", "animal", "codex", "photo"]
+	"journal", "stats", "skills", "animal", "codex", "photo", "whistle"]
 const PHOTO_ACTIONS := ["move_up", "move_down", "move_left", "move_right", "interact", "photo"]
 const CARD_ACTIONS := ["move_left", "move_right", "interact"]
 const OWN := {

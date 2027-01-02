@@ -135,6 +135,9 @@ func test_every_sheet_is_as_its_json_says() -> void:
 		for name: String in said:
 			if not ResourceLoader.exists("%s%s/%s.png" % [FigureArt.FOLDER, folder, name]):
 				continue
+			# What of one passes over another (the horse's neck) is no figure.
+			if said[name].has("over"):
+				continue
 			seen += 1
 			var spec := {"sheet": "%s/%s" % [folder, name], "family": FigureArt.FAMILY}
 			var cell := FigureArt.cell(spec)

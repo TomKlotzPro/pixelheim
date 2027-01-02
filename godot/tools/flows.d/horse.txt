@@ -1,0 +1,13 @@
+# Tomorrow, the courier's horse (features/horse): its flows, as in tools/flows.txt.
+# Before the errand he stands by Wren, hers: a hand on him is a heart and a look.
+horse-wrens | --map overworld --at 52,39 --day 3 --hour 11:00 --keys w,e,wait --wait 0.3 | map=overworld open=none horse=wrens:stands@52,38:still | travel field
+# The pelts handed in, he is lent there and then, in the same breath as the thanks.
+horse-lent | --map overworld --at 53,37 --day 3 --hour 11:00 --ready wren_leather --keys d,e,wait,e,wait,e,wait,e,wait --wait 0.4 | map=overworld open=none horse=lent:stands@52,38:still | travel field town
+# A save from before him, Wren long in the village: her next word is his name, and he waits at the gate.
+horse-owed | --map town --town-tier 2 --settlers wren --at 42,7 --day 3 --hour 11:00 --horse owed --keys w,e,wait,e,wait,e,wait --wait 0.3 | map=town open=none horse=lent:left@overworld:52,38 | town story
+# Whistled for from further than one sees, he comes up and stands by them.
+horse-whistled | --map overworld --at 44,38 --day 3 --hour 11:00 --horse 90,90 --keys f --wait 4 alone | map=overworld horse=lent:stands@4[345],3[789]:still | travel field
+# Twice, and they are up as he comes; the key again, and they are down.
+horse-up-and-down | --map overworld --at 44,38 --day 3 --hour 11:00 --horse lent --keys f,f,wait,wait,wait,wait,f,wait --wait 1 alone | map=overworld horse=lent:stands@.* | travel field
+# He answers from the gate to who whistles in the streets.
+horse-in-town | --map town --town-tier 2 --at 42,10 --day 3 --hour 11:00 --horse lent --keys f,wait | map=town horse=lent:left@overworld:52,38 | town

@@ -68,9 +68,10 @@ func second(world: World) -> void:
 	_seconds += 1
 	waited += 1
 	var near := Rect2(world.player.position - Vector2(230, 140), Vector2(460, 280))
-	for who: Node2D in get_tree().get_nodes_in_group("npcs") + [world.player]:
+	var horse := Tomorrow.of(world)
+	for who: Node2D in get_tree().get_nodes_in_group("npcs") + [world.player] + ([horse] if horse != null else []):
 		var one := absi(hash(who.name))
-		if who.visible and one / 7 % 3 < SHOW and (_seconds + one) % EVERY == 0 and near.has_point(who.position):
+		if who.visible and (one / 7 % 3 < SHOW or who == horse) and (_seconds + one) % EVERY == 0 and near.has_point(who.global_position):
 			_breathe(who)
 	if waited < BETWEEN.x:
 		return
@@ -98,7 +99,7 @@ func _breathe(who: Node2D) -> void:
 	if side.y < 0.0:  # seen from the back
 		return
 	var crown: Variant = who.get("_crown")
-	_wisps.append({"at": who.position + Vector2(side.x * 5.0, float(crown if crown != null else -22.0) + MOUTH), "side": side.x if side.x != 0.0 else 0.8, "age": 0.0})
+	_wisps.append({"at": who.global_position + Vector2(side.x * (Tomorrow.MUZZLE if who is Tomorrow else 5.0), float(crown if crown != null else -22.0) + MOUTH), "side": side.x if side.x != 0.0 else 0.8, "age": 0.0})
 	set_process(true)
 
 

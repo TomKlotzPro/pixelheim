@@ -70,6 +70,7 @@ func can_attack() -> bool:
 func attack() -> void:
 	if not can_attack():
 		return
+	hero.get_down()
 	attack_ready = false
 	hero.attacking = true
 	hit_this_swing = []

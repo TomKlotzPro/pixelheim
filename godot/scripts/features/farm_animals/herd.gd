@@ -85,27 +85,6 @@ func sleep(night: bool) -> void:
 			sprite.pause()
 
 
-## Wren's horse leaves the Reach with Wren, the day they move in: on its own four
-## feet along `way`, for as long as anybody sees it.
-func see_off_horse(map: MapData) -> void:
-	if FarmAnimals.WREN not in GameState.settlement.settlers:
-		return
-	var gate := Bearing.before_way_out(map, "town")
-	for animal in animals:
-		if animal["kind"] == "horse" and not animal.has("way"):
-			var from: Vector2i = animal.get("goal", animal["cell"])
-			animal["way"] = Packs.route(Packs.route_grid(map, Packs.route_area(from, gate, 4)), from, gate).slice(1)
-			animal["wait"] = 0.0
-
-
-func _gone(animal: Dictionary) -> void:
-	animal["sprite"].queue_free()
-	animal["body"].queue_free()
-	_taken.erase(animal["cell"])
-	_taken.erase(animal.get("goal"))
-	animals.erase(animal)
-
-
 ## The report's animals=: the town's age, how many of each kind, and
 ## `asleep` while they sleep (4:bull1,chick6,cow2,hen7,pig3,sheep5:asleep).
 func describe() -> String:
@@ -125,15 +104,13 @@ func _process(delta: float) -> void:
 	for animal in animals:
 		var sprite: AnimatedSprite2D = animal["sprite"]
 		var resting := not view.has_point(sprite.global_position)
-		if resting and animal.has("way"):
-			_gone.call_deferred(animal)
 		if resting != animal["resting"]:
 			animal["resting"] = resting
 			if resting:
 				sprite.pause()
 			else:
 				sprite.play()
-		if not resting and (not asleep or animal.has("shooed") or animal.has("way")):
+		if not resting and (not asleep or animal.has("shooed")):
 			_live(animal, delta)
 
 
@@ -166,7 +143,7 @@ func stroke(cell: Vector2i) -> bool:
 	var under := {}
 	for animal in animals:
 		var off: float = (animal["sprite"] as Node2D).position.distance_to(foot(cell))
-		if off <= reach and not animal.has("way"):
+		if off <= reach:
 			reach = off
 			under = animal
 	if under.is_empty():
@@ -228,12 +205,6 @@ func _live(animal: Dictionary, delta: float) -> void:
 			sprite.speed_scale = animal["calm"]
 			_pose(sprite, "sleep" if asleep else "idle")
 		return
-	if animal.has("way"):
-		if animal["way"].is_empty():
-			_gone.call_deferred(animal)
-		else:
-			_set_off(animal, animal["way"].pop_front())
-		return
 	animal["wait"] -= delta
 	if animal["wait"] > 0.0:
 		return
@@ -251,7 +222,7 @@ func _set_off(animal: Dictionary, next: Vector2i) -> void:
 	var cell: Vector2i = animal["cell"]
 	_taken[next] = true
 	animal["goal"] = next
-	sprite.speed_scale = animal.get_or_add("calm", sprite.speed_scale) * (HURRIES if animal.has("sees") or animal.has("way") else 1.0)
+	sprite.speed_scale = animal.get_or_add("calm", sprite.speed_scale) * (HURRIES if animal.has("sees") else 1.0)
 	_pose(sprite, "walk", Gait.dir_of(next - cell))
 
 

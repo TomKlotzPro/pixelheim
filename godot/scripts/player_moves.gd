@@ -27,6 +27,13 @@ const BRUSH_SECONDS := 0.35
 ## still on the cell under theirs; and how long the half step back takes.
 const AIR := 23.0
 const AIR_S := 0.16
+## On Tomorrow's back: what he is off at from a stand, and how he gathers speed, comes
+## round a turn and lets it go, in pixels a second a second. A turn is quick, a stop takes
+## him a cell from a trot and two from a canter.
+const OFF := 60.0
+const GAINS := 460.0
+const TURNS := 950.0
+const COASTS := 600.0
 
 var hero: Player
 ## Walking slower under a pack past what they can carry, as the walk last
@@ -63,20 +70,58 @@ func walk(delta: float) -> void:
 	var pace := pace_now()
 	hero.velocity = input * pace
 	var from := hero.global_position
-	# Let go of, no way is held: ZERO's angle is RIGHT's.
-	var way := Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round() if input != Vector2.ZERO else Vector2.ZERO
-	if not _legs.is_empty() and way == _held:
-		_passing(_brushing(), _step_aside.bind(pace * delta))
-	else:
-		_legs = []
-		_slide(_inside(input.normalized()) + _brushing())
-		# In a corner the physics nudges them a hair to and fro, no step at all.
-		if input == Vector2.ZERO or hero.global_position.distance_to(from) > pace * delta * 0.2:
-			_pressed = 0.0
-		else:
-			_pressed += delta
-			_round(way, pace * delta)
+	_go(input, _inside(input.normalized()), pace * delta)
 	_stride(input, from, delta)
+
+
+## The step itself, past `foes`, `far` pixels at most round what stops it.
+func _go(input: Vector2, foes: Array, far: float) -> void:
+	var from := hero.global_position
+	var way := _way(input)
+	if not _legs.is_empty() and way == _held:
+		_passing(_brushing(), _step_aside.bind(far))
+		return
+	_legs = []
+	_slide(foes + _brushing())
+	# In a corner the physics nudges them a hair to and fro, no step at all.
+	if input == Vector2.ZERO or hero.global_position.distance_to(from) > far * 0.2:
+		_pressed = 0.0
+	else:
+		_pressed += hero.get_physics_process_delta_time()
+		_round(way, far)
+
+
+## `input` as one of the eight. Let go of, no way is held: ZERO's angle is RIGHT's.
+static func _way(input: Vector2) -> Vector2:
+	return Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round() if input != Vector2.ZERO else Vector2.ZERO
+
+
+## A tick on Tomorrow's back: the same body over the same ground, round the same corners,
+## but he gathers speed, comes round a turn and takes a little ground to stop. At a door
+## he has them down, and the key still held walks them in.
+func ride(delta: float) -> void:
+	var mount := hero.mount
+	var input := hero.heading()
+	var way := Vector2i(_way(input))
+	var cell := Packs.cell_of(hero.global_position)
+	for ahead in [1, 2]:
+		if input != Vector2.ZERO and Horseback.shut(hero.world.map, cell + way * ahead):
+			mount.get_down(cell + way * ahead)
+			return
+	var from := hero.global_position
+	var was := hero.velocity
+	var wanted := input * mount.pace(input, way, pace_now(), delta)
+	if input == Vector2.ZERO:
+		hero.velocity = was.move_toward(Vector2.ZERO, COASTS * delta)
+	else:
+		if was.length() < OFF:
+			was = input.normalized() * minf(OFF, wanted.length())
+		hero.velocity = was.move_toward(wanted, lerpf(TURNS, GAINS, maxf(0.0, was.normalized().dot(input.normalized()))) * delta)
+		hero.turn(Gait.VECTORS[Gait.steer(hero.dir_name(), input)])
+	var aims := hero.velocity
+	# At a canter he goes by whatever stands in the way; nothing holds a horse.
+	_go(input, hero.get_tree().get_nodes_in_group("mobs") if was.length() > SPEED else _inside(input.normalized()), maxf(was.length(), SPEED) * delta)
+	mount.carried(from, aims, aims - was, delta)
 
 
 ## How fast they walk now, in pixels a second: what they know, wear and
@@ -93,6 +138,9 @@ func pace_now() -> float:
 		_pace = SPEED * (1.0 + GameState.holdings.walk_bonus()) * (1.0 + float(worn["moveSpeed"]) + road)
 		_burden = Skills.load_pace(GameState.hero, GameState.pack)
 	var pace := _pace * _burden
+	# He carries the pack as well; a quick walker rides a little quicker.
+	if hero.mount != null:
+		pace = clampf(_pace, SPEED, SPEED * Horseback.WALKS_MOST)
 	if hero.drinking != "":
 		pace *= float(Bestiary.drink_rules()["pace"])
 	if hero.carrying != null:
@@ -344,6 +392,7 @@ func can_dodge() -> bool:
 func dodge(pressed_heading := Vector2.ZERO) -> void:
 	if not can_dodge():
 		return
+	hero.get_down()
 	var swing := hero.swing
 	if hero.attacking:
 		swing.cut_swing()

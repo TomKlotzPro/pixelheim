@@ -54,5 +54,9 @@
   "thanks": {
     "text": "Thanks make your name, and the journal ({key:journal}) keeps count.",
     "touch": "Thanks make your name, and the journal, in the Menu, keeps count."
+  },
+  "horse": {
+    "text": "Out of doors, {key:whistle} whistles for Tomorrow. He comes.",
+    "touch": "Out of doors, tap the horseshoe to whistle for Tomorrow. He comes."
   }
 }

@@ -314,12 +314,21 @@ func _follow(delta: float) -> void:
 	var hero := world.player.global_position
 	var apart := global_position.distance_to(hero)
 	if apart > NEAR:
-		walk_to(hero, HURRY if apart > 4.0 * MapView.TILE else PACE, delta)
+		walk_to(hero, keeping_up(HURRY if apart > 4.0 * MapView.TILE else PACE), delta)
 		return
 	if apart < TOES and _still_for > 0.3:
 		walk_to(_beside(hero), PACE, delta)
 		return
 	_stand(delta)
+
+
+## `pace`, or a little over the hero's own in the saddle, their feet as quick.
+func keeping_up(pace: float) -> float:
+	var horse := world.player.mount
+	if horse == null or horse.speed < pace:
+		return pace
+	gait.quickest = maxf(gait.quickest, horse.speed * 1.1 / gait.stride)
+	return horse.speed * 1.1
 
 
 func _stand(delta: float) -> void:

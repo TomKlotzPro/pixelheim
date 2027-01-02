@@ -128,7 +128,7 @@ func talk(npc: Dictionary) -> void:
 	if _night_talk(npc, box) or _story_talk(npc, box):
 		return
 	npc = _since_the_letters(npc)
-	if _relic_talk(npc, box):
+	if _relic_talk(npc, box) or HorseFeature.lends(world, npc, box):
 		return
 	# Bram's goodbye, when the hero came home before he could say it on the
 	# road, and his first word on coming along; asked again, it waits behind

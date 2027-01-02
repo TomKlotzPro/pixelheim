@@ -384,7 +384,7 @@ func _follow(delta: float) -> void:
 			_getting_up -= delta
 			play("idle")
 			return
-		walk_to(to, clampf(apart * EAGER, AMBLE, HURRY), delta)
+		walk_to(to, clampf(apart * EAGER, AMBLE, keeping_up(HURRY)), delta)
 		_give_way(to, delta)
 		return
 	_going = false

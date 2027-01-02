@@ -90,7 +90,12 @@ func figures() -> Array[Array]:
 	for friend in world.friends():
 		if is_instance_valid(friend) and friend.is_visible_in_tree() and friend.sprite != null:
 			(great if friend.number > 0 else out).append([friend, friend.sprite, FRIEND, friend.number])
+	# His horse with them, one figure: under them, and his neck over.
+	if hero.mount != null:
+		out.append([hero, hero.mount.body, HERO, 0])
 	out.append([hero, hero.sprite, HERO, 0])
+	if hero.mount != null and hero.mount.neck.visible:
+		out.append([hero, hero.mount.neck, HERO, 0])
 	for some: Array[Array] in [great, out]:
 		some.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)
 	great.append_array(out)

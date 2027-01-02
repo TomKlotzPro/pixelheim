@@ -44,7 +44,7 @@ const DOCK_ROOM := 130.0
 ## Where the pad's controls go on a canvas of `size`, `unit` canvas units to
 ## a CSS pixel: the stick bottom-left; attack in the bottom-right corner, then
 ## around it a ring with the roll, the first skill and use, and a wider ring
-## with skills two to six - all above the dock.
+## with skills two to six - all above the dock; the whistle over the stick.
 ## {stick_center, stick_radius, buttons: [{action, glyph, center, radius}]}.
 static func pad_plan(size: Vector2, unit: float) -> Dictionary:
 	var stick_radius := STICK_CSS / 2.0 * unit
@@ -65,8 +65,11 @@ static func pad_plan(size: Vector2, unit: float) -> Dictionary:
 	]
 	for index in 5:
 		buttons.append({"action": "skill_%d" % (index + 2), "glyph": str(index + 2), "center": at.call(180.0 + 22.5 * index, far), "radius": small})
+	# Over the stick, under the thumb that rides.
+	var stick := Vector2(margin + stick_radius, size.y - DOCK_ROOM - margin - stick_radius)
+	buttons.append({"action": "whistle", "glyph": "horseshoe", "center": stick + Vector2.UP.rotated(deg_to_rad(25.0)) * (stick_radius * 1.5 + small * 1.2 + gap), "radius": small})
 	return {
-		"stick_center": Vector2(margin + stick_radius, size.y - DOCK_ROOM - margin - stick_radius),
+		"stick_center": stick,
 		"stick_radius": stick_radius,
 		"buttons": buttons,
 	}

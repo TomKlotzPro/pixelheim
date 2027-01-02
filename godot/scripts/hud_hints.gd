@@ -195,6 +195,8 @@ func hint_there(seen_id: String) -> bool:
 			return GameState.progression.prologue == Prologue.DONE and not GameState.trade.better_waiting().is_empty()
 		"ride":
 			return hud.world.player.aloft
+		"horse":
+			return Horseback.lent(GameState) and Horseback.goes(hud.world.map.id) and hud.world.player.mount == null
 		"way_back":
 			return hud.world.map.id in ["town", "town_inn"]
 		"tide":

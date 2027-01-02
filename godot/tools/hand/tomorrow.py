@@ -1,7 +1,7 @@
 """Tomorrow, Wren's old post horse, whom the hero rides (features/horse): grey going white, a dark mane, one ear that never agrees with the other, a
 post rider's saddle on a red cloth. One horse in clay, turned in the five ways the hero goes (the others are mirrored), his gaits in numbers, his head
-by hand. He stands 22 px at the withers beside a hero of 26. `python tomorrow.py` writes assets/world/mount/tomorrow.png, what passes before the rider
-in the rows under the first, and its json; `python tomorrow.py OUT.png`: every frame on grass, three times as large."""
+by hand. He stands 22 px at the withers beside a hero of 26. `python tomorrow.py` writes assets/world/mount/: tomorrow.png, tomorrow_before.png (what
+passes before the rider) and mount.json; `python tomorrow.py OUT.png`: every frame on grass, three times as large."""
 import json
 import sys
 
@@ -296,31 +296,36 @@ def drawn(way, act, i):
 
 # which of the rig's riding columns the hero is in, frame by frame: sat through one of a trot's two beats and up for the other
 RIDER = {'idle': (0, 0, 1, 1, 1, 0), 'graze': (0, 0, 1, 1, 1, 0), 'walk': (0, 0, 1, 1, 0, 0, 1, 1), 'trot': (0, 0, 2, 3, 3, 2, 0, 0), 'canter': (4, 4, 5, 5, 5, 6, 6, 4)}
-BEFORE = ('quarter', 'front')  # the ways something of him passes before the rider: the rows under the others
+
+# a hero's ways (FigureArt.HERO), a row each; his body's width on the ground, for his shadow
+ROWS = ('front', 'side', 'back', 'quarter', 'away')
+BODY = (28, 38, 24, 24)
 
 if __name__ == '__main__':
     frames = [(act, i) for act, (n, _) in ACTS.items() for i in range(n)]
-    sheet = Image.new('RGBA', (len(frames) * N, (len(WAYS) + len(BEFORE)) * N))
-    seats = {way: [] for way in WAYS}
-    for y, way in enumerate(WAYS):
+    whole_, before_ = (Image.new('RGBA', (len(frames) * N, len(ROWS) * N)) for _ in range(2))
+    seats = {way: [] for way in ROWS}
+    for y, way in enumerate(ROWS):
         for x, (act, i) in enumerate(frames):
             whole, before, seat = drawn(way, act, i)
-            seats[way].append(seat)
-            sheet.paste(whole.image(), (x * N, y * N))
-            if way in BEFORE:
-                sheet.paste(before.image(), (x * N, (len(WAYS) + BEFORE.index(way)) * N))
+            seats[way].append([seat[0] - FOOT[0], seat[1] - FOOT[1]])
+            whole_.paste(whole.image(), (x * N, y * N))
+            before_.paste(before.image(), (x * N, y * N))
     if len(sys.argv) > 1:
-        out = Image.new('RGBA', sheet.size, (98, 163, 74, 255))
-        out.alpha_composite(sheet)
-        out.convert('RGB').resize((sheet.width * 3, sheet.height * 3), 0).save(sys.argv[1])
+        out = Image.new('RGBA', whole_.size, (98, 163, 74, 255))
+        out.alpha_composite(whole_)
+        out.convert('RGB').resize((out.width * 3, out.height * 3), 0).save(sys.argv[1])
     else:
-        sheet.save('../../assets/world/mount/tomorrow.png')
+        folder = '../../assets/world/mount/'
+        whole_.save(folder + 'tomorrow.png')
+        before_.save(folder + 'tomorrow_before.png')
         columns, at = {}, 0
         for act, (n, ground) in ACTS.items():
-            columns[act] = {'at': at, 'frames': n, **({'stride': ground} if ground else {'fps': 3})}
+            columns[act] = {'at': at, 'frames': n, 'fps': 10 if ground else 3, 'loop': True, **({'stride': ground} if ground else {})}
             at += n
-        said = (('cell', N), ('foot', FOOT), ('ways', list(WAYS)), ('before', BEFORE), ('columns', columns), ('rider', [c for act in ACTS for c in RIDER[act]]))
-        with open('../../assets/world/mount/tomorrow.json', 'w') as f:
-            f.write('{\n\t"about": "Tomorrow, the courier\'s horse (tools/hand/tomorrow.py): the cell\'s side, the ground under his middle; a way a row, then, for those in `before`, what of him passes before the rider; which columns are what, and how far the ground goes by in a frame; which of the rig\'s riding columns the rider is in, and where their hips go.",\n'
-                    + ''.join(f'\t{json.dumps(k)}: {json.dumps(v)},\n' for k, v in said)
+        said = {'cell': [N, N], 'foot': FOOT, 'body': BODY, 'rows': ROWS, 'columns': columns}
+        with open(folder + 'mount.json', 'w') as f:
+            f.write('{\n\t"about": "Tomorrow, the courier\'s horse (tools/hand/tomorrow.py), as FigureArt cuts a hero: a row for each way, which columns are what, and how far the ground goes by in a frame (`stride`). `tomorrow_before` is what of him passes before his rider as he comes towards us. `rider`: which of the rig\'s riding columns the hero is in, column by column; `seats`: where their hips go, from the ground under his middle.",\n'
+                    + f'\t"tomorrow": {json.dumps({**said, "rider": [c for act in ACTS for c in RIDER[act]]})},\n'
+                    + f'\t"tomorrow_before": {json.dumps({"over": "tomorrow", **said})},\n'
                     + '\t"seats": {\n' + ',\n'.join(f'\t\t{json.dumps(k)}: {json.dumps(v)}' for k, v in seats.items()) + '\n\t}\n}\n')

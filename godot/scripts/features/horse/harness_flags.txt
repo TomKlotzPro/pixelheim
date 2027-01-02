@@ -1,0 +1,2 @@
+# Tomorrow, the courier's horse (HorseFeature): who has him and where he is as the run begins.
+--horse | <how> | lent, and waiting by the gate (`lent`), beside the hero (`by`), under them (`ridden`) or left on a cell of the map (`31,12`); `owed`: Wren has her leather and hasn't handed him over; the report adds horse= | horse | 152

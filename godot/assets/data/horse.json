@@ -1,0 +1,11 @@
+{
+  "wrens": "He's Wren's. He looks you over like a letter with no stamp.",
+  "owed": "He's Wren's until she says so. She's in the village now.",
+  "waits": "He answers, from outside. He'll be there when you come out.",
+  "waits_town": "He answers, from the gate. He doesn't do streets.",
+  "lends": ["And this is yours to ride. Well. Mine. Yours to ride.", "He's called Tomorrow. Ask him for anything and you'll see why."],
+  "lends_town": [
+    "There's a horse at the gate who has done nothing all day. He's yours to ride. Well. Mine. Yours to ride.",
+    "He's called Tomorrow. Ask him for anything and you'll see why."
+  ]
+}

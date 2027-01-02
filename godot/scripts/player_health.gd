@@ -104,6 +104,9 @@ func take_hit(damage: int, from: Vector2, infliction: Variant, grace: bool, shot
 	# Near the end, their dog takes it for them.
 	if world.pet != null and world.pet.steps_in(damage):
 		return
+	# A blow that lands has them out of the saddle.
+	if hero.mount != null:
+		hero.mount.frightened(from)
 	var was := GameState.hero.hp
 	GameState.upkeep.hurt(damage)
 	if GameState.upkeep.spared:
@@ -290,6 +293,7 @@ func _drink(item_id := "", slot := 0) -> void:
 	hero.drinking = item_id if item_id != "" else String(GameState.upkeep.quick(slot)["id"])
 	if hero.drinking == "":
 		return
+	hero.get_down()
 	var rules := Bestiary.drink_rules()
 	_drink_left = float(rules["seconds"])
 	if Upkeep.is_mending(Catalog.item(hero.drinking)):
