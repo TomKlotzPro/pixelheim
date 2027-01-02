@@ -99,8 +99,7 @@ void fragment() {
 			vec2 at = floor(px + sky_pos);
 			float star = hash(at);
 			vec3 c = star > 0.9965 ? STAR * (0.55 + 0.45 * step(0.35, fract(world_time * 0.13 + star * 977.0))) : SKY;
-			float through = dot(ice.rgb, vec3(0.299, 0.587, 0.114));
-			float much = (through > 0.87 || through < 0.5 ? 0.3 : 0.84) * strength;
+			float much = (ice_marked(ice.rgb, px, reach) ? 0.3 : 0.84) * strength;
 			COLOR = vec4(to_canvas(c) * much, much);
 		} else {
 			// In whole tones, fewer the higher, each ray as tall as it is bright.
@@ -116,8 +115,7 @@ void fragment() {
 				shown *= min(1.0, SNOW_MOST / max(shown.g, shown.b));
 			} else {
 				vec4 ice = ice_over(vec3(0.3), px, reach, vec3(1.0));
-				float through = dot(ice.rgb, vec3(0.299, 0.587, 0.114));
-				tone *= through > 0.87 || through < 0.5 ? 0.4 : 0.95;
+				tone *= ice_marked(ice.rgb, px, reach) ? 0.4 : 0.95;
 				shown = ITSELF[height];
 			}
 			// Mixed in, not added: where a fold lies over itself it is no whiter.
