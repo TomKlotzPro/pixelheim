@@ -1,12 +1,14 @@
 {
   "beam_fallen": {"at": [0, 0, 26, 44], "frames": 1, "foot": [6, 43]},
   "collar_open": {"at": [58, 0, 45, 22], "frames": 1, "foot": [17, 21]},
+  "hearth_hole": {"at": [103, 0, 34, 20], "frames": 1, "foot": [17, 19]},
+  "hearthstone": {"at": [137, 0, 38, 18], "frames": 1, "foot": [19, 17]},
   "lamp_crooked": {"at": [26, 0, 32, 43], "frames": 1, "foot": [9, 42], "flame": [26, 16]},
-  "last_ingot": {"at": [437, 0, 18, 9], "frames": 1, "foot": [9, 8]},
-  "lianes_lantern": {"at": [131, 0, 10, 15], "frames": 1, "foot": [5, 14]},
-  "marens_promise": {"at": [155, 0, 18, 12], "frames": 1, "foot": [9, 11]},
-  "oskars_shield": {"at": [141, 0, 14, 14], "frames": 1, "foot": [7, 13]},
-  "scale_sunk": {"at": [173, 0, 11, 10], "frames": 24, "foot": [17, 9], "under": [17, 39], "over": true},
-  "scale_warm": {"at": [117, 0, 14, 17], "frames": 1, "foot": [7, 16]},
-  "tams_ladle": {"at": [103, 0, 14, 18], "frames": 1, "foot": [5, 17]}
+  "last_ingot": {"at": [509, 0, 18, 9], "frames": 1, "foot": [9, 8]},
+  "lianes_lantern": {"at": [203, 0, 10, 15], "frames": 1, "foot": [5, 14]},
+  "marens_promise": {"at": [227, 0, 18, 12], "frames": 1, "foot": [9, 11]},
+  "oskars_shield": {"at": [213, 0, 14, 14], "frames": 1, "foot": [7, 13]},
+  "scale_sunk": {"at": [245, 0, 11, 10], "frames": 24, "foot": [17, 9], "under": [17, 39], "over": true},
+  "scale_warm": {"at": [189, 0, 14, 17], "frames": 1, "foot": [7, 16]},
+  "tams_ladle": {"at": [175, 0, 14, 18], "frames": 1, "foot": [5, 17]}
 }

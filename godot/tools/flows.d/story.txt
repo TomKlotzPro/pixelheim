@@ -1,9 +1,12 @@
 # The main story by day: Maren's letters, the journal and the chapters, coming
 # home, Morvax's choice. How a flow is written: tools/flows.txt.
 
-# In the Ashes Maren digs in front of her house: the tin, its five lines and her ask for the relics,
-# and four letters in the pack; one handed to Old Wenna in Saltmere.
-tin | --map town --town-tier 0 talk --keys e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+ \S+\)\. | town story
+# In the Ashes Maren digs in front of her house: the stone lifted with her, seen, then her word on it
+# and her ask for the relics, and four letters in the pack; the scene passed over, she says the same;
+# one handed to Old Wenna in Saltmere.
+tin-stone | --map town --town-tier 0 talk --keys wait,wait,e,e,e,e --wait 1.5 | map=town scene=hearthstone | town story
+tin-passed | --map town --town-tier 0 talk --keys wait,wait,esc,wait,wait,e,e,e,e | open=none letters=4 delivered=0 | town story
+tin | --map town --town-tier 0 talk --keys wait,wait,e,e,e,e,wait,wait,wait,e,e,e,e,e,e,wait,wait,wait,e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+ \S+\)\. | town story
 letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e | open=none letters=0 delivered=1 | story quest
 # The courier's satchel (PIX-253 step 2): the journal's Letters page reads
 # the two delivered and keeps the rest sealed; a chapter's page as the
