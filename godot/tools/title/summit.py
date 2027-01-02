@@ -131,13 +131,25 @@ def wisps():
     for i, (x, y, w, n) in enumerate(((40, 30, 130, 4), (300, 66, 150, 3), (560, 24, 120, 4), (760, 70, 140, 3), (120, 188, 110, 3), (420, 196, 140, 3), (700, 190, 120, 3), (60, 300, 200, 4), (420, 330, 240, 5), (720, 290, 200, 4))): streak(p, x, y, w, n, NEARC[2:5], 30 + i)
     return p
 
+def worn(ramp, over, by):
+    """`ramp`'s colours with those of `over` laid on them, each so much (`by`): hour by hour."""
+    def mix(a, b, k): return ''.join('%02x' % round(p + (q - p) * k) for p, q in zip(rgb(a), rgb(b)))
+    return {name: tuple(mix(a, b, k) for a, b in zip(PAL[name], PAL[on])) for name, on, k in zip(ramp, over, by)}
+
+def year():
+    """The land's colours as they are, turned, and under snow: five rows of hours.png each, as SummitView.YEAR."""
+    turned = {**worn(TREE, (ROOF[0], ROOF[1], ROOF[1], ROOF[2], ROOF[3], ROOF[4], ROOF[4]), (.6, .62, .58, .5, .4, .3, .2)), **worn(FIELD, (EARTH[0], EARTH[0], EARTH[1], EARTH[1], EARTH[2], EARTH[2], EARTH[2]), (.45, .5, .5, .45, .4, .3, .2))}
+    white = {**worn(FIELD, [SNOW[i] for i in (0, 0, 1, 1, 2, 3, 4)], (.95, .95, .94, .92, .9, .88, .85)), **worn(MIST, SNOW[1:4], (.9, .9, .9)), **worn(FARH, [SNOW[i] for i in (0, 1, 1, 2, 3)], (.7, .65, .6, .5, .4)),
+             **worn(TREE, [SNOW[i] for i in (0, 1, 2, 4, 4, 4, 4)], (.95, .85, .5, .2, .12, .08, .05)), **worn(ROOF[:2] + SLATE[:2], (SNOW[0], SNOW[0], SNOW[0], SNOW[1]), (.9, .9, .9, .9))}
+    return [PAL, {**PAL, **turned}, {**PAL, **white}]
+
 def main():
     os.makedirs(OUT, exist_ok=True); drawn = {'sky': sky(), 'land': land(), 'wisps': wisps(), 'front': front()}
     keys = sorted({c for p in drawn.values() for c in p.px.values()}, key=list(PAL).index); columns = {}
     for k in keys: columns.setdefault(rgb(PAL[k][0]), len(columns))
-    hours = Image.new('RGB', (len(columns), len(HOURS)))
+    hours = Image.new('RGB', (len(columns), 3 * len(HOURS)))
     for k in keys:
-        for i, c in enumerate(PAL[k]): hours.putpixel((columns[rgb(PAL[k][0])], i), rgb(c))
+        for i, c in enumerate(c for look in year() for c in look[k]): hours.putpixel((columns[rgb(PAL[k][0])], i), rgb(c))
     assert len(columns) < 256
     hours.save(os.path.join(OUT, 'hours.png'), optimize=True)
     for name, p in drawn.items(): packed(p.image(), columns, name).save(os.path.join(OUT, name + '.png'), optimize=True)

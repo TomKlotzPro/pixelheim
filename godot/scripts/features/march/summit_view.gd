@@ -42,6 +42,8 @@ const INKS := {
 	"home": Color("ffc266"), "sea": Color("ffe2a0"), "beacon": Color("fffadc"), "frost": Color("a6e4ff"),
 	"grey": Color("dccbff"), "wood": Color("d2e07c"), "fen": Color("86ffa2"), "iron": Color("ff8a3c"),
 }
+## Where the land's colours begin in hours.png once it has turned, and under snow.
+const YEAR := {"autumn": 5, "winter": 10}
 const STARS := 130
 const STAR_INKS: Array[Color] = [Color("e9eee0"), Color("7892ba"), Color("a0b4cd")]
 ## The sun comes up over there, from under the horizon, between these minutes.
@@ -149,8 +151,9 @@ func pose() -> void:
 	if camera != null:
 		_far.position = FAR_AT + ((camera.get_screen_center_position() - view.offset - MIDDLE) * DEPTH).round()
 	var turn := HillPicture.turn_at(minute())
-	_ink.set_shader_parameter("from_row", int(turn.x))
-	_ink.set_shader_parameter("to_row", int(turn.y))
+	var season: int = YEAR.get(Seasons.on("overworld", Gathering.day_of(GameState.world.steps)), 0)
+	_ink.set_shader_parameter("from_row", season + int(turn.x))
+	_ink.set_shader_parameter("to_row", season + int(turn.y))
 	_ink.set_shader_parameter("turned", turn.z)
 	_wisps.region_rect = Rect2(Vector2(floorf(seconds * DRIFT), 0), Vector2(720, 480))
 	_shine.modulate.a = Lights.flicker(seconds * 0.5, 1.0) * 0.96
