@@ -129,7 +129,40 @@
     {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
     {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
     {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
-    {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
+    {
+      "id": "sewing",
+      "name": "Sewing",
+      "teacher": "settler_mira",
+      "feeds": [],
+      "from": ["smithing", "alchemy"],
+      "tool": ["Mira's second-best needle", "A thimble that fits", "Mira's scissors. Cloth only"],
+      "open": true,
+      "gesture": "res://scripts/features/trade_sewing/sewing_screen.gd",
+      "only_there": true,
+      "spoilt": "That one stays here. I'll say it was the cat. Again?",
+      "baths": [
+        {"id": "keen", "name": "Nettle"},
+        {"id": "fleet", "name": "Birch leaf"},
+        {"id": "leech", "name": "Madder"},
+        {"id": "packmule", "name": "Lanolin"},
+        {"id": "finisher", "name": "Oak gall"}
+      ],
+      "says": [
+        "He's leaned on it all week. It hasn't given. Neither has the fence.",
+        "He's asked me whether yours flies as well. I said only when nobody's looking.",
+        "Every house in the village, and I can't find where you joined them. That's all I had to teach."
+      ],
+      "finds": [
+        {
+          "id": "lining",
+          "name": "What was in Bram's lining",
+          "line": "A bit of paper with \"Ana\" on it, and nothing else. You sewed it back in.",
+          "art": ["sewing", "find_lining"]
+        },
+        {"id": "tooth", "name": "A wolf's tooth", "line": "It was still in the fur. It's on your side now.", "art": ["sewing", "find_tooth"]},
+        {"id": "hook", "name": "A fish hook", "line": "In the oilskin, where a thumb goes. It found yours.", "art": ["sewing", "find_hook"]}
+      ]
+    },
     {"id": "fishing", "name": "Fishing", "teacher": "mire_pike", "feeds": ["cooking"]},
     {"id": "cooking", "name": "Cooking", "teacher": "innkeeper", "feeds": [], "from": ["alchemy"]}
   ],

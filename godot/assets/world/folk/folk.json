@@ -151,5 +151,10 @@
   "home_saltmere_keeper": {"build": "man", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "home_saltmere_mother": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "anselm": {"build": "robe", "task": 4, "fps": 4, "stride": 4},
-  "captain_sword": {"build": "man", "task": 4, "fps": 4, "stride": 4}
+  "captain_sword": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "bram_mended": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "lies": 2},
+  "child_cape": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "child_cape_blue": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "child_cape_green": {"build": "child", "task": 4, "fps": 4, "stride": 4},
+  "child_cape_plum": {"build": "child", "task": 4, "fps": 4, "stride": 4}
 }

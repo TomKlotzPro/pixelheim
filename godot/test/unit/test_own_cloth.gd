@@ -42,3 +42,15 @@ func test_whoever_serves_them_wears_it() -> void:
 	assert_eq(Realm.flag(GameState.settlement), "green_crown")
 	GameState.settlement.realm["country"] = {"name": "postmark", "cloth": "plum", "device": "tower", "day": 1}
 	assert_eq([Realm.flag(GameState.settlement), Realm.clothed("guard_odd", folk, GameState.settlement)], ["plum_tower", "guard_odd_plum"], "a country has its own")
+
+
+func test_their_cloak_goes_over_what_they_wear_and_not_over_leaves_or_feathers() -> void:
+	var table := FigureArt.table("hero/hero.json")
+	var own := {"cloth": "green", "hem": "plum", "emblem": "tower"}
+	assert_false(HeroArt.cloaked(Figures.clad("warrior", {}, {"cloth": "green"})), "not sewn yet")
+	for body: String in ["", "traveler_cloak", "oilskin_coat"]:
+		var worn := Figures.clad("warrior", {"armor": body} if body != "" else {}, own)
+		assert_true(HeroArt.cloaked(worn), body)
+		assert_eq(HeroDoll.shapes(worn)["cloak"], "own", body)
+	for body: String in table["over_enough"]:
+		assert_false(HeroArt.cloaked({"body": body}.merged(own)), body)

@@ -46,10 +46,11 @@ func test_wolves_carry_pelts_and_fafnyr_his_scales() -> void:
 func test_a_craft_teaches_its_own_trade() -> void:
 	state.world.map_id = "town_alchemist"
 	state.hero.jobs["alchemy"]["level"] = 4
-	state.pack.items.merge({"wolf_pelt": 2, "grave_moss": 1})
-	var made: Dictionary = state.trade.craft("brew_wolfstooth_collar")
+	var entry := Economy.recipe("craft_frost_ward")
+	state.pack.items.merge(entry["needs"])
+	var made: Dictionary = state.trade.craft("craft_frost_ward")
 	assert_true(made["made"])
-	assert_eq(state.hero.jobs["alchemy"]["xp"], Economy.craft_xp(Economy.recipe("brew_wolfstooth_collar")), "the collar is brewed")
+	assert_eq(state.hero.jobs["alchemy"]["xp"], Economy.craft_xp(entry), "the ward is brewed")
 	assert_eq(state.hero.jobs["smithing"]["xp"], 0)
 
 

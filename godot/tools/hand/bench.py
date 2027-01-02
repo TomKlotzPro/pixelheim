@@ -196,6 +196,21 @@ def hers_joinery():
     return l.image()
 
 
+def hers_sewing():
+    """Mira's: the good scissors, two hanks not dry yet, her tape, and a small boy's outline cut in paper."""
+    import sewing
+    l = Layer(92, 88); rail = box(2, 3, 88, 5); l.ink(rail, OAK[3], LINE); l.tone(rail, OAK, lambda x, y: 2.4 + (y > 5) * 1.1, 1.2, (18, 2), 3); l.runs(rail, 5); l.put(edge(rail, 0, -1), OAK[2])
+    sewing.hank(l, 12, 8, 'blue', 0); sewing.hank(l, 34, 8, 'plum', 1)
+    l.put(box(58, 8, 2, 4), LINE); l.put(box(58, 8, 1, 3), STEEL[2])
+    for side in (1, -1):
+        ring = oval(58.5 + 6 * side, 19, 6, 7) - oval(58.5 + 6 * side, 19, 3, 4); l.ink(ring, 'a0433c', LINE); l.put({q for q in ring if (q[0] - 1, q[1] - 1) not in ring}, 'cf6a50')
+        blade = poly((58.5 - 1 * side, 26), (58.5 + 4 * side, 28), (58.5 - 2 * side, 62), (58.5 - 3.4 * side, 62)); l.ink(blade, STEEL[1 if side > 0 else 2], LINE); l.put(edge(blade, -1, 0), STEEL[0])
+    l.ink(oval(58.5, 34, 2, 2), STEEL[0], LINE)
+    p = poly((73, 14), (86, 14), (89, 32), (84, 31), (84, 46), (75, 46), (75, 31), (70, 32)); l.ink(p, 'd9c49c', LINE); l.put(edge(p, -1, 0) | edge(p, 0, -1), 'f1e0b8'); l.put(edge(p, 1, 0) | edge(p, 0, 1), 'a98a70'); l.put({(x, 15 + (y * 3) % 30) for x in (77, 82) for y in range(10)} & p, '7c6258'); l.put(box(79, 10, 2, 5), LINE)
+    tape = brush([(70, 52), (76, 60), (84, 58), (87, 68), (80, 80), (72, 74)], 4, 4, 4, 4, 4); l.ink(tape, 'e0b85a', LINE); l.put({q for q in tape if (q[0] + q[1]) % 5 == 0}, '7a4e34')
+    return l.image()
+
+
 CLAY = 'd9b08a b4846a 8c5e54 644044 41283a'.split()
 
 
@@ -259,7 +274,7 @@ def light():
 
 
 def pieces():
-    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'hers_joinery': ([hers_joinery()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
+    out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'hers_joinery': ([hers_joinery()], (46, 0)), 'hers_sewing': ([hers_sewing()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
     for i, kind in enumerate(('strength', 'intelligence', 'dexterity', 'defense', 'endurance')): out['grip_' + kind] = ([grip(kind)], (14, 10))
     for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12)); out['rub_' + kind] = ([rub(kind)], (14, 12))
     return out

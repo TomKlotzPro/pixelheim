@@ -162,5 +162,85 @@ def door(c):
     c.rect(18, 15, 19, 16, C('gilt', 3)); c.dot(18, 15, C('gilt', 5)); c.rect(3, 26, 24, 26, C('pale', 1))
 
 
-SMALL = {'ploughshare': SHARE, 'ten_spearheads': HEADS, 'plain_sword': PLAIN, 'tomas_chair': CHAIR, 'straight_beam': BEAM, 'hall_door': DOOR}
-LARGE = {'ploughshare': share, 'ten_spearheads': heads, 'plain_sword': plain, 'tomas_chair': chair, 'straight_beam': beam, 'hall_door': door}
+JACKET = rows('''
+....cbbc......
+..cccbbcbb....
+.ccccbbcbbb...
+.ccccybcbbb...
+cccccbbcbabb..
+cc.ccybcb.ab..
+cc.cccbcb.wrrw
+cc.ccybcb.rrrr
+cc.cccbcb.wrrw
+c..ccybcb..ab.
+...cccbcb..a..
+...cccbcb.....
+...cbbbbb.....''', slate='..abc', gilt='....y', plaster='....w', tile='...r')
+
+
+def jacket(c):
+    """Bram's: buttoned where there is a button, and one elbow newer than the rest."""
+    for m, t in (([(7, 4), (3.5, 8), (1.5, 15), (2, 24), (6.4, 24), (7.4, 14), (9, 9)], 3), ([(21, 4), (24.5, 8), (26.5, 15), (26, 24), (21.6, 24), (20.6, 14), (19, 9)], 2)): c.fill(poly(28, 28, m), 'slate', t + 1)
+    for m, t in (([(8.5, 3), (19.5, 3), (20, 12), (19.5, 26), (8.5, 26), (8, 12)], 2), ([(8.5, 3), (12, 3), (11.4, 14), (11.4, 26), (8.5, 26), (8, 12)], 3), ([(17, 8), (19.6, 8), (19.5, 26), (17, 26)], 1)): c.fill(poly(28, 28, m), 'slate', t + 1)
+    for x in (8, 19): c.rect(x, 11, x, 24, C('slate', 1))
+    c.rect(1, 22, 6, 23, C('slate', 2)); c.rect(22, 22, 26, 23, C('slate', 2)); c.rect(9, 25, 19, 25, C('slate', 2))
+    c.rect(21, 13, 26, 18, C('tile', 3)); c.rect(21, 13, 23, 15, C('tile', 4))
+    for x, y in ((21, 12), (24, 12), (20, 16), (22, 19), (25, 19)): c.dot(x, y, C('plaster', 5))
+    c.fill(poly(28, 28, [(10.4, 2), (17.6, 2), (16, 8), (14, 11), (12, 8)]), 'slate', 2); c.fill(poly(28, 28, [(12, 2), (16, 2), (14, 8)]), 'slate', 1)
+    for y in (14, 18): c.dot(14, y, C('gilt', 4)); c.dot(14, y + 1, C('slate', 1))
+    c.dot(14, 22, C('plaster', 4))
+
+
+CAPE = rows('''
+....ccccc.....
+...ccyccbb....
+....cccbb.....
+...cccbcbb....
+...ccbccba....
+..cccbccbba...
+..ccbbccbba...
+.cccbbccbbaa..
+.ccbbbcccbba..
+.ccbbbcccbba..
+cccbbccccbbaa.
+dddbbccccbbdd.
+.dddddddddd...''', red='.abc', gilt='....y', blue='...d')
+
+
+def cape(c):
+    """The hero's own, half the size, with a hem let down. The village's red, whatever the hero went for."""
+    c.fill(poly(28, 28, [(10, 4), (18, 4), (22, 12), (25, 24), (20, 26), (14, 24.6), (8, 26), (3, 24), (6, 12)]), 'red', 2)
+    c.fill(poly(28, 28, [(10, 4), (13, 4), (10, 14), (8.6, 26), (3, 24), (6, 12)]), 'red', 3); c.fill(poly(28, 28, [(18, 6), (22, 12), (25, 24), (20, 26), (19, 14)]), 'red', 1)
+    c.fill(poly(28, 28, [(3, 22), (8, 24), (14, 22.6), (20, 24), (25, 22), (25, 24), (20, 26), (14, 24.6), (8, 26), (3, 24)]), 'blue', 3)
+    c.fill(poly(28, 28, [(9, 2), (19, 2), (20, 6), (14, 8), (8, 6)]), 'red', 3); c.rect(13, 6, 14, 7, C('gilt', 4)); c.dot(14, 7, C('gilt', 2))
+    for x in (12, 16): c.rect(x, 11, x, 20, C('red', 1))
+
+
+QUILT = rows('''
+.......bbwwg..
+..bbwwttwwggo.
+bbbwwwtttmmgo.
+bwwtttmmmwwmo.
+wwwttrrmmbbwo.
+wttmmrrwwbbbo.
+ttmmmwwwbbttwo
+mmmwwbbwttttwo
+mwwbbbtttmmwoo
+.wwbbtttmmmwo.
+...bwttmmwwo..
+......tmww....''', blue='...b', plaster='.o..w', thatch='....t', moss='...m', amber='....g', red='..r')
+
+
+def quilt(c):
+    """Folded in four, a square of every house on it, and one of the red."""
+    c.fill(poly(28, 28, [(2, 8), (21, 3), (25.6, 8), (25.6, 22), (6.4, 26), (2, 21)]), 'plaster', 2)
+    for j in range(4):
+        for i in range(5):
+            x, y = 2 + i * 4, 8 + j * 4 - i; ramp, t = [('blue', 3), ('thatch', 4), ('moss', 3), ('plaster', 4), ('lilac', 1), ('tile', 3), ('water', 3)][(i * 3 + j * 5) % 7]
+            if (i, j) == (2, 2): ramp, t = 'red', 2
+            c.rect(x, y, x + 3, y + 3, C(ramp, t)); c.rect(x, y, x + 3, y, C(ramp, t + 1)); c.rect(x + 3, y, x + 3, y + 3, C(ramp, t - 1))
+    for i in range(6): c.rect(21, 7 + i * 3, 25, 8 + i * 3, C(['blue', 'thatch', 'tile', 'plaster', 'moss', 'water'][i], 2)); c.rect(21, 9 + i * 3, 25, 9 + i * 3, C('plaster', 1))
+
+
+SMALL = {'ploughshare': SHARE, 'ten_spearheads': HEADS, 'plain_sword': PLAIN, 'tomas_chair': CHAIR, 'straight_beam': BEAM, 'hall_door': DOOR, 'bram_jacket': JACKET, 'pip_cape': CAPE, 'maren_quilt': QUILT}
+LARGE = {'ploughshare': share, 'ten_spearheads': heads, 'plain_sword': plain, 'tomas_chair': chair, 'straight_beam': beam, 'hall_door': door, 'bram_jacket': jacket, 'pip_cape': cape, 'maren_quilt': quilt}

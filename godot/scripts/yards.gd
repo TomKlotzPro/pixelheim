@@ -178,6 +178,8 @@ const PIECES := [
 	{"art": "trade_props", "cell": Vector2i(84, 29), "shift": Vector2i(8, 0), "by": BAKERY, "age": 3, "till": "tale:joinery_2"},
 	{"art": "trade_beam", "cell": BAKERY, "shift": Vector2i(-7, 0), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:joinery_2"},
 	{"art": "trade_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
+	# A quilt by Maren's door, a square of it from every house (features/trade_sewing).
+	{"art": "trade_quilt", "cell": Vector2i(9, 8), "paved": true, "age": 1, "needs": "tale:sewing_3"},
 	# And what came out of the forge: Bram's plough, before his new share and after, the ten
 	# spears of the guard, and whose marks are on Hilda's lintel.
 	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},

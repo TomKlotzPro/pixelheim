@@ -1,0 +1,56 @@
+{
+  "about": "A tailor's third seal (tale_sewing_1.json): a quilt for Maren, a piece of it from every house. It airs on her fence by day (Yards).",
+  "id": "sewing_3",
+  "title": "One Piece from Every House",
+  "who": "settler_mira",
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 78,
+  "trade": {"id": "sewing", "step": 3},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "settler_mira",
+      "lines": [
+        "Maren has one blanket. She gave the others away, the winter after the fire, and she thinks nobody noticed.",
+        "Everybody noticed. (She puts a basket on your arm.) A piece from every house. They leave them on my step."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Is that Odo's napkin?",
+          "line": "His second-best. That's Bram's other elbow. That's from Vex, don't sniff it. There's one missing. It's yours.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "Before the cold, then. She'll say she isn't.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "elder",
+      "item": "maren_quilt",
+      "count": 1,
+      "text": "Sew the quilt at Mira's table, and take it to Maren",
+      "hint": "There's a square for the end of your scarf. Red, from before you could choose.",
+      "lines": [
+        "(She reads it like a letter, house by house. She stops at the red one.) That's the scarf you came in.",
+        "It's far too good to sleep under. (She doesn't give it back.)"
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "settler_mira",
+      "text": "Go and tell Mira what she said",
+      "hint": "She'll want to have heard it from you first.",
+      "lines": [
+        "\"Too good to sleep under.\" She's been asleep under it since four o'clock.",
+        "Forty years at this, and I can't find your seam. (She gives you the scissors.) Cloth only. If they cut paper, I'll know."
+      ]
+    }
+  ],
+  "after": {"elder": ["I lie there and say good night to everybody. It takes a while. Odo snores, even as a napkin."]},
+  "kept": "Maren sleeps under the whole village. Your square is the red one.",
+  "reward": {"xp": 200, "gold": 0}
+}

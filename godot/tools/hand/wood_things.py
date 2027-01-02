@@ -85,6 +85,22 @@ def farebox():
     return c, dict(foot=[13, 20])
 
 
+def quilt():
+    """Maren's, airing over a rail by her door (tale_sewing_3.json): a square from every house, and the red one where she can see it from her window."""
+    c = Cel(45, 32)
+    for x in (4, 36): c.rect(x, 6, x + 2, 29, C('timber', 3)); c.rect(x, 6, x, 29, C('timber', 4)); c.rect(x + 2, 6, x + 2, 29, C('timber', 1))
+    c.rect(1, 6, 41, 8, C('timber', 3)); c.rect(1, 6, 41, 6, C('timber', 5)); c.rect(1, 8, 41, 8, C('timber', 1))
+    def cloth(n):
+        every = [('woad', 3), ('ivory', 4), ('straw', 3), ('moss', 3), ('lilac', 1), ('rust', 3), ('fen', 3), ('ivory', 3), ('petal', 2), ('water', 3)]
+        for j in range(5):
+            for i in range(7):
+                x, y = 7 + i * 4, 4 + j * 4 + (i in (2, 3)) + (i == 5); ramp, t = ('red', 2) if (i, j) == (2, 2) else every[(i * 7 + j * 3) % len(every)]; t -= (i == 6)
+                n.rect(x, y, x + 3, y + 3, C(ramp, t)); n.rect(x, y, x + 3, y, C(ramp, min(t + 1, 5))); n.rect(x + 3, y + 1, x + 3, y + 3, C(ramp, max(t - 1, 0)))
+                if j == 1: n.rect(x, y, x + 3, y, C(ramp, max(t - 1, 0)))
+    lay(c, cloth); whole = Cel(47, 35); whole.put(c, 1, 2); ink(whole)
+    return whole, dict(foot=[22, 31])
+
+
 def trestle():
     """Two pairs of legs, a plank as thick as a hand, a pale board on it with her plane where she left it, and what came off it."""
     c = Cel(45, 37)
@@ -247,5 +263,5 @@ def marks(both):
 
 if __name__ == '__main__':
     pack('wood_things', {**{'end_' + kind: end(kind) for kind in ENDS}, 'peg': peg(), 'tally': tally(), 'bell': bell(), 'farebox': farebox(),
-                         'trade_trestle': trestle(), 'trade_props': props(), 'trade_beam': beam(), 'trade_door': hall_door(),
+                         'trade_trestle': trestle(), 'trade_props': props(), 'trade_beam': beam(), 'trade_door': hall_door(), 'trade_quilt': quilt(),
                          'trade_plough': plough(False), 'trade_plough_new': plough(True), 'trade_spears': spears(), 'trade_mark': marks(False), 'trade_marks': marks(True)}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
