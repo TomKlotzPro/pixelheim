@@ -391,7 +391,7 @@ func _house_door(cell: Vector2i) -> void:
 		world.departure.enter_house()
 	elif GameState.pack.gold >= Town.deed_cost() and not _asked_twice("deed"):
 		# A big buy asks first.
-		world.messages.flash(Controls.say(Text.t("The deed costs %d gold. Press {key:interact} again to sign it.") % Town.deed_cost()))
+		world.messages.flash(Controls.say(Text.sum(Text.t("The deed costs %d gold. Press {key:interact} again to sign it."), Town.deed_cost())))
 	else:
 		world.messages.flash(GameState.household.buy_house())
 		if GameState.household.owns_house():
