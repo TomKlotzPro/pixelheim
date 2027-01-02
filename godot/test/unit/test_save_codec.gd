@@ -182,6 +182,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.sledge_best = 61.4
 	game.world.timber = {"deep_islet": {"way": "n", "at": 30000, "grade": 2, "planted": 21, "over": "n"}}
 	game.world.horse = {"mapId": "deepwood", "x": 31, "y": 12, "waits": true, "calls": 3}
+	game.world.mown = {"north": {"day": 12, "grade": 2, "nest": true}}
 	game.post.loads = {"out": {"cake": {"hurt": 1, "since": 12}, "pies": {"hurt": 0, "since": 3, "at": {"mapId": "overworld", "x": 40, "y": 41}}}, "gone": {"bust": 3}, "today": {"bust": 3, "clock": 3}, "stands": {"clock": {"day": 2, "hurt": 0, "at": {"mapId": "saltmere", "x": 10, "y": 10}}}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
@@ -203,6 +204,19 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["world"]["horse"]["mapId"], "deepwood", "the horse, where he waits")
 	assert_eq(doc["hero"]["skills"]["forgot"], ["skills", "training"], "what the shrine's keeper made the hero forget (PIX-331)")
 	assert_eq_deep(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(doc))), state)
+
+
+## What the world writes, the file keeps: a mown field was written, and left
+## out of every save for want of a line in the codec.
+func test_the_file_keeps_every_field_the_world_writes() -> void:
+	var codec := FileAccess.get_file_as_string("res://scripts/state/save_codec.gd")
+	var written := RegEx.create_from_string("state\\[\"world\"\\]\\[\"(\\w+)\"\\] =")
+	var found := written.search_all(FileAccess.get_file_as_string("res://scripts/state/world_state.gd"))
+	assert_gt(found.size(), 8)
+	for one in found:
+		var key := one.get_string(1)
+		assert_true(SaveCodec.SHAPE["world"].has(key), "%s has its shape" % key)
+		assert_eq(codec.count("_put(world_out, \"%s\"" % key) + codec.count("_put(state[\"world\"], \"%s\"" % key), 2, "%s goes out and comes back" % key)
 
 
 func test_what_a_hero_never_had_stays_out_of_the_file() -> void:

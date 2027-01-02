@@ -631,12 +631,12 @@ func play_off(event: String, away: float) -> void:
 
 ## A moment's sound by its event (audio.json's "events": "hit_blade",
 ## "coin_gain", "ui_tick"...): one of its takes, never the one it played
-## last, at its family's level on its family's voices; a rendered stinger a
-## little different each time unless `vary` is false, a family with "feet"
-## left foot then right; one played at its own pitch instead is `tuned`
-## (PIX-492: a run of coins, each tick a little higher; a step let down to a
-## hoof), off the game's dice and no left nor right with `vary` false; one heard from further off is `db` softer. An event
-## with no take here is silent.
+## last, at its family's level on its family's voices. `tuned` is the pitch it
+## is asked at (PIX-492: a run of coins, each tick a little higher; a step let
+## down to a hoof); around it, a rendered stinger is a little different each
+## time and a family with "feet" goes left then right, neither with `vary`
+## false, which leaves the game's dice alone. One heard from further off is
+## `db` softer. An event with no take here is silent.
 func play(event: String, vary := true, tuned := 1.0, db := 0.0) -> void:
 	var entry: Dictionary = _doc["events"].get(event, {})
 	if entry.is_empty():
@@ -657,12 +657,12 @@ func play(event: String, vary := true, tuned := 1.0, db := 0.0) -> void:
 	var level := float(family.get("db", 0.0))
 	if family.has("feet") and vary:
 		_foot = 1 - _foot
-		pitch = float(family["feet"][_foot])
+		pitch *= float(family["feet"][_foot])
 	elif vary and heard.begins_with("sfx/"):
 		# On the game's dice, as the stingers always threw them (PIX-212), and
 		# only where they did: the dice the game throws next stay the same
 		# with the packs or without.
-		pitch = randf_range(1.0 - VARY_PITCH, 1.0 + VARY_PITCH)
+		pitch *= randf_range(1.0 - VARY_PITCH, 1.0 + VARY_PITCH)
 		level += randf_range(-VARY_DB, VARY_DB)
 	var index := pick(takes.size(), int(_last.get(event, -1)), _dice)
 	_last[event] = index
