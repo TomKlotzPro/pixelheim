@@ -1,0 +1,17 @@
+{
+  "bowl": {"at": [598, 0, 28, 31], "frames": 1, "foot": [14, 30], "fire": [13, 4]},
+  "crag_1": {"at": [456, 0, 63, 54], "frames": 1, "foot": [31, 53]},
+  "crag_2": {"at": [519, 0, 49, 44], "frames": 1, "foot": [24, 43]},
+  "crag_3": {"at": [626, 0, 35, 27], "frames": 1, "foot": [17, 26]},
+  "drum": {"at": [691, 0, 38, 25], "frames": 1, "foot": [21, 24]},
+  "link": {"at": [0, 94, 17, 17], "frames": 32, "foot": [8, 16]},
+  "pillar_1": {"at": [138, 0, 30, 70], "frames": 1, "foot": [15, 69]},
+  "pillar_2": {"at": [568, 0, 30, 44], "frames": 1, "foot": [15, 43]},
+  "pillar_3": {"at": [661, 0, 30, 26], "frames": 1, "foot": [15, 25]},
+  "ringstone": {"at": [342, 0, 57, 56], "frames": 1, "foot": [28, 55], "ring": [28, 5]},
+  "ringstone_off": {"at": [399, 0, 57, 56], "frames": 1, "foot": [28, 55], "ring": [28, 5]},
+  "throne": {"at": [0, 0, 69, 94], "frames": 1, "foot": [34, 93], "ring": [43, 87]},
+  "throne_off": {"at": [69, 0, 69, 94], "frames": 1, "foot": [34, 93], "ring": [43, 87]},
+  "winch": {"at": [168, 0, 87, 64], "frames": 1, "foot": [45, 63], "ring": [44, 55]},
+  "winch_off": {"at": [255, 0, 87, 64], "frames": 1, "foot": [45, 63], "ring": [44, 55]}
+}

@@ -52,6 +52,9 @@ const DARK := Color("0b0a0e")
 ## The style of the glass mountain, twenty thousand cells its own layer draws
 ## under the view as it goes by (SledgeSlope), and no other layer.
 const SLOPE := "slope"
+## The style of the mountain's top, one painting its own layer lays (SummitView),
+## with what blocks a step, and the shadow of what stands on it.
+const SUMMIT := "summit"
 
 var data: MapData
 ## What stands among the actors goes here: this drawing's own y-sorted layer
@@ -355,7 +358,7 @@ func plan(arrival_at: Vector2i) -> Vector2i:
 ## gate, the props, the blocking scatter.
 func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 	arrival = arrival_at
-	if data.style == SLOPE:
+	if data.style in [SLOPE, SUMMIT]:
 		return
 	if data.id in PunyTerrain.SKYLINE_MAPS:
 		KeptGround.skyline_working(data, slices)
@@ -401,6 +404,11 @@ func building(root: Node, slices: Slicer) -> void:
 		_layers["lights"].build(self, slices)
 		_feature_layers["sledge"].build(self, slices)
 		return
+	if data.style == SUMMIT:
+		for layer: MapLayer in [_layers["blockers"], _layers["signs"], _layers["lights"], _feature_layers["summit"], _layers["shadows"]]:
+			layer.build(self, slices)
+		slices.add("rest", _rest)
+		return
 	# The ground's slot is a dungeon's, a room's or the open air's, each layer
 	# adding its units only on its own kind of map.
 	for part: String in ["dungeon", "rooms", "ground", "blockers", "signs"]:
@@ -418,13 +426,16 @@ func building(root: Node, slices: Slicer) -> void:
 	# Once everything that casts one stands.
 	_layers["shadows"].build(self, slices)
 	slices.add("set_pieces", SignsLayer.mark_walls.bind(self))
-	slices.add("rest", func() -> void:
-		# Light relief on every plain piece drawn: the tile layers carved, what
-		# stands domed, what lies under the actors flat.
-		Relief.dress(under, false)
-		Relief.dress(stand)
-		_night = -1
-		set_night(Weather.lamps_lit(data, GameState.world.steps)))
+	slices.add("rest", _rest)
+
+
+## Light relief on every plain piece drawn: the tile layers carved, what
+## stands domed, what lies under the actors flat; and the lamps for the hour.
+func _rest() -> void:
+	Relief.dress(under, false)
+	Relief.dress(stand)
+	_night = -1
+	set_night(Weather.lamps_lit(data, GameState.world.steps))
 
 
 ## The drawing's two roots: what lies under the actors (first under

@@ -40,6 +40,11 @@ const VISTA := Rect2i(115, 18, 33, 11)
 const VISTA_SECONDS := 1.3
 const VISTA_LOW := 48.0
 const VISTA_EDGE := 24.0
+## On the mountain's top it stands back for good, and hardly goes up or down
+## after the hero: this share of their way, about the row (world pixels) where
+## the sky, the floor and the clouds all stand in the picture.
+const SUMMIT_GOES := 0.3
+const SUMMIT_ROW := 222.0
 ## The UI's type drawn over the world (a foe's level and name, a sleeper's
 ## Z) at this scale: one pixel of the label per screen pixel at play zoom, so
 ## those words read at the UI's size and stay crisp whatever ZOOM is (a
@@ -271,7 +276,11 @@ func before_castle() -> bool:
 ## How far back it should stand: before the castle, and over the land from the
 ## air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+	return float(before_castle() or (not close and on_summit()) or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+
+
+func on_summit() -> bool:
+	return world.map != null and world.map.style == MapView.SUMMIT
 
 
 func _stand_back(by: float) -> void:
@@ -293,6 +302,8 @@ func come_down() -> void:
 ## How much higher the view stands before the castle, its middle at `at` on the
 ## map without: up to the map's top, the hero clear of the dock.
 func _lean(at: float) -> float:
+	if on_summit():
+		return (at - SUMMIT_ROW) * (1.0 - SUMMIT_GOES) * smoothstep(0.0, 1.0, back)
 	var most := ((720.0 + dock_top()) / 2.0 - VISTA_LOW - 360.0) / camera.zoom.y
 	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, minf(back, _leans))
 

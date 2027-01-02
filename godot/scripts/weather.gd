@@ -328,7 +328,7 @@ static func next_shower(steps: float) -> float:
 ## not on the Ash's heat, the Frostgate's snow or the Mire's fog, nor on the
 ## village the night it burns or the night it holds (PIX-253 step 9).
 static func rains_in(map: MapData, air: String) -> bool:
-	if map == null or not Lights.under_sky(map) or air in DRY_AIRS:
+	if map == null or not Lights.under_sky(map) or air in DRY_AIRS or map.style == MapView.SUMMIT:
 		return false
 	return map.id != "town" or village_rains()
 

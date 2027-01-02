@@ -103,7 +103,11 @@ func minute() -> float:
 
 
 func between() -> Vector3:
-	var at := minute()
+	return turn_at(minute())
+
+
+## The same for any painting in the title's colours (SummitView).
+static func turn_at(at: float) -> Vector3:
 	for i in range(1, CLOCK.size()):
 		if at < CLOCK[i][0]:
 			return Vector3(CLOCK[i - 1][1], CLOCK[i][1], smoothstep(float(CLOCK[i - 1][0]), float(CLOCK[i][0]), at))
