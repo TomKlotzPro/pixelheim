@@ -87,7 +87,8 @@ func step_horse(h: Harness) -> void:
 		Tomorrow.of(h.world).get_on()
 
 
-## Whose he is, what he is at and where, and how he goes: lent:ridden@48,30:trot.
+## Whose he is, what he is at and where, how he goes, and his prints in the snow if any:
+## lent:ridden@48,30:trot.prints7.
 func field_horse(report: HarnessReport) -> String:
 	var whose := "lent" if Horseback.lent(GameState) else "owed" if Horseback.owed(GameState) else "wrens"
 	var him := Tomorrow.of(report.world)
@@ -95,4 +96,4 @@ func field_horse(report: HarnessReport) -> String:
 		var left := Horseback.stands(GameState)
 		return "%s:left@%s:%d,%d" % [whose, left["mapId"], left["x"], left["y"]]
 	var cell := Packs.cell_of(him.global_position)
-	return "%s:%s@%d,%d:%s" % [whose, ["stands", "comes", "steps", "goes", "ridden"][him.at], cell.x, cell.y, him.gait if him.speed > 1.0 else "still"]
+	return "%s:%s@%d,%d:%s" % [whose, ["stands", "comes", "steps", "goes", "ridden"][him.at], cell.x, cell.y, him.gait if him.speed > 1.0 else "still"] + (".prints%d" % HoofPrints.count(report.world) if HoofPrints.count(report.world) > 0 else "")

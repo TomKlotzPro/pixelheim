@@ -67,6 +67,8 @@ var _calm := 0.0
 var _straight := 0.0
 var _canters := false
 var _lean := 0.0
+## How far since his last print in the snow.
+var _trod := 0.0
 var _hop := 1.0
 var _hop_from := Vector2.ZERO
 var _shadow: Sprite2D
@@ -352,6 +354,11 @@ func _step(far: float, delta: float) -> void:
 	_show(gait, int(phase))
 	if hooves > 0:
 		_hoof()
+	_trod += far
+	if _trod > HoofPrints.EVERY:
+		_trod = 0.0
+		if HoofPrints.lies(world, global_position):
+			HoofPrints.tread(world, global_position, Gait.eight_vector(Gait.EIGHT.find(way)))
 
 
 ## A hoof comes down: heard by the ground it is on, and what it throws up seen.

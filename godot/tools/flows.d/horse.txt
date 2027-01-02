@@ -23,3 +23,6 @@ horse-talks | --map overworld --at 53,37 --day 3 --hour 11:00 --horse ridden --k
 horse-felled | --map overworld --at 60,33 --day 3 --hour 11:00 --town-tier 2 --horse ridden felled | map=town_inn horse=lent:left@overworld:\d+,\d+ | combat travel
 # At the village's gate he has them down, and waits there while they walk in.
 horse-at-the-gate | --map overworld --at 48,38 --day 3 --hour 11:00 --town-tier 2 --horse ridden --walk d,d,d,d,d,d | map=town horse=lent:left@overworld:52,38 | travel town
+# He leaves his prints in the snow, and none on a road swept clear.
+horse-snow | --map frostgate --at 24,14 --day 3 --hour 11:00 --horse ridden alone --walk r,r,r | map=frostgate horse=lent:ridden@\d+,1[45]:\w+.prints[1-9]\d* | travel field
+horse-winter-road | --map overworld --at 60,33 --day 24 --hour 11:00 --season winter --horse ridden alone --walk l,l,l | map=overworld horse=lent:ridden@\d+,33:[a-z]+ | travel field
