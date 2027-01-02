@@ -121,9 +121,20 @@ def petals_down():
     return c, dict(foot=[22, 12])
 
 
+def earth():
+    """The round of ground left open at its foot when the street was paved again, and the stones set about it."""
+    c = Cel(38, 20); yy, xx = np.mgrid[0:20, 0:38]; g = rng(4)
+    for k in range(15):
+        a = 2 * np.pi * (k + .5) / 15; x, y = 18.5 + np.cos(a) * 14.5, 9.5 + np.sin(a) * 6.2; m = ellipse(20, 38, x, y, 3.1, 2.1)
+        c.fill(m, 'stone', np.where((xx - x) * .4 + (yy - y) < -.3, 3, 2) - (k % 4 == 1))
+    hole = ellipse(20, 38, 18.5, 9.5, 12.6, 5); c.fill(grow(hole) & ~hole, 'stone', 0); c.fill(hole, 'soil', np.select([yy < 7, yy < 12], (1, 2), 3))
+    for _ in range(9): c.dot(int(g.integers(9, 29)), int(g.integers(8, 14)), C('soil', int(g.integers(1, 5))))
+    return c, dict(foot=[18, 9])
+
+
 if __name__ == '__main__':
     kept = {'small_' + short: (icons.drawn(icons_brews.LARGE[name], 28, name), name) for short, name in (('hen', 'hens_voice'), ('hiccups', 'hiccup_syrup'), ('beard', 'borrowed_beard'), ('shadow', 'late_shadow'), ('float', 'hands_breadth'), ('weather', 'own_weather'))}
     framed = {}
     for short, (cel, _) in kept.items():
         c = Cel(30, 30); c.put(cel, 1, 1); framed[short] = (c, dict(foot=[15, 28]))
-    pack('brew_things', {'cloud': cloud(), 'bubble': bubble(), 'hedge_low': hedge_low(), 'hedge_mayor': hedge_mayor(), 'tree_black': maren_tree(False), 'tree_flower': maren_tree(True), 'petals': petals_down(), **framed}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+    pack('brew_things', {'cloud': cloud(), 'bubble': bubble(), 'hedge_low': hedge_low(), 'hedge_mayor': hedge_mayor(), 'tree_black': maren_tree(False), 'tree_flower': maren_tree(True), 'petals': petals_down(), 'earth': earth(), **framed}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

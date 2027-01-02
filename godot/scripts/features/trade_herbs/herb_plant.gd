@@ -387,8 +387,11 @@ func _draw() -> void:
 	var at := Vector2(0, -_high - row.get("up", 0))
 	if _shakes > 0.0 and not _still:
 		at.x += signf(sin(_shakes * 70.0))
-	if _high > 0.5 and not _gone:
-		draw_rect(Rect2(-4, -1, 8, 2), Color(0.06, 0.03, 0.12, 0.35))
+	if not _gone and String(row["manner"]) not in ["late", "frost", "tide"]:
+		# Its shade on the ground, for those that stand on some.
+		var half := roundf(WorldArt.size(ART, row["id"]).x * 0.3)
+		draw_rect(Rect2(-half, -1, half * 2, 2), Color(0.06, 0.03, 0.12, 0.3))
+		draw_rect(Rect2(2 - half, 1, half * 2 - 4, 1), Color(0.06, 0.03, 0.12, 0.3))
 	match String(row["manner"]):
 		"breath" when _gone:
 			GestureScreen.piece_on(self, ART, "root_out", 0, at)

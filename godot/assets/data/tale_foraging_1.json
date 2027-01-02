@@ -13,7 +13,7 @@
       "with": "shrine_keeper",
       "lines": [
         "Ana coughs at night. I hear it from up here. I'd mind less if she kept time.",
-        "There's a nettle for that, by the woodpile between the two cottages. It bites whoever dithers."
+        "There's a nettle for that, at the end of the river path. It bites whoever dithers."
       ],
       "choices": [
         {"id": "yes", "label": "I'll fetch it", "line": "Take hold of it and don't let go to say sorry. Then hang it at her window, head down.", "to": "pick"},
@@ -23,9 +23,9 @@
     {
       "id": "pick",
       "do": "own",
-      "text": "Pick the bold nettle by the woodpile, between the two cottages",
+      "text": "Pick the bold nettle at the end of the river path",
       "hint": "Hold on to it. A tap only makes it angry.",
-      "at": {"mapId": "town", "cell": [12, 32]}
+      "at": {"mapId": "town", "cell": [4, 33]}
     },
     {
       "id": "hang",

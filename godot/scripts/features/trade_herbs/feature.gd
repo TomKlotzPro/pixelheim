@@ -60,7 +60,7 @@ func needs(state: Node) -> Array[Dictionary]:
 
 func _plant_at(world: World, cell: Vector2i) -> HerbPlant:
 	for plant: HerbPlant in plants(world):
-		if plant.at_hand() and (plant.cell() == cell or plant.row["manner"] == "away"):
+		if plant.at_hand() and (plant.cell() in [cell, world.player_cell] or plant.row["manner"] == "away"):
 			return plant
 	return null
 

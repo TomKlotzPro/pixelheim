@@ -195,6 +195,9 @@ func test_its_people_are_there_and_its_places_are_walked_to() -> void:
 			var where := "%s:%s" % [tale["id"], beat["id"]]
 			if beat.has("with"):
 				assert_false(Npcs.by_id(beat["with"], hero.settlement.settlers, Town.done_projects(hero.settlement)).is_empty(), "%s: %s lives here by then (`when`)" % [where, beat["with"]])
+				# A settler settled is there whatever the age.
+				for later in range(hero.settlement.town_tier + 1, Town.MAX_TIER + 1):
+					assert_false(beat["with"] not in hero.settlement.settlers and Npcs.newcomers(later).has(Npcs.by_id(beat["with"], hero.settlement.settlers).get("name")), "%s: %s only moves into the village at its age %d, after `when`" % [where, beat["with"], later])
 			if not beat.has("at"):
 				continue
 			var cell := Tales.cell(beat)

@@ -10,7 +10,7 @@ order-heard | --map town --at 36,29 --town-tier 4 --day 3 --hour 11:00 --tale no
 order-brought | --map town --at 36,29 --town-tier 4 --day 3 --hour 11:00 --tale none --hand-order alchemy:0 --goods hares_tea:1 --keys w,e,wait,e,wait --wait 1 | handorder=.*alchemy:none.* gold=78 | trade town
 order-inn | --map town_inn --at 8,4 --town-tier 4 --day 3 --hour 11:00 --tale none --hand-order foraging:0 --goods forest_herb:4 --walk u,u --keys e,wait,e,wait --wait 1 | handorder=foraging:none.* gold=94 | trade rooms
 # Her three pieces handed over, and what they leave: the bubbles, the mayor's hedge, and Maren's tree in the morning.
-brew-pip | --map town --town-tier 4 --day 3 --hour 11:00 --goods everlasting_bubbles:1 --tale alchemy_1:make --talk-to kid_pip --keys e,wait,e,wait --wait 0.5 | tale=.*alchemy_1:judged due.* | trade town story
+brew-pip | --map town --town-tier 4 --day 3 --hour 11:00 --goods everlasting_bubbles:1 --tale alchemy_1:make --talk-to kid_pip --keys e,wait,e,wait --wait 1.5 | brewed=bubbles hedge_low tree_black tale=.*alchemy_1:judged due.* | trade town story
 brew-mayor | --map town --town-tier 4 --day 3 --hour 11:00 --goods hedge_tonic:1 --tale alchemy_2:make --talk-to mayor --keys e,wait,e,wait --wait 0.5 | tale=.*alchemy_2:judged due.* | trade town story
 brew-maren | --map town --town-tier 4 --day 3 --hour 11:00 --goods second_spring:1 --seen maren_tin,said:after_elder,said:story_waits --tale alchemy_3:make --talk-to elder --keys e,wait,e,wait --wait 0.5 | tale=.*alchemy_3:judged waits.* | trade town story
 brew-master | --map town --town-tier 4 --day 4 --hour 08:00 --tale alchemy_3:judged --talk-to alchemist_vex --keys e,wait,e,wait,e,wait --wait 1 | tale=.*alchemy_3:told.* | trade town story

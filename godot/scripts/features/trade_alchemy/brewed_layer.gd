@@ -38,6 +38,9 @@ func build(view: MapView, slices: Slicer) -> void:
 		return
 	slices.add("brewed", func() -> void:
 		_stand(view, HEDGE, "hedge_mayor" if hedge_grown() else "hedge_low")
+		var earth := WorldArt.sprite(ART, "earth")
+		earth.position = Vector2(TREE * TILE) + Vector2(8, 14)
+		view.ground.add_child(earth)
 		if tree_flowers():
 			var down := WorldArt.sprite(ART, "petals")
 			down.position = Vector2(TREE * TILE) + Vector2(4, 18)
@@ -48,6 +51,19 @@ func build(view: MapView, slices: Slicer) -> void:
 		_stand(view, TREE, "tree_flower" if tree_flowers() else "tree_black")
 		if bubbles_out():
 			view.actors.get_parent().add_child(Bubbles.new()))
+
+
+## The moment Pip blows: there they are, all from where he stands.
+static func let_out(world: World) -> void:
+	var over := world.view.actors.get_parent()
+	if over.get_node_or_null(^"bubbles") != null:
+		return
+	var bubbles := Bubbles.new()
+	over.add_child(bubbles)
+	var pip := world.get_tree().get_nodes_in_group("npcs").filter(func(who: Npc) -> bool: return who.data["id"] == "kid_pip")
+	if not pip.is_empty() and not GameState.settings.reduce_motion:
+		for one in bubbles.all:
+			one["at"] = pip[0].position + Vector2(0, -18) + one["go"]
 
 
 static func _stand(view: MapView, cell: Vector2i, piece: String) -> void:

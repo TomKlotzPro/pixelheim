@@ -200,11 +200,14 @@ def out(draw, w, h):
 
 
 def w_nettle(bent):
+    """Broad toothed leaves in pairs, well apart on a stem that shows between them: drawn narrow and close, it was a little fir."""
     def d(c):
-        for x, top, k in ((8, 9, 0), (14, 3, 1), (20, 8, 2)):
-            way = curve((14 + (x - 14) * .5, 29), (x, 20), (x + bent * 2, top + bent * 3)); stem(c, way, .8, .6, 'mire', (4, 3, 2))
-            for j, i in enumerate((10, 20, 30)): px, py = way[i]; l = 6.4 - j; [leaf(c, px, py, a, l, 2, 'pine', (4, 3, 2), vein=False) for a in (8 + j * 10 - bent * 25, 172 - j * 10 + bent * 25)]
-            leaf(c, *way[-1], 90, 4, 1.6, 'pine', (5, 4, 3), vein=False)
+        way = curve((14, 31), (13, 22), (14 + bent * 2, 5 + bent * 2)); stem(c, way, 1.2, .8, 'mire', (4, 3, 2))
+        for y, long, up in ((25, 8.5, 12), (18, 11.5, 24), (11, 8.5, 34)):
+            x = min(way, key=lambda q: abs(q[1] - y))[0]
+            for s in (0, 180): leaf(c, x, y, s + (1 if s == 0 else -1) * (up - bent * 30), long, long * .36, 'grass', (3, 1, 0), teeth=4, vein=False)
+            if y < 20: [c.dot(int(x + s * 3), int(y + 2 + j), C('mire', 4 - j % 2)) for s in (-1, 1) for j in range(3 if s < 0 else 2)]
+        for a in (55, 125, 90): leaf(c, *way[-1], a, 4, 1.5, 'grass', (4, 3, 2), vein=False)
     return out(d, 28, 32)
 
 

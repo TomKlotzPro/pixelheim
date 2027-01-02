@@ -3,7 +3,7 @@
   "id": "alchemy_1",
   "title": "They Burst",
   "who": "alchemist_vex",
-  "when": [{"kind": "townTier", "tier": 1}],
+  "when": [{"kind": "townTier", "tier": 2}],
   "order": 71,
   "trade": {"id": "alchemy", "step": 1},
   "beats": [
