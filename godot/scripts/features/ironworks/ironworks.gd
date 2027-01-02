@@ -13,7 +13,7 @@ const FAMILY := "ironworks"
 const FOOT := Vector2(759, 272)
 const TOP := Vector2(760, 150)
 ## The rows of cells the furnace stands on, and the floor lies on.
-const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2), Rect2i(49, 23, 5, 2)]
+const STANDS := [Rect2i(45, 15, 5, 1), Rect2i(45, 16, 7, 1), Rect2i(40, 17, 8, 2), Rect2i(41, 15, 3, 1), Rect2i(49, 23, 5, 2)]
 ## Where no dead tree is drawn: round them, and before them to the road.
 const CLEAR := [Rect2i(39, 13, 14, 6), Rect2i(49, 19, 5, 7)]
 ## The rails to the heap, from the founder's side of the furnace.
@@ -26,6 +26,15 @@ const GLOW := 52
 const THROAT := 40
 const PEAK := 0.3
 const BLAZE_FPS := 9.0
+## The heads of a rail in its cell, across it or along, and the runs of each that
+## catch the light: [from, how long]. The moon's, or a fire's within so far.
+const HEADS := [5, 10]
+const RUNS := [[1, 5], [9, 3], [3, 7], [11, 4]]
+const MOONLIT := Color(0.66, 0.76, 0.94, 0.7)
+const FIRELIT := Color(1.0, 0.72, 0.34, 0.75)
+const LIT_FROM := 64.0
+## Its pigs of iron, piled by the yard for whoever carts them off.
+const PIGS := Vector2i(41, 15)
 const META := "casting_floor"
 const POT := "slag_pot"
 
@@ -49,7 +58,11 @@ func build(view: MapView, slices: Slicer) -> void:
 			rail.position = Vector2(RAILS[i] * TILE) + Vector2(TILE / 2.0, TILE)
 			rail.add_to_group("decor")
 			view.ground.add_child(rail)
+		_rails_shine(view)
 		_furnace(view)
+		var pigs := WorldArt.sprite(FAMILY, "pigs")
+		see_through(pigs)
+		cast(view, stand_on(view, pigs, PIGS, Vector2(TILE * 1.5, TILE - 2)).position + Vector2(TILE * 1.5, 0), 40, 14)
 		view.set_meta(META, CastingFloor.new(view, point("flame")))
 		view.set_meta(POT, SlagPot.new(view))
 		for cell in taken():
@@ -108,6 +121,35 @@ static func _furnace(view: MapView) -> void:
 	light.set_meta("pulse", true)
 	view.props.add_child(light)
 	SettlementsLayer.add_smoke_thread(view, point("throat") - Vector2(0, 14), "furnace").light_mask = 0
+
+
+## The heads of every rail of the map, worn bright, catching what light there is
+## of a night. Drawn once, when all its fires stand.
+static func _rails_shine(view: MapView) -> void:
+	var lines := {}
+	for i in RAILS.size():
+		lines[RAILS[i]] = DungeonLook.ways_of(RAILS, i)
+	for piece: Dictionary in view.workings.get("pieces", []):
+		if String(piece["art"]).begins_with("rail_"):
+			lines[piece["cell"]] = int(String(piece["art"]).trim_prefix("rail_"))
+	var shine := Node2D.new()
+	shine.material = Lights.unshaded()
+	shine.visible = false
+	shine.add_to_group("decor")
+	shine.draw.connect(func() -> void:
+		var fires := view.props.get_children().filter(func(one: Node) -> bool: return one is PointLight2D)
+		for cell: Vector2i in lines:
+			var across: bool = lines[cell] & 5 == 0
+			if not across and lines[cell] & 10 != 0:
+				continue
+			var at := Vector2(cell * TILE)
+			var lit := fires.any(func(fire: PointLight2D) -> bool: return fire.position.distance_to(at) < LIT_FROM)
+			for i in HEADS.size():
+				var run: Array = RUNS[absi(hash([cell, i])) % RUNS.size()]
+				var from := Vector2(run[0], HEADS[i]) if across else Vector2(HEADS[i], run[0])
+				shine.draw_rect(Rect2(at + from, Vector2(run[1], 1) if across else Vector2(1, run[1])), FIRELIT if lit else MOONLIT))
+	view.ground.add_child(shine)
+	view.night_glows.append(shine)
 
 
 ## The floor's iron on `view`, or its founder's pot, by its meta; or null.

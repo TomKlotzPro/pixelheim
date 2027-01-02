@@ -22,6 +22,9 @@ const LEAVES := 0.2
 ## A pack's home and round it, trodden.
 const CAMP := [-0.55, 0.0]
 const CAMP_REACH := 2.3
+## The yards trodden as bare, by map: before Blackiron's furnace, where the heat
+## keeps the snow off as well.
+const YARDS := {"blackiron": Rect2i(39, 16, 13, 4)}
 ## The trails feet have worn over the open country between the places on it
 ## (a camp, a landmark, a chest, the roads), by map, each the cells it bends
 ## at. Paint alone: any ground is walked as well. Worn this deep, TRAIL_WIDE
@@ -55,7 +58,7 @@ const TRAILS := {
 		[Vector2i(23, 20), Vector2i(17, 19), Vector2i(11, 18), Vector2i(7, 17), Vector2i(4, 20)],
 		[Vector2i(22, 21), Vector2i(21, 24), Vector2i(21, 27), Vector2i(24, 30), Vector2i(30, 29), Vector2i(32, 27)],
 		[Vector2i(28, 21), Vector2i(27, 24), Vector2i(29, 27), Vector2i(32, 27)],
-		[Vector2i(28, 17), Vector2i(33, 17), Vector2i(38, 17), Vector2i(41, 19)],
+		[Vector2i(28, 17), Vector2i(33, 17), Vector2i(36, 18), Vector2i(40, 19)],
 		[Vector2i(7, 17), Vector2i(8, 12), Vector2i(12, 7), Vector2i(20, 6), Vector2i(25, 6)],
 	],
 }
@@ -88,8 +91,8 @@ static func blank(size: Vector2i) -> Image:
 	return image
 
 
-## The cells trodden round each camp of a map, {cell: true}: a night pack
-## keeps none.
+## The cells trodden round each camp of a map, and its yard's (YARDS),
+## {cell: true}: a night pack keeps none.
 static func camped(map_id: String) -> Dictionary:
 	var out := {}
 	for spawn: Dictionary in Bestiary.spawns_on(map_id):
@@ -99,6 +102,9 @@ static func camped(map_id: String) -> Dictionary:
 			for x in range(-3, 4):
 				if Vector2(x, y).length() <= CAMP_REACH:
 					out[Vector2i(int(spawn["x"]) + x, int(spawn["y"]) + y)] = true
+	var yard: Rect2i = YARDS.get(map_id, Rect2i())
+	for i in yard.get_area():
+		out[yard.position + Vector2i(i % yard.size.x, i / yard.size.x)] = true
 	return out
 
 

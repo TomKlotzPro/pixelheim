@@ -18,7 +18,7 @@ func every_second(world: World) -> void:
 	var hero := world.player.position
 	if HarnessFlags.given().has("--tapped") and iron.tapped == -INF:
 		iron.tap(now, float(HarnessFlags.given().value("--tapped")))
-	iron.keep(now, hero)
+	iron.keep(now, hero, Seasons.now(GameState).w > 0.5)
 	pot.world = world
 	pot.keep(GameState.world.steps, now)
 	# The top of whichever is nearer, this or the great wheel's (its own feature's).

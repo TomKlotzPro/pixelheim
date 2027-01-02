@@ -5,7 +5,10 @@ and the iron itself. python -B ironworks.py [folder] packs assets/world/ironwork
 how the iron goes, for shaders/casting.gdshader: red how far it has run to get there, in pixels, green how soon it is cold."""
 import sys
 from places_fort import *
+from furniture_garden import watering_can
 from headframe import LAMP_KEY, PIT_LAMP
+from indoors_blackiron import boot_pair
+from things_village import BREECHES, SHIRT, box, grain, hung, tuft
 
 W_, H_ = 116, 128
 G, CX = 120, 48                # the ground, and the middle of the stack and of its arch
@@ -295,9 +298,85 @@ def bar():
     return done(c, 30, hand=[27, 4])
 
 
+def pit_ring():
+    """Three yards of somebody's own earth, carried up by the bucket, and whitewashed stones so that no cart forgets it."""
+    c, yy, xx = canvas(58, 34)
+    cx, cy, n = 28, 16, noise(34, 58, 5, 23, 4)
+    far = ((np.abs(xx - cx) / 23) ** 2.7 + (np.abs(yy - cy) / 11) ** 2.7) ** (1 / 2.7)
+    c.fill(far < .94, 'soil', np.where(n > .55, 2, 1))
+    c.fill(far + (n - .5) * .5 < .78, 'grass', np.where(n > .6, 3, 2))
+    c.fill(far + (n - .5) * .7 + (xx - yy) * .004 < .42, 'grass', np.where(n > .5, 4, 3))
+    for k in range(18):
+        a = k / 18 * 2 * np.pi + .1
+        co, si = np.cos(a), np.sin(a)
+        x, y, r = cx + 23 * np.sign(co) * abs(co) ** .76, cy + 11 * np.sign(si) * abs(si) ** .76, 2.1 + (k * 7 % 4) * .24
+        if k == 4:
+            x, y = x + 2, y + 3                                 # a cart did, once
+        lay(c, ball, x, y, r, r * .78, 'plaster', (5, 4, 3, 1))
+    ink(c)
+    for k, (x, y) in enumerate(((14, 15), (20, 9), (37, 11), (42, 17), (31, 23), (18, 21), (24, 17))):
+        tuft(c, x, y, 3, 2 + k % 2)
+    for x, y in ((17, 18), (35, 8), (39, 21), (25, 24)):
+        c.dot(x, y, C('plaster', 5)); c.dot(x + 1, y, C('gilt', 3))
+    return done(c, cx, flat=True)
+
+
+def pit_lamp():
+    """It is given a lamp of its own at night, and the can lives under it."""
+    c, yy, xx = canvas(30, 42)
+    g = 37
+    lay(c, rod, [(19, g), (18, 24), (19, 9)], 1.2, 'oak', 3)
+    lay(c, rod, [(20, 11), (13, 9), (7, 10)], .9, 'oak', 3)
+    lay(c, rod, [(18, 17), (13, 10)], .6, 'oak', 2)
+    c.map(4, 11, PIT_LAMP, LAMP_KEY)
+    can, _ = watering_can()
+    c.put(can, 1, g - can.h + 2)
+    firelit(c, (9, 18), 20, (1, 0, -1, -2))
+    ink(c)
+    return done(c, 15, flame=[9, 18])
+
+
+def pit_washing():
+    """Monday's, at Blackiron: it goes in black and comes out grey. Nobody knows whose the yellow one is, or how."""
+    w, h = 62, 42
+    c, yy, xx = canvas(w, h)
+    x0, x1, g = 8, 51, 36
+    rope = lambda x: int(round(9 + 5 * 4 * (x - x0) / (x1 - x0) * (1 - (x - x0) / (x1 - x0))))
+    lay(c, lambda n: n.map(10, rope(14) + 1, BREECHES, key(cinders='012345')))
+    lay(c, lambda n: n.map(20, rope(26) + 1, SHIRT, key(thatch='012345')))
+    lay(c, hung, rope, 34, 9, 13, 'soot', 4, 2)
+    lay(c, hung, rope, 44, 4, 6, 'cinders', 3, 1)
+    for x, lean in ((x0 - 2, 1), (x1 - 1, 0)):                  # two props the mine had finished with
+        for y in range(4, g + 1):
+            o = lean * (y < 20) + (y > 28)
+            for i, t in enumerate((4, 3, 1)):
+                c.dot(x + i + o, y, C('oak', t))
+        grain(c, box(c, x + 1, 12, x + 1, g), x, 3, True); c.rect(x + lean, 4, x + 1 + lean, 4, C('oak', 5))
+        c.rect(x + lean, 10, x + 2 + lean, 10, C('blackiron', 2))
+    ink(c)
+    for x in range(x0 + 1, x1):
+        c.dot(x, rope(x), C('drift', 5 if x % 4 else 3))
+    for x in (12, 18, 23, 28, 35, 41, 46):
+        c.rect(x, rope(x) - 1, x, rope(x) + 1, C('oak', 5)); c.dot(x + 1, rope(x) + 1, C('oak', 2))
+    return done(c, 29.5, sway=[[9, rope(x0 + 2), 41, g - rope(x0 + 2) - 4]])
+
+
+def pit_boots():
+    """Nobody has ever gone into that house in his boots. One of them has not been anybody's for some time, and is doing very well."""
+    c, yy, xx = canvas(50, 24)
+    g = 19
+    for x, tall, ramp in ((3, 9, 'boot'), (14, 8, 'soot'), (25, 7, 'cocoa')):
+        lay(c, lambda n: boot_pair(n, x, g, tall, ramp))
+    lay(c, lambda n: n.map(37, g - 7, ['.4332', '.4321', '.3221', '.3221', '43221', '32221', 'kkkkk'], {**{q: C('tan', int(q)) for q in '1234'}, 'k': C('soot', 1)}))
+    c.map(35, g - 11, ['..rR...', '.RrrgR.', 'gGrgRrg', '.gGGgg.', '..gGg..'], {'r': C('wine', 4), 'R': C('red', 3), 'g': C('leaf', 3), 'G': C('leaf', 4)})
+    ink(c)
+    return done(c, 23)
+
+
 def pieces():
     out = {'furnace': furnace(), 'casting': casting(), 'slag_heap': slag_heap(), 'pigs': pigs(), 'ladle_full': ladle(True), 'ladle_empty': ladle(False), 'bar': bar()}
     out['slag_poured'] = done(slag_poured(), 45)
+    out |= {'pit_ring': pit_ring(), 'pit_lamp': pit_lamp(), 'pit_washing': pit_washing(), 'pit_boots': pit_boots()}
     flames = [blaze(f) for f in range(6)]
     out['blaze'] = done(flames, 21)
     return out

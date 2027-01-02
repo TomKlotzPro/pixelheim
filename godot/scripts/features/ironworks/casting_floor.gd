@@ -24,10 +24,13 @@ const ENERGY := 0.6
 const RISES := 2.0
 const DIES := 26.0
 const SPARKS_OVER := Vector2(64, 58)
+## Where the snow steams off it in winter (no rain falls in the Ash's air).
+const STEAMS := [Vector2(672, 284), Vector2(716, 290), Vector2(790, 266)]
 
 var tapped := -INF
 var _light: PointLight2D
 var _sparks: Sprite2D
+var _steam: Array[Sprite2D] = []
 var _dying: Tween
 
 
@@ -65,10 +68,15 @@ func _init(view: MapView, mouth: Vector2) -> void:
 	_sparks.z_index = 6
 	_sparks.add_to_group("decor")
 	view.props.add_child(_sparks)
+	for at_steam: Vector2 in STEAMS:
+		_steam.append(SettlementsLayer.add_smoke_thread(view, at_steam, "steam"))
 
 
-## Each second: cold, it is let out again once the hero is there to see it.
-func keep(now: float, hero: Vector2) -> void:
+## Each second: cold, it is let out again once the hero is there to see it; and
+## it steams while there is `snow` on the ground.
+func keep(now: float, hero: Vector2, snow: bool) -> void:
+	for steam in _steam:
+		steam.visible = snow
 	if GameState.settings.reduce_motion:
 		if tapped == -INF:
 			tap(now, HALF_COOLED)
