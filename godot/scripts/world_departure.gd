@@ -195,6 +195,12 @@ func on_player_died() -> void:
 		fall.open()
 		world.arrival.drop_ahead()
 		return
+	# One in a night that is only told ends the telling.
+	if GameState.told != "" and GameState.progression.bells != Bells.DAWN:
+		await fall.close()
+		await RetellFeature.back(world, "fell")
+		fall.open()
+		return
 	# A fall on the Night of Bells wakes in the inn's doorway, the beat set
 	# out again.
 	if world.night.running():

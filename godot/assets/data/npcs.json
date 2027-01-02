@@ -32,6 +32,14 @@
           "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
+      "evening": {
+        "mapId": "town",
+        "x": 12,
+        "y": 6,
+        "face": "down",
+        "when": {"kind": "chosen"},
+        "lines": ["I used to go in at dark. Then somebody saved my evenings, so I use them."]
+      },
       "wander": false,
       "lines": [
         "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance.",

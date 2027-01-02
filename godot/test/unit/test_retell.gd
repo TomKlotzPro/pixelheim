@@ -209,3 +209,74 @@ func test_another_hero_ends_it() -> void:
 	assert_true(state.clear_slot(2))
 	assert_eq(state.told, "", "deleted from the saves in the middle of it")
 	assert_true(state.standing_in)
+
+
+## A hero from before the night, and one whose night is over by `way`.
+func _state_at(minute: int, way := "") -> Node:
+	var state: Node = autofree(GameStateScript.new())
+	state.apply(SaveCodec.parse_any(FileAccess.get_file_as_string("res://test/fixtures/alpha/king.save")))
+	state.progression = ProgressionState.new()
+	state.progression.prologue = Prologue.DONE
+	state.settlement.realm = {}
+	state.world.steps = Ascent.at_minute(minute, 0.0)
+	if way != "":
+		for id: String in [Finale.WAY + way, Bells.dawn_id(), Bells.collar_id(), Story.ending_scene(Homecoming.HOME)]:
+			state.mark_seen(id)
+	return state
+
+
+func test_only_who_has_finished_hears_of_it_and_of_an_evening() -> void:
+	assert_false(Retell.may(_state_at(20 * 60)), "a story still going")
+	var state := _state_at(20 * 60, Finale.HOLD)
+	assert_true(Retell.may(state), "its first evening")
+	for minute: int in [9 * 60, 14 * 60, 23 * 60 + 30]:
+		state.world.steps = Ascent.at_minute(minute, 0.0)
+		assert_false(Retell.may(state), "at %d:%02d" % [minute / 60, minute % 60])
+	state.world.steps = Ascent.at_minute(18 * 60, 0.0)
+	assert_true(Retell.may(state), "at dusk")
+	var old: Node = autofree(GameStateScript.new())
+	old.apply(SaveCodec.parse_any(FileAccess.get_file_as_string("res://test/fixtures/alpha/king.save")))
+	old.world.steps = Ascent.at_minute(20 * 60, old.world.steps)
+	assert_true(Retell.may(old), "a save from before the three ways")
+	assert_eq(Retell.left(old.progression), Retell.ASKED, "who has none of them behind them")
+
+
+func test_she_asks_for_what_wasnt_lived_then_for_any_of_them() -> void:
+	var state := _state_at(20 * 60, Finale.SIT)
+	assert_eq(Retell.left(state.progression), [Finale.MARCH, Finale.HOLD] as Array[String])
+	assert_true(Retell.has(Finale.SIT, state.progression), "the lived one has its picture")
+	assert_false(Retell.has(Finale.HOLD, state.progression))
+	state.mark_seen(Retell.TOLD + Finale.MARCH)
+	assert_eq(Retell.left(state.progression), [Finale.HOLD] as Array[String])
+	assert_true(Retell.has(Finale.MARCH, state.progression))
+	state.mark_seen(Retell.TOLD + Finale.HOLD)
+	assert_eq(Retell.left(state.progression), Retell.ASKED, "all told: any of them again")
+
+
+## Each way opens whatever the hero never had, with one word of Maren's for it.
+func test_what_a_way_wants_is_lent() -> void:
+	for way in Finale.WAYS:
+		var state := _state_at(20 * 60, Finale.HOLD if way != Finale.HOLD else Finale.SIT)
+		var said: String = Retell.of(way)[Retell.word(way, state)]
+		assert_ne(said, Retell.of(way)["sets"], way + ": she says what is lent")
+		state.tell(way)
+		assert_eq(Retell.word(way, state), "sets", way + ": nothing is wanting any more")
+		assert_false(Bells.over(state.progression), way + ": that night is still to come")
+		if way == Finale.MARCH:
+			assert_true(Ascent.may_order(state), "the order can be given")
+		if way == Finale.SIT:
+			assert_true(Sit.left(state.progression).is_empty(), "everyone can be asked")
+		Retell.close(state)
+		assert_ne(Retell.word(way, state), "sets", way + ": and lent for that night alone")
+
+
+func test_every_way_has_all_its_words() -> void:
+	for lang: String in ["en", "fr"]:
+		Text.apply(lang)
+		for way in Finale.WAYS:
+			var row := Retell.of(way)
+			for key: String in ["asks", "tells", "sets", "maren", "name", "picture"]:
+				assert_ne(String(row[key]), "", "%s %s" % [way, key])
+			assert_gt(row["says"].size(), 0)
+			for said: Dictionary in row["says"]:
+				assert_false(Npcs.by_id(said["who"], []).is_empty(), said["who"])

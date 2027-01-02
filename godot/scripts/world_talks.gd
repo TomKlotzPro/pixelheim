@@ -152,7 +152,7 @@ func talk(npc: Dictionary) -> void:
 		GameState.mark_seen(KEEPER_MET)
 		_ask_forgetting(_saying(npc, ([heard] if heard != "" else []) + own), box)
 		return
-	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
+	if not _ask_evening(npc, box) and not _ask_choice(npc, box) and not RetellFeature.asks(world, npc, box):
 		_own_talk(npc, box)
 
 

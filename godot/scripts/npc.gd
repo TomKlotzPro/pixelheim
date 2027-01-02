@@ -481,6 +481,9 @@ func _refresh_mark() -> void:
 		if data.has("wayside") and not data.has("asks") and not GameState.world.wayside.has(data["wayside"]) or data.get("waits", false) \
 				or data.get("reports", false) and not Guard.report(GameState).is_empty():
 			kind = "offer"
+		# Maren, for the last night told another way.
+		if kind in ["", "waiting"] and id == RetellFeature.ASKER and Retell.wants(GameState):
+			kind = "offer"
 		# On the Night of Ash, the survivor its step waits on (PIX-426): where
 		# the arrow and the map's goal point.
 		if GameState.progression.prologue != Prologue.DONE and id == Prologue.goal(GameState.progression.prologue)["who"]:
