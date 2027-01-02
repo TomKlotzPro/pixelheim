@@ -1387,7 +1387,7 @@
     "prizeGold": 30,
     "prizeItem": "festival_pie",
     "prizeCount": 3,
-    "stalls": [{"x": 42, "y": 32, "art": "fair_red"}, {"x": 46, "y": 32, "art": "fair_teal"}],
+    "stalls": [{"x": 43, "y": 32, "art": "fair_teal"}, {"x": 47, "y": 32, "art": "fair_red"}],
     "barker": {"x": 40, "y": 27},
     "handcart": {"x": 40, "y": 35}
   },

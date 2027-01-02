@@ -127,6 +127,10 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 		assert_false(stall.has("tile"), "a tent drawn whole, not a tile of a sheet")
 		assert_false(TentArt.about(art).is_empty(), "%s: a tent" % art)
 		assert_true(Rect2(square.grow(1).position * MapView.TILE, square.grow(1).size * MapView.TILE).intersects(_shown(stall)), "%s by the square" % art)
+		# The Five in bronze, on the same row.
+		var five: Dictionary = Yards.WORKS.filter(func(work: Dictionary) -> bool: return work["art"] == "five_in_bronze")[0]
+		var bronze := Rect2(Vector2((five["cell"].x + 1.5) * MapView.TILE, (five["cell"].y + 1) * MapView.TILE) - WorldArt.foot("things", "five_in_bronze"), WorldArt.size("things", "five_in_bronze"))
+		assert_false(bronze.intersects(_shown(stall)), "%s clear of the Five" % art)
 	for age in range(1, Town.MAX_TIER + 1):
 		var paved := Streets.plan("town", TownYards._town(age)["map"].grid, age)
 		var said := "age %d, a festival" % age
@@ -145,7 +149,7 @@ func test_the_festivals_tents_stand_whole_by_the_square_off_its_streets() -> voi
 					assert_false(lamps.any(func(lamp: Vector2i) -> bool: return _near(at, lamp)), "%s: %s a cell clear of the lamps" % [said, at])
 			assert_eq(paved.get(cells[0], ""), paved.get(cells[1], ""), "%s: the tent at %s on one paving" % [said, cells[0]])
 			var hidden := Town.gathering_spots(map).filter(func(spot: Vector2i) -> bool: return _shown(stall).intersects(Rect2(spot * MapView.TILE - Vector2i(0, HEAD), Vector2(MapView.TILE, MapView.TILE + HEAD))))
-			hidden += map.covered.keys().filter(func(at: Vector2i) -> bool: return at.y < cells[0].y and at not in lamps and _shown(stall).intersects(Rect2(at * MapView.TILE, Vector2.ONE * MapView.TILE)))
+			hidden += map.covered.keys().filter(func(at: Vector2i) -> bool: return at.y < cells[0].y and at not in lamps and _paints(stall, Rect2i(at * MapView.TILE, Vector2i.ONE * MapView.TILE)))
 			assert_eq(hidden, [], "%s: nobody and nothing behind the tent at %s" % [said, cells[0]])
 
 
@@ -306,6 +310,14 @@ func _shown(stall: Dictionary) -> Rect2:
 	var facts := TentArt.about(String(stall["art"]))
 	var size := Vector2(float(facts["wide"]), float(facts["tall"]))
 	return Rect2(Vector2(_tent(stall)[1] * MapView.TILE) + Vector2(-size.x / 2.0, MapView.TILE - size.y), size)
+
+
+## Whether its picture has a pixel in `box`: one may stand by the slope of its cloth.
+static func _paints(stall: Dictionary, box: Rect2i) -> bool:
+	var picture := WorldArt.texture("tents", stall["art"]).get_image()
+	var at := Vector2i((Vector2((_tent(stall)[0] + Vector2i.ONE) * MapView.TILE) - WorldArt.foot("tents", stall["art"])).round())
+	var part := Rect2i(at, picture.get_size()).intersection(box)
+	return part.has_area() and picture.get_region(Rect2i(part.position - at, part.size)).get_used_rect().has_area()
 
 
 ## The two cells a festival's tent stands across, from its left.
