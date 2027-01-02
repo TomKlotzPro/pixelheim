@@ -148,13 +148,6 @@ const SETS := {
 		",,,,,,p",
 		"f,wooof",
 	],
-	# What flowers first where a fire went.
-	"fireweed": [
-		"..z.z..",
-		"z.zz.z.",
-		".z.z.zz",
-		"..z....",
-	],
 	"lupins": [
 		"...2.2..",
 		".2.222..",
@@ -204,7 +197,6 @@ const PIECES := {
 	"w": {"in": ["spring"], "blocks": 4},
 	"n": {"in": ["rock_burnt_1", "rock_burnt_2"], "blocks": 1},
 	"p": {"in": ["pine_small_1", "pine_small_2"]},
-	"z": {"in": ["fireweed_1", "fireweed_2", "fireweed_3"]},
 	"1": {"in": ["flower_red_1", "flower_red_2"], "flat": true},
 	"2": {"in": ["flower_lilac_1", "flower_lilac_2"], "flat": true},
 	"3": {"in": ["flower_white_1", "flower_white_2"], "flat": true},
