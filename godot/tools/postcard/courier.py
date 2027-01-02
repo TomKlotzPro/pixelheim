@@ -322,21 +322,47 @@ def snikt():
 
 
 def signe():
-    im = sea(5); rock = [hx(c) for c in PAINTBOX['stone']]; d = ImageDraw.Draw(im)
-    for k, pts in enumerate((((0, 122), (0, 86), (40, 80), (96, 88), (150, 98), (190, 122)), ((0, 122), (0, 96), (52, 94), (120, 104), (160, 122)))): d.polygon(pts, fill=rock[3 - k]); d.line(pts[1:-1], fill=rock[4], width=2)
-    [put(im, 'hands_quay', 'gull_stand' if k % 4 else 'gull_peck', x, y, flip=k % 3 == 0, shaded=False) for k, (x, y) in enumerate(((12, 90), (30, 86), (50, 86), (70, 90), (90, 92), (112, 97), (134, 101), (20, 104), (44, 102), (66, 106), (92, 110), (118, 114)))]; put(im, 'hands_quay', 'gull_up', 196, 40, shaded=False); put(im, 'hands_quay', 'gull_up', 230, 58, flip=True, shaded=False); put(im, 'hands_quay', 'gull_up', 168, 70, shaded=False); return im
+    im = sea(5); cliff = cut('isle_gulls', 'cliff'); laid(im, cut('isle_gulls', 'cliff_far'), 196, 62); laid(im, cliff, -8, 40); px = cliff.load(); head = lambda x: 40 + next(y for y in range(cliff.height) if px[x + 8, y][3] > 200)
+    put(im, 'isle_gulls', 'slate', 26, head(26) + 4); who(im, 'signe', 54, head(54) + 5, 'right'); [put(im, 'isle_gulls', 'puffin', x, head(x) + 4, k % 4, flip=k % 3 == 1, shaded=False) for k, x in enumerate((74, 88, 103, 117, 132, 147, 164, 180, 196, 210))]; put(im, 'isle_gulls', 'puffin_walk', 38, head(38) + 9, 1, shaded=False); return im
 
 
 def constance():
-    im = painted('world/hands_post_room', 84, 26); rnd = random.Random(6)
-    for k, x in enumerate((106, 172, 238)):
-        for row, y in ((0, 36), (1, 104)): [laid(im, cut('hands_post', f'small_{rnd.choice(("blue", "brown", "cream"))}', rnd.randrange(3)), x - 84 + 12 + dx, y - 26 + 4 + dy) for dx, dy in ((0, 6), (10, 2), (4, -2))[:1 + (k + row) % 3]]
-    laid(im, cut('hands_post', 'dove', 0), 196, 84); return im
+    """Her twelve storeys of pigeonholes go on up, out of the picture."""
+    im = sea(9, 66); s = [hx(c) for c in PAINTBOX['sand']]; ridge(im, s[3], s[4], 84, 3, 9); ridge(im, s[2], s[3], 110, 2, 19); tower = cut('isle_letters', 'office'); shade(im, 74, 104, 56); laid(im, tower, 74 - tower.width // 2, 104 - tower.height)
+    put(im, 'isle_letters', 'line', 222, 92); put(im, 'isle_letters', 'table', 150, 110); who(im, 'constance', 118, 112, 'right'); [put(im, 'isle_letters', n, x, y, shaded=False) for n, x, y in (('bottle', 206, 116), ('sealed', 28, 114), ('gull', 240, 110), ('paper_boat_wet', 240, 76))]; return im
 
 
 def agatha():
-    im = sea(12); put(im, 'things', 'boat_sail', 176, 74, shaded=False); s = [hx(c) for c in PAINTBOX['sand']]; ridge(im, s[3], s[4], 92, 4, 7); ridge(im, s[2], s[3], 112, 2, 17); [ImageDraw.Draw(im).ellipse([x - r, y - r, x + r, y + r], fill=c, outline=hx('2e2036')) for x, y, r, c in ((120, 104, 5, hx('a6a5b2')), (136, 108, 5, hx('a6a5b2')), (150, 102, 5, hx('b84a2e')), (164, 109, 3, hx('fff1ea')))]
-    put(im, 'things', 'crates_stack', 34, 108); put(im, 'things', 'barrel', 58, 112); who(im, 'pit_old', 92, 112, 'right'); who(im, 'smuggler', 208, 108, 'left'); return im
+    im = sea(12, 50); s = [hx(c) for c in PAINTBOX['sand']]; ridge(im, s[3], s[4], 62, 3, 7); g = [hx(c) for c in PAINTBOX['grass']]; ridge(im, g[3], g[4], 78, 2, 17); laid(im, cut('isle_pirates', 'court'), -6, 84)
+    put(im, 'isle_pirates', 'plane_1', 232, 80); put(im, 'isle_pirates', 'hull_rust', 52, 88); put(im, 'isle_pirates', 'perch', 126, 80); put(im, 'isle_pirates', 'cannon', 176, 78); who(im, 'pirate_agatha', 92, 106, 'right'); figure(im, 'beasts', 'pig', 206, 108, 6)
+    [put(im, 'isle_pirates', n, x, y, shaded=False) for n, x, y in (('ball_ours', 186, 104), ('ball_theirs', 176, 116), ('ball_ours', 150, 110), ('cup_1', 22, 108))]; return im
+
+
+def vesna():
+    im = dusk(61, 'basalt'); cone = cut('isle_smoke', 'cone'); laid(im, cone, -18, 92 - cone.height); put(im, 'isle_smoke', 'tree', 200, 108); put(im, 'isle_smoke', 'bench', 40, 116); put(im, 'isle_smoke', 'rack', 88, 112); who(im, 'vesna', 128, 114); im = late(im, 61); laid(im, cut('isle_smoke', 'cone', lit=True), -18, 92 - cone.height); laid(im, cut('isle_smoke', 'tree', lit=True), 200 - 65, 108 - 112); return im
+
+
+def anselm():
+    """Patience from above, as he draws her: her shell, her oaks, her goats; and her eye, on him."""
+    im = Image.new('RGBA', (W, H)); w = [hx(c) for c in PAINTBOX['water']]; rect(im, 0, 0, W, H, w[3]); rnd = random.Random(8); [rect(im, rnd.randrange(W), rnd.randrange(H), rnd.randrange(8, 34), 1, rnd.choice((w[4], w[2], w[4]))) for _ in range(70)]
+    about = json.load(open(f'{GODOT}/assets/world/isle_turtle/turtle.json')); things = _open('world/isle_turtle/things'); mid = (-22, 62); piece = lambda n: things.crop((about['things'][n][0], about['things'][n][1], about['things'][n][0] + about['things'][n][2], about['things'][n][1] + about['things'][n][3]))
+    hw, hh, fx, fy = about['head']; laid(im, _open('world/isle_turtle/head').crop((0, hh * 2, hw, hh * 3)), mid[0] + 214 - fx, mid[1] - fy); laid(im, _open('world/isle_turtle/shell'), mid[0] - about['shell'][0], mid[1] - about['shell'][1])
+    for n, x, foot in (('oak_a', 26, 46), ('oak_c', 112, 56), ('hut', 66, 64), ('young_b', 138, 88), ('bush_a', 20, 112), ('desk', 92, 92), ('goat_0_side', 46, 98), ('goat_1_graze', 128, 108), ('goat_2_front', 62, 112)): what = piece(n); shade(im, x, foot, int(what.width * 0.7)); laid(im, what, x - what.width // 2, foot - what.height)
+    who(im, 'anselm', 92, 84); return im
+
+
+def bertil():
+    """The burnt bank west of the bridge: his five pegs, and what has come up round them."""
+    im = day(71, 'ashfield', sky=DAY, hills=('8d8a9a', 'a7a3ac', '6a6272', '837a84')); g = [hx(c) for c in PAINTBOX['grass']]; d = ImageDraw.Draw(im); rnd = random.Random(5); trees = (('oak_young_2', 40, 100), ('ash_young_2', 92, 92), ('fir_young_2', 150, 96), ('yew_young_2', 118, 114), ('oak_young_1', 196, 110))
+    for k, far, wide in ((2, 20, 26), (3, 15, 20), (4, 12, 9)):
+        for _, x, foot in trees:
+            for _ in range(7): dx, dy, r = rnd.randint(-far, far), rnd.randint(-far // 4, far // 4), rnd.randint(wide // 2, wide); d.ellipse([x + dx - r // 2, foot + dy - r // 9 - 1, x + dx + r // 2, foot + dy + r // 9 + 1], fill=g[k])
+    for n, x, foot in sorted(trees, key=lambda t: t[2]): put(im, 'felled', n, x, foot)
+    who(im, 'bertil', 230, 108, 'left'); [put(im, 'nature', n, x, y, shaded=False) for n, x, y in (('flower_white_1', 54, 104), ('flower_blue_1', 106, 98), ('flower_white_1', 172, 102))]; return im
+
+
+def mirelle():
+    im = day(67); put(im, 'houses_bank', 'town_bank', 132, 104); [put(im, 'things', 'lantern_1', x, 108) for x in (86, 178)]; put(im, 'nature', 'oak_great', 34, 100); put(im, 'houses_homes', 'cottage_thatch', 236, 96); who(im, 'mirelle', 156, 114, 'left'); return im
 
 
 def maren():
@@ -366,7 +392,8 @@ CARDS = {
     'prudence': (prudence, WHITE, 'bell', 'coin', (246, 150)), 'bench': (bench, PAPER, 'goose', 'blot', (232, 142)), 'forge': (forge, KRAFT, 'far', 'soot', (238, 138)), 'brin': (brin, WHITE, 'fish', 'drops', (200, 142)),
     'garrick': (garrick, KRAFT, 'pick', 'soot', (238, 138)), 'pike': (pike, PAPER, 'reed', 'drops', (200, 142)), 'keep': (keep, COLD, 'tower', 'wax', (246, 148)), 'dance': (dance, PAPER, 'bell', 'ring', (222, 138)),
     'frost': (frost, COLD, 'flake', 'drops', (200, 142)), 'fafnyr': (fafnyr, PAPER, '', '', (0, 0)), 'snikt': (snikt, KRAFT, 'goose', 'cheese', (212, 142)), 'signe': (signe, WHITE, 'far', 'feather', (218, 144)),
-    'constance': (constance, PAPER, 'far', 'wax', (246, 148)), 'agatha': (agatha, KRAFT, 'far', 'ring', (222, 138)), 'pip': (pip, PAPER, 'goose', 'goose', (196, 138)), 'maren': (maren, PAPER, 'bell', 'wax', (246, 148)),
+    'constance': (constance, PAPER, 'far', 'wax', (246, 148)), 'agatha': (agatha, KRAFT, 'far', 'ring', (222, 138)), 'vesna': (vesna, KRAFT, 'far', 'soot', (238, 138)), 'anselm': (anselm, PAPER, 'far', 'blot', (232, 142)),
+    'bertil': (bertil, KRAFT, 'goose', 'petal', (226, 146)), 'mirelle': (mirelle, WHITE, 'bell', 'coin', (246, 150)), 'pip': (pip, PAPER, 'goose', 'goose', (196, 138)), 'maren': (maren, PAPER, 'bell', 'wax', (246, 148)),
 }
 
 

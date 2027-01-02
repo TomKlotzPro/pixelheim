@@ -1,5 +1,5 @@
 {
-  "about": "The one morning the post is for the courier (CourierPost; features/courier_post): a sack at their door, the day after Morvax had his answer. `cards`, each with its `art` (tools/postcard/courier.py), who signs it (`who`, by id: nobody writes twice; `signs`, the name on it), what they say, or what is `seen` on one that says nothing, and the `slot` it can take. It is written only by somebody who is there, when all it goes by is so: the `way` the night went, what became of the `collar` (thrown, kept, off, or free for a night from before anybody was asked), Morvax's `answer`, the `name` the hero has (Standing.rank), a `tale` told, a `place` that joined, a `beast` of theirs, and any `when` (MainQuest.holds). `order`: the slots as the sack is emptied. `lead`: the Next line while it waits; `title`, over the table and in the journal; `nobody`, for the card without a name. The ids are in saves: never rename one. A line is short enough for two rows of a hand.",
+  "about": "The one morning the post is for the courier (CourierPost; features/courier_post): a sack at their door, the day after Morvax had his answer. `cards`, each with its `art` (tools/postcard/courier.py), who signs it (`who`, by id: nobody writes twice; `signs`, the name on it), what they say, or what is `seen` on one that says nothing, and the `slot` it can take. It is written only by somebody who is there, when all it goes by is so: the `way` the night went, what became of the `collar` (thrown, kept, off, or free for a night from before anybody was asked), Morvax's `answer`, the `name` the hero has (Standing.rank), a `tale` told, a `place` that joined, a `beast` of theirs, a `mark` of the story's ledger, and any `when` (MainQuest.holds). `order`: the slots as the sack is emptied. `lead`: the Next line while it waits; `title`, over the table and in the journal; `nobody`, for the card without a name. The ids are in saves: never rename one. A line is short enough for two rows of a hand.",
   "lead": "For once, there's a sack at your own door",
   "title": "For the courier",
   "nobody": "Nobody signed it",
@@ -493,6 +493,24 @@
       "tale": "pirates"
     },
     {
+      "id": "isle_breath",
+      "slot": "lived",
+      "who": "vesna",
+      "art": "vesna",
+      "signs": "Vesna",
+      "says": "There's a bubble in that piece you blew. It's your breath. It'll outlast the both of us. Don't let it go to your head.",
+      "mark": "smoke:made"
+    },
+    {
+      "id": "isle_address",
+      "slot": "lived",
+      "who": "anselm",
+      "art": "anselm",
+      "signs": "Anselm",
+      "says": "We've moved again. I'd put the new address, but it'll be history by the time this is dry.",
+      "mark": "isle:turtle:friend"
+    },
+    {
       "id": "trade_left",
       "slot": "lived",
       "who": "mines_garrick",
@@ -518,6 +536,24 @@
       "signs": "Gudrun",
       "says": "Somebody has oiled your door. It never needed oil. I've found out who, and we've had a talk.",
       "tale": "joinery_3"
+    },
+    {
+      "id": "trade_five",
+      "slot": "lived",
+      "who": "deep_bertil",
+      "art": "bertil",
+      "signs": "Bertil",
+      "says": "Went and counted your trees. Still five. It was on my way. Everything's on my way, these days.",
+      "tale": "woodcutting_3"
+    },
+    {
+      "id": "place_bolts",
+      "slot": "lived",
+      "who": "settler_mirelle",
+      "art": "mirelle",
+      "signs": "Mirelle",
+      "says": "I have a door now, with four bolts. I lock it every evening, and go round and try it from outside.",
+      "when": [{"kind": "project", "projectId": "town_bank"}]
     },
     {
       "id": "place_gulls",

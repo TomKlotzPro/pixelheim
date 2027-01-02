@@ -74,6 +74,7 @@ static func lived(state: GameStateScript) -> Dictionary:
 		"name": [Standing.rank(progression, state.settlement)],
 		"tale": seen.filter(func(mark: String) -> bool: return mark.begins_with(Tales.KEY)).map(func(mark: String) -> String: return mark.trim_prefix(Tales.KEY)),
 		"place": Realm.places().map(func(place: Dictionary) -> String: return place["id"]).filter(func(id: String) -> bool: return Realm.has_joined(id, state.settlement)),
+		"mark": seen,
 		"beast": Pets.data()["kinds"].map(func(kind: Dictionary) -> String: return kind["id"]).filter(func(id: String) -> bool: return Pets.owns(state.settlement, id)),
 	}
 
@@ -132,6 +133,6 @@ static func pick(state: GameStateScript, luck: int) -> Array[Dictionary]:
 	return cards
 
 
-## What a card tells of: a tale, a place, a beast.
+## What a card tells of: a tale, a place, a beast, or something seen to.
 static func _kind(card: Dictionary) -> String:
-	return "tale" if card.has("tale") else "place" if card.has("place") else "beast" if card.has("beast") else ""
+	return "tale" if card.has("tale") else "place" if card.has("place") else "beast" if card.has("beast") else "mark"

@@ -89,9 +89,32 @@ func test_the_sack_comes_the_morning_after_and_once() -> void:
 	assert_false(CourierPost.send(young), "nobody has anything to thank them for yet")
 
 
-## Every line has its picture, goes by things there are, and is short enough to be written by hand.
+## Every line has its picture, is short enough to be written by hand, and there is a hero it is for.
 func test_every_card_can_be_sent() -> void:
-	var isles := ["isle_gulls", "isle_letters", "boat", "pirates"]
+	var never := {}
+	for card: Dictionary in CourierPost.data()["cards"]:
+		never[card["id"]] = true
+	var lived: Array = Tales.IDS.map(func(id: String) -> String: return Tales.KEY + id) + ["smoke:made", Turtle.FRIEND]
+	for end: Array in [[], [Finale.LEASH], [Finale.LEASH, Finale.OFF], [Finale.THROWN]]:
+		for way: String in Finale.WAYS:
+			for rank in 7:
+				var state := _hero("home" if rank % 2 == 0 else "stay", end + lived + [Finale.WAY + way])
+				state.settlement.town_tier = 4
+				state.settlement.projects.assign(["pet_shop", Town.BANK])
+				state.settlement.settlers.assign(Npcs.recruits().map(func(recruit: Dictionary) -> String: return recruit["id"]))
+				for place: Dictionary in Realm.places():
+					state.settlement.realm.get_or_add("joined", {})[place["id"]] = {"day": 1}
+				for kind: Dictionary in Pets.data()["kinds"]:
+					Pets.adopt(state.settlement, kind["id"], "Sam", "")
+				for name in mini(rank, 4):
+					state.mark_seen("standing:%d" % (name + 1))
+				if rank > 4:
+					state.mark_seen(Crowning.CROWNED)
+				if rank > 5:
+					state.settlement.realm["country"] = {"name": "postmark", "cloth": "blue", "device": "tower"}
+				for id: String in _ids(CourierPost.could(state)):
+					never.erase(id)
+	assert_eq(never.keys(), [], "nobody would ever get these")
 	var ids := {}
 	var doc := CourierPost.data()
 	for card: Dictionary in doc["cards"]:
@@ -99,10 +122,6 @@ func test_every_card_can_be_sent() -> void:
 		ids[id] = true
 		assert_true(ResourceLoader.exists(CourierCard.ART % card["art"]), id)
 		assert_has(doc["order"], card["slot"], id)
-		assert_true(not Npcs.by_id(card["who"], []).is_empty() or card["who"] == "fafnyr" or card.get("tale", "") in isles, "%s: nobody is called %s" % [id, card["who"]])
-		assert_true(card.get("tale", "den") in Tales.IDS + isles, id)
-		assert_true(card.get("place", "saltmere") in Realm.places().map(func(place: Dictionary) -> String: return place["id"]), id)
-		assert_true(card.get("beast", "cat") in Pets.data()["kinds"].map(func(kind: Dictionary) -> String: return kind["id"]), id)
 		assert_gt(CourierCard.fitting(card.get("says", "")), 0, "%s is too long for its card" % id)
 	assert_eq(ids.size(), doc["cards"].size(), "each its own id")
 	assert_gt(ids.size(), 40)
