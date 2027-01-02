@@ -12,8 +12,8 @@ const TRADE := "farming"
 const ROW := 11
 const NEAR := 0.16
 ## The beat one starts at, in seconds to and fro, and how slow and how quick one may make it.
-const BEAT := 1.7
-const BEATS := Vector2(1.0, 2.3)
+const BEAT := 1.9
+const BEATS := Vector2(1.2, 2.6)
 ## A row with no more swings lost than this was cut by somebody who knows how.
 const LOST := 2
 ## What the third piece sowed, in WorldState.mown too: each handful by its number.

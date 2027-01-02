@@ -2,6 +2,8 @@ extends GutTest
 ## The fields' rules (Reaping): when a swing bites, whose beat it is, the quail's tuft, and what
 ## grows by the days alone.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
 
 func test_a_swing_bites_when_it_is_all_the_way_back() -> void:
 	assert_true(Reaping.bites(0.0))
@@ -61,6 +63,39 @@ func test_what_was_cut_is_kept_and_an_old_save_has_nothing_cut() -> void:
 	world.mown = {"brams_wheat": {"day": 12, "grade": 2, "nest": true}}
 	world.write_into(saved)
 	assert_eq(WorldState.from_dict(saved).mown, world.mown)
+
+
+func test_perrine_asks_when_it_is_gold_again_and_only_of_who_was_shown() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	state.progression.prologue = Prologue.DONE
+	state.world.steps = 20.0 * DayNight.DAY_CYCLE_STEPS
+	var asked := func() -> Array:
+		return Needs.today(state).filter(func(need: Dictionary) -> bool: return need["id"] == "want:brams_wheat")
+	assert_eq(asked.call().size(), 0, "Bram hasn't shown them")
+	state.mark_seen(Tales.KEY + "farming_1")
+	assert_eq(asked.call().size(), 1)
+	assert_false(Needs.lead("want:brams_wheat", state).is_empty(), "and can be followed")
+	state.world.mown = {"brams_wheat": {"day": 19, "grade": 2, "nest": true}}
+	assert_eq(asked.call().size(), 0, "its sheaves are still standing")
+
+
+func test_brams_three_lessons_make_a_master_of_somebody_who_never_held_a_scythe() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior")
+	state.progression.prologue = Prologue.DONE
+	state.settlement.projects.assign(Town.projects_through(4))
+	state.settlement.town_tier = 4
+	state.world.steps = 3.0 * DayNight.DAY_CYCLE_STEPS
+	for step in [Trades.APPRENTICE, Trades.COMPANION, Trades.MASTER]:
+		var id := "farming_%d" % step
+		state.world.steps += DayNight.DAY_CYCLE_STEPS
+		assert_eq(Tales.lesson("villager_bram", state), id)
+		Tales.choose(id, "ask", "yes", state)
+		while not Tales.told(id, state):
+			Tales.go_on(id, state)
+		assert_eq(Trades.step(Reaping.TRADE, state.hero), step)
+	Trades.fresh = {}
 
 
 func test_an_arm_wears_what_the_hero_wears() -> void:

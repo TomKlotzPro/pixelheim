@@ -1,6 +1,6 @@
 # The fields' harness flags: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
 --mown | poor|good|superb:<days> | Bram's wheat cut so already, so many days ago (Reaping): 0 to 2 its stooks stand, 3 and 4 it's bare, 5 to 8 green
---reap | play|bot|bot-poor|bot@s | Bram's wheat reaped from close by (ReapingScreen): play for the keys; bot the whole row by itself (bot-poor: early now and then, through the quail's roof); bot@6 its first six seconds | reap | 668
+--reap | bot|bot-poor|bot@s | Bram's wheat reaped from close by (ReapingScreen; for the keys, E on the scythe): bot the whole row by itself (bot-poor: early now and then, through the quail's roof); bot@6 its first six seconds | reap | 741
 --sown | days | the bank below the south street sown so many days ago (the fields' third piece): 0 seed, 1 green, 2 and more in flower
---shear | bot[@s]|play | the ewe who won't be shorn, held, and the shears along her side (ShearingScreen): bot to its end by itself, bot@4 its first four seconds alone; the report's ewe= | shear | 669
+--shear | bot[@s]|play | the ewe who won't be shorn, held, and the shears along her side (ShearingScreen): bot to its end by itself, bot@4 its first four seconds alone; the report's ewe= | shear | 742

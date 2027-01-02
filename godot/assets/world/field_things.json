@@ -1,5 +1,5 @@
 {
-  "end_wool": {"at": [139, 0, 22, 20], "frames": 1, "foot": [11, 14]},
+  "end_wool": {"at": [118, 0, 22, 20], "frames": 1, "foot": [11, 14]},
   "find_fleece": {"at": [161, 0, 22, 18], "frames": 1, "foot": [10, 13]},
   "hare_ears": {"at": [511, 0, 11, 10], "frames": 2, "foot": [5, 8]},
   "hare_run": {"at": [313, 0, 26, 12], "frames": 4, "foot": [13, 10]},
@@ -19,6 +19,6 @@
   "strip_1_4": {"at": [292, 0, 21, 13], "frames": 1, "foot": [10, 11], "lies": true},
   "strip_2_1": {"at": [32, 0, 21, 22], "frames": 1, "foot": [10, 20], "lies": true},
   "strip_2_2": {"at": [53, 0, 23, 22], "frames": 1, "foot": [12, 20], "lies": true},
-  "strip_2_3": {"at": [118, 0, 21, 21], "frames": 1, "foot": [10, 19], "lies": true},
+  "strip_2_3": {"at": [140, 0, 21, 20], "frames": 1, "foot": [10, 18], "lies": true},
   "strip_2_4": {"at": [76, 0, 22, 22], "frames": 1, "foot": [10, 20], "lies": true}
 }
