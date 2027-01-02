@@ -28,7 +28,9 @@ func plan(view: MapView, slices: Slicer) -> void:
 			for cell: Vector2i in [HEDGE, TREE]:
 				view.bare[cell] = true
 				view.patches.erase(cell)
-				view.data.covered[cell] = true)
+				view.data.covered[cell] = true
+			# The crate of apples in the gap behind it showed through its boughs. On a copy: the plan is kept.
+			view.outdoor_props = view.outdoor_props.merged({"props": view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["cell"] != TREE + Vector2i.UP)}, true))
 
 
 func build(view: MapView, slices: Slicer) -> void:

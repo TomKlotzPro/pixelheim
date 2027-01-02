@@ -101,19 +101,13 @@ def maren_tree(flowers):
     tree.c = np.where(was, RAMP['cinder'] * 8 + np.clip(tree.c % 8, 0, 3), tree.c)
     c = Cel(tree.w + 4, tree.h + 2); c.put(tree, 2, 1)
     if flowers:
-        g = rng(5)
-        ys, xs = np.nonzero(c.a & (c.c != INK))
-        reach = [(x, y) for x, y in zip(xs, ys) if x < c.w * .46 and y < c.h * .58]
-        taken = []
-        for i in g.permutation(len(reach)):
-            x, y = reach[i]
-            if all((x - a) ** 2 + (y - b) ** 2 > 4 for a, b in taken) and 3 < x < c.w - 4 and 3 < y:
-                taken.append((x, y))
-        for k, (x, y) in enumerate(sorted(taken, key=lambda p: -p[1])):
-            for dx, dy, t in ((0, -1, 4), (-1, 0, 4), (1, 0, 4), (0, 1, 2), (0, 0, 3)):
-                c.dot(x + dx, y + dy, C('petal', t))
-            if k % 3 == 0: c.dot(x + 2, y + 1, C('leaf', 4)); c.dot(x + 1, y + 1, C('leaf', 3))
-            if k % 2: c.dot(x, y, C('amber', 4))
+        k = trees.crown(c.w, c.h, [(12, 24, 6.2, 5.2, .4), (19, 24, 6.2, 4.6, .5), (22, 11.5, 6.8, 5.2, .45), (13, 18, 7, 5.2, .55), (20, 16, 5.6, 4.8, .6)], 64, 'petal', 1, 4, shape=trees.SMALL)
+        k.c = np.where(k.a, np.maximum(k.c, C('petal', 1)), k.c)
+        for _ in range(3):    # no notch for the outline to fill: a black spot there looks back
+            k.fill(~k.a & (sum(move(k.a, *d).astype(int) for d in ((1, 0), (-1, 0), (0, 1), (0, -1))) > 2), 'petal', 2)
+        young = k.a & (noise(k.h, k.w, 4, 63, 3) > .74)
+        k.c = np.where(young, RAMP['leaf'] * 8 + np.clip(k.c % 8 + 1, 2, 5), k.c)
+        ink(k); c.put(k, -trees.ROOM, -trees.ROOM)
     return c, dict(foot=[tree.foot[0] + 2, tree.foot[1] + 1])
 
 
