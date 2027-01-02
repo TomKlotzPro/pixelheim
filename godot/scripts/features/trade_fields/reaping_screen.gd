@@ -74,14 +74,19 @@ func _open() -> void:
 	_hare = _before(cut + 2)
 	_scene.draw.connect(_draw_field)
 	_put_on(_scene)
+	_ours.material = arms()
+	_ours.draw.connect(_draw_scythe)
+	_put_on(_ours)
+	say(_says("pace"), 4.0)
+
+
+## The arms of whoever plays, in what they wear: for whatever is drawn with reaping.py's arm() and hand().
+static func arms() -> ShaderMaterial:
 	var shade := ShaderMaterial.new()
 	shade.shader = WORN
 	shade.set_shader_parameter("drawn", _tones(DRAWN))
 	shade.set_shader_parameter("worn", _tones(HeroArt.arm(GameState.upkeep.hero_clad())))
-	_ours.material = shade
-	_ours.draw.connect(_draw_scythe)
-	_put_on(_ours)
-	say(_says("pace"), 4.0)
+	return shade
 
 
 ## As the screen shows them, whatever canvas they are drawn on (linear.gdshaderinc).

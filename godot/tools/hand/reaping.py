@@ -150,20 +150,20 @@ CLOTH, SKIN = 'f8af8d e17c6a c35356 8b384d 571e3f'.split(), 'ffe6c2 f6c795 dc986
 SUNWARD = (-.56, -.62, .55)
 
 
-def arm(l, *pts):
+def arm(l, *pts, wide=(15, 22, 31, 40)):
     """A sleeve of theirs, from the wrist to us: round, the evening along the top of it, and folded where the elbow pulls."""
-    t = tube(pts, 15, 22, 31, 40); m = set(t); l.ink(m, CLOTH[2], LINE); f = lambda x, y: .8 + (1 - lit(t[x, y], SUNWARD)) * 2.15; l.tone(m, CLOTH, f, .5, (8, 3), int(pts[0][0])); l.runs(m, 3)
+    t = tube(pts, *wide); m = set(t); l.ink(m, CLOTH[2], LINE); f = lambda x, y: .8 + (1 - lit(t[x, y], SUNWARD)) * 2.15; l.tone(m, CLOTH, f, .5, (8, 3), int(pts[0][0])); l.runs(m, 3)
     for at_, way in ((.15, 1), (.33, -1), (.53, 1)):                       # creases, from under the arm and dying out on top of it
         d = lambda a, s_: a - at_ - way * .07 * (s_ - .2); deep = {q for q, (a, s_, _) in t.items() if -.3 < s_ < .97 and abs(d(a, s_)) < .004 + .016 * (s_ + .3)}; l.tone(deep, CLOTH, lambda x, y: f(x, y) + 1.2); l.tone({q for q, (a, s_, _) in t.items() if -.3 < s_ < .8 and q not in deep and 0 < -d(a, s_) - .004 - .016 * (s_ + .3) < .022}, CLOTH, lambda x, y: f(x, y) - .8)
     cuff = {q for q, (a, s, _) in t.items() if a < .075}; l.tone(cuff, CLOTH, lambda x, y: f(x, y) - .5); l.put({q for q, (a, s, _) in t.items() if .075 <= a < .1}, CLOTH[3]); l.put((edge(m, 0, -1) | edge(m, -1, -1)) - cuff, CLOTH[0]); return m
 
 
-def hand(l, x, y, deg, flip=1):
-    """Closed on the wood: the back of it to the sky, four fingers over and the thumb along. `flip` -1, the left one."""
-    T = lambda *q: turn([(a * flip, *b) for a, *b in q], deg, (x, y)); back_ = fill(T((-2, -9), (6, -10.4), (13, -7), (15, 0), (11, 7.4), (3, 9), (-3, 7))); l.ink(back_, SKIN[2], LINE); l.tone(back_, SKIN, lambda a, b: 1.1 + (b - y + 8) / 8 + (a - x) * .03, .5, (5, 2), 2); l.put(edge(back_, 0, -1), SKIN[0])
+def hand(l, x, y, deg, flip=1, z=1):
+    """Closed on the wood: the back of it to the sky, four fingers over and the thumb along. `flip` -1, the left one; `z` times as near."""
+    T = lambda *q: turn([(a * flip * z, b * z) for a, b in q], deg, (x, y)); back_ = fill(T((-2, -9), (6, -10.4), (13, -7), (15, 0), (11, 7.4), (3, 9), (-3, 7))); l.ink(back_, SKIN[2], LINE); l.tone(back_, SKIN, lambda a, b: 1.1 + (b - y + 8 * z) / 8 / z + (a - x) * .03 / z, .5, (5, 2), 2); l.put(edge(back_, 0, -1), SKIN[0])
     for i in range(4):
-        v = -6.6 + i * 4.3; r = brush(T((2.4, v), (-4.4, v - .5), (-7.6, v + 1.8)), 5, 5, 4); l.ink(r, SKIN[1 if i < 2 else 2], SKIN[4]); l.put(edge(r, 0, 1), SKIN[3]); l.put(edge(r, 0, -1) - edge(r, 0, 1), SKIN[0 if i < 2 else 1]); l.put({(round(a), round(b)) for a, b in T((1, v - .4))}, SKIN[3])
-    th = brush(T((7, -8), (0, -11.4), (-6.6, -10.6)), 5.6, 5, 3.6); l.ink(th, SKIN[1], SKIN[4]); l.put(edge(th, 0, -1), SKIN[0]); l.put(edge(th, 0, 1), SKIN[3])
+        v = -6.6 + i * 4.3; r = brush(T((2.4, v), (-4.4, v - .5), (-7.6, v + 1.8)), 5 * z, 5 * z, 4 * z); l.ink(r, SKIN[1 if i < 2 else 2], SKIN[4]); l.put(edge(r, 0, 1), SKIN[3]); l.put(edge(r, 0, -1) - edge(r, 0, 1), SKIN[0 if i < 2 else 1]); l.put({(round(a), round(b)) for a, b in T((1, v - .4))}, SKIN[3])
+    th = brush(T((7, -8), (0, -11.4), (-6.6, -10.6)), 5.6 * z, 5 * z, 3.6 * z); l.ink(th, SKIN[1], SKIN[4]); l.put(edge(th, 0, -1), SKIN[0]); l.put(edge(th, 0, 1), SKIN[3])
 
 
 def scythe(l, at, deg):

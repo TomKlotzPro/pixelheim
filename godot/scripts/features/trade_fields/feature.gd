@@ -188,29 +188,26 @@ func before_first_map(flags: HarnessFlags) -> void:
 ## `--reap bot`, the whole row by itself (`bot-poor`: too early now and then, and through the quail's
 ## roof; `bot@6`, its first six seconds alone).
 func step_reap(h: Harness) -> void:
-	var said := h.flags.value("--reap")
-	var screen := start(h.world, Reaping.on_map(h.world.map.id)[0])
+	await _played(h, start(h.world, Reaping.on_map(h.world.map.id)[0]), h.flags.value("--reap"))
+
+
+## `--shear bot`: the ewe held and shorn by itself; `bot-poor`, by a hand that never looks up;
+## `bot@4`, its first four seconds.
+func step_shear(h: Harness) -> void:
+	Ewe.bring(h.world.view)
+	Ewe.on(h.world).world = h.world
+	await _played(h, Ewe.on(h.world).hold(h.world), h.flags.value("--shear"))
+
+
+## `screen` left to itself, to its end or for the seconds `said` after an @.
+func _played(h: Harness, screen: GestureScreen, said: String) -> void:
 	screen.bot = true
-	screen.careless = "poor" in said
+	screen.set("careless", "poor" in said)
 	var till := GameClock.seconds() + (float(said.get_slice("@", 1)) if "@" in said else 60.0)
 	while is_instance_valid(screen) and not screen.is_queued_for_deletion() and GameClock.seconds() < till:
 		await h.get_tree().process_frame
 	if "@" not in said:
 		await h.get_tree().create_timer(2.6).timeout
-
-
-## `--shear bot`: the ewe held and shorn by itself; `bot@4`, its first four seconds; `play`, for the keys.
-func step_shear(h: Harness) -> void:
-	var said := h.flags.value("--shear")
-	Ewe.bring(h.world.view)
-	Ewe.on(h.world).world = h.world
-	var screen := Ewe.on(h.world).hold(h.world)
-	if screen == null or said == "play":
-		return
-	screen.bot = true
-	var till := GameClock.seconds() + (float(said.get_slice("@", 1)) if "@" in said else 60.0)
-	while is_instance_valid(screen) and not screen.is_queued_for_deletion() and GameClock.seconds() < till:
-		await h.get_tree().process_frame
 
 
 ## The ewe: woolly or shorn, and what she is at.
@@ -226,3 +223,11 @@ func field_mown(report: HarnessReport) -> String:
 		if screen is ReapingScreen and not screen.is_queued_for_deletion():
 			return "%d of %d down, %d lost, beat %.1f, nest %s" % [mini(screen.cut, Reaping.ROW), Reaping.ROW, screen.lost, screen.beat, screen.nest_stands]
 	return _went if _went != "" else Reaping.look(Reaping.on_map(report.world.map.id)[0]["id"], GameState.world.mown, _today())
+
+
+func field_sown(report: HarnessReport) -> String:
+	if report.world.map == null or report.world.map.id != Reaping.strip()["mapId"]:
+		return ""
+	var places: int = Reaping.strip()["at"].size()
+	var sown := range(places).filter(func(i: int) -> bool: return GameState.world.mown.has(Reaping.SOWN + str(i))).size()
+	return "%d of %d" % [sown, places] if sown > 0 else ""

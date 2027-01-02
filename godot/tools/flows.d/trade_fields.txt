@@ -14,3 +14,11 @@ fields-green | --map town --at 77,22 --town-tier 4 --day 20 --hour 11:00 --mown 
 fields-again | --map town --at 77,22 --town-tier 4 --day 20 --hour 11:00 --mown superb:12 --seen tale:farming_1 --walk d | mown=gold | trade town field
 # In the dark the scythe stays where it is.
 fields-dark | --map town --at 77,22 --town-tier 4 --day 3 --hour 23:00 --tale farming_1:mow --walk d --keys e --wait 0.6 --lang en | open=none plate=Not.in.the.dark.* | trade town night
+# The ewe is only wool till somebody asks; held, she is shorn by a hand that looks at her, by one that never does, and with Reduce motion on; and she is what one meets afterwards.
+fields-ewe | --map town --at 54,31 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 | ewe=woolly.* | trade town
+fields-shear | --map town --at 54,31 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot | ewe=shorn.* open=none tale=.*farming_2:judged.* | trade town screen story
+fields-shear-poor | --map town --at 54,31 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot-poor | ewe=shorn.* open=none tale=.*farming_2:judged.* | trade town screen
+fields-shear-still | --map town --at 54,31 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot still | ewe=shorn.* open=none | trade town screen
+# The bank by the river: a handful thrown, and what comes up of it by itself.
+fields-sow | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2 --tale farming_3:sow --walk d --keys e --wait 2 | sown=1.of.3.* | trade town field
+fields-sown | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2,tale:farming_3 --sown 3 | sown=3.of.3 traded=.*sheaf.*skeins.* | trade town field
