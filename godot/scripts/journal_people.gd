@@ -117,6 +117,12 @@ func show_leaf() -> void:
 	for by: int in [-1, 1]:
 		if journal.leaf + by in range(leaves()):
 			journal.over_page(Text.t("%s, over the page") % Text.t("others") if by > 0 else Text.t("back"), by, journal.turn.bind(by))
+	# What the folded notes beside the coins are, at the first leaf's foot.
+	if journal.leaf == 0:
+		var px: int = journal.sizes([17])[0]
+		var said := Text.t("one more thanks on the Ladder")
+		BookSheet.say(journal.listed, said, Vector2(JournalScreen.LEFT_ENDS, mark["legend"]), px, UiStyle.FADED, false, "right")
+		journal.art.stamp(journal.listed, "journal/thanks", [JournalScreen.LEFT_ENDS - Book.wide(said, px, false) / Book.PX - 15.0, mark["legend"]], 0)
 	show_chosen()
 
 
