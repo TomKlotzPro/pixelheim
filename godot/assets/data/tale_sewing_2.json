@@ -27,6 +27,7 @@
       "item": "pip_cape",
       "count": 1,
       "text": "Make a small cape at Mira's table, and take it to Pip",
+      "made": "Take the cape to Pip",
       "hint": "He's with the goose, or up something.",
       "lines": [
         "It's the SAME! It's the same as yours! (He's on the wall already.) Watch. Are you watching?",

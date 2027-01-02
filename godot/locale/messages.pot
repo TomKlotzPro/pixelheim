@@ -32525,7 +32525,7 @@ msgid "Twelve years she's been down the shafts with me. Sings flat, bites hard, 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Two gems for the vault, and the bank follows you home."
+msgid "Two flawless emeralds for the vault, and the bank follows you home."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -39737,6 +39737,10 @@ msgid "Embers swarm the square: strike them down ({key:attack}) and mend between
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Emeralds for the vault"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Every Bounty Paid"
 msgstr ""
 
@@ -40026,10 +40030,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Gate's shut and the walls are manned. Nobody leaves till dawn, courier, not even you."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Gems for the vault"
 msgstr ""
 
 #: assets/data/progression.json
@@ -42133,7 +42133,7 @@ msgid "Two ember shards, ground fine, make an ink that glows under a candle. No 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Two gems for the vault's first shelf. Dragons hoard them; so do the deep floors."
+msgid "Two flawless emeralds for the vault's first shelf. Dragons hoard them; so do the deep floors."
 msgstr ""
 
 #: assets/data/progression.json
@@ -51029,6 +51029,10 @@ msgid "She'll want the exact words."
 msgstr ""
 
 #: assets/data/tale_joinery_1.json
+msgid "Take the chair to Old Tomas"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
 msgid "The trestle stands by the guildhall's door."
 msgstr ""
 
@@ -51046,6 +51050,10 @@ msgstr ""
 
 #: assets/data/tale_joinery_2.json
 msgid "Another day. (She looks at the wall.) You heard. Another day."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Bring Gudrun the beam"
 msgstr ""
 
 #: assets/data/tale_joinery_2.json
@@ -51082,6 +51090,10 @@ msgstr ""
 
 #: assets/data/tale_joinery_3.json
 msgid "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "Bring Gudrun the door"
 msgstr ""
 
 #: assets/data/tale_joinery_3.json
@@ -52277,6 +52289,10 @@ msgid "Mine's on its hook. The old one. You'll know it: it looks tired. The iron
 msgstr ""
 
 #: assets/data/tale_smithing_1.json
+msgid "Show Hilda the ploughshare"
+msgstr ""
+
+#: assets/data/tale_smithing_1.json
 msgid "The anvil is beside her. The iron is hers, this once."
 msgstr ""
 
@@ -52306,6 +52322,10 @@ msgstr ""
 
 #: assets/data/tale_smithing_2.json
 msgid "She'll mix them up. She always does."
+msgstr ""
+
+#: assets/data/tale_smithing_2.json
+msgid "Show Hilda the ten spearheads"
 msgstr ""
 
 #: assets/data/tale_smithing_2.json
@@ -52358,6 +52378,10 @@ msgstr ""
 
 #: assets/data/tale_smithing_3.json
 msgid "I know a doorstep"
+msgstr ""
+
+#: assets/data/tale_smithing_3.json
+msgid "Leave the sword in the captain's way"
 msgstr ""
 
 #: assets/data/tale_smithing_3.json

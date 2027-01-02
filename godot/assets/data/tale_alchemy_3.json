@@ -32,6 +32,7 @@
       "item": "second_spring",
       "count": 1,
       "text": "Find a Second Spring in Vex's cauldron, and take it to Maren",
+      "made": "Take the Second Spring to Maren",
       "hint": "What burned it, what the bees would want of it, and water. Vex has always had the water wrong.",
       "lines": [
         "(She pours it out at the foot of the black tree, all of it, slowly, the way one fills somebody's cup.)",

@@ -29,6 +29,7 @@
       "item": "hall_door",
       "count": 1,
       "text": "Make the hall a door at Gudrun's trestle, and bring it to her",
+      "made": "Bring Gudrun the door",
       "hint": "She hangs it herself. She wouldn't sleep.",
       "lines": [
         "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)",

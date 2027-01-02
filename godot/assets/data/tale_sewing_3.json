@@ -32,6 +32,7 @@
       "item": "maren_quilt",
       "count": 1,
       "text": "Sew the quilt at Mira's table, and take it to Maren",
+      "made": "Take the quilt to Maren",
       "hint": "There's a square for the end of your scarf. Red, from before you could choose.",
       "lines": [
         "(She reads it like a letter, house by house. She stops at the red one.) That's the scarf you came in.",

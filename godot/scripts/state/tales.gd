@@ -362,6 +362,9 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		now = LostLetters.lead(now, state)
 	var title: String = by_id(id)["title"]
 	var step: String = now.get("text", title)
+	# What was to be made first is made: only the way there is left.
+	if now.has("made") and _in_hand(now, state):
+		step = now["made"]
 	var out := {}
 	var wait := mornings(id, state)
 	if wait > 0 or now["do"] == "wait":

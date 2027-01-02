@@ -32,6 +32,7 @@
       "item": "tomas_chair",
       "count": 1,
       "text": "Make a chair at Gudrun's trestle, and take it to Old Tomas",
+      "made": "Take the chair to Old Tomas",
       "hint": "The trestle stands by the guildhall's door.",
       "lines": ["(He sits. He gets up. He sits.) It doesn't wobble.", "(It is an accusation.)"]
     },

@@ -32,6 +32,7 @@
       "item": "hedge_tonic",
       "count": 1,
       "text": "Find a Hedge Tonic in Vex's cauldron, and take it to Mayor Aldric",
+      "made": "Take the tonic to Mayor Aldric",
       "hint": "Plenty of green, and a thing that's made for coming out of. Two drops: say it twice.",
       "lines": [
         "Two drops. Two. Quite so. (He upends the bottle.) I've always found it pays to be generous.",

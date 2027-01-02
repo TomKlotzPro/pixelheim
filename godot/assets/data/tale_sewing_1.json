@@ -32,6 +32,7 @@
       "item": "bram_jacket",
       "count": 1,
       "text": "Mend Bram's jacket at Mira's table, and take it to him",
+      "made": "Take the jacket back to Bram",
       "hint": "The table's in her house, at the bottom of the lane.",
       "lines": [
         "(He puts it on. He finds a fence, and leans on it, to see.) That's a good elbow, that.",

@@ -146,6 +146,10 @@ func test_an_old_hand_is_still_shown_what_nobody_asked_of_them() -> void:
 		Trades.fresh = {}
 		Tales.choose(id, "ask", "yes", state)
 		assert_eq(Tales.lesson(lesson[0], state), "", "one at a time")
+		var asks := Tales.beat(id, state)
+		assert_eq(Tales.lead(id, state)["step"], asks["text"], "to be made, and brought")
+		state.pack.items[asks["item"]] = 1
+		assert_eq(Tales.lead(id, state)["step"], asks["made"], "made: only to be brought")
 		while not Tales.told(id, state):
 			Tales.go_on(id, state)
 		assert_eq(Trades.fresh, {} if lesson[2] != Trades.MASTER else {"id": lesson[1], "step": Trades.MASTER}, id)

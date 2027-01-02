@@ -32,6 +32,7 @@
       "item": "ploughshare",
       "count": 1,
       "text": "Forge Bram a ploughshare at Hilda's anvil, and show it to her",
+      "made": "Show Hilda the ploughshare",
       "hint": "The anvil is beside her. The iron is hers, this once.",
       "lines": [
         "(She drops it on the floor. It rings a long time. She waits until it has quite finished.) It'll do.",

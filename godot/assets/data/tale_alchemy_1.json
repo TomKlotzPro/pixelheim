@@ -32,6 +32,7 @@
       "item": "everlasting_bubbles",
       "count": 1,
       "text": "Find Everlasting Bubbles in Vex's cauldron, and take them to Pip",
+      "made": "Take the bubbles to Pip",
       "hint": "Something that foams, something that holds, something that falls. The bubbles take the colour of what they'd like.",
       "lines": [
         "(He blows. It wobbles away over the roofs. He waits for it to burst.)",
