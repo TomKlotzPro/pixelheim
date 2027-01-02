@@ -21,7 +21,9 @@ var run_clock: PanelContainer
 ## How long the world must have been free before a chapter card comes
 ## (PIX-253 step 2): not over a word just said, a fight, a message.
 const CARD_WAIT := 1.2
-var _card_wait := 0.0
+## Full as a world begins: the first morning stood there a second, between the
+## chapter's painting under the loading lamp and the same one on its page.
+var _card_wait := CARD_WAIT
 ## Whether chapter cards come: always in play; in a harness run only once
 ## the run asks (its `chapter` step), so no other run's shot is a card and
 ## a run that sets the story up first shows the card of where it set it.
