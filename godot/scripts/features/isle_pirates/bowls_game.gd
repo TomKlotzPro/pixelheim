@@ -8,6 +8,7 @@ extends Node2D
 ## Nothing of it is kept: left in the middle, it was never played.
 
 enum { ASKS, WAITS, ROLLS, CHEATS, MOVES, COUNTS, DONE }
+enum { COUGHED = -3, SEEN = -2, QUIET = -1 }
 
 ## Where each throws from, on the ground: the hero, the partner, the other side.
 const SPOT := Vector2(18.0, 42.0)
@@ -20,8 +21,8 @@ const MARKS := 104.0
 const STRAY := 5.0
 const THINKS := 1.1
 const CHEATING := 1.9
-## How long the other side takes to find it may cheat, and how often it does.
-const SLY := 0.45
+## Whose island it is, and who has the last word on it.
+const CAPTAIN := {"id": "pirate_agatha"}
 const PIG_PACE := 26.0
 ## What one scratches in the shell with a stick, and theirs.
 const CHALK := Color(0.36, 0.2, 0.2, 0.95)
@@ -39,11 +40,14 @@ var held := -1.0
 ## The harness: every throw of the hero's made for them.
 var plays_itself := false
 var dice := RandomNumberGenerator.new()
+## How often the other side cheats, of the times it may.
+var sly := 0.45
 var _left := 0.0
 var _then := Callable()
 var _shown: Array[Node2D] = []
 var _cheat := {}
-var _jolt := -1.0
+## The cough: the seconds until it, or QUIET, COUGHED, SEEN.
+var _jolt := float(QUIET)
 var _pig_to := Vector2.ZERO
 var _asked_out := 0.0
 var _after_pig := Callable()
@@ -157,16 +161,17 @@ func _come(row: Dictionary, to: Vector2) -> void:
 const COMES := 15
 
 
-var _said := {}
+var _said: Label
 
 
-## `words` over the head of who plays `row`, their last ones taken back.
+## `words` over the head of who plays `row`, the last that were said taken back: they stand
+## too near each other to speak at once.
 func _says(row: Dictionary, words: String) -> void:
 	var who := _npc(row)
 	if words != "" and who != null:
-		if is_instance_valid(_said.get(who)):
-			_said[who].queue_free()
-		_said[who] = world.fx.say(words, Vector2(clampf(who.position.x, ground.position.x + 40.0, INF), who.position.y - 34.0))
+		if is_instance_valid(_said):
+			_said.queue_free()
+		_said = world.fx.say(words, Vector2(clampf(who.position.x, ground.position.x + 40.0, INF), who.position.y - 34.0))
 
 
 func _one_of(lines: Array) -> String:
@@ -188,11 +193,12 @@ func _next() -> void:
 		_measure()
 	elif side == Bowls.OURS and (bowls.left(side) > 1 or mate.is_empty()):
 		if plays_itself:
+			_jolt = COUGHED if against["cheat"] == "cough" and dice.randf() < sly else QUIET
 			_wait(0.3, _throws.bind({"high": 0.5, "sure": 14, "shoots": 0.0}, side, SPOT))
 			return
 		phase = ASKS
 		held = -1.0
-		_jolt = -1.0
+		_jolt = QUIET
 		mark = mark.clamp(_least(), _most())
 	else:
 		_wait(THINKS, _throws.bind(against if side == Bowls.THEIRS else mate, side, RIVAL if side == Bowls.THEIRS else MATE))
@@ -237,6 +243,11 @@ func _off(side: int, from: Vector2, down: Vector2, high: float) -> void:
 
 
 func _still() -> void:
+	var seen := _jolt == SEEN
+	_jolt = QUIET
+	if seen:
+		_fined(_still)
+		return
 	var last := bowls.balls[-1]
 	var side: int = last["side"]
 	var close := bowls.away(last) < 12.0
@@ -286,8 +297,8 @@ func _walks(delta: float) -> void:
 ## With the point lost to them, a foot moves our ball, or a string theirs.
 func _cheats() -> void:
 	var kind: String = against["cheat"]
-	var sly := bowls.holds() == Bowls.OURS and bowls.left(Bowls.OURS) + bowls.left(Bowls.THEIRS) > 0 and dice.randf() < SLY
-	if not sly or kind not in ["foot", "string"] or bowls.best(Bowls.OURS if kind == "foot" else Bowls.THEIRS).is_empty():
+	var tries := bowls.holds() == Bowls.OURS and bowls.left(Bowls.OURS) + bowls.left(Bowls.THEIRS) > 0 and dice.randf() < sly
+	if not tries or kind not in ["foot", "string"] or bowls.best(Bowls.OURS if kind == "foot" else Bowls.THEIRS).is_empty():
 		_wait(0.5, _next)
 		return
 	var ball := bowls.best(Bowls.OURS if kind == "foot" else Bowls.THEIRS)
@@ -300,21 +311,52 @@ func _sly() -> void:
 	phase = CHEATS
 	_left = CHEATING
 	ground.squawk(against["cry"])
+	_quick()
 
 
-## E while it lasts: seen.
-func _caught() -> void:
-	if _cheat["kind"] == "ruler":
-		_says(against, against["says"]["caught"])
-		_cheat = {}
-		_wait(1.5, _counts.bind(-1))
-	else:
-		_cheat["ball"]["at"] = _cheat["from"]
-		_cheat = {}
-		_says(against, against["says"]["caught"])
-		GameState.mark_seen("bowls:caught")
-		_wait(1.5, _next)
+## Until somebody was caught once: what to do about it.
+func _quick() -> void:
+	if not GameState.has_seen("bowls:caught"):
+		world.messages.log_here(Controls.say(Text.t("Somebody is cheating. {key:interact}, quick!")))
+
+
+## Whether E would catch them: while a foot, a string or a ruler is at it, and while the ball
+## a cough spoilt still rolls.
+func at_it() -> bool:
+	return phase == CHEATS or (phase == ROLLS and _jolt == COUGHED)
+
+
+## Seen. The parrot has it at once, whoever did it has an answer, and the captain has the
+## last word.
+func caught() -> void:
+	GameState.mark_seen("bowls:caught")
 	Sound.play("ring_done", false, 1.0, -4.0)
+	ground.squawk(Text.doc(BowlsGround.ART)["seen"]["cry"])
+	_says(against, against["says"]["caught"])
+	if phase == ROLLS:
+		_jolt = SEEN
+		return
+	var then := _counts.bind(-1) if _cheat["kind"] == "ruler" else _next
+	_cheat["ball"]["at"] = _cheat["from"]
+	_cheat = {}
+	_wait(1.7, _fined.bind(then))
+
+
+## It costs them a ball, which rolls back to where they stand.
+func _fined(then: Callable) -> void:
+	var at := bowls.fine(Bowls.THEIRS)
+	if at >= 0:
+		var ball := _shown[at]
+		_shown.remove_at(at)
+		(ball.get_child(1) as AnimatedSprite2D).play()
+		var rolls := ball.create_tween()
+		rolls.tween_property(ball, "position", RIVAL, 0.8).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		rolls.tween_callback(ball.queue_free)
+	ground.chalk.queue_redraw()
+	Sound.play("hit_blocked", true, 0.9, -8.0)
+	var hers := _npc(CAPTAIN) != null
+	_says(CAPTAIN if hers else against, Text.doc(BowlsGround.ART)["seen"]["captain" if hers else "home"])
+	_wait(2.0, then)
 
 
 func _gets_away() -> void:
@@ -443,14 +485,15 @@ func _aims(delta: float) -> void:
 		held += delta
 		# The cough: heard coming, and then the hand jumps.
 		if against["cheat"] == "cough":
-			if _jolt < 0.0 and held - delta <= 0.0 and dice.randf() < SLY:
+			if _jolt < 0.0 and held - delta <= 0.0 and dice.randf() < sly:
 				_jolt = 0.6
 				_says(against, Text.t("Ah... ah..."))
 				ground.squawk(against["cry"])
 			elif _jolt > 0.0:
 				_jolt -= delta
 				if _jolt <= 0.0:
-					_jolt = -2.0
+					_jolt = COUGHED
+					_quick()
 					_says(against, Text.t("AHEM!"))
 					mark = (mark + Vector2(dice.randf_range(-26, 26), dice.randf_range(-20, 20))).clamp(_least(), _most())
 					world.camera_rig.shake(1.0, 0.15)
@@ -486,8 +529,8 @@ func _input(event: InputEvent) -> void:
 	if hand and event.is_pressed() and not event.is_echo():
 		if phase == ASKS and held < 0.0:
 			held = 0.0
-		elif phase == CHEATS:
-			_caught()
+		elif at_it():
+			caught()
 	elif hand and not event.is_pressed() and phase == ASKS and held >= 0.0:
 		var up := high()
 		held = -1.0
