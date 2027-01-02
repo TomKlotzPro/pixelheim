@@ -526,6 +526,10 @@ func _move(by: Vector2) -> void:
 	if hit and _bumped <= 0.0 and by.length() > 0.6:
 		Sound.play("whiff", true, 0.5, -8.0)
 		world.camera_rig.shake(1.0, 0.12)
+		var other := _lies_on(position + by.normalized() * 4.0)
+		if other != null:
+			Sound.play("step_wood", true, 0.6, -4.0)
+			MarketLayer.of(world.view).rock(other, by)
 	if hit:
 		_bumped = 0.5
 
@@ -553,7 +557,13 @@ func _clear(at: Vector2) -> bool:
 		var there := Seam.across(world.map.id, cell)
 		if there.is_empty() or not Offing.floats(_beside(there["map"]), there["cell"]):
 			return false
-	return true
+	return _lies_on(at) == null
+
+
+## The night market's boat she would be over at `at`, as long as she is the way she heads.
+func _lies_on(at: Vector2) -> MarketBoats.Moored:
+	var market := MarketLayer.of(world.view) if world.map.id == Offing.MAP else null
+	return null if market == null else market.against(at, Vector2(12.0 + 18.0 * absf(cos(heading)), 6.0 + 12.0 * absf(sin(heading))))
 
 
 static var _at_anchor := {}
