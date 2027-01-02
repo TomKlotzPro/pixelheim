@@ -141,7 +141,7 @@ func look_again() -> void:
 		bearing["cell"] = Vector2i(hud.world.stage.escort.position / MapView.TILE)
 	# Something to gather: to today's nearest patch of it here.
 	if String(bearing.get("gather", "")) != "" and bearing["map_id"] == hud.world.map.id:
-		var today := Gathering.nearest_ready(hud.world.view.patches, bearing["gather"], GameState.world, hud.world.player_cell)
+		var today := Gathering.nearest_ready(hud.world.view.patches, bearing["gather"], GameState.world, hud.world.player_cell, hud.world.foes.to_go_round())
 		if today["cell"] != Bearing.NOWHERE:
 			bearing["cell"] = today["cell"]
 		elif today["grew"] and hud.world.view.patch_day == Gathering.day_of(GameState.world.steps):

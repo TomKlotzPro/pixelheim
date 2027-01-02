@@ -301,6 +301,29 @@ func test_the_first_reed_grows_clear_of_what_a_new_hero_cannot_face() -> void:
 	assert_gt(deeper, 0, "the marsh keeps a camp a new hero should fear")
 
 
+## The Drowned Knight comes out in the marsh's east as the street lamps ask for
+## three reeds, and the arrow led to the one at his feet: whatever the day, the
+## three it leads to from the gate, one after the other, are out of his notice.
+func test_the_lamps_three_reeds_are_not_at_the_drowned_knights_feet() -> void:
+	var map := MapData.load_by_id("overworld")
+	var decks := Gathering.decks(map)
+	var lair := Hunts.lair(Hunts.named("drowned_knight"))
+	var homes: Array[Vector2i] = [lair]
+	var notice := float(Packs.rules()["noticeTiles"])
+	var at_his_feet := 0
+	for day in 200:
+		var patches := Gathering.patches_on(decks, day, map.id)
+		var world := WorldState.new()
+		world.steps = day * DayNight.DAY_CYCLE_STEPS + 1.0
+		var here := map.spawn
+		for i in 3:
+			at_his_feet += int(lair.distance_to(Gathering.nearest_ready(patches, "marsh_reed", world, here)["cell"]) <= notice)
+			here = Gathering.nearest_ready(patches, "marsh_reed", world, here, homes)["cell"]
+			assert_gt(lair.distance_to(here), notice, "day %d's reed %d, %s" % [day, i + 1, here])
+			world.gathered_at[patches[here]["id"]] = int(world.steps)
+	assert_gt(at_his_feet, 0, "the nearest would be, some days")
+
+
 ## The reed errand led between camps (PIX-690: the fifth run in which a
 ## level-2 hero picking reeds walked into the wolves, day 1's second reed
 ## at 15,58, 6 cells from their camp). Whatever the day, every reed grows
