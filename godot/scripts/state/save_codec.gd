@@ -58,7 +58,8 @@ const SHAPE := {
 	"hero": {
 		"name": TYPE_STRING, "roleId": TYPE_STRING, "look": {"*": TYPE_STRING}, "level": NUMBER, "xp": NUMBER, "xpToNext": NUMBER, "hp": NUMBER, "mp": NUMBER,
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
-		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER, "best": COUNTS, "finds": TEXTS, "faces": COUNTS, "grip": TYPE_STRING, "bath": TYPE_STRING, "drunk": COUNTS, "pressed": COUNTS, "heard": COUNTS}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
+		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER, "best": COUNTS, "finds": TEXTS, "faces": COUNTS, "grip": TYPE_STRING, "bath": TYPE_STRING, "drunk": COUNTS, "pressed": COUNTS, "heard": COUNTS, "away": COUNTS, "brought": NUMBER,
+			"plate": {"+things": TEXTS, "+pinch": TYPE_STRING, "+grade": NUMBER}, "last": {"+things": TEXTS, "+pinch": TYPE_STRING, "+grade": NUMBER}, "good": {"+note": TYPE_STRING, "+grade": NUMBER, "+until": NUMBER}}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,

@@ -361,8 +361,8 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 ## Hilda hands over the reeds of a shield to weave « at my forge »: the tab of
 ## that name makes nothing. While she waits for it her counter opens on her
 ## bench's, the bench over it with the reeds in the pack; Esc comes back to
-## that tab, whichever was walked past, and its E is the bench again. Vex's,
-## with no bench yet, opens on her cauldron.
+## that tab, whichever was walked past, and its E is the bench again. Vex's
+## stall has her cauldron over it.
 func test_a_counter_opens_where_what_its_keeper_waits_for_is_made() -> void:
 	var benches := func(counter: ShopScreen) -> Array: return counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen and not one.is_queued_for_deletion())
 	for giver: String in ["smith", "alchemist_vex"]:
@@ -388,7 +388,7 @@ func test_a_counter_opens_where_what_its_keeper_waits_for_is_made() -> void:
 			counter._act()
 			assert_eq(under.call(), [key], "E there is the bench again")
 		else:
-			assert_eq([benches.call(counter).size(), counter.resting], [0, true], "her cauldron, nothing chosen yet")
+			assert_eq(counter.get_children().filter(func(one: Node) -> bool: return one is BrewScreen).size(), 1, "her cauldron")
 		counter.close()
 		GameState.progression.quests[quest["id"]] = {"progress": 1, "done": false}
 		assert_eq([benches.call(_counter("", shop_map)).size(), _screen.tab], [0, 0], "made: the shelves again")

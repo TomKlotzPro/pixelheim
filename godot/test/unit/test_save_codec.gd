@@ -468,6 +468,7 @@ func test_a_field_of_another_type_is_a_damaged_save_never_a_hero_half_loaded() -
 	assert_false(SaveCodec.from_file(whole).is_empty(), "the file as it was loads")
 	var wrong := [
 		["hero", "name", 7], ["hero", "level", "x"], ["hero", "stats", {"maxHp": "x"}], ["hero", "jobs", {"smithing": 1}],
+		["hero", "jobs", {"cooking": {"level": 1, "xp": 0, "plate": {"things": ["carrot"]}}}], ["hero", "jobs", {"fishing": {"level": 1, "xp": 0, "away": 7}}],
 		["hero", "skills", {"nodes": [1]}], ["hero", "skills", {"nodes": [], "path": "x"}], ["hero", "skills", {"nodes": [], "mastery": 7}],
 		["pack", "gold", null], ["pack", "items", []], ["pack", "gear", [{"itemId": "steel_shield"}]], ["pack", "gear", [7]],
 		["pack", "worn", {"weapon": 7}], ["home", "storage", 7], ["town", "age", "x"], ["town", "settlers", [1]],
