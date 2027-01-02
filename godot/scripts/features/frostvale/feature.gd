@@ -39,4 +39,6 @@ func interact(world: World, cell: Vector2i) -> bool:
 static func _said(cell: Vector2i) -> String:
 	if (Frostvale.STANDS[1] as Rect2i).has_point(cell):
 		return Text.t("She pulled all of this up here. She isn't pulling anything today.")
+	if (Frostvale.STANDS[2] as Rect2i).has_point(cell):
+		return Text.t("They have seen you. They have decided that they haven't.")
 	return Text.t("Nine drivers, one candle, and somebody who snores in two voices.")

@@ -13,10 +13,18 @@ const KOTA := Vector2i(30, 38)
 const KOTA_FOOT := Vector2(520, 622)
 const HUSKY := Vector2i(30, 39)
 const POLE := Vector2i(24, 39)
-## The cells it all stands on.
-const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(24, 39, 1, 1)]
+## The foot of the crag at the head of the pass and of the fall frozen on it, and
+## the hot water under it: its middle and its near side.
+const FALLS_FOOT := Vector2(624, 92)
+const SPRING_FOOT := Vector2(624, 144)
+## The cells it all stands on: what one may look at first (box_at).
+const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4)]
 ## Where nothing grows: round them, and before the tent's door.
-const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(23, 38, 3, 2)]
+const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9)]
+const RIPPLE_FPS := 2.5
+## The water's own glow by night, and where it smokes.
+const WARMTH := Color(0.3, 0.85, 0.75)
+const STEAM := [Vector2(-32, -32), Vector2(-16, -42), Vector2(-26, -16), Vector2(24, -14), Vector2(34, -28)]
 ## What its candle throws on the snow before its door, and how hard.
 const REACH := 92.0
 const ENERGY := 0.5
@@ -42,6 +50,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("frostvale_camp", func() -> void:
 		_kota(view)
 		_rope(view)
+		_spring(view)
 		var dog := WorldArt.sprite(FAMILY, "husky")
 		dog.name = DOG
 		stand_on(view, dog, HUSKY, Vector2(TILE, TILE - 3))
@@ -108,10 +117,38 @@ static func _rope(view: MapView) -> void:
 	view.actors.add_child(flags)
 
 
+## The fall frozen in the act at the head of the pass, and the hot water under it.
+static func _spring(view: MapView) -> void:
+	var crag := WorldArt.sprite(FAMILY, "falls")
+	crag.position = FALLS_FOOT
+	crag.add_to_group("decor")
+	view.actors.add_child(crag)
+	var water := AnimatedSprite2D.new()
+	water.sprite_frames = WorldArt.frames(FAMILY, "spring", RIPPLE_FPS)
+	water.centered = false
+	water.offset = -WorldArt.foot(FAMILY, "spring")
+	water.position = SPRING_FOOT
+	water.add_to_group("decor")
+	view.actors.add_child(water)
+	var glows := WorldArt.sprite(FAMILY, "spring", true)
+	glows.material = Lights.unshaded()
+	glows.self_modulate = Color(1, 1, 1, 0.8)
+	glows.visible = false
+	water.add_child(glows)
+	view.night_glows.append(glows)
+	if not GameState.settings.reduce_motion:
+		water.play()
+	LightsLayer.add_halo(view, SPRING_FOOT - Vector2(0, 28), 70, 0.16, WARMTH)
+	for at: Vector2 in STEAM:
+		SettlementsLayer.add_smoke_thread(view, SPRING_FOOT + at, "steam")
+
+
 ## What stands on `cell`, its picture's box, or nothing.
 static func box_at(cell: Vector2i) -> Rect2:
 	if (STANDS[0] as Rect2i).has_point(cell):
 		return Rect2(KOTA_FOOT - Vector2(36, 72), Vector2(72, 72))
+	if (STANDS[2] as Rect2i).has_point(cell):
+		return Rect2(SPRING_FOOT - Vector2(4, 50), Vector2(28, 28))
 	return Rect2(HUSKY * TILE, Vector2(TILE * 2, TILE)) if (STANDS[1] as Rect2i).has_point(cell) else Rect2()
 
 

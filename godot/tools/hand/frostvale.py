@@ -2,8 +2,11 @@
 way the wind blows. python -B frostvale.py [folder] packs assets/world/frostvale.png, _lit.png and .json."""
 import sys
 import tents
+from PIL import Image
+from kit import DAY
 from places_snow_road import *
-from tents import BURNS, Fold, Tent, area, round_, slices, stroke, thread
+from places_ways import lump
+from tents import Fold, Tent, area, round_, slices, stroke, thread
 
 KW, KH, KG = 142, 122, 110     # the great tent's canvas, and its ground
 tents.W, tents.H, tents.G = KW, KH, KG
@@ -161,9 +164,147 @@ def pole():
     return stand(c, x, [1, 1], soil='snow', tie=[x + 1, 35])
 
 
+# ------------------------------------------------------------------ the head of the pass
+
+def icicles(c, day, xs, top, low, high, thick, seed):
+    """A tier of the fall: columns from a break of the rock, none as long as the next."""
+    g = rng(seed)
+    for k in g.permutation(len(xs)):
+        y0 = top(xs[k]) + float(g.uniform(-2, 3))
+        x, half, tip, lean, vein = float(xs[k]), thick * float(g.uniform(.6, 1.2)), y0 + float(g.uniform(low, high)), float(g.uniform(-1.4, 1.4)), float(g.uniform(-.3, .3))
+        end = float(g.uniform(9, 18))
+        for y in range(int(y0), int(tip) + 1):
+            left, gone = tip - y, y - y0
+            wide = half * min(1., (left / end) ** .7 if left < end else 1.) * min(1., np.sqrt((max(gone, 0) + .3) / 4.)) * (1 + .1 * np.sin(y * .2 + k))
+            mid = x + lean * gone / max(tip - y0, 1)
+            for i in range(int(np.ceil(mid - wide)), int(np.floor(mid + wide)) + 1):
+                if 0 <= i < c.w and 0 <= y < c.h:
+                    u = (i - mid) / max(wide, 1.)
+                    c.dot(i, y, C('ice', int(np.clip(day[y, i] + (1 if gone < 2 + 1.5 * abs(u) or -.95 < u < -.5 else -2 if u > .68 else 0 if abs(u - vein) < .25 else -1), 0, 5))))
+
+
+# What hangs from each break of it: [west, east, row, the shortest and the longest, how many, how thick], the farthest first.
+TIERS = ((74, 126, 16, 46, 72, 12, 4.6), (60, 80, 34, 30, 46, 6, 4.2), (116, 138, 28, 34, 50, 7, 4.2), (80, 112, 50, 32, 44, 8, 4.8), (54, 72, 68, 22, 30, 5, 3.8), (108, 128, 62, 26, 36, 5, 4.4),
+         (68, 90, 80, 16, 22, 6, 4.0), (124, 146, 74, 18, 27, 6, 3.8), (92, 112, 84, 14, 18, 5, 4.0))
+# The crag it comes down, a stone at a time: [its corners, where its planes meet, how light it is].
+CRAG = (([(54, 104), (56, 36), (68, 17), (92, 21), (112, 18), (134, 15), (146, 34), (146, 104)], (96, 30), 1.7),
+        ([(26, 104), (24, 54), (34, 34), (50, 20), (66, 15), (74, 30), (68, 62), (64, 104)], (50, 32), 2.9), ([(130, 104), (134, 54), (128, 30), (136, 11), (152, 15), (164, 30), (170, 60), (168, 104)], (142, 24), 2.7),
+        ([(4, 104), (4, 86), (12, 68), (24, 58), (38, 64), (46, 84), (44, 104)], (20, 70), 3.), ([(152, 104), (152, 60), (164, 46), (176, 50), (186, 70), (197, 90), (197, 104)], (166, 58), 2.7),
+        ([(30, 104), (32, 88), (42, 76), (54, 82), (62, 104)], (41, 84), 3.1), ([(138, 104), (140, 90), (152, 80), (166, 86), (174, 104)], (150, 87), 3.))
+
+
+def falls():
+    """It was on its way down, and something called it. It has not finished turning round."""
+    c, yy, xx = canvas(200, 112)
+    g = 104
+    for k, (pts, heart, base) in enumerate(CRAG):
+        one = Cel(c.w, c.h)
+        m = lump(one, pts, heart, 'slate', base)
+        if k:
+            capped(one, m, 9, k, .1)
+            r = rng(k)
+            x, y = heart[0] + 4, heart[1] + 8
+            for j in range(int(r.integers(9, 20))):                                 # what the cold has split
+                one.dot(x, y, C('slate', 0)); one.dot(x - 1, y, C('slate', 4))
+                y += 1; x += r.random() < .4
+        ink(one); c.put(one, 0, 0)
+    day = np.clip(np.round(4.3 - (xx - 74) / 34. + (noise(c.h, c.w, 14, 5, 34) - .5) * 1.8), 2, 5).astype(int)
+    water = Cel(c.w, c.h)
+    for k, (x0, x1, row, low, high, many, thick) in enumerate(TIERS):
+        top = lambda x, x0=x0, x1=x1, row=row: row + 2.6 * ((x - (x0 + x1) / 2.) / (x1 - x0) * 2) ** 2 + 2.2 * np.sin(x * .34 + row)
+        one = Cel(c.w, c.h)
+        xs = np.linspace(x0, x1, many)
+        over = np.array([top(x) for x in range(c.w)])[None, :]
+        one.fill((xx > x0) & (xx < x1) & (yy > over + 1) & (yy < over + low * .8), 'ice', np.clip(day - 2, 0, 2))
+        icicles(one, day, xs, top, low, high, thick, k + 3)
+        lies = noise(1, c.w, 7, k + 2)[0][None, :]
+        one.fill((xx > x0 - 2) & (xx < x1 + 2) & (yy >= over - 1) & (yy < over + 7 * (lies - .36)) & (yy > 12), 'snow', np.where(yy < over + 1, 5, 4))
+        water.fill(grow(one.a) & water.a & ~one.a, 'ice', 1)
+        water.put(one, 0, 0)
+    for x, y, rx, ry in ((62, g - 1, 11, 6), (138, g, 13, 6), (80, g, 13, 8), (121, g, 14, 7), (101, g + 1, 16, 6)):        # where it struck, and stayed up
+        m = ellipse(c.h, c.w, x, y, rx, ry) & (yy <= g + 2)
+        d = np.hypot((xx - x + rx * .3) / rx, (yy - y + ry * .5) / ry)
+        water.fill(grow(m) & ~m & water.a & (yy < y), 'ice', 1); water.fill(m, 'ice', np.select([d < .45, d < .85, d < 1.2], [5, 4, 3], 2))
+    water.c[g + 2:] = -1
+    ink(water); c.put(water, 0, 0)
+    drift(c, 0, 54, g + 2, 7); drift(c, 146, 199, g + 2, 8)
+    c.c[g + 3:] = -1
+    c.c[:, 0] = c.c[:, -1] = -1
+    return stand(c, 100, [11, 1], soil='snow')
+
+
+# ------------------------------------------------------------------ the hot water under it
+
+WIDE_SPRING, RIPPLES = (118, 62), 4
+
+
+def taken(path, box):
+    """A piece cut from another of our sheets, in the same paints."""
+    a = np.asarray(Image.open(path).convert('RGBA').crop(box)).astype(int)
+    c = Cel(a.shape[1], a.shape[0])
+    for y, x in zip(*np.nonzero(a[:, :, 3] > 127)):
+        c.dot(int(x), int(y), int(np.abs(DAY.astype(int) - a[y, x, :3]).sum(1).argmin()))
+    return c
+
+
+CLOTH = ['.wwwwWww.', 'wwWwwwwws', 'rrrrrrrrR', 'wwwwwwwss']
+
+
+def bather(c, x, y, i):
+    """Up to the neck, its eyes shut, a folded cloth on its head. It was here first."""
+    head = taken(WORLD + '/great/yeti.png', (33, 26, 57, 47))
+    k = {'H': head.c[12, 7], 'G': head.c[12, 9], 'I': head.c[11, 8], 'K': head.c[12, 13], 'M': head.c[14, 19]}
+    head.map(7, 11, ['HGGGGGHGGGGGH', 'HIIIGHKHGIIIH'], k); head.map(7, 16, ['HHHHHHHHHHHHM', 'HGGHIIIIIHGGH'], k)   # its eyes shut, its teeth put away
+    c.put(head, x - 12, y - 19 - (i == 1))
+    c.map(x - 6, y - 22 - (i == 1), CLOTH, {'w': C('canvas', 5), 'W': C('snow', 5), 's': C('canvas', 3), 'r': C('wine', 3), 'R': C('wine', 2)})
+
+
+def spring(i):
+    """Where the cold stops. Nobody has found out what is under it, and the one who might know keeps his eyes shut."""
+    w, h = WIDE_SPRING
+    c, yy, xx = canvas(w, h)
+    cx, cy = 58, 33
+    wander = (noise(h, w, 15, 4, 11) - .5) * .34 + (noise(h, w, 5, 9, 4) - .5) * .12
+    bare = np.hypot((xx - cx) / 55., (yy - cy - 1) / 27.) + wander
+    c.fill(bare < .97, 'slate', np.select([bare < .8, bare < .9], [1, 2], 3))                                      # the snow lets go of the stone round it
+    c.fill((bare < .8) & (noise(h, w, 4, 21, 2) > .68), 'slate', 2); c.fill((bare < .74) & (noise(h, w, 5, 2, 3) > .74), 'slate', 0)
+    far = np.hypot((xx - cx) / 42., (yy - cy) / 17.) + wander * .6
+    pool = far < 1
+    c.fill(far < 1.1, 'hide', np.where(far > 1.04, 1, 2)); c.fill(far < 1.03, 'gold', np.where(far > .985, 2, 3))    # what the water leaves
+    c.fill(far < .955, 'water', np.select([far < .42, far < .68, far < .86], [2, 3, 4], 5))
+    c.fill((far < .955) & move(far >= .955, 0, 2) & (yy < cy), 'water', 3)
+    beat = i / RIPPLES
+    bx, by = 67, 35
+    ring_ = np.hypot((xx - bx) / 1.9, (yy - by) / .8)
+    c.fill((far < .88) & (np.abs(ring_ - 9 - 5 * beat) < .55) & ((xx + yy) % 7 > 1), 'water', 5)
+    c.fill((far < .84) & (np.abs(ring_ - 14 - 5 * beat) < .5) & ((xx * 2 + yy) % 9 > 3), 'water', np.where(far < .5, 3, 4))
+    for x, y, long in ((29, 30, 7), (36, 40, 9), (46, 25, 6), (86, 39, 6)):                                          # the sky on it
+        k = (i + x) % RIPPLES
+        c.rect(x + k // 2, y, x + long - k // 2, y, C('water', 5))
+    water = (far < .955) & c.a
+    c.glow = np.where(water, np.where(c.c % 8 > 0, c.c - 1, c.c), -1)
+    sits = Cel(w, h); bather(sits, bx, by, i); ink(sits)
+    sits.c[by + 1:] = -1
+    c.put(sits, 0, 0)
+    c.rect(bx - 9, by + 1, bx + 9, by + 1, C('water', 5)); c.rect(bx - 6, by + 2, bx + 5, by + 2, C('water', 3))
+    for k, a in enumerate((188, 206, 226, 250, 292, 316, 338, 356, 14, 34, 58, 80, 102, 126, 148, 168)):              # its stones, the ones behind first
+        r = rng(k + 40)
+        wide, tall = float(r.uniform(9, 17)), float(r.uniform(6, 11))
+        if k in (3, 11):                                                                                              # a way in
+            continue
+        q = Cel(w, h)
+        x, y = cx + 47 * np.cos(np.radians(a)) - wide / 2, cy + 3 + 21 * np.sin(np.radians(a))
+        rock(q, x, y, wide, tall, k + 3, 'slate', 3 + k % 2 * .4)
+        if k % 3 != 1:
+            capped(q, q.a.copy(), 3, k, .3)
+        ink(q); c.put(q, 0, 0)
+    c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1
+    return c
+
+
 def pieces():
     flown = done([flags(i) for i in range(BLOWS)], 3, tie=[3, 51])
-    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole()}
+    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58)}
 
 
 if __name__ == '__main__':
