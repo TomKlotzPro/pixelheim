@@ -148,6 +148,7 @@ func _open() -> void:
 	_find_glints(water.texture.get_image())
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms()
 	_put_on(picture)
 	body.resize(SPINE)
 	if things.is_empty():

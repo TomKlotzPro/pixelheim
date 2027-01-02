@@ -125,6 +125,7 @@ func _open() -> void:
 	_put_on(behind)
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms(0.25)
 	_put_on(picture)
 	if AGAIN in things:
 		say(_called(AGAIN), 4.0)

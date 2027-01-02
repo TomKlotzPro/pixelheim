@@ -60,7 +60,7 @@ func _open() -> void:
 	_dice.seed = 7
 	_scene.draw.connect(_draw_her)
 	_put_on(_scene)
-	_ours.material = ReapingScreen.arms()
+	_ours.material = arms()
 	_ours.draw.connect(_draw_shears)
 	_put_on(_ours)
 	say(_says("tail"), 3.4)

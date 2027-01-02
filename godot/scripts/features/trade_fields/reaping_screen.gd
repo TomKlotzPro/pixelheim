@@ -11,7 +11,6 @@ extends GestureScreen
 enum { REAPS, SHOWN }
 const ART := "reaping"
 const FIELD := preload("res://assets/world/reaping_field.png")
-const WORN := preload("res://shaders/worn.gdshader")
 const OF := Vector2(427, 240)
 ## The rows of the picture where the wheat stands, where it lies down, and where the blade bites.
 const FOOT := 171.0
@@ -30,8 +29,6 @@ const POSES := 10
 const GRACE_S := 0.45
 const WAITS_S := 3.0
 const SHOWN_S := 5.5
-## The arms' tones as they are drawn, dark to light: reaping.py's.
-const DRAWN: Array[String] = ["571e3f", "8b384d", "c35356", "e17c6a", "f8af8d", "7a3b45", "b0654c", "dc9866", "f6c795", "ffe6c2"]
 const CHAFF: Array[Color] = [Color("fff4c2"), Color("fddc88"), Color("eeb957")]
 
 var doing := REAPS
@@ -78,20 +75,6 @@ func _open() -> void:
 	_ours.draw.connect(_draw_scythe)
 	_put_on(_ours)
 	say(_says("pace"), 4.0)
-
-
-## The arms of whoever plays, in what they wear: for whatever is drawn with reaping.py's arm() and hand().
-static func arms() -> ShaderMaterial:
-	var shade := ShaderMaterial.new()
-	shade.shader = WORN
-	shade.set_shader_parameter("drawn", _tones(DRAWN))
-	shade.set_shader_parameter("worn", _tones(HeroArt.arm(GameState.upkeep.hero_clad())))
-	return shade
-
-
-## As the screen shows them, whatever canvas they are drawn on (linear.gdshaderinc).
-static func _tones(of: Variant) -> PackedVector3Array:
-	return PackedVector3Array(Array(of).map(func(tone: Variant) -> Vector3: return Vector3(Color(tone).r, Color(tone).g, Color(tone).b)))
 
 
 static func _says(which: String) -> String:

@@ -8,6 +8,9 @@ extends Screen
 ## it was left with Esc, and then nothing of it is kept. ForgeScreen was the first of them.
 
 const PX := Book.PX
+const ARM_SHADER := preload("res://shaders/worn.gdshader")
+## The tones an arm is drawn in, dark to light (reaping.py's CLOTH and SKIN): nothing else is painted in them.
+const ARM_TONES: Array[String] = ["571b3f", "8b354d", "c35056", "e1796a", "f8ac8d", "7a3845", "b0624c", "dc9566", "f6c495", "ffe3c2"]
 ## How long a word stays that is soon read.
 const SAID_S := 1.8
 
@@ -63,6 +66,21 @@ func _put_on(part: CanvasItem) -> void:
 		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		part.size = stage.size
 	stage.add_child(part)
+
+
+## The arms of whoever plays, in what they wear (HeroArt.arm): for the part that draws them, with whatever
+## else is in it. `dusk`, 0 to 1: how little light there is.
+static func arms(dusk := 0.0) -> ShaderMaterial:
+	var shade := ShaderMaterial.new()
+	shade.shader = ARM_SHADER
+	shade.set_shader_parameter("drawn", _as_shown(ARM_TONES))
+	shade.set_shader_parameter("worn", _as_shown(Array(HeroArt.arm(GameState.upkeep.hero_clad())).map(func(tone: Color) -> Color: return tone.lerp(UiStyle.NIGHT, dusk))))
+	return shade
+
+
+## As the screen shows them, whatever canvas they are drawn on (linear.gdshaderinc).
+static func _as_shown(of: Array) -> PackedVector3Array:
+	return PackedVector3Array(of.map(func(tone: Variant) -> Vector3: return Vector3(Color(tone).r, Color(tone).g, Color(tone).b)))
 
 
 ## A word of theirs, by their side.

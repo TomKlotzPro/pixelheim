@@ -75,6 +75,26 @@ def gunwale(l, seed=3):
     for x in (60, 360): y = hs[x]; p = box(x - 4, round(y) - 7, 3, 9) | box(x + 4, round(y) - 8, 3, 10); l.ink(p, 'cf963c', LINE); l.put(edge(p, -1, 0), 'fff0a6')
 
 
+def wagon(l, x, foot):
+    """Gunnar's, where the ice let it go: its round top under snow, the stove lit in it, and its wheels in to the hubs."""
+    CANVAS, WINE = 'fbe9c8 e6cda4 c8a284 977878 66526c'.split(), 'c0604c 94404a 662e44 42243a'.split()
+    for i in range(26): l.tint(oval(x + 14 + i * 1.3 + 2.2 * math.sin(i * .42), foot - 47 - i * 1.1, 2.2 + i * .2, 1.7 + i * .1), 'f4f0f0', .2 - i * .006)   # what the stove says
+    p = box(x + 12, foot - 44, 3, 12); l.ink(p, '5c5a78', LINE); l.ink(box(x + 11, foot - 45, 5, 2), '3a3858', LINE)
+    for k in (-1, 1): l.ink(brush([(x - 20, foot - 9 + k), (x - 32, foot - 5 + k), (x - 43, foot + k)], 1.8, 1.8, 1.8), OAK[2], LINE)                    # the shafts, let down
+    top = poly((x - 21, foot - 12), (x - 25, foot - 22), (x - 23, foot - 30), (x - 14, foot - 35), (x, foot - 36.5), (x + 14, foot - 35), (x + 23, foot - 30), (x + 25, foot - 22), (x + 21, foot - 12))
+    l.ink(top, CANVAS[1], LINE); l.tone(top, CANVAS, lambda a, b: .5 + (b - foot + 36) / 9 + (a - x) / 36, .6, (4, 3), 3); l.runs(top, 3)
+    for h in (-15, -5, 5, 15): l.put(stroke([(x + h * 1.02, foot - 13), (x + h * 1.16, foot - 24), (x + h * .9, foot - 36)]), CANVAS[3], top)
+    flap = oval(x - 9, foot - 20, 4.6, 5.4) & top; l.put(flap | near(flap), CANVAS[4]); l.put(flap, 'ffcf6a'); l.put(oval(x - 9, foot - 18.6, 2.8, 3.2) & top, 'fff2b8')
+    lie = {q for q in top if q[1] < foot - 30 + 3.4 * math.sin(q[0] / 4.3) * (.4 + rnd(q[0] // 7, 1, 4)) + abs(q[0] - x) * .12}; l.put(lie, SNOW[1]); l.put(edge(lie, 0, -1) | edge(lie, -1, 0), SNOW[0]); l.put(edge(lie, 0, 1), SNOW[2])
+    bed = poly((x - 23, foot - 14), (x + 23, foot - 14), (x + 21, foot - 6), (x - 21, foot - 6)); l.ink(bed, WINE[1], LINE); l.put({q for q in bed if q[1] == foot - 14}, WINE[0]); l.put({q for q in bed if q[1] == foot - 10}, WINE[2]); l.put({q for q in bed if q[1] == foot - 14 and (q[0] - x) % 9 < 5}, SNOW[1])
+    for cx in (x - 13, x + 13):
+        cy = foot - 4; rim = oval(cx, cy, 7.4, 7.4) - oval(cx, cy, 5.4, 5.4); l.put(near(oval(cx, cy, 7.4, 7.4)), LINE); l.put(oval(cx, cy, 5.4, 5.4), WINE[3]); l.put(rim, OAK[1]); l.put(rim & edge(oval(cx, cy, 7.4, 7.4), 1, 1), OAK[3])
+        for a in range(4): l.put(stroke([(cx - 5 * math.cos(a * .785), cy - 5 * math.sin(a * .785)), (cx + 5 * math.cos(a * .785), cy + 5 * math.sin(a * .785))]), OAK[1])
+        l.put(oval(cx, cy, 1.6, 1.6), OAK[0])
+    drift = poly((x - 50, foot + 5), (x - 36, foot + 1), (x - 24, foot), (x - 13, foot - 3), (x - 4, foot - 1), (x + 8, foot - 2), (x + 15, foot - 4), (x + 27, foot), (x + 40, foot + 5)); l.tone(drift, SNOW, lambda a, b: .3 + (b - foot + 3) / 6, .6, (9, 2), 5); l.put(edge(drift, 0, -1), SNOW[0])
+    l.ink(box(x - 25, foot - 15, 3, 4), 'ffe28c', LINE); [l.tint(oval(x - 24, foot - 13, r, r), 'ffcf7a', k) for r, k in ((9, .12), (5, .2))]                 # and the lantern, in front
+
+
 # ---- the eight -------------------------------------------------------------------
 
 def river():
@@ -143,8 +163,8 @@ def ice():
     """Seen down through its own hole. The light only reaches the bottom for an hour or two."""
     l = Layer(W, H); sky(l, '8fb0d8 a9c4e0 c8d8e8 e6e6e4 f6e8d0'.split(), 60, 7)
     for i, (x, y, w) in enumerate(((60, 18, 74), (164, 8, 92), (300, 14, 84), (400, 4, 90))): m = poly((x - w, 64), (x - w * .3, y + 18), (x, y), (x + w * .24, y + 14), (x + w, 64)); l.tone(m, SNOW, lambda a, b: 1.0 + (1.9 if a > x - (b - y) * .22 + (jag(b / 6, i) - .5) * 9 else 0) + (b - y) / 60, .5, (7, 3), i); l.runs(m, 3)
-    bank = under([(0, 54), (100, 60), (230, 56), (340, 60), (427, 52)], 0, W, 70); l.tone(bank, SNOW, lambda x, y: .2 + (y - 54) / 8, .8, (16, 2), 4); [fir(l, x, 62, h, 'dce8ee a8c0d4 6c8cac 4a688c 34507a'.split(), .6, x) for x, h in ((34, 40), (58, 30), (372, 44), (400, 34))]
-    x, y = 268, 60; w = poly((x - 18, y - 4), (x + 20, y - 4), (x + 20, y - 22), (x + 12, y - 30), (x - 10, y - 30), (x - 18, y - 22)); l.ink(w, 'c9a27c', LINE); l.put({q for q in w if q[1] < y - 20}, 'efe0c4'); l.put({q for q in w if q[0] > x + 12}, 'a07c68'); [l.ink(oval(x + d, y - 1, 5, 5), OAK[3], LINE) for d in (-11, 13)]; l.put(box(x - 5, y - 17, 7, 6), 'f8d070')      # their wagon
+    bank = under([(0, 54), (100, 60), (230, 56), (340, 60), (427, 52)], 0, W, 70); l.tone(bank, SNOW, lambda x, y: .2 + (y - 54) / 8, .8, (16, 2), 4); [fir(l, x, 62, h, 'dce8ee a8c0d4 6c8cac 4a688c 34507a'.split(), .6, x) for x, h in ((15, 40), (36, 30), (372, 44), (400, 34))]
+    wagon(l, 99, 63)                                                      # clear of what is said in the middle
     floor = box(0, 66, W, H - 66); l.tone(floor, SNOW, lambda a, b: 1.3 + (b - 66) / 130 + abs(a - 190) / 420, 1.7, (40, 3), 12); l.runs(floor, 9)
     for i in range(9): a, b = rnd(i, 1, 3) * W, 74 + rnd(i, 2, 3) * 150; l.put(stroke([(a, b), (a + 22, b + 4 - 9 * rnd(i, 3, 3)), (a + 40, b + 7 - 8 * rnd(i, 4, 3))]), SNOW[3], floor)
     cx, cy, rx, ry = HOLE; ring = lambda g: {(a, b) for a in range(W) for b in range(66, H) if ((a + .5 - cx) / (rx + g + 5 * noise(a / 15, b / 9, 3))) ** 2 + ((b + .5 - cy) / (ry + g * .6 + 4 * noise(a / 15, b / 9, 4))) ** 2 <= 1}

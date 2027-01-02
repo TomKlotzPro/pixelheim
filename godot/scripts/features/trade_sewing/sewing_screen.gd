@@ -71,6 +71,7 @@ func _open() -> void:
 	work = Tailoring.new(entry["itemId"])
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms()
 	_put_on(picture)
 	if only_fitted:
 		_fits()

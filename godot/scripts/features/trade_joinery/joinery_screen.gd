@@ -74,6 +74,7 @@ func _open() -> void:
 		line.append(roundi(work.line_at(x)))
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms(0.15)
 	_put_on(picture)
 	says("plane", 3.0)
 

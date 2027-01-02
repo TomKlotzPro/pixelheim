@@ -112,6 +112,7 @@ func _open() -> void:
 	_rock_piece(0)
 	over = Over.new()
 	over.of = self
+	over.material = arms(0.45)
 	_put_on(over)
 	at = ledge(hand)
 	lamp = at

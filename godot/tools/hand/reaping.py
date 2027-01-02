@@ -146,7 +146,8 @@ def laid(l, x, y, seed=0, long_=64):
 
 
 FLAT, REACH = .56, 128
-CLOTH, SKIN = 'f8af8d e17c6a c35356 8b384d 571e3f'.split(), 'ffe6c2 f6c795 dc9866 b0654c 7a3b45'.split()   # drawn in these, and worn in theirs (worn.gdshader)
+# An arm of theirs is drawn in these, that nothing else is ever painted in, and worn in its own (worn.gdshader, GestureScreen.ARM_TONES).
+CLOTH, SKIN = 'f8ac8d e1796a c35056 8b354d 571b3f'.split(), 'ffe3c2 f6c495 dc9566 b0624c 7a3845'.split()
 SUNWARD = (-.56, -.62, .55)
 
 

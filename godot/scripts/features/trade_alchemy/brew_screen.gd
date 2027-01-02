@@ -68,6 +68,7 @@ func _open() -> void:
 	_begins()
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms(0.2)
 	_put_on(picture)
 	if entry.is_empty():
 		says("first", 3.0)
