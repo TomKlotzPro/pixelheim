@@ -19,3 +19,6 @@ wants-sell | --map saltmere --town-tier 1 --day 3 --hour 11:00 --at 26,20 --good
 wants-honey | --map mirefen --town-tier 1 --day 3 --hour 11:00 --at 25,27 --purse 50 --keys w,e,wait,s,s,e,wait --lang en | open=shop_screen gold=40 | trade screen
 # Tove of the Caravan buys by the crate on the Town's market days.
 wants-crate | --map town --town-tier 3 --day 6 --hour 11:00 --at 48,33 --goods trade_herring:5 --purse 0 --keys w,e,wait,d,wait,z,e,wait --lang en | open=shop_screen gold=110 wants=.*crates\.trade_herring\.7 | town trade screen
+# Sela wants honey for the inn: followed, the Next line leads to whoever has it; with some in the pack, to Odo's.
+wants-way | --map town --town-tier 2 --day 3 --hour 11:00 charted --wants pixelheim --follow need:want:pixelheim --lang en | nextsays=Mirefen Honey: Old Pike the Ferryman has some tracked=need:want:pixelheim | trade quest
+wants-way-back | --map town --town-tier 2 --day 3 --hour 11:00 charted --wants pixelheim --goods trade_honey:1 --follow need:want:pixelheim --lang en | nextsays=Bring Mirefen Honey to Pixelheim tracked=need:want:pixelheim | trade quest
