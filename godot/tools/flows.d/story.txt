@@ -39,7 +39,7 @@ choice | --map town choice --keys s,s,e --wait 0.5 | open=reveal_screen ending=s
 # ending; the credits' first page to its last line; a hero home sees him on his bench by
 # the fountain, one he left up the mountain finds him at his forge, and
 # on festival days on his bench.
-home-waits | --map town --bells 3 daybreak --keys esc,esc --wait 0.5 | map=town bells=done morvax=\(32, 25\) next=morvax_choice | story town
+home-waits | --map town --bells 3 daybreak --keys wait,wait,esc,wait,wait,esc --wait 1.0 | map=town bells=done morvax=\(32, 25\) next=morvax_choice | story town
 home-ask | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e | map=town open=throne_screen next=morvax_choice | story town screen
 # E pressed on at a reader's pace answers nothing: only up or down chooses
 # an answer (PIX-486).
