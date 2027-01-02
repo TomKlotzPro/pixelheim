@@ -7093,6 +7093,10 @@ msgid "ASKED BEFORE BIG BUYS: the house deed and the workbench ask before they t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "After a fall, whoever owned the great bed of the castle woke under its covers and couldn't get out. They get up beside it now, whichever bed it is."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "After the Kings' Vault, the four errands are one evening, with everybody there"
 msgstr ""
 
@@ -9681,6 +9685,10 @@ msgid "In the Kings' Vault, the great door stands in full view, every guardian t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In the Kings' Vault, two heaps of lanterns, gold, candles or swords side by side no longer cut one another: they are one."
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk on"
 msgstr ""
 
@@ -11194,6 +11202,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Out of Bed"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14022,6 +14034,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The lantern that says wait hangs clear of your skills and of your animal"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The lantern that says wait swings in its corner again, and the book of menus makes way for it."
 msgstr ""
 
 #: assets/data/changelog.json

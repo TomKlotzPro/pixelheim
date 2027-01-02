@@ -1,8 +1,8 @@
 class_name Loading
 extends Control
 ## areas: travel title
-## The loading touch (PIX-616): the Tin Lantern swinging at the foot of the
-## screen, where the HUD leaves it bare, while a map is drawn ahead and takes
+## The loading touch (PIX-616): the Tin Lantern swinging in the lower right corner,
+## in place of the book of menus, while a map is drawn ahead and takes
 ## longer than a door's fade (the Reach's first visit: `touch`), and the
 ## courier's table a world
 ## started over is built under (a hero begun, a slot played, a language
@@ -52,6 +52,7 @@ const COVER := "loading"
 var seconds := 0.0
 var _hanging: Node2D
 var _ring := Vector2.ZERO
+var _book: Button
 var _table: ColorRect
 var _light := ShaderMaterial.new()
 
@@ -62,8 +63,9 @@ static func touch(world: World) -> Loading:
 	var loading := Loading.new()
 	loading.position = -world.hud.root.offset
 	loading.size = Touch.view_size(world)
-	# In the corner it swung over the book of menus (Tom).
-	loading._ring = world.hud.root.offset + Vector2(world.hud.dock.bare(), HudDock.FOOT - HIGH)
+	# In the corner, where the book of menus makes way for it (Tom).
+	loading._book = world.hud.dock.menu_button
+	loading._ring = world.hud.root.offset + Vector2(loading._book.get_rect().get_center().x, HudDock.FOOT - HIGH)
 	world.hud.root.add_child(loading)
 	return loading
 
@@ -192,8 +194,14 @@ func _process(delta: float) -> void:
 			_sway(sin(seconds * TAU / SWAY_S) * SWAY)
 		return
 	_hanging.modulate.a = shown(seconds)
+	_book.modulate.a = 1.0 - shown(seconds)
 	if not still:
 		_hanging.rotation = sin(seconds * TAU / SWING_S) * SWING
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_book):
+		_book.modulate.a = 1.0
 
 
 ## Where the lantern swings on the screen, its glow aside.

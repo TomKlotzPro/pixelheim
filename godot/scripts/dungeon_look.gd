@@ -42,6 +42,9 @@ const STANDS := {
 	"night": {"barrel": ["lamps_1", "lamps_2"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"blade": {"barrel": ["swords_1", "barrel", "swords_2", "shields"], "crate": ["shields", "swords_2", "armour_gone"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
+## The looks whose barrels and crates are heaps, and how wide a heap is, in pixels.
+const HEAPED: Array[String] = ["coin", "wax", "night", "blade"]
+const HEAP := 28
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
 	"cart_full": "carts", "cart_empty": "carts", "ore_heap": "ore", "urn": "urns", "armour": "armour", "armour_gone": "armour",
@@ -194,13 +197,28 @@ static func _stand(map: MapData, out: Dictionary) -> void:
 			out["stands"][cell] = "phosphor"
 			out["stands"][beside] = ""
 			continue
-		var pieces: Array = table[tile]
-		var piece: String = pieces[absi(hash(cell)) % pieces.size()]
+		var piece := _picked(table[tile], cell)
 		if carts and piece.begins_with("cart"):
 			piece = "barrel"
+		# A heap is two cells wide: two side by side cut one another (Tom's lanterns), so
+		# they are one over both, and a third beside them something narrow.
+		if is_heap(out["look"], piece):
+			if out["stands"].get(cell + Vector2i.LEFT, piece) == "":
+				piece = "urn"
+			elif table.has(map.grid.get(beside, "")) and not map.pieces.has(beside) and is_heap(out["look"], _picked(table[map.grid[beside]], beside)):
+				out["stands"][beside] = ""
 		out["stands"][cell] = DungeonArt.dealt(piece, cell) if piece == "boulder" else piece
 		if COUNTED.has(piece):
 			_count(out, COUNTED[piece])
+
+
+static func _picked(pieces: Array, cell: Vector2i) -> String:
+	return pieces[absi(hash(cell)) % pieces.size()]
+
+
+## Whether `piece` is one of the heaps of the Kings' Vault's halls, as wide as two cells.
+static func is_heap(look: String, piece: String) -> bool:
+	return look in HEAPED and piece != "boulder" and WorldArt.size(DungeonArt.family(look), piece).x >= HEAP
 
 
 ## What lies about on the floor: a little of what fell or was dropped there

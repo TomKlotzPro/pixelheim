@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "version": "0.542.1",
+      "date": "2027-01-02",
+      "codename": "Out of Bed",
+      "notes": [
+        "After a fall, whoever owned the great bed of the castle woke under its covers and couldn't get out. They get up beside it now, whichever bed it is.",
+        "In the Kings' Vault, two heaps of lanterns, gold, candles or swords side by side no longer cut one another: they are one.",
+        "The lantern that says wait swings in its corner again, and the book of menus makes way for it."
+      ]
+    },
+    {
       "version": "0.542.0",
       "date": "2027-01-02",
       "codename": "A Place for Everything",

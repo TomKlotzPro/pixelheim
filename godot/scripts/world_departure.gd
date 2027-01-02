@@ -223,6 +223,9 @@ func on_player_died() -> void:
 	if place == null or inn["mapId"] != ahead["mapId"] or bed != Vector2i(ahead["x"], ahead["y"]):
 		place = world.load_map(inn["mapId"])
 	var led := Waypoints.lead_back(Routes.every_waypoint(GameState.settlement).filter(MapPlaces.is_open), world.map.id)
+	# Whatever bed stands there by now: the great one, four cells wide, lay over the cell
+	# where one got up from the straw, and held the hero (Tom, in the castle).
+	bed = Ways.standing(place, bed)
 	world.go(place, bed, Passage.CUT)
 	world.player.respawn(MapView.center(bed))
 	world.last_player_position = world.player.position  # a respawn is not a walk
