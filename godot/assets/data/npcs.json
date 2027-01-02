@@ -2012,9 +2012,9 @@
     },
     {
       "id": "reach_odile",
-      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland, its scarecrow and the packs' camps).",
+      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland, its scarecrow, the packs' camps and the marked oak's crown).",
       "mapId": "overworld",
-      "x": 38,
+      "x": 35,
       "y": 34,
       "sprite": "odile",
       "name": "Odile the Goose-girl",
