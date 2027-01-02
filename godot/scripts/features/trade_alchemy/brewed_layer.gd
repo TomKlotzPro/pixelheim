@@ -53,6 +53,19 @@ func build(view: MapView, slices: Slicer) -> void:
 			view.actors.get_parent().add_child(Bubbles.new()))
 
 
+## The moment Pip blows: there they are, all from where he stands.
+static func let_out(world: World) -> void:
+	var over := world.view.actors.get_parent()
+	if over.get_node_or_null(^"bubbles") != null:
+		return
+	var bubbles := Bubbles.new()
+	over.add_child(bubbles)
+	var pip := world.get_tree().get_nodes_in_group("npcs").filter(func(who: Npc) -> bool: return who.data["id"] == "kid_pip")
+	if not pip.is_empty() and not GameState.settings.reduce_motion:
+		for one in bubbles.all:
+			one["at"] = pip[0].position + Vector2(0, -18) + one["go"]
+
+
 static func _stand(view: MapView, cell: Vector2i, piece: String) -> void:
 	var sprite := WorldArt.sprite(ART, piece)
 	var root := stand_on(view, sprite, cell, Vector2(TILE / 2.0, TILE - 1))

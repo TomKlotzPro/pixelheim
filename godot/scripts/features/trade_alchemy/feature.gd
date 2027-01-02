@@ -14,6 +14,8 @@ func flags_after() -> String:
 
 func every_second(world: World) -> void:
 	OddBrews.on(world)
+	if world.map.id == "town" and world.view != null and BrewedLayer.bubbles_out():
+		BrewedLayer.let_out(world)
 	if Brewing.dozes and Screen.holds() == 0:
 		Brewing.dozes = false
 		world.crossing.sleep_through(GameState.upkeep.sleep_it_off, world.player_cell)
