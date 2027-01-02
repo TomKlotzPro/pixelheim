@@ -38,7 +38,7 @@ const RIVER_FIELD := Rect2i(62, 30, 3, 3)
 const SOUTH_BANK := Rect2i(3, 35, 11, 1)
 ## The guardhouse and the crown's butt (Yards): with either there the cattle
 ## have no field left but people to stand on, and are out in the orchard (REACH).
-const FIELD_TAKEN: Array[Vector2i] = [Vector2i(62, 31), Vector2i(61, 35)]
+const FIELD_TAKEN: Array[Vector2i] = [Vector2i(62, 31), Vector2i(60, 35)]
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [

@@ -4,8 +4,9 @@ extends MapLayer
 ## The cart by Saltmere's crane, with as many crates as the hero's hand has put on it today
 ## (Unloading), in a pile.
 
-const CRANE := Vector2i(35, 25)
-const CART := Vector2(592, 444)
+## Between the jetty and the lighthouse, whose tower hides what stands behind it.
+const CRANE := Vector2i(33, 25)
+const CART := Vector2(544, 442)
 const NAMED := "quay_pile"
 
 

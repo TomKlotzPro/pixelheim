@@ -24,25 +24,29 @@ static func _town(age: int, rulings: Array[String] = [], wings := []) -> Diction
 
 
 ## The town at each age, then the City with the first answer to everything the
-## crown is asked (Court), and with the second, the Royal Gardens with both.
+## crown is asked (Court), with the second and with the third, the Royal Gardens with each.
 static func _towns() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for age in Town.MAX_TIER + 1:
 		out.append(_town(age))
 	out.append(_town(Town.MAX_TIER, Keepsakes.ALL))
-	for nth in 2:
+	for nth in 3:
 		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:
-			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
+			given.append(Court.key(hearing["id"], hearing["options"][mini(nth, hearing["options"].size() - 1)]["id"]))
 		# The right hand's small quarrels, in the Village where they begin as in the City.
 		var settled: Array[String] = []
 		for case: Dictionary in Desk.data()["cases"]:
-			settled.append(Desk.key(case["id"], case["options"][nth]["id"]))
+			settled.append(Desk.key(case["id"], case["options"][mini(nth, case["options"].size() - 1)]["id"]))
 		out.append(_town(2, settled))
 		# And the guardhouse, from the Town on.
 		settled.append(Guard.HOUSE)
 		out.append(_town(3, settled))
-		given.append_array(settled + [Royal.YARD, "statue_of_the_five"])
+		given.append_array(settled + [Royal.YARD, "statue_of_the_five", "country", "school"])
+		# What a week's share bought, and what Nell writes up.
+		for ruling: Dictionary in Yards.RULINGS:
+			if not (ruling["ruling"] as String).begins_with("court:") and not (ruling["ruling"] as String).begins_with("desk:"):
+				given.append(ruling["ruling"])
 		# And with every tale told, by its first answers, then by its last.
 		for tale in Tales.all():
 			given.append(Tales.KEY + tale["id"])

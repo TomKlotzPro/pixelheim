@@ -9,7 +9,7 @@ extends AfternoonPlay
 const ROUNDS := 7
 const SLOW := 0.72
 const QUICK := 0.46
-const ANVIL := Vector2(64, 16)
+const ANVIL := Vector2(64.5, 16)
 ## Where the hero strikes from, by Hilda.
 const BY := Vector2(65, 17)
 const ON_TIME := 0.13

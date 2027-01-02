@@ -5,6 +5,7 @@ bank | on a map with streets: its street cells with water at a side and no bank 
 decor | on a map in the open air: how many pieces of field decor its drawing grew, its trees, wheat, bushes, stumps and stones (PIX-304)
 detail | on a map in the open air: how many small things its open ground grew, tufts, clover, flowers, pebbles, twigs, reeds and sedge (PIX-305)
 entrance | the ways in drawn as entrances in their setting on this map, by look: mine, sea_cave, mountain_gate, vault_door, ice_stair (PIX-290)
+footing | with footing: everything that stands on the map, as one JSON word: a thing its name, the line it is sorted on, its box, its foot, what its foot is on, how much of it is hidden and by what; then the map's doors (Footing)
 frozen | on a map with ice: what draws it frozen (frozen.gdshaderinc) - the ground in the open air, the floor in a cave - its cells and the cold lights over them: ground 145 lights 6 (PIX-255, PIX-398)
 lamplight | on a map with lamps or lit windows, and in every room: its street lamps lit of all, its windows' lit glass, a room's candles burning and the day through its windows: posts 6/6 panes 12 flames 0 beams 0 (PIX-311)
 mist | at dawn under the sky: the mist's strength and the misty cells its banks rise from round the view, still when Reduce motion holds them, and how many banks are drawn away from the view (none should be: a line's crossing once left them all a map away): 1.00 over 212 still (PIX-526)

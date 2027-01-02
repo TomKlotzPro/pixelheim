@@ -6,9 +6,9 @@ extends HandJob
 ## People stop, sway and throw a handful. There is a hole in the hat: one coin comes back out.
 
 const ART := "hands_street"
-const HAT := Vector2i(38, 31)
+const HAT := Vector2i(33, 27)
 ## Where the hero plays, behind it.
-const BY := Vector2i(38, 30)
+const BY := Vector2i(33, 26)
 ## From them, in the world's pixels: the lip the paper goes in by, Osmund's hands, and where the
 ## played end hangs; and how fast it goes.
 const LIP := 9.0

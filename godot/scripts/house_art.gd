@@ -95,7 +95,8 @@ static var _nights := {}
 static func family_of(piece: String) -> String:
 	if not _family.has(piece):
 		_family[piece] = ""
-		for name: String in FAMILIES:
+		# A chest is a thing of everybody's, though the pirates' isle has its own.
+		for name: String in FAMILIES if not HamletArt.ours(piece) else []:
 			if not WorldArt.about(name, piece).is_empty():
 				_family[piece] = name
 	return _family[piece]

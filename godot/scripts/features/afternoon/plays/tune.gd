@@ -6,6 +6,8 @@ extends AfternoonPlay
 ## tunes, a note longer each time; one nobody answers is played again.
 
 const LINE := Vector2(28, 20)
+## How far over the line's foot the bottles hang.
+const HANG := 36.0
 ## Each bottle's note; those played, and their place from the line's middle.
 const NOTES := [0.75, 0.84, 1.0, 1.12, 1.26, 1.5]
 const USED := [0, 2, 4, 5]
@@ -52,7 +54,7 @@ func _tick(delta: float) -> void:
 		_listening = true
 		_answered = 0
 		_since = 0.0
-		say(Text.t("You, now."), middle + Vector2(0, -50))
+		say(Text.t("You, now."), middle + Vector2(0, -70))
 
 
 ## The tune from its first note.
@@ -64,7 +66,7 @@ func _again() -> void:
 
 func _ring(note: int, how: float) -> void:
 	Sound.play("crystal", false, NOTES[USED[note]])
-	var at_ := _spot(note) + Vector2(0, -16)
+	var at_ := _spot(note) + Vector2(0, -HANG)
 	var light := Polygon2D.new()
 	light.polygon = PackedVector2Array([Vector2(0, -7), Vector2(2, -2), Vector2(7, 0), Vector2(2, 2), Vector2(0, 7), Vector2(-2, 2), Vector2(-7, 0), Vector2(-2, -2)])
 	light.color = GLASS[USED[note]].lightened(0.45)
@@ -89,7 +91,7 @@ func _under() -> int:
 
 
 func target() -> Rect2:
-	return Rect2() if not _listening or _under() < 0 else Rect2(_spot(_under()) - Vector2(5, 26), Vector2(10, 14))
+	return Rect2() if not _listening or _under() < 0 else Rect2(_spot(_under()) - Vector2(5, HANG + 10.0), Vector2(10, 14))
 
 
 func press() -> bool:
@@ -108,7 +110,7 @@ func press() -> bool:
 		cheer(0 if _tune == 1 else 2)
 	else:
 		wrong += 1
-		say(Text.t("Oh! No. Listen."), middle + Vector2(0, -50))
+		say(Text.t("Oh! No. Listen."), middle + Vector2(0, -70))
 		cheer(1)
 	_again()
 	if _tune >= TUNES.size():

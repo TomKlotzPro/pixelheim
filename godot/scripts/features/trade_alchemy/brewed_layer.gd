@@ -7,7 +7,16 @@ extends MapLayer
 
 const ART := "brew_things"
 const HEDGE := Vector2i(44, 20)
+## Where it is dug in again once the post house has its ground, and over the king's pond once the crown's garden has that.
+const HEDGE_LAWN := Vector2i(55, 31)
+const HEDGE_PARK := Vector2i(135, 40)
 const TREE := Vector2i(25, 11)
+
+
+static func hedge_at() -> Vector2i:
+	if not Post.house_built(GameState.settlement):
+		return HEDGE
+	return HEDGE_PARK if Royal.GARDENS in GameState.settlement.projects else HEDGE_LAWN
 
 
 static func hedge_grown() -> bool:
@@ -25,7 +34,7 @@ static func bubbles_out() -> bool:
 func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id == "town" and GameState.settlement.town_tier > 0:
 		slices.add("plan_brewed", func() -> void:
-			for cell: Vector2i in [HEDGE, TREE]:
+			for cell: Vector2i in [hedge_at(), TREE]:
 				view.bare[cell] = true
 				view.patches.erase(cell)
 				view.data.covered[cell] = true
@@ -37,7 +46,7 @@ func build(view: MapView, slices: Slicer) -> void:
 	if view.data.id != "town" or GameState.settlement.town_tier == 0:
 		return
 	slices.add("brewed", func() -> void:
-		_stand(view, HEDGE, "hedge_mayor" if hedge_grown() else "hedge_low")
+		_stand(view, hedge_at(), "hedge_mayor" if hedge_grown() else "hedge_low")
 		var earth := WorldArt.sprite(ART, "earth")
 		earth.position = Vector2(TREE * TILE) + Vector2(8, 14)
 		view.ground.add_child(earth)

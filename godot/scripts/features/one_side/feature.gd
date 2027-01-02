@@ -2,10 +2,10 @@ extends Feature
 ## areas: town story trade travel rooms night
 ## What one only has on one side of what people say (OneSide): the little door in the Town
 ## Hall's wall and the goose behind it, Rook's back room, its counter and its crate
-## (CrateRun), Nell's day (NellDay) and her slate on the square. What Rook and Nell say of
+## (CrateRun), Nell's day (NellDay) and her slate by her bell. What Rook and Nell say of
 ## it is Talks'; the key is handed over by Stage. `--one-side`, and the report's oneside=.
 
-const SLATE := Vector2i(39, 33)
+const SLATE := Vector2i(32, 35)
 
 var _run: CrateRun
 var _day: NellDay

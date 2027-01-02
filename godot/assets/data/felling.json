@@ -76,7 +76,16 @@
     {"id": "grove_last", "mapId": "overworld", "x": 44, "y": 25, "kind": "oak"}
   ],
   "stands": [
-    {"id": "tomas_logs", "mapId": "town", "x": 36, "y": 10, "art": ["things", "woodpile"], "wide": 2, "after": "tale:woodcutting_1"},
+    {
+      "id": "tomas_logs",
+      "mapId": "town",
+      "x": 36,
+      "y": 10,
+      "art": ["things", "woodpile"],
+      "wide": 2,
+      "after": "tale:woodcutting_1",
+      "till": ["court:cushion:debt", "court:cushion:cat"]
+    },
     {"id": "pike_mast", "mapId": "mirefen", "x": 23, "y": 29, "art": ["things", "boat_sail"], "wide": 0, "after": "tale:woodcutting_2"},
     {
       "id": "grove_sign",

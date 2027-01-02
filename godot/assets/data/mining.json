@@ -26,7 +26,7 @@
       "gives": "old_steel",
       "count": [2, 3, 5]
     },
-    {"id": "ember", "name": "Warm rock", "mapId": "overworld", "rock": "ember", "at": [[30, 10], [40, 8], [53, 8]], "gives": "ember_shard", "count": [2, 4, 6]},
+    {"id": "ember", "name": "Warm rock", "mapId": "overworld", "rock": "ember", "at": [[29, 10], [43, 8], [53, 8]], "gives": "ember_shard", "count": [2, 4, 6]},
     {"id": "ice", "name": "Blue ice", "mapId": "icecave", "rock": "ice", "at": [[28, 23], [5, 3], [12, 23]], "gives": "frost_lily", "count": [1, 2, 4]},
     {
       "id": "sea",
