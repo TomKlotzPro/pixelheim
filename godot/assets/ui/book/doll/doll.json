@@ -802,11 +802,11 @@
   ],
   "body/Wild-Ember": [
    95,
-   39
+   37
   ],
   "body/Wild-Ember_arm": [
-   74,
-   41
+   69,
+   35
   ],
   "body/Wild-Bird_wind": [
    54,
@@ -830,7 +830,7 @@
   ],
   "body/Wild-Fen_back": [
    69,
-   23
+   65
   ],
   "body/Wild-Fen": [
    85,
@@ -1663,16 +1663,16 @@
     42
    ],
    "stand/body/Wild-Ember": [
-    74,
-    41
+    69,
+    35
    ],
    "stand/body/Wild-Bird": [
     70,
     43
    ],
    "stand/body/Wild-Fen": [
-    73,
-    23
+    75,
+    46
    ],
    "stand/body/Own-Mantle_behind": [
     69,

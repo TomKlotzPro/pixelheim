@@ -1346,31 +1346,28 @@ def stalker():
     return four(lambda p: legs(p, EARTH), body, arm, lambda p: cloak(p, FERN, sewn=leaves))
 
 
-def reeds(p):
-    """Standing round the neck like rays, a bulrush among them here and there."""
-    for i, turn in enumerate(range(176, 372, 7)):
-        far = (31, 40, 35)[i % 3] - (6 if turn > 300 else 0)
-        dx, dy = math.cos(math.radians(turn)), math.sin(math.radians(turn))
-        foot, tip = (114 + dx * 10, 57 + dy * 6), (114 + dx * far, 57 + dy * far * .82)
-        if i % 5 == 2:
-            bulrush(p, foot, tip, 4)
-        else:
-            cel(p, brush([foot, tip], 3.4, 3, .8), REED if i % 2 else REED[1:] + REED[3:], turn=1)
+def reeds(p, near_side):
+    """A cape of them, cut in the fen: two rows falling over the shoulders, no two the same length."""
+    for row, (n, long) in enumerate(((27, 27), (23, 14))):  # the lower row first, the upper over it
+        ways = [(math.radians(-14 + 208 * i / (n - 1)), i) for i in range(n)]
+        for a, i in sorted(ways, key=lambda w: math.sin(w[0])):
+            c, s = math.cos(a), math.sin(a)
+            if (c < -.34) != near_side:
+                continue
+            drop = long + (0, 4, 1, 6, 2)[i * 2 % 5]
+            way = [(114 + 11 * c, 53 + 5 * s), (114 + 25 * c, 57 + 8 * s), (114 + 31 * c, 58 + drop * .55 + 9 * s), (114 + 32 * c, 58 + drop + 9 * s)]
+            cel(p, brush(way, 3, 3.8, 1) - NECK - near(NECK), REED if (i + row) % 3 == 0 and row else REED[1:] + REED[3:], turn=1)
 
 
 def touch_fen(p):
-    """The reeds' feet, bound; and lights in the hem that nobody sewed there."""
-    band = brush([(101, 55), (109, 61), (120, 62), (131, 56)], 4.6, 5, 4.6)
-    cel(p, band, REED[1:] + REED[3:], turn=1)
-    for x in range(100, 134, 3):
-        line(p, [(x, 52), (x + 1, 66)], REED[3], band)
+    """Lights in the hem that nobody sewed there."""
     for x, y, r in ((97, 138, 1.8), (105, 128, 1.2), (110, 143, 1.6), (131, 141, 1.8), (135, 130, 1.2), (128, 121, 1)):
         p.put(oval(x, y, r + 1.4, r + 1.4), "5f8a4a")
         p.put(oval(x, y, r, r), "dff0a0")
 
 
 def nightjar():
-    """Midnight leather, strapped across, and a wing of barred feathers over the near shoulder."""
+    """Midnight leather, strapped across, and a mantle of barred feathers over both shoulders."""
     hide = ramp("667ca6 384774 252d54 181b38")
     jet = ramp("565070 383450 262238 181526")
 
@@ -1384,7 +1381,8 @@ def nightjar():
             p.put({q for q in stroke(way) if q[0] % 4 == 0}, IRON[0], strap)
         clasp(p, 116.6, 77, IRON, 3)
         belt(p)
-        pauldron(p, hide, jet, far=True)
+        for foot, tip in (((137, 60), (148, 82)), ((133, 58), (141, 87)), ((128, 57), (133, 88)), ((136, 55), (150, 70)), ((131, 53), (142, 73)), ((126, 53), (132, 74)), ((132, 50), (143, 60)), ((127, 49), (133, 62))):
+            plume(p, foot, tip, 7)
         scarf(p)
 
     def arm(p):
@@ -1400,17 +1398,19 @@ def nightjar():
 
 
 def broad(p, far=False):
-    """A shoulder of two plates, half as broad again as whoever is under it."""
-    upper = [(120, 50), (126, 45), (135, 45), (142, 51), (144, 60, 1), (133, 62), (122, 59)] if far else [(112, 51), (105, 44), (94, 42), (84, 46), (77.6, 55), (76, 66, 1), (88, 69), (101, 67), (111, 61, 1)]
-    lower = [(122, 58), (133, 60), (144, 59), (143, 70, 1), (133, 72), (124, 68, 1)] if far else [(77, 64), (89, 67), (101, 65), (110, 60), (107, 72), (98, 78), (86, 80), (77, 77, 1)]
-    cel(p, fill(lower), FORGED, turn=2)
+    """A shoulder of three plates, the upper drawn out to a point, half as broad again as whoever is under it."""
+    upper = [(120, 51), (126, 46), (132, 46), (139, 44.6), (148, 38, 1), (147, 49), (144, 61, 1), (133, 62.6), (122, 59)] if far else [(112, 52), (104, 46), (96, 43.6), (88, 45), (81, 43.4), (70, 36, 1), (73.4, 48), (76, 58), (78, 67, 1), (88, 69), (101, 67), (111, 61, 1)]
+    lames = [[(124, 66), (133, 70), (142, 69), (140, 79, 1), (133, 80), (126, 75, 1)], [(122, 58), (133, 61), (145, 59), (143, 71, 1), (133, 73), (124, 68, 1)]] if far else \
+        [[(79, 74), (88, 78), (98, 76), (105, 70), (102, 80), (95, 85), (87, 87), (80.6, 85, 1)], [(76, 64), (88, 67), (101, 65), (110, 60), (107, 71), (98, 77), (88, 79), (78, 77, 1)]]
+    hot = [[(124, 71), (133, 73.6), (143, 72)], [(122, 60.6), (133, 63.4), (145, 62)]] if far else [[(77.6, 78), (88, 80.4), (98, 78), (107, 72)], [(75.6, 68), (88, 70.6), (101, 68.4), (110, 62.4)]]
+    for lame, way in zip(lames, hot):
+        cel(p, fill(lame), FORGED, turn=2)
+        seam(p, way)
     m = cel(p, fill(upper), FORGED, (1, -.8), 4)
     if far:
-        folds(p, m, FORGED, (0, 2, (127, 48), (135, 49), (140, 55)), (2, 2.4, (122, 53), (124, 58)))
-        seam(p, [(122, 60), (133, 62.4), (144, 61)])
+        folds(p, m, FORGED, (0, 1.8, (127, 49), (135, 48.4), (143, 43.6)), (3, 1.4, (134, 47), (136, 54), (136, 61)), (2, 2.4, (122, 54), (124, 59)))
     else:
-        folds(p, m, FORGED, (0, 2.4, (92, 46), (101, 47), (108, 54)), (2, 5, (81, 56), (80, 64)), (3, 1.4, (99, 43), (94, 53), (92, 68)))
-        seam(p, [(76.6, 67), (88, 70), (101, 68), (110, 62)])
+        folds(p, m, FORGED, (0, 2.2, (83, 46), (94, 46.4), (103, 48.6), (109, 55)), (2, 4, (76, 47), (80, 57), (82, 65)), (3, 1.4, (75, 40), (85, 48), (91, 58), (92, 68)))
 
 
 def forged():
@@ -1511,14 +1511,12 @@ def sleeve_end(p, s, tones):
     p.part(fill([(82, 86), (93, 86), (95, 92), (92, 99), (84, 101), (80, 95)]) & s, tones[3], INK)
 
 
-def robe(tones, trim, sash, touch, fur=False, behind=None):
-    """To the ground, wide sleeves, a band down the front. `behind`: what stands up at its back."""
+def robe(tones, trim, sash, touch, fur=False, over=None):
+    """To the ground, wide sleeves, a band down the front. `over`: what falls over its shoulders."""
     gown = [(102, 50), (98, 58), (99, 68), (102, 78), (98, 98), (92, 122), (86, 148, 1), (98, 152), (112, 150), (128, 153), (143, 149, 1), (138, 124), (131, 98), (126, 78), (130.6, 67), (130, 57), (124, 50), (113, 48)]
 
     def back(p):
         train(p, tones)
-        if behind:
-            behind(p)
 
     def body(p):
         far_sleeve(p, tones, trim)
@@ -1542,6 +1540,8 @@ def robe(tones, trim, sash, touch, fur=False, behind=None):
             ruff(p, [(104, 55), (111, 59), (119, 60), (127, 57), (132, 53)])
         else:
             cape(p, tones)
+        if over:
+            over(p, False)
         scarf(p)
         touch(p)
 
@@ -1555,6 +1555,8 @@ def robe(tones, trim, sash, touch, fur=False, behind=None):
         sleeve_end(p, s, tones)
         if fur:
             ruff(p, [(107, 54), (100, 54), (95, 59), (92, 66)])
+        if over:
+            over(p, True)
     return four(back, body, arm)
 
 
