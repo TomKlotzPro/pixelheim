@@ -33,9 +33,9 @@ const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
 const RIVER_FIELD := Rect2i(58, 28, 7, 4)
-## Where the sheep graze once the Royal Gardens have their meadow: all along
-## the river, below the south street.
-const SOUTH_BANK := Rect2i(3, 35, 30, 1)
+## Where the sheep graze once the Royal Gardens have their meadow: along the river,
+## below the south street's west end (further on they hid the lava's stones, LavaCourse).
+const SOUTH_BANK := Rect2i(3, 35, 11, 1)
 ## The guardhouse and the crown's butt (Yards): with either there the cattle
 ## have no field left but people to stand on, and are out in the orchard (REACH).
 const FIELD_TAKEN: Array[Vector2i] = [Vector2i(62, 31), Vector2i(61, 35)]
