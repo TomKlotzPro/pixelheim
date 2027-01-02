@@ -63,7 +63,9 @@ func _physics_process(_delta: float) -> void:
 	for figure: Node2D in _figures(world):
 		# A farm animal is its own picture.
 		var sprite: Variant = figure if figure is AnimatedSprite2D else figure.get("sprite")
-		if not sprite is AnimatedSprite2D:
+		# A map beside this one goes a few nodes a frame, the deepest first: a deer's
+		# picture, then the deer.
+		if not is_instance_valid(sprite) or not sprite is AnimatedSprite2D:
 			continue
 		var seen := shows(figure.position)
 		if seen and not shown.has(figure):
@@ -116,7 +118,8 @@ func _show(figure: Node2D, sprite: Node2D) -> void:
 			_draw_under(mirror, sprite, Vector2.ZERO if sprite == figure else sprite.position, _below(figure)))
 	add_child(mirror)
 	shown[figure] = mirror
-	figure.tree_exiting.connect(_gone.bind(figure), CONNECT_ONE_SHOT)
+	# With its picture, not with itself: an animal that grows gets another.
+	sprite.tree_exiting.connect(_gone.bind(figure), CONNECT_ONE_SHOT)
 
 
 ## Felled, opened up or taken down: its picture goes with it.

@@ -94,6 +94,18 @@ func test_a_sheep_on_the_bank_shows() -> void:
 	mirror._physics_process(0.0)
 	assert_eq(mirror.moving, [sheep] as Array[Node2D])
 	assert_true((mirror.shown[sheep] as Node2D).visible, "in the water under it")
+	# One whose picture goes before it does: the map beside this one is taken down
+	# the deepest first, and an animal that grows gets another.
+	var bird := Fowl.new("sheep")
+	bird.position = sheep.position
+	add_child(bird)
+	mirror._physics_process(0.0)
+	assert_true(mirror.shown.has(bird))
+	bird.sprite.free()
+	assert_false(mirror.shown.has(bird), "gone with its picture")
+	mirror._physics_process(0.0)
+	assert_engine_error_count(0)
+	bird.free()
 	get_tree().current_scene = kept
 	world.free()
 
