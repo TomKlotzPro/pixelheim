@@ -65,12 +65,27 @@ func rows() -> Array[Dictionary]:
 ## opens; "" for none.
 func wanted() -> String:
 	for quest: Dictionary in Quests.all():
-		var objective: Dictionary = quest["objective"]
-		var taken: Dictionary = GameState.progression.quests.get(quest["id"], {})
-		if objective["kind"] != "craft" or taken.is_empty() or taken["done"] or int(taken["progress"]) >= int(objective["count"]):
-			continue
+		var key := _asked_by(quest)
+		if key != "":
+			return key
+	return ""
+
+
+## Whether the keeper here waits for a piece they asked for themselves, its
+## makings in the pack: the counter then opens on its bench. Hilda's « at my
+## forge » sent one to the tab of that name, which makes nothing.
+func awaited() -> bool:
+	return Quests.all().any(func(quest: Dictionary) -> bool:
+		if Economy.shop_at(String(Npcs.by_id(quest["giver"], []).get("mapId", ""))) != counter.shop_id:
+			return false
+		var key := _asked_by(quest)
+		return key != "" and Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs))
+
+
+func _asked_by(quest: Dictionary) -> String:
+	if BenchWall.waits(quest, GameState.progression):
 		for row in rows():
-			if row["recipe"]["itemId"] == objective["itemId"]:
+			if row["recipe"]["itemId"] == quest["objective"]["itemId"]:
 				return row["key"]
 	return ""
 

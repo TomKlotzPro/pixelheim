@@ -358,6 +358,36 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
 
 
+## Hilda hands over the reeds of a shield to weave « at my forge »: the tab of
+## that name makes nothing. While she waits for it her counter opens on her
+## bench; under it, Esc finds the counter as it opens, whichever tab was
+## walked past. Vex's, with no bench yet, opens on her cauldron.
+func test_a_counter_opens_where_what_its_keeper_waits_for_is_made() -> void:
+	var benches := func(counter: ShopScreen) -> Array: return counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen and not one.is_queued_for_deletion())
+	for giver: String in ["smith", "alchemist_vex"]:
+		var shop_map := String(Npcs.by_id(giver, [])["mapId"])
+		var quest: Dictionary = Quests.all().filter(func(one: Dictionary) -> bool: return one["giver"] == giver and one.has("gives") and one["objective"]["kind"] == "craft")[0]
+		GameState.pack.items.clear()
+		GameState.progression.quests[quest["id"]] = {"progress": 0, "done": false}
+		var counter := _counter("", shop_map)
+		var key := (counter.counters["Craft"] as CraftTab).wanted()
+		counter.close()
+		GameState.pack.items = Economy.recipe(key)["needs"].duplicate()
+		counter = _counter("", shop_map)
+		if giver == "smith":
+			assert_eq(benches.call(counter).map(func(bench: BenchScreen) -> String: return bench.recipe()["id"]), [key], "her bench, the shield under the hand")
+			assert_eq(counter.tab, 0, "over the counter as it opens")
+			benches.call(counter)[0].close()
+			counter.switch(counter.tabs.find("Craft") - 1)
+			counter.switch(counter.tabs.find("Craft"))
+			assert_eq([benches.call(counter).size(), counter.tab], [1, 0], "and not the tab walked past")
+		else:
+			assert_eq([benches.call(counter).size(), counter.tabs[counter.tab], counter.resting], [0, "Craft", true], "her cauldron, nothing chosen yet")
+		counter.close()
+		GameState.progression.quests[quest["id"]] = {"progress": 1, "done": false}
+		assert_eq([benches.call(_counter("", shop_map)).size(), _screen.tab], [0, 0], "made: the shelves again")
+
+
 ## Two tiny dots that took no press were all that told of more shelves.
 func test_a_press_on_the_dots_turns_the_shelves() -> void:
 	var counter := _counter("Buy", "town_smith")
