@@ -37,6 +37,18 @@ func test_hilda_asks_for_black_iron_as_its_chapter_comes() -> void:
 	assert_string_contains(state.questing.resolve_quests("smith"), "Black Iron for the Forge")
 
 
+## An errand down a road still shut sent the hero to a barricade (Ana's badge,
+## three chapters early): each opens with the road it takes, or after it.
+func test_an_errand_opens_no_sooner_than_its_road() -> void:
+	var steps := MainQuest.steps().map(func(step: Dictionary) -> String: return step["id"])
+	var roads := {"hildas_ore": "bridge", "bram_shaftcheese": "bridge", "ana_badge": "barricade", "mira_fur": "avalanche"}
+	for id: String in roads:
+		var gate := Gates.by_id(roads[id])
+		var errand := Quests.by_id(id)
+		assert_gte(steps.find(errand["opensAfter"]), steps.find(gate["opens"][0]["step"]), "%s waits for the %s" % [id, roads[id]])
+		assert_eq(int(errand["orRank"]), int(gate["named"]["rank"]), "%s: or for the name that opens it" % id)
+
+
 ## Whoever lets the story wait is asked all the same, by the name the village
 ## gives them, as the roads there open to it.
 func test_a_name_in_the_village_opens_a_favour_too() -> void:
