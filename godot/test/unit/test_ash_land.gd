@@ -120,7 +120,7 @@ func test_blackiron_is_worked_and_nothing_it_lays_blocks() -> void:
 	var plan := AshLand.workings(data, {})
 	assert_eq([data.grid.hash(), data.covered.hash()], before, "planning changes nothing on the map")
 	assert_eq(plan["rails"], lines, "every rail laid")
-	assert_gt(plan["standing"], 8, "winches, ore, carts and slag stand at the faces")
+	assert_gt(plan["standing"], 4, "a winch, ore, carts and slag stand where nobody else digs")
 	for piece: Dictionary in plan["pieces"]:
 		var cell: Vector2i = piece["cell"]
 		if piece["flat"]:

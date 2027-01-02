@@ -373,7 +373,7 @@
         "where": "In the yard, Blackiron",
         "words": "Forty miners, one bucket. They'd like a bath. One, big, with a queue.",
         "line": "The cooper's off to Blackiron. He asked them how big. They said, \"Yes.\"",
-        "piece": {"art": "miners_bath", "cell": [13, 21], "smokes": "steam"}
+        "piece": {"art": "miners_bath", "cell": [24, 24], "smokes": "steam"}
       }
     },
     {

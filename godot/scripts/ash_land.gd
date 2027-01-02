@@ -63,12 +63,12 @@ const EDGE := 2
 
 ## Each map's workings: the rock face (an outcrop's bottom row, open ground
 ## below it) and the rails laid from its foot, as the corners of a line;
-## `side` a winch ("winch") or a heap of ore ("ore") at it.
+## `side` a winch ("winch") or a heap of ore ("ore") at it, none where the rock
+## is one's own to open (Mining's faces cover what stands there).
 const WORKINGS := {
 	"blackiron": [
-		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)], "side": "winch"},
-		{"face": Vector2i(40, 10), "rails": [Vector2i(40, 11), Vector2i(29, 11)], "side": "ore"},
-		{"face": Vector2i(33, 15), "rails": [], "side": "winch"},
+		{"face": Vector2i(12, 12), "rails": [Vector2i(12, 13), Vector2i(12, 17), Vector2i(15, 17)]},
+		{"face": Vector2i(40, 10), "rails": [Vector2i(40, 11), Vector2i(29, 11)]},
 		{"face": Vector2i(10, 28), "rails": [Vector2i(10, 29), Vector2i(10, 30), Vector2i(44, 30), Vector2i(44, 29)], "side": "ore"},
 		{"face": Vector2i(44, 28), "rails": [], "side": "winch"},
 	],
@@ -481,14 +481,15 @@ static func workings(map: MapData, bare: Dictionary) -> Dictionary:
 			continue
 		# Its winch or its ore at the face, and a cart beside it where the rock
 		# runs on; its slag at the other end.
-		var winch: bool = working["side"] == "winch"
-		_stand(out, _ours(face, "winch" if winch else "ore_heap"))
-		var full := absi(hash(face)) % 3 != 0
-		if _rock(map, bare, face + Vector2i.LEFT):
-			_stand(out, _ours(face + Vector2i.LEFT, "ore_cart_full" if full else "ore_cart"))
-		var far := face + Vector2i(2 if winch else 1, 0)
-		if _rock(map, bare, far):
-			_stand(out, _ours(far, "slag"))
+		var winch: bool = working.get("side", "") == "winch"
+		if working.has("side"):
+			_stand(out, _ours(face, "winch" if winch else "ore_heap"))
+			var full := absi(hash(face)) % 3 != 0
+			if _rock(map, bare, face + Vector2i.LEFT):
+				_stand(out, _ours(face + Vector2i.LEFT, "ore_cart_full" if full else "ore_cart"))
+			var far := face + Vector2i(2 if winch else 1, 0)
+			if _rock(map, bare, far):
+				_stand(out, _ours(far, "slag"))
 		# The rails out from its foot.
 		var line := rail_cells(working["rails"])
 		for i in line.size():

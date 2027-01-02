@@ -111,7 +111,7 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "stall_bread", "stall_greens"],
 		"Mabel's tent, a stall beside it, then a second: a market")
 	_carried("blackiron", 7)
-	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["ore_cart", "barrel", "crate", "ore_heap", "stall_ore", "lamp_post"],
+	assert_eq(Hubs.dressing("blackiron", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["ore_cart", "crate", "ore_heap", "stall_ore", "lamp_post"],
 		"goods and a cart come down, then ore and the trestle that becomes a stall, then a lamp by the road")
 	_carried("frostgate", 7)
 	assert_eq(Hubs.dressing("frostgate", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["woodpile_snow", "lodge_up", "sledge", "lamp_post"],

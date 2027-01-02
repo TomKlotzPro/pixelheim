@@ -153,7 +153,7 @@
           {
             "news": "Crates come down the road to the miners' camp at Blackiron.",
             "line": "Garrick counts them twice. The post brought more than letters.",
-            "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "barrel", "cell": [37, 22]}, {"art": "crate", "cell": [41, 22]}]
+            "pieces": [{"art": "ore_cart", "cell": [43, 23]}, {"art": "crate", "cell": [41, 22]}]
           },
           {
             "news": "A trestle at the miners' camp, ore laid out on it.",

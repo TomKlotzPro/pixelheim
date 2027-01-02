@@ -22,9 +22,6 @@ const HALF := 0.5
 ## Lengths of one run, each drawn to meet the next, and what is hung along them.
 const RUN := "fence|hedge|garden|rope|rail|wall|red_wool"
 
-## The mine is being dug again by other hands (2027-01-02): off this list once it is.
-const LATER: Array[String] = ["blackiron"]
-
 static var _run := RegEx.create_from_string(RUN)
 static var _told := RegEx.create_from_string(TOLD)
 
@@ -37,7 +34,7 @@ func after_each() -> void:
 func test_as_a_new_hero_finds_it() -> void:
 	for file in DirAccess.get_files_at("res://assets/maps"):
 		var id := file.get_basename()
-		if not file.ends_with(".json") or "@" in id or id in LATER + ["interactables", "demo", "demo_hut"]:
+		if not file.ends_with(".json") or "@" in id or id in ["interactables", "demo", "demo_hut"]:
 			continue
 		_alone(id, "at first")
 
@@ -46,7 +43,7 @@ func test_as_a_new_hero_finds_it() -> void:
 func test_under_the_ground_and_behind_the_doors() -> void:
 	for dungeon: String in Depths.dungeons():
 		for level: Dictionary in Depths.floors(dungeon):
-			if Depths.is_planned(level["mapId"]) and level["mapId"] not in LATER:
+			if Depths.is_planned(level["mapId"]):
 				_alone(level["mapId"], "at first")
 	for id: String in Homes.all():
 		_alone(id, "at first")
@@ -69,8 +66,7 @@ func test_with_everything_done() -> void:
 			_alone("town", "at age %d, everything done, answer %d" % [age, nth])
 		if nth == 0:
 			for id: String in Hubs.places() + ["overworld", "mirefen", "mountain_road", "deepwood"]:
-				if id not in LATER:
-					_alone(id, "everything done")
+				_alone(id, "everything done")
 
 
 func _all_done(age: int, nth: int) -> void:
