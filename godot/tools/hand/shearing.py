@@ -211,7 +211,7 @@ def pieces():
 
 
 def main(folder=WORLD):
-    l = barn(); hurdle(l); bed(l); l.image().convert('RGB').save(os.path.join(folder, 'shearing_barn.png'), optimize=True); pack('shearing', pieces(), folder, 2000)
+    l = barn(); hurdle(l); bed(l); l.image().convert('RGB').save(os.path.join(folder, 'shearing_barn.png'), optimize=True); pack('shearing', pieces(), folder, 2000, {'head': {'over': True}})
 
 
 if __name__ == '__main__':

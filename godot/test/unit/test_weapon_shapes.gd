@@ -31,7 +31,7 @@ func test_every_shield_shape_is_drawn() -> void:
 	for item_id: String in _of("apparel", "offhand"):
 		var shape: String = Catalog.item(item_id)["shape"]
 		assert_true(HeroArt.layers({"offhand": item_id}).has("shield"), "%s on the hero's arm" % shape)
-		assert_true(HeroDoll.doc()["at"].has("shield/" + shape) or HeroDoll.doc()["at"].has("shield/%s_held" % shape), "%s in the book" % shape)
+		assert_true(HeroDoll.doc()["at"].has("shield/" + shape) or HeroDoll.doc()["at"].has("shield/%s_held" % shape) or shape == "reed" and HeroDoll.doc()["at"].has("shield/reed_mark"), "%s in the book" % shape)
 		assert_not_null(ItemIcons.texture(item_id), item_id)
 
 

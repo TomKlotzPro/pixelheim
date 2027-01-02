@@ -47065,6 +47065,10 @@ msgid "I'm not even tired!"
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "I'm not telling you anything. Left!"
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Is it over there? It's never over there."
 msgstr ""
 
@@ -47082,6 +47086,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "Keep watch with the Night Guard"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Left!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -47150,6 +47158,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "RUN!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Right!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -47230,6 +47242,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Up!"
 msgstr ""
 
 #: assets/data/tale_den.json

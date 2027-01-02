@@ -30,14 +30,14 @@ talk | --map town talk --keys e,e,e | open=none letters=4 delivered=0 plate=\S+ 
 leave | --map town talk --keys e,e,esc | open=none letters=4 next=ask_sela | town story
 # Nothing bought or taken by accident (PIX-486). E pressed on past the end
 # of Vex's talk (three lines, the quest taken) opens no counter and buys no
-# potion; after a pause it opens it with no row chosen, the next only
-# chooses one, and the one after buys. Her talk left with Esc on its first
+# potion; after a pause it opens it on the brew she asked for, and on her
+# shelves, two tabs back, E buys. Her talk left with Esc on its first
 # line takes no quest: she still asks. At Odo's, by real key presses: E
 # twice at once opens his counter and no more, E at a reader's pace buys no
 # bread, and the third E does.
 talk-no-buy | --map town_alchemist talk --keys e,e,e,e,e,e --lang en | open=none gold=30 plate=Quest accepted | rooms quest trade screen
 talk-then-read | --map town_alchemist talk --keys e,e,e,wait,e,wait,e | open=shop_screen gold=30 | rooms quest trade screen
-talk-then-buy | --map town_alchemist talk --keys e,e,e,wait,e,wait,e,wait,e | open=shop_screen gold=7 | rooms quest trade screen
+talk-then-buy | --map town_alchemist talk --keys e,e,e,wait,e,wait,a,wait,a,wait,e,wait | open=shop_screen gold=7 | rooms quest trade screen
 counter-mashed | --map town_shop --at 8,3 --keys w,e,e | open=shop_screen gold=30 | rooms trade screen
 counter-read | --map town_shop --at 8,3 --keys w,e,wait,e | open=shop_screen gold=30 | rooms trade screen
 counter-buy | --map town_shop --at 8,3 --keys w,e,wait,e,wait,e | open=shop_screen gold=26 | rooms trade screen

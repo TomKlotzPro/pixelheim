@@ -52,6 +52,28 @@ func test_a_stone_aslant_is_hopped_to() -> void:
 	assert_true(NightGuard.safe(to))
 
 
+## Tom could not finish: with « left » still down from the last hop, « up » went
+## aslant into the lava, and so at each of the four turns.
+func test_a_key_still_down_sends_nobody_into_the_lava() -> void:
+	var on := NightGuard.FROM
+	var kept := Vector2i.ZERO
+	for hops in 20:
+		var next := NightGuard.way_home(on)
+		if next == Vector2i.ZERO:
+			break
+		assert_eq(NightGuard.meant(on, next, Vector2i.ZERO), next, "the key alone")
+		# The new key with the last one not let go yet.
+		if next != kept and next != -kept and kept != Vector2i.ZERO:
+			var to := NightGuard.hop(on, NightGuard.meant(on, next + kept, kept))
+			assert_true(NightGuard.safe(to), "from %s, %s with %s still down" % [on, next, kept])
+		on = NightGuard.hop(on, next)
+		if NightGuard.meant(on, next, next) != Vector2i.ZERO:
+			assert_true(NightGuard.safe(NightGuard.hop(on, next)), "a key held down goes on over stones alone")
+		kept = next
+	assert_eq(NightGuard.stone(on), "G", "home")
+	assert_eq(NightGuard.meant(NightGuard.FROM + Vector2i(-4, 0), Vector2i.LEFT, Vector2i.ZERO), Vector2i.LEFT, "but a foot wrong is a foot wrong")
+
+
 func test_a_sunk_stone_holds_nobody() -> void:
 	var stone := Vector2i(NightGuard.FROM.x - 12, NightGuard.FROM.y)
 	assert_eq(NightGuard.stone(stone), "O")

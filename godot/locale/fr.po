@@ -28906,7 +28906,7 @@ msgstr "Interrogez-la. Commencez là où le minerai affleure."
 
 #: assets/data/mining.json
 msgid "Down!"
-msgstr "À terre !"
+msgstr "En bas !"
 
 #: assets/data/mining.json
 msgid "Good feet. On we go."
@@ -47065,6 +47065,10 @@ msgid "I'm not even tired!"
 msgstr "J'ai même pas sommeil !"
 
 #: assets/data/tale_den.json
+msgid "I'm not telling you anything. Left!"
+msgstr "Moi, j'ai rien dit. À gauche !"
+
+#: assets/data/tale_den.json
 msgid "Is it over there? It's never over there."
 msgstr "C'est par là ? C'est jamais par là."
 
@@ -47083,6 +47087,10 @@ msgstr "C'est pas grave. C'est l'âge."
 #: assets/data/tale_den.json
 msgid "Keep watch with the Night Guard"
 msgstr "Montez la garde avec la Garde de nuit"
+
+#: assets/data/tale_den.json
+msgid "Left!"
+msgstr "À gauche !"
 
 #: assets/data/tale_den.json
 msgid "NEW RULE! Now they sink! Don't stop!"
@@ -47151,6 +47159,10 @@ msgstr "Pip dit qu'il peut veiller toute la nuit. Nell dit d'apporter une couver
 #: assets/data/tale_den.json
 msgid "RUN!"
 msgstr "COURS !"
+
+#: assets/data/tale_den.json
+msgid "Right!"
+msgstr "À droite !"
 
 #: assets/data/tale_den.json
 msgid "Say it after me. I guard the village. I don't tell. I'm not scared of the goose."
@@ -47231,6 +47243,10 @@ msgstr "Troisième épreuve. Une plume, prise juste à côté d'elle. Pas après
 #: assets/data/tale_den.json
 msgid "This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."
 msgstr "Ici c'est la fin. Je la garde. Personne est jamais arrivé jusque-là, sauf moi, et j'ai fait le tour."
+
+#: assets/data/tale_den.json
+msgid "Up!"
+msgstr "En haut !"
 
 #: assets/data/tale_den.json
 msgid "What if I look?"

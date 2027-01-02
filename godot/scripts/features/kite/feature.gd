@@ -92,7 +92,8 @@ func every_second(world: World) -> void:
 		return
 
 
-func field_kite(_report: HarnessReport) -> String:
+@warning_ignore("unused_parameter")
+func field_kite(report: HarnessReport) -> String:
 	if is_instance_valid(_up) and not _up.is_queued_for_deletion():
 		return "flying"
 	return "back" if GameState.has_seen(BACK) else "down" if GameState.has_seen(Landmarks.KITE_DOWN) else ""

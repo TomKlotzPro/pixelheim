@@ -415,7 +415,7 @@ func _make_room() -> void:
 		return
 	var feet := world.player.position.y + maxf(0.0, world.player.facing.y) * World.TILE
 	for who: Npc in get_tree().get_nodes_in_group("npcs"):
-		if who.data["name"] == npc["name"] and who.position.distance_to(world.player.position) < EARSHOT:
+		if who.data.get("name") == npc["name"] and who.position.distance_to(world.player.position) < EARSHOT:
 			feet = maxf(feet, who.position.y)
 	world.camera_rig.make_room(offset.y + AT.y + tab.position.y, feet)
 
