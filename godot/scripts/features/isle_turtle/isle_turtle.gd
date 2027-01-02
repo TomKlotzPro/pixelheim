@@ -32,9 +32,12 @@ const CREST := 110
 ## How far from her brow one may stand, on her rim, to step onto it, and from another shore.
 const ON_BROW := 110.0
 const FROM_SHORE := 84.0
-## Walking the bar round, and how far from the drum's middle.
-const PUSHES := 1.7
+## The bar one walks round, from the drum's middle; and the chain from there to the rocks:
+## its links, and how far it strays while nobody pulls.
 const BAR := Vector2(25, 17)
+const LINKS := 30
+const STRAYS := 7.0
+const RUST: Array[Color] = [Color("bb6a49"), Color("613448")]
 const WHO := "anselm"
 ## Undertow's houses as they are drawn, in its own cells.
 const ROOFS := Rect2i(3, 2, 20, 20)
@@ -59,6 +62,11 @@ var _layer := 0
 var _bar := 0.0
 var _clank := 0
 var _turned := 0.0
+## Half turns done, and how far the rocks have come for them so far.
+var _hauls := 0
+var _hauled := 0.0
+var _chain := Node2D.new()
+var _said: Label
 ## The wake: {at, side, born, much}, as the boat's.
 var _trail: Array[Dictionary] = []
 var _sea := Node2D.new()
@@ -143,6 +151,8 @@ func _ready() -> void:
 	_shell.centered = false
 	_shell.offset = -_at("shell")
 	_under.add_child(_shell)
+	_chain.draw.connect(_draw_chain)
+	_under.add_child(_chain)
 	add_child(_rises)
 	for name: String in Turtle.STANDS:
 		var piece := _stand(thing(name), Turtle.STANDS[name])
@@ -310,6 +320,12 @@ func _pose(delta: float) -> void:
 	var angle := _way * TAU / 16.0
 	_frame(_head, _way, lid)
 	_head.position = Turtle.head_at(angle) + Vector2(0, SKIRT + (10.0 if not awake else 0.0) + roundf(breath * (1.0 if not awake else 1.8)))
+	_hauled = move_toward(_hauled, _hauls, delta * 4.0)
+	_chain.visible = Turtle.beat(GameState) == "chain"
+	if _chain.visible:
+		# The rocks come nearer on it, then up out of the water.
+		_head.position -= (Vector2.from_angle(angle) * 4.0 * _hauled + Vector2(0, 5.0 * maxf(0.0, _hauled - 1.0))).round()
+		_chain.queue_redraw()
 	# A leg that goes by itself, as a dog's does, when the place is the right one.
 	_paddles += delta * (1.4 + 4.6 * much + (26.0 if phase == LIES and shiver > 0.75 else 0.0))
 	for i in 4:
@@ -353,7 +369,7 @@ func _look(i: int) -> void:
 	var goat := _goats[i]
 	var pose := ["graze", "lie", "side"][(i + int(GameClock.played() / 9.0)) % 3] as String
 	var to := Vector2.ZERO
-	if phase != LIES:
+	if phase != LIES and not (phase == WINDS and _hauls < 2):
 		to = Vector2.from_angle(heading)
 	elif Turtle.beat(GameState) == "itch":
 		to = Vector2(Turtle.ITCHES[Turtle.itches(GameState)] - Turtle.GOATS[i])
@@ -487,13 +503,11 @@ func _wind(delta: float) -> void:
 	var hero := world.player
 	var asked := hero.heading() if Screen.holds() == 0 else Vector2.ZERO
 	var on := Vector2(-sin(_bar), cos(_bar))
-	# Round the way they began, whichever way is held then: best along the bar, never stuck
-	# at a quarter turn; harder as the chain comes taut.
+	# Round the way they began, whichever way is held then.
 	var along := asked.dot(on.normalized())
-	var push := 0.0
+	var by := 0.0
 	if asked != Vector2.ZERO:
-		push = signf(_turned if _turned != 0.0 else along) * clampf(absf(along), 0.6, 1.0)
-	var by := push * PUSHES * delta * (1.0 - 0.35 * absf(_turned) / (TAU * Turtle.TURNS))
+		by = signf(_turned if _turned != 0.0 else along) * Turtle.pushed(along, _turned) * delta
 	_bar += by
 	wound += by
 	_turned += by
@@ -508,8 +522,45 @@ func _wind(delta: float) -> void:
 		_clank += 1
 		Sound.play("hit_blocked", true, 0.7 + 0.02 * _clank, -9.0)
 		world.camera_rig.shake(0.8, 0.1)
+		if _clank % 4 == 0:
+			_strains(_clank / 4)
 	if absf(_turned) >= TAU * Turtle.TURNS:
 		_snap()
+
+
+## What each half turn brings: the chain up out of the grass, the rocks nearer, the rocks out
+## of the water; and what somebody says of it who doesn't look up from his map.
+func _strains(half: int) -> void:
+	var says := ["", Text.t("Mind! The coast isn't dry!"), Text.t("The rocks are nearer. Rocks don't do that."), Text.t("I'll have to start again.")]
+	if half >= says.size():
+		return
+	_hauls = half
+	shiver = 0.5
+	Sound.play("rumble", true, 1.3 - 0.15 * half, -12.0 + 2.0 * half)
+	if not GameState.settings.reduce_motion:
+		world.camera_rig.shake(float(half), 0.3)
+	if is_instance_valid(_said):
+		_said.queue_free()
+	# Clear of his roof, at his shoulder.
+	_said = world.fx.say(says[half], position + Vector2(Turtle.ANSELM * 16) + Vector2(44, -32))
+
+
+## From the drum to the rocks: strewn in the grass until somebody pulls, then straighter and
+## higher over its shade, and dripping where it was in the sea.
+func _draw_chain() -> void:
+	var from := Vector2(Turtle.CAPSTAN * 16) + Vector2(8, 13)
+	var to := _head.position - _head.position.normalized() * 30.0 - Vector2(0, 6)
+	var taut := clampf(absf(_turned) / (TAU * Turtle.TURNS) * 1.6, 0.0, 1.0)
+	var calm: bool = GameState.settings.reduce_motion
+	for k in LINKS:
+		var along := (k + 0.5) / LINKS
+		var at := from.lerp(to, along) + Vector2(sin(along * 17.0) * 3.0, sin(along * 11.0) * STRAYS) * (1.0 - taut) * sin(PI * along)
+		var high := 5.0 * taut * sin(PI * along)
+		_chain.draw_rect(Rect2((at + Vector2(0, 1)).round(), Vector2(4, 1)), Color(0.13, 0.09, 0.2, 0.35))
+		_chain.draw_rect(Rect2((at - Vector2(0, high)).round(), Vector2(4, 2) if k % 2 == 0 else Vector2(3, 1)), RUST[k % 2])
+		if taut > 0.5 and along > 0.6 and not calm and k % 3 == 0:
+			var falls := fposmod(GameClock.played() * 1.7 + k * 0.37, 1.0)
+			_chain.draw_rect(Rect2((at + Vector2(1, 9.0 * falls - high)).round(), Vector2(1, 2)), Color(BoatWake.FOAM, 1.0 - falls))
 
 
 ## Off the bar, onto the cell beside.

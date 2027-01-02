@@ -186,7 +186,8 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 
 ## The same, once the map stands: `scratch:7,3` there (from her middle), `wind` the capstan
-## round, `ride:r:3` carries them those seconds, `rest` lies her down.
+## round till the chain parts (`wind:1`, once about), `ride:r:3` carries them those seconds,
+## `rest` lies her down.
 func step_turtle(h: Harness) -> void:
 	var isle := _here(h.world)
 	if isle == null:
@@ -204,7 +205,7 @@ func step_turtle(h: Harness) -> void:
 				isle._stand_hero(Turtle.CAPSTAN + Vector2i(2, 0) + Vector2i((isle.position / 16.0).round()))
 				isle.take_bar()
 				for _tick in 1500:
-					if isle.phase != IsleTurtle.WINDS:
+					if isle.phase != IsleTurtle.WINDS or float(what) > 0.0 and absf(isle._turned) >= TAU * float(what):
 						break
 					h.world.player.scripted_dir = Vector2(-sin(isle._bar), cos(isle._bar))
 					await h.get_tree().physics_frame
