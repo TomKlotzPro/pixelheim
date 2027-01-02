@@ -3093,6 +3093,10 @@ msgid "Half a knitted scarf, and a note: \"For Mum. Do NOT stab.\""
 msgstr ""
 
 #: assets/data/camp_stashes.json
+msgid "In a row: a fork, two buttons, one very shiny spoon. And a potion, still full: \"For whoever takes these back down to it.\""
+msgstr ""
+
+#: assets/data/camp_stashes.json
 msgid "Orders cut into a slab: \"Guard the thing.\" Nobody said which thing. It guarded all of them."
 msgstr ""
 
@@ -3102,10 +3106,6 @@ msgstr ""
 
 #: assets/data/camp_stashes.json
 msgid "The captain's log: \"Crew asked for shore leave. Told them we ARE ashore. Mutiny pending.\""
-msgstr ""
-
-#: assets/data/camp_stashes.json
-msgid "The crabs' collection: a fork, two buttons and one very shiny spoon, in a row."
 msgstr ""
 
 #: assets/data/camp_stashes.json
@@ -64714,6 +64714,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid " Restored %s."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "%s has it, level %d to your %d: win some smaller fights first."
 msgstr ""
 
 #: scripts/state/upkeep.gd

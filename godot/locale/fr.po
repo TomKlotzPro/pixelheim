@@ -3093,6 +3093,10 @@ msgid "Half a knitted scarf, and a note: \"For Mum. Do NOT stab.\""
 msgstr "La moitié d'une écharpe tricotée, et un mot : « Pour maman. NE PAS poignarder. »"
 
 #: assets/data/camp_stashes.json
+msgid "In a row: a fork, two buttons, one very shiny spoon. And a potion, still full: \"For whoever takes these back down to it.\""
+msgstr "En rang : une fourchette, deux boutons, une cuillère très brillante. Et une potion, encore pleine : « Pour qui ira lui rendre tout ça, en bas. »"
+
+#: assets/data/camp_stashes.json
 msgid "Orders cut into a slab: \"Guard the thing.\" Nobody said which thing. It guarded all of them."
 msgstr "Des ordres gravés dans une dalle : « Garder la chose. » Personne n'a dit laquelle. Il les a toutes gardées."
 
@@ -3103,10 +3107,6 @@ msgstr "Des coquillages rangés par taille, puis selon l'affection que quelqu'un
 #: assets/data/camp_stashes.json
 msgid "The captain's log: \"Crew asked for shore leave. Told them we ARE ashore. Mutiny pending.\""
 msgstr "Le journal du capitaine : « L'équipage veut descendre à terre. Je leur ai dit qu'on EST à terre. Mutinerie en vue. »"
-
-#: assets/data/camp_stashes.json
-msgid "The crabs' collection: a fork, two buttons and one very shiny spoon, in a row."
-msgstr "La collection des crabes : une fourchette, deux boutons et une cuillère très brillante, bien alignés."
 
 #: assets/data/camp_stashes.json
 msgid "The goblins' suggestion box. One suggestion, in big letters: \"LESS ROCKS.\""
@@ -22102,7 +22102,7 @@ msgstr "À l'heure, pour une fois. Vous pourriez poster ça ? …Non. Je la po
 
 #: assets/data/garrison.json
 msgid "One moment. I've got as far as \"Dear Mother\"."
-msgstr "Un instant. J'en suis à « Chère maman »."
+msgstr "Un instant. J'en suis à “Chère maman”."
 
 #: assets/data/garrison.json
 msgid "Orrin"
@@ -64715,6 +64715,10 @@ msgstr "Pour : %s."
 #: scripts/state/upkeep.gd
 msgid " Restored %s."
 msgstr " Vous récupérez %s."
+
+#: scripts/state/upkeep.gd
+msgid "%s has it, level %d to your %d: win some smaller fights first."
+msgstr "%s l'a gardé, niveau %d contre %d : gagnez d'abord quelques combats plus petits."
 
 #: scripts/state/upkeep.gd
 msgid "It's morning. You slept standing up, and nobody heard you snore."
