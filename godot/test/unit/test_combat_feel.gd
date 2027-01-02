@@ -163,6 +163,18 @@ func _spawned(fighter: Dictionary) -> Enemy:
 	return foe
 
 
+## A skill's last blow lands while the world is held still for a line crossed,
+## and a body held still is in no space to be carried through.
+func test_a_foe_felled_as_a_line_is_crossed_falls_where_it_stood() -> void:
+	var foe := _spawned(Bestiary.spawn("wolf"))
+	foe.world = autofree(FakeWorld.new())
+	foe.process_mode = Node.PROCESS_MODE_DISABLED
+	foe.wounds.knock = Vector2(200, 0)
+	foe.wounds.knock_left = 0.1
+	foe.wounds._drop()
+	assert_engine_error_count(0)
+
+
 ## PIX-451: every foe, drawn as it is, stops beside the hero rather than on
 ## them - a big one's wingtip over them at most - in a blade's reach, telling
 ## its bite from there; and an elite or a named monster with a cleave starts
