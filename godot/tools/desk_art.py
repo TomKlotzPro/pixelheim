@@ -474,44 +474,6 @@ def slots() -> None:
     piece(img, "slot_spent", (8, 8, 8, 8), (12, 12, 12, 12))
 
 
-HOOP = """
-...KKKKK...
-..KYYYyyK..
-.KYyyyyyzK.
-KYyyKKKyyzK
-KYyK...KyzK
-KyyK...KyzK
-KyyK...KyzK
-KyyyKKKyzzK
-.KyyyyyzzK.
-..KzzzzzK..
-...KKKKK...
-"""
-
-
-def toss() -> None:
-    """The ring toss: its hoop, and a throw to come (pencilled), on the peg (a
-    hoop) and off it (crossed out)."""
-    img = sheet(18, 18)
-    cel(img, SUB(disc(img.size, 8.5, 8.5, 7.8), disc(img.size, 8.5, 8.5, 4.2)), [BRASS[0], BRASS[1], hx("b47c2c"), BRASS[2]])
-    for step in range(12):
-        a = step * math.pi / 6 + 0.2
-        dots(img, [(round(8.5 + 6 * math.cos(a)), round(8.5 + 6 * math.sin(a)))], BRASS[2])
-    save(img, "hoop")
-    img = sheet(11, 11)
-    whole = OR(drawn(img, HOOP), block(img.size, 3, 3, 7, 7))
-    save(img, "throw_hit")
-    img = sheet(11, 11)
-    put(img, ring(whole), PENCIL)
-    for x, y in ((2, 1), (8, 1), (10, 5), (8, 9), (2, 9), (0, 5)):
-        img.putpixel((x, y), (0, 0, 0, 0))
-    save(img, "throw")
-    img = sheet(11, 11)
-    for k in (0, 1):
-        dots(img, line(1 + k, 1, 9, 9 - k) + line(9 - k, 1, 1, 9 - k), LAMP)
-    save(img, "throw_miss")
-
-
 def tube() -> None:
     """A bar's glass, held in brass."""
     img = sheet(28, 11)
@@ -724,7 +686,7 @@ def main() -> None:
     global OUT
     if len(sys.argv) > 1:
         OUT = sys.argv[1]
-    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, toss, tube, rail, slip, over_the_world, table):
+    for part in (paper, big_sheet, corners, note, cards, chosen, buttons, tabs, slots, tube, rail, slip, over_the_world, table):
         part()
     with open(os.path.join(OUT, "desk.json"), "w", encoding="utf-8") as file:
         file.write("{\n\t\"pieces\": {\n%s\n\t}\n}\n" % ",\n".join("\t\t%s: %s" % (json.dumps(name), json.dumps(PIECES[name])) for name in sorted(PIECES)))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4dra6ljg0jnt"
-path="res://.godot/imported/throw_hit.png-3c1bf8a86e355d1d0f9d0a8024cf4b8c.ctex"
+uid="uid://m8xs1s4kfyhh"
+path="res://.godot/imported/hands_rings.png-76f3d2b46b1e3ecb63afa2a165ed1ad1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/desk/throw_hit.png"
-dest_files=["res://.godot/imported/throw_hit.png-3c1bf8a86e355d1d0f9d0a8024cf4b8c.ctex"]
+source_file="res://assets/world/hands_rings.png"
+dest_files=["res://.godot/imported/hands_rings.png-76f3d2b46b1e3ecb63afa2a165ed1ad1.ctex"]
 
 [params]
 
