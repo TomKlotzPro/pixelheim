@@ -2973,6 +2973,10 @@ msgid "Your feet would like to go now. They don't mind where."
 msgstr "Vos pieds aimeraient partir. Peu importe où."
 
 #: assets/data/brewing.json
+msgid "Your herb, then the reed. The bubbles ask for the third: they go the colour of what they'd like."
+msgstr "Votre herbe, puis le roseau. Les bulles réclament la troisième : elles prennent la couleur de ce qui leur ferait plaisir."
+
+#: assets/data/brewing.json
 msgid "Your shadow's only just come round the corner."
 msgstr "Votre ombre vient seulement de passer le coin."
 
@@ -28998,7 +29002,7 @@ msgstr "Interrogez-la. Commencez là où le minerai affleure."
 
 #: assets/data/mining.json
 msgid "Down!"
-msgstr "En bas !"
+msgstr "Reculez !"
 
 #: assets/data/mining.json
 msgid "Good feet. On we go."
@@ -30798,7 +30802,7 @@ msgstr "Jem"
 
 #: assets/data/npcs.json
 msgid "Keep that cap on. Embers like the top of a head best."
-msgstr "Gardez ce casque. Les braises adorent le sommet des crânes."
+msgstr "Gardez ce chapeau sur la tête. Les braises adorent le sommet des crânes."
 
 #: assets/data/npcs.json
 msgid "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
@@ -53325,8 +53329,8 @@ msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr "Un lourd coffre de fer, et un autre qui scintille quand on l'ouvre."
 
 #: assets/data/town.json
-msgid "A house of your own, the day you can pay Odo for it."
-msgstr "Une maison à vous, le jour où vous pourrez payer Odo."
+msgid "A house of your own: the one for sale, west of the square."
+msgstr "Une maison à vous : celle à vendre, à l'ouest de la place."
 
 #: assets/data/town.json
 msgid "A kennel for the dog"
@@ -58245,10 +58249,6 @@ msgid "Worn: nothing there"
 msgstr "Porté : rien"
 
 #: scripts/counters/craft_tab.gd
-msgid "%s level %d"
-msgstr "%s niveau %d"
-
-#: scripts/counters/craft_tab.gd
 msgid "A lucky brew: %s! %s"
 msgstr "Coup de chance au chaudron : %s ! %s"
 
@@ -59043,6 +59043,18 @@ msgstr "à qui"
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
 msgstr "Restez un peu. Les lettres attendront."
+
+#: scripts/features/home_rolls/feature.gd
+msgid "A word from Sela"
+msgstr "Un mot de Sela"
+
+#: scripts/features/home_rolls/feature.gd
+msgid "Crumbs. And a cloth that will have to go back to Sela."
+msgstr "Des miettes. Et un torchon qu'il faudra rendre à Sela."
+
+#: scripts/features/home_rolls/feature.gd
+msgid "They say you've a bed of your own now, so I brought the bread to it. Eat it while it's hot. Your door doesn't shut, by the way. That's how I got in."
+msgstr "On m'a dit que vous aviez enfin un lit à vous, alors j'ai apporté le pain jusque-là. Mangez-le tant qu'il est chaud. Au fait, votre porte ferme mal. C'est comme ça que je suis entrée."
 
 #: scripts/features/isle_drowned/feature.gd
 msgid "%d shut. I can count them from here. It's the going down I can't do."
@@ -60533,18 +60545,6 @@ msgid "%s is waiting for it."
 msgstr "%s l'attend."
 
 #: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the first seal is yours."
-msgstr "%s montre ça à qui a le premier sceau."
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the second seal is yours."
-msgstr "%s montre ça à qui a le deuxième sceau."
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the third seal is yours."
-msgstr "%s montre ça à qui a le troisième sceau."
-
-#: scripts/features/trades/bench_screen.gd
 msgid "%s: %s, if it's superb"
 msgstr "%s : %s, si c'est superbe"
 
@@ -60595,6 +60595,18 @@ msgstr "poser"
 #: scripts/features/trades/bench_screen.gd
 msgid "take it down"
 msgstr "décrocher"
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the first seal is yours."
+msgstr "%s montre ça à qui a le premier sceau."
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the second seal is yours."
+msgstr "%s montre ça à qui a le deuxième sceau."
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the third seal is yours."
+msgstr "%s montre ça à qui a le troisième sceau."
 
 #: scripts/features/up_the_hill/feature.gd
 msgid "Boarded up. The last king left a goat in charge."
@@ -62761,10 +62773,6 @@ msgid "Short by"
 msgstr "Il manque"
 
 #: scripts/shop_screen.gd
-msgid "You: %s"
-msgstr "Vous : %s"
-
-#: scripts/shop_screen.gd
 msgid "Your pack"
 msgstr "Votre sac"
 
@@ -63405,14 +63413,6 @@ msgid "Hear what Gudrun has to say"
 msgstr "Écouter ce que Gudrun veut dire"
 
 #: scripts/state/economy.gd
-msgid "%s %d (%d/%d XP)"
-msgstr "%s %d (%d/%d XP)"
-
-#: scripts/state/economy.gd
-msgid "%s %d (mastered)"
-msgstr "%s %d (maîtrisée)"
-
-#: scripts/state/economy.gd
 msgid "%s's reward for %s"
 msgstr "%s, en récompense de « %s »"
 
@@ -63423,10 +63423,6 @@ msgstr "Cueillette"
 #: scripts/state/economy.gd
 msgid "Still missing: %s."
 msgstr "Il manque encore : %s."
-
-#: scripts/state/economy.gd
-msgid "That takes %s %d."
-msgstr "Requis : %s %d."
 
 #: scripts/state/economy.gd
 msgid "caught fishing at %s"
@@ -63607,6 +63603,10 @@ msgstr "Pleine forme, et un bon repos : +%d %% d'XP pour vos %d prochains co
 #: scripts/state/household.gd
 msgid "Somebody is knocking, in the hall. Somebody small."
 msgstr "On frappe, dans la grande salle. Quelqu'un de petit."
+
+#: scripts/state/household.gd
+msgid "Something smells of warm bread."
+msgstr "Ça sent le pain chaud."
 
 #: scripts/state/household.gd
 msgid "That needs a bigger house first: %s. Odo sells that deed too."
@@ -64559,6 +64559,10 @@ msgstr "Une à la fois. La dernière agit encore."
 #: scripts/state/upkeep.gd
 msgid "Rested: more XP for %d fights."
 msgstr "Un vrai repos : XP en prime pendant %d combats."
+
+#: scripts/state/upkeep.gd
+msgid "That foe was level %d and you are level %d: win some smaller fights first."
+msgstr "Votre adversaire était niveau %d, et vous niveau %d : gagnez d'abord quelques combats plus petits."
 
 #: scripts/state/upkeep.gd
 msgid "The bottle is full again."

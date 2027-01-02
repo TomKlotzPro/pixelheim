@@ -2973,6 +2973,10 @@ msgid "Your feet would like to go now. They don't mind where."
 msgstr ""
 
 #: assets/data/brewing.json
+msgid "Your herb, then the reed. The bubbles ask for the third: they go the colour of what they'd like."
+msgstr ""
+
+#: assets/data/brewing.json
 msgid "Your shadow's only just come round the corner."
 msgstr ""
 
@@ -53325,7 +53329,7 @@ msgid "A heavy iron coffer, and a chest that glints when it's opened."
 msgstr ""
 
 #: assets/data/town.json
-msgid "A house of your own, the day you can pay Odo for it."
+msgid "A house of your own: the one for sale, west of the square."
 msgstr ""
 
 #: assets/data/town.json
@@ -58245,10 +58249,6 @@ msgid "Worn: nothing there"
 msgstr ""
 
 #: scripts/counters/craft_tab.gd
-msgid "%s level %d"
-msgstr ""
-
-#: scripts/counters/craft_tab.gd
 msgid "A lucky brew: %s! %s"
 msgstr ""
 
@@ -59042,6 +59042,18 @@ msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "A word from Sela"
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "Crumbs. And a cloth that will have to go back to Sela."
+msgstr ""
+
+#: scripts/features/home_rolls/feature.gd
+msgid "They say you've a bed of your own now, so I brought the bread to it. Eat it while it's hot. Your door doesn't shut, by the way. That's how I got in."
 msgstr ""
 
 #: scripts/features/isle_drowned/feature.gd
@@ -60533,18 +60545,6 @@ msgid "%s is waiting for it."
 msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the first seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the second seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
-msgid "%s shows it once the third seal is yours."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
 msgid "%s: %s, if it's superb"
 msgstr ""
 
@@ -60594,6 +60594,18 @@ msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
 msgid "take it down"
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the first seal is yours."
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the second seal is yours."
+msgstr ""
+
+#: scripts/features/trades/bench_wall.gd
+msgid "%s shows it once the third seal is yours."
 msgstr ""
 
 #: scripts/features/up_the_hill/feature.gd
@@ -62761,10 +62773,6 @@ msgid "Short by"
 msgstr ""
 
 #: scripts/shop_screen.gd
-msgid "You: %s"
-msgstr ""
-
-#: scripts/shop_screen.gd
 msgid "Your pack"
 msgstr ""
 
@@ -63405,14 +63413,6 @@ msgid "Hear what Gudrun has to say"
 msgstr ""
 
 #: scripts/state/economy.gd
-msgid "%s %d (%d/%d XP)"
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "%s %d (mastered)"
-msgstr ""
-
-#: scripts/state/economy.gd
 msgid "%s's reward for %s"
 msgstr ""
 
@@ -63422,10 +63422,6 @@ msgstr ""
 
 #: scripts/state/economy.gd
 msgid "Still missing: %s."
-msgstr ""
-
-#: scripts/state/economy.gd
-msgid "That takes %s %d."
 msgstr ""
 
 #: scripts/state/economy.gd
@@ -63606,6 +63602,10 @@ msgstr ""
 
 #: scripts/state/household.gd
 msgid "Somebody is knocking, in the hall. Somebody small."
+msgstr ""
+
+#: scripts/state/household.gd
+msgid "Something smells of warm bread."
 msgstr ""
 
 #: scripts/state/household.gd
@@ -64558,6 +64558,10 @@ msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "Rested: more XP for %d fights."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "That foe was level %d and you are level %d: win some smaller fights first."
 msgstr ""
 
 #: scripts/state/upkeep.gd

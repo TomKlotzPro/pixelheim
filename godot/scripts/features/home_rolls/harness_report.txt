@@ -1,0 +1,4 @@
+# The first morning at home, its report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is `field_rolls(report)` in feature.gd.
+rolls | in the first house: warm while Sela's rolls are on the table, had while their crumbs are
