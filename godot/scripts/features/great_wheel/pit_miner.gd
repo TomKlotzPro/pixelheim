@@ -30,6 +30,7 @@ func _init(look: String, step: float, lights: bool) -> void:
 	_sprite.position.y = Figures.lift(worn)
 	_sprite.material = Npc.rim_material()
 	_lit.sprite_frames = FigureArt.lit(worn)
+	_lit.visible = _lit.sprite_frames != null
 	_lit.position = _sprite.position
 	_lit.material = Lights.unshaded()
 	_halo.texture = Lights.glow_texture(HALO, Lights.LAMP, GLOW, 4)
