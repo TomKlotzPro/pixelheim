@@ -50,6 +50,14 @@ const TRAILS := {
 		[Vector2i(21, 30), Vector2i(22, 32), Vector2i(25, 32)],
 		[Vector2i(33, 30), Vector2i(36, 32), Vector2i(38, 33)],
 	],
+	# Between the miners' doors, the pump, the rock and the rails.
+	"blackiron": [
+		[Vector2i(23, 20), Vector2i(17, 19), Vector2i(11, 18), Vector2i(7, 17), Vector2i(4, 20)],
+		[Vector2i(22, 21), Vector2i(21, 24), Vector2i(21, 27), Vector2i(24, 30), Vector2i(30, 29), Vector2i(32, 27)],
+		[Vector2i(28, 21), Vector2i(27, 24), Vector2i(29, 27), Vector2i(32, 27)],
+		[Vector2i(28, 17), Vector2i(33, 17), Vector2i(38, 17), Vector2i(41, 19)],
+		[Vector2i(7, 17), Vector2i(8, 12), Vector2i(12, 7), Vector2i(20, 6), Vector2i(25, 6)],
+	],
 }
 const TRAIL := -0.62
 const TRAIL_WIDE := 1.7

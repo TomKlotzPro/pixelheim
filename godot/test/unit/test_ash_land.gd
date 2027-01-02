@@ -414,3 +414,18 @@ func test_a_healed_ring_meets_the_ash_on_no_straight_line() -> void:
 			for cell: Vector2i in grid:
 				kinds[cell] = "green" if healed.has(cell) else "ash"
 			assert_lt(_longest_run(kinds, "ash", "green"), RING_FLAT, "%s's ring at %d cells" % [place, radius])
+
+
+## Each of its stains is somewhere, and none at the edge where the Reach's own
+## ground goes on, which has none.
+func test_what_stains_blackiron_ends_before_the_reach_begins() -> void:
+	for map_id: String in AshLand.STAINS:
+		var size := MapData.load_by_id(map_id).size
+		var stains := AshLand.stained(map_id, size)
+		for channel in AshLand.INKS.size():
+			var deepest := 0.0
+			for y in size.y:
+				for x in size.x:
+					deepest = maxf(deepest, stains.get_pixel(x, y)[channel])
+				assert_lt(stains.get_pixel(size.x - 1, y)[channel], 0.3, "%s's %s at its east edge, row %d" % [map_id, AshLand.INKS[channel], y])
+			assert_gt(deepest, 0.9, "%s has its %s" % [map_id, AshLand.INKS[channel]])

@@ -13,4 +13,5 @@ shader_type canvas_item;
 #define floor_life false
 #define sand_ground false
 #define burnt_life false
+#define mined_life false
 #include "res://shaders/region_tint.gdshaderinc"

@@ -3,13 +3,13 @@ extends RefCounted
 ## areas: travel field
 ## The plans of a map its ground's shader reads (region_tint): how the grass
 ## grows, where rock and sea lie, how deep the sea is, the ice, the paving, a
-## floor painted whole (Streets.floor_of), the lawns a fire took. All on one sheet, one under the other: a browser gives a
+## floor painted whole (Streets.floor_of), the lawns a fire took, what stains a mine's ground. All on one sheet, one under the other: a browser gives a
 ## shader sixteen pictures and Godot binds its own (lights, shadows, normals)
 ## from the ninth on, so a ninth of ours reads as one of those, and past them
 ## the ground isn't drawn at all (test_everything_loads counts them).
 
 ## The plans a sheet can hold, each with its `<name>_plan` in the shader.
-const NAMES := ["meadow", "rock", "bed", "ice", "paved", "floor", "burnt"]
+const NAMES := ["meadow", "rock", "bed", "ice", "paved", "floor", "burnt", "mine"]
 
 
 ## Lays `plans` (name -> Image) on one sheet for `material`, each with its own

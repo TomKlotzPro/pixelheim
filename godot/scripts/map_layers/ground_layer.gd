@@ -363,6 +363,9 @@ static func _plan_streets(view: MapView) -> void:
 	if view.burnt_lawns != null:
 		ground.set_shader_parameter("burnt_life", true)
 		view.ground_plans["burnt"] = view.burnt_lawns
+	if AshLand.STAINS.has(view.data.id):
+		ground.set_shader_parameter("mined_life", true)
+		view.ground_plans["mine"] = AshLand.stained(view.data.id, view.data.size)
 	_lay_plans(view)
 
 

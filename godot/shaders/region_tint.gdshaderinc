@@ -108,6 +108,7 @@ uniform vec4 ice_plan;
 uniform vec4 paved_plan;
 uniform vec4 floor_plan;
 uniform vec4 burnt_plan;
+uniform vec4 mine_plan;
 
 // The plan `at` at `uv` of its own size, as texture() would read it alone.
 vec4 plan_read(vec4 at, vec2 uv) {
@@ -407,6 +408,30 @@ int land_burnt(vec2 px, int land, vec3 broad, vec4 fine) {
 	return burnt > BURNT.y ? LAND_ASH : (burnt > BURNT.w ? LAND_STUBBLE : (burnt > BURNT_DRY ? LAND_DRY : 0));
 }
 
+// Blackiron's ground by what was dug, burnt and washed there (AshLand.STAINS: red
+// its ore, green its coal, blue the ochre its pool leaves, in a rust ring).
+#ifndef mined_life
+uniform bool mined_life = false;
+#endif
+const float STAIN_WANDER = 0.75;
+const float STAIN_FRAY = 0.16;
+const float STAIN_RING = 0.13;
+const float STAIN_SPILT = 0.12;
+
+int land_mined(vec2 px, vec3 broad, vec4 fine) {
+	vec3 by = plan_read(mine_plan, (px + 0.5 - map_origin) / (mine_plan.zw * CELL)).rgb;
+	by += ((broad.b - 0.5) * STAIN_WANDER + (fine.b - 0.5) * STAIN_FRAY) * smoothstep(vec3(0.0), vec3(0.25), by);
+	float most = max(by.r, max(by.g, by.b));
+	// Its edge, then what was spilt past it, a crumb here and there.
+	if (most < 0.5 && ground_hash(floor(px / vec2(3.0, 2.0)) + 41.0) > (most - 0.5 + STAIN_SPILT) * 0.9) {
+		return LAND_MINE;
+	}
+	if (by.b == most) {
+		return most < 0.5 + STAIN_RING ? LAND_ORE : LAND_OCHRE;
+	}
+	return by.g == most ? LAND_COAL : LAND_ORE;
+}
+
 // Earth and straw are gold already: under the morning's gold they came out neon
 // orange. They are spared this much of the hour's warmth, as shade is
 // (sky_shade.gdshaderinc); less as the light goes, whose long shades, spared
@@ -624,6 +649,9 @@ void fragment() {
 		}
 		if (land == LAND_ASH) {
 			land = ash_of(art, broad);
+		}
+		if (mined_life && land == LAND_MINE) {
+			land = land_mined(art, broad, fine);
 		}
 		if (burnt_life && (land == 0 || land == LAND_EARTH)) {
 			land = land_burnt(art, land, broad, fine);
