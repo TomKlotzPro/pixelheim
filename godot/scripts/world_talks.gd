@@ -449,8 +449,10 @@ func _own_talk(npc: Dictionary, box: DialogueBox) -> void:
 		npc = _saying(npc, offer["ask"])
 		word = {}
 	elif not offer.is_empty() and npc["id"] == "elder":
-		# Her small talk waits for a day with nothing to ask.
-		npc = _saying(npc, ([] if word.is_empty() else [word["line"]]) + [offer["accepted"]])
+		# Her small talk waits for a day with nothing to ask. That the story can wait comes
+		# after what it asks: before it, « bring me all four » took it straight back.
+		var news: Array = [] if word.is_empty() else [word["line"]]
+		npc = _saying(npc, [offer["accepted"]] + news if word.get("alone", false) else news + [offer["accepted"]])
 	elif not offer.is_empty() and String(offer.get("accepted", "")) != "":
 		npc = _saying(npc, npc["lines"] + [offer["accepted"]])
 	# One handed their quest says their thanks, and only that (Sela
