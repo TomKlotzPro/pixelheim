@@ -561,7 +561,8 @@ class Picture:
 				draw_rect(Rect2(corner, Vector2(29, 24)), Color("f2c14e"))
 				draw_rect(Rect2(corner, Vector2(29, 24)).grow(-1), Color("7a4a38"))
 			if id == AGAIN:
-				_put("plate_small", 0, corner + Vector2(14, 13))
+				_put("plate_small", 0, corner + Vector2(14, 14))
+				_put("cut_%s_1" % Cooking.stuff(Cooking.again(GameState)["things"][0]).get("cut", "bread"), 0, corner + Vector2(14, 12))
 				continue
 			var icon := ItemIcons.texture(id)
 			draw_texture(icon, (corner + (Vector2(29, 24) - icon.get_size()) / 2.0).round())
