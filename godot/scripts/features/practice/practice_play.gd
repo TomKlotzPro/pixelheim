@@ -19,6 +19,10 @@ const WORDS := Vector2(-24, -32)
 const COMES := Vector2(806, 437)
 ## Where the hero's animal waits meanwhile, by the road: a grown one stood before the candles.
 const PET_WAITS := Vector2i(61, 21)
+## By night a lantern hangs on each end post of the ropes (from ROPES), and how far they shine:
+## an arm coming round, or a target, was dark on the dark. The candles are their own light.
+const LANTERNS: Array[Vector2] = [Vector2(-30, -17), Vector2(27, -17)]
+const LANTERN_REACH := 104.0
 ## How long the village's ways have them walk, and what is said stays up.
 const WALK := 74.0
 const SAID_S := 2.0
@@ -40,6 +44,8 @@ func centre() -> Vector2:
 ## The day's first, or one after it.
 func _begin() -> void:
 	_clear(true)
+	if row["kind"] != "candles" and Weather.lamps_lit(world.map, GameState.world.steps):
+		_hang_lanterns()
 	for row_: Dictionary in Practice.rules()["teachers"]:
 		teacher = _come(row_)
 		if teacher != null:
@@ -50,6 +56,15 @@ func _begin() -> void:
 		world.messages.flash(Practice.rules()["alone"][row["kind"]])
 	else:
 		tell(words[row["kind"]]["how" if first else "again"])
+
+
+func _hang_lanterns() -> void:
+	var posts := Node2D.new()
+	posts.position = PracticeGround.ROPES + Vector2.DOWN
+	for at in LANTERNS:
+		KeptThings.lamp(posts, at).add_child(Lights.make(Vector2(0, 8), LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	world.actors.add_child(posts)
+	_things.append(posts)
 
 
 ## Nothing stands before what has to be seen: the hero's animal, nor the candle on its stone.
