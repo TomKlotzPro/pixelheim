@@ -79,7 +79,7 @@ static func _at(trace: Dictionary) -> Vector2:
 ## Whether Fafnyr answers for the roofs now: the collar off, by day, the
 ## hero in Maren's end of town.
 static func roofs_due(map_id: String, cell: Vector2i, progression: ProgressionState, steps: float) -> bool:
-	return map_id == "town" and Bells.over(progression) and progression.bells == Bells.NONE and SCENE not in progression.story_seen \
+	return map_id == "town" and Homecoming.dragon_done(progression) and progression.bells == Bells.NONE and SCENE not in progression.story_seen \
 			and not DayNight.is_night(steps) and Vector2(cell).distance_to(Vector2(Yards.MAREN)) <= ROOFS_REACH
 
 
@@ -90,7 +90,7 @@ static func wood(progression: ProgressionState) -> Array[Dictionary]:
 
 ## Whether Fafnyr lies on Hilda's chimney at `steps`.
 static func dragon_up(progression: ProgressionState, settlement: SettlementState, steps: float) -> bool:
-	return Homecoming.chosen(progression) != "" and "hildas_forge" in Town.done_projects(settlement) and fposmod(steps, DayNight.DAY_CYCLE_STEPS) < MORNING
+	return Homecoming.chosen(progression) != "" and Homecoming.dragon_done(progression) and "hildas_forge" in Town.done_projects(settlement) and fposmod(steps, DayNight.DAY_CYCLE_STEPS) < MORNING
 
 
 # --- The layer ------------------------------------------------------------------
@@ -160,7 +160,7 @@ static func _row_stands(view: MapView) -> bool:
 ## Whether Morvax's bench stands by the fountain: from the morning he waits
 ## there with his question, and kept for him whatever he is answered.
 static func _bench_stands(view: MapView) -> bool:
-	return view.data.id == "town" and Homecoming.dragon_done(GameState.progression) and GameState.progression.bells == Bells.NONE
+	return view.data.id == "town" and Bells.over(GameState.progression) and GameState.progression.bells == Bells.NONE
 
 
 ## Fafnyr on the forge or gone from it: made the first time he is there. He

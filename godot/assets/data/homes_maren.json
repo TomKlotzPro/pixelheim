@@ -207,7 +207,11 @@
         "board_frogs": "Ten and a half frogs in chalk, by way of saying sorry. From the seventh on they are smiling.",
         "bucket_leak": "The bucket is the school's. The leak is still yours, from when you lived here."
       },
-      "since": {"bells_collar": {"map_reach": "The Reach, by the whole class. The dragon smiles and the mayor is a potato; Ana says neither is a mistake."}}
+      "since": {
+        "collar:off": {"map_reach": "The Reach, by the whole class. The dragon's smile has been drawn in again, twice as wide. The mayor is still a potato."},
+        "collar:leash": {"map_reach": "The Reach, by the whole class. Somebody has rubbed out the dragon's smile. The mayor is still a potato."},
+        "bells_collar": {"map_reach": "The Reach, by the whole class. The dragon smiles and the mayor is a potato; Ana says neither is a mistake."}
+      }
     }
   ]
 }

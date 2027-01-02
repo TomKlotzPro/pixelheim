@@ -44,10 +44,10 @@ static func chosen(progression: ProgressionState) -> String:
 	return Story.ending_of(progression.story_seen)
 
 
-## Whether the dragon's night is behind this hero: freed at dawn (the
-## collar off). No age of the town asks it.
+## Whether the dragon goes where he likes: his night behind this hero, the
+## collar off. No age of the town asks it.
 static func dragon_done(progression: ProgressionState) -> bool:
-	return Bells.over(progression)
+	return Finale.is_free(progression)
 
 
 ## Whether Morvax's question is the story's next step: an ending to choose

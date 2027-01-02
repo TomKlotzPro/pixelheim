@@ -38,7 +38,7 @@ static func done(progression: ProgressionState, settlement: SettlementState, pos
 		"keepsake": relics if Relics.home(progression) else relics.filter(func(named: String) -> bool: return named in progression.hunted),
 		"camp": settlement.realm.get("freed", {}).keys(),
 		"place": settlement.realm.get("joined", {}).keys(),
-		"dragon": ["fafnyr"] if Bells.over(progression) else [],
+		"dragon": ["fafnyr"] if Finale.is_free(progression) else [],
 	}
 
 

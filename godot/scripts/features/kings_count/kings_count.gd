@@ -165,7 +165,7 @@ func _physics_process(delta: float) -> void:
 		_since += delta
 		if _since >= float(_numbers()["toldAfter"]):
 			_told = true
-			world.messages.log_fight(String(_numbers()["told"]))
+			world.messages.log_fight(String(_numbers()["toldAlone" if Finale.leashed(GameState.progression) else "told"]))
 
 
 ## The king of this floor, once he stands on it.

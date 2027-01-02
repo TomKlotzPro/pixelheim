@@ -98,6 +98,8 @@ static func lighthouse_lit(post: PostState) -> bool:
 ## Whether the dragon is on his ledge: asleep until the fifth letter shakes
 ## the mountain, and home again once the story is told.
 static func dragon_home(progression: ProgressionState, settlement: SettlementState) -> bool:
+	if Finale.leashed(progression):
+		return false
 	if Bells.over(progression):
 		return MainQuest.next_step(progression, settlement).is_empty()
 	return progression.bells == Bells.NONE and not Bells.due(progression, settlement)

@@ -72,7 +72,10 @@ func use_portal(target: Dictionary) -> void:
 	# The Vault's door opened the first time: Fafnyr shows the hoard he
 	# hated, then the hero goes in.
 	var first := Vault.first_word(target, GameState.progression)
-	if first != "":
+	if first != "" and Finale.leashed(GameState.progression):
+		# He isn't up there to say it, and the way is the same.
+		GameState.mark_seen(first)
+	elif first != "":
 		step_back()
 		world.stage.play_story(first, func() -> void: world.go(next, arrival, Passage.through(world.map, next), turn))
 		return

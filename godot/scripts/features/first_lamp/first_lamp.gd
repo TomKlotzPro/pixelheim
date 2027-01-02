@@ -37,17 +37,19 @@ const LAMP := "gate_lamp"
 const POOL := 56.0
 
 ## What the chapter does now with the hero at `cell` of `map_id`, or "":
-## "scene", "found" (there to be taken), "brings" or "asks".
+## "scene", "found" (there to be taken), "brings" or "asks". He has a part in all but
+## one of them: with the old kings' collar on him, the lamp can only be found.
 static func due(map_id: String, cell: Vector2i, progression: ProgressionState, steps: float) -> String:
 	if Homecoming.chosen(progression) == "" or SCENE in progression.story_seen or PIECE in progression.post.bag:
 		return ""
+	var chained := Finale.leashed(progression)
 	if PIECE in progression.post.delivered:
-		return "scene" if map_id == "town" and DayNight.is_night(steps) and Vector2(cell).distance_to(Vector2(GATE)) <= REACH else ""
+		return "scene" if not chained and map_id == "town" and DayNight.is_night(steps) and Vector2(cell).distance_to(Vector2(GATE)) <= REACH else ""
 	var king := Hunts.named(Depths.boss(Vault.DUNGEON))
 	var settled: bool = king["id"] in progression.hunted
 	if settled and map_id == king["mapId"]:
 		return "found"
-	if map_id not in SKY:
+	if map_id not in SKY or chained:
 		return ""
 	if settled:
 		return "brings"

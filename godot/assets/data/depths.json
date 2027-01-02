@@ -394,6 +394,7 @@
         "back": "Put that BACK on my hoard!",
         "next": "Put the king's treasures back on his hoard",
         "told": "Fafnyr, far above: \"Always five short, that one. Get him off his gold and put them BACK on the hoard. Any corner of it.\"",
+        "toldAlone": "He has counted the same hoard for a hundred years, and it's always five short. Get him off his gold, and put them BACK on it.",
         "toldAfter": 5.0
       },
       "floors": [
@@ -491,6 +492,7 @@
         "packs": 4,
         "liftPerTier": 2,
         "opened": "Under the Hollow King's throne the gold slides off a stair going down. Far above, Fafnyr: \"Oh no. There's more.\"",
+        "openedAlone": "Under the Hollow King's throne the gold slides off a stair going down. There's more.",
         "said": {
           "stair_kings": "Fafnyr, far above: \"More stone kings. I rested my chin on kings for a hundred years. Pointy, kings.\"",
           "strongroom": "Fafnyr, far above: \"Strongboxes. A strongbox is a corner with a lid on.\"",

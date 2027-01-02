@@ -222,6 +222,9 @@ static func waits_over(entry: Dictionary, progression: ProgressionState, settlem
 static func ready(entry: Dictionary, post: PostState, progression: ProgressionState, settlement: SettlementState, discovered: Dictionary) -> bool:
 	if entry.is_empty() or entry.get("reply", false) or entry.get("found", false):
 		return false
+	# Nor to or from him while he is on a chain: he doesn't write, and nobody asks.
+	if Finale.leashed(progression) and "fafnyr" in [entry["from"], entry["to"]]:
+		return false
 	if entry.has("after") and String(entry["after"]) not in post.delivered:
 		return false
 	if not waits_over(entry, progression, settlement):
@@ -308,9 +311,9 @@ static func take(post: PostState, ids: Array[String], day: int) -> void:
 # ---- The Dragon Post (PIX-326) -----------------------------------------------------
 
 ## Whether Fafnyr carries post for this hero: the story over (post.json's
-## dragon `opens`, Morvax's answer given).
+## dragon `opens`, Morvax's answer given), and nothing round his neck.
 static func dragon_open(progression: ProgressionState, settlement: SettlementState) -> bool:
-	return MainQuest.holds(_data()["dragon"]["opens"], progression, settlement)
+	return not Finale.leashed(progression) and MainQuest.holds(_data()["dragon"]["opens"], progression, settlement)
 
 
 ## Whom Fafnyr flies a piece of the day's post (`ids`) to, by villager id:

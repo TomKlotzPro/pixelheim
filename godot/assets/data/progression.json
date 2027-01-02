@@ -1431,7 +1431,11 @@
             "at": [12, 5],
             "text": "See the door under the summit",
             "hint": "Not everything in the kings' hoard has corners: Fafnyr remembers a small brass lamp, the first off Pixelheim's own gate. The door is under the summit, at the top of the mountain road.",
-            "elderHint": "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit."
+            "elderHint": "The first lamp? My gran said it hung on the gate till the kings came for it. I thought she'd made it up. Up the road, courier, under the summit.",
+            "late": {
+              "once": {"kind": "leashed"},
+              "hint": "What the old kings took is behind a door under the summit, at the top of the mountain road. They say Pixelheim's first lamp is in there, off its own gate."
+            }
           },
           {
             "id": "heirlooms",
@@ -1462,7 +1466,13 @@
             "at": [40, 4],
             "text": "Be at the town's gate after dark",
             "hint": "Aske is hanging the first lamp back on the gate tonight, at the top of the road out of town.",
-            "elderHint": "Tonight, at the gate. Everything else you've brought us was fifty years late, courier. Be on time for this one."
+            "elderHint": "Tonight, at the gate. Everything else you've brought us was fifty years late, courier. Be on time for this one.",
+            "late": {
+              "once": {"kind": "leashed"},
+              "text": "The first lamp is on its hook, and it won't light",
+              "hint": "Aske has been through a whole box of matches. It isn't the oil, and it isn't the wick. There's one breath that lamp remembers, and its owner is lying on a chain by the castle.",
+              "elderHint": "Forty matches, and Aske's still up his ladder. It's waited a hundred years, that lamp. It can wait till somebody thinks of it."
+            }
           }
         ]
       }
