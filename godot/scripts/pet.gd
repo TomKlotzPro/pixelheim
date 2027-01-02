@@ -141,13 +141,13 @@ var _tail_side := Vector2.ZERO
 
 
 ## The hero's animal beside them, and nobody where they have none or on a
-## story's night: asked on every arrival (`placed`: through a door it is there
+## story's night (but Kin): asked on every arrival (`placed`: through a door it is there
 ## at their side) and each second.
 static func keep(on: World, placed := false) -> void:
 	var story := GameState.progression
 	var id := ""
-	if on.map != null and on.player != null and story.prologue == Prologue.DONE and story.bells == Bells.NONE:
-		id = Pets.beside(GameState.settlement)
+	if on.map != null and on.player != null and story.prologue == Prologue.DONE:
+		id = Pets.beside(GameState.settlement) if story.bells == Bells.NONE else Kin.tonight()
 	if on.pet != null and on.pet.id != id:
 		on.pet.go()
 		on.pet = null

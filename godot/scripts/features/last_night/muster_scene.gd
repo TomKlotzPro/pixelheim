@@ -31,8 +31,14 @@ const SITS_S := 1.0
 const BOWLS_S := 2.0
 const DAWN_S := 7.5
 const MIDDLE := Vector2(40.5, 27.5)
+## The first light is greyer than the morning they have won: so much of a day before
+## it, to where the dawn's own scene takes it up.
+const GREY := Vector2(70.0, 45.0) / 1440.0 * DayNight.DAY_CYCLE_STEPS
 ## Who brings the bowls, where from, and to whose leader.
 const BOWLS := [["sela", Vector2(44, 20)], ["ana", Vector2(37, 20)], ["bram", Vector2(50, 23)]]
+
+## Closed: not as the world goes, which is no morning.
+signal done
 
 var muster: Muster
 var dawn := false
@@ -43,6 +49,7 @@ var _note: Panel
 var _tour: Tween
 var _words: Array[Label] = []
 var _modes := {}
+var _morning := 0.0
 
 
 func _open() -> void:
@@ -183,6 +190,8 @@ func _word(group: Dictionary) -> void:
 ## The night is over: they sit down where they stand, and there is soup.
 func _first_light() -> void:
 	_look()
+	_morning = GameState.world.steps
+	create_tween().tween_method(func(back: float) -> void: GameState.world.steps = _morning - back, GREY.x, GREY.y, DAWN_S)
 	var tour := _fresh()
 	tour.tween_interval(SITS_S)
 	tour.tween_callback(func() -> void:
@@ -212,7 +221,6 @@ func _bring_bowls() -> void:
 			bearer.work(to.home, 1.0)
 			bowl.reparent(to)
 			bowl.position = Vector2(0, -4)
-			world.fx.skills.play("steam", null, to.home + Vector2(0, -6))
 			Sound.play("bench_rest"))
 
 
@@ -222,7 +230,9 @@ func close() -> void:
 	for word in _words:
 		if is_instance_valid(word):
 			word.queue_free()
-	if not dawn:
+	if dawn:
+		GameState.world.steps = _morning
+	else:
 		muster.settle()
 	for node: Variant in _modes:
 		if is_instance_valid(node):
@@ -230,3 +240,4 @@ func close() -> void:
 	if not dawn:
 		world.camera_rig.take_back()
 	super()
+	done.emit()

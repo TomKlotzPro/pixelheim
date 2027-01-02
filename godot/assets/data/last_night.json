@@ -1,15 +1,15 @@
 {
-  "about": "The last night with everybody the hero brought together (LastNight, over army.json's groups, by their ids): where each plants its `banner` (things.json's or last_night.json's) on the square and who stands by it (`people`: their sheet in folk.json, `hire` for one of the guard's who must serve), what it came with (`things`), the `way` it comes in by, cells from the edge of the picture to its banner (`lands`: off its boats), the colour its `light` has on the horizon, and what whoever leads it says as it arrives (`feared`: to a hero people are afraid of). `told` is what Fafnyr does that its order answers, `works` what comes of the order then, `wasted` what comes of it at any other time. `numbers`, in seconds: how long he fights before the first move he shows, then between two (`least` once he is worn down to the next rivet), how long he shows it, the second of two sooner, what an order takes, how long he is held, how long he takes to break loose; `power` is his move's, times his bite. `rivets` is what he says as each of the five comes off.",
+  "about": "The last night with everybody the hero brought together (LastNight, over army.json's groups, by their ids): where each plants its `banner` (things.json's or last_night.json's) on the square and who stands by it (`people`: their sheet in folk.json, `hire` for one of the guard's who must serve), what it came with (`things`), the `way` it comes in by, cells from the edge of the picture to its banner (`lands`: off its boats), the colour its `light` has on the horizon, and what whoever leads it says as it arrives (`feared`: to a hero people are afraid of). `told` is what Fafnyr does that its order answers, `works` what comes of the order then, `wasted` what comes of it at any other time. `numbers`, in seconds: how long he fights before the first move he shows, then between two (`least` once he is worn down to the next rivet), how long he shows it, the second of two sooner, what an order takes, how long he is held, how long he takes to break loose; `power` is his move's, times his bite. `rivets` is what he says as each of the five comes off. `kin` is the hero's own dragon as he lands: little, and grown.",
   "numbers": {"first": 5, "loose": 11, "least": 6, "tells": 6.5, "again": 5, "works": 1.7, "held": 9, "breaks": 1.3, "power": 1.1},
   "horizon": "Tonight's bell carries a long way. One after another, lights answer it.",
-  "first": "He's too strong to be held alone, and he isn't the only one. Watch what he means to do, and call whoever can answer it: their banner glows.",
+  "first": "He's too strong for one, and tonight you are many. When a banner glows, run to it: its people can answer what he means to do.",
   "loose": "Stand up to him till he shows what he means to do",
   "tells": "Call the banner that answers him",
   "held": "He's held: a rivet off his collar",
   "got": "(%d/%d rivets)",
   "reach": "They have him. The collar, now!",
   "late": "He shakes them off. They pick themselves up, and wait for your word.",
-  "soup": "Forty people who had never met, and somebody has found bowls.",
+  "soup": "It has been a long night. Somebody has found bowls.",
   "rivets": ["That was holding something.", "Careful. Those are old.", "Nobody has ever gone looking for them.", "I can feel the wind on my neck.", "…Oh."],
   "groups": [
     {
@@ -86,7 +86,7 @@
         {"sheet": "dagny", "at": [52, 20]}
       ],
       "things": [{"family": "last_night", "piece": "winch", "at": [49.5, 20.6]}],
-      "says": "It lifts ore. It'll lift him.",
+      "says": "It hauls ore. It'll haul a dragon.",
       "feared": "The winch is here.",
       "told": "He throws his head up, out of everybody's reach.",
       "works": "The winch takes up the slack, and his head comes down.",
@@ -145,5 +145,6 @@
       "wasted": "The snow lands on a stone that wasn't hot.",
       "light": "#dff2ff"
     }
-  ]
+  ],
+  "kin": {"hides": "%s has followed you out, and keeps behind you.", "roars": "From the castle, %s roars back at him."}
 }

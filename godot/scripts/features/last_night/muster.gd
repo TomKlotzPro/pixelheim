@@ -23,6 +23,12 @@ signal spoken(group: Dictionary)
 const BY_BANNER := 34.0
 const BY_COLLAR := 40.0
 const BANNER_FOOT := Vector2(0, 4)
+## While the hero is on it (cells) the view stands on the whole square, its middle
+## clear of the boss's bar and of the dock, and keeps still: everybody is in it. So
+## long to get there.
+const STAGE := Rect2i(29, 17, 26, 19)
+const STAGE_HEART := Vector2(40.5, 28.0)
+const STAGE_S := 0.9
 const GLOW := Color("ffcf6a")
 ## The Five's notes, one a rivet (JewelLight rings them too).
 const NOTES := JewelLight.NOTES
@@ -51,8 +57,12 @@ var _marks: Array[Polygon2D] = []
 var _pose := ""
 ## Those whose order has answered him: each keeps a line on his collar.
 var hands: Array = []
+## Its scene, while it is on.
+var shown: MusterScene
 var _ropes: MusterRopes
 var _glow: Tween
+var _staged := false
+var _moving: Tween
 
 
 ## Those who came for this hero, set out on the square; null with nobody.
@@ -212,18 +222,21 @@ func settle() -> void:
 func sit_down() -> void:
 	_ropes.tie(self, [])
 	clear_square()
+	_everybody(func(who: Mustered) -> void: who.sit())
+
+
+func _everybody(does: Callable) -> void:
 	for id in people:
-		for who: Mustered in people[id]:
-			who.sit()
+		people[id].map(does)
 
 
 ## The scene of one or the other over the square, and back once it is done.
 func scene(dawn: bool) -> void:
-	var shown := MusterScene.new()
+	shown = MusterScene.new()
 	shown.muster = self
 	shown.dawn = dawn
 	world.add_child(shown)
-	await shown.tree_exited
+	await shown.done
 
 
 # --- He comes down -----------------------------------------------------------
@@ -237,6 +250,7 @@ func meets(dragon: Enemy) -> void:
 	_teach(him.sprite.sprite_frames)
 	hands = came.slice(0, rivets()).map(func(group: Dictionary) -> String: return group["does"])
 	_loose(LastNight.number("first"))
+	_stage()
 	world.messages.log_lines([String(LastNight.data()["first"])])
 
 
@@ -256,9 +270,35 @@ static func _teach(frames: SpriteFrames) -> void:
 			frames.add_frame(pose, WorldArt.texture(POSES, pose, i))
 
 
+## The view on the square while the hero is on it, theirs again once they leave it.
+func _stage() -> void:
+	var rig := world.camera_rig
+	var on := STAGE.grow(1 if _staged else 0).has_point(world.player_cell)
+	# Whatever else frames the shot (he lands, a scene) is done first.
+	if on == _staged or (on and not rig.follows):
+		return
+	_staged = on
+	if _moving != null:
+		_moving.kill()
+	if not on:
+		rig.take_back()
+		return
+	rig.follows = false
+	var seconds := 0.0 if GameState.settings.reduce_motion else STAGE_S
+	_moving = rig.camera.create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_moving.tween_property(rig.camera, "zoom", rig.far(), seconds)
+	_moving.tween_property(rig.camera, "global_position", (STAGE_HEART * MapView.TILE).round(), seconds)
+
+
+func _exit_tree() -> void:
+	if _staged and not world.camera_rig.follows and world.camera_rig.is_inside_tree():
+		world.camera_rig.take_back()
+
+
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(him) or him.dying or world.player.dead:
 		return
+	_stage()
 	_left -= delta
 	_since += delta
 	match doing:
@@ -377,7 +417,7 @@ func _shine(whose: Array) -> void:
 			light.queue_free()
 		Juice.sheens(banner, GLOW).call(1.0 if on else 0.0)
 		if on:
-			LampArt.halo(banner, Vector2(0, -32), 58.0)
+			LampArt.halo(banner, Vector2(0, -32), 84.0)
 	if whose.is_empty() or GameState.settings.reduce_motion:
 		return
 	_glow = create_tween().set_loops()
@@ -407,7 +447,7 @@ func rivet_at(index: int) -> Vector2:
 
 
 func _at_collar() -> bool:
-	return doing == HELD and world.player.global_position.distance_to(Vector2(rivet_at(2).x, him.global_position.y)) < BY_COLLAR
+	return doing == HELD and rivets() < LastNight.RIVETS and world.player.global_position.distance_to(Vector2(rivet_at(2).x, him.global_position.y)) < BY_COLLAR
 
 
 ## What E is for here, in world pixels; null for nothing.
@@ -415,7 +455,7 @@ func at_hand() -> Variant:
 	if not is_instance_valid(him) or him.dying:
 		return null
 	if _at_collar():
-		return Rect2(rivet_at(mini(rivets(), LastNight.RIVETS - 1)) - Vector2.ONE * 4.0, Vector2.ONE * 8.0)
+		return Rect2(rivet_at(rivets()) - Vector2.ONE * 4.0, Vector2.ONE * 8.0)
 	var group := _at_banner() if doing == TELLS else {}
 	if group.is_empty():
 		return null
@@ -501,8 +541,11 @@ func _strike() -> void:
 	world.messages.log_fight(Text.t("Fafnyr: \"%s\"") % LastNight.data()["rivets"][nth])
 	if nth + 1 < LastNight.RIVETS:
 		_break_loose()
-	else:
-		_left = 60.0
+		return
+	# The last one: nobody has to pull any more.
+	_left = INF
+	_ropes.tie(self, [])
+	_everybody(func(who: Mustered) -> void: who.go_home())
 
 
 func _break_loose() -> void:
@@ -514,10 +557,9 @@ func _break_loose() -> void:
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(6.0, 0.5)
 	clear_square()
-	for id in people:
-		for who: Mustered in people[id]:
-			who.stagger(him.global_position)
-			who.go_home()
+	_everybody(func(who: Mustered) -> void:
+		who.stagger(him.global_position)
+		who.go_home())
 
 
 ## What the orders laid there, gone.
@@ -564,9 +606,11 @@ func wide() -> bool:
 	return is_instance_valid(him) and not him.dying
 
 
-## The harness's: who came, what goes on, the rivets off and the last order.
+## The harness's: who came, what goes on (`comes` and `rests`: its two scenes), the
+## rivets off and the last order.
 func report() -> String:
-	return "%s;.%s;.rivets.%d;.glow.%s;.called.%s;.wasted.%d" % [".".join(came.map(func(group: Dictionary) -> String: return group["id"])), NAMES[doing], rivets(), ".".join(ready_now), called, wasted]
+	var on: String = NAMES[doing] if not is_instance_valid(shown) else "rests" if shown.dawn else "comes"
+	return "%s;.%s;.rivets.%d;.glow.%s;.called.%s;.wasted.%d" % [".".join(came.map(func(group: Dictionary) -> String: return group["id"])), on, rivets(), ".".join(ready_now), called, wasted]
 
 
 ## On to the next thing at once (the harness).

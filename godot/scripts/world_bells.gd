@@ -313,10 +313,11 @@ func _land() -> void:
 	world.fx.appear(enemy)
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(7.0, 0.9)
-	_show_landing()
-	enemy.notice()
 	if muster != null:
 		muster.meets(enemy)
+	_show_landing()
+	enemy.notice()
+	Kin.answers(world)
 	# Once he is on the bar: the card stands clear of him.
 	world.hud.cards.title_card(String(spec["card"]), String(spec["cardLine"]))
 	hold_left = Bells.dawn_seconds()
@@ -343,7 +344,8 @@ const LANDED_S := 1.6
 ## theirs again.
 func _show_landing() -> void:
 	var rig := world.camera_rig
-	if rig.in_view(dragon.position, -WHOLE):
+	# The whole square is in the picture already where many hold it with them.
+	if not rig.follows or rig.in_view(dragon.position, -WHOLE):
 		return
 	rig.follows = false
 	var from := rig.camera.global_position

@@ -45,6 +45,9 @@ func step_order(h: Harness) -> void:
 	var muster := h.world.night.muster
 	var asked := String(h.flags.value("--order")).split(":")
 	var what := asked[1] if asked.size() > 1 else "held"
+	# His name is read by now.
+	if h.world.hud.cards.card_up():
+		h.world.hud.cards.last_card.queue_free()
 	muster.moves = [asked[0]]
 	muster.hasten()
 	await _till(h, Muster.TELLS)

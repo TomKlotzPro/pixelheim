@@ -167,6 +167,7 @@ static func _flames(muster: Muster, on: Vector2) -> void:
 				return
 			skills.fly("fireball", mouth, null, on, 0.25)
 			_in(muster, 0.25, func() -> void:
+				skills.play("spark_burst", null, on)
 				skills.fly("fireball", on, null, on + (toward * 0.8 + toward.orthogonal() * (1.0 if i % 2 == 0 else -1.0)) * 62.0, 0.3)))
 
 
@@ -212,7 +213,7 @@ static func _shields(muster: Muster, who: Array) -> void:
 		one.reset_physics_interpolation()
 		one.go([place] as Array[Vector2], Mustered.HURRY * 1.6)
 	for i in STEPS.size():
-		var over := MapView.center(STEPS[i]) + Vector2(0, -30)
+		var over := MapView.center(STEPS[i]) + Vector2(0, -20)
 		_in(muster, 0.4, func() -> void: muster.world.fx.skills.play("iron_shield", null, over))
 		for ember in 2:
 			_in(muster, 0.5 + 0.16 * (i + ember), func() -> void:
