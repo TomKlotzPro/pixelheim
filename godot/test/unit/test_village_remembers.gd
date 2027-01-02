@@ -384,6 +384,9 @@ func test_at_the_inn_they_come_in_by_the_door() -> void:
 	guests[0].place_at(guests[0].home)
 	await wait_physics_frames(30)
 	assert_eq(guests[0].position, MapView.center(guests[0].home), "no step carries them back")
+	guests[0]._step_to(guests[0].cell + Vector2i.DOWN)
+	guests[0].led(guests[0].position + Vector2(9, 0), 0.1)
+	assert_false(guests[0]._step.is_valid(), "nor once they are led out of something's way")
 
 
 func test_nobody_the_story_waits_on_is_ever_missing() -> void:
