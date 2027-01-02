@@ -3,7 +3,7 @@ name: Tests alone
 # Every GUT file run on its own, one after another (PIX-454): a test that
 # passes in the whole suite only because an earlier file left something
 # behind (the keys bound, a setting, a static) fails here, by name. Every
-# night on main, and on demand on any branch:
+# night on main, a third of them to a job, and on demand on any branch:
 #
 #   gh workflow run alone.yml --ref <branch>
 #
@@ -25,6 +25,10 @@ jobs:
   alone:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        third: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
 
@@ -76,6 +80,7 @@ jobs:
       # The pull requests run them a dozen files to a Godot (gut.sh): what one
       # file leaves to another further on shows here, before the lone runs.
       - name: Every GUT file in one Godot
+        if: matrix.third == 0
         run: J=1 AT_ONCE=1000 bash godot/tools/gut.sh
 
       - name: Every GUT file alone
@@ -83,7 +88,7 @@ jobs:
         run: |
           mkdir -p results
           failed=0
-          for file in $(ls godot/test/unit | grep -E '^test_.*\.gd$'); do
+          for file in $(ls godot/test/unit | grep -E '^test_.*\.gd$' | awk 'NR % 3 == ${{ matrix.third }}'); do
             # GUT exits 0 when a script fails to parse: that fails here too.
             if ! godot --headless --path godot -s res://addons/gut/gut_cmdln.gd -gselect="$file" -gexit > "results/$file.log" 2>&1 \
               || grep -qE "Parse Error|Failed to load script" "results/$file.log"; then
@@ -97,6 +102,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: tests-alone
+          name: tests-alone-${{ matrix.third }}
           path: results/
           retention-days: 14
