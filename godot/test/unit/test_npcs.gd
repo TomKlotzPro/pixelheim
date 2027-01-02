@@ -286,6 +286,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])
 				"joined", "kept", "owed":
 					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
+				"choice":
+					var options: Array = Quests.by_id(String(when["questId"]))["choice"]["options"]
+					assert_true(options.any(func(option: Dictionary) -> bool: return option["id"] == when["option"]), "%s: an answer one can give" % npc["id"])
 				"chosen":
 					pass
 				"righted":
@@ -386,11 +389,11 @@ func test_the_town_talks_about_the_last_deed() -> void:
 ## voice: their line for that one deed, else for its kind, wherever they
 ## stand; the town's gossip only for those with none.
 func test_a_villager_says_their_own_line_for_the_deed() -> void:
-	var bram := Npcs.by_id("villager_bram", [])
-	var own: Dictionary = bram["deedLines"]
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:tell"}), own["choice:odile_letters:tell"])
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:keep"}), own["choice:odile_letters:keep"], "the other answer, the other line")
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "rook_captain:split"}), "", "Saltmere's business isn't his")
+	var ana := Npcs.by_id("villager_ana", [])
+	var own: Dictionary = ana["deedLines"]
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "odile_letters:tell"}), own["choice:odile_letters:tell"])
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "odile_letters:keep"}), own["choice:odile_letters:keep"], "the other answer, the other line")
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "rook_captain:split"}), "", "Saltmere's business isn't the village's")
 	var hessa := Npcs.by_id("shrine_keeper", [])
 	assert_eq(Npcs.reaction(hessa, {"kind": "fall", "of": "marsh"}), hessa["deedLines"]["fall"], "no line for the marsh: her line for a fall")
 	var brin := Npcs.by_id("saltmere_brin", [])

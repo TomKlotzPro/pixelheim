@@ -111,6 +111,19 @@ func test_odile_and_bram_sit_on_the_bench_on_market_day_once_she_is_told() -> vo
 	assert_has(_ids(Choices.seated(reach, "overworld", state.progression, false)), "reach_odile")
 
 
+## Whatever the hero did on the way to him: the inn rebuilt between, his word on it was
+## lost, and he still wrote in secret to one who knew.
+func test_bram_knows_whether_odile_was_told() -> void:
+	var bram := Npcs.by_id("villager_bram", [])
+	var met := Npcs.beat_met.bind(state.progression, state.settlement, state.post)
+	var writes := func() -> bool: return String(Npcs.lines_when(bram["linesWhen"], bram["lines"], met)[0]).begins_with("I've taken up writing.")
+	assert_false(writes.call(), "no letter found yet")
+	for answer: Array in [["tell", "You TOLD her.", false], ["keep", "There was an answer in the oak.", true]]:
+		_choose("odile_letters", answer[0])
+		assert_string_contains(Npcs.once_line(bram, [], met)["line"], answer[1])
+		assert_eq(writes.call(), answer[2], "told, he has nothing left to hide")
+
+
 func test_snikt_is_hired_or_turns_up_in_a_pack_with_branns_lunch() -> void:
 	var pack: Dictionary = Bestiary.spawns_on("blackiron").filter(func(spawn: Dictionary) -> bool: return spawn.has("guest"))[0]
 	assert_does_not_have(_ids(_folk("blackiron")), "mines_snikt", "nobody hired yet")

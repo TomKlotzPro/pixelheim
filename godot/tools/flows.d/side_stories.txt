@@ -6,15 +6,16 @@
 #
 # The Reach: Odile's letters in the old oak. The letter smells of cheese
 # (only Bram does); she asks who wrote it, and the hero tells or keeps it.
-side-odile-offer | --map overworld --at 38,35 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" 0/1 @overworld:76,35 | quest story field
-side-odile-oak | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 77,35 --walk l --wait 0.3 --lang en | cell=\(76, 35\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:38,34 next | quest story field
+side-odile-offer | --map overworld --at 45,34 --seen maren_tin --taken maren_relics --talk-to reach_odile --keys e,e,e --wait 0.3 --lang en | open=none plate=Quest accepted side=odile_letters:taken "Letter fetched.- The Ashenreach" 0/1 @overworld:76,35 | quest story field
+side-odile-oak | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 77,35 --walk l --wait 0.3 --lang en | cell=\(76, 35\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:45,33 next | quest story field
 # PIX-604: the letter is taken by E too, faced from the cell south of it
 # (it was only taken by stepping on its one cell), and so is Pike's jar.
-side-odile-oak-e | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 76,36 --keys w,e --wait 0.3 --lang en | cell=\(76, 36\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:38,34 next | quest story field
-side-odile-ask | --map overworld --at 38,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e --lang en | open=dialogue_box said=You know who wrote it\..* side=odile_letters:ready.* | quest story field
-side-odile-tell | --map overworld --at 38,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,1,wait,e --wait 0.3 --lang en | open=none gold=55 plate=Quest complete side=odile_letters:done:tell | quest story field
-side-odile-keep | --map overworld --at 38,35 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,s,s,e,wait,e --wait 0.3 --lang en | open=none gold=90 plate=Quest complete side=odile_letters:done:keep | quest story field
-side-odile-bram | --map town --delivered odile_letters --talk-to villager_bram --lang en | open=dialogue_box said=I've taken up writing\..* | quest story town
+side-odile-oak-e | --map overworld --seen maren_tin --taken odile_letters --follow odile_letters --at 76,36 --keys w,e --wait 0.3 --lang en | cell=\(76, 36\) plate=A letter in the hollow of the oak.*cheese\. side=odile_letters:ready "Hand it in to Odile the Goose-girl.- The Ashenreach" @overworld:45,33 next | quest story field
+side-odile-ask | --map overworld --at 45,34 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e --lang en | open=dialogue_box said=You know who wrote it\..* side=odile_letters:ready.* | quest story field
+side-odile-tell | --map overworld --at 45,34 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,1,wait,e --wait 0.3 --lang en | open=none gold=55 plate=Quest complete side=odile_letters:done:tell | quest story field
+side-odile-keep | --map overworld --at 45,34 --seen maren_tin --ready odile_letters --talk-to reach_odile --keys e,s,s,e,wait,e --wait 0.3 --lang en | open=none gold=90 plate=Quest complete side=odile_letters:done:keep | quest story field
+side-odile-bram | --map town --chose odile_letters:keep --talk-to villager_bram --keys e --lang en | open=dialogue_box said=I've taken up writing\..* | quest story town
+side-odile-bram-told | --map town --chose odile_letters:tell --talk-to villager_bram --lang en | open=dialogue_box said=She knows\. You TOLD her\..* | quest story town
 #
 # Saltmere: Ola's mermaid on the south-west point. The proof is a comb, a
 # weed wig and Rook's boots; Rook misses his comb. Before she asks, the
@@ -85,12 +86,12 @@ choice-snikt-chased | --map blackiron --chose brann_goblin:chase --at 23,20 --ke
 # Odile told: she and Bram stand together on the square on market day (day 6),
 # with the bench's words; another day he leans on his fence and she is by
 # the river; on market day she isn't.
-choice-bench-bram | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang en | open=dialogue_box market=stalls2,folk3 said=Market day\. We stand about\..* speaker=villager_bram | quest story town
+choice-bench-bram | --map town --day 6 --chose odile_letters:tell --seen said:odile_told --at 36,29 --keys w,e --lang en | open=dialogue_box market=stalls2,folk3 said=Market day\. We stand about\..* speaker=villager_bram | quest story town
 choice-bench-odile | --map town --day 6 --chose odile_letters:tell --at 38,29 --keys w,e,e --lang en | open=dialogue_box said=He bought me a ribbon at the market.* speaker=reach_odile | quest story town
-choice-bench-fr | --map town --day 6 --chose odile_letters:tell --at 36,29 --keys w,e --lang fr | open=dialogue_box said=Jour de marché\. On flâne\..* | quest story town lang
+choice-bench-fr | --map town --day 6 --chose odile_letters:tell --seen said:odile_told --at 36,29 --keys w,e --lang fr | open=dialogue_box said=Jour de marché\. On flâne\..* | quest story town lang
 choice-bench-other-day | --map town --day 3 --chose odile_letters:tell --at 38,29 --keys w,e --lang en | open=none market= | quest story town
 choice-bench-kept | --map town --day 6 --chose odile_letters:keep --at 38,29 --keys w,e --lang en | open=none market=stalls2,folk3 | quest story town
-choice-bench-reach | --map overworld --day 6 --seen maren_tin --chose odile_letters:tell --at 40,35 --keys w,e --lang en | open=none | quest story field
+choice-bench-reach | --map overworld --day 6 --seen maren_tin --chose odile_letters:tell --at 45,34 --keys w,e --lang en | open=none | quest story field
 # His secret kept: a letter lies in the hollow of the oak, a new one each week.
 choice-oak-letter | --map overworld --seen maren_tin --chose odile_letters:keep --at 76,36 --keys w,e --wait 0.3 --lang en | marks=odile_letters:keep:letter@76,35 plate=This week's letter in the hollow.* | quest story field
 choice-oak-next-week | --map overworld --seen maren_tin --chose odile_letters:keep --day 7 --at 76,36 --keys w,e --wait 0.3 --lang en | plate=A new letter in the oak: .I think of you whenever I see a goose\..* | quest story field
