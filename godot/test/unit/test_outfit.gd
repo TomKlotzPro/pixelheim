@@ -73,6 +73,8 @@ func test_every_layer_lies_on_the_rigs_cells() -> void:
 	for kind: String in ["bodies", "heads", "weapons", "shields"]:
 		for layer: String in said[kind]:
 			assert_eq(HeroArt._image(layer).get_size(), size, layer)
+	# By a painter of its own (tools/hand/hero_beard.py), to be run again with the rig's.
+	assert_eq(HeroArt._image("beard").get_size(), size, "beard")
 
 
 ## Tom: walking to a side and up or down at once, the hero slid, drawn from

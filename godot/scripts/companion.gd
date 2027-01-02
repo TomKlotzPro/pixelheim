@@ -322,13 +322,14 @@ func _follow(delta: float) -> void:
 	_stand(delta)
 
 
-## `pace`, or a little over the hero's own in the saddle, their feet as quick.
+## `pace` beside a hero on foot; beside one in the saddle, as many times it as he goes
+## quicker than they walk, and their feet with it.
 func keeping_up(pace: float) -> float:
 	var horse := world.player.mount
-	if horse == null or horse.speed < pace:
-		return pace
-	gait.quickest = maxf(gait.quickest, horse.speed * 1.1 / gait.stride)
-	return horse.speed * 1.1
+	if horse != null:
+		pace *= maxf(1.0, horse.speed / PlayerMoves.SPEED)
+		gait.quickest = maxf(gait.quickest, pace / gait.stride)
+	return pace
 
 
 func _stand(delta: float) -> void:

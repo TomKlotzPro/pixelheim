@@ -26,3 +26,5 @@ horse-at-the-gate | --map overworld --at 48,38 --day 3 --hour 11:00 --town-tier 
 # He leaves his prints in the snow, and none on a road swept clear.
 horse-snow | --map frostgate --at 24,14 --day 3 --hour 11:00 --horse ridden alone --walk r,r,r | map=frostgate horse=lent:ridden@\d+,1[45]:\w+.prints[1-9]\d* | travel field
 horse-winter-road | --map overworld --at 60,33 --day 24 --hour 11:00 --season winter --horse ridden alone --walk l,l,l | map=overworld horse=lent:ridden@\d+,33:[a-z]+ | travel field
+# The hero's animal runs along: on their heels after two seconds of it, not at the edge of the view.
+horse-with-the-dog | --map overworld --at 42,33 --day 3 --hour 11:00 --pet dog:2:fawn:Biscuit --horse ridden alone --walk l,l,l,l,l,l,l,l,l | map=overworld horse=lent:ridden@\d+,33:\w+ pet=dog:2:up:100%:[0-4]\.\d:\w+ | travel
