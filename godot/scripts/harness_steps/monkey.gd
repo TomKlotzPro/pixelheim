@@ -21,7 +21,9 @@ func step_monkey() -> void:
 	h.get_tree().root.size = Vector2i(1280, 720)
 	HarnessFlags.put_away()
 	world.harness = false
-	world.stage.cards = true
+	# Under the title no world is built yet.
+	if world.stage != null:
+		world.stage.cards = true
 	# Nobody's keys are dropped: a footer clicked presses its own.
 	h.flags = HarnessFlags.new(PackedStringArray(["play"]))
 	var monkey := Monkey.new(int(asked[0]), float(asked[1]), flags)

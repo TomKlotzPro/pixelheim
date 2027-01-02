@@ -180,6 +180,11 @@ func _about() -> void:
 	if at.player.dead:
 		_wait(20)
 		return
+	if held(at.player):
+		_walk_to([])
+		_tap(_least("%s held" % at.map.id, ON_A_SCREEN))
+		_until += dice.randi_range(0, 40)
+		return
 	var cap := at.interaction.prompt.prompt_label
 	if cap != null and cap.is_visible_in_tree():
 		var what := "%s%s E" % [at.map.id, at.interaction.facing_cell()]
@@ -198,6 +203,11 @@ func _about() -> void:
 		_tap(_least("%s world" % at.map.id, IN_THE_WORLD))
 	else:
 		_wait(dice.randi_range(6, 24))
+
+
+## Whether a scene or a game of its own has the hero: no key walks them.
+static func held(hero: Player) -> bool:
+	return not hero.is_physics_processing() or not hero.can_process()
 
 
 func _foe_near(at: World) -> Enemy:
@@ -250,6 +260,9 @@ func _set_out(at: World) -> void:
 ## On along the way, a tick at a time; given up where something holds them.
 func _go_on() -> void:
 	var hero := world().player
+	if held(hero):
+		_way = []
+		return
 	if _straight > 0:
 		_straight -= 1
 		if _straight == 0:

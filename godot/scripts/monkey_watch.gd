@@ -8,8 +8,7 @@ extends RefCounted
 ## pile up; a save that says something else once read back. Each is told once a
 ## run, by its cause, as a MONKEY line.
 
-## So many ticks of play the world may be held with nothing open, and the hero held still with the arrows down.
-const HELD := 180
+## So many ticks the hero may be held still with the arrows down.
 const STUCK := 420
 ## The same with a scene's hold on them: one may play so long without a word.
 const IN_A_SCENE := 1800
@@ -30,13 +29,19 @@ var _known := {}
 var maps := {}
 var screens := {}
 var _seen_screen := 0
+var _says := 0
+var _says_at := 0
 var _next_error := 0
 var _quiet := false
-var _held_since := 0
+## What is wrong now -> for how many ticks.
+var _wrong := {}
 var _moved_at := 0
 var _was := Vector2.INF
 var _ways := {}
-var _nowhere := 0
+var _reads := 0
+var _read_times := 0
+var _fitted := {}
+var _numbered := RegEx.create_from_string("@\\d+|\\d+")
 var _holes := RegEx.create_from_string(HOLES)
 var _english := RegEx.create_from_string(ENGLISH)
 ## Map -> what each calm look at it counted: [nodes, orphans, ms a frame].
@@ -65,9 +70,14 @@ func newly(screen: Screen) -> bool:
 	return true
 
 
-## `screen` still up after so many presses to be out of it: told, and shut by hand.
+## `screen` still up, and still saying the same, after so many presses to be
+## out of it (or saying this and that for ten times as many): told, and shut by hand.
 func stays(screen: Screen, after: int) -> bool:
-	if after <= PRESSES:
+	var says := hash(_words(screen))
+	if after == 1 or says != _says:
+		_says = says
+		_says_at = after
+	if after - _says_at < PRESSES and after < PRESSES * 10:
 		return false
 	tell("no key shuts it", name_of(screen), " / ".join(_words(screen)).left(200))
 	screen.close()
@@ -89,23 +99,28 @@ func look() -> void:
 	if hand.tick % 900 == 0:
 		save_and_load()
 	if world == null:
-		_held_since = hand.tick
 		_moved_at = hand.tick
 		return
 	maps[world.map.id] = true
-	if screen != null or not hand.get_tree().paused or _between(world):
-		_held_since = hand.tick
-	elif hand.tick - _held_since == HELD:
-		tell("held with nothing open", "%d holds" % Screen.holds())
-		hand.get_tree().paused = false
 	if screen != null or _between(world) or world.player.dead:
 		_moved_at = hand.tick
 		_ways = {}
-		_nowhere = 0
 		_calm = 0
 		return
+	if _lasts("held with nothing open", hand.get_tree().paused, 180, "%d holds" % Screen.holds()):
+		hand.get_tree().paused = false
+	_lasts("a clock that runs slow", Engine.time_scale != 1.0, 300, str(Engine.time_scale))
 	_where(world)
 	_count(world)
+
+
+## Told once `wrong` has been so for so many ticks of play, whatever was opened between.
+func _lasts(kind: String, wrong: bool, ticks: int, cause: String, more := "") -> bool:
+	_wrong[kind] = int(_wrong.get(kind, 0)) + 1 if wrong else 0
+	if _wrong[kind] != ticks:
+		return false
+	tell(kind, cause, more)
+	return true
 
 
 ## On the way from a place to the next, or a scene's own hold on the hero.
@@ -121,19 +136,21 @@ func _where(world: World) -> void:
 		_ways = {}
 	elif hero.heading() != Vector2.ZERO:
 		_ways[hero.heading().round()] = true
-	if hand.tick - _moved_at > (STUCK if hero.is_physics_processing() else IN_A_SCENE) and _ways.size() >= 3:
-		tell("can't move", "%s %s%s" % [world.map.id, Packs.cell_of(hero.position), "" if hero.is_physics_processing() else ", held by %s" % _holder(world)], "ways tried %s" % [_ways.keys()])
+	var held := Monkey.held(hero)
+	if hand.tick - _moved_at > (IN_A_SCENE if held else STUCK) and _ways.size() >= 3:
+		tell("can't move", "%s %s%s" % [world.map.id, Packs.cell_of(hero.position), ", held by %s" % _holder(world) if held else ""], "ways tried %s" % [_ways.keys()])
 		_moved_at = hand.tick
 		_ways = {}
 		hero.set_physics_process(true)
+		hero.process_mode = Node.PROCESS_MODE_INHERIT
 		hero.position = MapView.center(world.map.spawn)
-	if hero.aloft or hero.stepping:
-		_nowhere = 0
+	if hero.aloft or hero.stepping or held:
 		return
 	var cell := Ways.underfoot(world.map, hero.position)
-	_nowhere = 0 if world.map.is_walkable(cell) or world.map.portals.has(cell) else _nowhere + 1
-	if _nowhere == 90:
-		tell("stands where nobody can" if world.map.grid.has(cell) else "outside the map", "%s %s" % [world.map.id, cell], "on %s" % [world.map.tile_at(cell)])
+	_lasts("stands where nobody can", not world.map.is_walkable(cell) and not world.map.portals.has(cell), 90, "%s %s" % [world.map.id, cell], "on %s" % [world.map.tile_at(cell)])
+	var hud := world.hud
+	_lasts("nothing of the HUD shows", not hud.root.visible or not hud.dock.visible or hud.dock.modulate.a < 0.5 or not world.fx.visible, 600, world.map.id)
+	_lasts("nobody sees the hero", not hero.is_visible_in_tree() or hero.sprite.modulate.a < 0.1 or not hero.sprite.visible or not world.camera_rig.in_view(hero.position, MapView.TILE), 600, world.map.id)
 
 
 ## Whoever seems to hold the hero: what the world has gained that isn't always there.
@@ -161,12 +178,27 @@ func _read(world: World, screen: Screen) -> void:
 	elif world != null and world.hud.root != null:
 		all = _words(world.hud.root)
 		all.append_array(_words(world.fx))
+	if screen != null and hand.flags.has("overflow"):
+		_fits(all, name_of(screen))
 	var french := TranslationServer.get_locale().begins_with("fr")
 	for words in all:
 		if _holes.search(words) != null:
 			tell("a hole in the words", words.left(90), name_of(screen) if screen != null else "over the world")
 		elif french and _english.search(words) != null:
 			tell("English in French", words.left(90), name_of(screen) if screen != null else "over the world")
+
+
+## With `overflow`: every word of a page whole and on the canvas, looked at once
+## for each thing it says, when it has stopped moving.
+func _fits(all: PackedStringArray, where: String) -> void:
+	var says := hash(all)
+	_read_times = _read_times + 1 if says == _reads else 0
+	_reads = says
+	if _read_times < 3 or _fitted.has(says):
+		return
+	_fitted[says] = true
+	for line in Layout.overflows(hand.get_tree().root, Vector2(1280, 720)):
+		tell("doesn't fit", _numbered.sub(line.get_slice(" [P", 0), "", true), "%s %s" % [where, line])
 
 
 # ---- Numbers ----------------------------------------------------------------------
@@ -188,10 +220,11 @@ func numbers(value: Variant, where: String) -> void:
 # ---- The save ---------------------------------------------------------------------
 
 ## The hero the run began with, put together by its flags: what loading them
-## sets right is no find.
+## sets right is no find, nor a day before the first.
 func begin() -> void:
 	_quiet = true
 	save_and_load()
+	numbers(GameState.to_dict(), "")
 	_quiet = false
 	_known = found
 	found = {}
