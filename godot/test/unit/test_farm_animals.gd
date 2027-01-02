@@ -299,6 +299,22 @@ func test_the_hero_bumps_into_them_and_they_step_aside() -> void:
 	_assert_cells_kept(herd)
 
 
+func test_a_hand_on_one_leaves_a_heart_and_it_stays_under_it() -> void:
+	var actors := _screen().get_child(0) as Node2D
+	var row: Array[Vector2i] = [Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4)]
+	var plan: Array[Dictionary] = [{"sheet": "horse", "kind": "horse", "cell": row[1], "area": row}]
+	var herd := Herd.new(plan, actors)
+	herd.set_process(false)
+	actors.add_child(herd)
+	assert_false(herd.stroke(row[1] - Vector2i(2, 0)), "nobody stands there")
+	assert_true(herd.stroke(row[1]))
+	herd.shoo(row[2], row[1])
+	assert_false(herd.animals[0].has("goal"), "under the hand it doesn't step aside")
+	herd.animals[0]["heart"].free()
+	herd.shoo(row[2], row[1])
+	assert_true(herd.animals[0].has("goal"), "then it does, and never shuts the way")
+
+
 ## A viewport of its own with an actors layer (its first child).
 func _screen() -> SubViewport:
 	var screen := SubViewport.new()

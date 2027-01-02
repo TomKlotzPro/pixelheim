@@ -35,7 +35,7 @@ func buy_house() -> String:
 		return ""
 	var cost := Town.deed_cost()
 	if owner.pack.gold < cost:
-		return Text.t("For sale: this house. The deed costs %d gold.") % cost
+		return Text.sum(Text.t("For sale: this house. The deed costs %d gold."), cost)
 	owner.pack.gold -= cost
 	owner.settlement.house["owned"] = true
 	owner.last_deed = {"kind": "house"}

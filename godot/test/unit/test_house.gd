@@ -18,7 +18,7 @@ func _own_house(gold := 0) -> void:
 
 
 func test_the_shut_door_sells_the_deed_or_names_the_price() -> void:
-	assert_eq(state.household.buy_house(), "For sale: this house. The deed costs 1500 gold.")
+	assert_eq(state.household.buy_house(), "For sale: this house. The deed costs 1,500 gold.")
 	state.pack.gold = 2000
 	assert_eq(state.household.buy_house(), "The deed is yours. Welcome home.")
 	assert_true(state.household.owns_house())

@@ -205,7 +205,7 @@
           "line": "I stepped off the road yesterday. One foot. With Old Greymaw gone, I thought I'd see what it's like. It's grass."
         }
       ],
-      "evening": {"mapId": "town", "x": 31, "y": 27, "face": "down", "lines": ["I'm not lost, the dog's lost. I'm where I always am: on the road."]},
+      "evening": {"mapId": "town", "x": 33, "y": 27, "face": "down", "lines": ["I'm not lost, the dog's lost. I'm where I always am: on the road."]},
       "wander": true,
       "lines": [
         "The merchant waters down his elixirs, I swear it. Buy the cheese instead.",

@@ -159,8 +159,8 @@ static func newcomers(town_tier: int) -> Array[String]:
 ## Their own line for it first, wherever they stand (PIX-618: `deedLines`,
 ## by "kind:of" - "choice:odile_letters:tell", "fall:marsh" - else by kind;
 ## a keeper's is said over their counter); else only the town's own folk (not
-## keepers, builders or animals) gossip, each picking one of the deed's lines
-## by who they are.
+## keepers, builders, animals or the feast's barker, who has his rings to cry)
+## gossip, each picking one of the deed's lines by who they are.
 static func reaction(npc: Dictionary, deed: Dictionary) -> String:
 	if deed.is_empty():
 		return ""
@@ -228,7 +228,7 @@ static func _gossip(npc: Dictionary, told: String) -> String:
 	if npc.get("mapId", "") != "town" or npc.has("stall"):
 		return ""
 	var id: String = npc["id"]
-	if id.begins_with("worker_") or id.begins_with("town_") or id in ["elder", "mayor"]:
+	if id.begins_with("worker_") or id.begins_with("town_") or id in ["elder", "mayor", "festival_barker"]:
 		return ""
 	var lines: Array = _data()["reactions"].get(told, [])
 	if lines.is_empty():

@@ -202,6 +202,13 @@ func resolve_quests(giver_id: String, take := true) -> String:
 				progress = mini(int(asked["count"]), Garrison.count(owner.progression))
 				if progress > 0:
 					owner.noted.emit([progress_line(quest, progress)])
+			# And the foes of a pack that still lies beaten: Sela asked for three
+			# slimes of a hero just back from the three there are, and their field
+			# stood empty for five hundred steps.
+			elif asked["kind"] == "kill":
+				progress = mini(int(asked["count"]), _lying(asked))
+				if progress > 0:
+					owner.noted.emit([progress_line(quest, progress)])
 			var in_hand := _found_first(quest)
 			entry = {"progress": progress, "done": false}
 			entries[quest["id"]] = entry
@@ -588,6 +595,17 @@ func progress_line(quest: Dictionary, have: int) -> String:
 	return Text.t("%s: %d/%d.") % [quest["name"], have, count]
 
 
+## How many of the kind `asked` hunts fell in the packs not home again yet.
+func _lying(asked: Dictionary) -> int:
+	var kinds: Array = [asked["monsterId"]] + asked.get("also", [])
+	var felled := 0
+	for kind: String in kinds:
+		felled += int(owner.progression.felled.get(kind, 0))
+	var down := Bestiary.all_spawns().filter(func(spawn: Dictionary) -> bool:
+		return spawn.get("species", "") in kinds and Packs.is_down(owner.world, spawn["id"]))
+	return mini(felled, down.size() * Packs.SIZE)
+
+
 ## The soldier `id` of Greyhold's garrison told that the watch is over: kept in
 ## the story ledger, and counted for whoever asked for the old guard's rest.
 func relieve(id: String) -> void:
@@ -708,7 +726,7 @@ func ask_before_dip(what: String, costs: Dictionary) -> String:
 	_dip_asked = what
 	_dip_asked_at = now
 	if dip.is_empty():
-		return Text.t("The story needs it: %s (%s). Do it again to spend it anyway.") % [story["item"], story["step"]]
+		return Text.t("The story needs it: %s (%s). Do it again to go ahead.") % [story["item"], story["step"]]
 	return Text.t("That uses what %s needs (%s). Do it again to go ahead.") % [dip["quest"], dip["item"]]
 
 

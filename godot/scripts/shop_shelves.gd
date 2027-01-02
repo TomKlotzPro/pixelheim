@@ -223,10 +223,14 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 	var half := roundf(Book.widest(lines, int(name["size"]), chosen) / Book.PX / 2.0) + float(strip["wider"]) / 2.0 - 1.0
 	on.add_child(page.stretched("shared/label_on" if chosen else "shared/label", Rect2(x - half, y + float(strip["top"]), half * 2.0 + 2.0, strip["tall"][lines.size() - 1])))
 	page.word(on, name, "\n".join(lines), UiStyle.LAMP if chosen else GoodsPage.tone(String(one.get("rarity", ""))), chosen, Vector2(x, y))
-	if String(one.get("sign", "")) != "":
-		on.add_child(page.stamp("shop/" + String(one["sign"]), x - half + float(g["sign"][0]), y + float(g["sign"][1])))
+	var head := Vector2(x - half - 2.0, y + float(strip["top"]) + roundf(float(strip["tall"][lines.size() - 1]) / 2.0))
 	if one.get("better", false):
-		on.add_child(page.stamp("shared/better", x - half - 2.0, y + float(strip["top"]) + roundf(float(strip["tall"][lines.size() - 1]) / 2.0)))
+		on.add_child(page.stamp("shared/better", head.x, head.y))
+	elif one.get("sign", "") == "again":
+		# At the strip's head: hung under it, it stood beside the next board's good.
+		on.add_child(page.stamp("shop/again", head.x, head.y))
+	elif String(one.get("sign", "")) != "":
+		on.add_child(page.stamp("shop/" + String(one["sign"]), x - half + float(g["sign"][0]), y + float(g["sign"][1])))
 	return lines.size()
 
 
