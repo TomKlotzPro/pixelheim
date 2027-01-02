@@ -49,8 +49,9 @@ var text: Label
 var counter: Label
 var hints: HBoxContainer
 ## The answers to a question, one under another (PIX-331: the shrine's
-## keeper's three, each saying what it costs, ran off a row in French).
-var answers: VBoxContainer
+## keeper's three, each saying what it costs, ran off a row in French); four
+## short ones stand two by two, and the room is seen over them.
+var answers: GridContainer
 var more: TextureRect
 var panel: PanelContainer
 var tab: PanelContainer
@@ -122,8 +123,9 @@ func _open() -> void:
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(text)
-	answers = VBoxContainer.new()
-	answers.add_theme_constant_override("separation", 6)
+	answers = GridContainer.new()
+	answers.add_theme_constant_override("h_separation", 12)
+	answers.add_theme_constant_override("v_separation", 6)
 	column.add_child(answers)
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 14)
@@ -287,7 +289,7 @@ func _command(event: InputEvent) -> Callable:
 				return _pick.bind(index)
 		# Up and down choose an answer, A or E gives it (PIX-215: a pad
 		# had no number keys).
-		for step: Array in [["move_up", -1], ["move_left", -1], ["move_down", 1], ["move_right", 1]]:
+		for step: Array in [["move_up", -answers.columns], ["move_left", -1], ["move_down", answers.columns], ["move_right", 1]]:
 			if event.is_action_pressed(step[0]):
 				return _choose.bind(int(step[1]))
 		# E or A gives the answer chosen; with none chosen yet it waits, so
@@ -392,6 +394,8 @@ func _show() -> void:
 			UiStyle.focus(answer, index == choice_focus)
 			choice_buttons.append(answer)
 			answers.add_child(answer)
+		var short := choice_buttons.all(func(one: Button) -> bool: return one.get_combined_minimum_size().x < SIZE.x * 0.4)
+		answers.columns = 2 if choices.size() > 3 and short else 1
 		_ask_hints()
 	elif last:
 		# Each list in its own call, so the catalogue finds every word (the
