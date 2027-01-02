@@ -187,7 +187,8 @@ func test_the_view_lays_them_and_says_so() -> void:
 
 ## The first errand asks for reeds: on the first day of every game one patch
 ## grew behind the kite's tree and the other behind the rampart's tower, and
-## the arrow pointed at a roof; then one behind a croft's wall, at a stone.
+## the arrow pointed at a roof; then one behind a croft's wall, at a stone; then
+## one beside that wall's foot, under a bush.
 func test_no_patch_grows_out_of_sight() -> void:
 	var actors := Node2D.new()
 	add_child_autofree(actors)
@@ -195,7 +196,7 @@ func test_no_patch_grows_out_of_sight() -> void:
 	var view := MapView.new(map, actors)
 	view.plan(map.spawn)
 	var hidden := PatchesLayer._hidden(view)
-	for cell: Vector2i in [Vector2i(30, 45), Vector2i(33, 38), Vector2i(25, 51)]:
+	for cell: Vector2i in [Vector2i(30, 45), Vector2i(33, 38), Vector2i(25, 51), Vector2i(26, 53)]:
 		assert_true(hidden.has(cell), "%s is behind something" % cell)
 	for day in 30:
 		PatchesLayer.deal_patches(view, day)

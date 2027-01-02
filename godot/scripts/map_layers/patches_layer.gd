@@ -136,8 +136,8 @@ static func _open(view: MapView, cell: Vector2i, hidden: Dictionary) -> bool:
 	return not (view.data.covered.has(cell) or view.drawn_as.has(cell) or view.bare.has(cell) or hidden.has(cell))
 
 
-## The cells behind what stands taller than its own: a landmark's tree, the
-## rampart's towers, an old wall. On the first day of every game both patches of
+## The cells under what is drawn wider or taller than its own: a landmark's tree
+## or bush, the rampart's towers, an old wall. On the first day of every game both patches of
 ## the first errand's reeds grew there, and nobody saw a blade of them.
 static func _hidden(view: MapView) -> Dictionary:
 	var out := {}
@@ -155,7 +155,7 @@ static func _hidden(view: MapView) -> Dictionary:
 
 static func _hide(cells: Dictionary, family: String, piece: String, foot: Vector2) -> void:
 	var drawn := Rect2(foot - WorldArt.foot(family, piece), WorldArt.size(family, piece))
-	for y in range(floori(drawn.position.y / TILE), floori((foot.y - 1) / TILE)):
+	for y in range(floori(drawn.position.y / TILE), floori((foot.y - 1) / TILE) + 1):
 		for x in range(floori(drawn.position.x / TILE), ceili(drawn.end.x / TILE)):
 			if drawn.has_point(MapView.center(Vector2i(x, y))):
 				cells[Vector2i(x, y)] = true
