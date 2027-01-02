@@ -60,11 +60,14 @@ func test_a_fixture_saved_again_is_the_file_it_was() -> void:
 			var was: Variant = raw.get(key)
 			var now: Variant = again.get(key)
 			if key == "hero":
-				# A trade opened since starts from what they already knew (Trades.settle).
+				# A trade opened since starts from what they already knew, and what they had
+				# made in it is written down (Trades.settle).
 				now = now.duplicate(true)
 				for trade: Dictionary in Trades.all():
 					if trade.get("open", false) and not was["jobs"].has(trade["id"]):
 						now["jobs"].erase(trade["id"])
+					elif trade.get("open", false) and not was["jobs"][trade["id"]].has("best"):
+						now["jobs"][trade["id"]].erase("best")
 			if key == "hero" and now["skills"]["nodes"] != was["skills"]["nodes"]:
 				assert_eq(int(now["skillPoints"]), Skills.earned(int(now["level"])), "%s: every point back" % path)
 				was = _unlearned(was)
