@@ -1,0 +1,17 @@
+{
+  "bunches": {"at": [96, 50, 40, 26], "frames": 1, "foot": [19, 23]},
+  "clover": {"at": [850, 0, 29, 29], "frames": 2, "foot": [11, 19]},
+  "eleven_lily": {"at": [908, 0, 35, 28], "frames": 3, "foot": [17, 24]},
+  "ember_moss": {"at": [136, 50, 34, 26], "frames": 3, "foot": [15, 19]},
+  "forget_me_not": {"at": [269, 50, 25, 23], "frames": 1, "foot": [10, 16]},
+  "frost_fern": {"at": [0, 50, 24, 28], "frames": 4, "foot": [12, 25]},
+  "garden": {"at": [0, 0, 70, 50], "frames": 5, "foot": [34, 46]},
+  "grumbler": {"at": [402, 0, 38, 39], "frames": 5, "foot": [17, 32]},
+  "lookaway": {"at": [794, 0, 28, 33], "frames": 2, "foot": [12, 26]},
+  "may_i": {"at": [592, 0, 36, 39], "frames": 3, "foot": [13, 33]},
+  "nettle": {"at": [700, 0, 33, 37], "frames": 2, "foot": [15, 31]},
+  "red_wool": {"at": [350, 0, 52, 40], "frames": 1, "foot": [25, 34]},
+  "root_out": {"at": [766, 0, 28, 37], "frames": 1, "foot": [11, 30]},
+  "samphire": {"at": [238, 50, 31, 26], "frames": 1, "foot": [13, 19]},
+  "wave": {"at": [294, 50, 42, 20], "frames": 4, "foot": [20, 15]}
+}

@@ -1,5 +1,5 @@
 {
-  "about": "A brew at Vex's cauldron (Brewing, features/trade_alchemy): nobody is ever shown a recipe, the brew answers. `jars`, what may go in by the pinch, with the colour it gives the brew: those of Vex's own shelf are free (`shelf`), the others come out of the pack. `brews`, one a recipe of economy.json: the three pinches it is made `of`, which way the spoon goes (`stir`: left or right), how the `flame` is (low or high), its `colour`, what Vex says of it, `line`, and `before` for what a save of before could brew already. `says`, her other words. `tastes`, `people` and `clucks`: what one says of a mouthful of the ones that are drunk, and what whoever one passes says of it (OddBrews), `all` for anybody.",
+  "about": "A brew at Vex's cauldron (Brewing, features/trade_alchemy): nobody is ever shown a recipe, the brew answers. `jars`, what may go in by the pinch, with the colour it gives the brew: those of Vex's own shelf are free (`shelf`), the others come out of the pack. `brews`, one a recipe of economy.json: the three pinches it is made `of`, which way the spoon goes (`stir`: left or right), how the `flame` is (low or high), its `colour`, what Vex says of it, `line`, and `before` for what a save of before could brew already. `says`, her other words. `tastes`, `people` and `clucks`: what one says of a mouthful of the ones that are drunk, and what whoever one passes says of it (OddBrews), `all` for anybody. `orders`: who orders what of it, why, and what they say of it in their hands (HandOrders).",
   "jars": {
     "honey": {"name": "honey", "colour": "f0b040", "shelf": true},
     "rainwater": {"name": "rainwater", "colour": "7cb8dc", "shelf": true},
@@ -305,5 +305,47 @@
       "elder": "Not on my clean step, please.",
       "shrine_keeper": "Somebody up there has very good aim."
     }
-  }
+  },
+  "orders": [
+    {
+      "who": "villager_bram",
+      "itemId": "hares_tea",
+      "count": 1,
+      "pays": 48,
+      "says": "The sheep have learnt the gate. I need to be as quick as a sheep. An hour would do it. Hare's Tea, they call it.",
+      "thanks": "I got to the gate first! They'd never seen me from that side. Nor had I."
+    },
+    {
+      "who": "kid_pip",
+      "itemId": "hens_voice",
+      "count": 1,
+      "pays": 12,
+      "says": "I talk to the hens every day and they never answer. I think it's my accent. I've got twelve coins.",
+      "thanks": "(Bok. Bok bok?) They answered! They say you walk too loud. ...I'm not telling you the rest."
+    },
+    {
+      "who": "tilly",
+      "itemId": "owl_drops",
+      "count": 2,
+      "pays": 150,
+      "says": "I light them by feel. I've done two lamps and a hat this week. Something to see by, before the lamps are lit?",
+      "thanks": "So THAT's what stands at the end of the lane. I've wished it good evening for a year. It's a barrel."
+    },
+    {
+      "who": "prudence",
+      "itemId": "night_in_a_bottle",
+      "count": 1,
+      "pays": 84,
+      "says": "I do the accounts in my sleep. Four years of them. I'd like a night of doing nothing in it, just to compare.",
+      "thanks": "Nothing. I dreamt of nothing at all. I checked it twice, and it comes out exactly right."
+    },
+    {
+      "who": "guard_wick",
+      "itemId": "borrowed_beard",
+      "count": 1,
+      "pays": 40,
+      "says": "I'm twenty-six. People ask me to fetch a guard. One evening with a beard. That's all I want out of life.",
+      "thanks": "Somebody called me sir! I was so moved that I sent them the wrong way."
+    }
+  ]
 }

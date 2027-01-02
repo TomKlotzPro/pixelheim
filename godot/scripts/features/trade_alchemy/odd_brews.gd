@@ -46,8 +46,8 @@ static func on(world: World) -> void:
 		there.name = "odd_brews"
 		there.world = world
 		world.player.add_child(there)
-	# A beard grows and goes with their clothes.
-	if world.player.art != GameState.upkeep.hero_art():
+	# A beard grows and goes with their clothes; what they have in hand just then is their own affair.
+	if world.player.art.has("beard") != has("beard"):
 		world.player.drawing.dress()
 
 

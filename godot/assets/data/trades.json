@@ -126,7 +126,52 @@
         "Everybody puts their hand on your door and nobody notices it. That's the trade."
       ]
     },
-    {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
+    {
+      "id": "foraging",
+      "name": "Herbs",
+      "teacher": "shrine_keeper",
+      "feeds": ["alchemy"],
+      "from": ["foraging"],
+      "tool": ["Hessa's small basket", "A knife that has never cut bread", "Hessa's basket"],
+      "open": true,
+      "says": [
+        "You held on, and you've ten red fingers to show for it. Those are the hands.",
+        "You wait for its breath now. Most people only ever wait for their own.",
+        "I've nothing left to tell you. I'd have forgotten it anyway."
+      ],
+      "finds": [
+        {"id": "nettle", "name": "Bold Nettle", "line": "It stung you first. That's how it says good morning.", "art": ["herbs", "nettle"]},
+        {"id": "lookaway", "name": "Lookaway", "line": "You weren't looking. Nor was I. Somebody ought to have drawn it.", "art": ["herbs", "lookaway"]},
+        {"id": "clover", "name": "Runaway Clover", "line": "Four leaves. I counted them twice. It let me, this time.", "art": ["herbs", "clover"]},
+        {"id": "grumbler", "name": "Grumbling Madder", "line": "It has stopped grumbling. I rather miss it.", "art": ["herbs", "grumbler"]},
+        {"id": "may_i", "name": "May-I", "line": "It said yes. It said no to the mayor.", "art": ["herbs", "may_i"]},
+        {
+          "id": "eleven_lily",
+          "name": "Eleven o'Clock Lily",
+          "line": "It opens in the book too. I've stopped keeping it by the bed.",
+          "art": ["herbs", "eleven_lily"]
+        },
+        {"id": "ember_moss", "name": "Ember Moss", "line": "Keep this page away from the others. It has singed the nettle.", "art": ["herbs", "ember_moss"]},
+        {
+          "id": "samphire",
+          "name": "Borrowed Samphire",
+          "line": "Salt got into the paper. So did a very small crab. I put him back.",
+          "art": ["herbs", "samphire"]
+        },
+        {
+          "id": "frost_fern",
+          "name": "Window Fern",
+          "line": "By noon there was only a wet sheet. I've drawn it in from memory.",
+          "art": ["herbs", "frost_fern"]
+        },
+        {
+          "id": "forget_me_not",
+          "name": "Forget-Me-Not",
+          "line": "On my own step. I've been sweeping round it for forty years.",
+          "art": ["herbs", "forget_me_not"]
+        }
+      ]
+    },
     {
       "id": "alchemy",
       "name": "Alchemy",

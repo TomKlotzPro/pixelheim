@@ -78,10 +78,15 @@ func _open() -> void:
 
 ## The cauldron empty, and the jars as the pack has them.
 func _begins() -> void:
-	work = Brewing.new(GameState.hero, GameState.pack.items, GameState.progression.story_seen, entry)
+	work = Brewing.new(GameState.hero, GameState.pack.items, GameState.progression.story_seen, entry, _asked())
 	jars = work.jars()
 	bottles.assign(work.brews.filter(func(brew: Dictionary) -> bool: return brew["known"] and not brew["entry"].has("lesson")))
 	at = clampi(at, 0, (bottles.size() if up else jars.size()) - 1)
+
+
+## What somebody waits for, to be brewed by one's own hand.
+static func _asked() -> Array:
+	return Quests.all().filter(func(quest: Dictionary) -> bool: return BenchWall.waits(quest, GameState.progression)).map(func(quest: Dictionary) -> String: return quest["objective"]["itemId"])
 
 
 func says(what: String, seconds := SAID_S) -> void:

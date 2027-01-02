@@ -48,9 +48,9 @@ static func knows(recipe_id: String, hero: HeroState) -> bool:
 	return Trades.best("alchemy", recipe_id, hero) > Afternoons.MISSED
 
 
-## The cauldron as `hero` comes to it, their pack holding `items`; with `piece`, a recipe of the bench's,
-## it is that alone, already in.
-func _init(hero: HeroState, items: Dictionary, seen: Array[String], piece := {}) -> void:
+## The cauldron as `hero` comes to it, their pack holding `items` and somebody waiting for `asked`; with
+## `piece`, a recipe of the bench's, it is that alone, already in.
+func _init(hero: HeroState, items: Dictionary, seen: Array[String], piece := {}, asked: Array = []) -> void:
 	_items = items
 	if not piece.is_empty():
 		brews = [_piece(piece)]
@@ -60,7 +60,7 @@ func _init(hero: HeroState, items: Dictionary, seen: Array[String], piece := {})
 	for brew: Dictionary in all():
 		var entry := Economy.recipe(brew["id"])
 		if Economy.offered(entry, seen):
-			brews.append(brew.merged({"entry": entry, "known": knows(brew["id"], hero), "within": BenchWall.knows(entry, hero)}))
+			brews.append(brew.merged({"entry": entry, "known": knows(brew["id"], hero), "within": BenchWall.knows(entry, hero), "asked": entry.has("lesson") or entry["itemId"] in asked}))
 
 
 ## A piece that isn't drunk, steeped: what it takes is in, and its spoon and its flame are its own.
@@ -124,7 +124,7 @@ func near() -> Dictionary:
 		var alike := _alike(pinches, brew["of"])
 		if alike == 0 or not brew["within"] and alike < PINCHES:
 			continue
-		var worth := alike * 8 + 4 * int(brew["entry"].has("lesson")) + 2 * int(not brew["known"]) + int(_at_hand(_but(brew["of"], pinches)))
+		var worth := alike * 8 + 4 * int(brew.get("asked", false)) + 2 * int(not brew["known"]) + int(_at_hand(_but(brew["of"], pinches)))
 		if worth > most:
 			most = worth
 			best = brew

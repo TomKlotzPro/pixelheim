@@ -1,0 +1,60 @@
+{
+  "about": "Herbs' second seal: the grumbling madder for Mira the weaver, whose red wool hangs out by her place from then on (HerbsLayer).",
+  "id": "foraging_2",
+  "title": "A Week of Blue",
+  "who": "shrine_keeper",
+  "when": [{"kind": "settler", "settlerId": "settler_mira"}],
+  "order": 82,
+  "trade": {"id": "foraging", "step": 2},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "lines": [
+        "Mira has been on blue all week. Everything she weaves comes out like a Monday.",
+        "There's a red in the ground, in the south, past the fields. You'll hear it first. It grumbles."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll go and listen", "line": "Pull as it breathes out. As it breathes in, it's choosing a word for you.", "to": "pick"},
+        {"id": "later", "label": "Another day", "line": "Blue it is, then. She says it's restful. She says it very fast.", "to": ""}
+      ]
+    },
+    {
+      "id": "pick",
+      "do": "own",
+      "text": "Pull up the grumbling root, south of the fields",
+      "hint": "Three pulls, each as it breathes out.",
+      "at": {"mapId": "overworld", "cell": [62, 61]}
+    },
+    {
+      "id": "bring",
+      "do": "talk",
+      "with": "settler_mira",
+      "text": "Take the root to Mira the weaver",
+      "hint": "She has a pot on already. It has blue in it.",
+      "lines": [
+        "(She boils it, drops in a skein, waits, and lifts it out.) Oh. I'd forgotten there were others.",
+        "It muttered the whole time. I've left the lid on, but I think it's the pot that's offended now."
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "text": "Go and see what Hessa says",
+      "hint": "She can see Mira's line from the shrine, if she leans.",
+      "lines": [
+        "She has hung it out where I can see it. I'd told myself red was a thing of when I was young.",
+        "You waited for its breath. Most people only ever wait for their own. Take my good knife."
+      ]
+    }
+  ],
+  "talk": {"pick": {"settler_mira": ["Blue. It's a lovely colour. It's a lovely, lovely colour. Is there any news of another one?"]}},
+  "after": {
+    "settler_mira": ["Nobody has asked me for blue since. I've made myself a blue scarf. Out of pity."],
+    "villager_bram": ["There was something down there swearing at my turnips. It's stopped. The turnips seem lost."]
+  },
+  "kept": "Mira's wool hangs out red, by her door. One can see it from the shrine, leaning a little.",
+  "reward": {"xp": 180, "gold": 0}
+}

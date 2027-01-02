@@ -219,7 +219,9 @@ func _right(one: Dictionary) -> void:
 		var picture := WorldArt.texture(find["art"][0], find["art"][1])
 		var middle := Vector2(RIGHT.position.x + FIND * (nth % FINDS + 0.5), y + FIND * (nth / FINDS + 0.5) - 1)
 		page.add_child(Book.drawn(picture if has else BenchScreen.chalked(picture, SkillsScreen.PENCIL["far"], SkillsScreen.PENCIL_PALE), (middle - picture.get_size() / 2.0).round()))
-		_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else Text.t("You'll know it when you see it."))
+		_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else _half_told(find["id"]))
+		if has and at == Herbs.TRADE:
+			rows[-1]["sheet"] = find["id"]
 	y = _under(y, FIND * ceilf(finds.size() / float(FINDS)))
 	var who_waits := waiting(one)
 	for nth in mini(who_waits.size(), 4):
@@ -227,6 +229,12 @@ func _right(one: Dictionary) -> void:
 		var corner := Vector2(RIGHT.position.x + 4 + FACES * nth, y + 2)
 		_stamped(who, corner)
 		_row(corner + Vector2(16, 16), 22, who.get("name", ""), who_waits[nth]["says"], Text.t("Waiting for it."))
+
+
+## What is known of a find before it is one: the riddle Hessa told of a plant (Herbs).
+static func _half_told(id: String) -> String:
+	var heard := Herbs.heard(id, GameState.hero)
+	return heard if heard != "" else Text.t("You'll know it when you see it.")
 
 
 ## What follows `tall` of things begun at `y` begins here, past a rule in pencil.
@@ -297,7 +305,7 @@ func _tell() -> void:
 	if not large and row["foot"] != "":
 		_say(row["foot"], Rect2(mark["foot"][0], mark["foot"][1], mark["foot"][2], mark["foot"][3]), "left", 18, UiStyle.FADED, false, card)
 	var keys := "{key:move_left}/{key:move_right}  tabs      " + ("{key:move_up}/{key:move_down}  choose      " if rows.size() > 1 else "")
-	say_keys(keys + "Esc  close")
+	say_keys(keys + ("{key:interact}  look closer      " if row.has("sheet") else "") + "Esc  close")
 
 
 ## Piece `what` of the notebook's, its foot on `spot`.
@@ -337,8 +345,18 @@ func _command(event: InputEvent) -> Callable:
 	for way: Array in [["move_up", -1], ["move_down", 1]]:
 		if event.is_action_pressed(way[0]) and rows.size() > 1:
 			return _select.bind(wrapi(selected + way[1], 0, rows.size()))
+	if event.is_action_pressed("interact") and not rows.is_empty() and rows[selected].has("sheet"):
+		return _look_closer
 	var by := Controls.paged(event)
 	return _leaf.bind(by) if by != 0 else Callable()
+
+
+## The sheet of the herbarium under the hand, over the book.
+func _look_closer() -> void:
+	var sheet := HerbSheet.new()
+	sheet.at = rows[selected]["sheet"]
+	Sound.play("ui_page")
+	open_over(sheet)
 
 
 func _leaf(by: int) -> void:
@@ -361,6 +379,8 @@ func _leaf_to(index: int) -> void:
 
 func _select(index: int) -> void:
 	if index == selected:
+		if rows[index].has("sheet"):
+			_look_closer()
 		return
 	selected = index
 	Sound.play("ui_tick", true, 1.0, -10.0)

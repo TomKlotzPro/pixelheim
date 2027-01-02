@@ -1,0 +1,146 @@
+{
+  "about": "Herbs by the hand (Herbs, features/trade_herbs/): ten plants with manners, each in the one place that suits it. `manner` is how it lets itself be picked (HerbPlant), `hours` when it is there at all, `riddle` the half of it Old Hessa tells, `where` what she writes on its sheet of the herbarium (HerbSheet); its name and her word on it are the trade's finds (trades.json). `at`: its foot, pixels from its cell's own. `last`: there only once the nine others are pressed. `garden`: what Hessa says as each row goes in (tale_foraging_3). Drawn by tools/hand/herbs.py. `orders`: who orders what of it, why, and what they say of it in their hands (HandOrders).",
+  "plants": [
+    {
+      "id": "nettle",
+      "mapId": "town",
+      "cell": [12, 32],
+      "at": [0, 0],
+      "manner": "hold",
+      "riddle": "By the woodpile, between the two cottages. It bites whoever dithers. Take hold, and don't let go to say sorry.",
+      "where": "By the woodpile, between the two cottages"
+    },
+    {
+      "id": "lookaway",
+      "mapId": "overworld",
+      "cell": [27, 59],
+      "at": [0, 0],
+      "manner": "away",
+      "riddle": "In the meadow to the south-west. It opens when nobody's looking. So don't look. Not like that. Turn your back properly.",
+      "where": "In the south-west meadow, behind your back"
+    },
+    {
+      "id": "clover",
+      "mapId": "overworld",
+      "cell": [76, 46],
+      "at": [0, 0],
+      "manner": "runs",
+      "riddle": "In the east meadow. Four leaves, and it knows it. Run and it runs. Stand still and it can't bear it.",
+      "where": "In the east meadow, here and there"
+    },
+    {
+      "id": "grumbler",
+      "mapId": "overworld",
+      "cell": [62, 61],
+      "at": [0, 0],
+      "manner": "breath",
+      "riddle": "South, past the fields. You'll hear it. Pull as it breathes out. As it breathes in, it's choosing a word for you.",
+      "where": "In the south, a good arm down"
+    },
+    {
+      "id": "may_i",
+      "mapId": "deepwood",
+      "cell": [31, 20],
+      "at": [0, 0],
+      "manner": "asks",
+      "riddle": "In the ring of stones, in the Deepwood. Ask it. Then let it think. It can't abide being asked twice.",
+      "where": "In the ring of stones, by permission"
+    },
+    {
+      "id": "eleven_lily",
+      "mapId": "overworld",
+      "cell": [87, 49],
+      "at": [0, 0],
+      "manner": "late",
+      "hours": [23, 1],
+      "riddle": "On the pond, out east. It sleeps all day and gets up at eleven at night. If I lived in a pond, so would I.",
+      "where": "On the east pond, at eleven at night"
+    },
+    {
+      "id": "ember_moss",
+      "mapId": "overworld",
+      "cell": [44, 24],
+      "at": [0, 0],
+      "manner": "cold",
+      "riddle": "Where the land burnt, by the north road. It can't bear a warm hand. The river does cold hands, for nothing.",
+      "where": "On the burnt land, with cold hands"
+    },
+    {
+      "id": "samphire",
+      "mapId": "saltmere",
+      "cell": [14, 26],
+      "at": [0, 0],
+      "manner": "tide",
+      "riddle": "On the sand at Saltmere. The sea lends it to you between two waves. And the sea counts.",
+      "where": "At Saltmere, between two waves"
+    },
+    {
+      "id": "frost_fern",
+      "mapId": "frostgate",
+      "cell": [8, 38],
+      "at": [8, -8],
+      "manner": "frost",
+      "hours": [5, 8],
+      "riddle": "It grows on glass, up in Frostgate, before eight. Your own breath kills it. So does the sun. Bring paper.",
+      "where": "On a pane at Frostgate, before eight"
+    },
+    {
+      "id": "forget_me_not",
+      "mapId": "town",
+      "cell": [9, 5],
+      "at": [4, 2],
+      "manner": "plain",
+      "last": true,
+      "riddle": "There's one I've looked for all my life. Small. Blue. I've forgotten what it's called.",
+      "where": "In the crack of my own step"
+    }
+  ],
+  "garden": [
+    "Sage. For people who talk too much. It has never worked.",
+    "Lavender, for those who don't sleep. Marigold, for those who do, on duty.",
+    "And this one. I don't remember. We'll know when it's up. Or it will."
+  ],
+  "none": "You've had all my riddles. Go and look with your own eyes. They're better than mine, and there are two of them.",
+  "orders": [
+    {
+      "who": "innkeeper",
+      "itemId": "forest_herb",
+      "count": 4,
+      "pays": 64,
+      "says": "Somebody from Saltmere says my stew tastes of stew. I'd like it to taste of something. Four herbs?",
+      "thanks": "(She throws in all four.) Now it tastes of wood. People will say I've travelled."
+    },
+    {
+      "who": "villager_ana",
+      "itemId": "marsh_reed",
+      "count": 3,
+      "pays": 48,
+      "says": "The kite needs a new tail. The dog had the last one. He won't say where it is.",
+      "thanks": "That's a proper tail! The dog's looking at it. He's looking at me. He's looking at it again."
+    },
+    {
+      "who": "gudrun",
+      "itemId": "deep_root",
+      "count": 2,
+      "pays": 52,
+      "says": "Two deep roots, for a drawer. It smells of the house I grew up in. Tell nobody, or they'll all want drawers.",
+      "thanks": "(She shuts the drawer on it, and opens it again.) There. That's the stairs. That's my father's coat."
+    },
+    {
+      "who": "auberon",
+      "itemId": "grave_moss",
+      "count": 3,
+      "pays": 84,
+      "says": "My ghost has nothing to wear. Three handfuls of grave moss. He is playing it in his own shirt, and people wave.",
+      "thanks": "(He drapes it.) Ah. AH. That's not a shirt. Nobody will wave at that. One or two may leave."
+    },
+    {
+      "who": "hortense",
+      "itemId": "frost_lily",
+      "count": 1,
+      "pays": 48,
+      "says": "I was told that nothing flowers in the snow. I've had words about it. I should like to have been right.",
+      "thanks": "So it does. Good. I shall leave it on the table, and say nothing at all. For weeks."
+    }
+  ]
+}

@@ -103,11 +103,12 @@ class Bubbles:
 	func _process(delta: float) -> void:
 		if GameState.settings.reduce_motion:
 			return
-		var hero := get_tree().get_first_node_in_group("player") as Node2D
+		var world := get_tree().current_scene as World
+		var hero := world.player if world != null else null
 		for one in all:
 			one["phase"] += delta
 			one["at"] += (one["go"] + Vector2(sin(one["phase"] * 0.9), cos(one["phase"] * 1.3)) * 5.0) * delta
-			if hero != null:
+			if is_instance_valid(hero):
 				var off: Vector2 = one["at"] - (hero.position - Vector2(0, 14))
 				if off.length() < AWAY:
 					one["at"] += off.normalized() * (AWAY - off.length()) * 4.0 * delta

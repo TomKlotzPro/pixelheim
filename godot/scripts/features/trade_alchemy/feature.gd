@@ -19,6 +19,20 @@ func every_second(world: World) -> void:
 		world.crossing.sleep_through(GameState.upkeep.sleep_it_off, world.player_cell)
 
 
+func needs(state: Node) -> Array[Dictionary]:
+	return HandOrders.needs("alchemy", state)
+
+
+func interact(world: World, _cell: Vector2i) -> bool:
+	return HandOrders.meets(world, "alchemy")
+
+
+## `--order alchemy:2`: the trade's third order is the one waited for.
+func before_first_map(flags: HarnessFlags) -> void:
+	for said: String in flags.list("--order"):
+		GameState.settlement.wants[HandOrders.BROUGHT + said.get_slice(":", 0)] = int(said.get_slice(":", 1))
+
+
 func step_drunk(h: Harness) -> void:
 	for what: String in h.flags.value("--drunk").split(","):
 		Brewing.drink(what, GameState.hero, GameState.world.steps)
@@ -52,3 +66,11 @@ func field_brew(report: HarnessReport) -> String:
 
 func field_oddly(report: HarnessReport) -> String:
 	return OddBrews.told(report.world)
+
+
+func field_order(_report: HarnessReport) -> String:
+	var out: PackedStringArray = []
+	for trade: String in HandOrders.KEPT:
+		var row := HandOrders.now(trade, GameState)
+		out.append("%s:%s" % [trade, "none" if row.is_empty() else "%s %s%s" % [row["who"], row["itemId"], " heard" if HandOrders.is_heard(trade, GameState) else ""]])
+	return " ".join(out)
