@@ -13,5 +13,7 @@ cook-seven-salt | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --
 # Out of doors: a camp's fire, by E, and three things in it by E alone.
 cook-camp | --map overworld clear --at 83,45 --day 3 --hour 12:00 --tale cooking_1:told --goods forest_herb:2,fresh_fish:1 --walk u --keys e,wait,e,wait,e,wait,e,wait --wait 0.4 | open=pan_screen pan=cooks.3.* | trade
 cook-poor | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:told --pan hearth:bot:poor | pan=(poor)?(missed)?.* | trade
+# E beside whoever has a taste, and the plate is theirs.
+cook-waited | --map town_hall --at 10,5 --town-tier 4 --day 3 --hour 12:00 --tale cooking_1:told --dish cheese_wheel,bread,apple:honey --keys e,wait --wait 0.3 | open=face_screen face=mayor.[lc].* | trade town
 # Nobody has shown the hero: her stew is hers.
 cook-untaught | --map town_inn --at 19,3 --day 3 --hour 11:00 --walk u --keys e,wait --wait 0.4 | open=none pan= | trade

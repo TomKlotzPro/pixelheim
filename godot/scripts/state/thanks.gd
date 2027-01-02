@@ -119,8 +119,10 @@ static func _told(key: String) -> Dictionary:
 			row = Loads.row(id)
 			return {} if row.is_empty() else _note(kind, row["to"], Text.doc("thanks")["loads"].get(row["thing"], ""))
 		"want":
-			row = Wants.place(id.get_slice(":", 0))
-			return {} if row.is_empty() else _note(kind, row["keeper"], Catalog.item_name(id.get_slice(":", 1)))
+			# A place's, or somebody's own: a fish, or a plate of something.
+			var who: String = Wants.place(id.get_slice(":", 0)).get("keeper", id.get_slice(":", 0))
+			row = Catalog.item(id.get_slice(":", 1))
+			return {} if Npcs.by_id(who, []).is_empty() else _note(kind, who, row.get("name", ""))
 		"purse":
 			row = Purses.one(id)
 			return {} if row.is_empty() else _note(kind, row["of"])

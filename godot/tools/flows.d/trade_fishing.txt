@@ -13,3 +13,5 @@ great-by-hand | --map saltmere --at 18,22 --day 3 --hour 16:00 --tale fishing_1:
 great-by-boat | --map offing --at 97,45 --day 3 --hour 08:00 --boat at:98,46 --tale fishing_1:told --goods fresh_fish:2 --keys e,wait --wait 0.4 | open=line_screen great=needle.chooses.* | trade travel
 # Nobody has lent the hero a rod: the small fry, as ever.
 great-untaught | --map saltmere --at 18,22 --day 3 --hour 16:00 --keys e,wait --wait 0.4 | open=none great=cobbler@.* | trade
+# One of the small fry for whoever asked for it, by E beside them, and paid over the shop's price.
+great-order | --map town_smith --at 8,3 --town-tier 4 --day 3 --hour 12:00 --tale fishing_1:told --goods icefin:1 --keys e,wait --wait 0.3 | open=none gold=80 plate=Smith Hilda: In you go.* | trade town

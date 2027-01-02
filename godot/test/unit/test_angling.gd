@@ -54,3 +54,33 @@ func test_each_has_its_water_its_pictures_and_its_taste() -> void:
 			assert_ne(Catalog.item(item), {}, "%s is fond of %s" % [fish["id"], item])
 		for word: String in ["name", "sign", "no", "gone", "held"]:
 			assert_ne(String(fish.get(word, "")), "", "%s %s" % [fish["id"], word])
+
+
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
+
+## One fish wanted at a time, by somebody one can walk to, and never the same again the same days.
+func test_somebody_would_like_a_fish_and_pays_for_it_once() -> void:
+	var state: GameStateScript = autofree(GameStateScript.new())
+	state.new_game("Robin", "warrior", false)
+	state.settlement.town_tier = 4
+	assert_eq(Angling.order(state), {}, "nobody asks a hero with no rod")
+	Trades.lift(Angling.ID, Trades.APPRENTICE, state.hero)
+	var who := {}
+	for day in 30:
+		state.world.steps = day * DayNight.DAY_CYCLE_STEPS
+		var row := Angling.order(state)
+		if row.is_empty():
+			continue
+		who[row["who"]] = true
+		state.pack.add_item(row["item"])
+		var gold: int = state.pack.gold
+		var paid := Angling.bring(row, state)
+		assert_gt(paid, int(Catalog.item(row["item"])["value"]), "over the shop's price")
+		assert_eq([state.pack.gold, int(state.pack.items.get(row["item"], 0))], [gold + paid, 0])
+		assert_eq(Angling.order(state), {}, "one is enough")
+		assert_eq(Thanks.last(state)[0]["who"], row["who"])
+	assert_gt(who.size(), 3, "not always the same one")
+	for row: Dictionary in Text.doc("great_fish")["orders"]:
+		assert_ne(Catalog.item(row["item"]), {}, row["item"])
+		assert_ne(Npcs.by_id(row["who"], []), {}, row["who"])

@@ -19,6 +19,8 @@ const COOK := "cook"
 const CARRY := "carry"
 ## What a pinch counts for beside one thing in the pan.
 const PINCH := 2
+## What somebody gives for a plate that was theirs, and had been waiting for: over what a shop would.
+const PAYS := 45
 ## What is food, and nobody has thought of yet.
 const ANY := {"cut": "bread", "notes": []}
 
@@ -203,3 +205,12 @@ static func buff(kind: String, state: GameStateScript) -> float:
 		return 0.0
 	var does: Dictionary = data()["goods"][good["note"]]
 	return float(does["by"][int(good["grade"])]) if does["buff"] == kind else 0.0
+
+
+## Somebody one has heard of and never fed, one at a time and another every day: {} for nobody.
+static func hungry(state: GameStateScript) -> Dictionary:
+	if Trades.step(ID, state.hero) == Trades.UNTAUGHT:
+		return {}
+	var waiting: Array = data()["eaters"].filter(func(them: Dictionary) -> bool:
+		return Trades.has_heard(ID, them["id"], state) and them["id"] not in Trades.finds(ID, state.hero))
+	return waiting[Gathering.day_of(state.world.steps) % waiting.size()] if not waiting.is_empty() else {}

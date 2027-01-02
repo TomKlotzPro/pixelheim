@@ -150,6 +150,8 @@ const BEAT := "line"
 const SEEN := "great:"
 ## Hours one that broke the line is off telling it.
 const SULKS := 1
+## Days somebody goes on wanting the same fish.
+const ORDER_DAYS := 3
 
 
 ## Whether the hero has Pike's rod in hand, if only for the first piece.
@@ -191,3 +193,29 @@ static func home(one: Dictionary, day: int) -> Vector2:
 
 static func likes(one: Dictionary, item_id: String) -> bool:
 	return item_id in one["fond"]
+
+
+# --- Who would like one of the small fry ------------------------------------------
+
+## Somebody by name who would like a fish, and why (great_fish.json, `orders`): one at a time, another every
+## few days, and nobody until then once it is brought. {} for none.
+static func order(state: GameStateScript) -> Dictionary:
+	if Trades.step(ID, state.hero) == Trades.UNTAUGHT or int(state.hero.jobs.get(ID, {}).get("brought", -1)) == _turn(state):
+		return {}
+	var rows: Array = Text.doc("great_fish")["orders"].filter(func(row: Dictionary) -> bool: return Post.reachable(row["who"], state.progression, state.settlement, state.world.discovered))
+	return rows[_turn(state) % rows.size()] if not rows.is_empty() else {}
+
+
+static func _turn(state: GameStateScript) -> int:
+	return Gathering.day_of(state.world.steps) / ORDER_DAYS
+
+
+## Brought, and paid over what a shop would give.
+static func bring(row: Dictionary, state: GameStateScript) -> int:
+	var paid := Wants.pays(row["item"])
+	state.pack.spend(row["item"], 1)
+	state.pack.gold += paid
+	state.hero.jobs[ID]["brought"] = _turn(state)
+	Thanks.give("want", state, 1, "%s:%s" % [row["who"], row["item"]])
+	state.pack_changed()
+	return paid

@@ -1,5 +1,5 @@
 {
-  "about": "The great fish (Angling, features/trade_fishing): eight, each with a name, a `map` and where it goes round there (`at`, or `sea`, a box of the Offing's cells it is met in from one's own boat; `round`, how far, in cells), `hours` it is about, what it is `fond` of (any of these items serves: a player learns it from people, never from a table) and `cm`, how long it is. How it fights: `far` metres of line to begin with, `pull` how hard, `speed` metres a second it takes, `runs` and `rests` in seconds (shortest, longest), `tires` how much of its breath a second of running costs, `ways` (`snag`: always for the same side, `snag`, where the line `rubs`; `turns`: one side then the other), `leaps` every so many runs. `sign` is said over its water the first time it is seen, `no` as it turns a bait down, `gone` once it has broken the line, `held` as it is held up, `since` the same once Pike's piece about it is told. `says` are the words of the one who holds the rod; `by`, whoever stands there for one of Pike's pieces, and what they say instead.",
+  "about": "The great fish (Angling, features/trade_fishing): eight, each with a name, a `map` and where it goes round there (`at`, or `sea`, a box of the Offing's cells it is met in from one's own boat; `round`, how far, in cells), `hours` it is about, what it is `fond` of (any of these items serves: a player learns it from people, never from a table) and `cm`, how long it is. How it fights: `far` metres of line to begin with, `pull` how hard, `speed` metres a second it takes, `runs` and `rests` in seconds (shortest, longest), `tires` how much of its breath a second of running costs, `ways` (`snag`: always for the same side, `snag`, where the line `rubs`; `turns`: one side then the other), `leaps` every so many runs. `sign` is said over its water the first time it is seen, `no` as it turns a bait down, `gone` once it has broken the line, `held` as it is held up, `since` the same once Pike's piece about it is told. `says` are the words of the one who holds the rod; `by`, whoever stands there for one of Pike's pieces, and what they say instead. `orders`: who would like one of the small fry, why, and what they say of it (Angling.order), one at a time.",
   "says": {
     "box": "What does one put on the hook?",
     "empty": "Nothing in the bag that anything would eat.",
@@ -231,5 +231,43 @@
       "free": "Go on, then. There's no fare.",
       "out": "(It takes one second. The fish doesn't go.) ...I thought it was after me. It only wanted to ask."
     }
-  }
+  },
+  "orders": [
+    {
+      "who": "innkeeper",
+      "item": "bridge_trout",
+      "says": "Three people have asked Sela for something that isn't stew. She's been counting.",
+      "thanks": "Something that isn't stew. (She writes it up on the slate. She underlines it.)"
+    },
+    {
+      "who": "smith",
+      "item": "icefin",
+      "says": "Hilda keeps her beer in the quenching pail. An icefin in with it would do them both good.",
+      "thanks": "In you go. ...It's looking at my beer."
+    },
+    {
+      "who": "elder",
+      "item": "bridge_trout",
+      "says": "Maren would like a trout. She says it's for the cat. She has no cat.",
+      "thanks": "It's for the cat. (There are two plates out, and no cat.)"
+    },
+    {
+      "who": "mayor",
+      "item": "smug_pike",
+      "says": "The mayor wants a pike, a proud one, for the wall. He thinks it has his uncle's chin.",
+      "thanks": "That's him! That's Uncle Osric. Higher up. He liked to look down on people."
+    },
+    {
+      "who": "kid_pip",
+      "item": "moss_eel",
+      "says": "Pip's cat wants an eel. Pip says the cat said so.",
+      "thanks": "She isn't going to thank you. That IS her, thanking you."
+    },
+    {
+      "who": "settler_tomas",
+      "item": "moss_eel",
+      "says": "Old Tomas says nobody can catch an eel any more. He said it twice, and he was looking at you.",
+      "thanks": "Call that an eel. (He wraps it up in his good handkerchief.)"
+    }
+  ]
 }

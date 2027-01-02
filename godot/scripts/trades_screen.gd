@@ -95,7 +95,7 @@ static func waiting(one: Dictionary) -> Array[Dictionary]:
 		var quest := Quests.by_id(need["id"])
 		var item: String = need.get("item", quest["objective"].get("itemId", "") if not quest.is_empty() and quest["objective"]["kind"] == "craft" else "")
 		if need.get("trade", "") == one["id"] or item in items:
-			out.append({"who": need["who"], "says": need["says"]})
+			out.append({"who": need["who"], "says": need.get("brief", need["says"])})
 	return out
 
 

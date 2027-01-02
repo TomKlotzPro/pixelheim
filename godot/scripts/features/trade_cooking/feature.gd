@@ -31,8 +31,6 @@ const LEFT := [
 	{"map": "town", "tale": "cooking_1", "what": "plate_done", "at": Vector2(88, 30)},
 	{"map": INN, "tale": "cooking_2", "what": "bowl_done", "at": Vector2(17.3, 3.5), "up": 9},
 ]
-## What somebody gives for a plate they asked for, and it is over what the shop would.
-const PAYS := 45
 
 
 func flags_after() -> String:
@@ -149,24 +147,15 @@ static func _feeds(world: World, beast: String) -> void:
 
 # --- Who would like something -------------------------------------------------------
 
-## Somebody one has heard of and never fed, one at a time and another every day: {} for nobody.
-static func hungry(state: Node) -> Dictionary:
-	if Trades.step(Cooking.ID, state.hero) == Trades.UNTAUGHT:
-		return {}
-	var waiting: Array = Cooking.data()["eaters"].filter(func(them: Dictionary) -> bool:
-		return Trades.has_heard(Cooking.ID, them["id"], state) and them["id"] not in Trades.finds(Cooking.ID, state.hero))
-	return waiting[Gathering.day_of(state.world.steps) % waiting.size()] if not waiting.is_empty() else {}
-
-
 func needs(state: Node) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var them := hungry(state)
+	var them := Cooking.hungry(state)
 	if them.is_empty():
 		return out
 	var who := Npcs.by_id(them["id"], state.settlement.settlers)
 	var says := Text.t("Take a plate of something to %s") % Text.mid(who["name"])
-	out.append({"id": "plate:" + them["id"], "kind": "want", "who": them["id"], "says": says, "mapId": who["mapId"], "cell": Vector2i(int(who["x"]), int(who["y"])),
-		"pays": PAYS, "worth": Needs.worth("want"), "taken": not Cooking.plate(state.hero).is_empty(), "trade": Cooking.ID})
+	out.append({"id": "plate:" + them["id"], "kind": "want", "who": them["id"], "says": says, "brief": Catalog.one(Trades.by_id(Cooking.ID)["finds"], them["id"])["said"], "mapId": who["mapId"], "cell": Vector2i(int(who["x"]), int(who["y"])),
+		"pays": Cooking.PAYS, "worth": Needs.worth("want"), "taken": not Cooking.plate(state.hero).is_empty(), "trade": Cooking.ID})
 	return out
 
 

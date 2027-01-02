@@ -57,11 +57,17 @@ static func eaten(_grade_of: int, screen: FaceScreen) -> void:
 	var made: int = screen.dish["grade"]
 	var theirs: bool = first["took"] == Afternoons.SUPERB and made > Afternoons.POOR
 	went = "%s %s" % [first["id"], "theirs" if theirs else ["minds", "polite", "burnt"][first["took"]]]
+	var waited: bool = theirs and Cooking.hungry(GameState).get("id", "") == first["id"]
 	Cooking.set_down(GameState.hero)
 	for one in screen.table:
 		if one["took"] == Afternoons.SUPERB and theirs and not Cooking.eater(one["id"]).is_empty() and Trades.find(Cooking.ID, one["id"], GameState.hero):
 			# One more thing found for somebody, whom nobody had asked.
-			Thanks.give("want", GameState, 1, "fed:" + one["id"])
+			Thanks.give("want", GameState, 1, one["id"] + ":")
+	if waited:
+		GameState.pack.gold += Cooking.PAYS
+		GameState.pack_changed()
+		Sound.play("coin_gain")
+		GameState.message.emit(Text.t("+%d gold") % Cooking.PAYS)
 	var tale := Cooking.lesson(Cooking.CARRY, GameState)
 	if tale != "" and first["id"] in Cooking.LESSONS[tale]:
 		if theirs:

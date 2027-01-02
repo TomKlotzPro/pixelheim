@@ -9,7 +9,7 @@ var state: GameStateScript
 
 func before_each() -> void:
 	state = autofree(GameStateScript.new())
-	state.reset()
+	state.new_game("Robin", "warrior", false)
 
 
 ## [grade, seconds] of a pan of `luck`, tossed at `gold`, the pan drawn by `hand`.
@@ -100,3 +100,14 @@ func test_a_meal_does_its_good_for_a_day_and_is_made_again() -> void:
 	assert_eq(Cooking.buff("speed", state), 0.0, "until the next")
 	state.pack.items.clear()
 	assert_eq(Cooking.again(state), {})
+
+
+func test_somebody_heard_of_is_waiting_for_a_plate() -> void:
+	Trades.lift(Cooking.ID, Trades.APPRENTICE, state.hero)
+	assert_eq(Cooking.hungry(state), {}, "nobody has said anything yet")
+	var line: Dictionary = Trades.word("mayor", state)
+	assert_ne(line, {}, "the mayor lets it slip")
+	(line["heard"] as Callable).call()
+	assert_eq(Cooking.hungry(state).get("id", ""), "mayor")
+	Trades.find(Cooking.ID, "mayor", state.hero)
+	assert_eq(Cooking.hungry(state), {}, "and is fed once")

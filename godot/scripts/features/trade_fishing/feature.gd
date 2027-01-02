@@ -57,6 +57,8 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 
 func interact(world: World, cell: Vector2i) -> bool:
+	if _brings(world):
+		return true
 	if not Angling.taught(GameState):
 		return false
 	var sign_of := GreatSign.in_reach(world, cell)
@@ -73,6 +75,39 @@ func out_at_sea(world: World) -> bool:
 func beside_boat(world: World) -> Rect2:
 	var it: Variant = prompt_at(world, world.player_cell)
 	return it if it != null else Rect2()
+
+
+# --- Who would like one of the small fry ------------------------------------------
+
+func needs(state: Node) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var row := Angling.order(state)
+	if not row.is_empty():
+		var says := Text.t("Bring %s to %s") % [Catalog.item_name(row["item"]), Text.mid(Npcs.by_id(row["who"], state.settlement.settlers)["name"])]
+		out.append({"id": "fish:" + row["who"], "kind": "want", "who": row["who"], "says": says, "brief": row["says"], "way": _way.bind(says, row, state),
+			"pays": Wants.pays(row["item"]), "worth": Needs.worth("want"), "taken": Catalog.held(state.pack.items, row["item"]) > 0, "trade": Angling.ID})
+	return out
+
+
+func _way(says: String, row: Dictionary, state: Node) -> Dictionary:
+	if Catalog.held(state.pack.items, row["item"]) > 0:
+		return Bearing.at_person(says, says, row["who"], state.progression, state.settlement)
+	return Bearing.at_goods(says, says, row["item"], 1, state.progression, state.settlement, state.pack.items)
+
+
+## E beside whoever asked, with it in the bag.
+static func _brings(world: World) -> bool:
+	var row := Angling.order(GameState)
+	if row.is_empty() or Catalog.held(GameState.pack.items, row["item"]) == 0:
+		return false
+	var beside: Dictionary = world.folk.beside()
+	if beside.is_empty() or beside["npc"]["id"] != row["who"]:
+		return false
+	var paid := Angling.bring(row, GameState)
+	Sound.play("coin_gain")
+	world.fx.float_text(Text.t("+%d gold") % paid, world.player.position + WorldFx.OVER_THING, UiStyle.GOLD)
+	world.messages.flash("%s: %s" % [beside["npc"]["name"], row["thanks"]])
+	return true
 
 
 # --- The harness ------------------------------------------------------------------
