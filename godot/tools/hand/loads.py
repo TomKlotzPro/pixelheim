@@ -649,8 +649,8 @@ def bob():
     for way in WAYS:
         rest = rig.pose(way, 0, 'medium')
         out[way] = []
-        for column in range(rig.COLUMNS if way in rig.FACINGS else 10):
-            p = rig.pose(way, column, 'medium')
+        for column in range(rig.COLUMNS):
+            p = rig.pose(way, column, 'medium') if rig.drawn(way, column) else rest
             out[way].append([int(p['lean']), int(p['top'] - rest['top']), int(p['turn'])])
     return out
 

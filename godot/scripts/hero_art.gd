@@ -239,7 +239,7 @@ static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var both_hands: Array = said["both_hands"].get(weapon, [])
 	for row in (said["facings"] as Array).size():
 		var facing: String = said["facings"][row]
-		for column in int(said["drawn"][facing]):
+		for column: int in said["drawn"][facing]:
 			var order: Array = said["order"][facing]
 			if float(column) in behind.get(facing, []):
 				order = ["weapon"] + order.filter(func(layer: String) -> bool: return layer != "weapon")

@@ -103,6 +103,9 @@ static func _person(line: Dictionary) -> Dictionary:
 	var columns := {}
 	for action: String in ["idle", "walk", "give"] if line.has("task") else ["idle", "walk", "give", "sword", "backhand", "slam", "bow", "staff", "drink", "hurt", "death", "roll", "reach", "throw"]:
 		columns[action] = rig[OF.get(action, action)]
+	# The hero alone rides (features/horse): no other sheet has those columns.
+	if line.is_empty():
+		columns["ride"] = rig["ride"]
 	columns["idle"] = (rig["idle"] as Dictionary).merged({"played": BREATHS})
 	if line.has("task"):
 		var at := int(rig["sword"]["at"]) + int(line["task"])
