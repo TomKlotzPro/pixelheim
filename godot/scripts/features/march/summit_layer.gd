@@ -7,6 +7,9 @@ extends MapLayer
 
 
 func build(view: MapView, slices: Slicer) -> void:
+	if view.data.id == Ascent.ROAD:
+		slices.add("march_gate", MarchRoad.stand_gate.bind(view))
 	if view.data.style == MapView.SUMMIT:
 		slices.add("summit_ground", func() -> void: view.under.add_child(SummitView.new(view)))
 		slices.add("summit_works", func() -> void: SummitView.on(view).raise())
+	slices.add("march", March.set_out.bind(view))

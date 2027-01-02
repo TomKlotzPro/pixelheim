@@ -855,6 +855,8 @@ func bells_on() -> void:
 ## Iva's tent make the hero whole again (their words for it); everyone
 ## else only talks. "" when nothing came of it.
 func bells_talk(npc_id: String) -> String:
+	if Ascent.running(owner.progression):
+		return ""
 	var job := Bells.job_of(npc_id, owner.settlement.settlers, owner.town_tier())
 	if String(job.get("job", "")) in ["shelter", "heal"]:
 		owner.make_whole()
@@ -887,7 +889,7 @@ func bells_day() -> Array[String]:
 	owner.progression.bells_embers = 0
 	owner.world.steps = Bells.morning(owner.world.steps)
 	owner.settlement.bard_song = false
-	var line := Text.t("Pixelheim held: +%d XP.") % int(Bells.fafnyr_spec()["xp"])
+	var line: String = (Ascent.words()["slept"] if Finale.way(owner.progression) == Finale.MARCH else Text.t("Pixelheim held: +%d XP.")) % int(Bells.fafnyr_spec()["xp"])
 	if owner.spoils.grant_levels() > 0:
 		line += " " + Text.t("Level up: you are now level %d.") % owner.hero.level
 	var said: Array[String] = [line]

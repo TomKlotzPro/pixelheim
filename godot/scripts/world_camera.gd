@@ -67,6 +67,8 @@ var back := 0.0
 var _leans := 0.0
 ## Something small goes on before the castle: the view stays down for it.
 var close := false
+## Whether it stands back for as long as the crown's march is on the road (MarchRoad).
+var stands_back := false
 ## How far from the hero it stands while they fly (Ride): up to where they are
 ## drawn, and on the way they go.
 var ahead := Vector2.ZERO
@@ -276,7 +278,7 @@ func before_castle() -> bool:
 ## How far back it should stand: before the castle, and over the land from the
 ## air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or (not close and on_summit()) or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+	return float(before_castle() or (not close and (stands_back or on_summit())) or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
 
 
 func on_summit() -> bool:

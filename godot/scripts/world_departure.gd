@@ -43,6 +43,10 @@ func use_portal(target: Dictionary) -> void:
 	if boss != null:
 		bar_the_way(boss)
 		return
+	# The crown's march goes one way.
+	if Ascent.running(GameState.progression):
+		March.take(world, target)
+		return
 	# Every way out of town is shut on the Night of Bells.
 	var barred := world.night.barred()
 	if barred != "":

@@ -14,6 +14,7 @@ const HIGH := {"throne": 8.0, "winch": 6.0, "ringstone": 48.0}
 ## How far it strays as it lies, and how long it takes to fall.
 const STRAYS := 11.0
 const FALLS_S := 0.5
+const COMES_AWAY := 0.3
 
 var beast: SummitBeast
 var hold := ""
@@ -44,7 +45,7 @@ func _process(delta: float) -> void:
 	if _falls:
 		fallen = minf(1.0, fallen + delta / FALLS_S)
 	# Before him, but for the one that goes round behind.
-	position = Vector2(beast.position.x, beast.position.y + (-1.0 if hold == "throne" and not _falls else 1.0))
+	position = Vector2(beast.position.x, beast.position.y + (-1.0 if hold == "throne" else 1.0))
 	queue_redraw()
 
 
@@ -61,6 +62,8 @@ func links() -> PackedVector2Array:
 	if _falls:
 		high *= 1.0 - fallen
 		low = 0.0
+		# It has come away from its work, and lies nearer him.
+		to = to.lerp(from, COMES_AWAY * fallen)
 	var way := to - from
 	var side := way.orthogonal().normalized()
 	var drop := clampf(high * 0.75 / maxf(1.0, way.length()), 0.12, 0.8)

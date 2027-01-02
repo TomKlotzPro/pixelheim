@@ -19,6 +19,12 @@ const FACES := {
 	"troll": Vector2(13, 17), "turncoat": Vector2(18, 0), "yeti": Vector2(4, 12),
 }
 
+## The row that isn't a camp, while the crown may still go up there (Ascent):
+## where the mountain is on the picture, and his face in his portrait.
+const MOUNT := "mount"
+const MOUNT_AT := Vector2(93, 34)
+const HIS_FACE := Rect2(7, 8, 50, 56)
+
 ## ledger.json's `realm`: where the camps' marks and the places' names stand
 ## on the picture.
 var _lies: Dictionary = Book.doc("ledger/ledger")["pieces"]["realm"]
@@ -54,8 +60,8 @@ func _words_at() -> String:
 
 func _lay() -> void:
 	super()
-	for index in Realm.camps().size():
-		press(Rect2(_at(Realm.camps()[index]["id"]) - Vector2(REACH.x / 2.0, REACH.y - 3.0), REACH), _touched.bind(index))
+	for index in rows.size():
+		press(Rect2(_at(rows[index]["camp"]) - Vector2(REACH.x / 2.0, REACH.y - 3.0), REACH), _touched.bind(index))
 
 
 func _info() -> String:
@@ -77,13 +83,18 @@ func _info() -> String:
 
 func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	if Ascent.may_order(GameState):
+		out.append({
+			"camp": MOUNT, "picture": _figure(SummitBeast.SPEC), "label": Text.t("The Ashen Mount"),
+			"done": false, "enabled": true, "why": "", "action": _march, "note": Text.t("TONIGHT"), "line": Ascent.words()["row"]["line"], "words": Ascent.words()["row"]["words"],
+		})
 	for entry: Dictionary in Realm.camps():
 		var id: String = entry["id"]
 		var free := Realm.is_free(id, GameState.settlement)
 		var there := id == _away()
 		var why := "" if there else Realm.blocker(entry, GameState)
 		var row := {
-			"camp": id, "picture": _figure(entry["foe"]), "label": entry["land"], "done": free, "enabled": why == "", "why": why,
+			"camp": id, "picture": _figure(Figures.monster(entry["foe"])), "label": entry["land"], "done": free, "enabled": why == "", "why": why,
 			"action": _call_home if there else _send.bind(id),
 		}
 		if free or there:
@@ -95,6 +106,8 @@ func _rows() -> Array[Dictionary]:
 
 
 func _card(row: Dictionary) -> Dictionary:
+	if row["camp"] == MOUNT:
+		return super(row).merged({"picture": null, "face": Ink.part(Faces.of("fafnyr"), HIS_FACE)}, true)
 	var entry := Realm.camp(row["camp"])
 	var led := Text.t("Led by %s") if entry["alone"] else Text.t("Led by %s, and you")
 	return super(row).merged({
@@ -107,6 +120,8 @@ func _card(row: Dictionary) -> Dictionary:
 func _verb() -> String:
 	if resting or rows[selected]["done"]:
 		return ""
+	if rows[selected]["camp"] == MOUNT:
+		return Text.t("march")
 	return Text.t("call home") if rows[selected]["camp"] == _away() else Text.t("send")
 
 
@@ -147,7 +162,15 @@ func _mark(row: Dictionary) -> TextureRect:
 
 ## Where a camp's mark has its foot, on the page.
 func _at(id: String) -> Vector2:
-	return Vector2(marks["view"][0], marks["view"][1]) + Vector2(_lies["camps"][id][0], _lies["camps"][id][1])
+	return Vector2(marks["view"][0], marks["view"][1]) + (MOUNT_AT if id == MOUNT else Vector2(_lies["camps"][id][0], _lies["camps"][id][1]))
+
+
+## The crown points at the mountain: the map is put away, and the army's captain
+## asks whether it is sure.
+func _march() -> String:
+	close()
+	March.ask.call_deferred(get_tree().current_scene as World)
+	return ""
 
 
 static func _away() -> String:
@@ -177,8 +200,8 @@ func _call_home() -> String:
 
 ## A foe as the hero meets it, for its row: all that is drawn of it, or of one
 ## too large for a row as much round its head.
-static func _figure(kind: String) -> Texture2D:
-	var frames := Figures.still(Figures.monster(kind))
+static func _figure(look: Dictionary) -> Texture2D:
+	var frames := Figures.still(look)
 	var idle := Figures.pick(frames, "idle", "down")
 	var whole := frames.get_frame_texture(idle, 0) as AtlasTexture
 	var drawn := Rect2(Ink.used(whole))

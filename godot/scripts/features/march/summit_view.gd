@@ -79,6 +79,7 @@ func _ready() -> void:
 	# After the camera has moved (World's own frame), so the far painting never
 	# trails it.
 	process_priority = 100
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_said = JSON.parse_string(FileAccess.get_file_as_string(DIR + "summit.json"))
 	_ink.shader = INK
@@ -131,6 +132,9 @@ func burn(bowl: String) -> void:
 
 
 func _process(delta: float) -> void:
+	# A scene played up here holds the world, and its hour still turns.
+	if get_tree().paused and get_tree().get_nodes_in_group(Cutscene.STAGED).is_empty():
+		return
 	if not GameState.settings.reduce_motion:
 		seconds += delta
 	pose()

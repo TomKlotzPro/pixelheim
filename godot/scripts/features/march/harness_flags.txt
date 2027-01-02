@@ -1,0 +1,4 @@
+# The march's harness flags: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt).
+--march | <order|town|road|gate|ledge|letter|summit|rivets|won> | the crown's march on the mountain (Ascent), its hero crowned with the fifth letter in hand: `order` may point at it on the great map; the others find the column there, with whoever --joined and --seen guard:<id> say (`gate`: before it; `ledge`: past it; `letter`: at Morvax's door; `rivets`: the three chains broken; `won`: and the collar open, its scenes playing)
+--march-to | <town|gate|ledge|letter|road|chains|rivets|home> | with --march: the hero leads on by the keys' own ways until that much is behind them | march | 675

@@ -21,8 +21,11 @@ const EMBERS := 2
 const HOLD := 3
 ## Fafnyr has stood down: the dawn and the collar are playing.
 const DAWN := 4
+## Not this night but another: the crown's march up the mountain (Ascent), which
+## holds the clock, the folk and the doors as this one does, and none of its beats.
+const MARCH := 5
 ## Each beat by name (the harness reports it).
-const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn"}
+const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn", MARCH: "march"}
 
 
 static func data() -> Dictionary:
@@ -56,7 +59,7 @@ static func due(progression: ProgressionState, settlement: SettlementState) -> b
 ## A main quest step of the `bells` kind is met while the night runs past
 ## its beat, or once the night is over.
 static func step_met(when: Dictionary, progression: ProgressionState) -> bool:
-	return progression.bells >= int(when["beat"]) or over(progression)
+	return (progression.bells >= int(when["beat"]) and progression.bells != MARCH) or over(progression)
 
 
 static func beat_name(beat: int) -> String:

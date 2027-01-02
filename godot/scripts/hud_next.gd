@@ -97,7 +97,7 @@ func fit_line() -> void:
 func next_line() -> String:
 	if GameState.progression.prologue != Prologue.DONE:
 		return Prologue.objective(GameState.progression.prologue, GameState.progression.prologue_doused.size(), GameState.questing.first_skill_heals(), hud.world.interaction != null and hud.world.interaction.prologue_bucket)
-	if GameState.progression.bells != Bells.NONE and hud.world.night != null:
+	if GameState.progression.bells not in [Bells.NONE, Bells.MARCH] and hud.world.night != null:
 		# The Night of Bells says how far each beat has got.
 		return hud.world.night.objective()
 	return Bearing.line(bearing, GameState.hero.level)
