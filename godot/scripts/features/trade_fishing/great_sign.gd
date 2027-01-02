@@ -16,6 +16,8 @@ const BEAT_S := 0.2
 const RING_S := 6.0
 const LASTS_S := 2.0
 const FOAM := Color("e6f4ee")
+## Those with something of them standing out of the water: they never turn up or down the picture.
+const STAND: Array[String] = ["needle", "sunday"]
 
 var row: Dictionary
 var still := false
@@ -83,12 +85,14 @@ func _process(_delta: float) -> void:
 	var now := GameClock.played()
 	var along := fposmod(now / ROUND_S + _from, 1.0) if not still else _from
 	var reach := Vector2(row["round"][0], row["round"][1]) * MapView.TILE
-	var was := _back.position
 	_back.position = (Vector2(cos(along * TAU), sin(along * TAU)) * reach).round()
-	if _back.position.x != was.x:
-		# Drawn with its head to the left.
-		_back.flip_h = _back.position.x > was.x
-		_back.offset.x = -WorldArt.foot(LineScreen.ART, "sign_" + row["id"]).x if not _back.flip_h else WorldArt.foot(LineScreen.ART, "sign_" + row["id"]).x - _back.texture.get_width()
+	# Drawn with its head to the left, and turned a quarter at a time to the way it goes.
+	var way := Vector2(-sin(along * TAU), cos(along * TAU)) * reach
+	var upright: bool = absf(way.y) > absf(way.x) and row["id"] not in STAND
+	var foot := WorldArt.foot(LineScreen.ART, "sign_" + row["id"])
+	_back.rotation = 0.0 if not upright else PI / 2.0 if way.y < 0.0 else -PI / 2.0
+	_back.flip_h = not upright and way.x > 0.0
+	_back.offset.x = foot.x - _back.texture.get_width() if _back.flip_h else -foot.x
 	_back.texture = _pictures[int(now / BEAT_S) % 4 if not still else 0]
 	queue_redraw()
 

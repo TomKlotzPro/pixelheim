@@ -29,6 +29,8 @@ const PLACE := 23.0
 const COMES_S := 2.6
 const ASKS_S := 1.0
 const BITES_S := 1.15
+## The same for whoever hasn't caught one yet: they are told, and have to read it.
+const LEARNS_S := 2.2
 ## Seconds a hand lets go by without winding, before the word comes back.
 const SLACK_S := 7.0
 const CAST_S := 0.55
@@ -414,9 +416,10 @@ func _waits(delta: float) -> void:
 		Sound.play("bucket_fill", true, 1.5, -12.0)
 		_ring(at, 14.0)
 		_splash(at, 6)
+		teaches("bite", 1)
 	if bot and since > bites_at + 0.25:
 		_strike()
-	elif since > bites_at + BITES_S:
+	elif since > bites_at + (BITES_S if knows else LEARNS_S):
 		says("late")
 		Sound.play("fish_nothing")
 		_spend()

@@ -259,15 +259,15 @@ def above(name, pair=False):
             t = x / long_; y = cy + math.sin(frame * math.pi / 2 - t * 4.6) * t * 2.6; r = math.sqrt(max(.1, 1 - (t * 2 - 1) ** 2)) if name == 'sunday' else width(t, (.3, .8, 1, .92, .66, .3, .2, .7)) if t < 1 else .7
             for v in range(-math.ceil(thick * r / 2), math.ceil(thick * r / 2) + 1):
                 if abs(v) <= thick * r / 2 and not (t > .93 and abs(v) < 1): (tail.add((x0 + x, round(y) + v)) if t > .88 and name != 'sunday' else body.__setitem__((x0 + x, round(y) + v), (t, v / (thick * r / 2 + .01))))
-        k = .74 if name == 'sunday' else .27; rx = x0 + long_ * k; reach = thick * (.5 if name == 'sunday' else .8)
-        for d in (-1, 1): fins |= poly((rx - 1, cy + d * thick * .36), (rx + 3, cy + d * thick * .36), (rx + 5, cy + d * (thick * .36 + reach)), (rx + 3, cy + d * (thick * .36 + reach)))
-        whole = set(body) | tail | fins; l.put(shift(whole, 1, 3), '16303c'); l.put(near(whole), '1c2c40'); l.put(tail | fins, cols[2]); l.put({q for q in tail | fins if (q[0] + q[1]) % 3 == 0}, cols[3])
+        k = .74 if name == 'sunday' else .27; rx = x0 + long_ * k; reach = thick * {'sunday': .5, 'mitten': .7}.get(name, .45); back = 0 if name == 'sunday' else 4     # its fins laid back: straight out, they are wings
+        for d in (-1, 1): fins |= poly((rx - 1, cy + d * thick * .36), (rx + 3, cy + d * thick * .36), (rx + 5 + back, cy + d * (thick * .36 + reach)), (rx + 3 + back, cy + d * (thick * .36 + reach)))
+        whole = set(body) | tail | fins; l.put(shift(whole, 1, 3), '16303c'); l.put(near(whole), mix(cols[3], '1f4a5e', .65)); l.put(tail | fins, cols[2]); l.put({q for q in tail | fins if (q[0] + q[1]) % 3 == 0}, cols[3])
         for q, (t, v) in body.items(): l.put({q}, cols[2 if v < -.1 else 3])
         l.put({q for q, (t, v) in body.items() if -.5 < v < -.05 and .06 < t < .8}, cols[1])
         if name == 'button': l.put({q for q, (t, v) in body.items() if .05 < t < .14 or .42 < t < .56 and v > -.2}, mark)
         if name in ('lodger', 'passenger', 'cobbler'): l.put({q for q, (t, v) in body.items() if int(t * 9) % 2 and abs(v) > .25 and .2 < t < .8}, mark)
-        if name == 'mitten': l.put(box(int(rx) + 3, int(cy + thick * .36 + reach) - 2, 4, 4), mark); l.put(box(int(rx) + 3, int(cy + thick * .36 + reach) - 2, 4, 1), 'f4e4c8')
-        if name == 'mitten' and pair: l.put(box(int(rx) + 3, int(cy - thick * .36 - reach) - 1, 4, 4), mark); l.put(box(int(rx) + 3, int(cy - thick * .36 - reach) - 1, 4, 1), 'f4e4c8')
+        if name == 'mitten': l.put(box(int(rx) + 3 + back, int(cy + thick * .36 + reach) - 2, 4, 4), mark); l.put(box(int(rx) + 3 + back, int(cy + thick * .36 + reach) - 2, 4, 1), 'f4e4c8')
+        if name == 'mitten' and pair: l.put(box(int(rx) + 3 + back, int(cy - thick * .36 - reach) - 1, 4, 4), mark); l.put(box(int(rx) + 3 + back, int(cy - thick * .36 - reach) - 1, 4, 1), 'f4e4c8')
         if name == 'pilot': l.put({(x0 + 3 + i * 3, cy + (i % 2)) for i in range(6)}, mark)
         if name == 'passenger':
             for d in (-1, 1): l.put(stroke([(x0, cy + d), (x0 - 4, cy + d * 5), (x0 + 2, cy + d * 9)]), cols[1])

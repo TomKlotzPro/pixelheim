@@ -22033,6 +22033,10 @@ msgid "(The line comes back by itself.)"
 msgstr ""
 
 #: assets/data/great_fish.json
+msgid "...Now."
+msgstr ""
+
+#: assets/data/great_fish.json
 msgid "...That's him."
 msgstr ""
 
@@ -22229,6 +22233,10 @@ msgid "Maren would like a trout. She says it's for the cat. She has no cat."
 msgstr ""
 
 #: assets/data/great_fish.json
+msgid "NOW! NOW!"
+msgstr ""
+
+#: assets/data/great_fish.json
 msgid "No hook now. It came to your hand by itself, and looked behind you for his boat."
 msgstr ""
 
@@ -22254,6 +22262,10 @@ msgstr ""
 
 #: assets/data/great_fish.json
 msgid "Now take. Slowly. He's as old as I am."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Now!"
 msgstr ""
 
 #: assets/data/great_fish.json

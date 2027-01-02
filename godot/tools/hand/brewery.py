@@ -200,7 +200,7 @@ def light(high):
 def spoon(held):
     """Its foot is where its bowl goes in. The other hand is in a pocket."""
     l = Layer(190, 250); x, y = 60, 96; top = (x + 40, y - 74)
-    if held: sleeve(l, (x + 42, y - 46), (x + 62, y - 14), (x + 84, y + 44), (x + 96, y + 150))
+    if held: sleeve(l, (x + 33, y - 51), (x + 56, y - 20), (x + 82, y + 42), (x + 96, y + 150))
     rod(l, (x + 1, y - 4), top, 4.4, OAK[1:]); cap = oval(top[0], top[1], 3.4, 3.4); l.ink(cap, OAK[1], LINE); l.put({(top[0] - 1, top[1] - 1)}, OAK[0])
     if held: glove(l, x + 30, y - 55, -24)
     return l.image()

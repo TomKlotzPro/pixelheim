@@ -22033,6 +22033,10 @@ msgid "(The line comes back by itself.)"
 msgstr "(Le fil revient tout seul.)"
 
 #: assets/data/great_fish.json
+msgid "...Now."
+msgstr "…Maintenant."
+
+#: assets/data/great_fish.json
 msgid "...That's him."
 msgstr "…C'est lui."
 
@@ -22229,6 +22233,10 @@ msgid "Maren would like a trout. She says it's for the cat. She has no cat."
 msgstr "Maren voudrait une truite. C'est pour le chat, dit-elle. Elle n'a pas de chat."
 
 #: assets/data/great_fish.json
+msgid "NOW! NOW!"
+msgstr "MAINTENANT ! MAINTENANT !"
+
+#: assets/data/great_fish.json
 msgid "No hook now. It came to your hand by itself, and looked behind you for his boat."
 msgstr "Plus d'hameçon. Il est venu tout seul à votre main, et il a cherché le bac derrière vous."
 
@@ -22255,6 +22263,10 @@ msgstr "Maintenant, on attend."
 #: assets/data/great_fish.json
 msgid "Now take. Slowly. He's as old as I am."
 msgstr "Reprenez, maintenant. Lentement. Il a mon âge."
+
+#: assets/data/great_fish.json
+msgid "Now!"
+msgstr "Maintenant !"
 
 #: assets/data/great_fish.json
 msgid "Old Tomas says nobody can catch an eel any more. He said it twice, and he was looking at you."
