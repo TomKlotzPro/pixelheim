@@ -104,13 +104,27 @@ func test_wrens_horse_is_where_wren_is() -> void:
 	var actors: Node2D = _screen().get_child(0)
 	var herd := Herd.new(FarmAnimals.plan_herd(reach, Town.MAX_TIER, open), actors)
 	actors.add_child(herd)
-	var before := herd.animals.size()
-	herd.see_off_horse()
-	assert_eq(herd.animals.size(), before, "still there while Wren is")
+	herd.set_process(false)
+	var horse: Dictionary = herd.animals.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "horse")[0]
+	herd.see_off_horse(reach)
+	assert_false(horse.has("way"), "still there while Wren is")
 	GameState.settlement.settlers.append(FarmAnimals.WREN)
-	herd.see_off_horse()
+	herd.see_off_horse(reach)
 	GameState.settlement.settlers.erase(FarmAnimals.WREN)
-	assert_eq(herd.animals.size(), before - 1, "gone with Wren")
+	# On foot while anybody sees it, each step beside the last; not gone as one looks.
+	var gate := Bearing.before_way_out(reach, "town")
+	(actors.get_parent() as SubViewport).canvas_transform = Transform2D(0.0, Vector2(160, 90) - Herd.foot(gate))
+	var way: Array = [horse["cell"]] + horse["way"]
+	assert_eq(way.back(), gate, "as far as the village's gate")
+	for i in way.size() - 1:
+		assert_lte((way[i + 1] - way[i]).length_squared(), 2, "a cell at a time")
+	for i in 400:
+		if horse["cell"] != gate:
+			herd._process(0.1)
+	assert_eq(horse["cell"], gate, "walked there")
+	herd._process(0.1)
+	await get_tree().process_frame
+	assert_does_not_have(herd.animals, horse, "and gone with Wren")
 	_assert_cells_kept(herd)
 
 

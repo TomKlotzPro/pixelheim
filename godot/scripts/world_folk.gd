@@ -298,8 +298,28 @@ func unpin(id: String) -> void:
 ## A recruit settled or the town grew: redraw who stands on this map.
 func respawn() -> void:
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-		villager.queue_free()
+		if not _moves_out(villager):
+			villager.queue_free()
 	spawn_for(world.map)
+
+
+## A recruit who has just said yes goes home on foot for as long as anybody sees
+## them, after a last look at the hero: Wren was gone as the thanks closed.
+const LAST_LOOK := 0.5
+
+
+func _moves_out(villager: Npc) -> bool:
+	var settlers := GameState.settlement.settlers
+	if villager.data.get("settled", true) or villager.data["id"] not in settlers or not world.camera_rig.in_view(villager.position, world.TILE):
+		return false
+	var door := Bearing.before_way_out(world.map, String(Npcs.by_id(villager.data["id"], settlers)["mapId"]))
+	if door == Bearing.NOWHERE:
+		return false
+	villager.remove_from_group("npcs")
+	villager.unmarked = true
+	villager.home = door
+	villager.head_back(LAST_LOOK)
+	return true
 
 
 ## How far E reaches somebody: a cell and three quarters, where two figures

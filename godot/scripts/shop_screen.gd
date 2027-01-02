@@ -113,6 +113,10 @@ func _open() -> void:
 	# A keeper who sells their business explains deeds once.
 	if Town.deeds().has(GameState.world.map_id) and get_tree().current_scene.has_method("hint"):
 		get_tree().current_scene.hud.hint("deed")
+	# A piece they wait for, its makings in the pack: their bench before their shelves.
+	var craft: CraftTab = counters["Craft"]
+	if start_tab == "" and craft.awaited() and not craft.to_bench():
+		tab = tabs.find("Craft")
 	refresh()
 	if collected > 0:
 		_count_out(collected)
@@ -227,7 +231,11 @@ static func _columns(here: int, wide: int) -> Array[int]:
 
 func switch(index: int) -> void:
 	index = wrapi(index, 0, tabs.size())
+	# Under the bench the counter stands as it opened: Esc came back to the tab
+	# walked past on the way, « Nothing to salvage » under bare shelves.
 	if tabs[index] == "Craft" and (counters["Craft"] as CraftTab).to_bench():
+		index = 0
+	if index == tab:
 		return
 	_chosen[tabs[tab]] = selected
 	var was := tabs[tab]

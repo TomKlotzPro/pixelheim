@@ -184,7 +184,7 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			var project := Town.project(String(when.get("projectId", "")))
 			var asked: Dictionary = project.get("cost", {}).get("items", {})
 			var price := int(project.get("cost", {}).get("gold", 0))
-			var lacking := _at_growth(lead, asked, items)
+			var lacking := _at_growth(lead, asked, _unspoken_for(items, progression))
 			if lacking == "" and GameState.pack.gold < price:
 				# All of it in hand but the gold: how much, and how far along.
 				lead["step"] = Text.t("%s: %s") % [step["text"], Text.coins(price)]
@@ -467,6 +467,18 @@ static func _at_growth(lead: Dictionary, needs: Dictionary, items: Dictionary) -
 	return ""
 
 
+## `items` less what a giver handed over for a piece not made yet: Hilda's
+## three reeds for a shield sent the hero to the board, for the inn's roof.
+static func _unspoken_for(items: Dictionary, progression: ProgressionState) -> Dictionary:
+	var free := items.duplicate()
+	for quest: Dictionary in Quests.all():
+		if quest.has("gives"):
+			var kept := Quests.kept_for(quest, progression.quests)
+			for item_id: String in kept:
+				free[item_id] = maxi(0, int(free.get(item_id, 0)) - int(kept[item_id]))
+	return free
+
+
 ## Where a kind of foe lives, and how strong it is.
 static func _at_home(lead: Dictionary, monster_id: String) -> void:
 	var home := Bestiary.home_of(monster_id)
@@ -535,6 +547,16 @@ static func way_out(from_map: String, to_map: String) -> Vector2i:
 			if next == to_map:
 				return first[next]
 			queue.append(next)
+	return NOWHERE
+
+
+## The open cell before the door of `map` that starts the way to `to_map`: as far as
+## whoever leaves by it is seen to walk; or NOWHERE.
+static func before_way_out(map: MapData, to_map: String) -> Vector2i:
+	var door := way_out(map.id, to_map)
+	for off: Vector2i in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT] if door != NOWHERE else []:
+		if map.is_walkable(door + off) and not map.portals.has(door + off):
+			return door + off
 	return NOWHERE
 
 
