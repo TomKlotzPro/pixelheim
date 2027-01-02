@@ -58,7 +58,7 @@ func update_nameplate() -> void:
 			fade.tween_property(self, "modulate:a", 0.0, PLATE_FADE_S)
 			fade.tween_callback(hide)
 		return
-	if near["door"] != nameplate_door:
+	if near["door"] != nameplate_door or near["name"] != _title.text:
 		nameplate_door = near["door"]
 		nameplate_over = float(near.get("over", TILE))
 		# Come at from above (a stair down, the way out risen before the

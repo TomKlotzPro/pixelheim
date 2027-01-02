@@ -355,11 +355,6 @@ func plan(view: MapView, slices: Slicer) -> void:
 			# Old stone, stood with the ruins' (RuinsLayer).
 			view.ruins.append_array(Ruins.raised(laid["walls"], laid["floors"], false))
 		view.set_meta("landmarks", laid))
-	# The day's patches dealt again, now these stand: one in seven would grow
-	# under one (PatchesLayer.deal_patches).
-	slices.add("plan_landmark_patches", func() -> void:
-		view.patch_day = -1
-		PatchesLayer.deal_patches(view, Gathering.day_of(GameState.world.steps)))
 
 
 static func _drawn(cells: Dictionary, tile: String) -> Dictionary:

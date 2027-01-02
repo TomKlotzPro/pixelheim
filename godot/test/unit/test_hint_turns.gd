@@ -1183,6 +1183,23 @@ func test_a_doors_plate_stands_by_its_door_on_any_screen() -> void:
 	assert_eq([seen[1], seen[2]], [seen[0], seen[0]], "a phone's, a tablet's")
 
 
+## The deed signed, the plate over one's head stops asking for a buyer.
+func test_a_sold_houses_plate_says_whose_it_is_at_once() -> void:
+	hud.nameplate = HudNameplate.new()
+	hud.nameplate.hud = hud
+	hud.root.add_child(hud.nameplate)
+	world.view = autofree(MapView.new(world.map, null))
+	var door := Vector2i(20, 12)
+	world.view.door_signs = [ShopSign.about("FOR SALE", "", false).merged({"door": door})]
+	world.player = Player.new()
+	world.player.position = Vector2(20, 13) * MapView.TILE
+	hud.nameplate.update_nameplate()
+	var asked: String = hud.nameplate._title.text
+	SignsLayer.sold(world.view, door)
+	hud.nameplate.update_nameplate()
+	assert_eq([asked, hud.nameplate._title.text], ["For sale", "Cosy Hut"])
+
+
 ## The Next line steps aside for a fight and a boss's bar, unless Options
 ## keeps all the HUD shown: then it stands under the bar while that is up.
 func test_a_fight_fades_the_line_unless_the_hud_is_kept() -> void:

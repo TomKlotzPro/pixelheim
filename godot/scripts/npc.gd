@@ -632,6 +632,9 @@ func _step_to(next: Vector2i) -> void:
 ## A tick of a walk somebody leads them on (RoadParty): there, at the pace that
 ## takes, and standing the way they went once they stop.
 func led(to: Vector2, delta: float) -> void:
+	# The step they were taking took Vex back under the ash coming down.
+	if _step != null:
+		_step.kill()
 	var by := to - position
 	position = to
 	cell = Packs.cell_of(to)

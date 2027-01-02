@@ -400,7 +400,7 @@ func _head() -> void:
 		if more > 0:
 			word(on, head["words"], Text.t("Pixelheim is a City: %d%% more") % more, UiStyle.FADED)
 	elif job != "":
-		word(on, head["words"], Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, job), UiStyle.FADED)
+		word(on, head["words"], Trades.raised({"id": job, "step": Trades.step(job, GameState.hero)}), UiStyle.FADED)
 	if _open_tab().in_gold():
 		on.add_child(stamp("shared/coin", head["coin"][0], head["coin"][1]))
 

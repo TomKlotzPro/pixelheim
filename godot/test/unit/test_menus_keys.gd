@@ -354,6 +354,8 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 	assert_true(counter.resting)
 	counter._command(_action("interact")).call()
 	assert_eq(counter.rows[counter.selected]["recipe"]["itemId"], "potion_hp")
+	var brews := counter.rows.filter(func(row: Dictionary) -> bool: return Brewing.is_brew(row["recipe"]))
+	assert_eq(brews.map(func(row: Dictionary) -> String: return row["key"]), ["brew_potion_hp"], "the others are found, never listed")
 	GameState.progression.quests[quest["id"]]["progress"] = 1
 	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
 
@@ -388,10 +390,28 @@ func test_a_counter_opens_where_what_its_keeper_waits_for_is_made() -> void:
 			counter._act()
 			assert_eq(under.call(), [key], "E there is the bench again")
 		else:
-			assert_eq(counter.get_children().filter(func(one: Node) -> bool: return one is BrewScreen).size(), 1, "her cauldron")
+			# In the brewery too, where the bench has only what is known.
+			var stood := GameState.world.map_id
+			GameState.world.map_id = shop_map
+			(counter.counters["Craft"] as CraftTab).to_bench()
+			GameState.world.map_id = stood
+			var pots := counter.get_children().filter(func(one: Node) -> bool: return one is BrewScreen)
+			var taught: String = Text.doc("brewing")["says"]["taught"]
+			assert_eq(pots.map(func(pot: BrewScreen) -> String: return pot.word.text), [taught, taught], "her cauldron, and how a first brew is found")
 		counter.close()
 		GameState.progression.quests[quest["id"]] = {"progress": 1, "done": false}
 		assert_eq([benches.call(_counter("", shop_map)).size(), _screen.tab], [0, 0], "made: the shelves again")
+
+
+## Hilda asks for a ploughshare, her first lesson, and E at her counter bought
+## a rusty sword: it opens on her bench for a lesson as for a quest.
+func test_a_counter_opens_where_its_keepers_lesson_is_made() -> void:
+	GameState.progression.story_seen.append("tale:smithing_1:begun")
+	var counter := _counter("", "town_smith")
+	var benches := counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen)
+	assert_eq(benches.map(func(bench: BenchScreen) -> String: return bench.recipe()["id"]), ["craft_ploughshare"])
+	GameState.pack.add_item("ploughshare")
+	assert_eq(_counter("", "town_smith").tab, 0, "made: the shelves again")
 
 
 ## Two tiny dots that took no press were all that told of more shelves.
@@ -953,6 +973,8 @@ func test_a_counters_shelves_turn_and_forget_the_thing_left() -> void:
 ## Vex's two Elixirs and two Greater Health Potions say what each is made
 ## from; a recipe alone for its thing says nothing more.
 func test_two_recipes_for_one_thing_are_told_apart() -> void:
+	for brew: Dictionary in Brewing.all():
+		Trades.keep("alchemy", brew["id"], Afternoons.GOOD, GameState.hero)
 	GameState.trade.stall_shop = Economy.shop_at("town_alchemist")
 	var counter := ShopScreen.new()
 	counter.start_tab = "Craft"

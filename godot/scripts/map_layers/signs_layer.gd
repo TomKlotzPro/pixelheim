@@ -39,6 +39,13 @@ static func _read_doors(view: MapView) -> void:
 			view.door_signs.append({"door": door, "name": home["name"], "about": home.get("says", ""), "label": "", "node": null, "over": float(home.get("over", TILE))})
 
 
+## A house whose deed was just signed: its plate stops asking for a buyer.
+static func sold(view: MapView, door: Vector2i) -> void:
+	for plate: Dictionary in view.door_signs:
+		if plate["door"] == door:
+			plate.merge(ShopSign.about("HOME", "", true), true)
+
+
 ## What the story leaves on a wall to be read (Letters.drawn_on): Morvax's
 ## tally marks over his forge's back wall, drawn here in code over the wall's
 ## face. E reads them (WorldInteraction's readings).

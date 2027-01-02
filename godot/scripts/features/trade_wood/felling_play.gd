@@ -561,6 +561,8 @@ func _show(frame: int) -> void:
 	_falling.texture = WorldArt.texture(_family, piece)
 	_falling.position = Vector2(_at.x, line)
 	_falling.offset = -WorldArt.foot(_family, piece) + Vector2(0, _at.y - line)
+	# There at once: on its way from where it was, the tree was gone for a frame.
+	_falling.reset_physics_interpolation()
 
 
 ## The cry, drawn in the air, and everybody in the wood looks up.

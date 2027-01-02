@@ -449,12 +449,7 @@ func told() -> String:
 func _why_not() -> String:
 	var of := recipe()
 	if not hooks[at]["known"]:
-		match BenchWall.step_of(of):
-			Trades.APPRENTICE:
-				return Text.t("%s shows it once the first seal is yours.") % _teacher()
-			Trades.COMPANION:
-				return Text.t("%s shows it once the second seal is yours.") % _teacher()
-		return Text.t("%s shows it once the third seal is yours.") % _teacher()
+		return BenchWall.brought_by(of)
 	if of.has("lesson") and GameState.pack.items.has(of["itemId"]):
 		return Text.t("It's made. It only wants showing now.")
 	for need: String in lacks(of):

@@ -58,7 +58,7 @@
       }
     ],
     "powers": [
-      {"id": "house", "rank": 1, "word": "House", "gives": "A house of your own, the day you can pay Odo for it."},
+      {"id": "house", "rank": 1, "word": "House", "gives": "A house of your own: the one for sale, west of the square."},
       {"id": "hands", "rank": 1, "word": "Odd jobs", "gives": "People ask you for a hand, and pay for it."},
       {"id": "share", "rank": 2, "word": "Share", "gives": "A share of the village's purse, the morning after any day you were of use."},
       {"id": "quarrels", "rank": 2, "word": "Quarrels", "gives": "The small quarrels come to your desk first."},

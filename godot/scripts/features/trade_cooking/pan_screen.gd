@@ -233,7 +233,7 @@ func _called(id: String) -> String:
 	if id == AGAIN:
 		return Text.t(words["again"]) % Cooking.name_of(Cooking.again(GameState))
 	var notes: Array = Cooking.stuff(id)["notes"]
-	return Catalog.item_name(id) + ("" if notes.is_empty() else ": " + Cooking.listed(notes))
+	return Catalog.item_name(id) if notes.is_empty() else Text.t("%s: %s") % [Catalog.item_name(id), Cooking.listed(notes)]
 
 
 func _acts() -> void:

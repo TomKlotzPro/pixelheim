@@ -51,6 +51,17 @@ static func step_of(entry: Dictionary) -> int:
 	return Trades.LEVELS.find_custom(func(level: int) -> bool: return level >= level_of(entry))
 
 
+## Whose seal brings a recipe one doesn't know yet.
+static func brought_by(entry: Dictionary) -> String:
+	var who: String = Npcs.by_id(Trades.by_id(entry["job"]["id"])["teacher"], [])["name"]
+	match step_of(entry):
+		Trades.APPRENTICE:
+			return Text.t("%s shows it once the first seal is yours.") % who
+		Trades.COMPANION:
+			return Text.t("%s shows it once the second seal is yours.") % who
+	return Text.t("%s shows it once the third seal is yours.") % who
+
+
 ## Known, or what the next seal brings.
 static func near(entry: Dictionary, hero: HeroState) -> bool:
 	return step_of(entry) <= Trades.step(entry["job"]["id"], hero) + 1 or knows(entry, hero)

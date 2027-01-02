@@ -106,7 +106,7 @@ static func _brings(world: World) -> bool:
 	var paid := Angling.bring(row, GameState)
 	Sound.play("coin_gain")
 	world.fx.float_text(Text.t("+%d gold") % paid, world.player.position + WorldFx.OVER_THING, UiStyle.GOLD)
-	world.messages.flash("%s: %s" % [beside["npc"]["name"], row["thanks"]])
+	world.messages.flash(Text.t("%s: %s") % [beside["npc"]["name"], row["thanks"]])
 	return true
 
 

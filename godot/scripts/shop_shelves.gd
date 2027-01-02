@@ -48,6 +48,8 @@ func lay() -> void:
 	if buying and not page.rows.is_empty():
 		shelf = page.selected / goods
 	shelf = clampi(shelf, 0, pages - 1)
+	# How many lines the strip hanging over each place takes, by its column.
+	var hangs := {}
 	for place in mini(goods, wares.size() - shelf * goods):
 		var one := wares[shelf * goods + place]
 		var at := place_of(place)
@@ -56,8 +58,9 @@ func lay() -> void:
 		var lines := _good(on, {
 			"icon": one["icon"], "label": String(one["label"]) + (" \u00d7%d" % one["count"] if int(one.get("count", 1)) > 1 else ""),
 			"words": String(one.get("price", "")) if free else Text.thousands(int(one["cost"])), "coin": not free,
-			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "better": _better(one), "rarity": InventoryState.rank(one.get("piece", {})),
+			"kind": "owned" if free else "" if one["enabled"] else "dear", "sign": _sign(one), "better": _better(one), "rarity": InventoryState.rank(one.get("piece", {})), "under": hangs.get(at.x, 1),
 		}, at.x, at.y, chosen)
+		hangs[at.x] = lines
 		if chosen:
 			page.loop(on, "shop/loop_%s%d" % ["large_" if _large != "" else "", lines], at.x, at.y)
 			off_shelf = Vector2(at.x + float(m["good"]["edge"]), _board_of(place) + 1)
@@ -178,8 +181,9 @@ func lay_bench(tab: CounterTab, row: Dictionary) -> void:
 # ---- a thing on a board ----------------------------------------------------------------
 
 ## A thing standing on a board, `x` its middle and `y` the board's top: its
-## "icon" (two deep where it comes in piles, pencilled when it can't be had:
-## "kind" "dear" or "lack"), a tag with its "words" (after a coin, unless
+## "icon" (two deep where it comes in piles, but not "under" a strip of two
+## lines, whose words it hid; pencilled when it can't be had: "kind" "dear" or
+## "lack"), a tag with its "words" (after a coin, unless
 ## told), and its "label" on a strip under it, lit when `chosen`. Gives how
 ## many lines the strip took.
 func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> int:
@@ -189,7 +193,7 @@ func _good(on: Control, one: Dictionary, x: float, y: float, chosen: bool) -> in
 	var coin: bool = one.get("coin", false)
 	var kind := String(one.get("kind", ""))
 	var sketched := kind in ["dear", "lack"]
-	var piled: bool = one["icon"] in PILED and not sketched
+	var piled: bool = one["icon"] in PILED and not sketched and int(one.get("under", 1)) == 1
 	var behind := Vector2(g["pile"][0], g["pile"][1]) if piled else Vector2.ZERO
 	var long := roundf(Book.wide(words, int(tag["words"]["size"]), true) / Book.PX) + float(tag["paper"][0 if coin else 1])
 	var full := 16.0 + (behind.x + float(tag["gap"]) + long if words != "" else 0.0)
