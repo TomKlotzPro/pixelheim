@@ -478,6 +478,7 @@ SHELLS = {
     'kitchen': ('kitchen', 30, 14, [240], [(13, 4), (6, 6), (21, 6)], None),
     'garden': ('garden', 30, 14, [], [(9, 7), (14, 9), (21, 7)], None),
     'armoury': ('armoury', 30, 14, [], [(14, 6), (24, 6)], None),
+    'war': ('war', 27, 14, [72], [(13, 9), (5, 8), (21, 7)], 13),
 }
 SIDE = {  # the doors through side walls: which wall, and the upper of the two rows of the map it opens on. A room's and the hall's give on one passage
     'castle': (('left', 6), ('left', 12), ('left', 17), ('right', 6), ('right', 12), ('right', 17)), 'pets': (('right', 6),),
@@ -623,6 +624,48 @@ def library_floor(c, worn):
         c.shade(worn + (noise(c.h, c.w, 23, 108, 1.6) - .5) * .9 > .86, 1)
 
 
+def war_wall(c):
+    """The castle's stone again, under a long hanging of green cloth the draughts can't get through: a gilt rod, slow folds, a hem of gold."""
+    castle_wall(c)
+    yy, xx = grid_of(c)
+    fold = np.sin(xx / 5.1) + .6 * np.sin(xx / 2.3 + 1.7)
+    cloth = (yy >= 8) & (yy <= 27)
+    c.fill(cloth, 'moss', np.where(fold > .75, 2, np.where(fold < -.7, 0, 1)))
+    c.rect(0, 7, c.w - 1, 7, C('gilt', 2)); c.rect(0, 8, c.w - 1, 8, C('gilt', 0)); c.rect(0, 9, c.w - 1, 9, C('moss', 0))
+    c.rect(0, 25, c.w - 1, 25, C('gilt', 1)); c.rect(0, 26, c.w - 1, 26, C('moss', 0))
+    for x in range(1, c.w, 3):
+        c.dot(x, 27, C('gilt', 1)); c.dot(x + 1, 27, C('stone', 1)); c.dot(x + 2, 27, C('stone', 1))
+    for x in range(6, c.w, 12):                                               # the rings it runs on
+        c.rect(x, 6, x + 1, 8, C('gilt', 3)); c.dot(x + 1, 8, C('gilt', 1))
+
+
+def war_floor(c, worn):
+    """Dark boards, and let into them under the table the winds of the whole country: sixteen points of pale and red wood in a ring of oak."""
+    boards(c, 139, DARK, (6, 9), (50, 120), worn, .1)
+    yy, xx = grid_of(c)
+    mid, cy = c.w / 2 - .5, 87.5
+    x, y = (xx - mid) / 1.0, (yy - cy) / .78
+    far, turn = np.hypot(x, y), np.arctan2(y, x)
+    for r0, r1, ramp, t in ((84, 88, 'cocoa', 1), (78, 84, 'oak', 2), (76, 78, 'gilt', 1), (40, 42, 'oak', 2)):
+        c.fill((far >= r0) & (far < r1), ramp, t)
+    for k in range(16):                                                       # the small studs of the ring
+        a = (k + .5) * np.pi / 8
+        px, py = mid + np.cos(a) * 81, cy + np.sin(a) * 81 * .78
+        c.fill((np.abs(xx - px) + np.abs(yy - py)) < 2.4, 'gilt', 2)
+    for points, long, wide, off, light, dark in ((8, 62, 13, np.pi / 8, ('rust', 2), ('rust', 1)), (8, 74, 17, 0, ('hide', 4), ('hide', 2))):
+        for k in range(points):
+            a = off + k * 2 * np.pi / points
+            d = (turn - a + np.pi) % (2 * np.pi) - np.pi
+            along, side = far * np.cos(d), far * np.sin(d)
+            reach = np.where(along < wide, along, (long - along) * wide / (long - wide))
+            m = (along > 0) & (along < long) & (np.abs(side) < reach * .62)
+            c.fill(m & (side <= 0), *light); c.fill(m & (side > 0), *dark)
+    c.fill(far < 5, 'gilt', 2); c.fill(far < 3, 'gilt', 1)
+    strokes(c, 2, 2, c.w - 3, c.h - 3, 149, 300, (4, 10), .5)
+    if worn is not None:
+        c.shade((worn + (noise(c.h, c.w, 23, 151, 1.6) - .5) * .9 > .9) & (far < 88), -1)
+
+
 def armoury_floor(c, worn):
     """Broad boards that have had things dropped on them."""
     boards(c, 127, OLD, (6, 9), (46, 118), worn, .14)
@@ -632,7 +675,7 @@ GREAT = {  # a look of one whole room, never cut into small pieces
     'castle': (castle_wall, castle_floor, 'stone'), 'pets': (castle_wall, pets_floor, 'stone'),
     'chamber': (castle_wall, chamber_floor, 'stone'), 'library': (castle_wall, library_floor, 'stone'),
     'kitchen': (kitchen_wall, kitchen_floor, 'stone'), 'garden': (garden_wall, garden_floor, 'stone'),
-    'armoury': (castle_wall, armoury_floor, 'stone'),
+    'armoury': (castle_wall, armoury_floor, 'stone'), 'war': (war_wall, war_floor, 'stone'),
 }
 
 
@@ -642,6 +685,7 @@ SIGNS = {  # on the back wall of each way out of the hall, a cloth that says wha
     ('left', 17): (('rust', 2), ['....gggg....', '...g....g...', '..g......g..', '.gggggggggg.', '..GGGGGGGG..', '..ggggggGG..', '..ggggggGG..', '..ggggggGG..', '...ggggGG...', '...g....g...']),
     ('right', 6): (('hex', 1), ['.gggg.gggg..', 'gwwwwgwwwwg.', 'gwGGwgwGGwg.', 'gwwwwgwwwwg.', 'gwGGwgwGGwg.', 'gwwwwgwwwwg.', 'ggggwgwgggg.', '....ggg.....']),
     ('right', 12): (('wine', 2), ['.ggggggggg..', '.gGGGgwwwg..', '.gGGGgwwwg..', '.gGGGgwwwg..', '.ggggggggg..', '.gwwwgGGGg..', '..gwwgGGg...', '...gwgGg....', '....ggg.....', '.....g......']),
+    ('back', 27): (('moss', 1), ['g..........g', 'gg........gg', '.gg......gg.', '..gg....gg..', '...gg..gg...', '....gggg....', '.....gg.....', '.G..gggg..G.', '..GGg..gGG..', '..GG....GG..', '.G..G..G..G.']),
     ('right', 17): (('leaf', 1), ['........ggg.', '......ggGgg.', '....ggggGgg.', '...ggggGggg.', '..ggggGggg..', '..gggGgggg..', '..ggGgggg...', '..gGgggg....', '..G.........', '.G..........']),
 }
 
@@ -656,6 +700,33 @@ def sign(c, x, y, cloth, figure):
     c.fill(m & ~move(m, 0, -1), 'gilt', 1); c.fill(m & move(~move(m, 0, -1), 0, -1) & m, ramp, t - 1)
     c.rect(x, y, x + 15, y + 1, C('gilt', 1)); c.rect(x, y, x + 13, y, C('gilt', 3))
     c.map(x + 2, y + 5 + (10 - len(figure)) // 2, figure, {'g': C('gilt', 3), 'G': C('gilt', 1), 'w': C('plaster', 5)})
+
+
+def archway(c, x, y, seed):
+    """A way through the back wall, two cells wide (`x`, `y`: their corner): a stone arch, its two leaves folded back into the thickness of the
+    wall, and behind it a passage with somebody's candle at its end."""
+    yy, xx = grid_of(c)
+    u, v = xx - x, yy - y
+    def arch(half, top):
+        return (v <= 31) & (np.abs(u - 15.5) < half) & ((v >= top + half) | (np.hypot(u - 15.5, v - top - half) < half))
+    rim, hole = arch(16, 1), arch(11.5, 5.5)
+    c.fill(grow(rim) & ~rim & (v <= 31), 'stone', 0)
+    turn = np.degrees(np.arctan2(v - 17, u - 15.5))
+    stone = np.where(v < 17, ((turn + 180) // 22).astype(int), 20 + (v - 17) // 5)
+    c.fill(rim, 'stone', 3 + (stone * 7 % 3 == 0)); c.fill(rim & ((stone != move(stone, 1, 0)) | (stone != move(stone, 0, 1))) & rim, 'stone', 1)
+    c.fill(rim & ~move(rim, 1, 1), 'stone', 5); c.fill(rim & ~move(rim, -1, 0), 'stone', 2); c.fill(grow(hole) & ~hole & rim, 'stone', 1)
+    c.fill(hole, 'ink', 1); c.fill(hole & (v > 15), 'soot', 0)
+    end = (np.abs(u - 15.5) < 5) & (v >= 12) & (v <= 20)                      # the far door, a light in it
+    c.fill(end & hole, 'soot', 1); c.fill(end & (np.abs(u - 15.5) < 4) & (v >= 13), 'rust', 1)
+    c.rect(x + 15, y + 15, x + 16, y + 17, C('gilt', 3)); c.rect(x + 15, y + 18, x + 16, y + 20, C('hide', 4))
+    ground = hole & (v >= 21)
+    c.fill(ground, 'ash', np.where(v > 27, 2, 1)); c.fill(ground & ((v == 21) | (v == 25) | (v == 29)), 'soot', 1)
+    c.fill(ground & (np.abs(u - 15.5) < (v - 18) * .5), 'ash', np.where(v > 25, 3, 2))
+    for a, b in ((5, 7), (24, 26)):                                           # the leaves, edge on
+        c.fill(hole & (u >= a) & (u <= b), 'oak', 2); c.fill(hole & (u == (b if a < 10 else a)), 'oak', 0)
+        for k in (12, 26):
+            c.fill(hole & (u >= a) & (u <= b) & (v == k), 'blackiron', 3)
+    c.rect(x, y + 30, x + 31, y + 31, C('stone', 3)); c.rect(x, y + 30, x + 31, y + 30, C('stone', 5)); c.rect(x + 9, y + 30, x + 22, y + 30, C('stone', 4))
 
 
 def passage(c, right, row, seed, says=None):
@@ -720,6 +791,8 @@ def shell(name):
         ground.shade(np.hypot((xx - x) / 26, (yy - 5) / 9) + (noise(deep, inner, 9, seed + x + 2, 5) - .5) * .8 < .92, -1)
     ground.shade(yy < 3 + (noise(deep, inner, 13, seed) > .5) * 2, -1); ground.shade(xx < 2 + (noise(deep, inner, 11, seed + 1) > .5), -1)
     c.put(face, 32, 16); c.put(ground, 32, 48)
+    if name == 'castle':                                                      # to the war room, its cloth beside it
+        archway(c, 27 * 16, 16, seed); sign(c, 26 * 16 - 4, 17, *SIGNS['back', 27])
     for kind, n, x, y in (('top', inner, 32, 8), ('front', inner, 32, (h - 1) * 16), ('side_left', deep, 24, 48), ('side_right', deep, inner + 32, 48), ('side_left', 32, 24, 16), ('side_right', 32, inner + 32, 16)):
         s = Cel(n, 8)
         coping(s, seed + x + y, ramp)

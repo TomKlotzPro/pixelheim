@@ -141,6 +141,10 @@
       "home": {"text": "Bring her home: to the jetty, and %s", "said": ""}
     },
     "hush": "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea.",
+    "halfway": "Nobody gets off halfway. Forty years,\nI never allowed it. Back to the jetty.",
+    "rows_home_early": "Old Pike rows her home by himself. He'll be on Saltmere's jetty again tomorrow, from five till eleven in the morning.",
+    "rows_home": "Old Pike rows her home by himself. He says that one didn't count.",
+    "his_hours": "She won't sail without Old Pike. He's on this jetty every morning, from five till eleven.",
     "early": "Back already? I'd only just stopped holding on. ...Again, then. When you like.",
     "after_sail": [
       "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off.",

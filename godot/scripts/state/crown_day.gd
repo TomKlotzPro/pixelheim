@@ -86,13 +86,13 @@ static func _council(state: GameStateScript) -> Array[Dictionary]:
 	var camp := _to_free(state)
 	if not camp.is_empty():
 		var step := Text.t("Send the company out: %s (%d gold)") % [camp["land"], int(camp["cost"])]
-		out.append(_told("map", Text.t("The great map"), step, Text.t("Behind the council table. Clear the camp by a village, and the village may want to join you.") if castle else Text.t("By the council table, in the town hall: a pin for every camp on the roads."), "map_realm", Town.square(), castle).merged({"due": state.pack.gold >= int(camp["cost"])}, true))
+		out.append(_told("map", Text.t("The great map"), step, Text.t("In the war room, behind the council table. Clear the camp by a village, and the village may want to join you.") if castle else Text.t("By the council table, in the town hall: a pin for every camp on the roads."), "map_realm", Town.square(), castle).merged({"due": state.pack.gold >= int(camp["cost"])}, true))
 	var next := _to_sign(state)
 	if not next.is_empty():
 		var step := Text.t("Next at the council table: %s (%d gold)") % [next["name"], int(next["cost"])]
 		var leaderless := camp.is_empty() and Realm.out(state.settlement).is_empty() and state.pack.gold >= int(next["cost"]) \
 			and Realm.camps().any(func(entry: Dictionary) -> bool: return not Realm.is_free(entry["id"], state.settlement))
-		out.append(_told("table", Text.t("The council table"), step, Text.t("To the right of the throne: people to hire, great works to order.") if castle else Text.t("In the town hall, before the mayor's desk."), "table_council", Town.square(), castle).merged({
+		out.append(_told("table", Text.t("The council table"), step, Text.t("The war room, by the arch to the right of the throne: people to hire, great works to order.") if castle else Text.t("In the town hall, before the mayor's desk."), "table_council", Town.square(), castle).merged({
 			"due": (Guard.serving(state.progression.story_seen).is_empty() and (castle or state.pack.gold >= int(next["cost"]))) or leaderless}, true))
 	return out
 
@@ -130,7 +130,7 @@ static func _to_free(state: GameStateScript) -> Dictionary:
 ## hero's name lets them sign for.
 static func _to_sign(state: GameStateScript) -> Dictionary:
 	for hire: Dictionary in Town.guard()["hires"]:
-		if not state.has_seen(Guard.key(hire["id"])) and Standing.may(hire.get("needs", "guard"), state.progression, state.settlement):
+		if not state.has_seen(Guard.key(hire["id"])) and Standing.may(hire.get("needs", "guard"), state.progression, state.settlement) and Guard.trained(hire, state):
 			return hire
 	for work: Dictionary in Town.royal()["works"]:
 		if not Royal.stands(work["id"], state.settlement) and Standing.may("works", state.progression, state.settlement):

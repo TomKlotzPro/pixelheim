@@ -2,6 +2,7 @@
 # `field | says`, in the order of its functions.
 map | the map the hero stands on
 bank | on a map with streets: its street cells with water at a side and no bank between, 0 where every one has its bank (PIX-390)
+daylight | in a room with windows: how many of them have the day in their panes, of all
 decor | on a map in the open air: how many pieces of field decor its drawing grew, its trees, wheat, bushes, stumps and stones (PIX-304)
 detail | on a map in the open air: how many small things its open ground grew, tufts, clover, flowers, pebbles, twigs, reeds and sedge (PIX-305)
 entrance | the ways in drawn as entrances in their setting on this map, by look: mine, sea_cave, mountain_gate, vault_door, ice_stair (PIX-290)

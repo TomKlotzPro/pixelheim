@@ -1,5 +1,6 @@
 # The castle's hall, the house's fourth size: a room to be received in. One lives
-# in the six rooms off its side walls (RoomArt.WINGS, PetHome).
+# in the six rooms off its side walls (RoomArt.WINGS, PetHome); behind the back one,
+# by the arch to the right of the throne, the war room.
 id town_house
 spawn 19 18
 portal 19 20 map town 131 19
@@ -7,6 +8,8 @@ portal 1 6 map pet_room 27 7 barred pets
 portal 1 7 map pet_room 27 7 barred pets
 portal 37 6 map castle_library 2 7
 portal 37 7 map castle_library 2 7
+portal 27 1 map castle_war 13 11
+portal 28 1 map castle_war 13 11
 portal 1 12 map castle_chamber 27 7
 portal 1 13 map castle_chamber 27 7
 portal 37 12 map castle_armoury 2 7
@@ -22,7 +25,7 @@ key t trophy_shelf -
 key D door -
 map
 #######################################
-#######################################
+###########################DD##########
 ##.....h......................ttt....##
 ##...................................##
 ##...................................##

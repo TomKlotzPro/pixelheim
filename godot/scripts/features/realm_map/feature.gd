@@ -18,7 +18,7 @@ func every_second(world: World) -> void:
 		return
 	if not _pointed and RoomArt.at_council(world, MAP).has_area() and Guard.serving(GameState.progression.story_seen).size() > 1 and not GameState.has_seen(RealmScreen.READ):
 		_pointed = true
-		world.messages.log_here(Text.t("There are pins in the great map, by the council table."))
+		world.messages.log_here(Text.t("There are pins in the great map, behind the council table."))
 	var entry := Realm.back(GameState)
 	# Never out from under a hero who is in it.
 	if entry.is_empty() or world.foes.fought == entry["spawn"]:

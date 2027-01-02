@@ -53,6 +53,23 @@ func test_a_report_a_morning_handed_over_once() -> void:
 	after.free()
 
 
+## Tom: "more soldiers for my garrison".
+func test_the_squads_come_once_there_is_a_yard_to_drill_them_in() -> void:
+	state.pack.gold = 50000
+	Guard.sign_on(Guard.CAPTAIN, state)
+	assert_eq(Guard.sign_on("spears", state), "", "no yard yet")
+	assert_false(CrownDay._to_sign(state).get("id", "") in ["spears", "bows", "shields"], "and the Next line names none of them")
+	state.settlement.projects.append(Royal.YARD)
+	assert_ne(Guard.sign_on("spears", state), "")
+	assert_eq(Guard.squads(state.progression.story_seen), ["squad_ida", "squad_cob", "squad_wat"])
+	Guard.sign_on("bows", state)
+	Guard.sign_on("shields", state)
+	var all := Guard.squads(state.progression.story_seen)
+	assert_eq(all.size(), RealmBattle.SECOND_RANK.size(), "each has a place in the second rank")
+	for id in all:
+		assert_has(Soldier.SQUADS, id)
+
+
 func test_everybody_hired_is_somebody_at_a_post() -> void:
 	var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE)
 	for hire: Dictionary in Town.guard()["hires"]:

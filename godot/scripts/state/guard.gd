@@ -5,7 +5,9 @@ extends RefCounted
 ## town.json's `guard`: the head of the council signs for the captain first, at
 ## the council table, then for two more; whoever `needs` the company waits for a
 ## boss (Standing.may). Each is a villager at a post of their own from then on
-## (npcs.json), about the village until there is a castle to stand before. Each
+## (npcs.json), about the village until there is a castle to stand before. The three
+## squads come once there is a yard to drill them in (Tom: "more soldiers for my
+## garrison"), and fight beside the hero at the great camps (RealmBattle). Each
 ## morning the captain tells what the night's round found, and hands it over. The
 ## story ledger keeps who serves (`guard:<id>`), the house the day of the last
 ## report.
@@ -58,7 +60,23 @@ static func blocker(hire: Dictionary, state: GameStateScript) -> String:
 		return Text.t("The captain first: somebody has to give the orders.")
 	if not Standing.may(hire.get("needs", "guard"), state.progression, state.settlement):
 		return Text.t("The village can only feed three of them. The boss of Pixelheim could feed them all.")
+	if not trained(hire, state):
+		return Text.t("They're still learning which end to hold. Order the Muster Yard first.")
 	return "" if state.pack.gold >= int(hire["cost"]) else Text.t("Not enough gold.")
+
+
+## Whether the yard they are drilled in stands (a hire's `after`).
+static func trained(hire: Dictionary, state: GameStateScript) -> bool:
+	return not hire.has("after") or Royal.stands(hire["after"], state.settlement)
+
+
+## The squads' soldiers who serve: they go with the company to every great camp.
+static func squads(seen: Array[String]) -> Array[String]:
+	var out: Array[String] = []
+	for hire: Dictionary in serving(seen):
+		if hire.has("after"):
+			out.append_array(hire["who"])
+	return out
 
 
 ## Signed for and paid, at their post from now on: the table's line, "" when

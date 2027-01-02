@@ -9,6 +9,10 @@ battle-orcs | --map overworld --at 16,18 --town-tier 4 --level 14 --day 3 --hour
 battle-trolls | --map deepwood --at 8,24 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent trolls battle | battle=trolls.won;.wave.3;.foes.0;.up.5;.* realm=trolls;; | combat story
 battle-turncoats | --map greyhold --at 33,28 --town-tier 4 --level 16 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent turncoats battle | battle=turncoats.won;.wave.3;.foes.0;.up.5;.* realm=turncoats;; | combat story
 battle-yetis | --map frostgate --at 38,15 --town-tier 4 --level 18 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent yetis battle | battle=yetis.won;.wave.3;.foes.0;.up.5;.* realm=yetis;; | combat story
+# With the three squads signed for they are sixteen, behind their captain; more come out to meet them, and the day is won by more.
+battle-sixteen | --map overworld --at 16,22 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:spears,guard:bows,guard:shields --sent orcs | battle=orcs.waits;.16.there realm=;orcs.there; | combat story
+battle-orcs-sixteen | --map overworld --at 16,18 --town-tier 4 --level 14 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:spears,guard:bows,guard:shields --sent orcs battle | battle=orcs.won;.wave.3;.foes.0;.up.1\d;.* realm=orcs;; posts=orcs:3;Berta@.*Col@.*;pack@25,26 | combat story
+battle-yetis-sixteen | --map frostgate --at 38,15 --town-tier 4 --level 18 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:spears,guard:bows,guard:shields --sent yetis battle | battle=yetis.won;.wave.3;.foes.0;.up.1\d;.* realm=yetis;; | combat story
 # Felled among their own soldiers, the hero wakes at the inn with their purse as it was.
 battle-lost | --map overworld --at 16,18 --town-tier 4 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king --sent orcs hurt battle --wait 8 --lang en | map=town_inn gold=30 | combat story
 # At a small camp nobody asks: the company is at blows before the hero comes in sight, the old pack gone from there, and the Next line leads to it.

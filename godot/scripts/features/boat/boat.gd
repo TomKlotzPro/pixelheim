@@ -11,8 +11,9 @@ extends Node2D
 ## west, helps or hinders a little. Before her story is told (TaleBoat) she lies there bare,
 ## and whoever gets in goes nowhere: she drifts out a little, and comes back.
 
-## The hero out of her, on the shore.
+## The hero out of her, on the shore; and taken off her at sea by other means.
 signal came_ashore
+signal left_at_sea
 
 ## Over her mast and every pine.
 const Z_GULLS := 45
@@ -473,14 +474,15 @@ const MOUSE_NEAR := 24.0
 var _mouse_held := false
 
 
-## In the haze she comes about by herself and sails out of it, whatever the keys say.
+## In the haze she comes about by herself and sails out of it: the keys take her no further
+## in, only along it, or an isle in her way back held her there for good.
 func _handed_back(asked: Vector2) -> Vector2:
 	var back := Offing.back_in(Packs.cell_of(position), 3 if _hazed else 0)
 	if back != Vector2.ZERO and not _hazed and not GameState.has_seen(HAZED):
 		GameState.mark_seen(HAZED)
 		world.messages.flash(Text.t("The boat comes about by itself. It has been out there before."))
 	_hazed = back != Vector2.ZERO
-	return back if _hazed else asked
+	return (back + asked.slide(back)).normalized() if _hazed else asked
 
 
 const HAZED := "offing_haze"
@@ -513,9 +515,10 @@ func _move(by: Vector2) -> void:
 	if hit and not _clear(position):
 		# It came to lie there while she sailed: out of it first.
 		position = position.move_toward(_near(position), FALLS_OFF / Engine.physics_ticks_per_second)
-	elif hit and _asked() != Vector2.ZERO:
+	elif hit and (_hazed or _asked() != Vector2.ZERO):
 		var aside := Vector2.from_angle(heading).orthogonal()
-		for far: float in [8.0, 24.0, 48.0]:
+		# In the haze nobody steers her round a whole isle: she looks as far as its end.
+		for far: float in [8.0, 24.0, 48.0] + ([96.0, 160.0, 240.0] if _hazed else []):
 			var open: Array = [aside, -aside].filter(func(to: Vector2) -> bool: return _clear(position + to * far + Vector2.from_angle(heading) * 10.0))
 			if open.size() > 0:
 				var step: Vector2 = (open[0] as Vector2) * FALLS_OFF / Engine.physics_ticks_per_second
@@ -613,6 +616,7 @@ func _go_with() -> void:
 func _left() -> void:
 	_on_foot()
 	GameState.settlement.boat = {}
+	left_at_sea.emit()
 	queue_free()
 
 

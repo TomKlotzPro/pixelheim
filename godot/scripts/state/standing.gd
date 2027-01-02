@@ -100,9 +100,14 @@ static func asks(step: int, state: GameStateScript) -> Array[Dictionary]:
 static func laid(map_id: String, state: GameStateScript) -> Dictionary:
 	if map_id == RoomArt.HOME:
 		return {"named": told(state.progression.story_seen)}
+	var out := {}
+	if map_id == RoomArt.WAR_ROOM:
+		out["guard"] = Guard.serving(state.progression.story_seen).size()
+		for place: Dictionary in Realm.joined(state.settlement):
+			out[place["id"]] = 1
+		return out
 	if map_id != RoomArt.TOWN_HALL:
 		return {}
-	var out := {}
 	if may("quarrels", state.progression, state.settlement):
 		out["desk"] = 1
 	if may("guard", state.progression, state.settlement) and not Crowning.lives_in_castle(state.settlement):

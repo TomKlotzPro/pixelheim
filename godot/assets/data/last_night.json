@@ -24,7 +24,16 @@
         {"sheet": "guard_even", "at": [34, 23], "hire": "guard_even"},
         {"sheet": "guard_nan", "at": [31, 21], "hire": "guard_nan"},
         {"sheet": "guard_john", "at": [32, 20], "hire": "guard_john"},
-        {"sheet": "guard_wick", "at": [34, 20], "hire": "guard_wick"}
+        {"sheet": "guard_wick", "at": [34, 20], "hire": "guard_wick"},
+        {"sheet": "squad_ida", "at": [30, 20], "hire": "squad_ida"},
+        {"sheet": "squad_cob", "at": [31, 19], "hire": "squad_cob"},
+        {"sheet": "squad_wat", "at": [33, 19], "hire": "squad_wat"},
+        {"sheet": "squad_hild", "at": [30, 22], "hire": "squad_hild"},
+        {"sheet": "squad_brun", "at": [31, 23], "hire": "squad_brun"},
+        {"sheet": "squad_tuck", "at": [32, 24], "hire": "squad_tuck"},
+        {"sheet": "squad_moss", "at": [36, 20], "hire": "squad_moss"},
+        {"sheet": "squad_lark", "at": [32, 18], "hire": "squad_lark"},
+        {"sheet": "squad_fen", "at": [34, 18], "hire": "squad_fen"}
       ],
       "things": [],
       "says": "Guard's here. We only had to cross the road.",

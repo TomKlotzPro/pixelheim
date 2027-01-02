@@ -18,6 +18,11 @@ const SHEETS := {
 	"captain": "captain", "spear": "recruit_spear", "shield": "recruit_shield", "bow": "recruit_bow",
 	"odd": "guard_odd", "even": "guard_even", "nan": "guard_nan", "john": "guard_john", "wick": "guard_wick",
 }
+## The squads' (Guard.squads), by the arms they carry.
+const SQUADS := {
+	"squad_ida": "spear", "squad_cob": "spear", "squad_wat": "spear", "squad_moss": "bow", "squad_lark": "bow", "squad_fen": "bow",
+	"squad_hild": "shield", "squad_brun": "shield", "squad_tuck": "shield",
+}
 const BACK_FRAME := 1
 const LANDS := {"captain": 2, "spear": 2, "shield": 2, "bow": 3}
 ## How far a blade and a bow reach past half the foe's body, and how long a
@@ -43,6 +48,8 @@ const DRAWS_S := 4.0
 
 var battle: RealmBattle
 var kind := ""
+## Whose figure they have: one of a squad's their own (SQUADS), else their kind's.
+var sheet := ""
 ## How they wait ("stands", "sits", "dozes"), and the way they look there.
 var how := "stands"
 var looks := "up"
@@ -70,7 +77,9 @@ var done: bool:
 
 
 func _ready() -> void:
-	var art := Figures.villager(Faces.drawn_as(SHEETS[kind]))
+	if sheet == "":
+		sheet = SHEETS[kind]
+	var art := Figures.villager(Faces.drawn_as(sheet))
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = Figures.frames(art)
 	_rest_at = Vector2(0, Figures.lift(art))

@@ -1,0 +1,25 @@
+# The castle's war room, behind the hall's back wall, by the arch to the right of the
+# throne: the council's table, the great map and the guard's arms. No window: nobody
+# hears from outside what is said there.
+id castle_war
+spawn 13 11
+portal 13 12 map town_house 27 3
+key # wall -
+key . floor -
+key h hearth -
+key D door -
+map
+###########################
+###########################
+##..hhhhh................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+##.......................##
+#############D#############
+###########################

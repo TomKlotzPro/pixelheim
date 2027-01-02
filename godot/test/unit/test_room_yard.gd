@@ -12,9 +12,10 @@ func _size(key: String) -> Vector2i:
 	return MapData.load_tiered(key.get_slice("@", 0), [], maxi(1, int(key.get_slice("@", 1)))).size
 
 
-## Every room but the den under the Town Hall, which has the dark round it.
+## Every room but those with the dark round them: the den under the Town Hall,
+## and the war room, in the middle of the castle.
 func _round() -> Array:
-	return RoomArt.layouts().keys().filter(func(key: String) -> bool: return key != NightGuard.ROOM)
+	return RoomArt.layouts().keys().filter(func(key: String) -> bool: return key not in [NightGuard.ROOM, RoomArt.WAR_ROOM])
 
 
 func test_every_room_has_its_yard() -> void:

@@ -86,9 +86,18 @@ func interact(world: World, _cell: Vector2i) -> bool:
 			_talk(world, TaleBoat.PIKE, MastScene.words()["after_sail"].slice(1))
 		return true
 	if _by_her():
-		world.messages.flash(MastScene.words()["stern" if TaleBoat.rigged(GameState) or Tales.begun(TaleBoat.ID, GameState) else "mast_gone"])
+		var says := "his_hours" if Tales.beat(TaleBoat.ID, GameState).get("id", "") == "lesson" else "stern" if TaleBoat.rigged(GameState) or Tales.begun(TaleBoat.ID, GameState) else "mast_gone"
+		world.messages.flash(MastScene.words()[says])
 		return true
 	return false
+
+
+## E at sea with him aboard: nowhere but at the jetty, and he says so.
+func out_at_sea(_world: World) -> bool:
+	var aboard := _aboard()
+	if aboard != null:
+		aboard.refuses()
+	return aboard != null
 
 
 ## Of an evening: three times round the bell with him, or a while beside him.
@@ -146,6 +155,14 @@ func stepped(world: World) -> void:
 func _listen(world: World) -> void:
 	if is_instance_valid(Boat.here) and not Boat.here.came_ashore.is_connected(_ashore):
 		Boat.here.came_ashore.connect(_ashore.bind(world))
+		Boat.here.left_at_sea.connect(_rows_home.bind(world))
+
+
+## The hero gone from her at sea (the map's travel): he brings her back, and says when he
+## may be found again. Tom thought the tale broken, with him gone and nobody let into her.
+func _rows_home(world: World) -> void:
+	if _aboard() != null:
+		world.messages.flash(MastScene.words()["rows_home" if Tales.told(TaleBoat.ID, GameState) else "rows_home_early"])
 
 
 func _ashore(world: World) -> void:

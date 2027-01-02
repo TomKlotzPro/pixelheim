@@ -20,7 +20,7 @@ func _town(age: int) -> MapData:
 
 func test_the_map_grew_east_and_nothing_moved() -> void:
 	var map := MapData.load_by_id("town")
-	assert_eq(map.size, Vector2i(156, 44), "72 columns more, not a row")
+	assert_eq(map.size, Vector2i(156, 52), "72 columns more, and the far meadow's eight rows")
 	assert_eq(map.spawn, Vector2i(40, 30), "the square where it was")
 	assert_eq(map.tile_at(Yards.HOME), "door_shut", "home where it was")
 	for y in range(19, 21):

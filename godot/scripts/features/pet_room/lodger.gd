@@ -232,6 +232,32 @@ func comes() -> void:
 		_lead(was)._homeward = true
 
 
+## The one that came in with them, stroked there: whether it would rather stay by the fire.
+static func may_stay(world: World) -> void:
+	var one := world.pet
+	one.stroke()
+	await one.get_tree().create_timer(Pet.GLAD_S + 0.1, false).timeout
+	if not is_instance_valid(one) or world.pet != one or world.map.id != PetHome.ROOM or Screen.holds() > 0:
+		return
+	var box := preload("res://scripts/dialogue_box.gd").new()
+	box.npc = {"id": "lodger", "name": one.called, "head": one.head(), "lines": [Text.t("(%s looks at you, then at the fire.)") % one.called]}
+	box.choices = [Text.t("Come on, then"), Text.t("Stay by the fire")]
+	box.on_choice = func(index: int) -> void:
+		if index == 1:
+			stays(world)
+	world.add_child(box)
+
+
+## At home from now on, and off to its own place.
+static func stays(world: World) -> void:
+	var one := world.pet
+	world.pet = null
+	Pets.take(GameState.settlement, "")
+	GameState.save_now()
+	one.speak()
+	_lead(one)._homeward = true
+
+
 ## What it is at, for the report: asleep, sitting, about, or on its way.
 func doing() -> String:
 	return "leaves" if _leaves else "homeward" if _homeward else pet.doing() if _in else PetHome.ABOUT

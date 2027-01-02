@@ -216,8 +216,9 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 ## The villager `npc` in by the map's door, or out by one `at` a cell of it, for
 ## the place they have here.
 func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
-	var villager := stand_one(npc)
-	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
+	# Made there, not moved there: made at their place, they were seen before the throne
+	# and then falling to the door (Tom: "as if from nowhere").
+	var villager := stand_one(npc, at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
 	return villager
 
@@ -252,8 +253,8 @@ func receive(due: Array, prefix: String) -> void:
 			walk_in(who)
 
 
-## The villager `npc` (folk_of) made and stood at home.
-func stand_one(npc: Dictionary) -> Npc:
+## The villager `npc` (folk_of) made and stood at home, or on the cell they come in `by`.
+func stand_one(npc: Dictionary, by := Npc.NOWHERE) -> Npc:
 	var villager: Npc = preload("res://scripts/npc.gd").new()
 	villager.world = world
 	villager.data = npc
@@ -263,7 +264,8 @@ func stand_one(npc: Dictionary) -> Npc:
 	# the tree and holds it until physics runs - and the ending's tour
 	# holds the world the moment the town is drawn, so everyone stood at
 	# the map's corner through it (Morvax's bench empty).
-	villager.position = villager.place_of(Vector2i(int(npc["x"]), int(npc["y"])))
+	villager.comes_by = by
+	villager.position = villager.place_of(by if by != Npc.NOWHERE else Vector2i(int(npc["x"]), int(npc["y"])))
 	villager.add_to_group("decor")
 	villager.add_to_group("npcs")
 	world.actors.add_child(villager)

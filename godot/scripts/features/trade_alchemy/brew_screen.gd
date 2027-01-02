@@ -83,7 +83,7 @@ func _open() -> void:
 
 ## The cauldron empty, and the jars as the pack has them.
 func _begins() -> void:
-	work = Brewing.new(GameState.hero, GameState.pack.items, GameState.progression.story_seen, entry, _asked())
+	work = Brewing.new(GameState.hero, GameState.household.stock(), GameState.progression.story_seen, entry, _asked())
 	jars = work.jars()
 	bottles.assign(work.brews.filter(func(brew: Dictionary) -> bool: return brew["known"] and not brew["entry"].has("lesson")))
 	at = clampi(at, 0, (bottles.size() if up else jars.size()) - 1)
@@ -229,7 +229,7 @@ func _again() -> void:
 		return
 	var result := GameState.trade.craft(of["id"])
 	if not result["made"]:
-		say(Economy.craft_refusal(of, GameState.pack.items, GameState.hero.jobs), 2.4)
+		say(Economy.craft_refusal(of, GameState.household.stock(), GameState.hero.jobs), 2.4)
 		Sound.play("ui_deny", true, 1.0, -6.0)
 		return
 	_shows(of, result["count"], words["again"])

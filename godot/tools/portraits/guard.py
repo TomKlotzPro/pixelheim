@@ -124,9 +124,101 @@ def jem():
     s.cel(brush([(56, 67), (61, 54), (58, 41)], 8, 7.6, 6), IRON, edge=(1, 1)); s.hand('grip', 52, 28)
     return s
 
+def nasal(s, k=1, y=0):
+    """A plain iron cap, and the bar that comes down it to the end of the nose."""
+    P = lambda *pts: [(q[0] * k, q[1] * k + y, *q[2:]) for q in pts]
+    s.on(IRON, P((-13, -6, 1), (-12.6, -12), (-8, -17.4), (-1, -19.6), (6, -17), (10, -12), (10.4, -6, 1)), [P((3, -20), (11, -14), (11, -6), (5, -6), (6, -13))], [], [(0, 2.4, *P((-10, -10), (-7.6, -14), (-3.4, -16.6)))])
+    b = s.on(IRON, P((-13.8, -8, 1), (-6, -9.6), (1, -9.8), (10.8, -8, 1), (10.8, -4.6, 1), (1, -6.2), (-6, -6), (-13.8, -4.4, 1)), edge=(1, 1)); s.cast(b, 1)
+    for x in (-10, -5, 4, 8.4): s.put({s.dot(x * k, -7 * k + y)}, IRON[0], b)
+    s.cast(s.on(IRON, P((-1.8, -7, 1), (1.8, -7, 1), (1.6, 6, 1), (0, 7.4), (-1.6, 6, 1)), edge=(1, 1)), 1)
+
+def round_shield(s, x=48, y=52):
+    s.cel(oval(x, y, 14.6, 14.6), BRASS, edge=(1, 1)); f = s.cel(oval(x, y, 11.8, 11.8), RED, [oval(x + 4, y + 5, 9.4, 9) - oval(x - 1, y - 1, 10, 10)], edge=(1, 1)); s.put(near(oval(x, y, 7.4, 7.4)) & f, RED[2]); s.cel(oval(x, y, 4.4, 4.4), IRON, edge=(2, 1))
+
+def bow(s):
+    s.put({(47, y) for y in range(5, 63)}, LINEN[1]); s.cel(brush([(47, 3), (56.4, 14), (57.4, 33), (56.4, 51), (47, 64)], 2, 3.8, 2), WOOD, edge=(1, 1))
+    s.cel(brush([(56, 67), (61, 54), (58, 41)], 8, 7.6, 6), IRON, edge=(1, 1)); s.hand('grip', 52, 28)
+
+def beard(s, H, low=22, wide=0):
+    """Cut square, from ear to ear, the mouth left in it."""
+    s.on(H, [(-12.6 - wide, 0), (-13.4 - wide, 8), (-11, low - 5), (-5, low), (1, low + 1), (6, low - 2), (8.6, 14), (8, 8.6), (4.8, 10), (1, 9.8), (-3, 10.4), (-6.4, 11.6), (-9, 8.6), (-10.6, 2)], lit=[[(-11, 10), (-8, 15), (-4, low - 3), (-8, low - 4)]], lines=[(3, 1.6, (-10, 14), (-4, low - 2), (3, low - 1.6))], cast=False)
+
+def spearman(draw, skin, deg, H, **own):
+    s = Sitter(skin, (29, 28), deg, **own); dressed(s, 0, 3, None); crowned(s, 30, 62); draw(s, H); hat(s)
+    spear(s, 56); s.cel(brush([(62, 67), (62, 59), (58, 54)], 7, 7, 6), IRON, edge=(1, 1)); s.hand('grip', 51, 47); return s
+
+def side_locks(s, H, low=9):
+    s.on(H, [(-10, -7), (-14.4, -2), (-15, low - 4), (-12.6, low, 1), (-9.6, low - 2, 1), (-9, -4)], lines=[(3, 1, (-12.4, -3), (-13, low - 3)), (3, 1, (-10.6, -3), (-10.8, low - 4))], cast=False)
+
+def cob(s, H):
+    """He has one story, about a pike, and the beard to tell it with."""
+    side_locks(s, H, 6); s.face(2); s.eyes('soft', '5a7a64'); s.nose(.2, .4, .2, .8); s.brows(H, ((-10.4, -4), (-6.4, -5.4), (-2, -4.4)), ((1.8, -4.6), (4.4, -5.6), (7.2, -4)), 2.4); beard(s, H)
+    s.mouth('calm', .5); s.put(brush(s.T([(-5, 11), (.6, 9.8), (6, 10.8)]), 1, 2.2, 1), H[1], s.f)
+
+def ida(s, H):
+    """Nobody crosses without a good morning."""
+    s.on(H, [(-9, -8), (-15, -4), (-16.6, 3), (-16, 12), (-12.6, 16, 1), (-9, 13), (-8.6, -4)], lines=[(3, 1, (-13.6, -3), (-14, 4), (-13, 13)), (0, 1, (-15, -2), (-15.4, 6))], cast=False)
+    s.face(1); s.eyes('side', '4a2f28'); s.nose(0, .2, 0, .8); s.brows(H, ((-10.4, -4), (-6.4, -6), (-2, -4.8)), ((1.8, -3.8), (4.4, -4.6), (7.2, -3.4)), 2); s.mouth('wry', .55)
+    s.on(H, [(-12.4, -7), (-15, -1), (-14.4, 8), (-11.6, 12, 1), (-10, 4), (-8, -3.6), (-3, -6.4, 1)], lines=[(3, 1, (-13, -4), (-12.6, 6))], cast=False); s.on(H, [(6, -7), (10.6, -4), (12.6, 3), (12, 11, 1), (9.6, 8), (8.6, -1)], lines=[(3, 1, (9.4, -4), (10.8, 5))], cast=False)
+
+def wat(s, H):
+    """Third. He says the first half of it was luck."""
+    side_locks(s, H, 5); s.ear(); s.face(0); s.eyes('up', '5a7a94'); s.nose(-.4, .2, 0, .6); s.brows(H, ((-10.4, -4.4), (-6.4, -6.6), (-2, -5.6)), ((1.8, -5.6), (4.4, -6.4), (7.2, -4.4)), 1.6); s.mouth('smile', .4)
+    s.put({s.dot(*q) for q in ((-8, 5), (-6, 6.4), (-4.4, 4.8), (3.6, 5.4), (5.6, 4.6))}, s.S[2], s.f); s.on(H, [(-12.4, -6), (-13.8, 0), (-12.8, 5, 1), (-11, 0), (-9.6, 2, 1), (-8.6, -3), (-5, -1.4, 1), (-4, -5)], cast=False)
+
+def shielded(draw, skin, deg, H, at=(29, 27), **own):
+    s = Sitter(skin, at, deg, **own); dressed(s, 1, 2, None); draw(s, H); nasal(s); round_shield(s); return s
+
+def hild(s, H):
+    """She came for the soup. She stayed for the wall."""
+    s.on(H, [(-9, -8), (-14.6, -4), (-15.4, 3), (-13.6, 8), (-9, 6), (-8.6, -4)], lines=[(3, 1, (-13, -3), (-13.4, 4))], cast=False); s.face(1); s.eyes('calm', '5a7a94'); s.nose(.2, .2, 0, .4); s.brows(H, w=2); s.mouth('set', .5)
+    s.on(H, [(-12.4, -5), (-14.4, 0), (-13, 5), (-10.6, 1), (-9.6, -4)], cast=False)
+    for x, y in ((14, 37), (13.2, 42), (13, 47), (13.4, 52), (14.4, 57)): b = s.cel(oval(x, y, 4, 3.6), H, edge=(1, 1)); s.put(stroke([(x - 2, y - 1.6), (x + 1.6, y + 1.6)]), H[2], b)
+    s.cel([(11, 59.6, 1), (18, 59, 1), (18, 61.6, 1), (11, 62.4, 1)], RED, edge=(1, 1)); s.cel([(12, 62, 1), (17.4, 61.6, 1), (17, 67), (12.6, 67)], H, edge=(1, 1))
+
+def brun(s, H):
+    """He can't be moved. It has been tried, with a cow."""
+    s.ear(); s.face(2); s.eyes('stern', '4a2f28'); s.nose(.2, .6, .2, 1.4); s.brows(H, ((-10.4, -3.6), (-6.4, -4.6), (-2, -2.6)), ((1.8, -2.8), (4.4, -4.6), (7.2, -3.8)), 2.6); beard(s, H, 20, .6); s.mouth('set', .45)
+
+def tuck(s, H):
+    """The smallest of the three. He stands in the middle."""
+    s.face(0); s.eyes('side', '5f7a52'); s.nose(-.4, .2, 0, .6); s.brows(H, ((-10.4, -4.4), (-6.4, -6.4), (-2, -5.4)), ((1.8, -5.4), (4.4, -6.2), (7.2, -4.2)), 1.8); s.mouth('wry', .45)
+    s.put({s.dot(*q) for q in ((-8, 5), (-6, 6.4), (-4.4, 4.8), (-7, 7.6), (3.6, 5.4), (5.4, 6.2))}, s.S[2], s.f)
+    s.curls(H, 3.2, *[s.T([q])[0] for q in ((-13, -3), (-14.6, 2), (-13.8, 7), (-11.6, 11), (10.8, -3), (12, 2), (11, 7))])
+
+def archer(draw, skin, deg, H, hood=True, **own):
+    s = Sitter(skin, (28, 27), deg, **own)
+    for x, y, c in ((4, 23, SNOW), (11, 21, SNOW), (7.6, 18, GREEN)):
+        s.cel([(x - .4, y + 8), (x + .6, y + 8), (x + 1.6, 44), (x + .4, 44)], WOOD, edge=(0, 1)); s.cel([(x - 2, y + 2, 1), (x, y, 1), (x + 2, y + 2, 1), (x + 2.2, y + 10, 1), (x + .2, y + 12, 1), (x - 1.8, y + 10, 1)], c, edge=(1, 1))
+    s.cel([(1.6, 38, 1), (13, 35.6, 1), (18, 52), (6, 56)], LEATHER, edge=(1, 1)); s.cel([(1.6, 38, 1), (13, 35.6, 1), (13.8, 38.6, 1), (2.4, 41, 1)], LEATHER, edge=(2, 0))
+    dressed(s, -1, 3, None); crowned(s, 30, 62); K = GREEN
+    if hood: s.on(K, [(2, -17.6), (-7, -18.6), (-14.4, -13), (-18, -4), (-17.4, 7), (-19, 18), (-10, 24), (0, 25), (10, 21), (12.6, 12), (11.6, 0), (10, -10)], [[(4, -18), (13, -12), (14, 20), (8, 24), (9, 6)]], cast=False)
+    draw(s, H)
+    if hood:
+        ring = fill(s.T([(1, -17), (-7, -17.4), (-13.6, -11), (-16, -2), (-14.6, 9), (-9, 19), (-1, 23), (6, 20), (10.6, 11), (10.8, 0), (9, -10)])) - fill(s.T([(1, -10.6), (-5, -10.4), (-10, -6), (-11.6, 1), (-10.6, 9), (-6.6, 15.6), (-1.6, 18.6), (3, 17.6), (7, 11.4), (8, 3), (7.4, -6)]))
+        s.cast(s.cel(ring, K, [s.T([(3, -18), (13, -10), (13, 14), (6, 22), (7, 12), (8, 0)])], lines=[(0, 1.6, *s.T([(-8, -14), (-12.6, -8), (-14, 0)])), (3, 1, *s.T([(-11, 10), (-7, 17), (-1, 21)]))], edge=(1, 1)), 1)
+    bow(s); return s
+
+def moss(s, H):
+    """He shot an apple off a fence once. They still talk about the fence."""
+    s.face(3); s.eyes('smile', '5a7a94'); s.nose(.8, .8, .5); s.brows(H, ((-10.4, -3.8), (-6.4, -5.6), (-2, -4.4)), ((1.8, -4.6), (4.4, -5.6), (7.2, -3.8)), 2.6); beard(s, H, 20, -1.6); s.mouth('smile', .4)
+
+def lark(s, H):
+    """She hits what she looks at. So she is careful what she looks at."""
+    s.on(H, [(-9, -8), (-14, -4), (-14.6, 2), (-12.6, 6), (-9, 4)], cast=False); s.ear(); s.face(1); s.eyes('stern', '6a7a4a'); s.nose(0, .3, 0, .2); s.brows(H, ((-10.4, -4), (-6.4, -5), (-2, -3)), ((1.8, -3.2), (4.4, -5), (7.2, -4.2)), 1.8); s.mouth('calm', .5)
+    s.on(H, [(-12, -2, 1), (-14, -8), (-11, -14.6), (-4, -18), (3, -17.4), (8.6, -13), (10.4, -6), (9.4, -2, 1), (6, -7), (0, -8.6), (-7, -7)], lit=[[(-10, -12), (-5, -15.6), (-1, -15), (-7, -11)]], lines=[(3, 1, (-9, -7), (-4, -12), (3, -12.6))])
+    s.on(RED, [(-13.2, -8.6, 1), (-6, -11), (1, -11.4), (10, -9, 1), (10.2, -6.4, 1), (1, -8.6), (-6, -8.2), (-13.4, -5.8, 1)], edge=(1, 1)); s.cel([(13, 24, 1), (8, 26), (5, 33), (8, 36), (12, 31), (15, 27, 1)], H, edge=(1, 1))
+
+def fen(s, H):
+    """Nobody has ever seen him arrive."""
+    s.face(1); s.shaved(.3); s.eyes('low', '4a2f28'); s.nose(.2, .4, .2, 1); s.brows(H, ((-10.4, -3.8), (-6.4, -5), (-2, -4)), ((1.8, -4.2), (4.4, -5.2), (7.2, -3.8)), 2.2); s.mouth('calm', .45)
+
 def dyed(draw, cloth):
     """The same one of them in the country's cloth, when it isn't red (Realm.flag)."""
     s, other = draw(), dict(zip(RED, cloth)); s.px = {q: other.get(c, c) for q, c in s.px.items()}; return s
 
 CAST = {'captain': captain, 'guard_odd': lambda: twin(True), 'guard_even': lambda: twin(False), 'guard_nan': nan, 'guard_john': john, 'guard_wick': wick, 'recruit_spear': ned, 'recruit_shield': bess, 'recruit_bow': jem}
+CAST.update({'squad_cob': lambda: spearman(cob, 'tan', -2, COPPER, jaw=.8, cheek=.6), 'squad_ida': lambda: spearman(ida, 'brown', 2, JET, k=.98, cheek=.6), 'squad_wat': lambda: spearman(wat, 'fair', -3, BROWN, k=.96, jaw=-.4),
+             'squad_hild': lambda: shielded(hild, 'pale', 2, STRAW, jaw=.4, cheek=.4), 'squad_brun': lambda: shielded(brun, 'brown', -2, JET, k=1.06, jaw=1.4, chin=.4), 'squad_tuck': lambda: shielded(tuck, 'fair', 3, AUBURN, (29, 29), k=.92, jaw=-.6),
+             'squad_moss': lambda: archer(moss, 'pale', 2, SNOW, jaw=-.6, cheek=-.4), 'squad_lark': lambda: archer(lark, 'tan', -2, AUBURN, False, k=.98, jaw=-.4), 'squad_fen': lambda: archer(fen, 'brown', 3, JET, jaw=.2)})
 CAST.update({'%s_%s' % (name, dye): lambda draw=CAST[name], cloth=cloth: dyed(draw, cloth) for name in tuple(CAST) for dye, cloth in (('blue', BLUE), ('green', GREEN), ('plum', PLUM))})

@@ -33,12 +33,11 @@ const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
 const RIVER_FIELD := Rect2i(62, 30, 3, 3)
-## Where the sheep graze once the Royal Gardens have their meadow: along the river,
-## below the south street's west end (further on they hid the lava's stones, LavaCourse).
-const SOUTH_BANK := Rect2i(3, 35, 11, 1)
-## The guardhouse and the crown's butt (Yards): with either there the cattle
-## have no field left but people to stand on, and are out in the orchard (REACH).
-const FIELD_TAKEN: Array[Vector2i] = [Vector2i(62, 31), Vector2i(60, 35)]
+## Across the river, by the bridge: where the sheep graze once the Royal Gardens have
+## their meadow, and west of them the cattle, once the guardhouse stands in their field.
+const FAR_MEADOW := Rect2i(27, 39, 18, 7)
+const FAR_FIELD := Rect2i(9, 40, 15, 6)
+const GUARDHOUSE := Vector2i(62, 31)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
@@ -114,9 +113,9 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var pen: Rect2i = MARENS_YARD if wary and KINDS[entry["sheet"]] in ["hen", "chick"] else entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
-			area = _grazing(map, kept, SOUTH_BANK)
-		elif pen == RIVER_FIELD and FIELD_TAKEN.any(func(cell: Vector2i) -> bool: return kept.has(cell)):
-			continue
+			area = _grazing(map, kept, FAR_MEADOW)
+		elif pen == RIVER_FIELD and kept.has(GUARDHOUSE):
+			area = _grazing(map, kept, FAR_FIELD)
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]

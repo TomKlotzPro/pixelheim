@@ -10,7 +10,8 @@ const FIELD := Rect2(804, 420, 216, 154)
 const PEN := Rect2(920, 530, 104, 46)
 const GATE := Vector2(920, 560)
 const GAP := 30.0
-const CROOK := Vector2i(55, 33)
+## On the green's edge, not in the street.
+const CROOK := Vector2i(55, 32)
 ## Where they are as one comes: in twos and threes, Clover by herself.
 const SPOTS: Array[Vector2] = [Vector2(868, 500), Vector2(828, 448), Vector2(842, 462), Vector2(848, 440), Vector2(930, 440), Vector2(946, 454), Vector2(984, 486), Vector2(1000, 472), Vector2(880, 436)]
 ## How many of them there are, by the village's age.

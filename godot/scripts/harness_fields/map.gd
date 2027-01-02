@@ -14,6 +14,12 @@ func field_bank() -> String:
 	return str(Streets.on_water(world.map.grid, world.view.streets).size())
 
 
+func field_daylight() -> String:
+	if world.view == null or not RoomArt.is_room(world.map.id) or world.view.day_glows.is_empty():
+		return ""
+	return "%d/%d" % [world.view.day_glows.filter(func(pane: Node2D) -> bool: return is_instance_valid(pane) and pane.visible).size(), world.view.day_glows.size()]
+
+
 func field_decor() -> String:
 	if world.view == null or not PunyTerrain.is_outdoor(world.map.grid):
 		return ""

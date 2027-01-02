@@ -12,13 +12,16 @@ class_name RoomArt
 const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_hall", "town_house", "observatory", "keep", "morvax_forge", "pet_room"]
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "castle_garden"]
-## Rooms with no window to the day: Morvax's forge is cut into the rock.
-const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den", "home_back_room"]
+## Rooms with no window to the day: Morvax's forge is cut into the rock, the war room
+## is the castle's innermost.
+const WINDOWLESS := ["morvax_forge", "castle_war", "town_cellar", "town_den", "home_back_room"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
 const TOWN_HALL := "town_hall"
 ## The castle's rooms off its hall, as much home as the hall is (`at_home`).
-const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"]
+const WINGS: Array[String] = ["castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury", WAR_ROOM]
+## The council sits in this one: its table, the great map, the guard's arms.
+const WAR_ROOM := "castle_war"
 ## Fixtures an improvement brings (PIX-628): the manor's cauldron is the herb
 ## rack's last step, its cell open floor until then.
 const HOME_FIXTURES := {"cauldron": ["herbs", 3]}
@@ -141,11 +144,11 @@ static func in_hall(world: World, name: String) -> Rect2i:
 	return placed(HOME + world.map.variant, name) if world.map != null and world.map.id == HOME else Rect2i()
 
 
-## Where the council's `name` stands on this map: in the castle's hall, or in
-## the town's until there is one.
+## Where the council's `name` stands on this map: in the castle's war room, or in
+## the town's hall until there is one.
 static func at_council(world: World, name: String) -> Rect2i:
 	if world.map == null or world.map.id != TOWN_HALL:
-		return in_hall(world, name)
+		return placed(WAR_ROOM, name) if world.map != null and world.map.id == WAR_ROOM else Rect2i()
 	return Rect2i() if Crowning.lives_in_castle(GameState.settlement) else in_town_hall(name)
 
 

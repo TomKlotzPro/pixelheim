@@ -128,6 +128,8 @@ func _physics_process(delta: float) -> void:
 static func leave(world: World) -> void:
 	Takings.leave(GameState)
 	PurseThings.lay(world.view)
+	if Takings.mat(GameState) > 0:
+		world.messages.flash(Text.sum(Town.takings()["left"], Takings.mat(GameState)))
 
 
 ## The step before the door of `place`: for the bank, hers till Mirelle has one, and

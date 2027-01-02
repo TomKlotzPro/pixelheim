@@ -190,7 +190,7 @@ static func of_step(step: Dictionary, progression: ProgressionState, settlement:
 			var project := Town.project(String(when.get("projectId", "")))
 			var asked: Dictionary = project.get("cost", {}).get("items", {})
 			var price := int(project.get("cost", {}).get("gold", 0))
-			var lacking := _at_growth(lead, asked, _unspoken_for(items, progression))
+			var lacking := _at_growth(lead, asked, _unspoken_for(Household.with_stores(items, settlement), progression))
 			if lacking == "":
 				# One board of two on the square: in sight, the arrow stands over it.
 				lead["over"] = BOARD_TALL

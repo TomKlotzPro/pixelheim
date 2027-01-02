@@ -53,6 +53,9 @@ func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 	Guard.take(state)
 	for work: Dictionary in Town.royal()["works"]:
 		Royal.order(work["id"], state)
+	assert_eq(_steps(), ["Send the company out: The east road (600 gold)", "Next at the council table: The bridge's spears (2400 gold)"], "the yard stands: there are squads to sign for")
+	for hire: Dictionary in Town.guard()["hires"]:
+		state.mark_seen(Guard.key(hire["id"]))
 	assert_eq(_steps(), ["Send the company out: The east road (600 gold)"], "all signed, all told")
 
 

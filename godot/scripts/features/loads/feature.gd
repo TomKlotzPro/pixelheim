@@ -61,7 +61,7 @@ func _back_up(world: World) -> void:
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	var there := LoadsLayer.at(world.view, cell)
-	return LoadsLayer.box(there["id"], cell) if there.get("what", "brought") != "brought" else null
+	return LoadsLayer.box(there["id"], cell, there["what"] == "waits") if there.get("what", "brought") != "brought" else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:

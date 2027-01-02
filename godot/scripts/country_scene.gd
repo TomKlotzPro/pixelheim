@@ -4,7 +4,7 @@ extends Node2D
 ## What is laid out for the birth of the country (Country): on the square the
 ## red carpet, and either side of the fountain the standard that stays there
 ## (Yards.COUNTRY), its flag changing with the answer lit; then the flag let
-## down along the north wall, one after the other. In the castle's hall, for
+## down along the north wall, one after the other. In the castle's war room, for
 ## the council table to change it, the one standard by the table. RevealScreen
 ## puts it there as its tour opens and takes it away as it goes.
 
@@ -19,8 +19,8 @@ const VILLAGE := {
 const CROWD: Array[Vector2i] = [
 	Vector2i(36, 27), Vector2i(44, 27), Vector2i(44, 28), Vector2i(36, 29), Vector2i(44, 29), Vector2i(35, 28), Vector2i(45, 28), Vector2i(35, 29), Vector2i(45, 29),
 ]
-## In the castle's hall, clear of the council table.
-const BY_THE_TABLE := Vector2i(34, 7)
+## In the castle's war room, clear of the council table.
+const BY_THE_TABLE := Vector2i(18, 8)
 ## Where the camera looks at the wall from, and at the feast.
 const WALL := Vector2(30.5 * MapView.TILE, 4.5 * MapView.TILE)
 const SUPPER := Vector2(37.5 * MapView.TILE, 27.0 * MapView.TILE)

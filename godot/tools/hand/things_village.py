@@ -1622,10 +1622,14 @@ def window_box_cat():
     return done(c, 13)
 
 
-def kites_two():
-    """One kite made into two (Desk): the same aprons, half each, on a stick apiece till there's a wind."""
+def kites_two(turns=False):
+    """One kite made into two (Desk): the same aprons, half each, on a stick apiece till there's a wind. `turns`: the one they kept, and whose day it is, on a slate by it."""
     c, yy, xx = canvas(44, 44)
-    for cx, cy, g, left, right, way in ((12, 12, 37, 'wine', LINEN, -1), (29, 16, 38, LINEN, 'wine', 1)):
+    if turns:
+        post(c, 31, 24, 37, (4, 2, 1), T)
+        lay(c, lambda n: (n.rect(25, 14, 39, 27, C(T, 3)), n.rect(25, 14, 39, 14, C(T, 5)), n.rect(25, 27, 39, 27, C(T, 1)), n.rect(27, 16, 37, 25, C('slate', 0)),
+                          n.map(28, 17, ['ww.w', '....', 'w.www', '....', 'www.w', '....', 'WW.W'], {'w': C('plaster', 5), 'W': C('plaster', 3)})))
+    for cx, cy, g, left, right, way in ((12, 12, 37, 'wine', LINEN, -1), (29, 16, 38, LINEN, 'wine', 1))[:1 if turns else 2]:
         rod(c, [(cx, cy + 4), (cx + way, g)], .8, O, 3)
         pts = [(cx + way * (4 + round(1.6 * np.sin(i / 1.7))), cy + 7 + i) for i in range(11)]
         lay(c, lambda n: [n.dot(x, y, C(LINEN, 4)) for x, y in pts] and [n.map(pts[i][0] - 1, pts[i][1], ['oOo', 'o.o'], {'o': C(r, t), 'O': C(r, t - 1)}) for i, r, t in ((4, 'wine', 3), (9, LINEN, 5))])
@@ -1654,7 +1658,7 @@ def pieces():
         p['fence_5_' + kind], p['fence_5_%s_snow' % kind] = fence(5, False, kind), fence(5, True, kind)
     p.update(tag_bell=tag_bell(), hopscotch=hopscotch(), school_slate=school_slate(), dye_tubs=dye_tubs(), sundial=sundial(), bird_table=bird_table(), window_box_cat=window_box_cat())
     p.update(planter=planter(), planter_2=planter(2), planter_3=planter(3))
-    p.update(washing_green=washing(4), bucket_forge=bucket(True), kites_two=kites_two())
+    p.update(washing_green=washing(4), bucket_forge=bucket(True), kites_two=kites_two(), kite_turns=kites_two(True))
     for n in (1, 2, 3):
         p['washing_%d' % n], p['pot_%d' % n], p['grave_%d' % n] = washing(n), pot(n), grave(n)
     for name, n, tools in (('1', 1, False), ('1_2', 1, True), ('2', 2, False), ('3', 3, False), ('4', 4, False)):

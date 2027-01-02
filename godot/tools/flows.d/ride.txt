@@ -17,6 +17,6 @@ ride-burns-camp | --map overworld --at 76,47 --town-tier 4 --level 21 --pet drag
 # Two steps towards the dragon, a soldier by it: E gets on it.
 ride-before-soldier | --map overworld --at 83,45 --town-tier 4 --house-tier 4 --level 14 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins --freed goblins --pet dragonet:4:ember:Braise --walk l,l --keys wait,e --wait 0.3 | open=none ride=[mrf].*:.* | travel town
 # The woods are no place to come down: the bank before them is, and it says so.
-ride-lands-off-trees | --map town --at 49,34 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise ride --fly d:4,hover:12,land --lang en | map=town ride=no save=town\(\d+, 3[1-5]\) plate=Not there, it says\..* | travel town
+ride-lands-off-trees | --map town --at 49,34 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise ride --fly d:8,hover:12,land --lang en | map=town ride=no save=town\(\d+, 4\d\) plate=Not there, it says\..* | travel town
 # North out of the village one is before its walls and stays there: it flipped over the line for ever, no key out of it.
 ride-out-north | --map town --at 34,14 --town-tier 4 --level 21 --pet dragonet:4:ember:Braise charted ride --fly u:6,hover:30 | map=overworld ride=flies:up:.* save=overworld.* | travel town

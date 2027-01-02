@@ -124,11 +124,11 @@ func _info() -> String:
 		"nook":
 			# A page beside the list, as every fixture has (PIX-639: the
 			# list stood alone, the left half empty): the brews in the pack.
-			var lines: Array[String] = [Text.t("In your pack:")]
+			var lines: Array[String] = [Text.t("In your pack and the barrel:")]
 			for combine: Dictionary in Town.nook_combines():
 				for id: String in [combine["from"], combine["to"]]:
 					# Counted as everywhere else (PIX-689: « x0 » here, « 2 × » in its message).
-					var line := Text.count(int(GameState.pack.items.get(id, 0)), Catalog.item_name(id))
+					var line := Text.count(int(GameState.household.stock().get(id, 0)), Catalog.item_name(id))
 					if line not in lines:
 						lines.append(line)
 			return "\n".join(lines)
@@ -171,7 +171,7 @@ func _rows() -> Array[Dictionary]:
 				var from: String = combine["from"]
 				out.append(_row_for(
 					combine["to"], Text.t("distil"), Text.t("%s into %s") % [Text.count(2, Catalog.item_name(from)), Catalog.item_name(combine["to"])],
-					Text.t("have %d") % pack.items.get(from, 0), pack.items.get(from, 0) >= 2,
+					Text.t("have %d") % GameState.household.stock().get(from, 0), GameState.household.stock().get(from, 0) >= 2,
 					func() -> String: return GameState.household.combine_potions(from), "It takes two.",
 				))
 	return out
@@ -185,7 +185,7 @@ func _all_away() -> Dictionary:
 	var many := going.reduce(func(sum: int, id: String) -> int: return sum + int(GameState.pack.items[id]), 0) as int
 	return {
 		"icon": art("shared/satchel"), "label": Text.t("Put it all away"), "note": "×%d" % many if many > 0 else "", "verb": Text.t("put away"),
-		"words": Text.t("Everything but your potions, your food and what a quest is waiting for.") if tab == 0 else Text.t("Everything under this tab, but what a quest is waiting for."),
+		"words": Text.t("Everything but your potions, your food and what a quest is waiting for. Any bench in the country can still use it.") if tab == 0 else Text.t("Everything under this tab, but what a quest is waiting for."),
 		"enabled": many > 0, "why": "Nothing left here that wants putting away.",
 		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(of),
 	}

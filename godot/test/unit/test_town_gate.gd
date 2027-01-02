@@ -199,7 +199,7 @@ func test_the_gate_after_the_fire_and_mended() -> void:
 func test_the_wall_is_one_piece_a_cell() -> void:
 	var plan := Rampart.plan(MapData.load_by_id("town").grid, "town")
 	var pieces: Dictionary = plan["pieces"]
-	for corner: Array in [[Vector2i(1, 2), "rampart_6"], [Vector2i(82, 2), "rampart_14"], [Vector2i(154, 2), "rampart_12"], [Vector2i(1, 43), "rampart_3"], [Vector2i(82, 43), "rampart_11"], [Vector2i(154, 43), "rampart_9"]]:
+	for corner: Array in [[Vector2i(1, 2), "rampart_6"], [Vector2i(82, 2), "rampart_14"], [Vector2i(154, 2), "rampart_12"], [Vector2i(1, 51), "rampart_3"], [Vector2i(82, 51), "rampart_11"], [Vector2i(154, 51), "rampart_9"]]:
 		assert_eq(pieces[corner[0]], corner[1], "the stone turns the corner at %s" % corner[0])
 		assert_true(plan["towers"].has(corner[0]), "a tower on it")
 	assert_eq(plan["towers"].size(), 6, "and nowhere else")

@@ -767,12 +767,9 @@
       ["window_tall", 14, 0, 10],
       ["cloth_royal", 17, 0],
       ["window_tall_2", 23, 0, -10],
-      ["banner_letter", 26, 0, 4],
-      ["window_leaded", 27, 0, 8],
       ["window_leaded", 33, 0, 8],
       ["dais", 16, 2],
       ["rug_green", 6, 4],
-      ["rug_teal", 30, 8, 8],
       ["rug_chequer", 6, 12, 2, 6],
       ["door_mat", 19, 19],
       ["throne", 18, 2, 0, 2],
@@ -793,16 +790,16 @@
       ["chair_right", 6, 13],
       ["chair_left", 9, 13, 4],
       ["shelf_own", 30, 2],
-      ["map_realm", 33, 6],
-      ["table_council", 31, 8],
-      ["chair_right", 30, 9, 4],
-      ["chair_left", 36, 9, -4],
       ["guard_stand", 16, 19, -8],
       ["guard_stand_2", 21, 19, 8],
       ["bench_waiting", 9, 18],
       ["bench_waiting_2", 27, 18],
       ["plant_1", 12, 19],
-      ["plant_2", 26, 19]
+      ["plant_2", 26, 19],
+      ["rug_teal", 27, 8],
+      ["table_round", 29, 9],
+      ["armchair", 27, 9, 2],
+      ["armchair_2", 32, 9, -2]
     ],
     "improved": {
       "named:1": [["named_page", 5, 0]],
@@ -810,7 +807,7 @@
       "named:3": [["named_two", 5, 0], ["named_whistle", 29, 0]],
       "named:4": [["named_two", 5, 0], ["named_whistle", 29, 0], ["named_ledger", 35, 0]],
       "evening:1": [["table_feast", 14, 8], ["table_feast_2", 22, 8], ["table_feast_2", 14, 12], ["table_feast", 22, 12]],
-      "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 27, 3]],
+      "gifts:1": [["gift_boat", 15, 4], ["gift_ore", 23, 4], ["gift_shield", 13, 0, 6], ["gift_ice", 33, 3]],
       "banquet:1": [
         ["", 15, 19, 3, 1],
         ["", 21, 19, 3, 1],
@@ -1080,6 +1077,42 @@
       "herbs:1": [["herb_square_1", 20, 7], ["drying_frame", 20, 11]],
       "herbs:2": [["herb_square_2", 20, 7], ["drying_frame", 20, 11]],
       "herbs:3": [["herb_square_2", 20, 7], ["drying_frame", 20, 11], ["cauldron_arbour", 22, 5]]
+    }
+  },
+  "castle_war": {
+    "shell": "war",
+    "sheet": "indoors_war",
+    "pieces": [
+      ["hearth_hall", 4, 2],
+      ["log_basket", 2, 2],
+      ["armchair", 3, 4, 2, -2],
+      ["armchair_2", 9, 4, -2, -2],
+      ["hung_crown", 13, 0],
+      ["map_realm", 12, 4],
+      ["candelabra", 11, 4, -4],
+      ["candelabra", 15, 4, 4],
+      ["table_council", 11, 6],
+      ["chair_right", 10, 7, 4],
+      ["chair_left", 16, 7, -4],
+      ["rail_bare", 19, 0, 8],
+      ["candelabra", 7, 9],
+      ["candelabra", 19, 9],
+      ["desk_letters", 2, 7],
+      ["chest_in", 2, 10],
+      ["bench_waiting", 21, 11],
+      ["guard_stand", 9, 11],
+      ["guard_stand_2", 16, 11],
+      ["boots", 23, 5]
+    ],
+    "improved": {
+      "guard:1": [["rack_spears", 19, 2, 4]],
+      "guard:3": [["rack_spears", 19, 2, 4], ["rack_swords", 21, 2, 2]],
+      "guard:5": [["rack_spears", 19, 2, 4], ["rack_swords", 21, 2, 2], ["rack_polearms", 23, 2]],
+      "saltmere:1": [["hung_saltmere", 10, 0]],
+      "mirefen:1": [["hung_mirefen", 11, 0, 8]],
+      "greyhold:1": [["hung_greyhold", 14, 0, 8]],
+      "blackiron:1": [["hung_blackiron", 16, 0]],
+      "frostgate:1": [["hung_frostgate", 17, 0, 8]]
     }
   }
 }

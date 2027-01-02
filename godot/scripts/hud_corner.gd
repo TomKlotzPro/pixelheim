@@ -13,6 +13,8 @@ const PLATE := Vector2(314, 112)
 const MEDALLION := Vector2(10, 0)
 ## Where the tubes begin in it, and the line over them a companion's has.
 const TUBES := 24.0
+## The room « Too heavy » takes over them.
+const HEAVY := 27.0
 const COMPANY_FOOT := 21.0
 ## What wears on the hero and fills the health's tube with its own colour
 ## while it does (poison drained them with nothing on the bar).
@@ -145,7 +147,12 @@ func place_corner() -> void:
 ## The top of what stands at the medallion's right, for the battle log's line
 ## over it: the tubes, or a companion's line.
 func corner_top() -> float:
-	return position.y + (_inside.position.y + company.position.y if company.visible else TUBES)
+	return position.y + (_inside.position.y if company.visible else 0.0) + _top() - (HEAVY if _heavy_tag.visible else 0.0)
+
+
+## The top of the tubes, or of a companion's line over them.
+func _top() -> float:
+	return company.position.y if company.visible else TUBES
 
 
 ## Where it stands on the screen: the medallion, and what it holds out at its
@@ -169,6 +176,8 @@ func update_corner(delta: float, struck: bool) -> void:
 	(bars["hp"]["tube"] as HudArt.Tube).hold(health_holds())
 	(bars["hp"]["tube"] as HudArt.Tube).show_guard(float(dock.world.player.lasting.ward) / int(GameState.hero.stats["maxHp"]) if dock.world.player != null else 0.0)
 	_heavy_tag.visible = dock.world.player != null and dock.world.player.moves.overloaded
+	# Beside the purse the animal's medallion hid it.
+	_heavy_tag.position.y = _top() - HEAVY
 
 
 ## Everything in it again from the hero (HudDock.refresh).
@@ -182,7 +191,6 @@ func refresh_corner() -> void:
 	xp_label.text = Text.t("XP %d%%") % int(share * 100.0)
 	_xp_tag.reset_size()
 	_xp_tag.position.x = _purse_tag.position.x + _purse_tag.size.x + 4.0
-	_heavy_tag.position = Vector2(_xp_tag.position.x + _xp_tag.size.x + 4.0, _purse_tag.position.y - 3.0)
 	_dress()
 	_set_bar("hp", hero.hp, int(hero.stats["maxHp"]), health_holds())
 	var stamina: bool = Catalog.role(hero.role_id)["resource"] == "endurance"

@@ -143,7 +143,7 @@ func job() -> String:
 
 ## What `of` asks for that the pack hasn't.
 static func lacks(of: Dictionary) -> Array:
-	return of["needs"].keys().filter(func(need: String) -> bool: return Catalog.held(GameState.pack.items, need) < int(of["needs"][need]))
+	return of["needs"].keys().filter(func(need: String) -> bool: return Catalog.held(GameState.household.stock(), need) < int(of["needs"][need]))
 
 
 func can() -> bool:
@@ -704,7 +704,7 @@ class Picture:
 		var x := STUFF.x
 		for need: String in needs:
 			var icon := ItemIcons.texture(need)
-			var held := Catalog.held(GameState.pack.items, need)
+			var held := Catalog.held(GameState.household.stock(), need)
 			for i in int(needs[need]):
 				draw_texture(icon if i < held else BenchScreen.chalked(icon), Vector2(x, STUFF.y + i % 2 * 5).round())
 				x += step

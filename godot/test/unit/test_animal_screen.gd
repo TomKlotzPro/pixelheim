@@ -118,6 +118,22 @@ func test_an_order_another_name_and_another_beside_them() -> void:
 	page.close()
 
 
+## Sent home from its own page, wherever one is, and called back from it (Tom: "leave my
+## animal at the kennel or the castle whenever I want").
+func test_it_goes_home_from_its_own_page_and_comes_back() -> void:
+	_with("dog", 4)
+	var page := _page()
+	_on(page, "home", "dog")
+	assert_true(page.button.visible)
+	page._act()
+	assert_eq([Pets.beside(town), page.id], ["", ""], "nobody beside them")
+	assert_true(Pets.owns(town, "dog"), "and still theirs")
+	_on(page, "other", "dog")
+	page._act()
+	assert_eq([Pets.beside(town), page.id], ["dog", "dog"])
+	page.close()
+
+
 ## Every one of them is within a few arrows, whichever one starts from.
 func test_the_arrows_go_everywhere() -> void:
 	_with("fox", 12)
@@ -131,7 +147,7 @@ func test_the_arrows_go_everywhere() -> void:
 	assert_eq(seen.size(), page.rows.size())
 	for from in page.rows.size():
 		if page.rows[from]["part"] == "trick":
-			assert_has(["itself", "name", "other"], page.rows[page.toward(from, Vector2.LEFT)]["part"], "left from a trick is the other page")
+			assert_has(["itself", "name", "home", "other"], page.rows[page.toward(from, Vector2.LEFT)]["part"], "left from a trick is the other page")
 	page.close()
 
 

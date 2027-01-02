@@ -118,7 +118,7 @@ func _open() -> void:
 	_lay(SIZE, Rect2(64, 7, 299, 36))
 	words = Cooking.data()["says"]
 	pan = Pan.new(7 if bot else int(GameState.world.steps))
-	things = Cooking.larder(GameState.pack.items)
+	things = Cooking.larder(GameState.household.stock())
 	if not Cooking.again(GameState).is_empty() and lesson == "":
 		things.push_front(AGAIN)
 	var behind := Sprite2D.new()
@@ -136,12 +136,12 @@ func _open() -> void:
 
 
 func _enough() -> bool:
-	return Cooking.larder(GameState.pack.items).reduce(func(sum: int, id: String) -> int: return sum + _left(id), 0) + chosen.size() >= MANY
+	return Cooking.larder(GameState.household.stock()).reduce(func(sum: int, id: String) -> int: return sum + _left(id), 0) + chosen.size() >= MANY
 
 
-## How many of `id` the bag still has, past what is in the pan.
+## How many of `id` the bag and the house still have, past what is in the pan.
 func _left(id: String) -> int:
-	return int(GameState.pack.items.get(id, 0)) - chosen.count(id)
+	return int(GameState.household.stock().get(id, 0)) - chosen.count(id)
 
 
 func says(what: String, seconds := SAID_S) -> void:

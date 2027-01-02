@@ -513,10 +513,10 @@ func quench_gear(uid: String) -> String:
 		return ""
 	var cost := Economy.quench_cost(instance)
 	var gem := String(rules["gem"])
-	if owner.pack.gold < cost or int(owner.pack.items.get(gem, 0)) < 1:
+	if owner.pack.gold < cost or int(owner.household.stock().get(gem, 0)) < 1:
 		return ""
 	owner.pack.gold -= cost
-	owner.pack.remove_item(gem, 1)
+	owner.household.use_up(gem)
 	var stat := Economy.quench_stat(instance)
 	var quenched: Dictionary = instance.get("quenched", {})
 	quenched[stat] = int(quenched.get(stat, 0)) + 1
@@ -539,11 +539,11 @@ func upgrade_gear(uid: String) -> bool:
 		return false
 	var cost := forge_price(instance, smithing, masterwork)
 	var gem := String(Economy.forge_rules("masterwork")["gem"])
-	if owner.pack.gold < cost or (masterwork and int(owner.pack.items.get(gem, 0)) < 1):
+	if owner.pack.gold < cost or (masterwork and int(owner.household.stock().get(gem, 0)) < 1):
 		return false
 	owner.pack.gold -= cost
 	if masterwork:
-		owner.pack.remove_item(gem)
+		owner.household.use_up(gem)
 	instance["bonus"] += 1
 	# Gold went into it: never junk (PIX-374).
 	instance["forged"] = true
@@ -561,7 +561,7 @@ func upgrade_gear(uid: String) -> bool:
 ## chosen for it.
 func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictionary:
 	var entry := Economy.recipe(recipe_id)
-	if entry.is_empty() or not Economy.offered(entry, owner.progression.story_seen) or not Economy.can_craft(entry, owner.pack.items, owner.hero.jobs):
+	if entry.is_empty() or not Economy.offered(entry, owner.progression.story_seen) or not Economy.can_craft(entry, owner.household.stock(), owner.hero.jobs):
 		return {"made": false, "count": 0}
 	var job: String = entry["job"]["id"]
 	if not at_station(job):
@@ -574,9 +574,9 @@ func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictio
 		if grade == Afternoons.MISSED:
 			return {"made": false, "count": 0}
 		if Brewing.is_brew(entry):
-			batch = Brewing.batch(entry, owner.pack.items)
+			batch = Brewing.batch(entry, owner.household.stock())
 	for item_id: String in entry["needs"]:
-		owner.pack.spend(item_id, entry["needs"][item_id] * batch.x)
+		owner.household.use_up(item_id, entry["needs"][item_id] * batch.x)
 	var count := 1
 	if by_hand:
 		Trades.keep(job, recipe_id, grade, owner.hero)

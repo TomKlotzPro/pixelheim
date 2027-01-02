@@ -9,6 +9,8 @@
     {"x": 1, "y": 7, "to": {"kind": "map", "mapId": "pet_room", "x": 27, "y": 7, "barred": "pets"}},
     {"x": 37, "y": 6, "to": {"kind": "map", "mapId": "castle_library", "x": 2, "y": 7}},
     {"x": 37, "y": 7, "to": {"kind": "map", "mapId": "castle_library", "x": 2, "y": 7}},
+    {"x": 27, "y": 1, "to": {"kind": "map", "mapId": "castle_war", "x": 13, "y": 11}},
+    {"x": 28, "y": 1, "to": {"kind": "map", "mapId": "castle_war", "x": 13, "y": 11}},
     {"x": 1, "y": 12, "to": {"kind": "map", "mapId": "castle_chamber", "x": 27, "y": 7}},
     {"x": 1, "y": 13, "to": {"kind": "map", "mapId": "castle_chamber", "x": 27, "y": 7}},
     {"x": 37, "y": 12, "to": {"kind": "map", "mapId": "castle_armoury", "x": 2, "y": 7}},
@@ -20,7 +22,7 @@
   ],
   "tiles": [
     ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
-    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "door", "door", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
     ["wall", "wall", "floor", "floor", "floor", "floor", "floor", "hearth", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "trophy_shelf", "trophy_shelf", "trophy_shelf", "floor", "floor", "floor", "floor", "wall", "wall"],
     ["wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "wall"],
     ["wall", "wall", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "wall", "wall"],

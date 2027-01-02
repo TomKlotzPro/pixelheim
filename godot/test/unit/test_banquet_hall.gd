@@ -46,7 +46,7 @@ func test_a_seat_to_everybody_and_everybody_on_their_own() -> void:
 func test_the_hero_walks_round_the_tables() -> void:
 	for cloth in [1, 2]:
 		var reach := _reach(cloth)
-		for cell: Vector2i in [BanquetHall.BEHIND, BanquetHall.PLATE + Vector2i.DOWN, BanquetHall.DOORSTEP, Vector2i(19, 4), Vector2i(2, 17), Vector2i(30, 10), Vector2i(15, 18), Vector2i(23, 18)]:
+		for cell: Vector2i in [BanquetHall.BEHIND, BanquetHall.PLATE + Vector2i.DOWN, BanquetHall.DOORSTEP, Vector2i(19, 4), Vector2i(2, 17), Vector2i(30, 12), Vector2i(15, 18), Vector2i(23, 18)]:
 			assert_true(reach.has(cell), "%s, cloth %d" % [cell, cloth])
 		for name: String in BanquetHall.places():
 			assert_true(reach.has(BanquetHall.beside(name)), "up from %s" % name)

@@ -23,3 +23,6 @@ boat-haze | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:162,84,sail:r
 boat-nine-lights | --map offing --at 98,26 --day 3 --hour 23:00 --pet cat:4:black --boat at:100,89,sail:r:.5 | boat=offing:\d+,\d+:sails:.* pet=cat:4:up:.* | travel combat
 # Kept running over open water, she has company; they are there while she goes, and say nothing.
 boat-dolphins | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:62,42,sail:r:1,dolphins,sail:r:4.5 | boat=offing:\d+,\d+:sails:0:\d+:1.33:dolphins plate=They race you.* | travel
+# The haze lies against an isle, west of Port Slippers and east of the Puffin Stacks: she gets away by herself, whatever is held or nothing at all.
+boat-haze-isle | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:6,57,sail:l:2,rest:9,sail:d:4 | boat=offing:\d+,\d+:sails:.* | travel
+boat-haze-stacks | --map offing --at 98,26 --day 3 --hour 11:00 --boat at:164,20,sail:r:2,rest:12 | boat=offing:1[0-6]\d,\d+:.* | travel

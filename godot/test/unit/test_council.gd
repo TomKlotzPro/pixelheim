@@ -53,7 +53,9 @@ func test_it_opens_where_something_waits() -> void:
 	assert_eq(_ids()[0], "nan", "and she comes first")
 	assert_eq(_table(0).tab, CouncilScreen.REALM, "nothing to be had: the word is what is owed")
 	Realm.join("mirefen", true, GameState)
-	assert_eq(_table(0, ["twins", "nan", "john", "wick"]).tab, CouncilScreen.WORKS, "the guard is whole")
+	assert_eq(_table(0, ["twins", "nan", "john", "wick"]).tab, CouncilScreen.GUARD, "the squads are left")
+	assert_eq(_table(20000).tab, CouncilScreen.WORKS, "but the yard they are drilled in comes first")
+	assert_eq(_table(0, ["spears", "bows", "shields"]).tab, CouncilScreen.WORKS, "the guard is whole")
 
 
 func test_what_is_signed_stays_there_and_is_last_the_next_time() -> void:
@@ -100,7 +102,8 @@ func test_a_click_and_the_pad_turn_the_ribbons() -> void:
 	assert_eq(screen.tab, CouncilScreen.REALM, "and back")
 
 
-## Nothing lies under the fold but, once there is a country, what is done.
+## Nothing lies under the fold but the squads, which wait for their yard, and, once
+## there is a country, what is done.
 func test_every_ribbon_shows_all_it_has() -> void:
 	for place: Dictionary in Realm.places():
 		Realm.join(place["id"], true, GameState)
@@ -108,7 +111,7 @@ func test_every_ribbon_shows_all_it_has() -> void:
 	_table(9000)
 	for ribbon in CouncilScreen.RIBBONS.size():
 		screen._switch(ribbon)
-		assert_true(screen.rows.slice(int(screen.marks["list"]["rows"])).all(func(row: Dictionary) -> bool: return row.get("done", false)), CouncilScreen.RIBBONS[ribbon])
+		assert_true(screen.rows.slice(int(screen.marks["list"]["rows"])).all(func(row: Dictionary) -> bool: return row.get("done", false) or row["id"] in ["spears", "bows", "shields"]), CouncilScreen.RIBBONS[ribbon])
 	assert_eq(_ids()[0], "flag")
 
 

@@ -5,7 +5,7 @@ envoy-waits | --map town_house --house-tier 4 --at 19,9 --day 3 --hour 08:00 --s
 envoy-done | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --freed pirates --purse 1600 --keys w,e,e,e,1,e,wait,wait | gold=100 realm=pirates;;saltmere court=nobody;.hall.saltmere_brin@19,\d+;.given.saltmere:done;.laid.nothing | rooms travel
 envoy-word | --map town_house --house-tier 4 --at 19,4 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --freed pirates --purse 1400 --keys w,e,e,e,1,e,wait,wait | gold=1400 realm=pirates;;saltmere\* court=nobody;.hall.saltmere_brin@19,\d+;.given.saltmere:word;.laid.nothing | rooms travel
 # What is owed is at the head of the council table, and kept there; one press too many signs for nobody.
-envoy-kept | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --joined frostgate:owed,mirefen --purse 3000 --keys s,e,wait,e,e,e,wait --wait 0.4 | open=council_screen gold=400 realm=;;mirefen.frostgate  | rooms travel
+envoy-kept | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --joined frostgate:owed,mirefen --purse 3000 --keys s,e,wait,e,e,e,wait --wait 0.4 | open=council_screen gold=400 realm=;;mirefen.frostgate  | rooms travel
 # Kept, it stands in its place, in use; owed, the crown's colours are there alone.
 envoy-stove | --map frostgate --at 34,44 --day 3 --hour 21:30 --joined frostgate --wait 0.6 | colours=standard_crown@30,43\.yard_stove@35,41 | travel night
 envoy-owed | --map frostgate --at 34,44 --day 3 --hour 11:00 --joined frostgate:owed --keys wait | colours=standard_crown@30,43  | travel

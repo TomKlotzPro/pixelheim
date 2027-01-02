@@ -61,6 +61,13 @@ const SEEN_S := 1.4
 const CARD_S := 3.4
 ## Where the company stands once the camp is theirs, from its fire.
 const ROUND_THE_FIRE: Array[Vector2] = [Vector2(-34, 6), Vector2(34, 6), Vector2(-22, 26), Vector2(22, 26), Vector2(-50, 20), Vector2(50, 20)]
+## And the squads' soldiers, in a ring outside it.
+const OUTSIDE := 1.8
+## Where the squads the crown has signed for (Guard.squads) stand behind the
+## others at a great camp, round its captain, in cells: a way through the middle.
+const SECOND_RANK: Array[Vector2i] = [
+	Vector2i(-5, 2), Vector2i(-3, 2), Vector2i(-4, 3), Vector2i(3, 2), Vector2i(5, 2), Vector2i(4, 3), Vector2i(-2, 4), Vector2i(2, 4), Vector2i(0, 5),
+]
 ## The standard from whoever carries it, and how long that takes at most.
 const ON_SHOULDER := Vector2(-4, -3)
 const CARRIED_BY := 16.0
@@ -75,6 +82,8 @@ var joined := true
 ## Whoever leads: the captain, or one of the guard at a small camp.
 var captain: Soldier
 var soldiers: Array[Soldier] = []
+## How many of them are of the squads: the more come, the more come out.
+var squads := 0
 var foes: Array[Enemy] = []
 var chief: Enemy
 var wave := 0
@@ -129,6 +138,10 @@ func _ready() -> void:
 		# In his row they face the camp; behind it, one another.
 		var looks: String = numbers["facing"] if int(each[1]) == 0 else "right" if int(each[0]) < 0 else "left"
 		soldiers.append(_post(each[2], stand + Vector2i(int(each[0]), int(each[1])), each[3] if each.size() > 3 else "stands", looks))
+	if not entry["alone"]:
+		for id in Guard.squads(GameState.progression.story_seen):
+			soldiers.append(_post(Soldier.SQUADS[id], stand + SECOND_RANK[squads], "stands", numbers["facing"], id))
+			squads += 1
 	_standard = Node2D.new()
 	_standard.position = captain.position + Vector2(15 if numbers["facing"] == "left" else -15, -3)
 	_standard.add_child(WorldArt.sprite("things", STANDARD))
@@ -139,11 +152,12 @@ func _ready() -> void:
 		_first_wave()
 
 
-func _post(kind: String, cell: Vector2i, how: String, looks: String) -> Soldier:
+func _post(kind: String, cell: Vector2i, how: String, looks: String, sheet := "") -> Soldier:
 	var one := Soldier.new()
 	one.world = world
 	one.battle = self
 	one.kind = kind
+	one.sheet = sheet
 	one.how = how
 	one.looks = looks
 	one.position = MapView.center(_open_by(cell))
@@ -165,7 +179,7 @@ func _open_by(cell: Vector2i, taken := {}) -> Vector2i:
 	return cell
 
 
-## The captain and the six.
+## The captain and all who came with them.
 func company() -> Array[Soldier]:
 	var out: Array[Soldier] = soldiers.duplicate()
 	if captain != null:
@@ -293,7 +307,7 @@ func _shout(which: String) -> float:
 ## some more of them; out before their gate already where the camp has one, and
 ## at a small camp each before one of ours (`met`), with whoever `takes` brings.
 func _first_wave() -> void:
-	var kinds: Array = numbers["foes"][0]
+	var kinds := _coming()
 	var spots: Array[Vector2] = []
 	for cell: Array in numbers.get("met", []):
 		spots.append(MapView.center(_open_by(Battles.captains_cell(entry["id"]) + Vector2i(int(cell[0]), int(cell[1])))))
@@ -313,6 +327,12 @@ func _first_wave() -> void:
 		_call_out(kinds[i], spots[i] if i < spots.size() else _by(_gate() if numbers.has("gate") else _camp["fire"], i), i, false)
 
 
+## Who comes out next: the camp's own, and one more of them for each squad.
+func _coming() -> Array:
+	var kinds: Array = numbers["foes"][wave]
+	return kinds + kinds.slice(0, ceili(squads / 3.0))
+
+
 ## Where they come out of their camp.
 func _gate() -> Vector2:
 	return MapView.center(Vector2i(int(numbers["gate"][0]), int(numbers["gate"][1]))) if numbers.has("gate") else _camp["tent"] + Vector2(0, MapView.TILE)
@@ -321,7 +341,7 @@ func _gate() -> Vector2:
 ## The next of them, in the last their leader first; ours who sat it out have
 ## their breath back, and get up for it.
 func _next_wave() -> void:
-	var kinds: Array = numbers["foes"][wave]
+	var kinds := _coming()
 	wave += 1
 	_since = 0.0
 	var last := _last()
@@ -642,7 +662,7 @@ func _to_the_fire() -> void:
 		_bearer = first
 		first.go_to(_mast(), _plant))
 	for i in range(1, six.size()):
-		six[i].go_to(_open_spot(fire + ROUND_THE_FIRE[i - 1]))
+		six[i].go_to(_open_spot(fire + ROUND_THE_FIRE[(i - 1) % ROUND_THE_FIRE.size()] * (1.0 if i <= ROUND_THE_FIRE.size() else OUTSIDE)))
 	if entry["alone"]:
 		captain.go_to(_open_spot(fire + ROUND_THE_FIRE[-1]))
 
@@ -727,7 +747,7 @@ func _settle() -> void:
 	Sound.play("rebuild")
 	for keeper: Npc in get_tree().get_nodes_in_group("npcs"):
 		for one in _nearest(soldiers, keeper.global_position):
-			if keeper.data.get("camp", "") == entry["id"] and keeper.data["sprite"] == Soldier.SHEETS[one.kind]:
+			if keeper.data.get("camp", "") == entry["id"] and keeper.data["sprite"] == one.sheet:
 				var post := keeper.cell
 				keeper.place_at(Packs.cell_of(one.global_position))
 				keeper.gather_at = post

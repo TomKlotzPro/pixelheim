@@ -171,7 +171,7 @@ func _beside() -> Array[Dictionary]:
 		})
 	if not out.is_empty():
 		out.append({
-			"label": Text.t("Nobody"), "note": Text.t("They all stay at the castle") if housed else Text.t("They all wait here"), "done": with == "", "enabled": with != "", "why": Text.t("Nobody is with you."),
+			"label": Text.t("Nobody") if with == "" else (Text.t("Leave %s at the castle") if housed else Text.t("Leave %s here")) % Pets.kept(town, with)["name"], "note": Text.t("They all stay at the castle") if housed else Text.t("They all wait here"), "done": with == "", "enabled": with != "", "why": Text.t("Nobody is with you."),
 			"words": Text.t("They'll be up there on the good rug. They won't miss you. That's what I'd say if you asked.") if housed else Text.t("They'll be here. They won't be sulking. That's what I'll tell you."), "verb": Text.t("go alone"), "action": _take.bind(""),
 		})
 	return out

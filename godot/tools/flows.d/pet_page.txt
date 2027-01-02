@@ -8,4 +8,5 @@ fit-animal-pseudo | --map town --pet cat:1:grey:Soot,ram:4:black:Clinker --keys 
 fit-animal-nobody | --map town --keys v overflow --lang fr | open=animal_screen overflow=0 | screen lang
 animal-treat | --map town --at 40,27 --pet dog:2:fawn:Biscuit --keys v,e,e,d,e,v | map=town open=none pet=dog:2:up:100%:\d\.\d:\w+ petkept=10:6:210: | screen town
 animal-order | --map town --at 40,27 --pet dog:2:fawn:Biscuit --keys v,s,d,s,e,v | map=town open=none petkept=10:9:000:close | screen town
+animal-home | --map town --at 40,27 --pet dog:2:fawn:Biscuit --keys v,a,s,s,e,wait overflow --lang fr | map=town open=animal_screen overflow=0 pet= petkept=.* | screen town
 animal-swap | --map town --at 40,27 --pet cat:1:grey:Soot,dog:2:fawn:Biscuit --keys v,a,s,s,e,v --wait 1 | map=town open=none pet=cat:1:up:100%:\d\.\d:\w+ petkept=5:4:000: | screen town

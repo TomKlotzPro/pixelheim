@@ -153,7 +153,10 @@ func _count() -> void:
 	for one in all:
 		BookSheet.of("journal").stamp(on, "journal/tally_ink" if one < with else "journal/tally_pencil", [m["tally"][0] + one * int(m["step"]), m["tally"][1]], one)
 	var says := Text.t("%d given so far") % with if tab == TABLE else Text.t(["", "%d of %d serving", "%d of %d done", "%d of %d with the crown"][tab]) % [with, all]
-	word(on, m["count"], says, UiStyle.FADED)
+	# Past the last stroke, however many there are.
+	var box: Array = m["count"]["box"].duplicate()
+	box[0] = maxf(box[0], m["tally"][0] + all * int(m["step"]) + 4.0)
+	word(on, m["count"].merged({"box": box}, true), says, UiStyle.FADED)
 
 
 func _command(event: InputEvent) -> Callable:

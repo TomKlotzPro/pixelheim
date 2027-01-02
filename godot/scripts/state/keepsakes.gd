@@ -20,8 +20,9 @@ const ALL: Array[String] = [LADLE, INGOT, SHIELD, LANTERN]
 ## What each is in the satchel, till Maren has it.
 const ITEMS := {LADLE: "tams_ladle", INGOT: "black_ingot", SHIELD: "oskars_shield", LANTERN: "lianes_lantern"}
 
-## The pot stands before the inn; beside Sela's tent while there is no inn.
-const BY_INN := Vector2i(46, 13)
+## The pot stands where Upper Street ends on the river, in sight of the inn's door and
+## with the ground round it to itself; beside Sela's tent while there is no inn.
+const BY_RIVER := Vector2i(66, 11)
 const BY_TENT := Vector2i(42, 28)
 ## It is served from the first of these hours to the second.
 const SERVED := Vector2i(18, 22)
@@ -80,7 +81,7 @@ static func handed(state: GameStateScript) -> int:
 # --- The pot --------------------------------------------------------------------
 
 static func pot(done: Array) -> Vector2i:
-	return BY_TENT if Town.ashes_tent(done).x >= 0 else BY_INN
+	return BY_TENT if Town.ashes_tent(done).x >= 0 else BY_RIVER
 
 
 static func served(steps: float) -> bool:

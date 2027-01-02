@@ -5,7 +5,7 @@ extends Feature
 ## (CrateRun), Nell's day (NellDay) and her slate by her bell. What Rook and Nell say of
 ## it is Talks'; the key is handed over by Stage. `--one-side`, and the report's oneside=.
 
-const SLATE := Vector2i(32, 35)
+const SLATE := Vector2i(28, 35)
 
 var _run: CrateRun
 var _day: NellDay

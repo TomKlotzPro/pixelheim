@@ -10,8 +10,9 @@ const FAMILY := "tale_hessa"
 ## What the shelves throw on the floor before them.
 const GLOWS: Array[Color] = [Color("ffcf8a"), Color("9fc4e8"), Color("d6a8d8"), Color("a8d8b0")]
 const CLOTH := Vector2i(13, 2)
-## By Old Tomas's door.
+## By Old Tomas's door, against his wall: a cell lower it stood in the street.
 const DOORSTEP := Vector2i(18, 33)
+const AGAINST := Vector2(0, -11)
 
 
 ## What stands on map `map_id` now, {piece: its cell}.
@@ -93,6 +94,7 @@ static func _stand(view: MapView, piece: String, cell: Vector2i) -> void:
 		root.add_child(shines)
 		root.add_child(Lights.make(Vector2(0, -8), 30.0, Lights.LAMP, Lights.LAMP_ENERGY * 0.6, true))
 	elif piece == "bucket_grown":
+		root.position += AGAINST
 		cast(view, root.position, 12.0, 20.0)
 	view.data.covered[cell] = true
 	block(view, cell).name = piece + "_foot"
