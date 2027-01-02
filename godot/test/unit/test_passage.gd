@@ -311,6 +311,7 @@ func _world() -> ModeWorld:
 	world.camera_rig = autofree(SpyRig.new())
 	world.soundscape = autofree(SpySoundscape.new())
 	world.folk = autofree(SpyFolk.new())
+	world.folk.world = world
 	world.foes = autofree(SpyFoes.new())
 	world.foes.hunted_at = 5.0
 	world.stage = autofree(SpyStage.new())
