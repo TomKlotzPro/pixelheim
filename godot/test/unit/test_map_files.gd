@@ -180,19 +180,10 @@ static func _longest_lip(map: MapData, xs: Array, from: int, step: int) -> int:
 
 
 ## PIX-571: the Reach's ridge by Blackiron's road stood on one ruled face,
-## fourteen rows of it either side of the road, and its river ended on a bank
-## four cells straight against the Deepwood's ridge. The ridge runs straight
-## for no more than a marsh's edge may, and the river's head narrows on rock
-## row by row, no two rows ending on one column. It still ends on rock on its
-## whole width: round a head of grass the burnt bridge could be walked past
-## (test_gates holds that too).
-func test_the_ridge_by_blackiron_and_the_rivers_head_run_no_ruled_line() -> void:
-	var reach := MapData.load_by_id("overworld")
-	assert_between(_longest_face(reach, 0, 12, 28, "mountain"), 1, MARSH_EDGE, "the ridge's face by Blackiron's road")
-	assert_eq(_longest_face(reach, 80, 28, 32, "water"), 1, "the river's head")
-	for y in range(28, 32):
-		var head := _run_ends(reach, 80, y, "water")
-		assert_eq(reach.tile_at(Vector2i(head, y)), "mountain", "the river ends on rock in row %d" % y)
+## fourteen rows of it either side of the road. It runs straight for no more
+## than a marsh's edge may.
+func test_the_ridge_by_blackiron_runs_no_ruled_line() -> void:
+	assert_between(_longest_face(MapData.load_by_id("overworld"), 0, 12, 28, "mountain"), 1, MARSH_EDGE, "the ridge's face by Blackiron's road")
 
 
 ## PIX-637: the Reach's south rim began on one row from side to side, and
@@ -228,19 +219,18 @@ func test_the_reachs_rims_run_no_ruled_line() -> void:
 	assert_between(_longest_lip(deepwood, range(2, deepwood.size.x - 2), 0, 1), 1, MARSH_EDGE, "the Deepwood's north face under Greyhold")
 
 
-## PIX-587: the river's west end, by the Mirefen, stopped on one straight
-## bank four rows tall, a cut-off rectangle of water. It narrows on rock row
-## by row as its head does, no two rows starting on one column.
-func test_the_rivers_west_end_narrows_on_rock() -> void:
+## The river ended on rock inside the Reach at either end (PIX-571, PIX-587), a
+## river from nowhere to nowhere. It comes out of one wood and goes into the other,
+## in the same rows across the line, and nobody walks round either end: the burnt
+## bridge is the only way over it (test_gates).
+func test_the_river_runs_on_into_the_woods_at_both_ends() -> void:
 	var reach := MapData.load_by_id("overworld")
-	var last := -1
-	for y in range(28, 32):
-		var x := 0
-		while reach.tile_at(Vector2i(x, y)) != "water":
-			x += 1
-		assert_eq(reach.tile_at(Vector2i(x - 1, y)), "mountain", "the river starts on rock in row %d" % y)
-		assert_ne(x, last, "rows %d and %d start on one column" % [y - 1, y])
-		last = x
+	for x: int in [0, reach.size.x - 1]:
+		for y in range(28, 31):
+			var cell := Vector2i(x, y)
+			assert_eq(reach.tile_at(cell), "water", "the river at the map's edge, %s" % cell)
+			var past := Seam.across("overworld", cell + (Vector2i.LEFT if x == 0 else Vector2i.RIGHT))
+			assert_eq(MapData.tile_by_id(past["map"], past["cell"]), "water", "and on into %s, %s" % [past["map"], past["cell"]])
 
 
 ## PIX-601: where the west end's channel, two cells thick, meets the river,

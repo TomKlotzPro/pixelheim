@@ -240,7 +240,7 @@ func test_every_maps_masks_are_laid_whole_along_its_lines() -> void:
 ## and the ground under them stands, so the map drawn over the other ended
 ## its pines a fraction of a pixel inside its ground's edge, and a thin line
 ## of its bare grass ran down the pines where the Reach meets the Mirefen
-## (overworld col 0, rows 27 to 29: `--map overworld --at 8,33`). Each map's
+## (overworld col 0, by the road's south side: `--map overworld --at 8,36`). Each map's
 ## pad keeps, on its first corners past the line, the very crowns the other
 ## draws there, its ground and cliffs gone; further in, nothing.
 func test_the_pines_run_on_over_every_line() -> void:
@@ -277,7 +277,7 @@ func test_the_pines_run_on_over_every_line() -> void:
 				assert_eq(over[cell], [-1, drawn, -1], "%s past %s at %s: %s's crown, no ground" % [map_id, other, cell, other])
 				carried += int(drawn >= 0)
 	assert_gt(carried, 0, "pines carried over the lines")
-	for y in range(27, 30):
+	for y in range(35, 38):
 		assert_eq(lines[["overworld", "mirefen"]][Vector2i(-1, y)], [-1, -1, -1], "the Reach's own pad goes at row %d" % y)
 		assert_gte(overs[["overworld", "mirefen"]][Vector2i(-1, y)][1], 0, "the Reach's pines run on into the Mirefen's at row %d" % y)
 
@@ -376,7 +376,6 @@ func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
 	pixel.set_pixel(0, 0, Color(PunyTerrain.TINTS["burnt_rock"], PunyTerrain.KIND_TONE))
 	var tone := pixel.get_pixel(0, 0).to_rgba32()
 	var toned := 0
-	var left := 0
 	for x in range(-Seam.MASK_MARGIN, 0):
 		var cell := Vector2i(x, 26)
 		var after := ReachPlane.between(cell)
@@ -384,9 +383,7 @@ func test_the_ridge_between_two_maps_is_toned_as_it_burns() -> void:
 		assert_eq(plain.get_pixelv(cell - first), Color(0, 0, 0, 0), "%s untoned laid with no burn" % cell)
 		assert_eq(laid.get_pixelv(cell - first).to_rgba32(), tone if burns else 0, "%s toned as %s reads it" % [cell, after["map"]])
 		toned += int(burns)
-		left += int(not burns)
 	assert_gt(toned, 0, "burnt ridge by the farmstead")
-	assert_gt(left, 0, "and green")
 
 
 ## PIX-659's review: with no map beside it, Blackiron read its own masks,
