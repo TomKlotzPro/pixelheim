@@ -264,6 +264,7 @@ func test_what_a_way_wants_is_lent() -> void:
 		state.tell(way)
 		assert_eq(Retell.word(way, state), "sets", way + ": nothing is wanting any more")
 		assert_eq(Loads.on_back(state.post), "", way + ": nobody goes to it with a cake on their back")
+		assert_eq(MainQuest.card_due(state.progression, state.settlement), 0, way + ": and no chapter's card opens over it")
 		assert_false(Bells.over(state.progression), way + ": that night is still to come")
 		if way == Finale.MARCH:
 			assert_true(Ascent.may_order(state), "the order can be given")
