@@ -10,6 +10,9 @@ step-boardwalk | --map mirefen --at 12,24 --walk l,l | map=mirefen cell=\([0-9]+
 step-bridge | --map overworld --at 48,27 --walk d | map=overworld cell=\(48, 28\) footstep=step_planks | travel field
 step-sand | --map saltmere --at 34,24 --walk l | map=saltmere cell=\(33, 24\) footstep=step_sand | travel field
 step-boards | --map town_inn --walk d | map=town_inn footstep=step_wood | rooms
+# Vex's own floor is boards, her glasshouse's flags.
+step-shop-boards | --map town_alchemist --town-tier 3 --expanded town_alchemist --at 10,8 --walk l | map=town_alchemist footstep=step_wood | rooms
+step-glasshouse | --map town_alchemist --town-tier 3 --expanded town_alchemist --at 22,8 --walk l | map=town_alchemist footstep=step_stone | rooms
 # Saltmere by night (PIX-585): at the jetty the sea against its piles and
 # its moored boats' creak; by day neither, nor by night up in the village;
 # with Reduce motion the boats lie still on a still sea and both keep

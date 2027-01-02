@@ -42,9 +42,10 @@ static func in_village(map_id: String) -> bool:
 	return map_id.begins_with("town_") or map_id == PetHome.ROOM or map_id in WINGS
 
 
-## Whether a foot in the room `map_id` finds flags under it, not boards.
-static func is_stone(map_id: String) -> bool:
-	return map_id in STONE_ROOMS or Homes.of(map_id).get("floor", "") == "stone"
+## Whether a foot on `cell` of the room `map` finds flags under it, not boards: the
+## whole room's, or those of a wing that has its own (`flags_from`, its first column).
+static func is_stone(map: MapData, cell: Vector2i) -> bool:
+	return map.id in STONE_ROOMS or Homes.of(map.id).get("floor", "") == "stone" or cell.x >= int(layouts().get(map.id + map.variant, {}).get("flags_from", map.size.x))
 
 
 ## Whether `map_id` is under the hero's own roof: E on its furniture, its
