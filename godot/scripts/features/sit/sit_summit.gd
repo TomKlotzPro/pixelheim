@@ -21,6 +21,13 @@ const EAST := Vector2(413, 299)
 const WIDE := Vector2(320, 232)
 const CLOSE := Vector2(322, 262)
 const COMES_CLOSER_S := 7.0
+## His shoulder when he lowers it, from his feet, how near one climbs on, and how
+## high they are as the picture goes.
+const SHOULDER := Vector2(-22, -16)
+const CLIMBS := 56.0
+## Where the collar falls, from his feet.
+const IRON := Vector2(-40, 5)
+const UP_AND_AWAY := 240.0
 ## How far off the ground he goes when somebody moves.
 const STARTLED := 58.0
 
@@ -39,7 +46,7 @@ var _still_s := 0.0
 ## They held no key since they sat down.
 var _let_go := false
 var _told := false
-## "alone", "comes", "here", "lain".
+## "alone", "comes", "here", "lain", and then "free", "offers".
 var _he := "alone"
 
 
@@ -85,6 +92,10 @@ func _as_they_were() -> void:
 func prompt_at(_cell: Vector2i) -> Variant:
 	if busy:
 		return null
+	if _he == "offers":
+		return Rect2(_beast.position + SHOULDER - Vector2(6, 26), Vector2(12, 12)) if world.player.global_position.distance_to(_beast.position + SHOULDER) < CLIMBS else null
+	if _he == "free":
+		return null
 	if _he == "lain":
 		return Rect2(_beast.position + _beast.collar() - Vector2(6, 10), Vector2(12, 12))
 	if _seat == null and world.player.global_position.distance_to(SEAT) < REACH:
@@ -95,7 +106,9 @@ func prompt_at(_cell: Vector2i) -> Variant:
 func interact(_cell: Vector2i) -> bool:
 	if busy or prompt_at(Vector2i.ZERO) == null:
 		return true
-	if _he == "lain":
+	if _he == "offers":
+		_mounts()
+	elif _he == "lain":
 		_to_the_collar()
 	elif _lamp == null:
 		_lay(true)
@@ -312,10 +325,11 @@ func _to_the_collar() -> void:
 ## Nothing holds him, and it is getting light. He finds that out a little at a
 ## time; then there is a shoulder, low enough to climb on.
 func _free() -> void:
-	_beast.freed()
+	_beast.let_go(IRON.x)
+	_he = "free"
 	_beast.rests("lain_free", true, 0.34)
 	var off := WorldArt.sprite("story", "collar_open")
-	off.position = _beast.position + Vector2(-52, 15)
+	off.position = _beast.position + IRON
 	world.view.actors.add_child(off)
 	off.add_to_group("decor")
 	var day := create_tween()
@@ -326,12 +340,40 @@ func _free() -> void:
 	_look(WIDE, world.camera_rig.far(), 7.0)
 	await _beast.plays_out("rises_free", true, 0.17)
 	_beast.rests("stretch_free", true, 0.34)
-	await wait(5.4)
-	await words.say(Sit.doc()["summit"]["shoulder"], true)
+	_seat.queue_free()
+	_seat = null
+	world.player.face(Vector2.RIGHT)
+	await wait(5.0)
+	await _beast.plays_out("kneels_free", true, 0.2)
+	_beast.rests("offers_free", true, 0.34)
+	_he = "offers"
+	hold_hero(false)
+	busy = false
+	words.say(Sit.doc()["summit"]["shoulder"], true)
+
+
+## Up, by the shoulder, and off: no chain comes with them.
+func _mounts() -> void:
+	busy = true
+	words.hush()
+	hold_hero(true)
+	var hero := world.player
+	hero.face(_beast.position - hero.global_position)
+	var goes := create_tween()
+	goes.tween_property(hero, "global_position", _beast.position + SHOULDER + Vector2(0, 8), 0.0 if still() else 0.5)
+	await goes.finished
+	Sound.play("equip", false, 0.8, -12.0)
+	hero.sprite.hide()
+	hero.drawing.show_shadow(false)
+	_beast.takes(hero)
+	await wait(0.5)
+	await _beast.flies_off(UP_AND_AWAY, 0.3 if still() else 1.9)
 	SitFeature.go(world, Sit.FLIGHT)
 
 
 func lead() -> Dictionary:
+	if _he in ["free", "offers"]:
+		return Bearing.at_place("", Sit.doc()["next"]["shoulder"], "summit", Vector2i((_beast.position + SHOULDER) / MapView.TILE))
 	return Bearing.at_place("", Sit.doc()["next"]["summit" if _seat == null else "still"], "summit", Vector2i(SEAT / MapView.TILE))
 
 

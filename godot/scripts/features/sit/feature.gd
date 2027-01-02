@@ -93,6 +93,18 @@ static func go(world: World, part: String) -> void:
 	tend(world)
 
 
+## The morning after: the night over as the other one ends it (Questing.bells_day:
+## what it pays, the scale in the fountain), and the story on from there.
+static func day(world: World) -> void:
+	GameState.questing.bells_dawn()
+	var said := GameState.questing.bells_day()
+	Sit.close(GameState)
+	GameState.save_now()
+	await world.hushed_build(true)
+	await world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.CUT)
+	world.messages.log_lines(said)
+
+
 ## The evening's stage on the map the hero is on, null for none.
 static func stage(world: World) -> SitStage:
 	if world == null or world.view == null or not is_instance_valid(world.view.actors):
@@ -149,6 +161,22 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 func lead(world: World) -> Dictionary:
 	return stage(world).lead() if stage(world) != null else {}
+
+
+## `--hands e:1.9,wait:2,w:0.4`: keys held for so many seconds, one after the other,
+## as hands do it (the harness's own only tap them).
+func step_hands(h: Harness) -> void:
+	for said in h.flags.list("--hands"):
+		var key := InputEventKey.new()
+		key.keycode = {"e": KEY_E, "w": KEY_W, "a": KEY_A, "s": KEY_S, "d": KEY_D, "wait": KEY_NONE}[said.get_slice(":", 0)]
+		key.physical_keycode = key.keycode
+		for pressed: bool in [true, false]:
+			if key.keycode != KEY_NONE:
+				key = key.duplicate()
+				key.pressed = pressed
+				Harness.land(h.get_viewport(), key)
+			if pressed:
+				await h.get_tree().create_timer(float(said.get_slice(":", 1))).timeout
 
 
 func field_sit(report: HarnessReport) -> String:

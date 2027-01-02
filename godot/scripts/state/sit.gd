@@ -23,7 +23,10 @@ const OUT := "sit:out:"
 ## The lantern and the cheese in the hero's arms.
 const GIVEN := "sit:given"
 ## How long after the evening each part begins, in minutes of the clock.
-const HOURS := {CLIMB: 110.0, SUMMIT: 200.0, RIVETS: 270.0}
+const HOURS := {CLIMB: 110.0, SUMMIT: 200.0, RIVETS: 215.0}
+## The share of the day gone by as the sun shows over the Reach, and as they are home.
+const SUNRISE := 0.955
+const MORNING := 0.985
 ## The share of the day gone by when it does (Bells.night_start).
 const LATE := 0.72
 ## The foot of the way out to the gate, where the first two stand, and how far to
@@ -124,7 +127,7 @@ static func folk(settlers: Array, town_tier: int, given := false, home := false)
 			at = Vector2i(WAY_OUT.x + (-WAY_WIDE if west else WAY_WIDE), WAY_OUT.y - out.size() / 2)
 			face = "right" if west else "left"
 		if home:
-			var place: Array = doc()["home"]["places"][out.size() % (doc()["home"]["places"] as Array).size()]
+			var place: Array = doc()["home"]["places"][row["who"]]
 			at = Vector2i(place[0], place[1])
 			face = place[2]
 		npc.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [row["line"]], "face": face}, true)
@@ -148,14 +151,14 @@ static func hour(name: String, steps: float) -> float:
 	if name == LAMPS:
 		return Bells.night_start(steps)
 	if name in [FLIGHT, HOME]:
-		return sunrise(steps)
+		return sunrise(steps, SUNRISE if name == FLIGHT else MORNING)
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	return maxf(steps, (floorf(steps / day) + LATE) * day + HOURS[name])
 
 
-## The clock with the sun coming up over the Reach, the night of `steps` over.
-static func sunrise(steps: float) -> float:
-	return maxf(steps, (floorf(steps / DayNight.DAY_CYCLE_STEPS) + 0.965) * DayNight.DAY_CYCLE_STEPS)
+## The clock with the night of `steps` over, `share` of the day gone by.
+static func sunrise(steps: float, share := SUNRISE) -> float:
+	return maxf(steps, (floorf(steps / DayNight.DAY_CYCLE_STEPS) + share) * DayNight.DAY_CYCLE_STEPS)
 
 
 ## The next part begun, at its hour.

@@ -14,18 +14,19 @@ const WAY: Array[Vector2] = [
 	Vector2(48, 10), Vector2(58, 12), Vector2(72, 15), Vector2(83, 25), Vector2(80, 39), Vector2(68, 54), Vector2(49, 60),
 	Vector2(28, 57), Vector2(15, 46), Vector2(19, 33), Vector2(34, 27), Vector2(47, 33), Vector2(48, 41), Vector2(48, 47),
 ]
-const SPEED := 142.0
+const SPEED := 118.0
 ## How high over the ground he goes, and how long he takes to be up there.
 const HIGH := 74.0
 const RISES_S := 2.6
+const LOOKS_ON := 34.0
 ## Seconds a picture of a beat stays; he beats, then glides.
 const BEAT_S := 0.13
 const BEATS := 3
 const GLIDES_S := 2.2
 const Z := 60
 const SHADOW_Z := 30
-## How many of the sixteen ways the drawn ones are, and the two banks of cloud: how
-## much faster than the land, how thick, how far they reach.
+## The two banks of cloud: how much faster than the land, how thick, how far they
+## reach.
 const BANKS: Array = [[1.35, 0.5, -26.0], [2.1, 0.34, -34.0]]
 const ROWS := {"up": [11, 12, 13], "right": [14, 15, 0, 1, 2], "down": [3, 4, 5]}
 
@@ -64,6 +65,8 @@ func _ready() -> void:
 	for bank: Array in BANKS:
 		_clouds.append(_cloud(Z + 5 if bank == BANKS[1] else SHADOW_Z + 5))
 	Sound.play_theme("dawn")
+	var day := create_tween()
+	day.tween_property(GameState.world, "steps", Sit.sunrise(GameState.world.steps, Sit.MORNING), _curve.get_baked_length() / SPEED)
 	_process(0.0)
 
 
@@ -87,6 +90,7 @@ func _cloud(z: int) -> ColorRect:
 
 func _exit_tree() -> void:
 	super()
+	world.camera_rig.ahead = Vector2.ZERO
 	if is_instance_valid(world.player):
 		world.player.aloft = false
 		world.player.sprite.show()
@@ -101,6 +105,8 @@ func _process(delta: float) -> void:
 	var to := _curve.sample_baked(minf(long, _gone + 14.0), true) - _curve.sample_baked(maxf(0.0, _gone - 14.0), true)
 	world.player.position = at
 	world.last_player_position = at
+	# The view up where they are, and a little on the way they go.
+	world.camera_rig.ahead = world.camera_rig.ahead.lerp(Vector2(0, -HIGH) + to.normalized() * LOOKS_ON, 1.0 - exp(-1.6 * delta) if _seconds > delta else 1.0)
 	_pose(at, wrapi(roundi(to.angle() / TAU * 16.0), 0, 16))
 	for i in _clouds.size():
 		var look := _clouds[i].material as ShaderMaterial

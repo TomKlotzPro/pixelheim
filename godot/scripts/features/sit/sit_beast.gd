@@ -18,6 +18,8 @@ const TURNS_S := 0.19
 const DRAWN: Array[int] = [12, 13, 14, 15, 0, 1, 2, 3, 4]
 const AWAY := 12
 const SHADE := Color(0.02, 0.02, 0.07, 0.34)
+## Where whoever rides him sits as he beats his wings, from his feet, as he looks right.
+const RIDES := Vector2(2, -52)
 ## A foot of his comes down.
 signal trod
 
@@ -27,6 +29,10 @@ static var _about := {}
 var skin := Sprite2D.new()
 var night := Sprite2D.new()
 var turned := false
+var rider: Sprite2D
+## Where his collar lies once it is off, across the map, and his chains by it.
+var _off := INF
+var _irons: Array[SummitChain] = []
 ## Whether the kings' chains are on him (not any more, once he is home).
 var tied := true
 ## What he is playing.
@@ -45,6 +51,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
+	# The chains' own frame first (SummitChain._process), then which of them he hides.
+	process_priority = 1
+	_irons.assign(chains.values())
 	if not tied:
 		for hold: String in chains.keys():
 			(chains[hold] as SummitChain).queue_free()
@@ -58,6 +67,21 @@ func _ready() -> void:
 		part.region_enabled = true
 		part.hide()
 		add_child(part)
+
+
+## The chain to the winch goes up behind him from where he lies, not over his back; and
+## they all lie under him when nothing holds him.
+func _process(delta: float) -> void:
+	super(delta)
+	for chain in _irons:
+		if is_instance_valid(chain) and (_off != INF or chain.hold == "winch"):
+			chain.position.y = position.y - 1.0
+
+
+## The collar off him: it stays where it fell, `beside` him, with what hung on it.
+func let_go(beside: float) -> void:
+	_off = position.x + beside
+	freed()
 
 
 func _draw() -> void:
@@ -182,6 +206,24 @@ func startled(high: float) -> void:
 	plays("idle", "up_left" if left else "up")
 
 
+## `hero` on his back from now on, drawn from the hips up.
+func takes(hero: Player) -> void:
+	rider = Sprite2D.new()
+	rider.texture = HeroArt.texture(GameState.upkeep.hero_clad())
+	rider.material = hero.sprite.material
+	rider.region_enabled = true
+	rider.centered = false
+	rider.region_rect = Rect2(FigureArt.drawn("idle", 0) * HeroArt.CELL, int((FigureArt.PERSON["left"] as Array)[0]) * HeroArt.CELL, HeroArt.CELL, SitSeat.HIPS)
+	rider.flip_h = turned
+	add_child(rider)
+	_carries()
+
+
+func _carries() -> void:
+	if rider != null:
+		rider.position = (Vector2(-RIDES.x if turned else RIDES.x, RIDES.y - up) - Vector2(HeroArt.CELL / 2.0, SitSeat.HIPS)).round()
+
+
 ## Up and away from where he stands, `high`, with nothing on him to stop him.
 func flies_off(high: float, seconds: float) -> void:
 	_begin("gone")
@@ -196,8 +238,29 @@ func flies_off(high: float, seconds: float) -> void:
 	_moves = create_tween().set_parallel()
 	_moves.tween_property(self, "up", high, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_moves.tween_property(self, "position:x", position.x + (-150.0 if turned else 150.0), seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_moves.tween_method(func(_k: float) -> void: _carries(), 0.0, 1.0, seconds)
 	await _moves.finished
 	hide()
+
+
+## Down out of the sky to where he stands, from `off` it: in under his own wings.
+func comes_down(off: Vector2, seconds: float) -> void:
+	_begin("lands")
+	body.sprite_frames = Figures.frames(FREE)
+	lit.sprite_frames = FigureArt.lit(FREE)
+	turned = true
+	plays("fly", "left", 1.15)
+	var there := position
+	_moves = create_tween()
+	_moves.tween_method(func(k: float) -> void:
+		up = -off.y * (1.0 - k)
+		position.x = there.x + roundf(off.x * (1.0 - k))
+		_carries(), 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await _moves.finished
+	up = 0.0
+	if rider != null:
+		rider.queue_free()
+		rider = null
 
 
 ## A picture of his walk, his `beat`th, as he goes `to`.
@@ -218,6 +281,8 @@ func _begin(name: String) -> void:
 
 ## The collar hangs where this hand drew it.
 func collar() -> Vector2:
+	if _off != INF:
+		return Vector2(_off - position.x, 0.0)
 	if not skin.visible:
 		return super()
 	var said: Array = _about["collar"][_shown]

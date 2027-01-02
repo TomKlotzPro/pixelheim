@@ -1,5 +1,5 @@
 {
-  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `summit`: what little is said at the top. `rivets`: the collar's five in the order they were set, each with a line of its owner's own; `collar`: what is said over them, and as it comes off. `home`: the first words on the green, and the `places` where they all stand. `next`: the Next line of each part.",
+  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `summit`: what little is said at the top. `rivets`: the collar's five in the order they were set, each with a line of its owner's own; `collar`: what is said over them, and as it comes off. `home`: the `places` where they all stand on the square, the `first` words, his `answer`, the `last` lamp, and what whoever holds the clapper does when it is over (`down`). `next`: the Next line of each part.",
   "asked": {
     "lines": [
       "(Maren is standing under the bell with the rope in her hand. She isn't pulling it.)",
@@ -110,7 +110,7 @@
     "still": "(Don't move.)",
     "gone": "(Too quick. He's back by his stone, watching you sideways. Sit down again. He has all night.)",
     "good": "(It was the good one.)",
-    "shoulder": "(He looks at you, and at the sky, and then he lowers a shoulder.)"
+    "shoulder": "(He looks at you, and at the sky. Then he lowers a shoulder.)"
   },
   "rivets": [
     {"who": "Oskar", "line": "\"Keep it till I'm home.\""},
@@ -125,26 +125,29 @@
     "off": "(It takes both your arms, and then it takes your knees. He wore it for a hundred years.)"
   },
   "home": {
-    "places": [
-      [36, 26, "right"],
-      [36, 27, "right"],
-      [35, 28, "right"],
-      [37, 29, "up"],
-      [38, 30, "up"],
-      [40, 30, "up"],
-      [42, 30, "up"],
-      [44, 30, "up"],
-      [46, 29, "left"],
-      [47, 28, "left"],
-      [47, 26, "left"],
-      [46, 25, "left"],
-      [35, 25, "right"]
-    ],
-    "first": ["villager_bram", "...Well? Did he like it?"],
-    "last": [
-      "elder",
-      "(Maren takes Liane's lantern out of your hand. She always said she'd blow it out herself, when they were all home. So Maren does it for her.)"
-    ]
+    "places": {
+      "villager_bram": [36, 28, "right"],
+      "elder": [37, 29, "up"],
+      "kid_pip": [34, 27, "right"],
+      "tilly": [35, 26, "right"],
+      "greyhold_teo": [35, 26, "right"],
+      "shopkeeper": [36, 24, "right"],
+      "mayor": [39, 30, "up"],
+      "innkeeper": [41, 30, "up"],
+      "smith": [43, 30, "up"],
+      "alchemist_vex": [45, 29, "left"],
+      "frost_aske": [48, 28, "left"],
+      "saltmere_wenna": [44, 22, "left"],
+      "mines_pell": [46, 23, "left"],
+      "greyhold_ulla": [37, 23, "right"]
+    },
+    "first": "\"...Well? Did he like it?\"",
+    "answer": "(A warm wind goes across the square. It smells of cheese.)",
+    "last": "(Maren takes Liane's lantern out of your hand. Liane always said she'd blow it out herself, when they were all home. So Maren does it for her.)",
+    "down": {
+      "tilly": "(Tilly puts the clapper down. It rings on the stones, once. Everybody looks up. Nothing comes.)",
+      "greyhold_teo": "(Brother Teo puts the clapper down. It rings on the stones, once. Everybody looks up. Nothing comes.)"
+    }
   },
   "next": {
     "lamps": "Ask for the dark, door to door (%d of %d)",
@@ -153,8 +156,7 @@
     "climb": "Up the mountain road, to the top",
     "summit": "Put the lamp down, and the cheese, and sit",
     "still": "Don't move",
-    "rivets": "",
-    "home": ""
+    "shoulder": "Climb on"
   },
   "barred": "The village is dark for you, courier. Up, not away."
 }

@@ -33,6 +33,9 @@ LAIN = dict(FOLD, low=-18, pitch=-.02, flat=.7, curl=1., puff=1.6, neck=((9, 3, 
 WAKES = dict(LAIN, neck=((9, 4, 0), (21, 15, 0), (30, 25, 0), (40, 28, 0)), nod=.22, look=-.15, eye='open')
 STRETCH = dict(STAND, low=1, pitch=.1, neck=((8, 8, 0), (17, 27, 0), (21, 44, 0), (28, 54, 0)), nod=-.35, eye='shut', wings=.9, tail=((-3, 0), (-6, 9)))
 
+SHOULDER = dict(STAND, low=-13, pitch=-.13, flat=.25, neck=((8, 6, 0), (19, 18, 3), (25, 28, 8), (31, 31, 14)), nod=.2, look=.75, eye='open', wings=.35, feet=((9, 0), (5, 0), (0, 0), (0, 0)))
+ASKS = dict(WAKES, neck=((9, 4, 0), (23, 11, 0), (35, 16, 1), (45, 13, 2)), nod=.16, look=.1, eye='wide')
+
 
 def blend(a, b, k):
     """The pose `k` of the way from `a` to `b`, eased."""
@@ -94,6 +97,12 @@ PLAYS = {
     'wakes_free': [dict(p, free=True) for p in go(LAIN, WAKES, 6)],
     'rises_free': [dict(p, free=True) for p in go(WAKES, dict(STAND, wings=.2), 7) + go(dict(STAND, wings=.2), STRETCH, 7)],
     'stretch_free': breath(STRETCH, 6, 1.6, free=True),
+    'kneels_free': [dict(p, free=True) for p in go(STRETCH, SHOULDER, 8)],
+    'offers_free': eyed(breath(SHOULDER, 8, 1.2, free=True), ('open', 'open', 'open', 'half', 'shut', 'half', 'open', 'open')),
+    'settles_free': [dict(p, free=True) for p in go(dict(STAND, wings=1., low=-4), dict(STAND, wings=.2), 4) + go(dict(STAND, wings=.2), WAKES, 8)],
+    'watches_free': eyed(breath(WAKES, 8, 1.3, free=True), ('open', 'open', 'open', 'half', 'shut', 'half', 'open', 'open')),
+    'hears_free': [dict(p, free=True) for p in go(WAKES, ASKS, 5)],
+    'puffs_free': [dict(ASKS, puff=p, jaw=j, eye=e, free=True) for p, j, e in ((2.2, 0., 'wide'), (3.2, 0., 'open'), (2.2, .3, 'half'), (1., .36, 'shut'), (.2, .2, 'shut'), (.4, 0., 'half'))] + [dict(p, free=True) for p in go(ASKS, WAKES, 4)],
 }
 
 
