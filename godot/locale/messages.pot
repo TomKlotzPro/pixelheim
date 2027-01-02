@@ -24528,6 +24528,94 @@ msgstr ""
 msgid "You'll hear from my gran!"
 msgstr ""
 
+#: assets/data/mining.json
+msgid "(He looks at the crumbs.) Somebody always needs gravel. Hilda doesn't. There's another block behind it. There always is."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Ask it. Start where the ore shows."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Down!"
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Good feet. On we go."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Hollow. You're next door. Look where it falls."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "It hummed at you. Higher."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "It is warm. You hadn't expected it to be warm."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "It rings as you pass, and it was waiting to."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Less a corner. Say it was like that when you found it."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Nothing with your name on it yet. They only dig by day."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Ore, and it isn't coming out for the asking. Garrick at Blackiron would know how to ask."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "That's all of it. One ring, one click. Then let go."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "That's what the helmet is for."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "The fall"
+msgstr ""
+
+#: assets/data/mining.json
+msgid "The heart of Blackiron"
+msgstr ""
+
+#: assets/data/mining.json
+msgid "The whole hill is humming. So that is what it does down here all day."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "There goes a corner. Lower."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "True. The light stopped there: it's choked. Ask round about."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Well. It's gravel now. Somebody always needs gravel."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Whole. (He looks at it twice.) Hm."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "Your share. Somebody has written your name on the biggest one."
+msgstr ""
+
+#: assets/data/mining.json
+msgid "« The %s Gallery », says the board. One has to look up."
+msgstr ""
+
 #: assets/data/npcs.json
 msgid "\"It rings a little flat. So did the garrison. They'd have liked it here.\""
 msgstr ""
@@ -47345,6 +47433,10 @@ msgid "An axe with your name burnt in"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Apprenticeship"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Ash"
 msgstr ""
 
@@ -47373,15 +47465,15 @@ msgid "Bram's forty-first sheep"
 msgstr ""
 
 #: assets/data/trades.json
-msgid "Companion"
-msgstr ""
-
-#: assets/data/trades.json
 msgid "Cooking"
 msgstr ""
 
 #: assets/data/trades.json
 msgid "Curled up tight. It isn't coming out."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Fellowship"
 msgstr ""
 
 #: assets/data/trades.json
@@ -47433,7 +47525,7 @@ msgid "Look up before you look at the axe. The tree's told you already."
 msgstr ""
 
 #: assets/data/trades.json
-msgid "Master"
+msgid "Mastery"
 msgstr ""
 
 #: assets/data/trades.json
@@ -53441,6 +53533,10 @@ msgid "Jingle"
 msgstr ""
 
 #: scripts/sound.gd
+msgid "Master"
+msgstr ""
+
+#: scripts/sound.gd
 msgid "Music"
 msgstr ""
 
@@ -55306,10 +55402,6 @@ msgstr ""
 
 #: scripts/world_messages.gd
 msgid "Level up"
-msgstr ""
-
-#: scripts/world_messages.gd
-msgid "Mastery"
 msgstr ""
 
 #: scripts/world_messages.gd

@@ -134,7 +134,7 @@
     "pearl": "intelligence",
     "imp_horn": "strength"
   },
-  "steps": ["Not taught yet", "Apprentice", "Companion", "Master"],
+  "steps": ["Not taught yet", "Apprenticeship", "Fellowship", "Mastery"],
   "grips": [
     {"id": "strength", "name": "Ox hide"},
     {"id": "intelligence", "name": "Silk cord"},
