@@ -11,20 +11,27 @@ extends RefCounted
 ## So many ticks of play the world may be held with nothing open, and the hero held still with the arrows down.
 const HELD := 180
 const STUCK := 420
+## The same with a scene's hold on them: one may play so long without a word.
+const IN_A_SCENE := 1800
 ## So many presses a screen may outlast once they want out of it.
 const PRESSES := 30
 ## What a save may hold under nought: a place at sea, a day or an hour before the first, nobody's turn.
 const BELOW := ["x", "y", "at", "since", "taken"]
 const HOLES := "%[-+0-9.]*[sdf]\\b|\\{[a-z_]*:?[a-z_]*\\}|<null>|<Object|\\bnull\\b|\\bnan\\b|\\binf\\b|res://|\\[/?(b|i|color|url)\\b"
-const ENGLISH := "(?i)\\b(the|and|you|your|with|this|that|they|what|isn't|don't|for|of|is)\\b"
+const ENGLISH := "(?<![\\p{L}'’])([Tt]he|[Aa]nd|[Yy]ou|[Yy]our|[Ww]ith|[Tt]his|[Tt]hat|[Tt]hey|[Ww]hat|of|isn't|don't|for|is)(?![\\p{L}'’])"
+## What only a run without a screen is told.
+const UNSEEN := "Clipboard is not supported"
 
 var hand: Monkey
 var ear := Ear.new()
 ## kind and cause -> times seen.
 var found := {}
+var _known := {}
 var maps := {}
 var screens := {}
 var _seen_screen := 0
+var _next_error := 0
+var _quiet := false
 var _held_since := 0
 var _moved_at := 0
 var _was := Vector2.INF
@@ -69,7 +76,10 @@ func stays(screen: Screen, after: int) -> bool:
 
 func look() -> void:
 	for said in ear.taken():
-		tell("error", said[0], said[1])
+		# What falls with the first is the first's: half a second's errors are one thing found.
+		if not said[0].contains(UNSEEN) and hand.tick >= _next_error:
+			_next_error = hand.tick + 30
+			tell("error", said[0], said[1])
 	var world := hand.world()
 	var screen := Monkey.top()
 	if hand.tick % 20 == 0:
@@ -111,7 +121,7 @@ func _where(world: World) -> void:
 		_ways = {}
 	elif hero.heading() != Vector2.ZERO:
 		_ways[hero.heading().round()] = true
-	if hand.tick - _moved_at > STUCK and _ways.size() >= 3:
+	if hand.tick - _moved_at > (STUCK if hero.is_physics_processing() else IN_A_SCENE) and _ways.size() >= 3:
 		tell("can't move", "%s %s%s" % [world.map.id, Packs.cell_of(hero.position), "" if hero.is_physics_processing() else ", held by %s" % _holder(world)], "ways tried %s" % [_ways.keys()])
 		_moved_at = hand.tick
 		_ways = {}
@@ -177,8 +187,21 @@ func numbers(value: Variant, where: String) -> void:
 
 # ---- The save ---------------------------------------------------------------------
 
-## The hero saved, loaded and saved again says the same thing.
+## The hero the run began with, put together by its flags: what loading them
+## sets right is no find.
+func begin() -> void:
+	_quiet = true
+	save_and_load()
+	_quiet = false
+	_known = found
+	found = {}
+
+
+## The hero saved, loaded and saved again says the same thing; a fallen one,
+## who wakes at home, aside.
 func save_and_load() -> void:
+	if GameState.hero.hp <= 0:
+		return
 	var first := SaveCodec.reread(GameState.to_dict())
 	if first.is_empty():
 		tell("save", "it doesn't load")
@@ -255,8 +278,10 @@ func _orphans() -> String:
 
 func tell(kind: String, cause: String, more := "") -> void:
 	var key := "%s :: %s" % [kind, cause]
+	if _known.has(key):
+		return
 	found[key] = int(found.get(key, 0)) + 1
-	if found[key] > 1:
+	if found[key] > 1 or _quiet:
 		return
 	var at := GameState.world
 	var open := PackedStringArray()

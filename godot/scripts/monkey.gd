@@ -82,7 +82,7 @@ func _init(seeded: int, seconds: float, given: HarnessFlags) -> void:
 
 func world() -> World:
 	var scene := get_tree().current_scene as World
-	return scene if scene != null and scene.is_node_ready() and scene.player != null else null
+	return scene if scene != null and scene.camera_rig != null and scene.view != null else null
 
 
 ## The screen the keys go to, or null.
@@ -91,6 +91,10 @@ static func top() -> Screen:
 		if is_instance_valid(screen) and (screen as Screen).is_inside_tree() and not (screen as Screen).is_queued_for_deletion() and (screen as Screen).on_top():
 			return screen
 	return null
+
+
+func _ready() -> void:
+	watch.begin()
 
 
 func _physics_process(_delta: float) -> void:
