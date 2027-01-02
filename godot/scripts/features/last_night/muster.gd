@@ -66,7 +66,7 @@ var _pose := ""
 var hands: Array = []
 ## Its scene, while it is on.
 var shown: MusterScene
-var _ropes: MusterRopes
+var ropes: MusterRopes
 var _glow: Tween
 var _staged := false
 var _buckets := BUCKETS_S
@@ -114,8 +114,8 @@ func _ready() -> void:
 			lantern.position = Vector2(8, -12)
 			boat.add_child(lantern)
 			LampArt.halo(boat, Vector2(8, -18), 46.0)
-	_ropes = MusterRopes.new()
-	add_child(_ropes)
+	ropes = MusterRopes.new()
+	add_child(ropes)
 	if world.night.beat() == Bells.DAWN:
 		sit_down()
 
@@ -228,7 +228,7 @@ func settle() -> void:
 ## They let go of him, and sit down where they stand, all at once: it has been a long
 ## night.
 func sit_down() -> void:
-	_ropes.tie(self, [])
+	ropes.tie(self, [])
 	clear_square()
 	_everybody(func(who: Mustered) -> void: who.sit())
 
@@ -361,6 +361,7 @@ func _physics_process(delta: float) -> void:
 				_lands()
 		WORKS:
 			_stay()
+			ropes.queue_redraw()
 			if _left <= 0.0:
 				moves.pop_front()
 				if moves.is_empty():
@@ -369,7 +370,7 @@ func _physics_process(delta: float) -> void:
 					_tell(LastNight.number("tells"))
 		HELD:
 			_stay()
-			_ropes.queue_redraw()
+			ropes.queue_redraw()
 			if _left <= 0.0:
 				world.messages.flash(String(LastNight.data()["late"]))
 				_break_loose()
@@ -430,6 +431,7 @@ func _tell(seconds: float) -> void:
 	var does: String = moves[0]
 	him.face(world.player.global_position - him.global_position)
 	_shine(LastNight.glowing(moves, came, rivets()))
+	ropes.tie(self, [])
 	var shown := MusterOrders.tells(self, does)
 	_pose = shown["pose"]
 	_stay()
@@ -576,7 +578,7 @@ func _hold() -> void:
 	doing = HELD
 	_left = LastNight.number("held")
 	pose("held")
-	_ropes.tie(self, hands)
+	ropes.tie(self, hands)
 	Sound.play("rumble")
 	world.camera_rig.shake(3.0, 0.3)
 	_flash("reach", HELD)
@@ -610,7 +612,7 @@ func _strike() -> void:
 		return
 	# Nobody has to pull any more.
 	_left = INF
-	_ropes.tie(self, [])
+	ropes.tie(self, [])
 	_everybody(func(who: Mustered) -> void: who.go_home())
 
 
@@ -618,7 +620,7 @@ func _break_loose() -> void:
 	turn += 1
 	doing = BREAKS
 	_left = LastNight.number("breaks")
-	_ropes.tie(self, [])
+	ropes.tie(self, [])
 	pose("roar")
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(6.0, 0.5)

@@ -4,8 +4,9 @@ extends Node2D
 ## What holds Fafnyr (Muster): lines from each banner that has played its part to his
 ## collar, pulled tight, and the collar's rivets still to strike, the next of them lit.
 
-const ROPE := [Color("d9b779"), Color("8f6a3f")]
-const CHAIN := [Color("c3cad6"), Color("5f6b80")]
+## Pale, since the night dims them.
+const ROPE := [Color("ffeec4"), Color("cfa86e")]
+const CHAIN := [Color("ffffff"), Color("a9b4c8")]
 const RIVET := [Color("e9eef6"), Color("39415a")]
 const NEXT := Color("ffe08a")
 
@@ -39,14 +40,16 @@ func _draw() -> void:
 	for i in range(_muster.rivets(), LastNight.RIVETS):
 		var at := (_muster.rivet_at(i) - position).round()
 		draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 3)), RIVET[1])
-		draw_rect(Rect2(at - Vector2.ONE, Vector2(2, 2)), NEXT if i == _muster.rivets() else RIVET[0])
+		draw_rect(Rect2(at - Vector2.ONE, Vector2(2, 2)), NEXT if i == _muster.rivets() and _muster.doing == Muster.HELD else RIVET[0])
 
 
-## A pixel at a time, its underside dark, hanging by a hair.
+## A pixel at a time, its underside dark, hanging by a hair; a chain link by link, one
+## flat and one on edge.
 func _line(from: Vector2, to: Vector2, inks: Array) -> void:
 	var count := int(maxf(absf(to.x - from.x), absf(to.y - from.y)))
 	for i in count:
 		var way := float(i) / count
 		var at := (from.lerp(to, way) + Vector2(0, 5.0 * sin(PI * way))).round()
-		draw_rect(Rect2(at + Vector2.DOWN, Vector2.ONE), Color("2a2136"))
-		draw_rect(Rect2(at, Vector2.ONE), inks[1 if i % 4 == 3 else 0])
+		var thick := 2.0 if inks == CHAIN and i % 6 < 4 else 1.0
+		draw_rect(Rect2(at + Vector2.DOWN * thick, Vector2.ONE), Color("2a2136"))
+		draw_rect(Rect2(at, Vector2(1.0, thick)), inks[1 if i % 4 == 3 else 0])

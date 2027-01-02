@@ -130,7 +130,8 @@ static func _chains(muster: Muster) -> void:
 	_in(muster, 0.35, func() -> void:
 		Sound.play("forge_ring")
 		muster.world.camera_rig.shake(4.0, 0.6)
-		muster.pose("held"))
+		muster.pose("held")
+		muster.ropes.tie(muster, ["chains"]))
 
 
 ## They run between him and the hero, and his breath breaks on them.
