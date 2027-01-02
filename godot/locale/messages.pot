@@ -36685,10 +36685,6 @@ msgid "Saltmere's lighthouse is lit again."
 msgstr ""
 
 #: assets/data/post.json
-msgid "Saltmere's lighthouse is mended, new stones on the point."
-msgstr ""
-
-#: assets/data/post.json
 msgid "Scorched round the edges, and warm all through."
 msgstr ""
 
@@ -36958,6 +36954,10 @@ msgstr ""
 
 #: assets/data/post.json
 msgid "They're going to be unbearable about this."
+msgstr ""
+
+#: assets/data/post.json
+msgid "They've started mending Saltmere's old lighthouse."
 msgstr ""
 
 #: assets/data/post.json

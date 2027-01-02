@@ -36685,10 +36685,6 @@ msgid "Saltmere's lighthouse is lit again."
 msgstr "Le phare de Saltmere brille de nouveau."
 
 #: assets/data/post.json
-msgid "Saltmere's lighthouse is mended, new stones on the point."
-msgstr "Le phare de Saltmere est réparé, des pierres neuves sur la pointe."
-
-#: assets/data/post.json
 msgid "Scorched round the edges, and warm all through."
 msgstr "Roussie sur les bords, et tiède de part en part."
 
@@ -36959,6 +36955,10 @@ msgstr "Le temps ! Cinquante ans, et elle me demande le temps qu'il fait."
 #: assets/data/post.json
 msgid "They're going to be unbearable about this."
 msgstr "Elles vont être insupportables."
+
+#: assets/data/post.json
+msgid "They've started mending Saltmere's old lighthouse."
+msgstr "On commence à réparer le vieux phare de Saltmere."
 
 #: assets/data/post.json
 msgid "Timber for a lodge at Gunnar's camp on the Frostgate."
