@@ -35,7 +35,7 @@ def key(who):
     for g, letters in GROUPS.items():
         ramp, top = who.get(g, who['A'])
         k.update((ch, C(ramp, top - i)) for i, ch in enumerate(letters))
-    ramp, top = who['H']
+    ramp, top = who.get('H', who['A'])
     k['*'] = C(ramp, top + 1)  # the gleam on their hair
     k['^'] = EYE  # over an `e`: an eye is two pixels high, dark over soft
     k['m'] = k['S']  # a mouth is a breath of shade: in the dark of an ink it was a bar
@@ -410,9 +410,14 @@ def shut(rows):
 
 
 def glad(rows, side=0):
-    """The heads are typed with their mouths closed and level, as the hero's; glad, its corners go up (in profile the one we
-    see). A mouth with a beard round it is left to the eyes over it. Who has a `grin` of their own shows that instead."""
+    """Most are typed without a mouth: glad, a smile comes, in the breath of shade a mouth is. Where one is typed its corners go
+    up (in profile the one we see); with a beard round it, it is left to the eyes. Who has a `grin` of their own shows that."""
     j = max((j for j, r in enumerate(rows) if 'm' in r), default=0)
+    eyes = max((j for j, r in enumerate(rows) if 'e' in r), default=0)
+    if not j and eyes and len(rows) > eyes + 2:
+        l, r = rows[eyes].find('e'), rows[eyes].rfind('e')
+        smile = [(l - 1, eyes + 1, ['m']), (l, eyes + 2, ['m'])] if side else [(l + 1, eyes + 1, ['m']), (r - 1, eyes + 1, ['m']), (l + 2, eyes + 2, ['m' * (r - l - 3)])]
+        return patched(rows, smile) if all(rows[y][x + i] in 'FfsSpP' for x, y, m in smile for i in range(len(m[0]))) else rows
     ends = [rows[j].find('m') - 1, rows[j].rfind('m') + 1][:1 if side else 2]
     return patched(rows, [(x, j - 1, ['m']) for x in ends]) if j and all(rows[j - 1][x] in 'FfsSpP' for x in ends) else rows
 

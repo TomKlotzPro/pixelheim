@@ -1,4 +1,5 @@
 shader_type canvas_item;
+render_mode unshaded;
 // The dark between two places (Iris): it closes on the hero as a lantern's
 // light does when it is carried off, and opens from them again. The rect's own
 // alpha says how shut it is; the edge falls in rings of the art's pixels, each
