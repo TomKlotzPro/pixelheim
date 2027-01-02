@@ -50,7 +50,16 @@ LINEN = ramp("fff6e0 e8dac6 bcabac 87798c")
 MOSS = ramp("b7a56c 7d7049 585144 38333c")
 EARTH = ramp("a98f78 75604f 514142 352b36")
 LEATHER = ramp("d79c60 96603c 684036 41282f")
-RED = ramp("ee6a46 c0392f 8a2636 521a30")
+# The cloth of their scarf and of their cloak: the red it is drawn in, and what it is dyed (the country's cloths, kit.py's
+# DYES), each in the four reds there are: the scarf's, the crown's mantle's, a knight's and the crown's guard's. Where the
+# lamp makes one tone of two reds' shades, they are dyed alike.
+CLOTHS = {
+    "red": [ramp("ee6a46 c0392f 8a2636 521a30"), ramp("e4603f b42f30 7e2236 4a1830"), ramp("dc6a6c a03040 722238 481830"), ramp("e8705a bc3640 84263a 501a30")],
+    "blue": [ramp("86b4de 4273b0 2d4c8a 1e2a5c"), ramp("7aa8d6 3a68a6 28447e 1a2452"), ramp("8fb2da 4a70a6 28447e 1a2452"), ramp("8ab4dc 4270ae 2d4c8a 1e2a5c")],
+    "green": [ramp("93b65c 4c8247 2c5d48 1b3a40"), ramp("86aa54 437640 275440 173438"), ramp("9ab468 547e4c 275440 173438"), ramp("94b460 4c7e48 2c5d48 1b3a40")],
+    "plum": [ramp("b88cc0 7a4c84 532c62 33193f"), ramp("ac80b6 6e4278 482656 2c1638"), ramp("b690ba 7c5484 482656 2c1638"), ramp("b88ebe 7a4e82 532c62 33193f")],
+}
+RED, VELVET, GULES, GUARD = (list(tones) for tones in CLOTHS["red"])
 BRASS = ramp("ffe6a0 d9a441 96663a 5a3a30")
 PAGE = ramp("fffaea f6e8c4 d8bd8c b99a6c")
 WOOD = ramp("d8a670 9c6c46 6e4838 452e30")
@@ -1581,7 +1590,7 @@ OVER_ARM = [(107, 52), (98, 51), (89, 57), (80, 73), (73, 94), (66, 118), (57, 1
 def royal(gown):
     """The crown's mantle, by the village's weaver: red cloth to the heels, a gold hem, winter fur over the shoulders. Under it a
     blue tunic and a courier's trousers, or a gown to the ground; and on the hem, already, the road's mud."""
-    cloth, blue = ramp("e4603f b42f30 7e2236 4a1830"), ramp("7c96d0 3f5aa4 2c3f7e 1e2856")
+    cloth, blue = VELVET, ramp("7c96d0 3f5aa4 2c3f7e 1e2856")
 
     def trimmed(p, m, deep=4):
         """Gold along the foot of `m`."""
@@ -2293,7 +2302,7 @@ BODIES = {
     "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
     "Warrior-Gilded": (plate, ramp("fbf8f2 d2d0da 9c98ac 646079"), BRASS, NIGHT, touch_gilded),
     "Guard-Dawn": (plate, ENAMEL, BRASS, ramp("fdec94 f0c24a c88a34 885030"), touch_dawn),
-    "Guard-Crown": (plate, BRIGHT, BRASS, ramp("e8705a bc3640 84263a 501a30"), touch_crown),
+    "Guard-Crown": (plate, BRIGHT, BRASS, GUARD, touch_crown),
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
@@ -2303,7 +2312,7 @@ BODIES = {
     "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),
-    "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
+    "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), GULES, badge_crown),
 }
 
 
@@ -2361,41 +2370,51 @@ def bare_skin():
 
 
 def dyes(art, cut=lambda art, other: (art, other)):
-    """What each tone of `art`'s heads and hands turns to in another skin or hair: {"skin": {"tan": {from: to}}, "hair": ...}.
+    """What each tone of `art`'s heads and hands turns to in another skin or hair, and of its bodies and its bag in another
+    cloth: {"skin": {"tan": {from: to}}, "hair": ..., "cloth": ...}.
     `cut`: what is made of a drawing, and of itself in other colours, before they are compared (first_art.py)."""
-    out = {"skin": {}, "hair": {}}
-    for kind, name in [("skin", n) for n in list(SKINS)[1:]] + [("hair", n) for n in list(HAIRS)[1:]]:
+    out = {"skin": {}, "hair": {}, "cloth": {}}
+    for kind, name in [("skin", n) for n in list(SKINS)[1:]] + [("hair", n) for n in list(HAIRS)[1:]] + [("cloth", n) for n in list(CLOTHS)[1:]]:
         put_on(**{kind: name})
-        out[kind][name] = paired([cut(art[layer], other) for layer, other in {**heads(), **bare_skin()}.items()])
+        out[kind][name] = paired([cut(art[layer], other) for layer, other in (clothes() if kind == "cloth" else {**heads(), **bare_skin()}).items()])
     put_on()
     return out
 
 
-def put_on(skin="skin", hair="chestnut"):
+def put_on(skin="skin", hair="chestnut", cloth="red"):
     global SKIN, NECK_SKIN, LIPS, LIDS, SHADE, HAIR
     SKIN, NECK_SKIN, LIPS, LIDS, SHADE = SKINS[skin]
     HAIR = HAIRS[hair]
+    for red, tones in zip((RED, VELVET, GULES, GUARD), CLOTHS[cloth]):
+        red[:] = tones
 
 
 def paired(pictures):
-    """The tones of the first of each pair that are others in the second. A tone must turn to one only."""
+    """The tones of the first of each pair that are others in the second. A tone must turn to one only, or to two no eye can
+    tell apart."""
     into = {}
     for a, b in pictures:
         for p, q in zip(a.getdata(), b.getdata()):
-            if p[3] and into.setdefault("%02x%02x%02x" % p[:3], "%02x%02x%02x" % q[:3]) != "%02x%02x%02x" % q[:3]:
-                sys.exit("%02x%02x%02x is both %s and %02x%02x%02x" % (*p[:3], into["%02x%02x%02x" % p[:3]], *q[:3]))
-    return {p: q for p, q in into.items() if p != q}
+            if p[3] and max(abs(i - j) for i, j in zip(into.setdefault(p[:3], q[:3]), q)) > 4:
+                sys.exit("%02x%02x%02x is both %02x%02x%02x and %02x%02x%02x" % (*p[:3], *into[p[:3]], *q[:3]))
+    return {"%02x%02x%02x" % p: "%02x%02x%02x" % q for p, q in into.items() if p != q}
+
+
+def clothes():
+    """What of them their own cloth shows on."""
+    out = {"satchel": painted(satchel).image()}
+    for name, (make, *look) in BODIES.items():
+        for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
+            out["body/" + name + end] = p.image()
+    return out
 
 
 def layers():
-    out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
+    out = {**bare_skin(), **heads(), **clothes(), "shield/none_held": held(letter).image(),
            "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
            "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark),
            "shield/jar_held": held(jar).image(), "shield/jar_mark": bare(jar_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
            "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
-    for name, (make, *look) in BODIES.items():
-        for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
-            out["body/" + name + end] = p.image()
     for name, paint in WEAPONS.items():
         out["weapon/%s_metal" % name], out["weapon/%s_rest" % name] = split(held(paint, sparks if name == "wand" else None))
     for name, paint in SHIELDS.items():
@@ -2410,7 +2429,7 @@ ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers fr
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
          "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. "
          "A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone "
-         "of the heads, the bare hands and the blink turns to in another skin or hair. `stand`: the `order` and the `at` of the "
+         "of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the "
          "same clothes on an armour stand, nobody in them (tools/doll_stand.py).")
 ORDER = [
     {"layer": "body/{body}_wind"},

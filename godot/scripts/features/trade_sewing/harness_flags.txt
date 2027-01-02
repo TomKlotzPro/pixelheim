@@ -1,0 +1,3 @@
+# Sewing's harness flags: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--cloak | <cloth> | the hero in their own cloth (HeroArt.CLOTHS), their scarf and whoever serves them

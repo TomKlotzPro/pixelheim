@@ -2091,6 +2091,8 @@ def hung(p):
 def facts():
     """hero.json: how the layers are put together, and what may be dyed."""
     hexes = lambda *names: {n: ['#' + h for h in PAINTBOX[n]] for n in names}
+    # the red of their scarf and of their cloak, and the country's other cloths for it, as `worn` tones them
+    cloths = {'red': [('red', t) for t in range(5)], **DYES}
     order = {'front': ['body', 'head', 'hand', 'weapon', 'shield'], 'side': ['shield', 'body', 'head', 'hand', 'weapon'],
              'back': ['shield', 'body', 'weapon', 'head', 'hand']}
     order.update(quarter=order['side'], away=order['back'])
@@ -2107,6 +2109,7 @@ def facts():
         'lantern_first': ['side', 'quarter'],
         'pail': {f: every(f, pail.held) for f in rig.EIGHT},
         'swap': {'skin': hexes('skin', 'tan', 'umber', 'cocoa'), 'hair': hexes('chestnut', 'hair', 'jet', 'straw', 'silver'),
+                 'cloth': {n: ['#%02x%02x%02x' % tuple(WORN[C(*stuff)]) for stuff in tones] for n, tones in cloths.items()},
                  'gloves': hexes('skin'), 'boots': hexes('boot'), 'metal': hexes('stone')},
         'bodies': ['body_' + n for n in wardrobe()],
         'heads': ['head_bare'] + ['head_' + n for n in HELMS],

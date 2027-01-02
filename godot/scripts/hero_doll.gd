@@ -148,19 +148,22 @@ func _piece(layer: String, worn: Dictionary) -> TextureRect:
 
 
 ## `art`, the drawing of `layer` at some size, in the hair and the skin of
-## `worn`: `dyes` is what each tone turns to (doll.json's, or another size's).
-## Coloured once a session.
+## `worn`, or in the cloth of their scarf: `dyes` is what each tone turns to
+## (doll.json's, or another size's). Coloured once a session.
 static func own(art: Texture2D, layer: String, worn: Dictionary, dyes: Dictionary = doc()["dyes"]) -> Texture2D:
-	if not (layer.begins_with("head/") or layer in ["hands/bare", "blink"]):
+	var theirs: Array[String] = ["hair", "skin"]
+	if layer.begins_with("body/") or layer == "satchel":
+		theirs = ["cloth"]
+	elif not (layer.begins_with("head/") or layer in ["hands/bare", "blink"]):
 		return art
 	var swap := {}
-	for part: String in dyes:
+	for part in theirs:
 		var tones: Dictionary = dyes[part].get(worn.get(part, ""), {})
 		for tone: String in tones:
 			swap[tone.hex_to_int()] = String(tones[tone]).hex_to_int()
 	if swap.is_empty():
 		return art
-	var key := "%s %s %s" % [art.resource_path, worn.get("hair", ""), worn.get("skin", "")]
+	var key := "%s %s" % [art.resource_path, theirs.map(func(part: String) -> String: return worn.get(part, ""))]
 	if not _own.has(key):
 		_own[key] = ImageTexture.create_from_image(Figures.dyed(art.get_image(), maxi(art.get_width(), art.get_height()), swap))
 	return _own[key]

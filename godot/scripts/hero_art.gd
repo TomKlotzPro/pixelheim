@@ -23,6 +23,9 @@ const CHOICES := {
 	"hair": ["chestnut", "hair", "jet", "straw", "silver"],
 	"skin": ["skin", "tan", "umber", "cocoa"],
 }
+## The cloths their scarf and their own cloak come in, hero.json's too: the
+## country's (Realm), and the first is what is drawn when nobody chose.
+const CLOTHS := ["red", "blue", "green", "plum"]
 ## The paintbox's tones (tools/hand/kit.py), light to dark, that take an item's
 ## colour.
 const SKIN := ["ffe6c2", "f6c795", "dc9866", "b0654c", "7a3b45"]
@@ -74,7 +77,7 @@ static func _drawn(kind: String, piece: String, otherwise: String) -> String:
 static func key(worn: Dictionary) -> String:
 	var gloves := Figures.tint_of(Catalog.item(worn.get("hands", "")), Color.TRANSPARENT)
 	var boots := Figures.tint_of(Catalog.item(worn.get("feet", "")), Color.TRANSPARENT)
-	return "%s %s %s %s %s" % [layers(worn), gloves.to_html(), boots.to_html(), worn.get("hair", ""), worn.get("skin", "")]
+	return "%s %s %s %s %s %s" % [layers(worn), gloves.to_html(), boots.to_html(), worn.get("hair", ""), worn.get("skin", ""), worn.get("cloth", "")]
 
 
 static func texture(worn: Dictionary) -> Texture2D:
@@ -184,7 +187,7 @@ static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var wanted := layers(worn)
 	var own := _own_dyes(worn)
 	var gear := _gear_dyes(worn).merged(own["skin"])
-	var over := {"body": gear, "hand": gear, "head": own["hair"].merged(own["skin"])}
+	var over := {"body": gear.merged(own["cloth"]), "hand": gear, "head": own["hair"].merged(own["skin"])}
 	var kept := {}
 	for layer: String in wanted:
 		var dyes: Dictionary = over.get(layer, {})
@@ -245,13 +248,14 @@ static func _dyed(name: String, tint: Color, of: Image = null) -> Image:
 	return Figures.dyed(image, CELL, swap)
 
 
-## What the hair and the skin they are drawn with turn to: {"hair": tones,
-## "skin": tones}, each empty for the one that is drawn.
+## What the hair, the skin and the red cloth they are drawn with turn to:
+## {"hair": tones, "skin": tones, "cloth": tones}, each empty for the one that
+## is drawn.
 static func _own_dyes(worn: Dictionary) -> Dictionary:
 	var out := {}
-	for part: String in ["hair", "skin"]:
+	for part: String in ["hair", "skin", "cloth"]:
 		var ramps: Dictionary = FigureArt.table("hero/hero.json")["swap"][part]
-		var drawn: Array = ramps[CHOICES[part][0]]
+		var drawn: Array = ramps.values()[0]
 		var own: Array = ramps.get(worn.get(part, ""), drawn)
 		out[part] = {}
 		for i in drawn.size() if own != drawn else 0:
