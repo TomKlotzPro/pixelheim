@@ -116,6 +116,7 @@ func test_somebody_heard_of_is_waiting_for_a_plate() -> void:
 ## The first is made at Sela's fire; one that comes back, two steps from whom it is for, and so the map says.
 func test_a_plate_sent_back_is_tried_again_at_her_own_oven() -> void:
 	Tales.tells["cooking_1"] = Cooking.second_try
+	assert_eq(Cooking.second_try(Tales.beat("cooking_1", state), state), {}, "and her oven is hers while nothing is asked")
 	state.settlement.tales["cooking_1"] = {"beat": "cook", "day": 3}
 	assert_eq(Tales.beat("cooking_1", state)["at"]["mapId"], "town_inn")
 	Tales.keep("cooking_1", "again", true, state)

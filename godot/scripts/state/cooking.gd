@@ -50,7 +50,7 @@ static func taught(state: GameStateScript) -> bool:
 
 ## Her first plate sent back, the next is made two steps from whom it is for: what the beat says and where (Tales.tells).
 static func second_try(now: Dictionary, state: GameStateScript) -> Dictionary:
-	return data()["again"] if now["id"] == COOK and Tales.kept("cooking_1", "again", state, false) else {}
+	return data()["again"] if now.get("id", "") == COOK and Tales.kept("cooking_1", "again", state, false) else {}
 
 
 ## The piece under way whose beat is `beat`, "" for none.
