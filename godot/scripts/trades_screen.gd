@@ -219,7 +219,10 @@ func _right(one: Dictionary) -> void:
 		var picture := WorldArt.texture(find["art"][0], find["art"][1])
 		var middle := Vector2(RIGHT.position.x + FIND * (nth % FINDS + 0.5), y + FIND * (nth / FINDS + 0.5) - 1)
 		page.add_child(Book.drawn(picture if has else BenchScreen.chalked(picture, SkillsScreen.PENCIL["far"], SkillsScreen.PENCIL_PALE), (middle - picture.get_size() / 2.0).round()))
-		_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else Text.t("You'll know it when you see it."))
+		if not has and Trades.has_heard(at, find["id"], GameState):
+			_row(middle, 17, find["name"], find["said"], Npcs.by_id(find["who"], GameState.settlement.settlers).get("name", ""))
+		else:
+			_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else Text.t("You'll know it when you see it."))
 	y = _under(y, FIND * ceilf(finds.size() / float(FINDS)))
 	var who_waits := waiting(one)
 	for nth in mini(who_waits.size(), 4):

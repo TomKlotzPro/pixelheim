@@ -42,14 +42,15 @@ func test_whoever_only_winds_loses_it() -> void:
 
 func test_each_has_its_water_its_pictures_and_its_taste() -> void:
 	var looks: Dictionary = load(LINE).get_script_constant_map()["LOOKS"]
-	var spots: Array = Text.doc("combat")["fishingSpots"].map(func(spot: Dictionary) -> String: return spot["id"])
 	for fish: Dictionary in Angling.all():
-		assert_true(fish.has("sea") or fish["spot"] in spots, fish["id"])
+		for day in 20:
+			var cell := Vector2i((Angling.home(fish, day) + Vector2(0.5, 0.5)).floor())
+			assert_has(PunyTerrain.WATERS, MapData.tile_by_id(fish["map"], cell), "%s is in the water on day %d, %s" % [fish["id"], day, cell])
 		assert_true(ResourceLoader.exists("res://assets/world/great_water_%s.png" % fish["id"]), fish["id"])
 		for piece: String in ["held_", "leap_", "slate_"]:
 			assert_true(WorldArt.has("great_fish", piece + fish["id"]), piece + fish["id"])
 		assert_true(looks.has(fish["id"]), fish["id"])
 		for item: String in fish["fond"]:
 			assert_ne(Catalog.item(item), {}, "%s is fond of %s" % [fish["id"], item])
-		for word: String in ["name", "sign", "no", "gone", "held", "long", "line"]:
+		for word: String in ["name", "sign", "no", "gone", "held"]:
 			assert_ne(String(fish.get(word, "")), "", "%s %s" % [fish["id"], word])

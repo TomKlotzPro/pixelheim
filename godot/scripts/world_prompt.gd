@@ -124,7 +124,14 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 	prompt_label.scale = Vector2.ONE * (world.camera_rig.grown() if world.player.aloft else 1.0)
 	if world.player.aloft:
 		var shore := Boat.here.ashore() if Boat.under_way() else IsleTurtle.rests_at()
-		if shore.has_area():
+		var beside := Rect2()
+		if not shore.has_area() and Boat.under_way():
+			for feature in Features.all():
+				beside = beside if beside.has_area() else feature.beside_boat(world)
+		if beside.has_area():
+			_fresh_key()
+			_show_at(spot_over(beside, prompt_label.size * prompt_label.scale))
+		elif shore.has_area():
 			_fresh_key(" " + (Text.t("Go ashore") if Boat.under_way() else IsleTurtle.here.word()))
 			_show_at(spot_over(shore, prompt_label.size * prompt_label.scale))
 		else:

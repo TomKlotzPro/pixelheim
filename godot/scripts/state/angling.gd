@@ -6,6 +6,7 @@ extends RefCounted
 ## here is a dice roll one couldn't see coming: each turn of it is told (`told`) before it begins.
 ## Whose it is, its water, its hour, what it is fond of and how it fights: great_fish.json.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 enum { RUNS, RESTS, LEAPS, SPENT }
 ## What a step can come to.
 enum { NOTHING, TURNED, TIRED, LEAPT, BROKE, LANDED }
@@ -140,17 +141,52 @@ func grade() -> int:
 
 # --- Which are about ---------------------------------------------------------------
 
-## Whether `one` is in its water at this hour: `minute` of the day.
-static func about(one: Dictionary, minute: int) -> bool:
-	return Crowd.about(one, minute)
+const ID := "fishing"
+## Old Pike's three pieces, and who each is about.
+const LESSONS := {"fishing_1": "button", "fishing_2": "mitten", "fishing_3": "passenger"}
+## The beat of each that is the fish itself.
+const BEAT := "line"
+## What the story ledger calls one once it was seen.
+const SEEN := "great:"
+## Hours one that broke the line is off telling it.
+const SULKS := 1
 
 
-## The great fish of spot `spot_id` that is there now, {} for none.
-static func at_spot(spot_id: String, steps: float) -> Dictionary:
-	for one: Dictionary in all():
-		if one["spot"] == spot_id and about(one, DayNight.minute_of(steps)):
-			return one
-	return {}
+## Whether the hero has Pike's rod in hand, if only for the first piece.
+static func taught(state: GameStateScript) -> bool:
+	return Trades.step(ID, state.hero) > Trades.UNTAUGHT or LESSONS.keys().any(func(tale: String) -> bool: return Tales.begun(tale, state))
+
+
+## The piece that asks for fish `id` now, "" for none.
+static func lesson(id: String, state: GameStateScript) -> String:
+	for tale: String in LESSONS:
+		if LESSONS[tale] == id and Tales.beat(tale, state).get("id", "") == BEAT:
+			return tale
+	return ""
+
+
+## Whether `one` is in its water now: its hour, and not gone off for the day.
+static func is_about(one: Dictionary, state: GameStateScript) -> bool:
+	return Crowd.about(one, DayNight.minute_of(state.world.steps)) and int(state.world.steps) >= int(_kept(state.hero).get(one["id"], 0))
+
+
+## Gone off: for the day once it was held, for an hour if it broke the line; a piece's own stays.
+static func goes(one: Dictionary, held: bool, state: GameStateScript) -> void:
+	if lesson(one["id"], state) == "":
+		(state.hero.jobs.get_or_add(ID, {"level": 1, "xp": 0}) as Dictionary).get_or_add("away", {})[one["id"]] = int(state.world.steps) + 60 * (14 if held else SULKS)
+
+
+static func _kept(hero: HeroState) -> Dictionary:
+	return hero.jobs.get(ID, {}).get("away", {})
+
+
+## Where `one` goes round on `day`, in cells: always the same water, or at sea somewhere in its own.
+static func home(one: Dictionary, day: int) -> Vector2:
+	if not one.has("sea"):
+		return Vector2(one["at"][0], one["at"][1])
+	var at := RandomNumberGenerator.new()
+	at.seed = hash([one["id"], day])
+	return Vector2(one["sea"][0] + at.randf() * one["sea"][2], one["sea"][1] + at.randf() * one["sea"][3])
 
 
 static func likes(one: Dictionary, item_id: String) -> bool:

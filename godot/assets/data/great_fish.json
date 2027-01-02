@@ -1,5 +1,5 @@
 {
-  "about": "The great fish (Angling, features/trade_fishing): eight, each with a name, a `water` it is in (`spot`, a fishing spot of combat.json, or `sea`, a box of the Offing's cells it is met in from one's own boat), `hours` it is about, what it is `fond` of (any of these items serves: a player learns it from people, never from a table) and `cm`, how long it is. How it fights: `far` metres of line to begin with, `pull` how hard, `speed` metres a second it takes, `runs` and `rests` in seconds (shortest, longest), `tires` how much of its breath a second of running costs, `ways` (`snag`: always for the same side, `snag`, where the line `rubs`; `turns`: one side then the other), `leaps` every so many runs. `sign` is said over its water the first time it is seen, `no` as it turns a bait down, `gone` once it has broken the line, `held` as it is held up, `long` how it measures against the hero, `name` and `line` the notebook's. `says` are the hands' own words, `pike` his when he stands by.",
+  "about": "The great fish (Angling, features/trade_fishing): eight, each with a name, a `map` and where it goes round there (`at`, or `sea`, a box of the Offing's cells it is met in from one's own boat; `round`, how far, in cells), `hours` it is about, what it is `fond` of (any of these items serves: a player learns it from people, never from a table) and `cm`, how long it is. How it fights: `far` metres of line to begin with, `pull` how hard, `speed` metres a second it takes, `runs` and `rests` in seconds (shortest, longest), `tires` how much of its breath a second of running costs, `ways` (`snag`: always for the same side, `snag`, where the line `rubs`; `turns`: one side then the other), `leaps` every so many runs. `sign` is said over its water the first time it is seen, `no` as it turns a bait down, `gone` once it has broken the line, `held` as it is held up, `since` the same once Pike's piece about it is told. `says` are the words of the one who holds the rod; `by`, whoever stands there for one of Pike's pieces, and what they say instead.",
   "says": {
     "box": "What does one put on the hook?",
     "empty": "Nothing in the bag that anything would eat.",
@@ -23,7 +23,9 @@
     {
       "id": "button",
       "name": "Button",
-      "spot": "town_bridge",
+      "map": "town",
+      "at": [68.5, 22.6],
+      "round": [0.9, 1.1],
       "hours": [6, 11],
       "fond": ["bread", "warm_roll", "honey_loaf", "cheese_twist", "apple_turnover", "festival_pie", "night_pie"],
       "cm": 104,
@@ -39,14 +41,14 @@
       "sign": "Something gold turns over under the bridge, and takes its time about it.",
       "no": "It looked at that. It looked at you. It has been fed better by smaller people.",
       "gone": "It went round the bridge twice, and bowed.",
-      "held": "It still fits in two hands. They have to be yours, and Pip's.",
-      "long": "From your boots to your belt",
-      "line": "Won at a fair in a jam jar. It has outgrown the jar, the bucket and the trough."
+      "held": "It still fits in two hands. They have to be yours, and Pip's."
     },
     {
       "id": "lodger",
       "name": "The Lodger",
-      "spot": "deepwood_lake",
+      "map": "deepwood",
+      "at": [10.5, 7.2],
+      "round": [2.2, 0.6],
       "hours": [11, 15],
       "fond": ["branns_lunch", "cheese_wheel", "cheese_twist", "shaft_cheese"],
       "cm": 131,
@@ -62,14 +64,14 @@
       "sign": "There are two logs in the lake. One of them has just had a look at you.",
       "no": "It didn't move. It let you know, all the same.",
       "gone": "It took the hook, the bait and its time.",
-      "held": "It's looking past you. It's wondering about lunch.",
-      "long": "From your boots to your top button",
-      "line": "It had Bertil's lunch, pail and all. The pail came back next day, clean. Bertil calls that manners."
+      "held": "It's looking past you. It's wondering about lunch."
     },
     {
       "id": "passenger",
       "name": "The Passenger",
-      "spot": "mirefen_pool",
+      "map": "mirefen",
+      "at": [20.5, 27.4],
+      "round": [1.4, 0.9],
       "hours": [18, 24],
       "fond": ["bread"],
       "cm": 243,
@@ -84,13 +86,14 @@
       "no": "It came up, and had a good look, and went back down to think about the price of things.",
       "gone": "It wasn't angry. It was going that way.",
       "held": "There's one hook in its lip, and it isn't yours. It's forty years old.",
-      "long": "Half as long again as you are",
-      "line": "It followed the ferry for forty years. It only wanted somebody to take the hook out."
+      "since": "No hook now. It came to your hand by itself, and looked behind you for his boat."
     },
     {
       "id": "mitten",
       "name": "Mitten",
-      "spot": "frostgate_hole",
+      "map": "frostgate",
+      "at": [39.5, 23.0],
+      "round": [2.6, 0.5],
       "hours": [12, 17],
       "fond": ["dried_meat", "spiced_sausage", "lamplighters_supper"],
       "cm": 118,
@@ -106,13 +109,14 @@
       "no": "It waved it away. With the mitten.",
       "gone": "The ice has a good edge on it. So has Gunnar's story.",
       "held": "Red wool, a darn in the thumb. It's on the left fin. It suits it.",
-      "long": "From your boots to your elbow, and up again",
-      "line": "It took Gunnar's mitten eleven winters ago, and has never once been cold since."
+      "since": "Two mittens, a pair. It keeps them out of the water when it remembers."
     },
     {
       "id": "pilot",
       "name": "The Pilot",
-      "spot": "saltmere_jetty",
+      "map": "saltmere",
+      "at": [28.6, 28.6],
+      "round": [1.2, 1.6],
       "hours": [21, 4],
       "fond": ["sea_glass", "ember_shard", "pearl"],
       "cm": 97,
@@ -128,14 +132,14 @@
       "sign": "A row of little lights goes by under the jetty. In step.",
       "no": "She isn't hungry. She went round it once, and her lights went dim.",
       "gone": "All her lights went out at once. Then, further off, all on again.",
-      "held": "She shines on your sleeves. Somebody in the town has just said good night to the lighthouse.",
-      "long": "As long as your arm, and your other arm",
-      "line": "The year the lighthouse was dark, she swam ahead of the boats. They all came home."
+      "held": "She shines on your sleeves. Somebody in the town has just said good night to the lighthouse."
     },
     {
       "id": "cobbler",
       "name": "The Cobbler",
-      "spot": "saltmere_lagoon",
+      "map": "saltmere",
+      "at": [19.5, 23.0],
+      "round": [1.0, 0.5],
       "hours": [15, 20],
       "fond": ["old_boot"],
       "cm": 139,
@@ -151,16 +155,16 @@
       "sign": "Bubbles by the rocks. One boot comes up, looks about, and goes down again.",
       "no": "It isn't after supper. It came all this way, and you've nothing in its size.",
       "gone": "It has kept the boot. It'll have the other one somewhere.",
-      "held": "It's reading the sole. It has read a great many soles.",
-      "long": "From your boots, in which it takes an interest, to your chin",
-      "line": "It hangs old boots on people's hooks. It isn't a joke. It's asking if they're yours."
+      "held": "It's reading the sole. It has read a great many soles."
     },
     {
       "id": "needle",
       "name": "The Needle",
-      "sea": [70, 36, 46, 18],
+      "map": "offing",
+      "sea": [95, 43, 9, 9],
+      "round": [2.4, 0.8],
       "hours": [6, 12],
-      "fond": ["fresh_fish", "icefin", "bridge_trout", "smug_pike", "sunfin"],
+      "fond": ["fresh_fish", "icefin", "bridge_trout", "smug_pike", "sunfin", "trade_herring"],
       "cm": 296,
       "far": 22,
       "pull": 1.0,
@@ -173,14 +177,14 @@
       "sign": "A fin goes by, quick and straight, as if the sea had a hem.",
       "no": "It went through it, without stopping, to see what was on the other side.",
       "gone": "It went out to sea with your line, and one stitch of your sleeve.",
-      "held": "It doesn't know what to do with its nose. Neither do you.",
-      "long": "Two of you, near enough, with the nose",
-      "line": "It went through Brin's boat, in by one side and out by the other. Brin keeps an oar in the holes."
+      "held": "It doesn't know what to do with its nose. Neither do you."
     },
     {
       "id": "sunday",
       "name": "Sunday",
-      "sea": [40, 80, 60, 20],
+      "map": "offing",
+      "sea": [52, 74, 14, 10],
+      "round": [2.4, 0.8],
       "hours": [11, 17],
       "fond": ["apple", "trade_lemons", "apple_turnover"],
       "cm": 228,
@@ -194,9 +198,38 @@
       "sign": "A white fin stands on the water, perfectly still, with a gull asleep on it.",
       "no": "She didn't turn it down. She'll get round to it.",
       "gone": "She didn't notice. The gull did.",
-      "held": "She has come up to see who was pulling. It's you. She's glad.",
-      "long": "As wide as your front door",
-      "line": "She has lain on her side at noon since the isles were named. The gulls hold their meetings on her."
+      "held": "She has come up to see who was pulling. It's you. She's glad."
     }
-  ]
+  ],
+  "by": {
+    "fishing_1": {
+      "who": "kid_pip",
+      "box": "He likes bread. He likes ME, but he'd settle for bread.",
+      "wait": "Shh. SHH. ...I'm shushing you. I'm the one talking.",
+      "nibble": "Not yet! He's only saying hello.",
+      "on": "It's HIM!",
+      "run": "He's going! Let him go, he comes back!",
+      "rest": "He's tired. Now! Gently!",
+      "lean": "Lean the other way! He hates that!",
+      "pale": "It's gone white! LET GO A BIT!",
+      "spent": "He's had enough. Mind his tail.",
+      "early": "You frightened him. He'll be back. He forgets.",
+      "late": "He ate it. That's MY Button.",
+      "free": "Bye, Button! ...He waved. You saw."
+    },
+    "fishing_3": {
+      "who": "mire_pike",
+      "box": "Bread. It's not proud.",
+      "wait": "(He doesn't say anything. He has gone very upright.)",
+      "nibble": "Not yet. I did it then, forty years ago. Not yet.",
+      "on": "...That's him.",
+      "run": "Give. Give. There's no hurry. There never was.",
+      "rest": "Now take. Slowly. He's as old as I am.",
+      "lean": "Lean away from him. I never thought of that.",
+      "pale": "That's how I lost him. Give.",
+      "spent": "He's coming in by himself. Look at that.",
+      "free": "Go on, then. There's no fare.",
+      "out": "(It takes one second. The fish doesn't go.) ...I thought it was after me. It only wanted to ask."
+    }
+  }
 }

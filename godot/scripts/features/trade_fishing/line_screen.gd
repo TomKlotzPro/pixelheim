@@ -5,10 +5,14 @@ extends GestureScreen
 ## out of the bag, and it has its own opinion of that; it asks twice before it takes; then the line. It
 ## pulls to a side and one gives, it tires and one winds; the rod bends, the reel sings, and the line goes
 ## pale before it breaks. Held up, it is measured against whoever holds it, and let go: nobody keeps one.
-## Drawn by tools/hand/great_fish.py and great_waters.py; its shadow, the rod and the line are drawn here,
+## For one of Pike's pieces somebody stands by, and the words are theirs (`by`); for the last it is he who
+## takes his own hook out. Drawn by tools/hand/great_fish.py and great_waters.py; its shadow, the rod and the line are drawn here,
 ## a pixel at a time. Left with Esc, nothing of it is kept.
 
+const NODE := "line_screen"
 const ART := "great_fish"
+## How the last one ended, for the report.
+static var went := ""
 const SIZE := Vector2(427, 240)
 enum { CHOOSES, WAITS, PLAYS, BROKEN, HOLDS, LETS_GO }
 ## Where the rod's foot is, and its tip when nothing pulls.
@@ -26,6 +30,8 @@ const COMES_S := 2.6
 const ASKS_S := 1.0
 const BITES_S := 1.15
 const CAST_S := 0.55
+## When, held up for him, Pike's pliers have closed on his own hook.
+const UNHOOKS_S := 3.0
 ## How each one looks from over it: how long near the boat, how thick, its back, the light on it, its fins,
 ## what it is marked with, and its shadow.
 const LOOKS := {
@@ -51,7 +57,8 @@ var row: Dictionary
 var line: Angling
 var words: Dictionary
 var doing := CHOOSES
-## Whether he who taught it stands by, and what he says; whether one has held one of them up before.
+## The piece it is for, and what whoever stands by says; whether one has held one of them up before.
+var lesson := ""
 var his := {}
 var knows := false
 ## What there is in the bag to put on a hook, and the one under the hand.
@@ -85,10 +92,45 @@ var _bot_waits := 0.6
 var _from := Vector2.ZERO
 
 
+## Great fish `id` on the line, whoever asked for it standing by.
+static func play(world: World, id: String, by_itself := false, as_well := Afternoons.SUPERB) -> LineScreen:
+	var screen := LineScreen.new()
+	screen.name = NODE
+	screen.row = Angling.by_id(id)
+	screen.lesson = Angling.lesson(id, GameState)
+	screen.his = Text.doc("great_fish")["by"].get(screen.lesson, {})
+	screen.knows = not Trades.finds(Angling.ID, GameState.hero).is_empty()
+	screen.bot = by_itself
+	screen.bot_grade = as_well
+	screen.on_done = came_in.bind(screen)
+	world.add_child(screen)
+	return screen
+
+
+static func playing(world: World) -> LineScreen:
+	return world.get_node_or_null(NODE) as LineScreen
+
+
+## Held up, it is written down, and the piece it was for goes on; left with Esc, it is where it was.
+static func came_in(grade: int, screen: LineScreen) -> void:
+	went = "%s %s" % [screen.row["id"], ["missed", "poor", "good", "superb"][grade + 1]]
+	if grade == Afternoons.MISSED:
+		if screen.doing == BROKEN:
+			Angling.goes(screen.row, false, GameState)
+		return
+	Trades.find(Angling.ID, screen.row["id"], GameState.hero)
+	Trades.keep(Angling.ID, screen.row["id"], grade, GameState.hero)
+	Angling.goes(screen.row, true, GameState)
+	if screen.lesson != "":
+		Tales.keep(screen.lesson, "grade", grade, GameState)
+		Tales.go_on(screen.lesson, GameState)
+	GameState.save_now()
+
+
 func _open() -> void:
 	_lay(SIZE, Rect2(104, 10, 219, 36))
 	words = Text.doc("great_fish")["says"]
-	line = Angling.new(row, 7 + int(GameState.world.steps) if not bot else 7)
+	line = Angling.new(row, 7 if bot else int(GameState.world.steps))
 	things = baits(GameState.pack.items)
 	var water := Sprite2D.new()
 	water.centered = false
@@ -270,8 +312,13 @@ func _spend() -> void:
 	under = maxi(0, things.find(was))
 
 
+## Whether it can be let go yet: for Pike's last piece, not with his hook in it.
+func _can_go() -> bool:
+	return since > (UNHOOKS_S + 1.2 if lesson == "fishing_3" else 0.9)
+
+
 func _sets_free() -> void:
-	if since < 0.9:
+	if not _can_go():
 		return
 	_becomes(LETS_GO)
 	Sound.play("fish_cast", true, 0.7)
@@ -314,7 +361,10 @@ func _step(delta: float) -> void:
 			if since > 2.6:
 				close()
 		HOLDS:
-			if bot and since > 3.4:
+			if lesson == "fishing_3" and since >= UNHOOKS_S and since - delta < UNHOOKS_S:
+				Sound.play("crystal", true, 0.8, -6.0)
+				say(his["out"], 6.0)
+			if bot and since > 3.4 and _can_go():
 				_sets_free()
 		LETS_GO:
 			if since > 2.8:
@@ -394,7 +444,7 @@ func _plays(delta: float) -> void:
 			_breaks()
 			return
 		Angling.LANDED:
-			_lands()
+			land()
 			return
 	if line.strain > Angling.PALE:
 		if absf(line.side) > Angling.SNAG and row.get("rubs", 0.0) > 0.0:
@@ -426,7 +476,7 @@ func _breaks() -> void:
 	say(row["gone"] if his.get("broke", "") == "" else his["broke"], 2.6)
 
 
-func _lands() -> void:
+func land() -> void:
 	_becomes(HOLDS)
 	held = false
 	Sound.play("fish_catch")
@@ -439,11 +489,12 @@ func _lands() -> void:
 	titles.position = Vector2(0, 8)
 	titles.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(titles)
-	word.position.y = 84.0
-	word.position.x = 240.0
-	word.size = Vector2(800, 80)
+	word.position = Vector2(170, 84)
+	word.size = Vector2(940, 80)
 	word.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	word.text = row["held"]
+	if row["id"] == "mitten" and Tales.told("fishing_2", GameState) or row["id"] == "passenger" and Tales.told("fishing_3", GameState):
+		word.text = row["since"]
 
 
 ## Where the fish is in the picture: by the line that is out, and how far to a side.
@@ -458,15 +509,16 @@ func _swims(to: Vector2, delta: float) -> void:
 	var by := to - body[0]
 	body[0] += by.limit_length(160.0 * delta)
 	var step := _size(body[0]) * float(LOOKS[row["id"]][0]) / SPINE
+	# It bends, it doesn't fold: a long one the less.
+	var most := minf(0.3, 1.5 * float(LOOKS[row["id"]][1]) / float(LOOKS[row["id"]][0]))
 	for i in range(1, SPINE):
 		var back := (body[i] - body[i - 1]) / Vector2(1, FLAT)
 		if back.length() < 0.01:
 			back = Vector2(0.3 * (i % 2 - 0.5), -1)
 		back = back.normalized()
 		if i > 1:
-			# It bends, it doesn't fold.
 			var ahead := ((body[i - 1] - body[i - 2]) / Vector2(1, FLAT)).normalized()
-			back = ahead.rotated(clampf(ahead.angle_to(back), -0.3, 0.3))
+			back = ahead.rotated(clampf(ahead.angle_to(back), -most, most))
 		body[i] = body[i - 1] + back * step * Vector2(1, FLAT)
 
 
@@ -514,7 +566,7 @@ func _keys_now() -> String:
 		PLAYS:
 			return "{key:interact}  hold to wind      {key:move_left}/{key:move_right}  lean the rod"
 		HOLDS:
-			return "{key:interact}  let it go" if since > 0.9 else ""
+			return "{key:interact}  let it go" if _can_go() else ""
 	return ""
 
 
@@ -931,13 +983,28 @@ class Picture:
 		var up := smoothstep(0.0, 0.5, of.since) if of.doing == HOLDS else 1.0 - smoothstep(0.1, 0.9, of.since)
 		draw_rect(Rect2(Vector2.ZERO, SIZE), Color(LINE, 0.5 * up))
 		var id: String = of.row["id"]
-		var picture := WorldArt.texture(ART, "held_" + id)
-		var at := Vector2(214, 118 + (1.0 - up) * 150.0) + Vector2(0, 0.0 if of.still else roundf(sin(GameClock.seconds() * 2.0) * 1.2))
+		var look := id
+		var his: bool = of.lesson == "fishing_3"
+		if id == "mitten" and Tales.told("fishing_2", GameState):
+			look = "mitten_pair"
+		elif id == "passenger" and (Tales.told("fishing_3", GameState) or his and (of.since > UNHOOKS_S or of.doing == LETS_GO)):
+			look = "passenger_free"
+		var picture := WorldArt.texture(ART, "held_" + look)
+		var at := Vector2(214, 124 + (1.0 - up) * 150.0) + Vector2(0, 0.0 if of.still else roundf(sin(GameClock.seconds() * 2.0) * 1.2))
 		var wide := picture.get_width()
-		var low: float = at.y + {"passenger": 6.0, "needle": -2.0, "sunday": 54.0, "cobbler": 28.0, "pilot": 24.0, "button": 20.0, "mitten": 8.0}.get(id, 12.0)
-		_put("held_" + id, 0, at)
-		_put("cradle_l", 0, Vector2(at.x - wide * 0.19, low + 6))
-		_put("cradle_r", 0, Vector2(at.x + wide * 0.17, low + 4))
+		# Under its belly, where neither its eye nor what it wears is.
+		var hands: Array = {"passenger": [-0.1, 0.2, 6.0], "needle": [-0.03, 0.24, -2.0], "sunday": [-0.19, 0.17, 54.0], "cobbler": [-0.19, 0.17, 28.0], "pilot": [-0.19, 0.17, 24.0],
+				"button": [-0.19, 0.17, 20.0], "mitten": [-0.36, 0.17, 9.0], "lodger": [-0.18, 0.2, 12.0]}[id]
+		_put("held_" + look, 0, at)
+		_put("cradle_l", 0, Vector2(at.x + wide * hands[0], at.y + hands[2] + 6))
+		_put("cradle_r", 0, Vector2(at.x + wide * hands[1], at.y + hands[2] + 4))
+		if his and of.doing == HOLDS and of.since > 1.2 and of.since < UNHOOKS_S + 1.2:
+			# In from the side, one moment, and out with it.
+			var far := 1.0 - smoothstep(1.2, UNHOOKS_S - 0.5, of.since) if of.since < UNHOOKS_S else smoothstep(UNHOOKS_S + 0.2, UNHOOKS_S + 1.2, of.since)
+			var bite := at + Vector2(-wide / 2.0 + 30.0, 8.0) + Vector2(150.0, 150.0) * far
+			_put("pliers", 0, bite)
+			if of.since > UNHOOKS_S:
+				_put("hook", 0, bite + Vector2(-4, 5))
 		_put("slate_" + id, 0, Vector2(74, 204 + (1.0 - up) * 80.0))
 		for drop in of.drops:
 			_dot(drop["at"], FOAM)

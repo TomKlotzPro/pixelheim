@@ -1,0 +1,84 @@
+{
+  "about": "Fishing's second piece: the fish that took Gunnar's mitten, looked for through the ice, and a married couple's oldest quarrel. How to read a tale: tale_last_bucket.json.",
+  "id": "fishing_2",
+  "title": "Eleven Winters",
+  "who": "mire_pike",
+  "trade": {"id": "fishing", "step": 2},
+  "when": [{"kind": "road", "gateId": "bridge"}, {"kind": "road", "gateId": "avalanche"}],
+  "order": 1,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mire_pike",
+      "lines": [
+        "Up in the snow there's a man who says a fish has his mitten. Eleven winters he's said it. His wife says it was the cider.",
+        "I don't take sides between married people. Go and look at the fish."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll look at its hands",
+          "line": "The ice has an edge on it. Keep the line in the middle. And if it waves, don't wave back.",
+          "to": "line"
+        },
+        {"id": "later", "label": "Another day", "line": "They've kept it going eleven years. They'd miss it.", "to": ""}
+      ]
+    },
+    {
+      "id": "line",
+      "do": "own",
+      "text": "Look for Gunnar's mitten through the hole in the ice, up at the Frostgate",
+      "hint": "Noon to five, when the light gets down there. It came up for a sausage, the first time.",
+      "at": {"mapId": "frostgate", "cell": [39, 24], "within": 3}
+    },
+    {
+      "id": "tell",
+      "do": "talk",
+      "with": "frost_gunnar",
+      "text": "Tell Gunnar what you saw",
+      "hint": "Linnea is standing where she can hear. She always is.",
+      "lines": ["(He looks at you. He looks at his wife. He has waited eleven winters for somebody else to say it.)"],
+      "choices": [
+        {"id": "left", "label": "It's wearing it", "line": "Ha! Left fin? The LEFT fin! Say it again. Slower. She's listening.", "to": "pair"},
+        {
+          "id": "cider",
+          "label": "It was the cider",
+          "line": "(His mouth opens. Nothing comes. You can't do it: you tell him.) ...Left fin. Never do that to a man again.",
+          "to": "pair"
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "do": "talk",
+      "with": "frost_linnea",
+      "text": "See how Linnea takes it",
+      "hint": "She has stopped stirring.",
+      "lines": [
+        "I said it was the cider. Eleven winters I've said it was the cider. ...I'll say this for it: it isn't the cider.",
+        "He went down to the hole and threw the other one in. A pair's a pair, he says. I'm knitting. Don't tell him it's blue."
+      ]
+    },
+    {
+      "id": "back",
+      "do": "talk",
+      "with": "mire_pike",
+      "text": "Take the news back to Old Pike",
+      "hint": "He'll want to know who won.",
+      "lines": ["So he was right, and she's knitting. That's a happy house.", "You don't pull any more. You ask. ...Here. Whalebone. It bends before you do."]
+    }
+  ],
+  "talk": {
+    "line": {
+      "frost_gunnar": ["It WAVED. Nobody ever believes the waving."],
+      "frost_linnea": ["He'd had four cups. He says three. He says the fish had the other one."]
+    }
+  },
+  "after": {
+    "frost_gunnar": ["I go down to look at noon. It has them both on. It's stopped waving. It claps."],
+    "frost_linnea": ["They're blue. He hasn't said. He's wearing them indoors."]
+  },
+  "kept": "Gunnar was right about the fish. He has two blue mittens now, and it has a red pair.",
+  "reward": {"xp": 260, "gold": 0, "item": ""}
+}

@@ -112,7 +112,7 @@ def lodger():
     f.fin(PIKE, ((.29, .55), (.32, .8)), [(0, 17, 7), (1, 13, 14)], 4, 7, .9); f.fin(PIKE, ((.56, .86), (.61, .9)), [(0, 8, 12), (1, 14, 7)], 4, 8, .9); return f.image()
 
 
-def passenger():
+def passenger(hooked=True):
     """Older than the bridge. It has one hook in its lip, and has had for forty years."""
     f = Fish(330, 104, [(26, 46), (96, 42), (186, 46), (300, 58)], (11, 21, 25, 22, 17, 12, 7, 4), (11, 21, 27, 25, 17, 12, 8, 4))
     f.fin(BOG, ((.985, -1), (.985, 1)), [(0, 14, -15), (.5, 21, 0), (1, 13, 15)], 7, 4, 1.4); f.fin(BOG, ((.44, .92), (.95, .92)), [(0, 5, 10), (.5, 7, 12), (1, 10, 10)], 18, 6, 1.5)
@@ -121,21 +121,28 @@ def passenger():
     f.head(BOG, .205, (.085, -.5), 2.2, 'd8b85a', ((.0, .1), (.05, .26), (.105, .22)))
     f.fin(BOG, ((.215, .45), (.24, .72)), [(0, 22, 11), (1, 17, 19)], 4, 7, 1.1); f.fin(BOG, ((.42, .86), (.45, .9)), [(0, 9, 11), (1, 13, 7)], 3, 8, 1.1)
     f.whisker(BOG, (.02, -.2), (-13, 5), (-20, 18), (-15, 34), w=3); f.whisker(BOG, (.085, .3), (9, 14), (26, 21), (48, 19), w=3)
-    x, y = f.spot(.012, .22); f.l.put(stroke([(x + 2, y - 2), (x - 2, y + 1), (x - 1, y + 5), (x + 2, y + 4)]), '8f4a3c'); f.l.put({(math.floor(x) + 2, math.floor(y) - 3), (math.floor(x) + 3, math.floor(y) - 3)}, 'd88a5c'); return f.image()
+    x, y = f.spot(.02, .3)
+    if hooked: barb = stroke([(x + 1, y - 3), (x - 4, y + 1), (x - 4, y + 6), (x, y + 8), (x + 3, y + 5)]); f.l.put(near(barb), LINE); f.l.put(barb, 'd06a48'); f.l.put(oval(x + 1.5, y - 3.5, 1.6, 1.6), 'f0a070')
+    return f.image()
 
 
-def mitten():
-    """Out of the ice. Gunnar's mitten is on its near fin, and has been for eleven winters."""
+def knitted(l, x, y):
+    """One of Gunnar's mittens, by its cuff."""
+    R = 'f08a6a d6503f a8313f 742743'.split(); cuff = poly((x + 1, y + 6), (x + 10, y - 1), (x + 15, y + 5), (x + 6, y + 12)); hand = fill([(x + 7, y + 12), (x + 15, y + 5), (x + 24, y + 10), (x + 29, y + 20), (x + 25, y + 28), (x + 17, y + 27), (x + 11, y + 20)]); thumb = brush([(x + 18, y + 9), (x + 27, y + 9), (x + 31, y + 13)], 7, 7, 6)
+    for m, k in ((thumb, .6), (hand, .2), (cuff, 0)): l.ink(m, R[1], LINE); l.tone(m, R, lambda a, b: k + (a - x - 8 + b - y - 4) / 13, .4, (3, 2), 5)
+    l.put({q for q in hand if (q[0] + q[1]) % 4 == 0 and (q[0] - q[1]) % 4 < 2}, R[2]); l.put({q for q in cuff if (q[0] - q[1]) % 3 == 0}, 'f4e4c8'); l.put(stroke([(x + 13, y + 20), (x + 20, y + 15), (x + 26, y + 17)]) | stroke([(x + 14, y + 22), (x + 21, y + 17), (x + 27, y + 19)]), 'f4e4c8', hand)
+
+
+def mitten(pair=False):
+    """Out of the ice. Gunnar's mitten is on its near fin, and has been for eleven winters; the other, since he threw it in after."""
     f = Fish(226, 104, [(14, 46), (70, 41), (134, 43), (184, 48)], (4, 15, 22, 23, 18, 10, 7), (4, 15, 21, 22, 17, 10, 7))
     f.fin(SNOWED, ((.985, -1), (.985, 1)), [(0, 22, -22), (.25, 25, -14), (.5, 17, 0), (.75, 25, 16), (1, 20, 22)], 8, 4, 1.8)
+    if pair: knitted(f.l, *f.spot(.36, .72))
     f.fin(SNOWED, ((.42, -.92), (.56, -.92)), [(.1, 5, -17), (1, 11, -8)], 6, 5, 2.4); f.fin(SNOWED, ((.80, -.9), (.84, -.9)), [(.2, 5, -7), (1, 8, -4)], 2, 6, 2.4); f.fin(SNOWED, ((.70, .9), (.80, .9)), [(.1, 6, 14), (1, 11, 8)], 4, 7, 1.6)
     l = f.l; cold = ['dfeef4', 'b4cbe0', '86a0c6', '5f739f', '4a5484', '343a62']; f.body(cold, SNOWED, low=.16)
     for i in range(46): t, v = .26 + .68 * ((i * .618) % 1), -.7 + .8 * ((i * .381) % 1); x, y = f.spot(t, v); l.put(oval(x, y, 1.5, 1.2) & f.m, 'fffaf0')
     f.head(cold, .235, (.105, -.28), 3.2, 'f2d27a'); f.fin(SNOWED, ((.52, .88), (.57, .9)), [(0, 6, 13), (1, 12, 8)], 3, 9, 1.4)
-    f.fin(SNOWED, ((.25, .45), (.275, .72)), [(0, 15, 9), (1, 11, 15)], 3, 8, 1.2); x, y = f.spot(.262, .6); R = 'f08a6a d6503f a8313f 742743'.split()
-    cuff = poly((x + 1, y + 6), (x + 10, y - 1), (x + 15, y + 5), (x + 6, y + 12)); hand = fill([(x + 7, y + 12), (x + 15, y + 5), (x + 24, y + 10), (x + 29, y + 20), (x + 25, y + 28), (x + 17, y + 27), (x + 11, y + 20)]); thumb = brush([(x + 18, y + 9), (x + 27, y + 9), (x + 31, y + 13)], 7, 7, 6)
-    for m, k in ((thumb, .6), (hand, .2), (cuff, 0)): l.ink(m, R[1], LINE); l.tone(m, R, lambda a, b: k + (a - x - 8 + b - y - 4) / 13, .4, (3, 2), 5)
-    l.put({q for q in hand if (q[0] + q[1]) % 4 == 0 and (q[0] - q[1]) % 4 < 2}, R[2]); l.put({q for q in cuff if (q[0] - q[1]) % 3 == 0}, 'f4e4c8'); l.put(stroke([(x + 13, y + 20), (x + 20, y + 15), (x + 26, y + 17)]) | stroke([(x + 14, y + 22), (x + 21, y + 17), (x + 27, y + 19)]), 'f4e4c8', hand); return l.image()
+    f.fin(SNOWED, ((.25, .45), (.275, .72)), [(0, 15, 9), (1, 11, 15)], 3, 8, 1.2); knitted(l, *f.spot(.262, .6)); return l.image()
 
 
 def pilot():
@@ -240,6 +247,67 @@ def box_():
     return l.image()
 
 
+ABOVE = {'button': (26, 6.4, GOLD, 'fff4d8'), 'lodger': (32, 5, PIKE, '3c5436'), 'passenger': (52, 8, BOG, '3f4848'), 'mitten': (28, 5.6, 'dfeef4 a9c0dc 7f95bc 5f739f 4a5484 343a62'.split(), 'd6503f'), 'pilot': (24, 5.6, NIGHT, 'ffe9a0'), 'cobbler': (30, 9, REEF, '5a4440'), 'needle': (46, 5.4, STEELY, 'cfd8e0'), 'sunday': (26, 19, MOON, 'fbf6e8')}
+
+
+def above(name, pair=False):
+    """It from the bank, as small as the people on it: its back going by under the water, its tail one way and the other."""
+    long_, thick, cols, mark = ABOVE[name]; out = []; cx, cy = 40, 22
+    for frame in range(4):
+        l = Layer(80, 44); x0 = cx - long_ // 2; body, tail, fins = {}, set(), set()
+        for x in range(long_):
+            t = x / long_; y = cy + math.sin(frame * math.pi / 2 - t * 4.6) * t * 2.6; r = math.sqrt(max(.1, 1 - (t * 2 - 1) ** 2)) if name == 'sunday' else width(t, (.3, .8, 1, .92, .66, .3, .2, .7)) if t < 1 else .7
+            for v in range(-math.ceil(thick * r / 2), math.ceil(thick * r / 2) + 1):
+                if abs(v) <= thick * r / 2 and not (t > .93 and abs(v) < 1): (tail.add((x0 + x, round(y) + v)) if t > .88 and name != 'sunday' else body.__setitem__((x0 + x, round(y) + v), (t, v / (thick * r / 2 + .01))))
+        k = .74 if name == 'sunday' else .27; rx = x0 + long_ * k; reach = thick * (.5 if name == 'sunday' else .8)
+        for d in (-1, 1): fins |= poly((rx - 1, cy + d * thick * .36), (rx + 3, cy + d * thick * .36), (rx + 5, cy + d * (thick * .36 + reach)), (rx + 3, cy + d * (thick * .36 + reach)))
+        whole = set(body) | tail | fins; l.put(shift(whole, 1, 3), '16303c'); l.put(near(whole), '1c2c40'); l.put(tail | fins, cols[2]); l.put({q for q in tail | fins if (q[0] + q[1]) % 3 == 0}, cols[3])
+        for q, (t, v) in body.items(): l.put({q}, cols[2 if v < -.1 else 3])
+        l.put({q for q, (t, v) in body.items() if -.5 < v < -.05 and .06 < t < .8}, cols[1])
+        if name == 'button': l.put({q for q, (t, v) in body.items() if .05 < t < .14 or .42 < t < .56 and v > -.2}, mark)
+        if name in ('lodger', 'passenger', 'cobbler'): l.put({q for q, (t, v) in body.items() if int(t * 9) % 2 and abs(v) > .25 and .2 < t < .8}, mark)
+        if name == 'mitten': l.put(box(int(rx) + 3, int(cy + thick * .36 + reach) - 2, 4, 4), mark); l.put(box(int(rx) + 3, int(cy + thick * .36 + reach) - 2, 4, 1), 'f4e4c8')
+        if name == 'mitten' and pair: l.put(box(int(rx) + 3, int(cy - thick * .36 - reach) - 1, 4, 4), mark); l.put(box(int(rx) + 3, int(cy - thick * .36 - reach) - 1, 4, 1), 'f4e4c8')
+        if name == 'pilot': l.put({(x0 + 3 + i * 3, cy + (i % 2)) for i in range(6)}, mark)
+        if name == 'passenger':
+            for d in (-1, 1): l.put(stroke([(x0, cy + d), (x0 - 4, cy + d * 5), (x0 + 2, cy + d * 9)]), cols[1])
+        if name == 'needle': l.put(box(x0 - 15, cy, 16, 1), cols[1]); fin = poly((cx - 8, cy), (cx - 2, cy), (cx - 1, cy - 9)); l.ink(fin, cols[3], LINE); l.put(edge(fin, -1, 0), cols[1])
+        if name == 'sunday':
+            fin = poly((cx + 3, cy), (cx + 11, cy), (cx + 11, cy - 15), (cx + 8, cy - 15)); l.ink(fin, cols[1], LINE); l.put(edge(fin, -1, 0), cols[0]); l.put(edge(fin, 1, 0), cols[3])
+            gull = oval(cx + 9, cy - 18, 4.4, 2.8) | oval(cx + 5, cy - 20.4, 2, 2); l.ink(gull, 'fffdf4', LINE); l.put({q for q in gull if q[1] > cy - 18 and q[0] > cx + 7}, 'b4bccc'); l.put({(cx + 2, cy - 20), (cx + 3, cy - 20)}, 'eeb04a')                                # asleep on it
+        out.append(l.image())
+    return out
+
+
+def tiny(im, wide=26):
+    """The same on its page of the notebook, as wide as a find is there."""
+    k = im.width / wide; high = round(im.height / k); d = im.load(); l = Layer(28, 28); here = {}
+    for x in range(wide):
+        for y in range(min(26, high)):
+            q = [d[min(im.width - 1, int((x + a / 4) * k)), min(im.height - 1, int((y + b / 4) * k))] for a in range(4) for b in range(4)]; on = [c[:3] for c in q if c[3]]
+            if len(on) > 7: here[x + 1, y + (28 - min(26, high)) // 2] = '%02x%02x%02x' % max(on, key=lambda c: (on.count(c), sum(c)))
+    l.ink(set(here), cols_dark, LINE)
+    for q, c in here.items(): l.put({q}, c)
+    return l.image()
+
+
+cols_dark = '2b1f37'
+
+
+def pliers():
+    """Pike's own hand, and what it has had in its pocket for forty years. Its foot is where they bite."""
+    l = Layer(190, 150); SKIN = 'f4c8a0 dc9f78 b0705c 7c4a4c'.split(); WOOL = '7f8a78 5f6c64 46524f 323c42 242a34'.split(); x, y = 14, 20; arm = brush([(x + 58, y + 12), (x + 100, y + 50), (x + 172, y + 122)], 21, 27, 36); l.ink(arm, WOOL[2], LINE); l.tone(arm, WOOL, lambda a, b: 1.2 + (b - y - 10 - (a - x - 58) * .95) / 13, .8, (4, 6), 5); cuff = brush([(x + 55, y + 9), (x + 62, y + 16)], 24, 24, 24); l.ink(cuff, WOOL[1], LINE); l.tone(cuff, WOOL, lambda a, b: .8 + (b - y - 6) / 16, .6, (2, 5), 6)
+    for d in (-1, 1): arm_ = brush([(x, y + d), (x + 14, y + d * 3), (x + 30, y + 3 + d * 6)], 3.4, 4, 4); l.ink(arm_, S.STEEL[2] if hasattr(S, 'STEEL') else '8a90a8', LINE); l.put(edge(arm_, 0, -1), 'e6ecf0')
+    o = oval(x + 13, y, 2.4, 2.4); l.ink(o, 'c8ccd8', LINE); palm = fill([(x + 24, y - 6), (x + 42, y - 9), (x + 57, y + 2), (x + 56, y + 17), (x + 40, y + 19), (x + 26, y + 12)]); l.ink(palm, SKIN[1], LINE); l.tone(palm, SKIN, lambda a, b: .4 + (b - y + 8) / 13, .6, (4, 2), 7)
+    for i, k in enumerate((-5, 0, 5, 10)): f = brush([(x + 40, y + k), (x + 30 - i % 2, y + k - 1), (x + 24, y + k + 1)], 6, 5.6, 4.8); l.ink(f, SKIN[1], LINE); l.put(edge(f, 0, -1), SKIN[0]); l.put(edge(f, 0, 1), SKIN[2])
+    return l.image()
+
+
+def hung():
+    """The hook, on a nail over his bench. Forty years, and it has kept its point."""
+    l = Layer(15, 17); l.put(box(6, 1, 3, 3), LINE); l.put(box(7, 2, 1, 1), 'c8ccd8'); barb = stroke([(7, 3), (7, 9), (6, 12), (3, 13), (1, 10), (2, 8)]); l.put(near(barb), LINE); l.put(barb, 'd06a48'); l.put({(7, 4), (7, 5), (2, 8)}, 'f6b080'); return l.image()
+
+
 def slate(im, cm):
     """Pike's own way of writing down a fish: whoever held it, and it, in chalk, on one scale (40 pixels to somebody of a metre seventy)."""
     l = Layer(128, 62); m = box(1, 1, 126, 60); l.ink(m, S.WOOD[2], LINE); l.tone(m, S.WOOD, lambda x, y: 1.4 + (x + y) / 90, .6, (14, 2), 4); l.put(edge(m, 0, -1) | edge(m, -1, 0), S.WOOD[0]); s = box(5, 5, 118, 52); l.tone(s, '4a5262 3d4454 333a49'.split(), lambda x, y: .8 + (y - x * .2) / 40, .8, (22, 3), 7); l.runs(s, 6); l.put(edge(s, 0, -1) | edge(s, -1, 0), LINE)
@@ -258,7 +326,8 @@ CM = {'button': 104, 'lodger': 131, 'passenger': 243, 'mitten': 118, 'pilot': 97
 
 def pieces():
     out = {'hold': ([hold()], (150, 40)), 'crank': (crank(), (34, 34)), 'reel': ([reel()], (18, 18)), 'cradle_l': ([cradle(False)], (90, 30)), 'cradle_r': ([cradle(True)], (60, 30)), 'box': ([box_()], (106, 17))}
-    for name, draw in EIGHT.items(): im = draw(); out['held_' + name] = ([im], (im.width // 2, im.height // 2)); out['leap_' + name] = leaping(im); out['slate_' + name] = ([slate(im, CM[name] * (.72 if name == 'sunday' else 1))], (64, 31))
+    for name, draw in EIGHT.items(): im = draw(); out['held_' + name] = ([im], (im.width // 2, im.height // 2)); out['leap_' + name] = leaping(im); out['sign_' + name] = (above(name), (40, 22)); out['small_' + name] = ([tiny(im)], (0, 0)); out['slate_' + name] = ([slate(im, CM[name] * (.72 if name == 'sunday' else 1))], (64, 31))
+    out['held_passenger_free'] = ([passenger(False)], out['held_passenger'][1]); out['held_mitten_pair'] = ([mitten(True)], out['held_mitten'][1]); out['sign_mitten_pair'] = (above('mitten', True), (40, 22)); out['pliers'] = ([pliers()], (14, 20)); out['hook'] = ([hung()], (7, 8))
     return out
 
 

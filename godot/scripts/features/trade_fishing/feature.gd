@@ -1,65 +1,100 @@
 extends Feature
-## areas: trade gathering
-## The great fish (Angling, LineScreen): each in its water at its hour, seen before it is met
-## (GreatSign), and E there puts a line out for it, for whoever has Pike's rod. What came of it is the
-## notebook's. Old Pike's three pieces are its tales (tale_fishing_1..3.json).
+## areas: trade gathering travel
+## The great fish (Angling) in the world: each goes round in its water at its hour (GreatSign), and E
+## there, facing it, puts a line out for it (LineScreen), for whoever has Pike's rod; the small fry stay
+## features/fishing's. Old Pike's three pieces are its tales (tale_fishing_1..3.json): Pip stands by for
+## the first and is there every morning after it, and behind the last one a hook hangs at the landing.
 
-const NODE := "line_screen"
-const TRADE := "fishing"
-
-## The last one's ending, for the report.
-var _went := ""
+const PIP := "kid_pip"
+## Where Pip comes to look, by the river under the bridge; and the nail in the slate of Pike's fares,
+## so high over its foot.
+const BANK := Vector2i(66, 23)
+const NAIL := Vector2(24.2, 26.4) * MapView.TILE
+const HIGH := 21.0
+const HOOK := "great_hook"
 
 
 func flags_after() -> String:
 	return "--hand"
 
 
-static func playing(world: World) -> LineScreen:
-	return world.get_node_or_null(NODE) as LineScreen
+func every_second(world: World) -> void:
+	GreatSign.keep(world)
+	_hang(world)
+	for sign_of in GreatSign.here(world):
+		var seen: String = Angling.SEEN + sign_of.row["id"]
+		if not GameState.has_seen(seen) and sign_of.position.distance_to(world.player.position) < GreatSign.SEES * MapView.TILE and Screen.holds() == 0:
+			GameState.mark_seen(seen)
+			world.messages.flash(sign_of.row["sign"])
 
 
-## Great fish `id` on the line.
-func start(world: World, id: String, bot := false, grade := Afternoons.SUPERB) -> LineScreen:
-	var screen := LineScreen.new()
-	screen.name = NODE
-	screen.row = Angling.by_id(id)
-	screen.knows = not Trades.finds(TRADE, GameState.hero).is_empty()
-	screen.bot = bot
-	screen.bot_grade = grade
-	screen.on_done = _came_in.bind(world, screen.row)
-	world.add_child(screen)
-	return screen
-
-
-func _came_in(grade: int, _world: World, row: Dictionary) -> void:
-	_went = "%s %s" % [row["id"], ["missed", "poor", "good", "superb"][grade + 1]]
-	if grade == Afternoons.MISSED:
+## Pike's hook, once it is out.
+static func _hang(world: World) -> void:
+	if world.map.id != "mirefen" or not Tales.told("fishing_3", GameState) or world.view.actors.has_node(HOOK):
 		return
-	Trades.find(TRADE, row["id"], GameState.hero)
-	Trades.keep(TRADE, row["id"], grade, GameState.hero)
+	var hook := WorldArt.sprite(LineScreen.ART, "hook")
+	hook.name = HOOK
+	hook.position = NAIL
+	hook.offset.y -= HIGH
+	hook.add_to_group("decor")
+	world.view.actors.add_child(hook)
+
+
+## Pip by the water for the first piece till he's told, and in the mornings ever after, with a crust.
+func placed(folk: Array, map_id: String) -> Array:
+	var now: String = Tales.beat("fishing_1", GameState).get("id", "")
+	var mornings := Tales.told("fishing_1", GameState) and not Tales.wanted(GameState).has(PIP)
+	if map_id != "town" or not (now == "tell" or (now == Angling.BEAT or mornings) and Angling.is_about(Angling.by_id("button"), GameState)):
+		return folk
+	return folk.map(func(who: Dictionary) -> Dictionary: return who if who["id"] != PIP else who.merged({"x": BANK.x, "y": BANK.y, "wander": false, "evening": {}}, true))
+
+
+func prompt_at(world: World, cell: Vector2i) -> Variant:
+	if cell == Things.NOWHERE or not Angling.taught(GameState):
+		return null
+	var sign_of := GreatSign.in_reach(world, cell)
+	return sign_of.figure() if sign_of != null else null
+
+
+func interact(world: World, cell: Vector2i) -> bool:
+	if not Angling.taught(GameState):
+		return false
+	var sign_of := GreatSign.in_reach(world, cell)
+	if sign_of == null:
+		return false
+	LineScreen.play(world, sign_of.row["id"])
+	return true
+
+
+func out_at_sea(world: World) -> bool:
+	return interact(world, world.player_cell)
+
+
+func beside_boat(world: World) -> Rect2:
+	var it: Variant = prompt_at(world, world.player_cell)
+	return it if it != null else Rect2()
 
 
 # --- The harness ------------------------------------------------------------------
 
 func before_first_map(_flags: HarnessFlags) -> void:
-	_went = ""
+	LineScreen.went = ""
 
 
 ## `--great button:play`: that one, for the keys; `:bot`, played to its end by itself, `:bot:9` for its
 ## nine first seconds, `:bot:lost` with a hand that never gives; `:held`, held up at once.
 func step_great(h: Harness) -> void:
 	var said := h.flags.value("--great").split(":")
-	for id: String in Angling.by_id(said[0])["fond"].slice(0, 1) + ["apple", "cheese_wheel", "old_boot", "fresh_fish", "dried_meat", "forest_herb"]:
+	var bait: Array = Angling.by_id(said[0])["fond"].slice(0, 1) + ["apple", "cheese_wheel", "old_boot", "fresh_fish", "dried_meat", "forest_herb"]
+	for id: String in bait:
 		GameState.pack.items[id] = maxi(3, int(GameState.pack.items.get(id, 0)))
 	var how := said[1] if said.size() > 1 else "play"
 	var till := said[2] if said.size() > 2 else ""
-	var lost := said[-1] == "lost"
-	var screen := start(h.world, said[0], how == "bot", Afternoons.MISSED if lost else Afternoons.SUPERB)
+	var screen := LineScreen.play(h.world, said[0], how == "bot", Afternoons.MISSED if said[-1] == "lost" else Afternoons.SUPERB)
 	if how == "held":
 		await h.get_tree().create_timer(0.6).timeout
-		screen._lands()
-		await h.get_tree().create_timer(1.2).timeout
+		screen.land()
+		await h.get_tree().create_timer(float(till) if till != "" else 1.2).timeout
 	if how != "bot":
 		return
 	var ends := GameClock.seconds() + (float(till) if till.is_valid_float() else 120.0)
@@ -70,5 +105,7 @@ func step_great(h: Harness) -> void:
 # --- The report's fields, by name ---------------------------------------------
 
 func field_great(report: HarnessReport) -> String:
-	var screen := playing(report.world)
-	return screen.told() if screen != null else _went
+	var screen := LineScreen.playing(report.world)
+	if screen != null:
+		return screen.told()
+	return " ".join(([LineScreen.went] + GreatSign.here(report.world).map(func(one: GreatSign) -> String: return "%s@%d,%d" % [one.row["id"], one.position.x / MapView.TILE, one.position.y / MapView.TILE])).filter(func(part: String) -> bool: return part != ""))
