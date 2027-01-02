@@ -51,7 +51,7 @@ var _light := ShaderMaterial.new()
 
 
 ## The lantern alone, over the world and under the HUD's widgets (where a
-## door's dark runs, Crossing._fade_rect); freed by whoever waited.
+## door's dark runs, Iris); freed by whoever waited.
 static func touch(world: World) -> Loading:
 	var loading := Loading.new()
 	loading.position = -world.hud.root.offset

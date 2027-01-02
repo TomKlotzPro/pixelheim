@@ -61,7 +61,7 @@ func stroke() -> void:
 ## Grown, it is as wide as a petitioner is tall: while the hall has its court or
 ## its table laid it lies by the hearth (it stood on whoever asked for justice).
 func _bides() -> Vector2i:
-	return BY_HEARTH if age == Pets.AGES - 1 and world.map.id == RoomArt.HOME and (Court.sits(GameState) or BanquetHall.is_laid(world.map.id, GameState)) else NO_CELL
+	return BY_HEARTH if age == Pets.AGES - 1 and world.map.id == RoomArt.HOME and (Court.sits(GameState) or BanquetHall.is_laid(world.map.id, GameState)) else super()
 
 
 ## A few cells off its foe, and at it from there: on them all at once where they
