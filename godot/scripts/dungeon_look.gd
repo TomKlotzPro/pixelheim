@@ -37,6 +37,7 @@ const STANDS := {
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
 	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
@@ -60,6 +61,7 @@ const LITTER := {
 	"ice": [[0.012, false, ["plate_2"]]],
 	"vault": [[0.05, true, ["dust_1", "dust_2"]]],
 	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
+	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -81,6 +83,7 @@ const LONG_WALL := 6
 const HANGS := {
 	"vault": [[4, 0, ["pilaster"]], [4, 3, ["banner"]]],
 	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
+	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
 }
 ## How many of a sea cave's open cells lie under water (a share of its
 ## value noise, over this), the noise's scale in cells, and how many
@@ -581,9 +584,10 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 ## a way) but one with something let into its floor, and along its walls what its
 ## king hung there (HANGS).
 static func _vault(map: MapData, out: Dictionary) -> void:
+	var has_rugs := WorldArt.has(DungeonArt.family(out["look"]), "carpet_1")
 	var let_in := (Depths.floor_of(map.id).get("sights", []) as Array).filter(func(sight: Dictionary) -> bool: return sight.get("on") == "floor")
 	for room: Rect2i in rooms(map):
-		if let_in.any(func(sight: Dictionary) -> bool: return room.grow(1).has_point(Vector2i(int(sight["x"]), int(sight["y"])))):
+		if not has_rugs or let_in.any(func(sight: Dictionary) -> bool: return room.grow(1).has_point(Vector2i(int(sight["x"]), int(sight["y"])))):
 			continue
 		var rug := room.grow(-RUG_MARGIN)
 		# Between the pillars that stand in its corners.

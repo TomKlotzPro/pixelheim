@@ -42,3 +42,5 @@ static func set_out(view: MapView, sight: Dictionary) -> void:
 		var lit := WorldArt.sprite(art, sight["piece"], true)
 		lit.material = Lights.unshaded()
 		out.add_child(lit)
+	if sight.has("gives"):
+		out.add_child(GoldAnswer.new(view, art, sight["piece"], sight["gives"]))

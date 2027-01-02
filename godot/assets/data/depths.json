@@ -449,7 +449,38 @@
           "lift": 5,
           "forged": 1,
           "find": "vault_blade",
-          "light": [0.36, 0.29, 0.22],
+          "reign": "coin",
+          "light": [0.42, 0.5, 0.46],
+          "lamps": [1.0, 0.8, 0.4],
+          "unlit": [{"x": 30, "y": 9}, {"x": 35, "y": 9}, {"x": 43, "y": 8}, {"x": 47, "y": 8}],
+          "sights": [
+            {
+              "piece": "tithe",
+              "x": 5.45,
+              "y": 10.2,
+              "on": "floor",
+              "note": "The king before him counted everything, and kept a tenth. No rugs: he wanted to hear the thieves coming."
+            },
+            {
+              "piece": "great_door",
+              "x": 33,
+              "y": 10,
+              "on": "wall",
+              "near": 4.5,
+              "gives": {"y": -34, "r": 132},
+              "note": "It takes four people to open. He never found four he trusted."
+            },
+            {
+              "piece": "balance",
+              "x": 45.5,
+              "y": 9,
+              "on": "wall",
+              "near": 4.5,
+              "gives": {"y": -34, "r": 132},
+              "note": "The king's own scales. They lean his way with nothing in them."
+            },
+            {"piece": "ingots", "x": 63.5, "y": 4, "on": "wall", "gives": {"y": -8, "r": 110}}
+          ],
           "plan": {
             "seed": 2572,
             "packs": [

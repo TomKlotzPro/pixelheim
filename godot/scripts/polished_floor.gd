@@ -9,7 +9,7 @@ extends IceMirror
 
 ## How far out from its foot a wall shows, in pixels: in polished stone, in
 ## water.
-const HIGH := {"vault": 40, "crypt": 64, "sea": 64}
+const HIGH := {"vault": 40, "coin": 46, "crypt": 64, "sea": 64}
 ## How much shows of each strip of who stands there, from the foot on.
 const GLEAMS: Array[float] = [0.62, 0.54, 0.45, 0.36, 0.27, 0.18, 0.1, 0.05]
 const EDGE := DungeonArt.EDGE * MapView.TILE

@@ -163,6 +163,8 @@ PAINTBOX = {
     # the Kings' Vault, a king a floor (dungeon_reigns.py): each one's stone, and the rock behind it
     'noon':    ['2d2b4c', '5a5a80', '938ba4', 'c6b8ac', 'ead9b8', 'fcf4d8'],
     'chalk':   ['2c2238', '4b4259', '6c6279', '8f8594', 'b9ada9', 'e4d7c0'],
+    'malachite': ['0f2a2e', '1a4643', '256055', '3a7d63', '74b083', 'c3e6b0'],
+    'serpent': ['10262b', '1b3f3d', '28574c', '417457', '79a470', 'c0d79c'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there
