@@ -17,8 +17,11 @@ const POLE := Vector2i(24, 39)
 ## the hot water under it: its middle and its near side.
 const FALLS_FOOT := Vector2(624, 92)
 const SPRING_FOOT := Vector2(624, 144)
+## The hand of stone out of the lake's ice, and how much of the arm shows through it.
+const HAND := Vector2i(43, 23)
+const UNDER := 0.45
 ## The cells it all stands on: what one may look at first (box_at).
-const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4)]
+const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4)]
 ## Where nothing grows: round them, and before the tent's door.
 const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9)]
 const RIPPLE_FPS := 2.5
@@ -51,6 +54,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		_kota(view)
 		_rope(view)
 		_spring(view)
+		_hand(view)
 		var dog := WorldArt.sprite(FAMILY, "husky")
 		dog.name = DOG
 		stand_on(view, dog, HUSKY, Vector2(TILE, TILE - 3))
@@ -143,12 +147,31 @@ static func _spring(view: MapView) -> void:
 		SettlementsLayer.add_smoke_thread(view, SPRING_FOOT + at, "steam")
 
 
+## The hand out on the lake, and the arm going down from it under the ice.
+static func _hand(view: MapView) -> void:
+	var foot := Vector2(HAND * TILE) + Vector2(TILE / 2.0, TILE - 2)
+	var arm := WorldArt.sprite(FAMILY, "under")
+	arm.position = foot + Vector2(0, arm.texture.get_height() - 6)
+	arm.modulate.a = UNDER
+	arm.light_mask |= Lights.FLOOR
+	arm.add_to_group("decor")
+	view.ground.add_child(arm)
+	var stone := WorldArt.sprite(FAMILY, "hand")
+	see_through(stone)
+	stone.position = foot
+	stone.add_to_group("decor")
+	view.actors.add_child(stone)
+	cast(view, foot, 30, 66)
+
+
 ## What stands on `cell`, its picture's box, or nothing.
 static func box_at(cell: Vector2i) -> Rect2:
 	if (STANDS[0] as Rect2i).has_point(cell):
 		return Rect2(KOTA_FOOT - Vector2(36, 72), Vector2(72, 72))
 	if (STANDS[2] as Rect2i).has_point(cell):
 		return Rect2(SPRING_FOOT - Vector2(4, 50), Vector2(28, 28))
+	if (STANDS[3] as Rect2i).has_point(cell):
+		return Rect2(Vector2(HAND * TILE) - Vector2(16, 66), Vector2(50, 78))
 	return Rect2(HUSKY * TILE, Vector2(TILE * 2, TILE)) if (STANDS[1] as Rect2i).has_point(cell) else Rect2()
 
 

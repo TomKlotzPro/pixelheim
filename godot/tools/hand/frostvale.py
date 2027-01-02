@@ -302,9 +302,90 @@ def spring(i):
     return c
 
 
+# ------------------------------------------------------------------ out on the lake
+
+# Its fingers, the far ones first: [the knuckle, the middle joint, the tip], how thick, and how light.
+FINGERS = (((21, 46), (15, 31), (14, 20), 3.9, 0), ((28, 43), (24, 24), (26, 10), 4.4, 1), ((36, 43), (36, 22), (39, 7), 4.5, 1), ((44, 46), (47, 28), (50, 16), 4.1, 0))
+
+
+def hand():
+    """It came up through the ice before there was anybody to ask. The scarf is the drivers': it has a new one every winter."""
+    c, yy, xx = canvas(70, 92)
+    g = 82
+
+    def stone_(m, light, seed):
+        """A rounded length of carved stone: light down its left, dark down its right, worn."""
+        n = Cel(c.w, c.h)
+        west = np.where(m.any(1), m.argmax(1), 0)[:, None]
+        east = np.where(m.any(1), c.w - 1 - m[:, ::-1].argmax(1), 0)[:, None]
+        u = (xx - west + .5) / np.maximum(east - west + 1, 1)
+        t = np.select([u < .2, u < .52, u < .78], [4, 3, 2], 1) + light - 1
+        t = t + (noise(c.h, c.w, 5, seed, 6) > .74) - (noise(c.h, c.w, 6, seed + 1, 4) > .78)
+        n.fill(m, 'slate', np.clip(tidy(t, m, 2), 0, 5))
+        return n
+    palm = poly(c.h, c.w, [(17, 47), (21, 41), (33, 38), (45, 40), (50, 47), (49, 60), (45, 68), (44, g), (25, g), (24, 69), (18, 60)])
+    arm = stone_(palm, 1, 4)
+    arm.shade(palm & (yy > 48 + .35 * np.abs(xx - 30)) & (yy < 63) & (xx > 27) & (xx < 44), -1)
+    for x0, y0, x1, y1 in ((22, 52, 33, 60), (33, 60, 35, 66), (26, 48, 41, 52)):                                     # the lines of it, cut as deep as letters, and none
+        arm.line(x0, y0, x1, y1, C('slate', 1))
+    ink(arm)
+    for k, (a, b, e, r, light) in enumerate(FINGERS):
+        m = np.zeros((c.h, c.w), bool)
+        for (x0, y0), (x1, y1), r0, r1 in ((a, b, r + .4, r), (b, e, r, r * .78)):
+            for t in np.linspace(0, 1, 26):
+                m |= np.hypot(xx - x0 - (x1 - x0) * t, yy - y0 - (y1 - y0) * t) <= r0 + (r1 - r0) * t
+        if k == 2:
+            m &= yy > 13 + .5 * (xx - 36)                                                                            # one of them it has lost
+        n = stone_(m, light, 11 + k)
+        for x, y in ((b[0], b[1]), ((b[0] + e[0]) / 2, (b[1] + e[1]) / 2 + 1)):                                       # its joints
+            j = m & (np.abs(yy - y - .22 * (xx - x)) < .6)
+            n.fill(j, 'slate', 1); n.fill(move(j, 0, 1) & m, 'slate', 4)
+        if k != 2:
+            capped(n, m, 5, k + 3, .1)
+        ink(n); c.put(n, 0, 0)
+    c.put(arm, 0, 0)
+    thumb = np.zeros((c.h, c.w), bool)
+    for (x0, y0), (x1, y1), r0, r1 in (((45, 60), (56, 50), 5.4, 4.6), ((56, 50), (60, 38), 4.6, 3.4)):
+        for t in np.linspace(0, 1, 26):
+            thumb |= np.hypot(xx - x0 - (x1 - x0) * t, yy - y0 - (y1 - y0) * t) <= r0 + (r1 - r0) * t
+    n = stone_(thumb, 1, 21); capped(n, thumb, 5, 9, .1); ink(n); c.put(n, 0, 0)
+    wrap = Cel(c.w, c.h)                                                                                             # and a scarf round its wrist
+    band = (np.abs(yy - 71 - 2.2 * np.cos((xx - 34) / 7.)) < 3.6) & (xx > 21) & (xx < 48)
+    wrap.fill(band, 'wine', np.where((xx // 3) % 3 == 0, 4, 3)); wrap.fill(band & (xx > 41), 'wine', 2); wrap.fill(band & ~move(band, 0, -1), 'wine', 1)
+    for j in range(13):
+        w = 5
+        for i in range(w):
+            wrap.dot(38 + i + j // 4, 73 + j, C('canvas' if j % 5 == 3 else 'wine', 4 if j % 5 == 3 else 3 - (i == w - 1)))
+    for i in (0, 2, 4):
+        wrap.dot(41 + i, 86, C('wine', 2)); wrap.dot(41 + i, 87, C('wine', 2))
+    ink(wrap); c.put(wrap, 0, 0)
+    ring_ = ellipse(c.h, c.w, 34, g, 20, 5)                                                                          # the ice, heaped where it broke
+    c.c[g + 5:] = -1
+    for x, y, rx, ry in ((17, g, 8, 4), (52, g, 8, 4), (26, g + 2, 7, 4), (36, g + 3, 8, 4), (46, g + 2, 7, 3)):
+        m = poly(c.h, c.w, [(x - rx, y + ry), (x - rx * .7, y - ry * .4), (x - 1, y - ry), (x + rx * .6, y - ry * .5), (x + rx, y + ry)])
+        q = Cel(c.w, c.h); q.fill(m, 'ice', np.where(xx < x, 5, 4)); q.fill(m & (yy > y + ry * .2), 'ice', 3); ink(q); c.put(q, 0, 0)
+    c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1
+    return stand(c, 35, [1, 1], soil='snow')
+
+
+def under():
+    """The arm it is on the end of, as far down as one can see."""
+    c, yy, xx = canvas(112, 72)
+    x, y = 98 - xx, yy - 7
+    t = np.clip((x * .82 + y * .57) / 104., 0, 1)                                                                    # how far down it
+    off = y * .82 - x * .57
+    wide = 9 + 11 * t - 3.4 * np.exp(-((t - .5) / .09) ** 2)                                                         # its elbow, drawn in a little
+    m = (np.abs(off) < wide + 2 * (noise(c.h, c.w, 7, 5, 3) - .5)) & (x * .82 + y * .57 > 0)
+    m &= noise(c.h, c.w, 13, 3, 2) > (t - .3) * 1.25
+    m = tidy(np.where(m, 1, 0), np.ones(m.shape, bool), 2) > 0
+    m[:2] = m[-2:] = m[:, :2] = m[:, -2:] = False
+    c.fill(m, 'midnight', np.where(off < -wide * .35, 2, 1))
+    return c
+
+
 def pieces():
     flown = done([flags(i) for i in range(BLOWS)], 3, tie=[3, 51])
-    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58)}
+    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58), 'hand': hand(), 'under': done([under()], 98)}
 
 
 if __name__ == '__main__':
