@@ -17,7 +17,7 @@ hessa-french | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa
 hessa-settles | --map town --town-tier 3 --day 3 --hour 22:30 --tale hessa:third --at 38,24 --walk u --keys e,wait,e,wait,down,wait,e,wait,e,wait,wait,wait,wait | tale=hessa:name.* sulks=hero.* plate=.*cross.about.a.bucket.* open=none | town story
 # Whose? A wrong name is asked again; the right one sends the hero down.
 hessa-wrong | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:name --talk-to shrine_keeper --keys e,wait,down,wait,e,wait,e,wait | tale=hessa:name.due open=dialogue_box | town story
-hessa-right | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:name --talk-to shrine_keeper --keys e,wait,down,down,down,down,wait,e,wait,e,wait | tale=hessa:cloth.* open=none | town story
+hessa-right | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:name --talk-to shrine_keeper --keys e,wait,down,down,right,wait,e,wait,e,wait | tale=hessa:cloth.* open=none | town story
 # Down the hatch, a shelf read, the cloth lifted; before its time it is only a cloth.
 hessa-down | --map town --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 7,7 --walk l --keys e,wait,wait,wait | map=town_cellar | town rooms
 hessa-label | --map town_cellar --town-tier 3 --day 3 --hour 11:00 --tale hessa:cloth --at 8,3 --walk u --keys e,wait | plate=.*It.hums.* | rooms story
