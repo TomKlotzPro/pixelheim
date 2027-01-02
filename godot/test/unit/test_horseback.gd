@@ -57,3 +57,4 @@ func test_he_waits_beside_the_gate_not_in_it() -> void:
 		if Horseback.shut(reach, cell):
 			var beside := Horseback.beside(reach, cell)
 			assert_true(reach.is_walkable(beside) and not reach.portals.has(beside), "%s: %s" % [cell, beside])
+			assert_true(reach.is_walkable(beside + Vector2i(0, 2)), "no wall before him: %s" % beside)

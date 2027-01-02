@@ -90,12 +90,7 @@ func figures() -> Array[Array]:
 	for friend in world.friends():
 		if is_instance_valid(friend) and friend.is_visible_in_tree() and friend.sprite != null:
 			(great if friend.number > 0 else out).append([friend, friend.sprite, FRIEND, friend.number])
-	# His horse with them, one figure: under them, and his neck over.
-	if hero.mount != null:
-		out.append([hero, hero.mount.body, HERO, 0])
 	out.append([hero, hero.sprite, HERO, 0])
-	if hero.mount != null and hero.mount.neck.visible:
-		out.append([hero, hero.mount.neck, HERO, 0])
 	for some: Array[Array] in [great, out]:
 		some.sort_custom(func(a: Array, b: Array) -> bool: return (a[0] as Node2D).global_position.y < (b[0] as Node2D).global_position.y)
 	great.append_array(out)
@@ -160,16 +155,24 @@ func _lay() -> void:
 	for one: Array in _laid:
 		if not is_instance_valid(one[0]) or not is_instance_valid(one[1]):
 			continue
-		var sprite := one[1] as AnimatedSprite2D
-		if not sprite.visible or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(sprite.animation):
-			continue
-		var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
-		if texture == null:
-			continue
 		var at := _at(one[0])
-		var rect := Rect2(sprite.offset - (texture.get_size() / 2.0 if sprite.centered else Vector2.ZERO), texture.get_size())
-		if sprite.flip_h:
-			rect.size.x = -rect.size.x
+		var parts: Array[AnimatedSprite2D] = [one[1]]
+		if one[0] == world.player and world.player.mount != null:
+			# Their horse with them: one shape, and one edge round it.
+			parts.append_array([world.player.mount.body, world.player.mount.neck])
 		for off: Vector2 in ROUND + [Vector2.ZERO]:
-			_pen.draw_set_transform_matrix(Transform2D(0.0, at - corner + off) * sprite.transform)
-			_pen.draw_texture_rect(texture, rect, false, said(at.y, corner.y, EDGE if off != Vector2.ZERO else one[2], one[3]))
+			for sprite in parts:
+				_lay_one(sprite, at - corner + off, said(at.y, corner.y, EDGE if off != Vector2.ZERO else one[2], one[3]))
+
+
+func _lay_one(sprite: AnimatedSprite2D, at: Vector2, says: Color) -> void:
+	if not sprite.visible or sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(sprite.animation):
+		return
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	if texture == null:
+		return
+	var rect := Rect2(sprite.offset - (texture.get_size() / 2.0 if sprite.centered else Vector2.ZERO), texture.get_size())
+	if sprite.flip_h:
+		rect.size.x = -rect.size.x
+	_pen.draw_set_transform_matrix(Transform2D(0.0, at) * sprite.transform)
+	_pen.draw_texture_rect(texture, rect, false, says)

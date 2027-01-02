@@ -134,10 +134,12 @@ static func ways_to(map: MapData, to: Vector2i, reach: int) -> Dictionary:
 	return next
 
 
-## Where he waits for whoever goes in at `door`: near it, off their way, open.
+## Where he waits for whoever goes in at `door`: near it, off their way, open, and no wall
+## before him to hide him.
 static func beside(map: MapData, door: Vector2i) -> Vector2i:
 	var ways := ways_to(map, door, 5)
-	for off: Vector2i in [Vector2i(3, 0), Vector2i(-3, 0), Vector2i(3, 1), Vector2i(-3, 1), Vector2i(3, -1), Vector2i(-3, -1), Vector2i(2, 2), Vector2i(-2, 2), Vector2i(2, -2), Vector2i(-2, -2), Vector2i(0, 3), Vector2i(0, -3)]:
-		if ways.has(door + off):
-			return door + off
+	for off: Vector2i in [Vector2i(3, 0), Vector2i(-3, 0), Vector2i(3, 1), Vector2i(-3, 1), Vector2i(2, 2), Vector2i(-2, 2), Vector2i(4, -4), Vector2i(-4, -4), Vector2i(3, -3), Vector2i(-3, -3), Vector2i(0, 3), Vector2i(0, -3)]:
+		var cell := door + off
+		if ways.has(cell) and map.is_walkable(cell + Vector2i(0, 1)) and map.is_walkable(cell + Vector2i(0, 2)):
+			return cell
 	return door

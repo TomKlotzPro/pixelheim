@@ -257,9 +257,9 @@ func _aside(way: Vector2) -> Array[Vector2]:
 
 
 ## Whether somebody walked into gives way: after a moment, or as one comes past
-## somebody else.
+## somebody else; to a horse at once.
 func _lets_by() -> bool:
-	return _pressed >= BRUSH_SECONDS or not _brushed.is_empty()
+	return _pressed >= BRUSH_SECONDS or not _brushed.is_empty() or hero.mount != null
 
 
 ## The hero's feet on the ground.

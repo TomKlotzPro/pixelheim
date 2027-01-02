@@ -21,10 +21,11 @@ const GAINS := 420.0
 const EASES := 330.0
 ## So near he is there; so near the hero can get on him; and how far he goes off, in cells.
 const THERE := 3.0
-const REACH := 30.0
+const REACH := 38.0
 const OFF_CELLS := 9
-## Where he pulls up by the hero: behind them, so they stand before his saddle.
-const BY: Array[Vector2] = [Vector2(-3, -7), Vector2(3, -7), Vector2(-18, -1), Vector2(18, -1), Vector2(0, 11)]
+## Where he pulls up by the hero: beside them, his nose at their shoulder, on the side he
+## comes from (x is that way); where there is no room for that, nearer, and behind them.
+const BY: Array[Vector2] = [Vector2(29, -3), Vector2(-29, -3), Vector2(18, -6), Vector2(-18, -6), Vector2(0, -9)]
 ## The hips of a rider over the ground line of the rig.
 const HIPS := 8.0
 ## How far before him his breath comes out, and the top of his head (WinterAir).
@@ -243,15 +244,15 @@ func _physics_process(delta: float) -> void:
 			_go(STEPS_AT if at == STEPS else COMES_AT, delta)
 			if from.distance_to(_to) < THERE or (_route.is_empty() and global_position == from):
 				_stay()
-		STANDS:
-			_rest(delta)
-			return
+	if at == STANDS:
+		_rest(delta)
+		return
 	_go_by(from.distance_to(global_position), global_position - from, delta)
 
 
 ## Whether the hero who called twice is up, now that he is near enough.
 func _mount_if_near() -> bool:
-	if asked and global_position.distance_to(world.player.global_position) < REACH * 0.7:
+	if asked and global_position.distance_to(world.player.global_position) < REACH:
 		get_on()
 		return at == RIDDEN
 	return false
@@ -264,8 +265,7 @@ func _stay() -> void:
 	at = STANDS
 	speed = 0.0
 	_stood = 0.0
-	if not way.ends_with("left") and not way.ends_with("right"):
-		way = "right" if world.player.global_position.x >= global_position.x else "left"
+	way = "right" if world.player.global_position.x >= global_position.x else "left"
 	_set_down()
 
 
@@ -286,9 +286,13 @@ func _rest(delta: float) -> void:
 
 ## The open spot by the hero he makes for.
 func _beside(hero: Player) -> Vector2:
+	var off := global_position.x - hero.global_position.x
+	return _by(hero, signf(off) if absf(off) > 6.0 else 1.0 if hero.facing.x >= 0.0 else -1.0)
+
+
+func _by(hero: Player, side: float) -> Vector2:
 	for by in BY:
-		# On the side he comes from.
-		var spot := hero.global_position + Vector2(absf(by.x) * (1.0 if global_position.x > hero.global_position.x else -1.0), by.y)
+		var spot := hero.global_position + by * Vector2(side, 1.0)
 		if world.map.is_walkable(Packs.cell_of(spot)) and Packs.walks_straight(world.map, Packs.off_the_wall(world.map, hero.global_position), spot):
 			return spot
 	return hero.global_position
@@ -321,7 +325,7 @@ func _go(most: float, delta: float) -> void:
 
 ## Drawn as he goes `far` this tick, along `along`, his hooves heard.
 func _go_by(far: float, along: Vector2, delta: float) -> void:
-	if along != Vector2.ZERO:
+	if along != Vector2.ZERO and not _backs():
 		way = Gait.steer_eight(way, along)
 		facing = Gait.VECTORS[Gait.dir_of(along)]
 	if far < 0.05:
@@ -333,12 +337,18 @@ func _go_by(far: float, along: Vector2, delta: float) -> void:
 		_wade()
 
 
+## Out of their way he backs, his eye on them.
+func _backs() -> bool:
+	return at == STEPS and not waits
+
+
 ## `far` pixels on, in the gait for that: as many of its frames as that ground is.
 func _step(far: float, delta: float) -> void:
 	gait = Horseback.gait(gait, far / delta / PlayerMoves.SPEED)
 	var on := far / float(_said["columns"][gait]["stride"])
-	var hooves := Horseback.beats(gait, phase, on)
-	phase = fposmod(phase + on, Horseback.FRAMES)
+	var was := phase - on if _backs() else phase
+	var hooves := Horseback.beats(gait, was, on)
+	phase = fposmod(was if _backs() else was + on, Horseback.FRAMES)
 	_show(gait, int(phase))
 	if hooves > 0:
 		_hoof()
@@ -387,6 +397,8 @@ func _sit(column: int) -> void:
 	var seat: Array = _seats[_said["rows"][row[0]]][column]
 	var rides := "ride_" + way
 	if sprite.animation != rides:
+		# Their lantern's hand is looked up as it changes, with the old one's frame.
+		sprite.frame = 0
 		sprite.animation = rides
 	sprite.pause()
 	sprite.frame = int(_said["rider"][column])
@@ -475,18 +487,16 @@ func get_down(door := Things.NOWHERE) -> void:
 	_route.clear()
 	_plan_in = 0.0
 	waits = door != Things.NOWHERE
-	_to = Packs.middle(Horseback.beside(world.map, door)) if waits else _aside(hero)
-	_set_down()
-
-
-## A step or two out of the hero's way, behind them first.
-func _aside(hero: Player) -> Vector2:
-	var back := -hero.facing
-	for step: Vector2 in [back * 20.0 + Vector2(0, -5), back.orthogonal() * 22.0 + Vector2(0, -4), back.orthogonal() * -22.0 + Vector2(0, -4), Vector2(0, -9)]:
-		var spot := hero.global_position + step
-		if Packs.walks_straight(world.map, Packs.off_the_wall(world.map, hero.global_position), spot):
-			return spot
-	return hero.global_position + Vector2(0, -2)
+	if waits:
+		_to = Packs.middle(Horseback.beside(world.map, door))
+		# They may be through it before he is there.
+		Horseback.left(GameState, world.map.id, Packs.cell_of(_to), true)
+	else:
+		# Out of their way, on the side they don't look.
+		_to = _by(hero, -1.0 if way.ends_with("right") or (hero.facing.x >= 0.0 and not way.ends_with("left")) else 1.0)
+		facing = Vector2.RIGHT if _to.x <= hero.global_position.x else Vector2.LEFT
+		way = Gait.dir_of(facing)
+		_set_down()
 
 
 ## A blow lands: the hero is on their feet, and he is off a little way, whichever way is
@@ -511,9 +521,9 @@ func frightened(from: Vector2) -> void:
 func pace(input: Vector2, heading: Vector2i, walks: float, delta: float) -> float:
 	var cell := Packs.cell_of(global_position)
 	var woods := Horseback.in_woods(world.map, cell)
-	if input == Vector2.ZERO or woods or world.player.velocity.normalized().dot(input.normalized()) < 0.6:
+	if woods or (input != Vector2.ZERO and world.player.velocity.normalized().dot(input.normalized()) < 0.6):
 		_straight = 0.0
-	elif Horseback.open(world.map, cell, heading, Horseback.KEPT_OPEN if _canters else Horseback.OPEN):
+	elif input != Vector2.ZERO and Horseback.open(world.map, cell, heading, Horseback.KEPT_OPEN if _canters else Horseback.OPEN):
 		_straight = minf(_straight + delta, Horseback.SETTLES_S + 0.2)
 	else:
 		_straight = maxf(_straight - 2.0 * delta, 0.0)
