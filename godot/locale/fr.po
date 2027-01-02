@@ -18829,7 +18829,7 @@ msgid "the drowned road at the south of the Sunken Marsh"
 msgstr "la route noyée, au sud du Marais englouti"
 
 #: assets/data/combat.json
-msgid "the foot of the Kings' Vault's stair, one floor under the summit"
+msgid "the foot of the Kings' Vault's stair, one floor under the top of the mountain"
 msgstr "le pied de l'escalier du Caveau des rois, un étage sous le sommet"
 
 #: assets/data/combat.json
@@ -21482,7 +21482,7 @@ msgstr "Mauvais fil."
 
 #: assets/data/hands.json
 msgid "Yes, it leans. I saw you looking."
-msgstr "Oui, elle penche. Je vous ai vue regarder."
+msgstr "Oui, elle penche. J'ai bien vu votre regard."
 
 #: assets/data/hands.json
 msgid "You"
