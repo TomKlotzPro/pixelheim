@@ -19,12 +19,15 @@ func job() -> String:
 
 ## An open trade is worked at its bench, its hand on `recipe_id`: over the counter, which Esc comes
 ## back to on this tab. Whether it is. Vex's stall has its cauldron on it; in the brewery that stands
-## behind her, and the bench has what is known.
+## behind her, and the bench has what is known: a brew still to be found for somebody is the cauldron's
+## there too.
 func to_bench(recipe_id := "") -> bool:
 	if not Trades.is_open(job()):
 		return false
 	var work: Screen
-	if job() == "alchemy" and (GameState.world.map_id != "town_alchemist" or BenchScreen.hangs(["alchemy"]).is_empty()):
+	var asked := recipe_id if recipe_id != "" else wanted()
+	var to_find := asked != "" and Brewing.is_brew(Economy.recipe(asked)) and not Brewing.knows(asked, GameState.hero)
+	if job() == "alchemy" and (to_find or GameState.world.map_id != "town_alchemist" or BenchScreen.hangs(["alchemy"]).is_empty()):
 		var brew := BrewScreen.new()
 		brew.on_done = func(_grade: int) -> void: pass
 		work = brew
@@ -56,17 +59,20 @@ func in_gold() -> bool:
 
 
 ## This station's recipes, easiest first. A recipe can be made or not, where
-## a price would stand (ShopScreen._fill_row).
+## a price would stand (ShopScreen._fill_row). A brew is found, never listed:
+## it is here once it is known, or while somebody waits for it.
 func rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var at := job()
-	var entries := Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] == at)
+	var awaited := Quests.all().filter(func(quest: Dictionary) -> bool: return BenchWall.waits(quest, GameState.progression)).map(func(quest: Dictionary) -> String: return quest["objective"]["itemId"])
+	var entries := Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool:
+		return entry["job"]["id"] == at and (not Brewing.is_brew(entry) or Brewing.knows(entry["id"], GameState.hero) or entry["itemId"] in awaited))
 	for entry: Dictionary in entries:
 		var tag := Economy.twin_tag(entry, entries)
 		out.append({
 			"key": entry["id"], "recipe": entry,
 			"label": Catalog.item_name(entry["itemId"]), "icon": entry["itemId"], "tag": tag,
-			"note": "%s %d" % [Economy.job_name(at), entry["job"]["level"]] if tag == "" else "", "verb": verb(),
+			"note": "" if tag != "" or BenchWall.knows(entry, GameState.hero) else Trades.step_name(BenchWall.step_of(entry)), "verb": verb(),
 			"enabled": Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs),
 			# What it still lacks, said when E is pressed on it.
 			"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs),
@@ -106,7 +112,7 @@ func _asked_by(quest: Dictionary) -> String:
 	return ""
 
 
-## Where what is missing comes from, and the level the recipe takes.
+## Where what is missing comes from, and whose seal the recipe takes.
 func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	var out := super(row, item, piece)
 	out["line"] = InventoryScreen.stat_line(item, 0)
@@ -115,7 +121,8 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 		if Catalog.held(GameState.pack.items, need) < int(entry["needs"][need]):
 			var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
 			out["words"].append((lead if lead != "" else Catalog.item_name(need)) + ".")
-	out["words"].append(Text.t("%s level %d") % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]] + ".")
+	if not BenchWall.knows(entry, GameState.hero):
+		out["words"].append(BenchWall.brought_by(entry))
 	return out
 
 

@@ -71,7 +71,11 @@ func _open() -> void:
 	picture.material = arms(0.2)
 	_put_on(picture)
 	if entry.is_empty():
-		says("first", 3.0)
+		# While somebody waits for a first brew, she says how one is found: nobody else has yet.
+		if bottles.is_empty() and not _asked().is_empty():
+			says("taught", 12.0)
+		else:
+			says("first", 3.0)
 	else:
 		_becomes(STIRRING)
 		says("on", 2.4)
