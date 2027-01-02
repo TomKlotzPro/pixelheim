@@ -28,6 +28,8 @@ func test_the_foe_that_felled_the_hero_keeps_the_toll() -> void:
 	assert_eq([held["spawn"], held["kind"], held["gold"]], ["forest_1", "slime", toll], "and kept by the slime")
 	assert_has(Grudge.rules()["names"], held["name"], "under a name off the list")
 	assert_between(Grudge.lift(held["name"]), 1, 2, "a level or two above its kind")
+	assert_between(Grudge.lift(held["name"], 7, 7), 1, 2, "one the hero's own size too")
+	assert_eq(Grudge.lift(held["name"], 9, 7), 0, "but not one over their head: it was hard enough")
 
 
 func test_a_fall_to_nobody_or_for_nothing_makes_none() -> void:

@@ -599,7 +599,7 @@ func _spawn_pack(data: MapData, spawn: Dictionary, asleep := false) -> void:
 				and not pack.any(func(mate: Enemy) -> bool: return mate.fighter.get("elite", false))
 		var who := {}
 		if not held.is_empty():
-			lifted += Grudge.lift(held["name"])
+			lifted += Grudge.lift(held["name"], int(Bestiary.monster(kind)["level"]) + lifted, GameState.hero.level)
 			elite = false
 			who = {"name": held["name"], "grudge": held["spawn"]}
 		# A legend is an elite at the hero's level, beaten ground or not.
