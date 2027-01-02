@@ -148,6 +148,16 @@ func test_maren_smiles_on_the_lines_picked_for_it() -> void:
 	get_tree().paused = false
 
 
+## A note read off a sill is said by nobody: no empty name tab over it.
+func test_no_name_no_tab() -> void:
+	for who: String in ["", "Marin"]:
+		var box := DialogueBoxScript.new()
+		box.npc = {"id": "sill", "name": who, "lines": ["Two cups on the sill."]}
+		add_child_autofree(box)
+		assert_eq(box.tab.visible, who != "", "« %s »" % who)
+	get_tree().paused = false
+
+
 ## Her confession isn't told with a smile: only its last line, where she takes
 ## the letter from her sleeve, has her as she is drawn, holding it.
 func test_maren_owns_to_it_gravely() -> void:
