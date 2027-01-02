@@ -123,7 +123,7 @@ func _open() -> void:
 		things.push_front(AGAIN)
 	var behind := Sprite2D.new()
 	behind.centered = false
-	behind.texture = load("res://assets/world/pan_%s.png" % ("camp" if get_meta("out") else "hearth"))
+	behind.texture = load("res://assets/world/pan_%s.png" % ("hearth" if not get_meta("out") else "camp" if DayNight.is_night(GameState.world.steps) else "camp_day"))
 	_put_on(behind)
 	picture = Picture.new()
 	picture.of = self
