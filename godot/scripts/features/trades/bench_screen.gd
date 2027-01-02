@@ -482,7 +482,7 @@ func _gives(of: int) -> String:
 	if of == BATH:
 		return Text.t("%s: %s, if it's superb") % [one["name"], Economy.quirks()["all"][one["id"]]["line"]]
 	var lends: Dictionary = Economy.affix_table()
-	return Text.t("%s: +%d %s, +%d if it's superb") % [one["name"], int(lends["fine"][1]), Text.t(CreateScreen.STAT_NAMES[one["id"]]), int(lends["epic"][1])]
+	return Text.t("%s: +%d %s, +%d if it's superb") % [one["name"], int(lends["fine"][1]), Text.t(StatsScreen.NAMES[one["id"]]), int(lends["epic"][1])]
 
 
 ## Said on the slip till the hand moves.
