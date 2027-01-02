@@ -125,17 +125,17 @@ def sledge():
 
 
 def wedge(size, lit, home=False):
-    """An iron wedge in the crack, its rings of white paint, as many as the blow it wants, the first `lit` of them alight. Driven home, its head alone is left."""
+    """A wedge in the crack, of iron dark enough for its rings of white paint to be counted at a glance, as many as the blow it wants, the first `lit` of them alight. Driven home, its head alone is left."""
     l = Layer(40, 40); long_, wide = (0, 13, 18, 23)[size], (0, 7, 9, 11)[size]; x, y = 12, 30
     out = (.5, -.86); a, b = (x, y), (x + out[0] * long_, y + out[1] * long_)
     if home: a = (x - out[0] * 2, y - out[1] * 2); b = (x + out[0] * 3, y + out[1] * 3)
     nx, ny = -out[1], out[0]; w0, w1 = (wide * .22, wide * .5) if not home else (wide * .46, wide * .5)
     m = poly((a[0] - nx * w0, a[1] - ny * w0), (b[0] - nx * w1, b[1] - ny * w1), (b[0] + nx * w1, b[1] + ny * w1), (a[0] + nx * w0, a[1] + ny * w0)); l.ink(m, IRON[2], LINE)
     far = lambda q: ((q[0] + .5 - x) * nx + (q[1] + .5 - y) * ny) / wide
-    l.tone(m, [IRON[1], IRON[2], '5f5d76', IRON[3]], lambda p, q: 1.4 + far((p, q)) * 2.6); cap = oval(b[0], b[1], wide * .62, wide * .44); l.ink(cap, IRON[1], LINE); l.put({q for q in cap if (q[0] - 1, q[1] - 1) not in cap}, IRON[0]); l.put({q for q in cap if (q[0] + 1, q[1] + 1) not in cap}, IRON[2])
+    l.tone(m, ['7f7c98', '5f5d76', '46445c', '332f47'], lambda p, q: 1.4 + far((p, q)) * 2.6); cap = oval(b[0], b[1], wide * .62, wide * .44); l.ink(cap, IRON[1], LINE); l.put({q for q in cap if (q[0] - 1, q[1] - 1) not in cap}, IRON[0]); l.put({q for q in cap if (q[0] + 1, q[1] + 1) not in cap}, IRON[2])
     if not home:
         for i in range(size):
-            k = long_ * (.36 + .22 * i) if size > 1 else long_ * .5; band = {q for q in m if 0 <= (q[0] + .5 - x) * out[0] + (q[1] + .5 - y) * out[1] - k < 2.2}; l.put(band, 'ffc24e' if i < lit else 'f6efe2'); l.put({q for q in band if far(q) > .12}, 'ee7a2c' if i < lit else 'b9aeb9')
+            k = (0, 5, 4, 3.4)[size] + 5 * i; band = {q for q in m if 0 <= (q[0] + .5 - x) * out[0] + (q[1] + .5 - y) * out[1] - k < 2.8}; l.put(band, 'ffc24e' if i < lit else 'fffaf0'); l.put({q for q in band if far(q) > .2}, 'ee7a2c' if i < lit else 'd8cfd6')
     return l.image()
 
 
