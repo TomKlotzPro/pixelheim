@@ -169,6 +169,7 @@ static func _story() -> Dictionary:
 
 func _open() -> void:
 	layer = 9
+	unasked = true
 	# The letterbox has the whole canvas: the HUD steps aside until the scene
 	# ends, so no sign's plate or card stands half under a bar (PIX-368).
 	_put_hud_aside()

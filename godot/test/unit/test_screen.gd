@@ -124,6 +124,27 @@ func test_esc_the_menu_key_and_its_own_key_close_it() -> void:
 		assert_true(screen.is_queued_for_deletion(), "%s closes it" % action)
 
 
+## « Next » pressed once more at the end of a reveal closed the chapter's page
+## before a word of it was written. A page that comes by itself takes no key
+## for a breath, and none while one held as it came is still down.
+func test_a_page_nobody_asked_for_takes_no_key_at_first() -> void:
+	var page := Probe.new()
+	page.unasked = true
+	add_child_autofree(page)
+	var closes := func() -> bool:
+		get_viewport().push_input(_press(&"ui_cancel"))
+		return page.is_queued_for_deletion()
+	Input.action_press(&"move_left")
+	assert_false(closes.call(), "it has only just come")
+	for tick in roundi(Screen.ARRIVES * Engine.physics_ticks_per_second) + 2:
+		await get_tree().physics_frame
+	assert_false(closes.call(), "the hero was walking, and still is")
+	Input.action_release(&"move_left")
+	for tick in 2:
+		await get_tree().physics_frame
+	assert_true(closes.call(), "then Esc closes it as any other")
+
+
 func test_another_screens_key_does_not_close_it() -> void:
 	var screen := _screen()
 	screen.closing_actions = [&"journal"]

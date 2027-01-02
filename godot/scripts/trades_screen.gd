@@ -47,6 +47,7 @@ func _open() -> void:
 	page = sheet("page")
 	card = sheet("card")
 	if not Trades.fresh.is_empty():
+		unasked = true
 		at = Trades.fresh["id"]
 	elif Trades.by_id(at).is_empty():
 		at = trades[maxi(0, trades.find_custom(func(one: Dictionary) -> bool: return taught(one)))]["id"]

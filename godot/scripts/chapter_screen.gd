@@ -8,8 +8,8 @@ extends BookPage
 ## courier's own hand; last the postmark of the place it happens at. Held a
 ## breath, then the book goes down and the world, still meanwhile, comes
 ## back. Shown once each (MainQuest.card_due; Stage waits for the world to be
-## free). E, Esc, a click or a tap lets it go from its first frame. With
-## Reduce motion everything stands there at once.
+## free). E, Esc, a click or a tap lets it go, once it has come (Screen.
+## ARRIVES). With Reduce motion everything stands there at once.
 
 ## How long the plate takes to paint in, the courier's line to be written and
 ## the postmark to come down; how long the page then stays, and goes down.
@@ -38,6 +38,7 @@ var _mark: TextureRect
 
 
 func _open() -> void:
+	unasked = true
 	var marks := Book.marks("chapter")
 	lay_book()
 	rose = book.position.y

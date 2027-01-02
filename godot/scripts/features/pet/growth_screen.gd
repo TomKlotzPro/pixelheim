@@ -75,6 +75,7 @@ func _is_scene() -> bool:
 
 func _open() -> void:
 	layer = 6
+	unasked = true
 	var still: bool = GameState.settings.reduce_motion
 	_art = BookSheet.of("rankup")
 	_show_floats(false)

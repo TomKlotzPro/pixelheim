@@ -29,14 +29,14 @@ bells-fight | --map town --bells 3 --wait 10 | bells=hold mobs=1 jobs=arrows,bel
 bells-yield | --map town --bells 3 clear --wait 2.5 | stood=1 scene=bells_dawn bells=dawn next=morvax_choice | story night combat
 bells-dawn | --map town --bells 3 daybreak | scene=bells_dawn stood=1 | story night screen
 bells-collar | --map town --bells 3 daybreak --keys esc --wait 0.5 | scene=bells_collar | story night screen
-bells-day | --map town --bells 3 daybreak --keys esc,esc --wait 0.5 | map=town cell=\(40, 28\) bells=done mobs=0 next=morvax_choice | story town night
+bells-day | --map town --bells 3 daybreak --keys wait,wait,esc,esc --wait 0.5 | map=town cell=\(40, 28\) bells=done mobs=0 next=morvax_choice | story town night
 bells-gate | --map town --bells 1 --at 40,4 --walk u,u --wait 0.4 | map=town bells=lanterns | story town travel night
 bells-fall | --map town --bells 3 hurt die | map=town cell=\(50, 12\) bells=hold mobs=1 | story night combat
 # A fall as the dawn plays never strands the night (PIX-503: the town was
 # drawn anew under the scene, Fafnyr freed, and the collar's call failed on
 # him: no day, every way out barred): the fall waits the scenes out, the
 # day comes, then the hero wakes as from any fall.
-bells-dawn-fall | --map town --bells 3 hurt daybreak die --keys esc,esc --wait 2.0 | map=town_inn bells=done mobs=0 next=morvax_choice | story night combat
+bells-dawn-fall | --map town --bells 3 hurt daybreak die --keys wait,wait,esc,esc --wait 2.0 | map=town_inn bells=done mobs=0 next=morvax_choice | story night combat
 bells-midnight | --load res://test/fixtures/bells_night.json --wait 0.3 | map=town bells=lanterns lit=0 next=lanterns | save story night
 bells-resume | --load res://test/fixtures/bells_resume.json --wait 0.3 | map=town bells=embers lit=5 burning=2 mobs=3 next=embers | save story night
 # The well and the burning roofs take E from beside them, as on the Night
