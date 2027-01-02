@@ -239,6 +239,7 @@ static func _summarized(seen: Dictionary) -> Dictionary:
 		"level": card["level"],
 		"mapId": card["place"],
 		"chapter": int(card.get("chapter", 0)),
+		"told": int(card.get("told", card.get("chapter", 0))),
 		"playSeconds": int(card.get("playSeconds", 0)),
 		"gold": seen["state"]["gold"],
 		"savedAt": seen["savedAt"],

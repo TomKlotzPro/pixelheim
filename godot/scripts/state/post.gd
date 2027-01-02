@@ -69,14 +69,21 @@ static func thread_of(piece_id: String) -> String:
 
 
 ## Whether the Post is open for this hero: Maren's first letter has reached
-## Saltmere (post.json's `opens`, as a main quest step asks it).
+## Saltmere (post.json's `opens`, as a main quest step asks it), or the village
+## calls them its own (`named`, Standing).
 static func open(progression: ProgressionState, settlement: SettlementState) -> bool:
-	return MainQuest.holds(_data()["opens"], progression, settlement)
+	return MainQuest.holds(_data()["opens"], progression, settlement) or Standing.rank(progression, settlement) >= int(_data()["named"]["rank"])
 
 
-## What the log says as the Post opens.
-static func opened_line() -> String:
-	return String(_data()["opened"])
+## What the log says as the Post opens, and its page until there is a piece to
+## read there: a hero who let Maren's letters wait has carried nothing late.
+static func opened_line(progression: ProgressionState) -> String:
+	return String(_data()["opened"] if MainQuest.holds(_data()["opens"], progression, null) else _data()["named"]["line"])
+
+
+## The stop at the box as it goes up by the hero's name, on that name's tour.
+static func named() -> Dictionary:
+	return {"at": MapView.center(box_cell()), "line": String(_data()["named"]["line"]), "detail": String(_data()["named"]["detail"]), "dust": true}
 
 
 ## Where the post box stands: its map, and its cell there.

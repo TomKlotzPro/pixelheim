@@ -1,0 +1,2 @@
+# The leaning has no harness flag of its own: `--pebbles lean:shopkeeper` is a counter
+# leaned on yesterday (`flag | takes | does`, as the core's, scripts/harness_flags.txt).

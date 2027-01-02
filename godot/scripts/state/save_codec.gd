@@ -44,7 +44,7 @@ const SKILLS := {"skillDock": "dock", "beyond": "beyond", "forgot": "forgot", "p
 ## (town); anything else in it rides along in town.invested.
 const INVESTED := {"savings": "bank", "tills": "tills", "expansions": "expansions", "venture": "venture"}
 ## The quest records: the state's key -> the file's (quests).
-const RECORDS := {"tracked": "tracked", "deeds": "deeds", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks", "felled": "felled"}
+const RECORDS := {"tracked": "tracked", "deeds": "deeds", "pebbles": "pebbles", "firsts": "firsts", "crafted": "crafted", "hunted": "named", "met": "met", "tricks": "tricks", "felled": "felled"}
 ## What `well_typed` asks of a state's fields (PIX-504): a Variant.Type, NUMBER
 ## (an int or a float), [a shape] (an Array of it), {"*": a shape} (a
 ## Dictionary of it) or {key: shape} (a Dictionary whose keys, where it has
@@ -63,11 +63,11 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "gear": PIECES, "stands": [{"*": PIECES[0]}], "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER, "given": COUNTS, "asked": TYPE_STRING}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}}, "boat": {"+x": NUMBER, "+y": NUMBER, "+way": NUMBER}, "turtle": {"x": NUMBER, "y": NUMBER, "way": NUMBER, "day": NUMBER, "sx": NUMBER, "sy": NUMBER, "itches": NUMBER, "free": TYPE_BOOL},
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "thanks": COUNTS, "notes": TEXTS, "hands": COUNTS, "wants": COUNTS, "share": COUNTS, "takings": COUNTS, "practice": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER, "given": COUNTS, "asked": TYPE_STRING, "drilled": COUNTS}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}}, "boat": {"+x": NUMBER, "+y": NUMBER, "+way": NUMBER}, "turtle": {"x": NUMBER, "y": NUMBER, "way": NUMBER, "day": NUMBER, "sx": NUMBER, "sy": NUMBER, "itches": NUMBER, "free": TYPE_BOOL},
 	"glass": {"made": NUMBER, "read": NUMBER, "hat": NUMBER, "kept": TYPE_ARRAY, "at": {"*": {"+c": NUMBER, "+r": NUMBER, "+l": NUMBER, "+d": NUMBER, "+b": NUMBER, "hat": NUMBER}}},
 	"tales": {"*": {"beat": TYPE_STRING, "day": NUMBER, "begun": NUMBER, "asked": NUMBER, "answers": {"*": TYPE_STRING}, "kept": TYPE_DICTIONARY}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
-	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
+	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "pebbles": {"*": {"+day": NUMBER, "righted": NUMBER}}, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
 	"met": TYPE_DICTIONARY, "tricks": TEXTS, "felled": COUNTS, "worldSteps": NUMBER,
 	"investments": {"savings": TYPE_DICTIONARY, "tills": {"*": TYPE_DICTIONARY}, "expansions": TEXTS},
 	"world": {
@@ -80,6 +80,7 @@ const SHAPE := {
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
 		"routes": {"*": COUNTS}, "signs": {"*": TYPE_STRING}, "lit": COUNTS, "hubs": COUNTS,
+		"loads": {"out": {"*": {"+hurt": NUMBER, "+since": NUMBER, "at": {"+mapId": TYPE_STRING, "+x": NUMBER, "+y": NUMBER}}}, "gone": COUNTS, "today": COUNTS, "stands": {"*": {"+day": NUMBER, "+hurt": NUMBER, "+at": {"+mapId": TYPE_STRING, "+x": NUMBER, "+y": NUMBER}}}},
 	},
 }
 
@@ -173,6 +174,13 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "turtle", state.get("turtle"))
 	_put(town, "glass", state.get("glass"))
 	_put(town, "tales", state.get("tales"))
+	_put(town, "thanks", state.get("thanks"))
+	_put(town, "notes", state.get("notes"))
+	_put(town, "hands", state.get("hands"))
+	_put(town, "wants", state.get("wants"))
+	_put(town, "share", state.get("share"))
+	_put(town, "takings", state.get("takings"))
+	_put(town, "practice", state.get("practice"))
 	var invested: Variant = state.get("investments")
 	if invested is Dictionary:
 		var rest: Dictionary = invested.duplicate()
@@ -245,7 +253,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 ## what they wear (the portrait as they left, PIX-175), level, where, the
 ## chapter and the time played. `chapter` is the one the main quest's next
 ## step is in: 0 on the Night of Ash, past the last (the chapters' count +
-## 1) once the story is told.
+## 1) once the story is told; `told`, the number it is told by.
 static func card(state: Dictionary) -> Dictionary:
 	var hero: Dictionary = state["hero"]
 	return {
@@ -256,6 +264,7 @@ static func card(state: Dictionary) -> Dictionary:
 		"level": hero["level"],
 		"place": state["world"]["position"]["mapId"],
 		"chapter": chapter_of(state),
+		"told": MainQuest.told_as(chapter_of(state), ProgressionState.from_dict(state), SettlementState.from_dict(state)),
 		"playSeconds": int(state.get("playSeconds", 0)),
 	}
 
@@ -314,6 +323,13 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "turtle", town.get("turtle"))
 	_put(state, "glass", town.get("glass"))
 	_put(state, "tales", town.get("tales"))
+	_put(state, "thanks", town.get("thanks"))
+	_put(state, "notes", town.get("notes"))
+	_put(state, "hands", town.get("hands"))
+	_put(state, "wants", town.get("wants"))
+	_put(state, "share", town.get("share"))
+	_put(state, "takings", town.get("takings"))
+	_put(state, "practice", town.get("practice"))
 	if town.has("invested") or INVESTED.values().any(func(key: String) -> bool: return town.has(key)):
 		var held: Variant = town.get("invested", {})
 		# A hand-edited file's other type is well_typed's to call damaged, not a crash here.

@@ -131,7 +131,13 @@ static func night_at(minute: int) -> bool:
 ## The next morning's first step after `steps`: where a night's sleep wakes
 ## the hero (PIX-246).
 static func next_morning(steps: float) -> float:
-	return (floorf(steps / DAY_CYCLE_STEPS) + 1.0) * DAY_CYCLE_STEPS
+	return next_at(steps, 0.0)
+
+
+## The next time after `steps` the clock shows `hour`, in steps from the morning's
+## first: a sleeper wakes when they asked to.
+static func next_at(steps: float, hour: float) -> float:
+	return (floorf((steps - hour) / DAY_CYCLE_STEPS) + 1.0) * DAY_CYCLE_STEPS + hour
 
 
 ## The sun at `steps` for the scenery's shadows (PIX-449): where a shadow

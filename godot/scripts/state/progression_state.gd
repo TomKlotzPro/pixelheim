@@ -34,6 +34,10 @@ var cairns := 0
 var hunted: Array[String] = []
 ## The deeds done (PIX-219); saved only once there is one.
 var deeds: Array[String] = []
+## The pebbles in the jar on Sela's counter (Pebbles), in the order they were laid: a
+## deed's id -> {day, righted (the day it was put right, once it is)}. Saved only once
+## there is one.
+var pebbles := {}
 ## Once-per-hero drops already taken (PIX-180: Fafnyr's first scale); saved
 ## only once there is one.
 var firsts: Array[String] = []
@@ -71,6 +75,7 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.cairns = clampi(int(data.get("cairns", 0)), 0, Climb.CAIRNS.size())
 	progress.hunted.assign(data.get("hunted", []))
 	progress.deeds.assign(data.get("deeds", []))
+	progress.pebbles = data.get("pebbles", {}).duplicate(true)
 	progress.firsts.assign(data.get("firsts", []))
 	progress.met = data.get("met", {}).duplicate()
 	progress.tricks.assign(data.get("tricks", []))
@@ -100,6 +105,8 @@ func write_into(state: Dictionary) -> void:
 		state["cairns"] = cairns
 	if not hunted.is_empty():
 		state["hunted"] = hunted.duplicate()
+	if not pebbles.is_empty():
+		state["pebbles"] = pebbles.duplicate(true)
 	if not firsts.is_empty():
 		state["firsts"] = firsts.duplicate()
 	if not met.is_empty():

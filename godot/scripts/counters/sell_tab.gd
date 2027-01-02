@@ -4,6 +4,7 @@ extends CounterTab
 ## What the keeper buys: the pack, over the fold from the shelves, each
 ## thing at what it fetches here. All the junk goes in one row, asked once
 ## with its sum; a stack asks how many first, the picker on its card's foot.
+## What the keeper's place is short of comes first, its slate by its price (Wants).
 
 ## How many of the chosen stack E sells while the counter asks; 0 when it
 ## isn't asking.
@@ -35,6 +36,10 @@ func rows() -> Array[Dictionary]:
 			"label": Text.t("Sell all junk"), "cost": int(lot["gold"]), "lot": lot, "verb": verb(), "enabled": true,
 			"action": func() -> void: asking_junk = true,
 		})
+	# How many rows of what this place is short of stand over everything else: the very
+	# thing, then what stands for it (the cheese every hero sets out with).
+	var itself := 0
+	var missed := 0
 	for item_id: String in pack.items:
 		# What the story gave you isn't for sale (the letter).
 		if Catalog.item(item_id).get("quest", false):
@@ -42,7 +47,7 @@ func rows() -> Array[Dictionary]:
 		var count: int = pack.items[item_id]
 		var junk: int = lot["items"].get(item_id, 0)
 		var asked := not GameState.questing.delivery_dip({item_id: count}).is_empty()
-		out.append({
+		var row := {
 			"key": "stack:" + item_id,
 			"label": Catalog.item_name(item_id), "count": count, "cost": trade.item_pays(item_id), "icon": item_id, "item_id": item_id,
 			"tag": Text.t("for a quest") if asked else junk_tag(junk, count),
@@ -51,12 +56,20 @@ func rows() -> Array[Dictionary]:
 			# One alone goes at once, unless a quest waits for it.
 			"action": func() -> void:
 				if count > 1:
-					ask(1)
+					ask(maxi(1, mini(count, trade.missed_here(item_id))))
 				elif not _wanted(item_id, 1):
-					_sold(trade.sell_item(item_id)),
-		})
+					_sell(item_id, 1),
+		}
+		if trade.missed_here(item_id) > 0:
+			row["missed"] = trade.missed_as(item_id)
+			out.insert(itself if row["missed"] == item_id else missed, row)
+			itself += int(row["missed"] == item_id)
+			missed += 1
+		else:
+			out.append(row)
 	for instance in pack.gear:
-		if pack.is_equipped(instance["uid"]):
+		# Nor what there is only one of (Tom).
+		if pack.is_equipped(instance["uid"]) or Catalog.is_unique(instance["itemId"]):
 			continue
 		var uid: String = instance["uid"]
 		var junk := trade.junk_piece(instance)
@@ -65,7 +78,7 @@ func rows() -> Array[Dictionary]:
 			"label": gear_label(instance), "cost": trade.gear_pays(instance), "icon": instance["itemId"], "item_id": instance["itemId"],
 			"piece": instance, "tag": Text.t("junk") if junk else "", "junk": Text.t("Junk: worse than what you wear.") if junk else "",
 			"words": String(Catalog.item(instance["itemId"]).get("description", "")), "verb": verb(), "enabled": true,
-			"action": _sell_piece.bind(instance),
+			"action": func() -> void: _sold(trade.sell_gear(uid)),
 		})
 	return out
 
@@ -88,16 +101,6 @@ static func _lot_line(lot: Dictionary) -> String:
 	return ", ".join(parts)
 
 
-## A piece sold; one of a kind only when E is pressed again.
-func _sell_piece(instance: Dictionary) -> void:
-	var question := Text.t("There's only one %s. Do it again to sell it.") % InventoryState.gear_name(instance)
-	if Catalog.is_unique(instance["itemId"]) and counter.status.text != question:
-		counter.status.text = question
-		Sound.play("ui_deny")
-		return
-	_sold(GameState.trade.sell_gear(instance["uid"]))
-
-
 ## Whether somebody waits for what is about to go: the keeper says who, and the
 ## same again sells it (Wren's pelt went for 20 gold with the first E).
 func _wanted(item_id: String, count: int) -> bool:
@@ -112,6 +115,25 @@ func _sold(gold: int) -> void:
 	counter.status.text = Text.sum(Text.t("Sold for %dg."), gold) if gold > 0 else "Not for sale."
 	if gold > 0:
 		Sound.play("sell")
+
+
+## `count` of a stack sold. Of what the place was short of, its keeper is glad, and has
+## a word for the first ever and for the last one wanted today.
+func _sell(item_id: String, count: int) -> void:
+	var trade := GameState.trade
+	var at := Wants.of_shop(counter.shop_id) if trade.missed_here(item_id) > 0 else {}
+	var first := not at.is_empty() and not Wants.known_to(at["id"], GameState)
+	var gold := trade.sell_item(item_id, count)
+	if count > 1 and gold > 0:
+		counter.status.text = Text.t("Sold %s for %dg.") % [Text.count(count, Catalog.item_name(item_id)), gold]
+		Sound.play("sell")
+	else:
+		_sold(gold)
+	if at.is_empty():
+		return
+	counter.please()
+	if first or trade.missed_here(item_id) == 0:
+		counter.status.text = at["first" if first else "enough"]
 
 
 func piece_of(row: Dictionary) -> Dictionary:
@@ -131,10 +153,10 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 		line = worn_line(worn)
 		numbers = GoodsPage.changes(piece, worn, true)
 	elif int(row.get("count", 1)) > 1:
-		line = "%s %s   %s" % [Text.t("Pays each"), Text.thousands(int(row["cost"])), Text.t("Weight %d") % int(item["weight"])]
+		line = _short_line(row) if row.has("missed") else "%s %s   %s" % [Text.t("Pays each"), Text.thousands(int(row["cost"])), Text.t("Weight %d") % int(item["weight"])]
 		words.append(InventoryScreen.stat_line(item, 0))
 	else:
-		line = InventoryScreen.stat_line(item, 0)
+		line = _short_line(row) if row.has("missed") else InventoryScreen.stat_line(item, 0)
 	words.append(String(row.get("junk", "")))
 	words.append(String(row.get("words", item.get("description", ""))))
 	if row.has("lot"):
@@ -147,6 +169,11 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	if stack_count() > 1:
 		out["lines"] = int(counter.marks["card"]["sell"]["lines"])
 	return out
+
+
+## For how many of them the place pays what its row says.
+func _short_line(row: Dictionary) -> String:
+	return Text.t("Missed here: %d more at this price") % GameState.trade.missed_here(row["item_id"])
 
 
 # ---- the question: how many, or all the junk -------------------------------------------
@@ -222,12 +249,11 @@ func answer() -> void:
 		if _wanted(item_id, sold):
 			return
 		amount = 0
-		var gold := GameState.trade.sell_item(item_id, sold)
-		counter.status.text = Text.t("Sold %s for %dg.") % [Text.count(sold, Catalog.item_name(item_id)), gold] if gold > 0 else "Not for sale."
+		_sell(item_id, sold)
 	else:
 		asking_junk = false
 		counter.status.text = Text.sum(Text.t("Sold the junk for %dg."), GameState.trade.sell_junk())
-	Sound.play("sell")
+		Sound.play("sell")
 
 
 # ---- the picker on the card's foot -----------------------------------------------------
@@ -252,7 +278,7 @@ func foot(row: Dictionary) -> void:
 	var apart := float(m["apart"])
 	var after: Dictionary = m["after"]
 	var said := counter.word(on, after, Text.t("Gold after"), UiStyle.FADED)
-	counter.word(on, _from(after, GoodsPage.span(said).y + apart), Text.thousands(GameState.pack.gold + int(row["cost"]) * maxi(1, amount)), UiStyle.INK, true)
+	counter.word(on, _from(after, GoodsPage.span(said).y + apart), Text.thousands(GameState.pack.gold + GameState.trade.stack_pays(row["item_id"], maxi(1, amount))), UiStyle.INK, true)
 	var picker: Dictionary = m["picker"]
 	var x := float(picker["box"][0])
 	if amount > 0:

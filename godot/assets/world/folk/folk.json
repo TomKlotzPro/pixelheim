@@ -120,6 +120,8 @@
   "gudrun": {"build": "stout", "task": 4, "fps": 4, "stride": 4},
   "osmund": {"build": "stout_robe", "task": 4, "fps": 4, "stride": 4},
   "prudence": {"build": "woman", "task": 4, "fps": 4, "stride": 4},
+  "prudence_out": {"build": "woman", "task": 4, "fps": 4, "stride": 4, "chat": true},
+  "prudence_laden": {"build": "woman", "task": 4, "fps": 4, "stride": 4, "chat": true},
   "tilly": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "tilly_short": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4},
   "tilly_coat": {"build": "child", "task": 4, "fps": 4, "stride": 4, "sit": 4},

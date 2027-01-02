@@ -1,5 +1,5 @@
 {
-  "about": "PIX-625, wayside moments (After an hour, proposal 11): at most one small scene a day by a road, dealt from the day as the patches are (WaysideMoments, scripts/features/wayside_moments/). Each moment is someone by the road with a \"!\": `name` and `look` (Figures.VILLAGERS), or `npc`, a villager of npcs.json who is away from home that day; `prop`, what stands beside them (HamletArt's piece `art`, a farm animal `animal`, or the frog), on the spot's last cell; `at`, the spots it may stand at, each [map, x, y, prop x, prop y], beside a road (test_wayside_moments); its `lines`, a question with two `options` (a `label`, the `line` said back, a `reward` of gold, xp, an itemId or `stamp`: the courier's book stamped where it happened, and `stamped`, the line said back when the book holds that postmark already), and `after`, said once it is done. `news`: the village talks about it (npcs.json deedLines, wayside:<id>). Nothing expires: a moment passed by comes again another day. Saved: only the day each was done (WorldState.wayside).",
+  "about": "PIX-625, wayside moments (After an hour, proposal 11): at most one small scene a day by a road, dealt from the day as the patches are (WaysideMoments, scripts/features/wayside_moments/). Each moment is someone by the road with a \"!\": `name` and `look` (Figures.VILLAGERS), or `npc`, a villager of npcs.json who is away from home that day; `with`, somebody else beside them (`name` and `look`); `prop`, what stands beside them (HamletArt's piece `art`, and in its stead once an answer is given `then`, by the answer; a farm animal `animal`, or the frog), on the spot's last cell; `at`, the spots it may stand at, each [map, x, y, prop x, prop y], beside a road (test_wayside_moments); its `lines`, a question with two `options` (a `label`, the `line` said back, a `reward` of gold, xp, an itemId or `stamp`: the courier's book stamped where it happened, and `stamped`, the line said back when the book holds that postmark already), and `after`, said once it is done (an answer's own first). Those with a deed of pebbles.json for an answer (`wayside:<id>:<answer>`), somebody in trouble with a hard way out, come more often than the rest. `news`: the village talks about it (npcs.json deedLines, wayside:<id>). Nothing expires: a moment passed by comes again another day. Saved: only the day each was done (WorldState.wayside).",
   "moments": [
     {
       "id": "pedlar_hat",
@@ -15,7 +15,7 @@
         {
           "id": "swap",
           "label": "Swap it for a story",
-          "line": "A courier who argues with a dragon? Ha! That's worth a hat. Mind, it sulks in the rain.",
+          "line": "It all burned, and the mayor saved the ledger? Ha! That's worth a hat. Mind, it sulks in the rain.",
           "reward": {"itemId": "lost_hat", "xp": 5}
         },
         {
@@ -52,24 +52,28 @@
       "id": "cart_ditch",
       "name": "Dunstan the Carter",
       "look": "dunstan",
-      "prop": {"art": "handcart"},
-      "at": [["overworld", 7, 21, 8, 21], ["overworld", 56, 16, 57, 16], ["overworld", 32, 34, 33, 34]],
-      "lines": ["Wheel's in the ditch. The ditch wasn't there yesterday. I'm nearly sure.", "Give us a shove? On three. Or on two, if you're keen."],
+      "prop": {"art": "roadside_cart_mud", "then": {"shove": "roadside_cart_out", "cart": "roadside_mud"}},
+      "at": [["overworld", 28, 34, 29, 34], ["overworld", 32, 34, 33, 34], ["overworld", 35, 34, 36, 34]],
+      "lines": [
+        "It's the mud. It wasn't there yesterday. I'm nearly sure.",
+        "I've twelve gold, and it's yours if you push. It's all I have. Well. That, and the cart."
+      ],
       "options": [
         {
           "id": "shove",
-          "label": "Shove on three",
-          "line": "One, two- you went on two. It's out! Here, for the shove. And for the surprise.",
-          "reward": {"gold": 12}
+          "label": "Push, and keep your gold",
+          "line": "One, two- you went on two! It's out! ...And you don't want anything? Say that again. Slower.",
+          "reward": {"xp": 10},
+          "after": "Me and the mud have agreed to keep to our own sides of the road."
         },
         {
-          "id": "unload",
-          "label": "Say to unload it first",
-          "line": "Unload it... Forty years on the road and nobody said. It's out! Have a cheese. Lighter cart.",
-          "reward": {"itemId": "cheese_wheel"}
+          "id": "cart",
+          "label": "I push, and I get the cart",
+          "line": "(He looks at you. He looks at the mud.) ...All right. The bell stays with me. The bell was my mother's.",
+          "reward": {"gold": 140},
+          "after": "I'm walking. Everybody says it's good for you. Nobody who says it is walking."
         }
-      ],
-      "after": "Me and the ditch have agreed to keep to our own sides of the road."
+      ]
     },
     {
       "id": "goblin_maps",
@@ -250,6 +254,61 @@
         }
       ],
       "after": "Daisy says hello. She says it by standing on my foot."
+    },
+    {
+      "id": "one_blanket",
+      "name": "Fenna the Bard",
+      "look": "fenna",
+      "with": {"name": "Sir Rowan", "look": "rowan", "after": "It's a very good blanket. I don't need it. I'm only holding it."},
+      "prop": {"art": "roadside_blanket", "then": {"give": "roadside_blankets", "sell": "roadside_blankets"}},
+      "at": [["overworld", 26, 10, 27, 10], ["overworld", 56, 16, 57, 16], ["frostgate", 31, 42, 32, 42]],
+      "lines": [
+        "We've one blanket, Sir Rowan and me. He says a knight doesn't feel the cold. His armour's chattering.",
+        "He gave it to me. I gave it back. We've been at it since dusk. It's very polite, and nobody's warm."
+      ],
+      "options": [
+        {
+          "id": "give",
+          "label": "Give them yours",
+          "line": "(She puts it round him. He lets her.) That's a verse. That's a whole verse, and you're in it.",
+          "reward": {"xp": 10},
+          "after": "He's stopped chattering. Now he's snoring. It'll be a different sort of ballad."
+        },
+        {
+          "id": "sell",
+          "label": "Sell them yours",
+          "line": "Forty-five? That's the boots, and the song money. ...Yes. All right. It does look like a good blanket.",
+          "reward": {"gold": 45},
+          "after": "It's very warm. It's the dearest thing we own. We take turns being careful with it."
+        }
+      ]
+    },
+    {
+      "id": "bridge_toll",
+      "name": "Grizzle",
+      "look": "goblin_pedlar",
+      "prop": {"art": "roadside_toll", "then": {"off": "roadside_toll_off"}},
+      "at": [["mirefen", 15, 23, 16, 23]],
+      "lines": [
+        "Toll! Two gold! It's a genuine toll. It's got a pole and everything. I painted it myself.",
+        "Whose bridge? It was just lying there. Right across the river, where anybody could trip on it."
+      ],
+      "options": [
+        {
+          "id": "off",
+          "label": "It isn't yours. Off you go.",
+          "line": "It isn't yours either! ...Hang on. Is it? ...I'll get my dish.",
+          "reward": {"xp": 10},
+          "after": "I'm only looking at it. It's a good bridge. Looking's free. I asked."
+        },
+        {
+          "id": "take",
+          "label": "It's my toll now. Carry on.",
+          "line": "Management! I've always wanted a management! Here's the morning's. Grannies pay double. They carry more.",
+          "reward": {"gold": 90},
+          "after": "Toll! ...Oh. Morning, boss. You don't pay, boss. Unless you want to."
+        }
+      ]
     }
   ]
 }

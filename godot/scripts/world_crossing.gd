@@ -9,8 +9,9 @@ extends Node
 ## at a time: a door asked while one is under way is dropped, a story's
 ## build waits it out (hushed_build).
 
-## How long the dark takes to fall over the place left.
-const DOOR_FADE := 0.15
+## How long the dark takes to close over the place left, and to open again.
+const DOOR_FADE := 0.28
+const OPENS_S := 0.45
 ## The longest the hero is walked for, in and out of the village's gate.
 const WALK_TICKS := 60
 
@@ -239,13 +240,10 @@ func _through_dark(then: Callable) -> void:
 		return
 	passing = true
 	scene_change = "dark"
-	# The music hushes as the screen darkens (the web): the fade is the
-	# hush's HUSH_S.
+	# The music hushes as the screen darkens (the web), no slower than it.
 	Sound.hush()
-	var dark := _fade_rect(Color(UiStyle.NIGHT, 0.0))
-	var fade := dark.create_tween()
-	fade.tween_property(dark, "color:a", 1.0, DOOR_FADE).set_ease(Tween.EASE_OUT)
-	await fade.finished
+	var dark := Iris.over(world, false)
+	await dark.closes(DOOR_FADE).finished
 	# The dark holds until the map drawn ahead is whole.
 	await world.arrival.ahead_whole()
 	await _under_cover(then)
@@ -303,7 +301,9 @@ func _hushed(draw_first := false) -> bool:
 func hushed_build(must := false) -> bool:
 	while must and passing:
 		await get_tree().process_frame
-	var dark: ColorRect = _fade_rect(UiStyle.NIGHT) if Sound.hushes_builds and _fades() else null
+	var dark: Iris = Iris.over(world, false) if Sound.hushes_builds and _fades() else null
+	if dark != null:
+		dark.closes(Sound.HUSH_S)
 	var clear: bool = await _hushed()
 	if dark != null:
 		# Freed after this frame's build, under the fade-in's own dark.
@@ -315,15 +315,15 @@ func hushed_build(must := false) -> bool:
 ## morning (SleepScene). `night` lets it pass in the game and gives the line it
 ## is told by; `dream` tells what comes in it. Where it can't be seen the screen
 ## goes dark and fades in again; with no fades (reduced motion, a harness run)
-## it simply happens.
-func sleep_through(night: Callable, cell: Vector2i, dream := Callable()) -> void:
+## it simply happens. They wake at `until` (Upkeep.WAKES).
+func sleep_through(night: Callable, cell: Vector2i, dream := Callable(), until := 0) -> void:
 	# What was said before the night is yesterday's (« Quest accepted », set
 	# back to wait by the tent's question, stood on the plate again on
 	# waking, ahead of the night's own line).
 	world.messages.clear()
 	if passing:
 		return
-	if (_fades() or HarnessFlags.given().has("--sleep-at")) and SleepScene.of(world, cell, night, dream) != null:
+	if (_fades() or HarnessFlags.given().has("--sleep-at")) and SleepScene.of(world, cell, night, dream, until) != null:
 		return
 	_through_dark(func() -> void:
 		world.messages.flash(night.call())
@@ -338,10 +338,7 @@ func sleep_through(night: Callable, cell: Vector2i, dream := Callable()) -> void
 func fade_in() -> void:
 	if not _fades():
 		return
-	var dark := _fade_rect(UiStyle.NIGHT)
-	var fade := dark.create_tween()
-	fade.tween_property(dark, "color:a", 0.0, 0.35).set_ease(Tween.EASE_IN)
-	fade.tween_callback(dark.queue_free)
+	Iris.over(world, true).opens(OPENS_S)
 
 
 ## Whether the screen fades through the dark: not with reduced motion, nor in
@@ -350,19 +347,3 @@ func _fades() -> bool:
 	if GameState.settings.reduce_motion or world.hud.root == null:
 		return false
 	return not world.harness or HarnessFlags.given().has("fades")
-
-
-## The dark a fade runs on, over the world and under the HUD's widgets. It
-## runs on while the world is paused: the town's tour pauses the world a
-## frame after it's redrawn, and the fade froze at full black over the whole
-## tour.
-func _fade_rect(color: Color) -> ColorRect:
-	var dark := ColorRect.new()
-	dark.color = color
-	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dark.position = -world.hud.root.offset
-	dark.size = Touch.view_size(world)
-	dark.process_mode = Node.PROCESS_MODE_ALWAYS
-	dark.set_meta("fade", true)
-	world.hud.root.add_child(dark)
-	return dark

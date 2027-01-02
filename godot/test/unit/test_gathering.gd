@@ -246,15 +246,26 @@ func test_the_map_grows_a_new_days_patches_while_the_hero_is_there() -> void:
 	GameState.world.steps = 5 * DAY + 10.0
 	view.plan(map.spawn)
 	var first := view.patches.duplicate()
-	assert_eq_deep(first, Gathering.patches_on(view.patch_decks, 5, map.id))
+	assert_eq(_lie(view), _lie(view, 5))
 	assert_false(PatchesLayer.deal_patches(view, 5), "dealt already")
 	GameState.world.steps = 6 * DAY + 1.0
 	assert_true(PatchesLayer.deal_patches(view, Gathering.day_of(GameState.world.steps)), "a new day")
 	assert_eq(view.patch_day, 6)
-	assert_eq_deep(view.patches, Gathering.patches_on(view.patch_decks, 6, map.id))
+	assert_eq(_lie(view), _lie(view, 6))
 	for cell: Vector2i in first:
 		assert_false(view.patches.has(cell), "yesterday's %s is gone" % cell)
 	GameState.world.steps = steps
+
+
+## What `view` has on the ground, or what `day` deals it, by id: one dealt under what
+## stands there is moved to the nearest open ground (PatchesLayer._move_patch).
+func _lie(view: MapView, day := -1) -> Dictionary:
+	var dealt: Dictionary = view.patches if day < 0 else Gathering.patches_on(view.patch_decks, day, view.data.id)
+	var hidden := PatchesLayer._hidden(view)
+	var out := {}
+	for cell: Vector2i in dealt:
+		out[dealt[cell]["id"]] = cell if PatchesLayer._open(view, cell, hidden) else view.patches.find_key(dealt[cell])
+	return out
 
 
 func test_a_first_brew_for_vex_and_a_buckler_for_hilda() -> void:

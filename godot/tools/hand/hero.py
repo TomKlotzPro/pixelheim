@@ -172,7 +172,7 @@ def sip(facing, column):
     if p['action'] == 'drink' and facing != 'back':
         x, y, rows = SIP[facing, p['frame']]
         c.map(p['chin'][0] + x, p['chin'][1] + y, rows, dict(KEY, f=C('skin', 3), F=C('skin', 4)))
-        c.outline()
+        c.softly()
     return c
 
 
@@ -624,50 +624,308 @@ def classes():
 
 PLAIN = dict(top=('water', 2), sleeve=('plaster', 4), sleeves='rolled', legs=('earth', 1), boots=('boot', 3), belt=('timber', 1))
 
-# Their hair seen from the ways between: the front's with the face gone towards where they head, the near ear and the hair before it;
-# the back's with a sliver of cheek.
-HALF = {
-    'tousled': {
-        'quarter': (['....HHhh.h.', '..HHHHhhhh.', '.HHHhhhhhhh', '.HHhhhfhhfh', '.HhhhfffffD', '.hhhsddffds', '.hhSsfeffef', '..hdsffffff', '..dd.sfmms.', '.....sfff..'], (5, 9)),
-        'away': (['....Hhh.h..', '..HHHhhhhh.', '.HHHhhdhhhd', '.HHhhdhhhhd', '.HhhHhhhhhd', '.hhhHhhdhds', '.hhHhhhdhsf', '..hhHhhddsf', '..dhdhhdDs.', '....sSSs...'], (5, 9))},
-    'braid': {
-        'quarter': (['.....HHHhh..', '...HHHhdhhh.', '..HHHhdhhhhd', '.HHHhdfdhhhd', '.HHhhdffffhd', 'HHhhhsddffdh', 'HhhhSsfeffef', 'hhhhdsffffff', '.Hhhd.sfmms.', '.Hhd..sfff..', 'Hhd.........', '.Hhd........', 'Hhd.........', '.Hhd........', '.bBB........', '..hd........'], (6, 9)),
-        'away': (['...HHHhhh..', '..HHdhhhhh.', '.HHdhhhhhhd', '.HHdhhhhhhd', 'HHhdhhhhhhd', 'HhHhdhhhhds', 'hhHhdhhhhsf', '.hhHhdhhdsf', '..dHhddhDs.', '..HhdsSSs..', '..Hhd......', '.Hhd.......', '..Hhd......', '.Hhd.......', '.bBB.......', '..hd.......'], (5, 9))},
-    'curls': {
-        'quarter': (['....HHhhhh...', '..HHhhHhhhhd.', '.HHhHhhdhHhd.', '.HhhHhddHhhhd', 'HHhhhhhhhhhdd', 'HhHHhhfhffhhd', 'hHhhdsddffdhD', 'hhhdSsfeffefD', '.hhdhsffffff.', '..hdd.sfmms..', '......sfff...'], (6, 10)),
-        'away': (['...HHhhhhd...', '..HHhHHhhhd..', '.HHhhhhdhhhd.', '.HhHhhddhdhhd', 'HHHhdhhhhhhhd', 'HhhhdhHHhhhhd', 'hhhhhHhhdhhdd', 'hhhHhhhhddhsf', '.hhhhhhhhhdsf', '..hhdhdhhdDs.', '....dshSss...'], (6, 10))},
-    'bun': {
-        'quarter': (['...Hhh.....', '..HHhdd....', '..Hhhdd....', '..hbBBhhh..', '..HHhhhhhh.', '.HHHhhhhhhd', '.HHhhhhfhhd', '.Hhhhfffffd', '.hhhsddffds', '.dhSsfeffef', '..dd.ffffff', '.....sfmms.', '.....sfff..'], (5, 12)),
-        'away': (['...Hhh.....', '..HHhdd....', '..Hhhdd....', '...bBB.....', '..HHhhhhh..', '.HHhhhhhhd.', '.HhhdhhhhhD', 'HHhdhhhhhhd', 'HhhdhhdhhhD', 'Hhhdhhdhhds', '.hdhhhdhhsf', '.dhdhhdhdsf', '..dhhhddDs.', '....ssSS...'], (5, 13))},
-}
 
 
 # Their hair, drawn with their face: for each facing the rows, and where the chin is in them. H h d D: the hair, light to
-# dark; f F s S: the skin; e: an eye; p: a cheek; b B: a ribbon.
+# dark, * its gleam; f F s S: the skin, P a cheek; e over i: an eye; b B: a ribbon. No mouth and no brow: at this size a mouth is a
+# dark bar and a brow is a frown. The eyes stand low and wide apart; the hair falls in few large locks, its gleam up and left.
 HAIR = {
     'tousled': {
-        'front': (['....HHh.h..', '..HHHHhhhd.', '.HHHhhhhhhd', '.HHhfhhhfhd', '.HhffffffhD', '.hsddffddsd', '.hfeffffefs', '..sffffffs.', '..dssmmssd.', '....sffs...'], (5, 9)),
-        'side': (['...HHhh.h..', '..HHHhhhhh.', '.HHHhhhhhhh', '.HHhhhhhhhh', '.Hhhhhhfff.', '.hhhhdsfdf.', '.hhhdSsfef.', '..hhdsfffff', '..dd.sffm..', '.....Ssff..'], (6, 9)),
-        'back': (['....Hh.hh..', '..HHHhhhhd.', '.HHHhhdhhhd', '.HHhhhdhhhd', '.HhhHhhhhdD', '.hhhHhhdhdD', '.hhHhhhdhdD', '..hhHhhddD.', '..dhdhhdD..', '....sSSs...'], (5, 9))},
+        'front': ('''
+            ....HHh.h..
+            ..HH*HHhhd.
+            .HH*HHhhhhd
+            .H*HHhhhhhD
+            HHHhdhhhdhD
+            Hhdffdhffhd
+            hdffffffffd
+            .sfefffefs.
+            .sfifffifs.
+            ..PfffffP..
+            ...sfffs...'''.split(), (5, 10)),
+        'side': ('''
+            ...HHHh.h..
+            ..H**HHhhh.
+            .H**HHhhhhh
+            .HHHHhhhhhd
+            HHHhhhhhdh.
+            HHhhhhdhdff
+            Hhhhhdshfff
+            .hhhdSsffef
+            ..hhdssffiff
+            ..dd.sfffP.
+            .....ssff..'''.split(), (6, 10)),
+        'back': ('''
+            ....HHh.h..
+            ..HH*HHhhd.
+            .HH*HHhhhhd
+            .H*HHhhhhhD
+            HHHhhhhhhhD
+            HHhhhhhhdhD
+            HhhhhhhhdhD
+            hhhhhhhhdhD
+            .hhhdhhdhD.
+            ..dhhdhdD..
+            ...ssSSs...'''.split(), (5, 10)),
+        'quarter': ('''
+            ....HHHh.h.
+            ..HH**Hhhh.
+            .HH**HHhhhd
+            .H*HHHhhhhD
+            HHHHhhhdhhD
+            HHhhhdfdhfd
+            Hhhhdfffdff
+            .hhhSffeffe
+            ..hdssfiffi
+            ..dd.sPfffP
+            .....ssfff.'''.split(), (5, 10)),
+        'away': ('''
+            ....HHh.h..
+            ..HH*HHhhh.
+            .HH*HHhhhhd
+            .H*HHhhhhhd
+            HHHhhhhhhhD
+            HHhhhhhhdhD
+            Hhhhhhhhdhs
+            hhhhhhhhdsf
+            .hhhhdhhdsf
+            ..dhhhdhDs.
+            ....sSSs...'''.split(), (5, 10)),
+    },
     'braid': {
-        'front': (['....HHHhh....', '..HHHHdhhhd..', '.HHHHdhhhhhd.', '.HHHdfdhhhhd.', 'HHHdfffffdhdd', 'Hhsddffddshdd', 'Hhfeffffefhdd', 'hhsffffffshdD', '.hdssmmssdHhd', '.d..sffs..Hhd', '..........Hhd', '.........Hhd.', '..........Hhd', '.........Hhd.', '.........bBB.', '..........hd.'], (5, 9)),
-        'side': (['....HHHh.....', '..HHHhhhhh...', '.HHHhhhhhhh..', '.HHHhhhhhhh..', 'HHhhhhhfff...', 'Hhhhhdsfdf...', 'hhhhhdSfef...', '.hhhhDsffff..', '.HhdDsffm....', '.Hhd.Ssff....', '..Hhd........', '.Hhd.........', '..Hhd........', '.Hhd.........', '..bBB........', '...hd........'], (6, 9)),
-        'back': (['...HHHhh...', '..HHHdhhhd.', '.HHHhdhhhhd', '.HHhhdhhdhd', 'HHhHhdhhhdD', 'HhhHhhdhdhD', 'hhhhHhdhddD', '.hhhhHhhdD.', '..dhhHhdD..', '....sHhds..', '.....Hhd...', '....Hhd....', '.....Hhd...', '....Hhd....', '....bBB....', '.....hd....'], (5, 9))},
+        'front': ('''
+            ....HHHhh....
+            ..HH*HHhhhd..
+            .HH*HHdhhhhd.
+            .H*HHdhdhhhD.
+            HHHhdfdhhhdD.
+            HHhdfffdhhdD.
+            HhdfffffdhdD.
+            HhfefffefhdD.
+            hhsifffishdD.
+            .hdPfffPdhd..
+            .d.sfffs..Hhd
+            ..........Hhd
+            .........Hhd.
+            ..........Hhd
+            .........Hhd.
+            .........bBB.
+            ..........hd.'''.split(), (5, 10)),
+        'side': ('''
+            ...HHHHh.....
+            ..H**HHhhh...
+            .H**HHhhhhh..
+            .HHHHhhhhhd..
+            HHHhhhhhdff..
+            HHhhhhhdfff..
+            Hhhhhhdsfff..
+            hhhhhdsffef..
+            .hhhDdsffiff.
+            .HhdDsfffP...
+            .Hhd.ssff....
+            ..Hhd........
+            .Hhd.........
+            ..Hhd........
+            .Hhd.........
+            ..bBB........
+            ...hd........'''.split(), (6, 10)),
+        'back': ('''
+            ...HHHhh...
+            ..HH*Hdhhd.
+            .HH*HHdhhhd
+            .H*HHhdhhhD
+            HHHHhhdhhhD
+            HHhhhhdhhdD
+            HhhdhHhdhhD
+            hhhhdHhdhdD
+            .hhhdHhdhD.
+            ..dhdHhdD..
+            ....sHhds..
+            .....Hhd...
+            ....Hhd....
+            .....Hhd...
+            ....Hhd....
+            ....bBB....
+            .....hd....'''.split(), (5, 10)),
+        'quarter': ('''
+            .....HHHhh..
+            ...HH**hhhh.
+            ..HH**HdhhhD
+            .HH*HHdfdhhD
+            .HHHhdfffdhd
+            HHhhhdffffdd
+            HHhhhdffffff
+            HhhhSfffeffe
+            hhhhdsffiffi
+            .Hhhd.sPfffP
+            .Hhd..ssfff.
+            Hhd.........
+            .Hhd........
+            Hhd.........
+            .Hhd........
+            .bBB........
+            ..hd........'''.split(), (6, 10)),
+        'away': ('''
+            ...HHHhhh..
+            ..H*Hdhhhh.
+            .H*HHdhhhhd
+            .HHHhdhhhhd
+            HHHhhdhhhhD
+            HHhhdhhhhhD
+            HhhhdhhhhdD
+            hhHhdhhhhds
+            .hHhdhhhdsf
+            ..dHhdhdhsf
+            ..HhdsSSSs.
+            ..Hhd......
+            .Hhd.......
+            ..Hhd......
+            .Hhd.......
+            .bBB.......
+            ..hd.......'''.split(), (5, 10)),
+    },
     'curls': {
-        'front': (['....HHhhhh...', '..HHhhHhhhhd.', '.HHhHhhdhHhd.', '.HhhhhddHhhdd', 'HHhHhhhhhhhdD', 'HhHhffhffhddD', 'hhhsddffddsdD', 'hhhfeffffefsD', '.hdsffffffsd.', '..d.ssmmss.d.', '.....sffs....'], (6, 10)),
-        'side': (['....HHhhh....', '..HHHhhhhhd..', '.HHhhHHhhhhd.', '.HhhHhhdhhHd.', 'HHhhhddhHhhd.', 'HhHHhhhhhhhh.', 'hHhhdhhhfhff.', 'hhhddhdsfdf..', 'hhhhhdSsfef..', '.hdhdDsfffff.', '..hddDsffm...', '...d..Ssff...'], (7, 11)),
-        'back': (['...HHhhhhd...', '..HHhHHhhhd..', '.HHhhhhdhhhd.', '.HhHhhddhdhdd', 'HHHhdhhhhhhdD', 'HhhhdhHHhhhdD', 'hhhhhHhhdhddD', 'hhhHhhhhddhdD', '.hhhhhhhhddD.', '..hhdhdhhdD..', '....dshSsd...'], (6, 10))},
+        'front': ('''
+            ....HHhhhh...
+            ..HH*HhHhhhd.
+            .H**HhhdhHhhd
+            .HHHhHHhdhhhd
+            HH*Hhdhhhdhhd
+            HHhhdhdhdhhdD
+            HhhdfffffdhdD
+            hhsfefffefshD
+            hhdfifffifdhD
+            .hdPfffffPdD.
+            ..d.sfffs.d..'''.split(), (6, 10)),
+        'side': ('''
+            ....HHhhh....
+            ..HH*Hhhhhd..
+            .H**HhHhhdhd.
+            .HHHhhhhHhhd.
+            HH*HhdhhhhdH.
+            HHhhhhhdhhhh.
+            HhHhhhdhhdff.
+            hhhhhhdhdfff.
+            hhdhhdSsffef.
+            .hhdhdssffiff
+            ..hddDsfffP..
+            ...d..ssff...'''.split(), (7, 11)),
+        'back': ('''
+            ...HHHhhhd...
+            ..HH*HhHhhhd.
+            .H**HhhhdHhhd
+            .HHHhHhhhhhhd
+            HHHhhhhdhHhdD
+            HHhhdhHhhhhhD
+            HhhHhhhhdhhdD
+            hhdhhHhhhdhdD
+            .hhhdhhhdhdD.
+            ..hdhdhhdhD..
+            ....dsSSsd...'''.split(), (6, 10)),
+        'quarter': ('''
+            ....HHhhhh...
+            ..HH*HhHhhhd.
+            .H**HhhhdHhhd
+            .HHHhHHhhhhhd
+            HHHhhhhdhhhdD
+            HHhhdhhhdhdhD
+            HhhhhhdfffdfD
+            hhhhdSffeffe.
+            .hhdhdsfiffi.
+            ..hddDsPfffP.
+            ...d..ssfff..'''.split(), (6, 10)),
+        'away': ('''
+            ....HHhhhh...
+            ..HH*HhHhhhd.
+            .H**HhhhdHhhd
+            .HHHhHhhhhhhd
+            HHHhhhhdhHhdD
+            HHhhdhHhhhhhD
+            HhhHhhhhdhhds
+            hhhhhhdhhhdsf
+            .hhdhhhhdhdsf
+            ..hdhdhhdhDs.
+            ....dsSSSs...'''.split(), (6, 10)),
+    },
     'bun': {
-        'front': (['....Hhh....', '...Hhhdd...', '...hbBBd...', '..HHhhhhh..', '.HHHhhhhhd.', 'HHHhhhhhhhd', 'HHhhfhhfhhd', 'Hhfffffffhd', '.hsddffddsd', '.sfeffffefs', '..sffffffs.', '..sssmmsss.', '....sffs...'], (5, 12)),
-        'side': (['..Hhh......', '.HHhdd.....', '.Hhhdd.....', '..bBHHhh...', '...HHhhhhh.', '..HHhhhhhhh', '.HHhhhhhhhh', '.Hhhhhhfff.', '.hhhhhdfff.', '.dhhhdsfdf.', '..ddDSsfef.', '.....sfffff', '.....sffm..', '.....Ssff..'], (6, 13)),
-        'back': (['....Hhh....', '...HHhdd...', '...Hhhdd...', '....bBB....', '...HHhhh...', '..HHHhhhhd.', '.HHhhdhhhhd', '.HHhhdhdhhd', 'HHhhdhhdhhd', 'Hhhhdhdhhhd', 'shhdhhhdhdS', '.dhdhhdhdd.', '..dhhhddD..', '....ssSS...'], (5, 13))},
+        'front': ('''
+            ....Hhh....
+            ...H*hdd...
+            ...HhhdD...
+            ...hbBBd...
+            ..HH*Hhhd..
+            .HH*HHhhhd.
+            HHHHhhhhhhD
+            HHhhdfdhhhD
+            Hhdfffffdhd
+            .sfefffefs.
+            .sfifffifs.
+            ..PfffffP..
+            ...sfffs...'''.split(), (5, 12)),
+        'side': ('''
+            ..Hhh......
+            .H*hdd.....
+            .HhhdD.....
+            ..bBHHHhh..
+            ...H**Hhhh.
+            ..H**HHhhhh
+            .HHHHhhhhhd
+            .HHhhhhhdff
+            .Hhhhhhdfff
+            .dhhdSsffef
+            ..ddDssffiff
+            .....sfffP.
+            .....ssff..'''.split(), (6, 12)),
+        'back': ('''
+            ....Hhh....
+            ...H*Hdd...
+            ...HhhdD...
+            ....bBB....
+            ...HH*hh...
+            ..HH*Hhhhd.
+            .HH*HHdhhhd
+            HHHHhhdhhhD
+            HHhhdhhdhhD
+            Hhhdhhhhdhd
+            shhhdhhdhdS
+            .ddhhdhhdD.
+            ....ssSs...'''.split(), (5, 12)),
+        'quarter': ('''
+            ...Hhh.....
+            ..H*hdd....
+            ..HhhdD....
+            ..hbBBhhh..
+            ..HH**Hhhh.
+            .HH**HHhhhd
+            .H*HHHhhhhD
+            HHHhhhdfdhd
+            Hhhhhdfffdf
+            .hhhSffeffe
+            ..ddssfiffi
+            .....sPfffP
+            .....ssfff.'''.split(), (5, 12)),
+        'away': ('''
+            ...Hhh.....
+            ..H*hdd....
+            ..HhhdD....
+            ...bBB.....
+            ..HH*hhhh..
+            .HH*HHhhhd.
+            .H*HHdhhhhD
+            HHHhhdhhhhd
+            HHhhdhhdhhD
+            Hhhhdhhdhds
+            .hdhhhdhdsf
+            .dhhdhhdhsf
+            ....ssSSSs.'''.split(), (5, 12)),
+    },
 }
 
 
 def bare(skin='skin', hair='chestnut', style='tousled'):
     """A face: the skin's ramp, the hair's, and how they wear it."""
     key = dict(rig.face_key(skin, hair), b=C('water', 3), B=C('water', 2))
-    return {f: (rows, key, chin) for f, (rows, chin) in dict(HAIR[style], **HALF[style]).items()}
+    return {f: (rows, key, chin) for f, (rows, chin) in HAIR[style].items()}
 
 
 # --- what they wear on it: a key, and for each facing where it starts on the head's map, and its rows ------------------
@@ -1651,58 +1909,61 @@ HELMS = {
             cbcb.acbcbcbcbcc
             abb.wwwwwWwWwWWWv
             .bc.wWwWwWWvWvWvv'''.split())}),
-    # the huntsman's who had been bowing: it went in before and came out behind, and stayed
-    'airy_hat': (dict(R, a=C('moss', 4), b=C('moss', 3), c=C('moss', 2), d=C('moss', 1), k=INK, t=C('timber', 4), w=C('plaster', 5), W=C('plaster', 3), H=C('silver', 4), h=C('silver', 2)), {
+    # the huntsman's who had been bowing: it went in before and came out behind, and stayed. Aslant, or its two ends are ears
+    'airy_hat': (dict(R, a=C('moss', 4), b=C('moss', 3), c=C('moss', 2), d=C('moss', 1), k=INK, t=C('timber', 5), w=C('plaster', 5), W=C('plaster', 3), H=C('silver', 5), h=C('iron', 3), i=C('iron', 2)), {
         'front': (-3, -5, '''
             ......aabbc......
             .....aabbbcc.....
-            .....abbwbcc.....
-            .....abkwkcc.....
-            .....abWtwcc.....
+            .....abbRbcc.....
+            .....abbtkcc.....
+            .....abwkwcc.....
             .....RRRRRrr.....
             ..aaabbbbbbbccc..
             aabbbbbbbbbbbcccd
             .ddccccccccccddd.'''.split()),
-        'side': (-5, -5, '''
-            .......aabbc.........
-            ......aabbbcc...w....
-            .hH...abbbbcc..wWw...
-            hHHttkabbbbckttttw...
-            .hh...abbbbcc..WWw...
-            ......RRRRRrr...W....
-            ...aaabbbbbbbccc.....
-            .aabbbbbbbbbbbbcccc..
-            ..ddcccccccccccddd...'''.split()),
+        'side': (-6, -6, '''
+            ...................RR..
+            ........aabbc.....RR...
+            .......aabbbcc...tttttt
+            .......abbbbkttttt.ww..
+            ...i...abbbbcc......ww.
+            .iHhtttkbbbbcc.........
+            Hhh....RRRRRrr.........
+            .h..aaabbbbbbbccc......
+            ..aabbbbbbbbbbbbcccc...
+            ...ddcccccccccccddd....'''.split()),
         'back': (-3, -5, '''
             ......aabbc......
             .....aabbbcc.....
-            .....abbHbcc.....
-            .....abkHhkc.....
-            .....abbbbcc.....
+            .....abbhbcc.....
+            .....abkHikc.....
+            .....abbhbcc.....
             .....RRRRRrr.....
             ..aaabbbbbbbccc..
             aabbbbbbbbbbbcccd
             .ddccccccccccddd.'''.split()),
-        'quarter': (-4, -5, '''
-            ......aabbc........
-            .hH..aabbbcc.......
-            hHHtkabbbbcc.......
-            .hh..abbbbcktw.....
-            .....abbbbccwtWw...
-            .....RRRRRrr.wWw...
-            ..aaabbbbbbbcccW...
-            aabbbbbbbbbbbbcccd.
-            .ddcccccccccccddd..'''.split()),
-        'away': (-4, -5, '''
-            ......aabbc...w....
-            .....aabbbcc.wWw...
-            .....abbbbcktWWw...
-            .hH..abbbbcc.W.....
-            hHHtkabbbbcc.......
-            .hh..RRRRRrr.......
-            ..aaabbbbbbbccc....
-            aabbbbbbbbbbbbcccd.
-            .ddcccccccccccddd..'''.split())}),
+        'quarter': (-5, -6, '''
+            .................RR.
+            .......aabbc....RR..
+            ......aabbbcc.tttttt
+            ......abbbbkttt.ww..
+            ..i...abbbbcc....ww.
+            iHhtttkbbbbcc.......
+            Hh....RRRRRrr.......
+            .h.aaabbbbbbbccc....
+            .aabbbbbbbbbbbbcccd.
+            ..ddcccccccccccddd..'''.split()),
+        'away': (-5, -6, '''
+            .................RR.
+            .......aabbc....RR..
+            ......aabbbcc.tttttt
+            ......abbbbkttt.ww..
+            ..i...abbbbcc....ww.
+            iHhtttkbbbbcc.......
+            Hh....RRRRRrr.......
+            .h.aaabbbbbbbccc....
+            .aabbbbbbbbbbbbcccd.
+            ..ddcccccccccccddd..'''.split())}),
     # the village's: a hoop of brass, and on it a wax seal, a bit of Vex's green glass, Bram's blue button; its hair shows through
     'village_crown': (dict(BRASS, y=C('gilt', 5), m=C('gilt', 1), R=C('red', 4), r=C('red', 2), V=C('leaf', 5), v=C('leaf', 3), B=C('water', 4), b=C('water', 2), s=C('iron', 5), t=C('iron', 3)), {
         'front': (0, -3, '''

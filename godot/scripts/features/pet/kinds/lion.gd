@@ -50,7 +50,7 @@ func wear(at_age: int) -> void:
 		_glow = Lights.make(Vector2.ZERO, GLOWS[age], Lights.CANDLE, Lights.CANDLE_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
-	_glow.position.y = _top() * HEAD_UP
+	_glow.position.y = head_y() * HEAD_UP
 	Lights.reach(_glow, GLOWS[age])
 
 
@@ -114,7 +114,7 @@ func _tried(at: int) -> void:
 	if foe != null and _there(foe):
 		_shaken(foe, HESITATES)
 	if age == 0:
-		world.fx.float_text(Text.t("mrrow?"), global_position + Vector2(0, _top()), UiStyle.CREAM, false, self)
+		world.fx.float_text(Text.t("mrrow?"), global_position + Vector2(0, head_y()), UiStyle.CREAM, false, self)
 		_after(ROAR_S * 0.75, func() -> void:
 			if not down():
 				glad())
@@ -132,7 +132,7 @@ func _great_roar() -> void:
 	if down():
 		return
 	Sound.play("dragon_roar", false)
-	var mouth := global_position + Vector2(half * (HEAD_OUT if facing == "right" else -HEAD_OUT), _top() * HEAD_UP)
+	var mouth := global_position + Vector2(half * (HEAD_OUT if facing == "right" else -HEAD_OUT), head_y() * HEAD_UP)
 	world.fx.skills.play("roar", null, mouth)
 	world.fx.skills.lay("ground_shakes", global_position - Vector2(0, float(ItemIcons.spell("ground_shakes")["ground"])))
 	world.fx.skills.ring("thud", "", global_position, ROARS_FAR)
@@ -189,7 +189,7 @@ func backs(foe: Enemy, by_hand: bool) -> float:
 		_close()
 		_backed *= TOGETHER
 		world.fx.skills.impact(foe, world.player.global_position, SkillFx.IMPACT_ALPHA, true)
-		world.fx.float_text(Text.t("Together!"), global_position + Vector2(0, _top()), UiStyle.GOLD, false, self)
+		world.fx.float_text(Text.t("Together!"), global_position + Vector2(0, head_y()), UiStyle.GOLD, false, self)
 	return _backed
 
 
@@ -206,7 +206,7 @@ func hero_fights(took: int, foe: Enemy = null) -> void:
 func _tells(trick: String) -> void:
 	for one: Dictionary in Pets.tricks(id, age):
 		if one["id"] == trick:
-			world.fx.float_text(one["name"], global_position + Vector2(0, _top()), UiStyle.GOLD, false, self)
+			world.fx.float_text(one["name"], global_position + Vector2(0, head_y()), UiStyle.GOLD, false, self)
 
 
 # --- King of beasts -----------------------------------------------------------------

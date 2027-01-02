@@ -3,7 +3,9 @@ extends RefCounted
 ## areas: story town rooms travel field +town_house*
 ## The crown's realm (Tom: "send my armies to clean the map, free the
 ## villages, and become a country"), realm.json's: the foes' camps its troops
-## can free and the places that then ask to join. One camp at a time: the
+## can free, the small ones by Pixelheim's guard and the great ones by its
+## company long before there is a crown (Standing.may), and the places that then
+## ask to join. One camp at a time: the
 ## company marches under one of the guard (Guard). At a small camp it falls to
 ## at once, whoever comes lends a hand, and with nobody it is free overnight; at
 ## a great one it waits for the hero to fight beside it.
@@ -24,6 +26,8 @@ const LENT := "lent_a_hand:"
 ## day, and no less than so many whenever they left.
 const MIDNIGHT := 1080
 const FIGHTS := 240
+## What Pixelheim's own cloth bears before there is a crown: a letter.
+const LETTER := "letter"
 ## No pack of the night rises this near a fire the crown keeps, in cells: as
 ## far off as the fire is seen from (half the screen, corner to corner).
 const WATCH := 15
@@ -133,7 +137,9 @@ static func blocker(entry: Dictionary, state: GameStateScript) -> String:
 	if is_free(entry["id"], state.settlement):
 		return Text.t("Already free.")
 	if not out(state.settlement).is_empty():
-		return Text.t("The company is out already.")
+		return Text.t("The company is out already.") if Standing.may("company", state.progression, state.settlement) else Text.t("The guard is out already.")
+	if not Standing.may("camps" if entry["alone"] else "company", state.progression, state.settlement):
+		return Text.t("Too many of them for a small guard. The boss of Pixelheim can send a whole company.")
 	var lead := Guard.one(entry["lead"])
 	if not state.has_seen(Guard.key(entry["lead"])):
 		return Text.t("Nobody to lead them. Sign for this one first: %s.") % lead["name"]
@@ -288,16 +294,20 @@ static func birth() -> Dictionary:
 
 
 ## The colours it hangs, a cloth and what is on it, as the pictures end
-## (`standard_red_crown`): the crown's own until the country has chosen.
+## (`standard_red_crown`): the village's own letter before the crown, the crown's
+## until the country has chosen.
 static func flag(settlement: SettlementState) -> String:
-	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown")]
+	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown" if GameState.has_seen(Crowning.CROWNED) else LETTER)]
 
 
-## `piece` as `drawn` (a sheet's facts) has it in that flag's cloth, itself
-## where it has no such picture: the crown's red is what most of them come in.
+## `piece` as `drawn` (a sheet's facts) has it with that flag's sign or in its
+## cloth, itself where it has no such picture: the crown's red is what most of
+## them come in.
 static func clothed(piece: String, drawn: Dictionary, settlement: SettlementState) -> String:
-	var worn := "%s_%s" % [piece, flag(settlement).get_slice("_", 0)]
-	return worn if drawn.has(worn) else piece
+	for worn: String in [flag(settlement).get_slice("_", 1), flag(settlement).get_slice("_", 0)]:
+		if drawn.has("%s_%s" % [piece, worn]):
+			return "%s_%s" % [piece, worn]
+	return piece
 
 
 ## The flag round the village's walls (Royal), "" for bare stone.

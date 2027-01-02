@@ -1,0 +1,21 @@
+# What each place lacks (Wants): heard from people and read on the slate by the counter,
+# bought where it is made, carried, sold where it is missed. How a flow is written:
+# tools/flows.txt.
+
+# Ola says it in passing, once she has nothing else to ask, and that much the hero
+# knows of Saltmere, its slate unread.
+wants-hear | --map saltmere --town-tier 1 --day 3 --hour 11:00 --delivered ola_mermaid --talk-to saltmere_ola --keys e,e --lang en | open=dialogue_box said=We've had herring for nineteen days\. NINETEEN\..* wants=saltmere\.trade_cheese\.2 | trade story
+# The slate alone, seen from the road; and read out with E.
+wants-slate | --map frostgate --town-tier 3 --day 3 --hour 11:00 --at 37,45 --lang en | wants=frostgate\.trade_cider\.5,frostgate\.forest_herb\.5 | trade
+wants-slate-read | --map saltmere --town-tier 1 --day 3 --hour 11:00 --at 25,18 --keys w,e,wait --lang en | open=none plate=Chalked up: Bram's Cheese and Marsh Reed\. | trade
+# Bought at Odo's: two wheels fit on foot at the Hamlet, a third stays on the shelf.
+wants-buy | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 --keys w,e,wait,s,s,s,s,s,s,e,wait,e,wait,e,wait --lang en | open=shop_screen gold=84 | trade screen
+# And carried: two wheels bought at Odo's, the map opened, down to Saltmere by its
+# waypoint and along the quay to Marta's counter, where the next flow starts.
+wants-carry | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 charted --keys w,e,wait,s,s,s,s,s,s,e,wait,e,wait,esc,wait,m,wait,s,s,s,s,s,e,wait,wait,wait --then-walk d,d,d,l,l,l,u --lang en | map=saltmere cell=\(26, 18\) gold=84 wants=.*saltmere\.trade_cheese\.2.* | trade travel
+# Carried to Marta and sold: the two at what they are missed for, the third as anywhere.
+wants-sell | --map saltmere --town-tier 1 --day 3 --hour 11:00 --at 26,20 --goods trade_cheese:3 --purse 0 --walk u,u --keys e,wait,d,wait,e,wait,e,wait,e,wait --lang en | open=shop_screen gold=48 wants=saltmere\.trade_cheese\.0,saltmere\.marsh_reed\.2 | trade screen
+# The honey stand in the Mirefen is a counter of its own, Old Pike's.
+wants-honey | --map mirefen --town-tier 1 --day 3 --hour 11:00 --at 25,27 --purse 50 --keys w,e,wait,s,s,e,wait --lang en | open=shop_screen gold=40 | trade screen
+# Tove of the Caravan buys by the crate on the Town's market days.
+wants-crate | --map town --town-tier 3 --day 6 --hour 11:00 --at 48,33 --goods trade_herring:5 --purse 0 --keys w,e,wait,d,wait,z,e,wait --lang en | open=shop_screen gold=110 wants=.*crates\.trade_herring\.7 | town trade screen

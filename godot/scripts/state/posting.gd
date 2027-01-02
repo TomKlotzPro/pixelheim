@@ -18,7 +18,7 @@ func _init(state: GameStateScript) -> void:
 	owner = state
 
 
-## Whether the Post is open for this hero (Maren's first letter delivered).
+## Whether the Post is open for this hero (Post.open).
 func is_open() -> bool:
 	return Post.open(owner.progression, owner.settlement)
 
@@ -103,6 +103,7 @@ func deliver(npc_id: String) -> String:
 	var new_page := place != "" and not owner.post.stamps.has(place)
 	var reply := Post.hand_over(owner.post, String(entry["id"]))
 	Post.stamp(owner.post, String(entry["id"]), place, today())
+	Thanks.teach("letter", owner)
 	var paid: Array[String] = []
 	var tip := owner.pack.earn(int(entry.get("tip", 0)))
 	if tip > 0:

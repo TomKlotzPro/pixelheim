@@ -112,7 +112,7 @@ func baked(loaves: Array, light: Array, world: World) -> void:
 	var first := not Tales.told(TALE, GameState)
 	var won := BakeryNight.score(loaves, light)
 	var best := int(Tales.kept(TALE, "best", GameState, 0))
-	GameState.upkeep.sleep_till_morning()
+	GameState.upkeep.sleep_till()
 	Tales.keep(TALE, "said", BakeryNight.verdicts(loaves, light), GameState)
 	Tales.keep(TALE, "said_day", Gathering.day_of(GameState.world.steps), GameState)
 	Tales.keep(TALE, "best", maxi(won, best), GameState)

@@ -60,7 +60,7 @@ static func _plan_room(view: MapView) -> void:
 	var steps: Dictionary = GameState.household.improvements() if RoomArt.at_home(view.data.id) else {}
 	if RoomArt.at_home(view.data.id):
 		RoomArt.unbuilt(view.data.grid, steps)
-	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(FourGifts.laid(view.data.id, GameState)).merged(BanquetHall.laid(view.data.id, GameState)).merged(SniktDinner.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
+	view.room = RoomArt.plan(view.data.id + view.data.variant, view.data.grid, steps.merged(Standing.laid(view.data.id, GameState)).merged(FourGifts.laid(view.data.id, GameState)).merged(BanquetHall.laid(view.data.id, GameState)).merged(SniktDinner.laid(view.data.id, GameState)), Letters.shut_on(view.data.id, GameState.progression))
 	LetterFrames.fill(view.room["pieces"], GameState.progression)
 	for cell: Vector2i in view.room["blocked"]:
 		view.data.grid[cell] = "wall"
@@ -364,7 +364,8 @@ static func hang_trophies(wall: Node2D) -> void:
 	_show(wall, shelved.slice(maxi(0, shelved.size() - (wall.get_meta(&"places") as Array).size())))
 
 
-## `items` on `wall`, each its own icon with its foot on its place.
+## `items` on `wall`, each its own icon, what is seen of it with its foot on its
+## place.
 static func _show(wall: Node2D, items: Array) -> void:
 	for icon in wall.get_children():
 		icon.free()
@@ -373,7 +374,8 @@ static func _show(wall: Node2D, items: Array) -> void:
 		var icon := Sprite2D.new()
 		icon.texture = ItemIcons.texture(String(items[index]))
 		icon.centered = false
-		icon.position = places[index] - Vector2(TILE / 2.0, TILE)
+		var seen := icon.texture.get_image().get_used_rect()
+		icon.position = places[index] - Vector2(seen.get_center().x, seen.end.y)
 		wall.add_child(icon)
 
 

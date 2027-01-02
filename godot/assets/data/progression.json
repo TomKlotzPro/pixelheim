@@ -24,7 +24,8 @@
       "reward": {"gold": 70, "xp": 15},
       "accepted": "Rook in Saltmere swears the smugglers left a cask of their rum in the sea cave. If it's real, I want it behind my bar.",
       "completed": "Real, and terrible, and the regulars will love it. Your drinks are on the house. Well - the first one.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 1
     },
     {
       "id": "sela_spoon",
@@ -137,7 +138,7 @@
       "keepsake": "lianes_lantern",
       "answer": [
         "She told me to keep her door shut till someone came for the lantern. Fifty years. You took your time.",
-        "(He unlocks Liane's door.) Her sums are still on her desk. She did them the night before the climb. Read them. She'd want somebody to.",
+        "(He opens Liane's door, all the way.) Her sums are still on her desk. She did them the night before the climb. Read them. She'd want somebody to.",
         "The lantern's further down: the stair in her floor goes into the old ice cave, three floors deep. Something white sleeps on it. Mind the cold it breathes."
       ],
       "reading": {
@@ -234,7 +235,8 @@
       "reward": {"gold": 90, "xp": 25, "itemId": "ember_shard"},
       "accepted": "Garrick's lot at Blackiron dig the best iron in the Reach. Bring me three lumps of it and I'll show you what a forge is for.",
       "completed": "Feel the weight of that. I'll make something worth it - and take these embers, I've no use for fire I didn't light.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "iva_reeds",
@@ -421,12 +423,13 @@
       "id": "ana_badge",
       "giver": "villager_ana",
       "name": "Father's Badge",
-      "brief": "Ana's father served at Greyhold.",
+      "brief": "Ana's father lies under Greyhold. She would like his badge home.",
       "objective": {"kind": "deliver", "itemId": "guard_badge", "count": 1, "label": "Badge found"},
       "reward": {"gold": 60, "xp": 35, "itemId": "gem"},
       "accepted": "My father wore Greyhold's badge till the day the fort fell. They laid the garrison in the crypt under the cellars. If his badge is down there with them, I'd like it home.",
       "completed": "That's his. The tower's worn right off it from his thumb. Thank you. He kept this for a rainy day, and it's raining.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "bram_shaftcheese",
@@ -437,7 +440,8 @@
       "reward": {"gold": 40, "xp": 20, "itemId": "cheese_wheel"},
       "accepted": "The miners at Blackiron age a cheese down the shafts. Black rind, they say, and it hums. I need it. For science.",
       "completed": "It does hum! Oh, it's perfect. A wheel of my own for your trouble - a fair trade between cheese people.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 2
     },
     {
       "id": "bram_imps",
@@ -470,7 +474,8 @@
       "reward": {"gold": 60, "xp": 35, "itemId": "elixir"},
       "accepted": "Yeti fur spins into the warmest thread there is. The Frostgate's full of yetis, I hear. Two pelts' worth?",
       "completed": "Smells awful. Spins beautifully. Here - a little something from my stores while I get weaving.",
-      "opensAfter": "relics_taken"
+      "opensAfter": "relics_taken",
+      "orRank": 3
     },
     {
       "id": "mira_thimble",
@@ -848,6 +853,7 @@
       "accepted": "The old oak at the forest's edge, east of the gate. Bring me this week's letter. And don't read it. Much.",
       "completed": "He wrote again. I knew he would.",
       "opensAfter": "relics_taken",
+      "orRank": 1,
       "choice": {
         "prompt": [
           "(She reads it, and goes pink.) \"Your eyes are like two good cheeses.\" Nobody's ever said that to me.",
@@ -957,6 +963,7 @@
       "accepted": "Two trolls nap on my oak's roots. Move them along, any way you like, and she's mine.",
       "completed": "Trolls gone. Now for my oak.",
       "opensAfter": "letter_pell",
+      "orRank": 1,
       "choice": {
         "prompt": [
           "Trolls gone. I went to fell her this morning, and there's a little door in her roots. With a knocker. And a mat.",
@@ -1039,6 +1046,7 @@
       "accepted": "I left a jar in the north-west reeds last night. There's a wisp in it now. Bring it quick, before it fades.",
       "completed": "There she is. (He holds the jar up to the fog.) Now the lost will follow her light to me, not to that bridge. Business!",
       "opensAfter": "letter_aske",
+      "orRank": 1,
       "timed": {
         "seconds": 20,
         "clock": "Pike's wisp",
@@ -1137,6 +1145,11 @@
             "text": "Help Maren dig through what's left of her house",
             "hint": "Maren wants a hand with what's left of her house, along Upper Street from the shrine. She won't ask. Go anyway.",
             "elderHint": "My house is along Upper Street, or what's left of it. Bring your back, courier. There's a hearthstone to lift.",
+            "late": {
+              "once": {"kind": "project", "projectId": "the_inn"},
+              "text": "Ask Maren about the tin box in her hands",
+              "hint": "Maren has dug something out of her hearth: a tin box, black with soot. She won't bring it up. Ask her."
+            },
             "optional": true
           },
           {
@@ -1173,8 +1186,8 @@
             "id": "letter_wenna",
             "when": {"kind": "delivered", "questId": "letter_wenna"},
             "text": "Deliver Maren's letter to Old Wenna in Saltmere",
-            "hint": "Take the cliff road to Saltmere with Maren's first letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister.",
-            "elderHint": "Wenna first. Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
+            "hint": "Take the cliff road to Saltmere with Maren's letter: south past the marsh, then down the cliffs. Old Wenna is Tam's sister.",
+            "elderHint": "Wenna's letter, then. She's Tam's sister, down in Saltmere: the cliff road, south past the marsh. ...Don't tell her I'm sorry. The letter says it."
           },
           {
             "id": "ladle",
@@ -1521,6 +1534,7 @@
     "collar": "bells_collar",
     "dawnScene": "bells_dawn",
     "fountain": "fountain",
+    "sunk": {"line": "Fafnyr's scale lies in the fountain.", "detail": "Still warm. The sparrows found out before anybody."},
     "start": "Teo's bell is ringing over Pixelheim. Everyone to their places: the dragon goes for the lights.",
     "startQuiet": "Someone is banging a pot on the square. Everyone to their places: the dragon goes for the lights.",
     "lanterns": {
@@ -1855,7 +1869,7 @@
     "barred": "The mountain's gate is barred with old iron and older wards. Nothing passes. Maren will know what opens it."
   },
   "letters": {
-    "about": "PIX-253 step 1: Maren's five letters, found in a tin under her hearthstone the morning after the Night of Ash. Four go out across the Reach as quests of the deliverTo kind, in the story's order; the fifth, to Morvax, stays with her for chapter 6. `dig` is where she stands while the tin waits and her house is ash; `news` is what a villager says once the letters are out (Bram's crew clears the cliff road), until Wenna has hers; `room` is Sela's word in her talk until the courier's first paid night (PIX-672: said on waking, it made the night's plate three lines). A letter pays its postage on delivery (the recipient paid the post, then) and no XP: the XP curve is retuned with the story's last step. Step 2, the satchel: each letter's `addressed` names its row in the journal; `letter` is Maren's own words, read in the journal's Letters tab once it's delivered (a courier never reads the post); `answered` is its row's line once it's answered, and `gist` the answer's heart, under the list. `fifth` is the letter Maren keeps. A letter's `reading` (PIX-255, chapters 4 and 5) is an answer that waits where it was written: Captain Hale's order book on his table, Liane's sums on her desk (`rect`, the cells E reads it from), shut until the letter is delivered, its `lines` read once into the story ledger (`sceneId`, a main quest step of the seen kind), `again` after.",
+    "about": "PIX-253 step 1: Maren's five letters, found in a tin under her hearthstone the morning after the Night of Ash. Four go out across the Reach as quests of the deliverTo kind, in the story's order; the fifth, to Morvax, stays with her for chapter 6. `dig` is where she stands while the tin waits and her house is ash; `room` is Sela's word in her talk until the courier's first paid night (PIX-672: said on waking, it made the night's plate three lines). A letter pays its postage on delivery (the recipient paid the post, then) and no XP: the XP curve is retuned with the story's last step. Step 2, the satchel: each letter's `addressed` names its row in the journal; `letter` is Maren's own words, read in the journal's Letters tab once it's delivered (a courier never reads the post); `answered` is its row's line once it's answered, and `gist` the answer's heart, under the list. `fifth` is the letter Maren keeps. A letter's `reading` (PIX-255, chapters 4 and 5) is an answer that waits where it was written: Captain Hale's order book on his table, Liane's sums on her desk (`rect`, the cells E reads it from), shut until the letter is delivered, its `lines` read once into the story ledger (`sceneId`, a main quest step of the seen kind), `again` after.",
     "sceneId": "maren_tin",
     "quests": ["letter_wenna", "letter_pell", "letter_hale", "letter_aske"],
     "fifth": {
@@ -1879,8 +1893,7 @@
     ],
     "taken": "Four letters in your satchel (press {key:journal}).",
     "takenSome": "In your satchel (press {key:journal}): %s.",
-    "answered": "Maren's letters were answered long ago: you brought their keepsakes home. She keeps the fifth.",
-    "news": {"villager_bram": "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."},
+    "answered": "Maren's letters are answered already: you brought their keepsakes home. She keeps the fifth.",
     "room": "Paying for a bed now, are you? Heroes pay double. ...Fine. Half."
   },
   "deeds": [

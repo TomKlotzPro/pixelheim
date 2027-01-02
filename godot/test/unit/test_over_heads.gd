@@ -389,6 +389,9 @@ func test_a_number_stays_under_a_name_it_cannot_clear() -> void:
 class EdgeCamera extends CameraRig:
 	var edge := 0.0
 
+	func view_rect(_margin := 0.0) -> Rect2:
+		return Rect2()
+
 	func in_view(at: Vector2, _margin := 0.0) -> bool:
 		return at.x <= edge
 

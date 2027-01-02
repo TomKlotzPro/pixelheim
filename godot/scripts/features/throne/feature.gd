@@ -30,30 +30,7 @@ func every_second(world: World) -> void:
 		world.messages.flash(String(Town.court()["waits"]) % Npcs.by_id(hearing["npc"], [])["name"])
 	if world.map.id != RoomArt.HOME:
 		return
-	var due := {}
-	for who: Dictionary in Court.about(GameState):
-		due[who["id"]] = who
-	var door: Vector2i = world.map.portals.keys()[0] + Vector2i.UP
-	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
-		var id := String(villager.data["id"])
-		if not id.begins_with("court_") or villager.is_queued_for_deletion():
-			continue
-		if due.has(id):
-			villager.data = due[id]
-			villager.rest_face = due[id]["face"]
-			villager.home = Vector2i(int(due[id]["x"]), int(due[id]["y"]))
-			villager.gather_at = villager.home
-			due.erase(id)
-		elif villager.cell == door:
-			villager.queue_free()
-		else:
-			villager.gather_at = door
-			# Heard already: no "!" on the way out.
-			villager.data.erase("waits")
-	for who: Dictionary in due.values():
-		# Not onto the hero, on the mat.
-		if world.player_cell != door:
-			world.folk.walk_in(who)
+	world.folk.receive(Court.about(GameState), "court_")
 
 
 ## Whether E on `cell` is the throne: on it, or anywhere before it while somebody
@@ -97,7 +74,9 @@ func _hear(world: World, hearing: Dictionary) -> void:
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:
+		var had := GameState.pack.gold
 		Court.rule(GameState, hearing["id"], options[index]["id"])
+		world.fx.earned(GameState.pack.gold - had, box)
 		_joined = Realm.place(hearing["id"])
 		if options[index].has("gives"):
 			Sound.play("equip")

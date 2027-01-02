@@ -4,9 +4,9 @@ extends RefCounted
 ## What the hero wins (PIX-261, out of game_state.gd): a monster's fall
 ## (mastery, bounties, the garden, gold, drops, foraging), XP and the levels
 ## it makes, named hunts, cleared packs and the wilds waking, chests, gathering and fishing, what a fall costs, and the
-## boss slayer's edge. Apart from that edge, which lasts the session only, it
-## holds nothing of its own: it all lives in GameState's sections, reached
-## through `owner`.
+## boss slayer's edge. Apart from that edge and what is still to be shown, which
+## last the session only, it holds nothing of its own: it all lives in GameState's
+## sections, reached through `owner`.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 
@@ -21,6 +21,8 @@ const SLAYER_SECONDS := 600.0
 const SLAYER_DAMAGE := 0.10
 ## Seconds of the edge still to run (0 without it).
 var slayer_left := 0.0
+## XP that came with thanks (Thanks.teach) and hasn't floated yet.
+var thanked_xp := 0
 
 
 func _init(state: GameStateScript) -> void:
@@ -156,10 +158,9 @@ func defeat_monster(fighter: Dictionary, region_id: String, spawn_id: String, fl
 	if spawn_id != "":
 		clear_pack(spawn_id)
 	var material: String = Bestiary.region_materials().get(region_id, "")
-	if material != "" and owner.roll.call() < Bestiary.forage_chance(owner.hero.jobs["foraging"]["level"]):
-		var count := 1 + (1 if owner.roll.call() < Bestiary.double_forage_chance(owner.hero.jobs["foraging"]["level"]) else 0)
-		owner.pack.add_item(material, count)
-		Gains.add_item(gains, material, count)
+	if material != "" and (owner.roll.call() < Bestiary.forage_chance(owner.hero.jobs["foraging"]["level"]) or owner.questing.still_asked(material)):
+		owner.pack.add_item(material)
+		Gains.add_item(gains, material)
 		if Economy.grant_job_xp(owner.hero.jobs, "foraging", 5) > 0:
 			log.append(Text.t("Foraging reached %d!") % owner.hero.jobs["foraging"]["level"])
 	owner.settlement.bard_song = false

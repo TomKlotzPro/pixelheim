@@ -29,12 +29,12 @@ def ana():
     t = s.cel([(44, 35, 1), (44.6, 30), (49, 28.6), (53, 30), (57.6, 28.4), (62, 31), (61.6, 45.6, 1), (47, 46.6, 1), (47.4, 42.6), (44.4, 41.6), (46.6, 38.4)], LEATHER, edge=(1, 1)); s.put(fill([(46.4, 34), (47, 31.6), (52, 31.4), (57, 30.6), (60, 32), (59.4, 43.6), (49, 44.6), (49.6, 41), (47, 40), (48.6, 37)]), PAGE[1], t); s.put(fill([(48, 36), (55, 33), (57, 36), (52, 41)]), STRAW[1], t); s.put(fill([(50, 36), (54, 34.6), (54, 38)]), STRAW[0], t)
     s.cel([(63, 56), (56, 55), (47, 57, 1), (45, 67, 1), (64, 67, 1)], GREEN, lines=[(2, 2, (58, 57), (54, 61), (52, 67))]); s.hand('hold', 46, 47); return s
 
-def odo():
+def odo(glad=False):
     """The counter is always open. So is the hand."""
     s = Sitter('fair', (28, 25), 0, 1.02, jaw=3, chin=0, cheek=1.6); H, S = ASH, s.S
     s.bust(OLIVE, 2); s.neck(2.6); s.put(brush(s.T([(-9, 17), (-2, 21.4), (5, 18)]), 1, 2.4, 1), S[1]); s.cel([(12, 45, 1), (19, 51), (28, 55, 1), (36, 51), (42, 46, 1), (44, 51), (38, 58), (29, 63, 1), (17, 58), (8.6, 49)], OLIVE, lines=[(2, 2, (13, 49), (20, 55), (27, 59))])
     for x, y, c in ((17.6, 57, RED), (21.4, 60, TEAL), (25.6, 62, BRASS), (34, 61, VIOLET), (38, 58.6, BRASS), (41.6, 55, RED)): m = oval(x, y, 1.9, 1.9); s.part(m, c[1], INK); s.put({(math.floor(x - .8), math.floor(y - .8))}, c[0])
-    s.ear(); s.face(2); s.eyes('smile', '56604a'); s.nose(.2, .8, 0, 1.2); s.brows(H, ((-10.6, -3.4), (-6.4, -5), (-2, -3.8)), ((1.8, -5.4), (4.6, -7), (7.6, -5)), 2.4); s.mouth('smile', .35)
+    s.ear(); s.face(2); s.eyes('glad' if glad else 'smile', '56604a'); s.nose(.2, .8, 0, 1.2); up = 1.6 * glad; s.brows(H, ((-10.6, -3.4 - up), (-6.4, -5 - up), (-2, -3.8 - up)), ((1.8, -5.4 - up), (4.6, -7 - up), (7.6, -5 - up)), 2.4); s.mouth('smile', .35)
     s.cel(s.T([(1.2, 9.6), (-3, 9.8), (-7.4, 12), (-9.6, 10.6, 1), (-7, 14.4), (-2, 12.8), (1.4, 12, 1), (4.6, 12.6), (8.4, 13.4), (9.6, 9.6, 1), (7, 11), (4, 9.6)]), H, edge=(1, 1), ink=S[4])
     s.on(H, [(-12.6, 6, 1), (-15, 1), (-15.4, -7), (-11, -13.6), (-3, -16.4), (5, -14.6), (9.6, -9), (8.6, -3, 1), (6.6, -7.4), (1, -10.4), (-5, -10.6), (-9.6, -7), (-10.8, -1), (-11, 4, 1)], [[(4, -14), (10, -9), (8, -3), (5, -8)]], lines=[(0, 2, (-13, -5), (-9, -11), (-2, -14)), (3, 1, (-9, -8), (-3, -12), (4, -12)), (3, 1, (-13, 2), (-13, -4), (-10, -9)), (2, 1.6, (-7, -9.6), (0, -13), (6, -11))])
     r = oval(52.6, 33, 6.4, 6.4) - oval(52.6, 33, 3.6, 3.6); s.cel(r, BRASS, edge=(1, 1)); s.cel([(50, 28), (52.6, 24.4), (55.6, 28), (52.8, 30)], RED, edge=(1, 1))
@@ -112,4 +112,4 @@ def tomas():
     s.cel(brush([(35, 67), (35, 60), (35, 54)], 5, 5, 5), WOOD, edge=(1, 1)); s.cel([(6, 67, 1), (10, 60), (22, 56), (28, 61), (26, 67, 1)], EARTH, lines=[(2, 2, (12, 62), (20, 60), (25, 63))]); s.cel([(62, 67, 1), (59, 60), (48, 55), (42, 60), (44, 67, 1)], EARTH, lines=[(2, 2, (57, 62), (50, 59), (45, 62))])
     s.stamp(24, 47, ['.....eeeeeeeeee.....', '...eeabeabeabeabee..', '..eabbeabbabbeabbee.', '.eabbbeabbabbeabbcbe', '.ebbbceabbabbeabccbe', '..ebbceabbebbeabcce.', '...eeeeccecceccceee.', '....eabbbbbbbbbcce..', '....ebbbbbbbbbccde..', '.....eebbbbcccdee...', '.......eeeeeeee.....'], dict(zip('abcde', S))); return s
 
-CAST = dict(keeper=keeper, ana=ana, odo=odo, smith=smith, alchemist=alchemist, sela=sela, mayor=mayor, mira=mira, tomas=tomas)
+CAST = dict(keeper=keeper, ana=ana, **{'odo': odo, 'odo-2': lambda: odo(True)}, smith=smith, alchemist=alchemist, sela=sela, mayor=mayor, mira=mira, tomas=tomas)

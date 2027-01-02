@@ -3,7 +3,7 @@ extends RefCounted
 ## areas: town rooms story
 ## The evenings Master Auberon's play is given (the tale `play`): which they are,
 ## who is in it, who comes and where each of them sits, and what the bill says.
-## The first is the one the hero cast it for; once the tale is told, one evening
+## The first is the one the hero cast it for; once it has been given, one evening
 ## in three. What is played is play_evening.json's, by PlayScene.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
@@ -37,7 +37,7 @@ static func today(state: GameStateScript) -> bool:
 		return false
 	if Tales.beat(TALE, state).get("id", "") == "evening":
 		return true
-	return Tales.told(TALE, state) and posmod(Banquet.today(state) - int(Tales.kept(TALE, "first", state, 0)), EVERY) == 0
+	return given(state) > 0 and posmod(Banquet.today(state) - int(Tales.kept(TALE, "first", state, 0)), EVERY) == 0
 
 
 static func _free(state: GameStateScript) -> bool:
@@ -132,7 +132,7 @@ static func seats(look: String) -> void:
 		frames.add_frame(anim, half)
 
 
-## It has been played to its end: the tale is told the first time, and each time
+## It has been played to its end: the tale goes on the first time, and each time after
 ## the hero has their share. What is said of it.
 static func played(line: String, state: GameStateScript) -> int:
 	var times := given(state) + 1
@@ -142,7 +142,7 @@ static func played(line: String, state: GameStateScript) -> int:
 	Tales.keep(TALE, "given", times, state)
 	if line != "":
 		Tales.keep(TALE, "line", line, state)
-	if not Tales.told(TALE, state):
+	if times == 1:
 		Tales.go_on(TALE, state)
 		state.save_now()
 		return 0

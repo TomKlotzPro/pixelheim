@@ -174,7 +174,7 @@ func _city_blocked(hero: Node = null) -> bool:
 
 
 func test_the_city_is_the_age_after_the_night_of_bells() -> void:
-	assert_eq(Town.age(4)["requires"].map(func(need: Dictionary) -> String: return need["kind"]), ["freed"])
+	assert_eq(Town.age(4)["requires"].map(func(need: Dictionary) -> String: return need["kind"]), ["thanks"])
 	_home_from_the_forge()
 	assert_true(_city_blocked(), "not before the night")
 	# The fountain the Town's last project: the scale finishes it, and the

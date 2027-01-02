@@ -30,6 +30,13 @@ avalanche | --map overworld --at 68,9 --walk u,u,u,u --wait 0.3 | map=overworld 
 bridge-open | --map overworld --hunted seam_warden --at 48,32 --walk u,u,u,u --wait 0.3 | map=overworld cell=\(48, [12][0-9]\) | travel story
 pass-open | --map overworld --hunted hollow_captain --at 68,8 --walk u,u,u,u,u,u,u,u --wait 0.4 | map=frostgate | travel story
 coast | --map overworld --seen maren_tin --at 16,61 --walk d,d,d --wait 0.4 | map=saltmere | travel story
+# The same four for a hero who lets the story wait: the name the village gives
+# them opens each (Gates' `named`), and the one below it doesn't.
+cliff-by-name | --map overworld --seen standing:1 --at 16,61 --walk d,d,d --wait 0.4 | map=saltmere | travel story
+bridge-by-name | --map overworld --seen standing:2 --at 48,32 --walk u,u,u,u --wait 0.3 | map=overworld cell=\(48, [12][0-9]\) | travel story
+greyhold-by-name | --map overworld --seen standing:2 --at 93,15 --walk r,r,r --wait 0.4 | map=greyhold | travel story
+pass-by-name | --map overworld --seen standing:3 --at 68,8 --walk u,u,u,u,u,u,u,u --wait 0.4 | map=frostgate | travel story
+bridge-not-yet | --map overworld --seen standing:1 --at 48,34 --walk u,u,u,u --wait 0.3 | map=overworld cell=\(48, 31\) gate=bridge | travel story
 # Out through the parted cliffs (PIX-269: no cave mouth, no post), and the
 # place come to named on its card.
 mirepass | --map overworld --at 2,32 --walk l,l,l --wait 0.4 --lang en | map=mirefen card=The Mirefen | travel
@@ -98,7 +105,7 @@ onepage | --map saltmere charted worldmap | open=map_screen dest=saltmere_hamlet
 led-sea-cave | --map saltmere --town-tier 1 --seen maren_tin --at 16,3 led --zoom play --level 5 --taken wenna_tidecaller --follow wenna_tidecaller | led=6,23 hp74/74 hunted 0 | travel quest hud combat
 # And to the reeds for Sela's inn, the second past a corner of the skeletons'
 # ground: in sight or not, the arrow leads round it (all three came).
-led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=33,40 30,48 25,51 48,42 hp50/50 hunted 0 | travel quest hud combat
+led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=31,42 31,50 48,42 hp50/50 hunted 0 | travel quest hud combat
 # From inside a dungeon no waypoint can be chosen, and the page says why; nor does the pack's guide take anyone to the gate.
 travel-dungeon | --map cellars --at 4,25 waypoints --keys m,s,e,wait overflow --lang fr | map=cellars open=map_screen overflow=0 dest=none | travel screen dungeon lang
 travel-dungeon-large | --map vault_3 waypoints --keys m,s,e,wait large overflow --lang fr | map=vault_3 open=map_screen overflow=0 dest=none | travel screen dungeon lang

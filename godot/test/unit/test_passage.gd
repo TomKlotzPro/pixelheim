@@ -80,6 +80,16 @@ class SpyCards extends HudCards:
 		named.append(quiet)
 
 
+class SpyDock extends HudDock:
+	var counted := 0
+
+	func bare() -> float:
+		return 0.0
+
+	func refresh() -> void:
+		counted += 1
+
+
 class SpyHud extends Hud:
 	var hinted: Array = []
 
@@ -143,7 +153,7 @@ class SpyStage extends Stage:
 	func festival() -> void:
 		confetti += 1
 
-	func play_reveals(_redraws := false) -> void:
+	func play_reveals(_redraws := false, _asked := false) -> void:
 		shown += 1
 
 	func play_hub_tour() -> void:
@@ -294,6 +304,7 @@ func _world() -> ModeWorld:
 	world.player.ailments.effects.append({"kind": "poison"})
 	world.player_cell = HERE
 	world.hud = autofree(SpyHud.new())
+	world.hud.dock = autofree(SpyDock.new())
 	world.hud.root = CanvasLayer.new()
 	world.add_child(world.hud.root)
 	world.hud.boss_bar = autofree(SpyBar.new())
@@ -333,7 +344,7 @@ func _gone(who: String) -> bool:
 	return not is_instance_valid(_cast[who]) or _cast[who].is_queued_for_deletion()
 
 
-## The darks a fade runs on (Crossing._fade_rect) still up over `world`.
+## The darks a fade runs on (Iris) still up over `world`.
 func _darks(world: ModeWorld) -> int:
 	return world.hud.root.get_children().filter(func(node: Node) -> bool:
 		return node.has_meta("fade") and not node.is_queued_for_deletion()).size()
@@ -559,6 +570,18 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		assert_false(world.crossing.passing, "%d: and the change of place is over" % how)
 		world.arrival._ahead = null
 		world.free()
+
+
+## A treat given on the animal's page left the Menu's « +1 » standing, and a
+## click on it found nothing (Tom): what waits is counted again as a page is left.
+func test_what_waits_is_counted_again_as_a_page_is_left() -> void:
+	var world := _world()
+	world.hud.next.objective_box = autofree(PanelContainer.new())
+	world.notification(Node.NOTIFICATION_PAUSED)
+	assert_eq((world.hud.dock as SpyDock).counted, 0)
+	world.notification(Node.NOTIFICATION_UNPAUSED)
+	assert_eq((world.hud.dock as SpyDock).counted, 1)
+	world.free()
 
 
 ## Moved onto the other map's ground, not walked: the forty rows between the

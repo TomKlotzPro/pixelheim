@@ -10,7 +10,7 @@ const TOO_NEAR := 17.0
 ## The goose's numbers and the hen's: where each starts and is wanted (a box,
 ## in cells), what it keeps to, its walk, and how long superb and good take.
 const GOOSE := {"from": Vector2(40, 29), "to": Rect2(31, 34.6, 19, 1.6), "in": Rect2(31, 21, 19, 15.2), "pace": 44.0, "best": 30.0, "good": 60.0}
-const HEN := {"from": Vector2(9, 11), "to": Rect2(11.7, 12.9, 1.6, 1.6), "in": Rect2(4, 11, 24, 3), "pace": 36.0, "best": 25.0, "good": 55.0}
+const HEN := {"from": Vector2(7.4, 11), "to": Rect2(11.7, 12.9, 1.6, 1.6), "in": Rect2(6.6, 11, 21.4, 3), "pace": 36.0, "best": 25.0, "good": 55.0}
 
 var it: Dictionary
 var who: AnimatedSprite2D

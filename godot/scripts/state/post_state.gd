@@ -40,6 +40,12 @@ var signs := {}
 var lit := {}
 ## A hub (Hubs, by its place) -> the step it was last toured at.
 var hubs := {}
+## What doesn't fit in the satchel (Loads): `out`, the loads under way, by id, each
+## {hurt: its chips, since: the steps it was taken at, at: {mapId, x, y} where it
+## is set down, none on the hero's back}; `gone`, the day each was last taken;
+## `today`, the morning's, each with its day; `stands`, those brought, {day, hurt, at},
+## seen there that day, or for good.
+var loads := {}
 
 
 static func from_dict(data: Dictionary) -> PostState:
@@ -71,6 +77,11 @@ static func from_dict(data: Dictionary) -> PostState:
 	var toured: Dictionary = data.get("hubs", {})
 	for place: String in toured:
 		post.hubs[place] = int(toured[place])
+	post.loads = data.get("loads", {}).duplicate(true)
+	# One the table no longer has is nobody's to carry, or to thank for.
+	for of: Dictionary in post.loads.values():
+		for id: String in of.keys().filter(func(known: String) -> bool: return Loads.row(known).is_empty()):
+			of.erase(id)
 	return post
 
 
@@ -79,14 +90,14 @@ func to_dict() -> Dictionary:
 	return {
 		"bag": bag.duplicate(), "threads": threads.duplicate(), "delivered": delivered.duplicate(), "taken": taken,
 		"stamps": stamps.duplicate(), "places": places.duplicate(), "routes": routes.duplicate(true), "signs": signs.duplicate(),
-		"lit": lit.duplicate(), "hubs": hubs.duplicate(),
+		"lit": lit.duplicate(), "hubs": hubs.duplicate(), "loads": loads.duplicate(true),
 	}
 
 
 ## Whether nothing has happened yet: no piece taken or delivered, the box
 ## never emptied (the save leaves the section out).
 func is_empty() -> bool:
-	return bag.is_empty() and threads.is_empty() and delivered.is_empty() and taken < 0 and stamps.is_empty() and routes.is_empty() and signs.is_empty() and lit.is_empty() and hubs.is_empty()
+	return bag.is_empty() and threads.is_empty() and delivered.is_empty() and taken < 0 and stamps.is_empty() and routes.is_empty() and signs.is_empty() and lit.is_empty() and hubs.is_empty() and loads.is_empty()
 
 
 ## How far thread `thread_id` has come: its pieces delivered.

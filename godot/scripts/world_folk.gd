@@ -93,7 +93,7 @@ static func gone_in(npc: Dictionary, map_id: String) -> bool:
 
 
 static func _has_home(npc: Dictionary, map_id: String) -> bool:
-	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours")
+	return npc.get("wander", false) or Homes.has_bed(npc["id"], map_id) and not npc.has("hours") and not Guard.stays_up(npc["id"], GameState.settlement)
 
 
 ## Who lives on map `map_id` on day `day`, a `festival` or not, for the
@@ -133,7 +133,7 @@ static func on(map_id: String, progression: ProgressionState, settlement: Settle
 	folk = Choices.seated(folk, map_id, progression, market)
 	# The nameless ones, who keep the stalls, sit, talk and dance.
 	if progression.prologue == Prologue.DONE and progression.bells == Bells.NONE:
-		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.done_projects(settlement) + Keepsakes.home(progression.story_seen) + Tales.ledger(progression.story_seen), market, festival,
+		folk = Crowd.among(folk, map_id, settlement.town_tier, Town.raised(settlement) + Keepsakes.home(progression.story_seen) + Tales.ledger(progression.story_seen), market, festival,
 			Almanac.season(day) if Almanac.out(progression, settlement) else "", Almanac.feast(progression, settlement, day) != "")
 	# And those who come to this room of the town's for the evening.
 	if map_id != "town" and Catalog.place_name(map_id) == Catalog.place_name("town"):
@@ -150,6 +150,36 @@ func walk_in(npc: Dictionary, at := Vector2i(-1, -1)) -> Npc:
 	villager.place_at(at if at.x >= 0 else world.map.portals.keys()[0] + Vector2i.UP)
 	villager.gather_at = villager.home
 	return villager
+
+
+## Those who come to be heard here (Court, Desk), each `prefix` and their own id: in
+## by the door as their morning begins, to their places, and out by it again once
+## they aren't in `due` any more.
+func receive(due: Array, prefix: String) -> void:
+	var coming := {}
+	for who: Dictionary in due:
+		coming[who["id"]] = who
+	var door: Vector2i = world.map.portals.keys()[0] + Vector2i.UP
+	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
+		var id := String(villager.data["id"])
+		if not id.begins_with(prefix) or villager.is_queued_for_deletion():
+			continue
+		if coming.has(id):
+			villager.data = coming[id]
+			villager.rest_face = coming[id]["face"]
+			villager.home = Vector2i(int(coming[id]["x"]), int(coming[id]["y"]))
+			villager.gather_at = villager.home
+			coming.erase(id)
+		elif villager.cell == door:
+			villager.queue_free()
+		else:
+			villager.gather_at = door
+			# Heard already: no "!" on the way out.
+			villager.data.erase("waits")
+	for who: Dictionary in coming.values():
+		# Not onto the hero, on the mat.
+		if world.player_cell != door:
+			walk_in(who)
 
 
 ## The villager `npc` (folk_of) made and stood at home.
@@ -270,11 +300,15 @@ const REACH := 28.0
 ## there; or {}. One the hero isn't facing leaves E to the dragon they have
 ## turned to, to get on it.
 func beside() -> Dictionary:
+	# Both hands at somebody's work (a tray of the inn's): E is that work's alone.
+	if world.player.carrying != null and world.player.carrying.has_meta(&"holds_e"):
+		return {}
 	var occupied := {}
 	var standing := {}
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		# Nobody in the ruler's afternoon has eyes for anything else while it goes on.
-		if not villager.away and not (villager.unmarked and villager.data.get("afternoon", false)):
+		# Nor is one who can't be seen (Ola, under water) there to be spoken to.
+		if not villager.away and villager.visible and not (villager.unmarked and villager.data.get("afternoon", false)):
 			# One lying under a beam, by the hand they hold out as well.
 			var hand := [villager.cell + Vector2i.LEFT] if villager.lying() else []
 			for cell: Vector2i in [villager.cell] + Crowd.reached_on(villager.data) + hand:
@@ -294,18 +328,20 @@ func beside() -> Dictionary:
 
 
 ## The one behind the desk the hero faces, a piece of a room one or two cells
-## deep (Brin at his ledger said nothing from where a visitor stands), as
-## Npcs.beside has it; or {}.
+## deep (Brin at his ledger said nothing from where a visitor stands), or a step
+## along it (Odo, at his counter's other end), as Npcs.beside has it; or {}.
 func _over_desk() -> Dictionary:
 	var facing := Vector2i(world.player.facing)
+	var along := Vector2i(facing.y, facing.x)
 	var at := world.player_cell + facing
 	for _deep in 2:
 		if at not in world.view.room.get("blocked", []) and world.map.tile_at(at) != "counter":
 			return {}
 		at += facing
-		for villager: Npc in get_tree().get_nodes_in_group("npcs"):
-			if not villager.away and villager.cell == at:
-				return {"npc": villager.data, "cell": at, "side": facing, "who": villager}
+		for cell: Vector2i in [at, at - along, at + along]:
+			for villager: Npc in get_tree().get_nodes_in_group("npcs"):
+				if not villager.away and villager.cell == cell:
+					return {"npc": villager.data, "cell": cell, "side": facing, "who": villager}
 	return {}
 
 
@@ -419,19 +455,25 @@ var _ground: AStarGrid2D
 var _ground_of: MapData
 
 
-## The next cell of the shortest way from `from` to `to` over open ground,
-## round the houses, what is set out and, where there is room to, the hero a
-## cell off (their bodies are wider than one); `from` when there is no way.
+## The next cell of the way from `from` to `to`; `from` when there is none.
 func next_cell(from: Vector2i, to: Vector2i) -> Vector2i:
+	var cells := way(from, to)
+	return cells[1] if cells.size() > 1 else from
+
+
+## The shortest way from `from` to `to` over open ground, both of them in it,
+## round the houses, what is set out and, where there is room to, the hero a
+## cell off (their bodies are wider than one); [] when there is none.
+func way(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	if _ground_of != world.map:
 		_ground_of = world.map
 		_ground = Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
 		_ground.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	var hero := Rect2i(world.player_cell, Vector2i.ONE).grow(1)
 	_ground.fill_weight_scale_region(hero, 9.0)
-	var way := Packs.route(_ground, from, to)
+	var cells := Packs.route(_ground, from, to)
 	_ground.fill_weight_scale_region(hero, 1.0)
-	return way[1] if way.size() > 1 else from
+	return cells
 
 
 ## At most so many talk marks in sight at once (PIX-627: five "!" over the

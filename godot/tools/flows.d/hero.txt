@@ -66,6 +66,7 @@ walk-overloaded-fr | --map town --at 30,33 overloaded --walk r,r,r,r,r,r,r,r,r,r
 rankup | rankup --rank-beat flare | open=rankup_screen ascension=flare motes=[1-9][0-9]* | rank screen
 rankup-still | rankup still --rank-beat named | open=rankup_screen ascension=named motes=0 | rank screen
 rankup-five | --level 17 rankup --rank-beat settled | open=rankup_screen ascension=settled motes=0 | rank screen
+rankup-one | --map town --role mage --level 9 --path pyromancer large rankup --rank-beat settled overflow --lang fr | open=rankup_screen ascension=settled overflow=0 | rank screen lang
 rankup-plain | --map town --level 19 --path juggernaut,bastion,unbroken large rankup --rank-beat settled overflow --lang fr | open=rankup_screen ascension=settled overflow=0 | rank screen lang
 # A harness hero built as the game makes one (PIX-379): a level-10 mage's
 # growth, its points 2:1 on intelligence and endurance, its tree bought

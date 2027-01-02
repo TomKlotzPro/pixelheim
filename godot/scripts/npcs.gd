@@ -93,11 +93,14 @@ static func on_map(map_id: String, town_tier: int, settlers: Array, done: Varian
 	return out
 
 
-## `npc` as they are once the crown has hired them away (Guard: Fenwick,
-## Greyhold's water carrier, its captain): their `hired`'s place, cloth and
-## lines; else as they are.
+## `npc` as they are once they have been hired away (Guard: Fenwick, Greyhold's
+## water carrier, its captain): their `hired`'s place, cloth and lines; and until
+## there is a castle, `village`: where the guard stand without one, and what
+## they say there. Else as they are.
 static func hired(npc: Dictionary) -> Dictionary:
-	return npc.merged(npc["hired"]["as"], true) if npc.has("hired") and GameState.has_seen("guard:" + String(npc["hired"]["id"])) else npc
+	if npc.has("hired") and GameState.has_seen("guard:" + String(npc["hired"]["id"])):
+		npc = npc.merged(npc["hired"]["as"], true)
+	return npc.merged(npc["village"], true) if npc.has("village") and not Crowning.lives_in_castle(GameState.settlement) else npc
 
 
 ## Whether a keeper trades from their stall on the square now: their
@@ -193,7 +196,8 @@ static func known_piece(npc: Dictionary, gear: Array[Dictionary], seen: Array[St
 ## What `npc` has yet to say once (npcs.json `once`, in its order): the first
 ## entry not said (`seen`, the story ledger, holds its said_id) whose every
 ## `when` is `met` and whose `until` isn't - Bram on what he saw under the
-## beam, and everyone's word on what the hero did once the story is told.
+## beam, and everyone's word on what the hero did once the story is told. One said
+## `alone` has nothing after it (Maren on her letters, which can wait).
 static func once_line(npc: Dictionary, seen: Array[String], met: Callable) -> Dictionary:
 	for entry: Dictionary in npc.get("once", []):
 		if said_id(entry["id"]) not in seen and entry["when"].all(met) and not (entry.has("until") and met.call(entry["until"])):
@@ -251,9 +255,14 @@ static func lines_when(entries: Array, fallback: Array, met: Callable) -> Array:
 
 
 ## Whether a `linesWhen` condition holds: a main quest step's kinds
-## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), or `carries`,
-## an `itemId` in the hero's pack.
+## (MainQuest.holds), `hub`, a place grown to `step` (Hubs.step), `carries`,
+## an `itemId` in the hero's pack, or `righted`, a hard `deed` put right (Pebbles); or
+## else the condition it has under `or`.
 static func beat_met(when: Dictionary, progression: ProgressionState, settlement: SettlementState, post: PostState) -> bool:
+	if when.has("or") and beat_met(when["or"], progression, settlement, post):
+		return true
+	if when["kind"] == "righted":
+		return progression.pebbles.get(when["deed"], {}).has("righted")
 	if when["kind"] == "carries":
 		return GameState.pack.items.has(when["itemId"])
 	if when["kind"] == "hub":

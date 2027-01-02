@@ -11,7 +11,8 @@ extends MapLayer
 ## pedlar with one odd thing, Pip after a frog, a cart in a ditch, a
 ## goblin's genuine maps... (assets/data/wayside.json). E on them asks a
 ## small question, and each answer pays a little: gold, XP, a thing, the
-## courier's book stamped where it happened (Questing.wayside); some are news
+## courier's book stamped where it happened (Questing.wayside), or is a deed people
+## will speak of (Pebbles: somebody in trouble, and a hard way out); some are news
 ## in the village (npcs.json deedLines, `wayside:<id>`). A moment passed by
 ## comes again another day: nothing expires. Saved: only the day each was
 ## done (WorldState.wayside); the morning after one is a quiet one. They
@@ -24,8 +25,13 @@ extends MapLayer
 const SEED := 625
 ## How many mornings in a hundred bring one.
 const CHANCE := 60
-## The map's meta holding the moment whose prop stands on it.
+## The map's meta holding the moment whose prop stands on it, and the prop's node.
 const META := "wayside"
+const PROP := "wayside_prop"
+
+## The harness's, in the day's stead: a moment, and which of its spots.
+static var asked := ""
+static var asked_spot := 0
 
 
 static func _data() -> Dictionary:
@@ -46,12 +52,31 @@ static func option(moment: Dictionary, option_id: String) -> Dictionary:
 	return Catalog.one(moment.get("options", []), option_id)
 
 
+## The answer's id among the deeds (pebbles.json), whether it is one or not.
+static func deed(id: String, option_id: String) -> String:
+	return "wayside:%s:%s" % [id, option_id]
+
+
+## Somebody in trouble: an answer of theirs is a deed.
+static func troubled(moment: Dictionary) -> bool:
+	return moment["options"].any(func(each: Dictionary) -> bool: return not Pebbles.deed(deed(moment["id"], each["id"])).is_empty())
+
+
+## The answer they were given, of somebody in trouble, {} for none yet.
+static func answer(moment: Dictionary) -> Dictionary:
+	for each: Dictionary in moment["options"]:
+		if GameState.progression.pebbles.has(deed(moment["id"], each["id"])):
+			return each
+	return {}
+
+
 ## The moment by a road on day `day`, {} for none: the moment, with the
 ## `map`, `cell` and `prop_cell` it stands at that day. None the day one was
 ## done (`done`: moment -> day) nor the morning after; else on CHANCE
 ## mornings in a hundred one not done yet, at one of its spots on the Reach
 ## or on a map the hero has reached (`discovered`, Post.reached), and only
 ## once its villager lives in the town at age `age` (Pip from the Village).
+## Somebody in trouble comes every other time, while there is any.
 static func dealt(day: int, done: Dictionary, discovered: Dictionary, age := Town.MAX_TIER) -> Dictionary:
 	if done.values().any(func(when: Variant) -> bool: return int(when) >= day - 1):
 		return {}
@@ -66,10 +91,17 @@ static func dealt(day: int, done: Dictionary, discovered: Dictionary, age := Tow
 		return not done.has(each["id"]) and int(home.get("minTownTier", 0)) <= age and not _spots(each, discovered).is_empty())
 	if waiting.is_empty():
 		return {}
+	var troubles := waiting.filter(troubled)
+	if not troubles.is_empty() and dice.randi() % 2 == 0:
+		waiting = troubles
 	var chosen: Dictionary = waiting[dice.randi() % waiting.size()]
 	var spots := _spots(chosen, discovered)
-	var spot: Array = spots[dice.randi() % spots.size()]
-	return chosen.merged({"map": spot[0], "cell": Vector2i(int(spot[1]), int(spot[2])), "prop_cell": Vector2i(int(spot[3]), int(spot[4]))})
+	return at_spot(chosen, spots[dice.randi() % spots.size()])
+
+
+## `moment` as it stands at one of its spots.
+static func at_spot(moment: Dictionary, spot: Array) -> Dictionary:
+	return moment.merged({"map": spot[0], "cell": Vector2i(int(spot[1]), int(spot[2])), "prop_cell": Vector2i(int(spot[3]), int(spot[4]))})
 
 
 static func _spots(each: Dictionary, discovered: Dictionary) -> Array:
@@ -80,6 +112,8 @@ static func _spots(each: Dictionary, discovered: Dictionary) -> Array:
 ## opened, nor on the story's nights.
 static func today() -> Dictionary:
 	var progression := GameState.progression
+	if asked != "":
+		return {} if GameState.world.wayside.has(asked) else at_spot(moment(asked), moment(asked)["at"][asked_spot])
 	if progression.prologue != Prologue.DONE or progression.bells != Bells.NONE or not GameState.posting.is_open():
 		return {}
 	return dealt(Gathering.day_of(GameState.world.steps), GameState.world.wayside, GameState.world.discovered, GameState.settlement.town_tier)
@@ -97,6 +131,8 @@ static func placed(folk: Array, map_id: String, moment: Dictionary) -> Array:
 	var out := folk.filter(func(npc: Dictionary) -> bool: return npc["id"] != away and (name == "" or npc.get("name", "") != name))
 	if moment["map"] == map_id:
 		out.append(figure(moment))
+		if moment.has("with"):
+			out.append(companion(moment))
 	return out
 
 
@@ -107,8 +143,20 @@ static func figure(moment: Dictionary) -> Dictionary:
 	var cell: Vector2i = moment["cell"]
 	return {
 		"id": "wayside_" + String(moment["id"]), "wayside": moment["id"], "mapId": moment["map"], "x": cell.x, "y": cell.y,
-		"wander": false, "name": who["name"], "sprite": who.get("sprite", moment.get("look", "")), "lines": [moment["after"]],
+		"wander": false, "name": who["name"], "sprite": who.get("sprite", moment.get("look", "")), "lines": [moment.get("after", "")],
 	}
+
+
+## Whoever is with them, across what stands between the two: E on either asks the same.
+static func companion(moment: Dictionary) -> Dictionary:
+	var who: Dictionary = moment["with"]
+	var cell := companion_cell(moment)
+	var first := figure(moment)
+	return first.merged({"id": first["id"] + "_with", "x": cell.x, "y": cell.y, "name": who["name"], "sprite": who["look"], "lines": [who["after"]], "asks": {"name": first["name"], "sprite": first["sprite"]}}, true)
+
+
+static func companion_cell(moment: Dictionary) -> Vector2i:
+	return 2 * (moment["prop_cell"] as Vector2i) - (moment["cell"] as Vector2i)
 
 
 ## The cells the moment's prop stands on, from its spot's prop cell: a
@@ -134,9 +182,16 @@ static func spots_on(map_id: String) -> Array[Vector2i]:
 	for each: Dictionary in moments():
 		for spot: Array in each["at"]:
 			if spot[0] == map_id:
-				var at := each.merged({"cell": Vector2i(int(spot[1]), int(spot[2])), "prop_cell": Vector2i(int(spot[3]), int(spot[4]))})
-				out.append(Vector2i(int(spot[1]), int(spot[2])))
-				out.append_array(prop_cells(at))
+				out.append_array(cells(at_spot(each, spot)))
+	return out
+
+
+## The cells a moment takes: its someone's, whoever is with them, its prop's.
+static func cells(moment: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = [moment["cell"]]
+	if moment.has("with"):
+		out.append(companion_cell(moment))
+	out.append_array(prop_cells(moment))
 	return out
 
 
@@ -144,6 +199,12 @@ static func spots_on(map_id: String) -> Array[Vector2i]:
 ## over it.
 static func blocks(moment: Dictionary) -> bool:
 	return moment.has("prop") and (moment["prop"] as Dictionary).get("animal", "") != "frog"
+
+
+## What stands beside them, as the answer left it.
+static func art(moment: Dictionary) -> String:
+	var prop: Dictionary = moment["prop"]
+	return prop.get("then", {}).get(answer(moment).get("id", ""), prop["art"])
 
 
 # --- The layer: what stands beside the moment's someone -----------------------
@@ -176,12 +237,25 @@ func build(view: MapView, slices: Slicer) -> void:
 		else:
 			# A piece stands on its cells' foot.
 			var still := Sprite2D.new()
-			still.texture = HamletArt.texture(String(prop["art"]))
+			still.texture = HamletArt.texture(art(moment))
 			still.centered = false
-			stand_on(view, still, cell, HamletArt.corner(String(prop["art"])))
+			stand_on(view, still, cell, HamletArt.corner(String(prop["art"]))).name = PROP
 		if blocks(moment):
 			for each: Vector2i in prop_cells(moment):
 				block(view, each))
+
+
+## The answer given: what stood there stands otherwise. Where, or Vector2.INF for no change.
+static func restand(view: MapView) -> Vector2:
+	var there := view.actors.get_node_or_null(PROP)
+	if there == null or not view.has_meta(META):
+		return Vector2.INF
+	var still: Sprite2D = there.get_child(0)
+	var now := HamletArt.texture(art(view.get_meta(META)))
+	if still.texture == now:
+		return Vector2.INF
+	still.texture = now
+	return there.position
 
 
 ## The report's wayside=: today's moment and where (`today:none` without),
@@ -201,13 +275,13 @@ static func describe(world: World) -> String:
 				and not villagers.any(func(villager: Npc) -> bool: return villager.data["id"] == away):
 			parts.append("away:" + away)
 		for villager: Npc in villagers:
-			if villager.data.has("wayside"):
+			if villager.data.has("wayside") and not villager.data.has("asks"):
 				var id := String(villager.data["wayside"])
 				parts.append("here:%s:%s" % [id, "done" if GameState.world.wayside.has(id) else "waits"])
 	if world.view != null and world.view.has_meta(META):
 		var shown: Dictionary = world.view.get_meta(META)
 		var prop: Dictionary = shown["prop"]
-		parts.append("prop:%s%s" % [prop.get("art", prop.get("animal", "")), " clash" if shown["clash"] else ""])
+		parts.append("prop:%s%s" % [art(shown) if prop.has("art") else prop.get("animal", ""), " clash" if shown["clash"] else ""])
 	var done: PackedStringArray = []
 	for id: String in GameState.world.wayside:
 		done.append("%s@%d" % [id, GameState.world.wayside[id]])

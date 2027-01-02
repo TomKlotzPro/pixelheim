@@ -372,22 +372,20 @@ func test_askes_homecoming_settles_them_in_the_save() -> void:
 
 func test_the_town_opens_as_aske_comes_home() -> void:
 	_chapter_four_done()
-	assert_false(Town.age_blockers(3, state.progression, state.settlement).is_empty(), "three keepsakes aren't four: no Town before chapter five")
-	assert_false(state.reveals.has("opens:3"))
 	state.questing.deliver("frost_aske")
 	_win("rimefang")
 	assert_eq(Town.age_blockers(3, state.progression, state.settlement), [] as Array[String], "four keepsakes home")
 	assert_eq(state.reveals.slice(-2), ["settler:frost_aske", "opens:3"], "Aske on the square, then the board")
 	assert_string_contains(Town.age(3)["opens"]["line"], "Town")
 	assert_eq(state.town_tier(), 2, "the board raises the Town, as ever")
-	# The fountain is dug, but it still wants Fafnyr's scale (chapter 7).
+	# The fountain is dug, and its mason wants sea glass.
 	state.pack.gold = 50000
 	state.pack.add_item("deep_root", 20)
 	state.pack.add_item("forest_herb", 20)
 	assert_ne(state.holdings.fund_project("slate_hall"), "")
 	assert_ne(state.holdings.fund_project("moss_cottage"), "")
-	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, state.pack.gold, state.pack.items), Catalog.item_name("dragon_scale"))
-	assert_eq(state.town_tier(), 2, "the Town finished only with the scale in its fountain")
+	assert_string_contains(Town.project_blocker("fountain", state.progression, state.settlement, state.pack.gold, state.pack.items), Catalog.item_name("sea_glass"))
+	assert_eq(state.town_tier(), 2, "the Town finished only with its fountain")
 	assert_has(Town.sites(Town.done_projects(state.settlement)).map(func(site: Dictionary) -> String: return site["project"]), "fountain", "its basin staked out on the square")
 
 

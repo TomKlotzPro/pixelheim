@@ -101,6 +101,16 @@ func stored_gear() -> Array:
 	return owner.settlement.house.get("gear", [])
 
 
+## Whether `id` goes under the category `of` ("": any of them).
+static func under(of: String, id: String) -> bool:
+	return of == "" or Catalog.item(id)["category"] == of
+
+
+## The pieces of `gear` under the category `of`.
+static func gear_under(of: String, gear: Array) -> Array:
+	return gear.filter(func(piece: Dictionary) -> bool: return under(of, piece["itemId"]))
+
+
 ## Every piece the hero has at home, in the barrel, on the stands and in the
 ## jewel case.
 func all_gear() -> Array:
@@ -139,9 +149,10 @@ func take_gear(uid: String) -> bool:
 	return true
 
 
-## Every spare piece into the barrel at once: how many went.
-func put_gear_away() -> int:
-	return spare_gear().filter(func(piece: Dictionary) -> bool: return store_gear(piece["uid"])).size()
+## Every spare piece into the barrel at once, or those of one category: how many
+## went.
+func put_gear_away(of := "") -> int:
+	return gear_under(of, spare_gear()).filter(func(piece: Dictionary) -> bool: return store_gear(piece["uid"])).size()
 
 
 ## What a stand holds of an outfit: jewels stay on the hero.
@@ -356,24 +367,40 @@ func have_seen_row(id: String) -> void:
 
 ## What "Put it all away" takes out of the pack: materials and odd things.
 ## What one eats or drinks stays with the hero, and so do the lantern that
-## lights their way and what a quest or the story waits for.
-func to_put_away() -> Array[String]:
+## lights their way, the trade's goods and what a quest or the story waits
+## for. Asked for one category alone, all of that one but those.
+func to_put_away(of := "misc") -> Array[String]:
 	var out: Array[String] = []
 	for item_id: String in owner.pack.items:
 		var costs := {item_id: int(owner.pack.items[item_id])}
-		if Catalog.item(item_id)["category"] == "misc" and item_id != Lights.HAND_LANTERN \
+		if under(of, item_id) and item_id != Lights.HAND_LANTERN and not Wants.is_bulky(item_id) \
 			and owner.questing.delivery_dip(costs).is_empty() and owner.questing.story_dip("barrel", costs).is_empty():
 			out.append(item_id)
 	return out
 
 
 ## All of it into the barrel at once: how many things went.
-func put_away() -> int:
+func put_away(of := "misc") -> int:
 	var moved := 0
-	for item_id in to_put_away():
+	for item_id in to_put_away(of):
 		var count := int(owner.pack.items[item_id])
 		moved += count if store_item(item_id, count) else 0
 	return moved
+
+
+## And back out of it: every stack it keeps, or every piece of gear, or those of
+## one category. How many things came.
+func take_it_all(of := "") -> int:
+	var storage: Dictionary = owner.settlement.house["storage"]
+	var moved := 0
+	for id: String in storage.keys().filter(func(each: String) -> bool: return under(of, each)):
+		var count := int(storage[id])
+		moved += count if take_item(id, count) else 0
+	return moved
+
+
+func take_all_gear(of := "") -> int:
+	return gear_under(of, stored_gear()).filter(func(piece: Dictionary) -> bool: return take_gear(piece["uid"])).size()
 
 
 func trophies() -> Array:
@@ -519,7 +546,7 @@ const FIXTURES: Array[String] = ["bed", "barrel", "shelf", "hearth", "counter", 
 
 ## What E does to a home tile (handleHouseInteract): returns {text, panel}.
 ## Every fixture answers.
-func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
+func house_interact(_cell: Vector2i, tile: String, until := 0) -> Dictionary:
 	if not RoomArt.at_home(owner.world.map_id):
 		return {}
 	match tile:
@@ -529,16 +556,20 @@ func house_interact(_cell: Vector2i, tile: String) -> Dictionary:
 			var fights := int(Town.rested_terms("fights")) + roundi(home_buff("rested"))
 			owner.settlement.house["rested"] = fights
 			owner.pack_changed()
-			# A night in your own bed, till morning (PIX-246), saved as the
-			# hero wakes (PIX-302 step 4).
-			owner.upkeep.sleep_till_morning()
-			var meal := _warm_meal()
+			# A night in your own bed (PIX-246), saved as the hero wakes
+			# (PIX-302 step 4).
+			var night := owner.upkeep.sleep_till(until)
+			var meal := _warm_meal() if night else ""
 			var stirring := Crowning.lives_in_castle(owner.settlement) and not owner.has_seen(Crowning.CROWNED)
 			if stirring:
 				owner.mark_seen(Crowning.NIGHT)
-			Brood.slept(owner.settlement)
+			if night:
+				Brood.slept(owner.settlement)
 			owner.save_now(owner.SLEPT)
-			var text := Text.t("You sleep in your own bed till dawn. Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
+			var text: String = {
+				0: Text.t("You sleep in your own bed till dawn."), 360: Text.t("You sleep in your own bed till noon."),
+				720: Text.t("You sleep in your own bed till evening."), 960: Text.t("You sleep in your own bed till nightfall."),
+			}[until] + " " + Text.t("Fully restored, and well rested: +%d%% XP for your next %d fights.") % [
 				roundi(float(Town.rested_terms("xp")) * 100), fights]
 			if meal != "":
 				text += " " + Text.t("A warm %s waits on the hearth, for the road.") % Catalog.item_name(meal)

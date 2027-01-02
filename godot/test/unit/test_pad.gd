@@ -33,6 +33,18 @@ func test_the_dpad_walks_and_the_shoulders_cast() -> void:
 	assert_eq(_pad_buttons("dock_menu"), [JOY_BUTTON_BACK], "Back opens the dock's menu")
 
 
+## Most pages' key line says "Back / B  close": Back did nothing there.
+func test_back_closes_the_pages_that_say_it_does() -> void:
+	var page: Screen = autofree(Screen.new())
+	var back := InputEventJoypadButton.new()
+	back.button_index = JOY_BUTTON_BACK
+	back.pressed = true
+	page.closing_actions = [&"stats"]
+	assert_true(page._closes_on(back))
+	page.closing_actions = [&"inventory"]
+	assert_false(page._closes_on(back), "the pack's own is Y")
+
+
 func test_keycaps_show_the_pad_once_it_is_in_hand() -> void:
 	assert_eq(Controls.say("{key:interact}"), Controls.key_label(Controls.key_for("interact", {})), "the keyboard's key first")
 	var press := InputEventJoypadButton.new()

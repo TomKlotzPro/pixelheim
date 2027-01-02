@@ -9,9 +9,9 @@ const Hamlets := preload("res://test/unit/test_hamlet.gd")
 
 ## The town at `age` as MapView plans it: its houses (their cells roof), its
 ## props' feet covered, and its yards laid with every townsfolk's wish of its
-## ages standing (PIX-642): {map, kept, grown, planned}.
-static func _town(age: int, rulings: Array[String] = []) -> Dictionary:
-	var map := MapData.load_tiered("town", Town.projects_through(age), 1)
+## ages standing (PIX-642) and the businesses `wings` grown: {map, kept, grown, planned}.
+static func _town(age: int, rulings: Array[String] = [], wings := []) -> Dictionary:
+	var map := MapData.load_tiered("town", Town.projects_through(age) + wings, 1)
 	HouseArt.block(map.grid, MapHouses.houses(map.grid))
 	for prop: Dictionary in MapProps.plan(map.grid)["props"]:
 		if (prop["foot"] as Rect2).has_area():
@@ -34,7 +34,15 @@ static func _towns() -> Array[Dictionary]:
 		var given: Array[String] = [Royal.GARDENS]
 		for hearing: Dictionary in Town.court()["hearings"]:
 			given.append(Court.key(hearing["id"], hearing["options"][nth]["id"]))
-		given.append_array([Royal.YARD, "statue_of_the_five"])
+		# The right hand's small quarrels, in the Village where they begin as in the City.
+		var settled: Array[String] = []
+		for case: Dictionary in Desk.data()["cases"]:
+			settled.append(Desk.key(case["id"], case["options"][nth]["id"]))
+		out.append(_town(2, settled))
+		# And the guardhouse, from the Town on.
+		settled.append(Guard.HOUSE)
+		out.append(_town(3, settled))
+		given.append_array(settled + [Royal.YARD, "statue_of_the_five"])
 		# And with every tale told, by its first answers, then by its last.
 		for tale in Tales.all():
 			given.append(Tales.KEY + tale["id"])
@@ -152,8 +160,45 @@ func test_an_answer_takes_the_place_of_what_stood_there() -> void:
 	for answer: Array in [[[], "anvil"], [["court:anvil:mattress"], "anvil_bed"]]:
 		var given: Array[String] = []
 		given.assign(answer[0])
-		var there: Array = _town(Town.MAX_TIER, given)["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["cell"] == Vector2i(62, 16))
+		var there: Array = _town(Town.MAX_TIER, given)["planned"]["pieces"].filter(func(piece: Dictionary) -> bool: return piece["cell"] == Vector2i(64, 16))
 		assert_eq(there.map(func(piece: Dictionary) -> String: return piece["art"]), [answer[1]])
+
+
+## With the wings of the three businesses up (Town.wing), at every age: each is
+## one house with its shop, under its own picture, on ground nobody has a place
+## on; what the crown and the tales laid is still there to see, and no way is shut.
+func test_a_wing_has_its_ground_to_itself() -> void:
+	var wings := Town.deeds().keys()
+	var asked: Array[String] = ["tale:last_bucket", "court:cushion:cat", "court:anvil:mattress", "court:anvil:strings"]
+	var taken := Yards.kept().keys()
+	for npc: Dictionary in Npcs.townsfolk():
+		var evening: Dictionary = npc.get("evening", {})
+		if evening.get("mapId", "") == "town":
+			taken.append(Vector2i(int(evening["x"]), int(evening["y"])))
+	for map_id: String in wings:
+		var ground := Town.wing(map_id)
+		assert_eq(taken.filter(ground.has_point), [], "nobody in %s's walls" % map_id)
+	for age in range(1, Town.MAX_TIER + 1):
+		var was := _town(age, asked)
+		var town := _town(age, asked, wings)
+		var homes := HouseArt.plan("town", MapData.load_tiered("town", Town.projects_through(age) + wings, 1).grid)
+		for map_id: String in wings:
+			var shop := Town.rect_of(Town.deeds()[map_id]["house"])
+			assert_true(MapHouses.houses(MapData.load_tiered("town", Town.projects_through(age), 1).grid).any(func(home: Dictionary) -> bool: return home["rect"] == shop), "%s as it was" % map_id)
+			var there := homes.filter(func(home: Dictionary) -> bool: return home["rect"] == Town.footprint(map_id)[0])
+			assert_true(there.size() == 1 and String(there[0]["piece"]).ends_with(HouseArt.GROWN), "%s and its wing, one house" % map_id)
+			assert_eq(Vector2(HouseArt.about(there[0]["piece"])["cells"][0], HouseArt.about(there[0]["piece"])["cells"][1]), Vector2(there[0]["rect"].size), "its picture as wide")
+		for piece: Dictionary in town["grown"]:
+			if piece.has("ruling") or piece.has("needs"):
+				assert_has(town["planned"]["pieces"].map(func(laid: Dictionary) -> String: return laid.get("art", "")), piece["art"], "age %d: still to be seen" % age)
+		var reached: Array[Dictionary] = []
+		for each: Dictionary in [was, town]:
+			for cell: Vector2i in each["planned"]["blocks"]:
+				each["map"].covered[cell] = true
+			reached.append(Hamlets._reach(each["map"], each["map"].spawn))
+		for cell: Vector2i in reached[0]:
+			if town["map"].is_walkable(cell) and not town["map"].covered.has(cell):
+				assert_true(reached[1].has(cell), "age %d: %s still reached" % [age, cell])
 
 
 func test_a_piece_by_a_house_waits_for_the_house() -> void:

@@ -288,7 +288,9 @@ func _close(card: ChapterScreen) -> void:
 
 
 func test_a_chapter_card_says_its_number_and_title_and_its_book_rises() -> void:
+	GameState.progression.story_seen.assign(["chapter_1", "chapter_2"])
 	var card := await _card(3, false)
+	GameState.progression.story_seen.clear()
 	assert_eq(card._number.text, "Chapter 3")
 	assert_eq(card._title.text, "The Letter\nto Blackiron")
 	assert_eq(card._title.get_theme_font("font"), UiStyle.title_font(), "in a title card's type, as the dawn's card (PIX-534)")

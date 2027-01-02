@@ -9,9 +9,9 @@ extends AfternoonPlay
 const ROUNDS := 7
 const SLOW := 0.72
 const QUICK := 0.46
-const ANVIL := Vector2(62, 16)
+const ANVIL := Vector2(64, 16)
 ## Where the hero strikes from, by Hilda.
-const BY := Vector2(63, 17)
+const BY := Vector2(65, 17)
 const ON_TIME := 0.13
 const NEARLY := 0.24
 ## How high the hammers go over the iron, in the world's pixels.

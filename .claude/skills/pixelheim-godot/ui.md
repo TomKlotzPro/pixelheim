@@ -159,6 +159,7 @@ A page is 427 x 240 art pixels, three canvas pixels to one (`Book.PX`). A tool p
 |---|---|
 | what the hero won | `world.fx.show_gains(gains, at)`: it floats up from where it was won |
 | a thing that happened, read when there's room | `world.messages.log_lines([line])` |
+| a word over somebody's head, as the hero goes by | `world.fx.say(text, at)`: it breaks its own lines and keeps on the screen |
 | a foe's or a fight's word | `log_fight(line)`: ahead of the rest |
 | true for this moment only | `log_now(line, holds)`: up within two seconds, while `holds` says so, or never |
 | true on this map only | `log_here(line)` |

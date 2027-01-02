@@ -1074,10 +1074,6 @@ msgid "(She doesn't look round.) Not now, whoever you are. There are still peopl
 msgstr "(She doesn't look round.) Not now, whoever you are. There are still people out in this fire - see to them. I'll be here. I'm always here."
 
 #: assets/data/npcs.json
-msgid "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
-msgstr "A city deserves an anthem. I have the tune. I need the ending - Morvax's, ideally."
-
-#: assets/data/npcs.json
 msgid "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 msgstr "A fence! A real one, down on the riverbank! Leaning height - I measured. Years I've waited. I'll be down there all morning."
 
@@ -1140,10 +1136,6 @@ msgstr "Sit. Breathe. There - whole again. My door is always open to the town's
 #: assets/data/npcs.json
 msgid "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
 msgstr "The beam - you got it off - thank you. Thank you. I'm Bram. I'll live, I think. Probably."
-
-#: assets/data/npcs.json
-msgid "The mayor's ledger survived. Rebuild us, and then - then we go up that mountain."
-msgstr "The mayor's ledger survived. Rebuild us, and then - then we go up that mountain."
 
 #: assets/data/npcs.json
 msgid "The post runs like a dream. Fast travel drops you right at the square now - no gate queue."
@@ -1766,24 +1758,20 @@ msgid "Tam's ladle. Gods. He cooked for us all the way up - stew on a mountain, 
 msgstr "Tam's ladle. Gods. He cooked for us all the way up - stew on a mountain, in the snow."
 
 #: assets/data/town.json
-msgid "Hope comes home - bring two of the relics back to Pixelheim"
-msgstr "Hope comes home - bring two of the relics back to Pixelheim"
+msgid "Forty-five thanks make a Town - by then they have started bringing cake"
+msgstr "Forty-five thanks make a Town - by then they have started bringing cake"
 
 #: assets/data/town.json
-msgid "Someone has chosen to live here - bring one settler home"
-msgstr "Someone has chosen to live here - bring one settler home"
+msgid "Seventy thanks make a City - at some point nobody can be thanked by name any more"
+msgstr "Seventy thanks make a City - at some point nobody can be thanked by name any more"
 
 #: assets/data/town.json
 msgid "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew."
 msgstr "The bells ring as you walk in. Pixelheim knows what fell on the mountain - and Bram has been telling everyone he always knew."
 
 #: assets/data/town.json
-msgid "The dragon comes back - hold the square till dawn and set him free"
-msgstr "The dragon comes back - hold the square till dawn and set him free"
-
-#: assets/data/town.json
-msgid "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
-msgstr "The five come home - bring all four relics to Maren. The fountain will still want Fafnyr's scale"
+msgid "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"
+msgstr "Twenty thanks make a Village - carry, mend, deliver, fight, it all counts"
 
 #: scripts/journal_letters.gd
 msgid "Maren's letters - %d of %d delivered"
@@ -1796,10 +1784,6 @@ msgstr "%s - %s"
 #: scripts/skills_screen.gd
 msgid "Not on the dock - press 1-6 to put it on that key."
 msgstr "Not on the dock - press 1-6 to put it on that key."
-
-#: scripts/skills_screen.gd
-msgid "On key %d - press 1-6 to move it."
-msgstr "On key %d - press 1-6 to move it."
 
 #: scripts/state/holdings.gd
 msgid "%s: built - and Pixelheim is a %s now."

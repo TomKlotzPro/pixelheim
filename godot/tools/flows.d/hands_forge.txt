@@ -1,0 +1,7 @@
+# A hand lent at the forge (Hands, ForgeScreen, Forging): the second hammer waits by Hilda's
+# anvil, E on it asks, an iron goes from the fire to the trough, and it is paid. The bot takes
+# it at straw, strikes where she taps and drowns it at cherry: superb. Lent once, it is enough
+# for the day; left with Esc, it can be begun again and nothing is paid.
+hands-forge-ready | --map town_smith --at 4,5 --town-tier 2 --day 3 --hour 11:00 --keys w,e,wait --wait 0.5 | hand=forge.waits@4,4 speaker=hand | rooms town
+hands-forge-made | --map town_smith --at 8,7 --town-tier 2 --day 3 --hour 11:00 --hand forge:bot | hand=forge.superb.\+65 gold=95 speaker=hand | rooms town
+hands-forge-left | --map town_smith --at 8,7 --town-tier 2 --day 3 --hour 11:00 --hand forge:play --wait 1 --keys esc --wait 1 | hand=forge.waits@4,4 gold=30 | rooms town

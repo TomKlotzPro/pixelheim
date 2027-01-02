@@ -1,0 +1,85 @@
+{
+  "about": "The two rooms one only sees on one side of what people say (OneSide), a row as homes_lane.json's: the goose's, behind the little door of the Town Hall, and Rook's back room. Both `secret`: no front door, so the feat of the doors doesn't count them; their `enter` names nothing on the map, for the feature beside them lets one in; and `bare`, for the goose, and Rook, are stood there by it.",
+  "homes": [
+    {
+      "id": "town_goose",
+      "mapId": "town",
+      "door": [37, 19],
+      "out": [37, 20],
+      "enter": ["goose_door"],
+      "secret": true,
+      "name": "The goose's",
+      "shell": "maren",
+      "size": [18, 12],
+      "sheet": "indoors_maren",
+      "yard": {"land": "mine", "dusk": 0.62, "door": -20, "things": []},
+      "pieces": [
+        ["portrait_1", 10, 0],
+        ["portrait_2", 14, 0, 9],
+        ["window_maren", 5, 0, -5],
+        ["hearth_home", 7, 2],
+        ["rug_best", 5, 4, 4, 4],
+        ["armchair", 10, 4, 4],
+        ["shelf_trophies", 12, 2, 4],
+        ["shelf_books", 2, 2],
+        ["table_round", 4, 5, 0, 2],
+        ["bed_good", 15, 4],
+        ["desk_letters", 2, 8],
+        ["wardrobe", 13, 9],
+        ["boots", 6, 9]
+      ],
+      "folk": [],
+      "reads": {
+        "portrait_1": "The founder of Pixelheim. The head has gone dark with age. One had always taken it for a man's.",
+        "portrait_2": "The founder's mother. You can tell by the neck.",
+        "shelf_trophies": "Four hats, a helmet, half a paintbrush and the seat of somebody's trousers. Each has a label, and a date.",
+        "shelf_books": "\"Manners\", in six volumes. The last has been bitten.",
+        "table_round": "Laid for one, with a napkin. It's the good china. Odo swears he never lost it.",
+        "bed_good": "The bed is made. It's the only one in the village that is.",
+        "desk_letters": "Letters to the mayor, not sent. \"Sir. About the boy with the stick.\" There are forty.",
+        "wardrobe": "One scarf. One very small umbrella.",
+        "boots": "Bram's left boot. And Bram's other left boot."
+      },
+      "bare": true
+    },
+    {
+      "id": "home_back_room",
+      "mapId": "saltmere",
+      "door": [13, 20],
+      "out": [13, 21],
+      "enter": ["back_door"],
+      "secret": true,
+      "name": "Rook's back room",
+      "shell": "cellar",
+      "size": [16, 14],
+      "way": 8,
+      "floor": "stone",
+      "bare": true,
+      "sheet": "tale_hessa",
+      "yard": {"land": "mine", "dusk": 0.9, "door": -20, "things": []},
+      "pieces": [
+        ["wall_lamp", 6, 0, 0, -4],
+        ["wall_lamp", 10, 0, 0, -4],
+        ["counter_shop", 7, 4],
+        ["casks", 2, 2],
+        ["chest_in", 4, 2, 6],
+        ["treasure", 10, 2],
+        ["strongbox", 13, 2],
+        ["casks", 11, 7],
+        ["crate", 3, 8],
+        ["candles_three", 5, 4, 4],
+        ["letterbox", 2, 5],
+        ["stool_lantern", 2, 8],
+        ["candles_three_2", 13, 10]
+      ],
+      "folk": [],
+      "reads": {
+        "treasure": "Gold, mostly. There's a label on it: \"Aunt\".",
+        "casks": "Brandy. It says VINEGAR on every one, and on one, VINEGER.",
+        "chest_in": "It's empty. There's a note: \"You see? Honest.\"",
+        "strongbox": "His savings. Nine spoons.",
+        "letterbox": "So that's where it went. The village has been posting letters into the air since spring."
+      }
+    }
+  ]
+}

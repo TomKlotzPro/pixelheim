@@ -86,15 +86,6 @@ static func tin_lines(done: Array) -> Array:
 	return _doc()["tin" if dig_spot(done).x >= 0 else "late"]
 
 
-## What a villager has to say of the letters now (Bram's crew has cleared
-## the cliff road once they're out, until Wenna has hers), or "".
-static func news_for(npc_id: String, progression: ProgressionState) -> String:
-	var news: Dictionary = _doc()["news"]
-	if not news.has(npc_id) or scene_id() not in progression.story_seen or delivered(all()[0], progression):
-		return ""
-	return String(news[npc_id])
-
-
 ## Sela's word on paying for a bed, said in her talk until the courier's
 ## first paid night (the night the first dream comes), or "" after
 ## (PIX-672: said on waking, it made the night's plate three lines).

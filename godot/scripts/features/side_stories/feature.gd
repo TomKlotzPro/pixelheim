@@ -41,6 +41,7 @@ func before_first_map(flags: HarnessFlags) -> void:
 	for spec: String in flags.list("--chose"):
 		var quest_id := spec.get_slice(":", 0)
 		GameState.progression.quests[quest_id] = {"progress": 0, "done": true, "choice": spec.get_slice(":", 1)}
+		Pebbles.did(spec, GameState)
 		# Its find was taken on the way (the letter out of the oak).
 		for chest: Dictionary in Interactables.kept_for(quest_id):
 			GameState.world.opened_chests.append(String(chest["id"]))

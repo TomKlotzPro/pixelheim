@@ -58,6 +58,8 @@ func before_each() -> void:
 	GameState.pack = _lent.pack
 	GameState.settlement = _lent.settlement
 	GameState.progression = _lent.progression
+	# Crowned, for the council table to have its ribbons.
+	GameState.mark_seen(Crowning.CROWNED)
 	GameState.progression.quests.merge({
 		"slime_trouble": {"progress": 2, "done": false},
 		"cheese_run": {"progress": 0, "done": false},
@@ -253,7 +255,7 @@ func test_the_ring_toss_reads_large() -> void:
 func test_the_packs_numbers_stand_apart() -> void:
 	for stat: String in ["strength", "intelligence", "dexterity"]:
 		GameState.hero.stats[stat] = 188
-	GameState.pack.add_item("wolf_pelt", 300)
+	GameState.pack.add_item("wolf_pelt", 400)
 	var ring := InventoryState.create_gear("band_of_grit")
 	GameState.pack.gear.append(ring)
 	GameState.upkeep.equip(ring["uid"])

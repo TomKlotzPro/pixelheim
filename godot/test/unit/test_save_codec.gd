@@ -139,6 +139,10 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.boat = {"x": 89, "y": 18, "way": 4}
 	game.settlement.turtle = {"x": 49, "y": 86, "way": 6, "day": 12, "sx": 37, "sy": 26, "itches": 3, "free": true}
 	game.settlement.glass = {"made": 2, "kept": [{"c": 1, "r": 12, "l": 30, "d": 0, "b": 14}], "at": {"mast": {"c": 0, "r": 20, "l": 34, "d": 10, "b": 2}}, "read": 3}
+	game.settlement.wants = {"day": 12, "heard:saltmere:trade_cheese": 11, "had:saltmere:trade_cheese": 2, "thanked:saltmere": 12}
+	game.settlement.share = {"day": 12, "thanks": 30, "waits": 2}
+	game.settlement.takings = {"day": 12, "bag": 110, "mat": 286, "brought": 4}
+	game.settlement.practice = {"day": 12, "times": 2}
 	game.settlement.tales = {"last_bucket": {"beat": "spring", "day": 12, "begun": 11, "answers": {"ask": "yes"}, "kept": {"seen": 2}}, "leaning_house": {"asked": 9}}
 	game.settlement.investments = {"expansions": ["town_shop"], "savings": {"principal": 5, "earned": 1, "at": 2}, "tills": {"town_shop": {"gold": 1, "earned": 2, "at": 3}}, "venture": {"x": 1}, "keepsake": 9}
 	game.progression.story_seen.assign(["chapter_1", "ending_home"])
@@ -146,6 +150,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.progression.prologue_doused.assign([1, 2])
 	game.progression.hunted.assign(["cinderjaw"])
 	game.progression.deeds.assign(["full_set"])
+	game.progression.pebbles = {"rook_captain:split": {"day": 3, "righted": 5}, "court:tax:none": {"day": 4}}
 	game.progression.firsts.assign(["fafnyr_scale"])
 	game.progression.met = {"wolf": 3}
 	game.progression.tricks.assign(["slime", "crab"])
@@ -162,6 +167,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.wayside = {"pip_frog": 12}
 	game.world.deepest = 7
 	game.world.sledge_best = 61.4
+	game.post.loads = {"out": {"cake": {"hurt": 1, "since": 12}, "pies": {"hurt": 0, "since": 3, "at": {"mapId": "overworld", "x": 40, "y": 41}}}, "gone": {"bust": 3}, "today": {"bust": 3, "clock": 3}, "stands": {"clock": {"day": 2, "hurt": 0, "at": {"mapId": "saltmere", "x": 10, "y": 10}}}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
 	var doc := SaveCodec.to_file(state)

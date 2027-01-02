@@ -70,10 +70,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 	var shop := _shop_on(world, cell)
 	if shop == "":
 		return false
-	GameState.trade.stall_shop = shop
-	var screen := ShopScreen.new()
-	screen.tree_exited.connect(func() -> void: GameState.trade.stall_shop = "")
-	world.add_child(screen)
+	var talks := world.interaction.talks
+	talks.open_stall(shop, talks.counter_word(Catalog.one(MarketDay.keepers(GameState.town_tier()), shop, "shop")))
 	return true
 
 

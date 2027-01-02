@@ -10,7 +10,9 @@ backpay-wrong | --map home_boat --town-tier 4 --at 5,2 --day 3 --hour 11:00 --ta
 # Nobody is woken for it.
 backpay-night | --map home_boat --town-tier 4 --at 5,2 --day 3 --hour 23:00 --tale back_pay:letters --walk u --keys e,wait | envelopes=bag.7;.done.* open=none | story rooms
 # Old Tomas is out by day: he comes in from the street. The last one, and the roll is for tomorrow.
-backpay-last | --map town_shingles --town-tier 4 --at 15,9 --day 3 --hour 11:00 --tale back_pay:letters --envelopes cobb.orrin.hask.fitch.tully.ness --walk r --keys e,wait,e,wait,wait,wait,wait,wait,wait,e,wait,e,wait,e,wait,e,wait --wait 5 | tale=back_pay:wall.waits open=none | story rooms
+backpay-last | --map town_shingles --town-tier 4 --at 15,7 --day 3 --hour 11:00 --tale back_pay:letters --envelopes cobb.orrin.hask.fitch.tully.ness --walk r --keys e,wait,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,wait,e,wait,e,wait,down,wait,e,wait,e,wait --wait 5 | tale=back_pay:wall.waits open=none | story rooms
+# Four of his coppers were another man's, and may stay with the hero.
+backpay-coppers | --map town_shingles --town-tier 4 --at 15,7 --day 3 --hour 11:00 --tale back_pay:letters --envelopes cobb.orrin.hask.fitch.tully.ness --walk r --keys e,wait,e,wait,wait,wait,wait,wait,wait,wait,wait,wait,e,wait,e,wait,e,wait,down,down,wait,e,wait,e,wait --wait 5 | tale=back_pay:wall.waits open=none pebbles=0:-1/1.last.back_pay:coppers:black | story rooms
 # The roll at dusk, to its end; not by day; left in the middle, it is there another evening.
 backpay-roll | --map greyhold --town-tier 4 --at 32,17 --day 3 --hour 20:00 --tale back_pay:wall --wait 100 | tale=back_pay:told envelopes=.*stone.7 open=none | story travel
 backpay-day | --map greyhold --town-tier 4 --at 32,17 --day 3 --hour 11:00 --tale back_pay:wall --wait 3 | tale=back_pay:wall.waits envelopes=.*stone.0 open=none | story travel

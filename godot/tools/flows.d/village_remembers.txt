@@ -26,6 +26,8 @@ roofs-fr | --map town --at 21,12 --seen maren_tin,bells_collar --story roofs --w
 # five lanterns left on the square.
 after-hessa | --map town --at 8,7 --seen maren_tin,bells_collar,ending_home --keys w,e --lang en | open=dialogue_box said=Somebody put down fifty years of waiting.* remembers=.*lanterns5.* | town story
 after-hessa-once | --map town --at 8,7 --seen maren_tin,bells_collar,ending_home,said:after_shrine_keeper --keys w,e --lang en | open=dialogue_box said=I keep the shrine\..* | town story
+# Who she is, she says once: from then on a word of hers a day, before her question.
+hessa-again | --map town --at 8,7 --day 3 --hour 11:00 --seen met:shrine_keeper --keys w,e --lang en | open=dialogue_box said=A.man.came.up.* | town story
 after-hessa-before | --map town --at 8,7 --seen maren_tin,bells_collar --keys w,e --lang en | open=dialogue_box said=I keep the shrine\..* remembers= | town story
 after-odo-fr | --map town_shop --at 8,3 --seen maren_tin,bells_collar,ending_stay --keys w,e large overflow --lang fr | open=shop_screen said=Vous avez frappé à toutes les portes.* overflow=0 | town trade story lang
 after-garrick | --map blackiron --at 20,19 --seen maren_tin,bells_collar,ending_home --keys w,e --lang en | open=dialogue_box said=The board over the shaft.* | story

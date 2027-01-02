@@ -3,7 +3,7 @@ extends MapLayer
 ## areas: rooms story travel +greyhold*
 ## What Greyhold's seven left at home (BackPay), in the house of each: dusty, and as it
 ## is kept since the pay has come. And what the tale leaves at the fort: the stone in the
-## yard with a lamp a man on its step, four coppers beside Dunn's cards.
+## yard with a lamp a man on its step, four coppers beside Dunn's cards, if nobody kept them.
 
 const FAMILY := "tale_back_pay"
 const META := &"back_pay"
@@ -22,7 +22,7 @@ func build(view: MapView, slices: Slicer) -> void:
 
 static func lay(view: MapView) -> void:
 	var one := BackPay.at_home(view.data.id)
-	var now: Variant = BackPay.delivered(one["id"], GameState) if not one.is_empty() else BackPay.delivered("dunn", GameState) if view.data.id == WATCH \
+	var now: Variant = BackPay.delivered(one["id"], GameState) if not one.is_empty() else BackPay.delivered("dunn", GameState) and BackPay.COPPERS not in Pebbles.hard(GameState) if view.data.id == WATCH \
 			else [BackPay.stands(GameState), BackPay.lamps(GameState)] if view.data.id == BackPay.FORT else null
 	var before: Array = view.get_meta(META, [[], null])
 	if now == null or before[1] == now:

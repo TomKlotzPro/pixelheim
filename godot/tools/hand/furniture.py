@@ -5,6 +5,7 @@ import sys
 from things_shapes import *
 from masonry import rubble
 from rooms import strokes, nudge
+from named import GIVEN
 
 # ---- letters for what is placed by hand, one a tone, from dark to light; * + - ~ shine
 K = key(timber='012345', cocoa='ABCDE', blackiron='abcde', ash='.fghij', ivory='pqrst', wine='FGHIJ', tar='uvwxyz', moss='KLMNO', rust='UVWXYZ', gilt='6789=')
@@ -147,11 +148,14 @@ KETTLE = ['....bccb.....', '...b....b....', '...b....b....', '....bddb.....', '.
 JUG = ['..xxx..', '.xwwxv.', '..xw..v', '.yxxwv.', 'yyxxwvv', 'yxxxwv.', 'yxxwwv.', '.xwwv..']
 PLATE = ['..iihh..', '.ihhhhg.', 'ihgggghg', 'ihgiihhf', 'hhgihhhf', 'hhghhhgf', '.ghhhgf.', '..gfff..']
 TANKARD = ['.hiih..', '.hggf..', 'hihggff', 'higggf.f', 'higggff.', 'hhggff..']
+COPPER = ['........b........', '.......b.b.......', '.....bb...bb.....', '..44444444444443.', '.3aa2a22aa2a2a21.', '..3222222222221..', '..3455433322221..', '..3455333322211..', '..2344333222211..', '...23332222111...', '....222221111....']
+CU = {**K, **{str(t): C('copper', t) for t in range(6)}, 'a': C('umber', 3)}
 LADLE = ['.d.', '.c.', '.c.', '.c.', '.c.', '.c.', '.c.', 'ddc', 'dcb', '.b.']
 
 
-def hearth(frame, home=False):
-    """Sela's: field stones, a mantel out of one tree, an iron arm and the pot that is never empty. At home: a kettle, a letter kept."""
+def hearth(frame, home=False, pot=False):
+    """Sela's: field stones, a mantel out of one tree, an iron arm and the pot that is never empty. At home: a kettle, a letter kept;
+    with the `pot` bought for it, copper, as wide as the fire, something good in it."""
     c, yy, xx = canvas(46, 58)
     foot = 55
     rubble(c, 9, 8, 36, 26, 61, 2, 6, (7, 13))                               # the breast, and the flue it was cut open at
@@ -178,9 +182,20 @@ def hearth(frame, home=False):
         c.rect(x, 48, x, foot - 2, C(IRON, 3)); c.dot(x, 47, C(IRON, 4))
     c.rect(11, 35, 25, 35, C(IRON, 3)); c.rect(11, 36, 25, 36, C(IRON, 1)); c.line(11, 40, 15, 36, C(IRON, 2))          # the arm, and what hangs on it
     c.dot(22, 36, C(IRON, 3)); c.dot(23, 37, C(IRON, 2))
-    c.map(16 if home else 17, 36 if home else 37, KETTLE if home else POT, K)
-    for x in range(19, 26):                                                   # its belly, lit from below
-        c.c[44, x], c.glow[44, x] = C('ember', 3), C('ember', 4)
+    if pot:
+        c.map(14, 36, COPPER, CU)
+        for x in range(18, 27):                                               # its belly, lit from below
+            c.c[46, x], c.glow[46, x] = C('ember', 3), C('ember', 4)
+        for k, x in enumerate((18, 22, 26)):                                  # and what comes off it
+            up = (frame + 2 * k) % 6
+            for y in range(37 - up, 39 - up):
+                if y > 33:
+                    c.dot(x + (y // 2) % 2, y, C('ash', 3 - (up > 2)))
+        lay(c, lambda n: n.map(5, 34, LADLE, K), line=(S, 0))
+    else:
+        c.map(16 if home else 17, 36 if home else 37, KETTLE if home else POT, K)
+        for x in range(19, 26):                                               # its belly, lit from below
+            c.c[44, x], c.glow[44, x] = C('ember', 3), C('ember', 4)
     c.rect(2, foot - 1, 43, foot, C(S, 2)); c.rect(2, foot - 1, 43, foot - 1, C(S, 3)); c.rect(2, foot, 43, foot, C(S, 1)); worn(c, 2, 43, foot - 1, 8)  # the stone one warms one's feet on
     c.rect(15, foot - 1, 15, foot, C(S, 0)); c.rect(31, foot - 1, 31, foot, C(S, 0)); c.rect(18, foot - 1, 27, foot - 1, C('ash', 4)); c.rect(20, foot, 25, foot, C('ash', 3))
     c.rect(2, 26, 43, 32, C(T, 2)); c.rect(2, 26, 43, 26, C(T, 4)); c.rect(2, 27, 43, 27, C(T, 3)); c.rect(2, 31, 43, 32, C(T, 1)); c.rect(2, 32, 43, 32, C(T, 0))
@@ -248,7 +263,7 @@ def forge_hearth(frame):
 
 
 def cauldron(frame, other=False):
-    """Black iron on three legs, crusted where it boiled over; what is in it moves by itself. The other one is copper, and its lid stays near."""
+    """Black iron on three legs, crusted where it boiled over; what is in it moves by itself. The other one is copper, its ladle in it."""
     c, yy, xx, cx, y1 = piece(1, 1, 10, 1)
     ramp, brew_ = ('copper', 'umber') if other else (IRON, 'moss')
     tone = 2 if other else 4
@@ -265,7 +280,7 @@ def cauldron(frame, other=False):
     c.map(x - 1, 8, ['.O.', 'ONO'], {q: (C(brew_, t - other), C(brew_, t + 1)) for q, t in zip('NO', (3, 4))})
     c.rect(6, 21, 13, 21, C('ember', 1)); c.glow[21, 6:14] = C('ember', 2)
     if other:
-        lay(c, lambda n: (n.fill(ellipse(n.h, n.w, 13.4, 19.6, 3.4, 5.4), T, 2), n.fill(ellipse(n.h, n.w, 12.8, 19, 2.6, 4.4), T, 3), n.rect(12, 18, 13, 20, C(T, 1))), line=('cocoa', 0))
+        c.rect(5, 13, 5, 17, C('copper', 5)); lay(c, lambda n: rod(n, [(6, 9), (2, 1)], .7, IRON, 4), line=(IRON, 0))
         return c
     c.rect(6, 12, 6, 14, C('moss', 1)); c.rect(7, 12, 7, 13, C('moss', 0))    # where it boiled over
     c.rect(4, 14, 4, 18, C(IRON, 4))
@@ -690,6 +705,8 @@ def shelf_narrow(kind):
         c.map(5, b - 6, PLATE[:7], K)
         for k in range(3):
             c.rect(5, d - 1 - k * 2, 11, d - k * 2, C('ivory', 1)); c.rect(5, d - 1 - k * 2, 12, d - 1 - k * 2, C('ivory', 3 - (k == 0)))
+    elif kind == 3:                                                           # the cottage's whole library
+        books(c, 4, a, (3, 2, 4), 12, 8); books(c, 4, b, (2, 4, 3), 23, 8); lying(c, 4, d, (9, 8, 9), 7)
     else:
         books(c, 5, a, (3, 3, 3), 31, 8)
         lying(c, 4, b, (8, 7), 9)
@@ -1016,6 +1033,53 @@ def desk():
     c.map(22, 12, ['sssss', 'rqqrs', 'qqqqq'], K)
     c.rect(27, 12, 30, 13, C('gilt', 1)); c.rect(27, 12, 29, 12, C('gilt', 2)); f = candle(c, 28, 11, 3)
     return stand(c, 2, 1, flame=f)
+
+
+def desk_small():
+    """The right hand's: deal, one drawer, its short leg stood on a law. The ink has dried; the ruler is the mayor's."""
+    c, yy, xx, cx, y1 = piece(2, 1, 8)
+    c.rect(6, 15, 27, 20, C(OAK, 0)); leg(c, 4, 15, y1, 3, OAK, 3); leg(c, 26, 15, y1 - 3, 3, OAK, 2)
+    c.rect(24, y1 - 2, 31, y1, C('wine', 2)); c.rect(24, y1 - 2, 31, y1 - 2, C('wine', 3)); c.rect(25, y1 - 1, 31, y1 - 1, C('ivory', 3)); c.rect(24, y1, 31, y1, C('wine', 1))
+    panel(c, 10, 15, 22, 20, OAK, 2); c.rect(15, 17, 17, 17, C('gilt', 3)); c.rect(15, 18, 17, 18, C('gilt', 1))
+    top(c, 2, 7, 30, 12, 31, 2, OAK, 4)
+    c.map(6, 7, ['.sssssss', 'srrqrrrs', 'srqrrqs.', 'ssssss..'], K)
+    c.rect(15, 11, 23, 11, C('thatch', 4)); c.rect(15, 12, 23, 12, C('thatch', 2))
+    for x in (17, 19, 21):
+        c.dot(x, 11, C('thatch', 1))
+    c.map(18, 7, ['.w.', 'wvw', 'vvu'], K); c.line(19, 7, 22, 3, C('ivory', 3)); c.dot(22, 3, C('ivory', 4))
+    c.rect(25, 10, 29, 10, C('gilt', 2)); f = candle(c, 26, 9, 2)
+    return stand(c, 2, 1, flame=f)
+
+
+def named(name):
+    """What the mayor gave with a name, on a nail at home (named.py)."""
+    draw, w, h = GIVEN[name]
+    wide = 1 + (w > 14)
+    c = Cel(wide * 16 + 2, 34)
+    x, y = (c.w - w) // 2, (11 if h < 20 else 6)
+    draw(c, x, y)
+    c.rect(c.w // 2 - 1, y - 2, c.w // 2, y - 2, C(IRON, 4)); c.rect(c.w // 2 - 1, y - 1, c.w // 2, y - 1, C(IRON, 2))
+    return hang(c, wide)
+
+
+def named_two():
+    """The first two on one nail's width of wall, where a hut has no more."""
+    c = Cel(18, 34)
+    GIVEN['page'][0](c, 1, 9); c.dot(6, 9, C(IRON, 2)); c.dot(6, 8, C(IRON, 4))
+    GIVEN['key'][0](c, 9, 15)
+    c.rect(12, 13, 13, 13, C(IRON, 4)); c.rect(12, 14, 13, 14, C(IRON, 2))
+    return hang(c, 1)
+
+
+def named_three():
+    """All three together, for as long as the hero lives there: the page, and the key and the whistle under it."""
+    c = Cel(22, 34)
+    GIVEN['page'][0](c, 5, 4); c.rect(10, 2, 11, 2, C(IRON, 4)); c.rect(10, 3, 11, 3, C(IRON, 2))
+    for x, draw in ((1, 'key'), (11, 'whistle')):
+        GIVEN[draw][0](c, x, 19)
+        mid = x + GIVEN[draw][1] // 2
+        c.rect(mid, 17, mid + 1, 17, C(IRON, 4)); c.rect(mid, 18, mid + 1, 18, C(IRON, 2))
+    return hang(c, 1)
 
 
 def desk_reading():
@@ -1389,22 +1453,23 @@ def pegs(w):
 
 
 def shelf_own():
-    """A dresser cleared for what is won: three bays lined with red felt, a strip of brass under each."""
-    c, yy, xx, cx, y1 = piece(3, 1, 20)
-    x1 = 47
-    c.rect(2, 3, x1, y1, C(OAK, 2)); c.rect(4, 5, x1 - 2, 23, C('wine', 1)); c.fill((xx >= 4) & (xx <= x1 - 2) & (yy >= 5) & (yy <= 22) & (noise(c.h, c.w, 6, 21) > .56), 'wine', 0)
-    c.rect(4, 5, x1 - 2, 7, C('wine', 0)); c.rect(4, 5, x1 - 2, 5, C('ink', 0)); c.rect(4, 5, 4, 22, C('ink', 0)); c.rect(5, 21, x1 - 2, 22, C('wine', 2))
-    for x in (18, 32):
-        c.rect(x, 5, x, 22, C(OAK, 1)); c.rect(x + 1, 6, x + 1, 22, C('ink', 0))
+    """A cabinet for what is won: four bays lined with red felt, each a little wider than a thing won, a strip of brass under each."""
+    c, yy, xx, cx, y1 = piece(3, 1, 27)
+    x1, rows = 47, ((5, 21), (24, y1 - 2))
+    c.rect(2, 3, x1, y1, C(OAK, 2))
+    for top, foot in rows:
+        for a, b in ((4, 23), (26, x1 - 2)):
+            bay = (xx >= a) & (xx <= b) & (yy >= top) & (yy <= foot)
+            c.fill(bay, 'wine', 1); c.fill(bay & (noise(c.h, c.w, 6, 21 + top + a) > .56), 'wine', 0)
+            c.rect(a, top, b, top + 2, C('wine', 0)); c.rect(a, top, b, top, C('ink', 0)); c.rect(a, top, a, foot, C('ink', 0)); c.rect(a + 1, foot - 1, b, foot, C('wine', 2))
+    c.rect(24, 5, 24, y1 - 2, C(OAK, 3)); c.rect(25, 5, 25, y1 - 2, C(OAK, 1))
     c.rect(2, 3, 2, y1, C(OAK, 4)); c.rect(3, 3, 3, y1, C(OAK, 2)); c.rect(x1, 3, x1, y1, C(OAK, 0)); c.rect(x1 - 1, 3, x1 - 1, y1, C(OAK, 2))
-    c.rect(4, 23, x1 - 2, 23, C(OAK, 4)); worn(c, 4, x1 - 2, 23, 12, 7); c.rect(4, 24, x1 - 2, 25, C(OAK, 2)); c.rect(4, 26, x1 - 2, 26, C(OAK, 0))
-    for x, wide in ((10, 3), (25, 4), (40, 3)):
-        c.rect(x - wide, 24, x + wide, 24, C('gilt', 3)); c.rect(x - wide, 25, x + wide, 25, C('gilt', 1)); c.dot(x - wide + 1, 24, C('gilt', 4))
-    for a, b in ((4, 17), (19, 31), (33, 45)):
-        panel(c, a, 27, b, y1 - 2, OAK, 2); strokes(c, a + 1, 28, b - 1, y1 - 3, a, 20, (4, 8), .2); c.dot((a + b) // 2, 28, C('gilt', 2)); c.dot((a + b) // 2, 29, C('gilt', 0))
-    c.rect(2, y1 - 1, x1, y1, C(OAK, 1))
+    for _top, foot in rows:
+        c.rect(4, foot + 1, x1 - 2, foot + 1, C(OAK, 4)); worn(c, 4, x1 - 2, foot + 1, 12 + foot, 7); c.rect(4, foot + 2, x1 - 2, foot + 2, C(OAK, 1))
+        for x in (14, 36):
+            c.rect(x - 4, foot + 2, x + 3, foot + 2, C('gilt', 2)); c.dot(x - 3, foot + 2, C('gilt', 4)); c.dot(x + 3, foot + 2, C('gilt', 1))
     c.rect(1, 1, x1 + 1, 3, C(OAK, 3)); c.rect(1, 1, x1 + 1, 1, C(OAK, 4)); worn(c, 1, x1 + 1, 1, 15, 7); c.rect(1, 3, x1 + 1, 3, C(OAK, 1)); c.rect(2, 4, x1, 4, C(OAK, 0))
-    return stand(c, 3, 1, places=[[10, 22], [25, 22], [40, 22]])
+    return stand(c, 3, 1, places=[[x, foot + 1] for _top, foot in rows for x in (14, 36)])
 
 
 SOWN = [  # one trough each: (ramp, tone, how high, its flower or none), from the left
@@ -1597,6 +1662,7 @@ def herb_bed():
 def laid():
     return {**{'pegs_%d' % w: pegs(w) for w in (2, 3)}, **{'herb_trough_%d' % n: herb_trough(n) for n in range(1, 5)}, 'shelf_own': shelf_own(), 'casks': casks(), 'herb_bed': herb_bed(),
             'coal_bed': stand([coal_bed(i) for i in range(4)], 3, 1, flame=[24, 9]),
+            'desk_small': desk_small(), **{'named_' + name: named(name) for name in GIVEN}, 'named_two': named_two(), 'named_three': named_three(),
             'desk_orders': desk_orders(False), 'desk_orders_shut': desk_orders(True), 'desk_counting': desk_counting(), 'notice_dagger': notice_dagger()}
 
 
@@ -1611,13 +1677,14 @@ def everything():
         table_round, table_round_2, table_long, table_council, stool, bench, nightstand, plant_1, plant_2, log_basket, strongbox, chest_in, sacks_in, desk, desk_reading, globe,
         anvil_in, quench_tub, bellows, weapon_wall, tool_wall, arms_wall, arms_rail, armour_stand, armour_stand_2, dummy, coat_pegs, pans, star_chart, tally_wall,
         thrones, treasure, telescope, dragon_chain)}
-    out.update({'shelf_narrow_%d' % k: shelf_narrow(k) for k in (1, 2)})
+    out.update({'shelf_narrow_%d' % k: shelf_narrow(k) for k in (1, 2, 3)})
     out.update({'chair_' + k: chair(k) for k in ('front', 'back', 'left', 'right')})
     out.update({n: portrait(n) for n in SITTERS})
     out['banner_red'] = banner('wine', ['....77....', '...7887...', '..78..87..', '.78....87.', '..........', '....77....', '...7887...', '..78..87..', '.78....87.'], K)
     out['banner_blue'] = banner('tar', ['...ghg....', '..gh......', '.gh.......', '.gh....h..', '.gh.......', '..gh...g..', '...ghhg...'], K)
     out['hearth'] = stand([c for c, _ in burning], 2, 1, flame=[22, 47], candles=[burning[0][1], [25, 17]], smoke=[22, 5])
     out['hearth_home'] = stand([c for c, _ in kettle], 2, 1, flame=[22, 47], candles=[kettle[0][1]], smoke=[22, 5])
+    out['hearth_home_pot'] = stand([hearth(i, True, True)[0] for i in range(6)], 2, 1, burns='hearth', flame=[22, 47], candles=[kettle[0][1]], smoke=[22, 5])
     out['wall_lamp'] = hang([c for c, _ in lamps], 1, flame=lamps[0][1])
     out['forge_hearth'] = stand([forge_hearth(i) for i in range(4)], 3, 1, flame=[24, 31], smoke=[24, 4])
     out['cauldron'] = stand([cauldron(i) for i in range(4)], 1, 1, flame=[9, 10])

@@ -188,7 +188,7 @@ func _arrive() -> void:
 		enter()
 		return
 	var veil := ColorRect.new()
-	veil.color = UiStyle.NIGHT
+	veil.color = Iris.DARK
 	veil.position = -offset
 	veil.size = Touch.view_size(self)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE

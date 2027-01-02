@@ -186,7 +186,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		tale["begun"] = _today(state)
 		state.mark_seen(KEY + id + ":begun")
 		# Said yes to, the Next line leads there: a quest the hero follows keeps it.
-		if state.progression.tracked == "" or state.progression.tracked.begins_with(KEY):
+		if state.progression.tracked in ["", Needs.KEY + KEY + id] or state.progression.tracked.begins_with(KEY):
 			state.progression.tracked = KEY + id
 	tale.erase("asked")
 	tale["day"] = _today(state)
@@ -202,6 +202,7 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 
 ## The `answer` given at beat `beat_id`: kept, and on to where it leads. One whose
 ## `to` is "" is only « not now »: nothing is kept, and it is asked again another day.
+## One with `gold` is paid it there and then.
 static func choose(id: String, beat_id: String, answer: String, state: GameStateScript) -> void:
 	var option := Catalog.one(options(_named(id, beat_id)), answer)
 	var tale := _record(id, state)
@@ -212,6 +213,9 @@ static func choose(id: String, beat_id: String, answer: String, state: GameState
 		return
 	(tale.get_or_add("answers", {}) as Dictionary)[beat_id] = answer
 	state.mark_seen(KEY + id + ":" + answer)
+	Pebbles.did(KEY + id + ":" + answer, state)
+	state.pack.earn(int(option.get("gold", 0)))
+	state.pack_changed()
 	go_on(id, state, option.get("to", ""))
 
 

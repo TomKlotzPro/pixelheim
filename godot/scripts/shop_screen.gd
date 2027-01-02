@@ -19,12 +19,17 @@ const FRONTS := {
 	"odo": ["herbs", "red"], "smith": ["shoe", "blue"], "alchemist": ["flask", "green"], "chandler": ["herbs", "ochre"],
 	"quartermaster": ["shoe", "ochre"], "sutler": ["shoe", "green"], "caravan": ["shoe", "red"], "market_fish": ["herbs", "blue"],
 	"market_caravan": ["flask", "ochre"], "market_curios": ["flask", "blue"], "market_spice": ["herbs", "ochre"],
-	"night_oven": ["herbs", "ochre"],
+	"night_oven": ["herbs", "ochre"], "back_room": ["flask", "ochre"],
 }
 ## Where a bought thing flies: the satchel over the list, or with more tabs
 ## than leave it room, the Sell tab's.
 const SATCHEL := Vector2(339, 10)
 const SELL_TAB := Vector2(251, 6)
+## A till counted out: from the keeper's hand, so many coins, each so long after the
+## one before it.
+const HAND := Vector2(150, 62)
+const COINS := 6
+const COIN_S := 0.08
 ## Where the shelves take the mouse or a finger, in the art's pixels.
 const SHELVES := Rect2(18, 78, 188, 134)
 
@@ -39,6 +44,7 @@ var counters: Dictionary[String, CounterTab] = {
 	"Quench": QuenchTab.new(self),
 	"Craft": CraftTab.new(self),
 	"Home": HomeTab.new(self),
+	"Lean": LeanTab.new(self),
 }
 ## Sell's own, for the question it asks (how many, all the junk).
 var selling: SellTab = counters["Sell"]
@@ -79,6 +85,11 @@ func _open() -> void:
 	tree_exiting.connect(func() -> void:
 		GameState.trade.sold_here.clear()
 		GameState.trade.bought_here.clear())
+	match Leaning.stands(shop_id, GameState):
+		"down":
+			greeting = Leaning.of(shop_id)["says"]
+		"after":
+			greeting = Leaning.of(shop_id)["after"]
 	if greeting == "":
 		greeting = shop["greeting"]
 
@@ -103,6 +114,22 @@ func _open() -> void:
 	if Town.deeds().has(GameState.world.map_id) and get_tree().current_scene.has_method("hint"):
 		get_tree().current_scene.hud.hint("deed")
 	refresh()
+	if collected > 0:
+		_count_out(collected)
+
+
+## The till from the keeper's hand into the purse, a coin after another, and what it
+## held by the sum until the next deal: told in their bubble alone, it passed for the
+## greeting that is there every day.
+func _count_out(gold: int) -> void:
+	Sound.play("coin_gain")
+	var on := sheet("gold")
+	var purse: Array = marks["gold"]["box"]
+	var ends := span(on.get_child(0) as Label).y
+	word(on, marks["gold"], "+" + Text.thousands(gold), UiStyle.GAIN, true, Vector2(ends + 4.0 - float(purse[0]), 0)).name = "counted"
+	var coins := create_tween()
+	for coin in COINS:
+		coins.tween_callback(fly.bind(art("shared/coin"), HAND, Vector2(float(purse[0]) - 10.0, float(purse[1]) + 4.0))).set_delay(COIN_S)
 
 
 ## The tab that is open.
@@ -121,8 +148,27 @@ func _front(sprite: String) -> void:
 		face.position = Vector2(marks["face"][0], marks["face"][1]) * Book.PX
 		face.size = Vector2(marks["face"][2], marks["face"][3]) * Book.PX
 		face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		face.name = "face"
 		scene.add_child(face)
 	scene.add_child(piece("shop/awning_" + String(front[1])))
+
+
+## The stall as it is leaned on, with everything on it.
+func leaned() -> void:
+	Sound.play("cart_tips")
+	_say()
+	if GameState.settings.reduce_motion:
+		return
+	for of: String in ["scene", "stall", "shelves"]:
+		var on := sheet(of)
+		var tween := on.create_tween()
+		for by: float in [3.0, -2.0, 1.0, 0.0]:
+			tween.tween_property(on, "position:y", by * Book.PX, 0.06)
+
+
+## The keeper's face at the sight of what their place was short of.
+func please() -> void:
+	(sheet("scene").get_node("face") as TextureRect).texture = Faces.of(String(Economy.shop(shop_id)["sprite"]), "!")
 
 
 func _command(event: InputEvent) -> Callable:
@@ -401,8 +447,12 @@ func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 		var picture := ItemIcons.texture(one["icon"])
 		row.add_child(icon(picture if able else SkillsScreen.pencilled(picture, "far"), m["icon"][0], m["icon"][1]))
 	var notes: PackedStringArray = []
+	# What this place is short of has its slate there in place of a note.
+	if one.has("missed"):
+		var slate := Slate.tag(one["missed"])
+		row.add_child(Book.drawn(slate, Vector2(float(m["worth"]["box"][0]), m["icon"][1]) - Vector2(slate.get_width(), slate.get_height() / 2.0).round()))
 	for note: String in [one.get("tag", ""), one.get("note", "")]:
-		if note != "":
+		if note != "" and not one.has("missed"):
 			notes.append(note.trim_prefix("(").trim_suffix(")"))
 	var note := "  ".join(notes)
 	var down := Vector2(0, 0.0 if note != "" else float(m["alone"]))
@@ -456,7 +506,7 @@ func _card(row: Dictionary) -> Dictionary:
 		var sum := int(row["cost"])
 		var after := GameState.pack.gold + (sum if tabs[tab] == "Sell" else -sum)
 		numbers.append({"label": Text.t("Short by") if after < 0 else Text.t("Gold after"), "now": Text.thousands(absi(after))})
-	if not item.is_empty():
+	if not item.is_empty() and not row.has("no_thing"):
 		numbers.append({"label": Text.t("Weight"), "now": str(int(item["weight"]))})
 	return out
 

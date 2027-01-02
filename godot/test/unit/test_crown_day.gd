@@ -39,7 +39,7 @@ func test_the_road_to_the_crown_is_told() -> void:
 
 func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 	state.mark_seen(Crowning.CROWNED)
-	assert_eq(_steps(), ["Mira the Weaver is waiting before the throne.", "Next at the council table: Fenwick, captain (1500 gold)"])
+	assert_eq(_steps(), ["Mira the Weaver is waiting before the throne.", "Next at the council table: Fenwick, captain (600 gold)"])
 	assert_eq(CrownDay.lead(state)["who"], "settler_mira")
 	_at(3, 14)
 	assert_eq(CrownDay.lead(state)["title"], "The council table", "nobody has signed at it yet")
@@ -53,7 +53,7 @@ func test_the_crowns_morning_and_the_table_until_all_is_signed() -> void:
 	Guard.take(state)
 	for work: Dictionary in Town.royal()["works"]:
 		Royal.order(work["id"], state)
-	assert_eq(_steps(), ["Send the company out: The east road (1000 gold)"], "all signed, all told")
+	assert_eq(_steps(), ["Send the company out: The east road (600 gold)"], "all signed, all told")
 
 
 ## From the first camp to the country, something to go and do is always told:
@@ -75,7 +75,7 @@ func test_the_realm_is_told_from_the_first_camp_to_the_country() -> void:
 	assert_eq(CrownDay.lead(state), {}, "they are out")
 	for id: String in ["orcs", "trolls", "turncoats", "yetis"]:
 		Realm.free_camp(id, state)
-	assert_eq(CrownDay.lead(state)["step"], "Next at the council table: Odd and Even (2400 gold)", "nobody to lead to those left")
+	assert_eq(CrownDay.lead(state)["step"], "Next at the council table: Odd and Even (1200 gold)", "nobody to lead to those left")
 	for entry: Dictionary in Realm.camps():
 		Realm.free_camp(entry["id"], state)
 	assert_eq(CrownDay.lead(state), {}, "the rest can wait")

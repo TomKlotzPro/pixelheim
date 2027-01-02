@@ -71,6 +71,13 @@ const LOOK_TICKS := 6
 var _look := []
 var _look_from := []
 var _look_until := 0
+## What is at hand on another side of them, kept so long while they stand there:
+## with their animal by, every feature is asked for every cell round them, half a
+## frame in a browser.
+const HAND_TICKS := 60
+var _hand := Things.NOWHERE
+var _hand_from := []
+var _hand_until := 0
 
 
 func _look_ahead(faced: Vector2i) -> Array:
@@ -79,7 +86,7 @@ func _look_ahead(faced: Vector2i) -> Array:
 		var kind := interaction.things.takes(faced)
 		_look = [kind, _prompt_target(faced, kind), faced]
 		if kind == &"" and not (_look[1] as Rect2).has_area():
-			var by := interaction.at_hand()
+			var by := _at_hand()
 			if by != Things.NOWHERE:
 				kind = interaction.things.takes(by)
 				_look = [kind, _prompt_target(by, kind), by]
@@ -88,9 +95,20 @@ func _look_ahead(faced: Vector2i) -> Array:
 	return _look
 
 
+func _at_hand() -> Vector2i:
+	var from := [world.map, world.player.position, interaction.for_pet()]
+	if from != _hand_from or Engine.get_physics_frames() >= _hand_until:
+		# Walking on, only what is taken by hand.
+		_hand = interaction.at_hand() if world.player.velocity == Vector2.ZERO else interaction.things.at_hand()
+		_hand_from = from
+		_hand_until = Engine.get_physics_frames() + HAND_TICKS
+	return _hand
+
+
 ## E pressed: the tag dips under the finger, and what it did shows at once.
 func look_again() -> void:
 	_look_from = []
+	_hand_from = []
 	if not GameState.settings.reduce_motion:
 		_slide = DIPS
 

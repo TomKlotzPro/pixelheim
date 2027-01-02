@@ -91,6 +91,13 @@ func top() -> float:
 	return minf(FOOT + 4.0 - HudCorner.PLATE.y + HudCorner.TUBES, skills_row.position.y - HudSlots.CAP_RISE)
 
 
+## The middle of the foot they leave bare, between the hero's corner (their
+## animal's face beside it) and the skills, for the lantern of a long wait
+## (Loading.touch).
+func bare() -> float:
+	return roundf(((animal if animal.visible else plate as Control).get_rect().end.x + skills_row.position.x) / 2.0)
+
+
 ## Where the pieces stand on the screen now, for a screen's words to keep off:
 ## nowhere while a talk or the dawn puts the dock aside. The hero's corner is
 ## two of them (HudCorner.corner_pieces).
@@ -124,6 +131,9 @@ func _book() -> Button:
 	menu_button.add_child(name)
 	menu_button.add_child(HudArt.piece("envelope", Vector2(26, 40)))
 	points = HudArt.piece("seal", Vector2(50, -14))
+	# It hangs past the book, where a click did nothing (Tom).
+	points.mouse_filter = Control.MOUSE_FILTER_STOP
+	UiStyle.clicks(points, func() -> void: menu.open_waiting())
 	points_label = HudArt.figure(Rect2(0, -1, 40, 40), HudArt.ON_BRASS, Color("5a180e"))
 	points.add_child(points_label)
 	menu_button.add_child(points)

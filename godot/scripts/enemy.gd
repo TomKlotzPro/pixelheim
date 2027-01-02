@@ -319,6 +319,9 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 				_chase(aim, delta)
 		EnemyState.CAST, EnemyState.PILE:
 			velocity = Vector2.ZERO
+		EnemyState.YIELD:
+			velocity = Vector2.ZERO
+			face(to_player)
 		EnemyState.ATTENTION:
 			_stand_to_attention(delta)
 		EnemyState.HOMEWARD:
@@ -332,8 +335,11 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 				velocity = Vector2.ZERO
 				alert_left -= delta
 			elif player.dead or Packs.calmed(global_position, player.global_position):
-				# Far enough: it calms down and walks home, as from a chase.
-				enter(EnemyState.HOMEWARD)
+				if flight.for_good:
+					flight.gone()
+				else:
+					# Far enough: it calms down and walks home, as from a chase.
+					enter(EnemyState.HOMEWARD)
 			else:
 				flight.flee(to_player)
 		_:
@@ -341,6 +347,9 @@ func _act(to_player: Vector2, delta: float) -> Vector2:
 			var sees: bool = world.foes.can_notice(self) if peace.comes_in == INF else peace.comes(delta)
 			if not player.dead and sees and route.can_reach(to_player):
 				if EnemyFlight.flees_from(fighter, GameState.hero.level, flight.held_to_fight()):
+					flight.take_fright(to_player)
+				elif flight.cowed():
+					flight.resign()
 					flight.take_fright(to_player)
 				else:
 					notice()
@@ -370,7 +379,7 @@ func _show_step(from: Vector2, delta: float) -> void:
 	if velocity.length() > 1 or stance.gave:
 		gait.walk(facing, (global_position - from).length(), delta)
 	elif gait.rest(delta) or not gait.walking:
-		play(peace.pose if state == EnemyState.IDLE else "idle")
+		play(peace.pose if state == EnemyState.IDLE else "yields" if state == EnemyState.YIELD else "idle")
 
 
 ## How many times its kind it is to fight: as the story sizes it (the Night of
@@ -636,6 +645,8 @@ func enter(to: int) -> bool:
 			route.fresh_hunt()
 		EnemyState.FLEE:
 			flight.begin()
+		EnemyState.YIELD:
+			wounds.give_up()
 	return true
 
 

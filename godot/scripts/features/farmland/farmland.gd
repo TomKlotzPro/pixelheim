@@ -89,9 +89,8 @@ const PIECES := [
 	{"art": "woodpile", "cell": Vector2i(48, 58), "set": "farmstead", "age": 3},
 	{"art": "well_small", "cell": Vector2i(61, 58), "set": "farmstead", "age": 3},
 	# The City: the full farmland.
-	{"grows": "orchard_pear", "cell": Vector2i(35, 59), "set": "orchard", "age": 4},
+	{"grows": "orchard_pear", "cell": Vector2i(40, 59), "set": "orchard", "age": 4},
 	{"grows": "orchard_plum", "cell": Vector2i(45, 61), "set": "orchard", "age": 4},
-	{"grows": "orchard_apple", "cell": Vector2i(34, 61), "set": "orchard", "age": 4},
 	{"grows": "bush_berry", "cell": Vector2i(46, 58), "set": "orchard", "age": 4},
 	{"art": "handcart", "cell": Vector2i(58, 58), "set": "farmstead", "age": 4},
 	{"art": "basket", "cell": Vector2i(50, 58), "set": "farmstead", "age": 4},
@@ -221,7 +220,7 @@ static func fence(rect: Rect2i, gate: Vector2i) -> Array[Dictionary]:
 
 
 ## The report's farmland=: the town's age, the pieces laid by set (`pieces`,
-## the view's dressing) and the cells dug (`soil`): 4:farmstead10,field48,orchard10,pasture17,soil48,wayside4.
+## the view's dressing) and the cells dug (`soil`): 4:farmstead10,field48,orchard9,pasture17,soil48,wayside4.
 static func describe(pieces: Array, soil: int) -> String:
 	var sets := {"soil": soil}
 	for piece: Dictionary in pieces:

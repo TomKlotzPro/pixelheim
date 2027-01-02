@@ -93,8 +93,10 @@ func test_an_order_another_name_and_another_beside_them() -> void:
 	assert_eq(Pets.asked(town, "dog"), Pets.BACK)
 	_on(page, "name", "dog")
 	page._act()
+	assert_false(page.button.visible, "E is a letter there")
 	page.field.text = "  Noisette "
 	page._written()
+	assert_true(page.button.visible)
 	assert_eq(Pets.kept(town, "dog")["name"], "Noisette")
 	page._act()
 	page.field.text = " "

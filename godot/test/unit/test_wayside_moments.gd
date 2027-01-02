@@ -37,9 +37,10 @@ func test_ten_moments_each_a_someone_two_answers_that_pay_a_little_and_an_after(
 			assert_false(Npcs.by_id(String(moment["npc"]), []).is_empty(), "%s: %s lives in the data" % [id, moment["npc"]])
 		var lines: Array = moment["lines"]
 		assert_between(lines.size(), 1, 3, "%s: a word or two before the question" % id)
-		for line: String in lines + [moment["after"]]:
-			assert_lte(line.length(), 125, "%s: short: %s" % [id, line])
 		var options: Array = moment["options"]
+		var afters: Array = [moment["after"]] if moment.has("after") else options.map(func(option: Dictionary) -> String: return option["after"])
+		for line: String in lines + afters + ([moment["with"]["after"]] if moment.has("with") else []):
+			assert_lte(line.length(), 125, "%s: short: %s" % [id, line])
 		assert_eq(options.size(), 2, "%s: a small choice" % id)
 		for option: Dictionary in options:
 			assert_lte(String(option["label"]).length(), 32, "%s: an answer fits its button" % id)
@@ -49,7 +50,8 @@ func test_ten_moments_each_a_someone_two_answers_that_pay_a_little_and_an_after(
 			assert_eq(option.has("stamped"), (option["reward"] as Dictionary).get("stamp", false), "%s:%s a line without the stamp" % [id, option["id"]])
 			var reward: Dictionary = option["reward"]
 			assert_true(reward.has("gold") or reward.has("xp") or reward.has("itemId") or reward.has("stamp"), "%s:%s pays something" % [id, option["id"]])
-			assert_lte(int(reward.get("gold", 0)), 15, "%s:%s a little gold" % [id, option["id"]])
+			# A hard way out is worth being tempted by.
+			assert_lte(int(reward.get("gold", 0)), 150 if int(Pebbles.deed(WaysideMoments.deed(id, option["id"])).get("weighs", 0)) < 0 else 15, "%s:%s a little gold" % [id, option["id"]])
 			assert_lte(int(reward.get("xp", 0)), 10, "%s:%s a little XP" % [id, option["id"]])
 			if reward.has("itemId"):
 				assert_false(Catalog.item(String(reward["itemId"])).is_empty(), "%s:%s gives a real thing" % [id, option["id"]])
@@ -72,14 +74,14 @@ func test_every_spot_stands_by_a_road_on_clear_ground() -> void:
 				MapView.new(drawn, null).plan(drawn.spawn)
 				maps[map_id] = drawn
 			var map: MapData = maps[map_id]
-			var at := moment.merged({"map": map_id, "cell": Vector2i(int(spot[1]), int(spot[2])), "prop_cell": Vector2i(int(spot[3]), int(spot[4]))})
+			var at := WaysideMoments.at_spot(moment, spot)
 			var cell: Vector2i = at["cell"]
 			var where := "%s at %s:%s" % [moment["id"], map_id, cell]
 			var kept := Hamlet.kept_on(map, {})
 			var spots := Farmlands._spots(map)
 			var beside := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT].any(func(step: Vector2i) -> bool: return map.tile_at(cell + step) == "path")
 			assert_true(beside, where + " beside a road")
-			for each: Vector2i in [cell] + WaysideMoments.prop_cells(at):
+			for each: Vector2i in WaysideMoments.cells(at):
 				assert_true(map.is_walkable(each), "%s: %s on open ground the map's dressing left clear" % [where, each])
 				assert_does_not_have(Hamlet.WAYS, map.tile_at(each), "%s: %s off the road" % [where, each])
 				assert_false(kept.has(each), "%s: %s off the packs, the chests, the patches and the ways in" % [where, each])
@@ -188,15 +190,45 @@ func test_whoever_waits_by_the_road_is_away_from_home() -> void:
 	assert_eq(WaysideMoments.placed(town, "town", {}), town, "no moment, nobody away")
 
 
+## Somebody in trouble (Pebbles): a kind way out and a hard one, each a deed; they come
+## every other time; the two on the road are two, and what stood there shows what was done.
+func test_somebody_in_trouble() -> void:
+	var troubles := WaysideMoments.moments().filter(WaysideMoments.troubled)
+	assert_eq(troubles.map(func(moment: Dictionary) -> String: return moment["id"]), ["cart_ditch", "one_blanket", "bridge_toll"])
+	for moment: Dictionary in troubles:
+		var weighs: Array = moment["options"].map(func(option: Dictionary) -> int: return int(Pebbles.deed(WaysideMoments.deed(moment["id"], option["id"]))["weighs"]))
+		assert_true(weighs[0] > 0 and weighs[1] < 0, "%s: kind, or hard" % moment["id"])
+		assert_lt(int(moment["options"][0]["reward"].get("gold", 0)), int(moment["options"][1]["reward"]["gold"]), "%s: the hard way pays more" % moment["id"])
+		for piece: String in [moment["prop"]["art"]] + moment["prop"]["then"].values():
+			assert_true(HamletArt.ours(piece), piece)
+			assert_eq(HamletArt.size(piece), HamletArt.size(moment["prop"]["art"]), "%s stands in its stead" % piece)
+	var dealt := range(300).map(func(day: int) -> Dictionary: return WaysideMoments.dealt(day, {}, {})).filter(func(moment: Dictionary) -> bool: return not moment.is_empty())
+	assert_between(dealt.filter(WaysideMoments.troubled).size() * 100 / dealt.size(), 40, 75, "every other time, and now and then besides")
+	var blanket := WaysideMoments.at_spot(WaysideMoments.moment("one_blanket"), WaysideMoments.moment("one_blanket")["at"][0])
+	var there := WaysideMoments.placed([], Routes.MAP, blanket)
+	assert_eq(there.map(func(who: Dictionary) -> String: return who["name"]), ["Fenna the Bard", "Sir Rowan"])
+	assert_eq(there[1]["asks"]["name"], "Fenna the Bard", "she does the talking")
+
+
+func test_an_answer_is_a_deed_and_shows() -> void:
+	var toll := WaysideMoments.moment("bridge_toll")
+	assert_eq(WaysideMoments.art(toll), "roadside_toll")
+	state.questing.wayside("bridge_toll", "off", Routes.MAP)
+	assert_eq(Pebbles.colour("wayside:bridge_toll:off", state), Pebbles.WHITE)
+	GameState.progression.pebbles["wayside:bridge_toll:off"] = {"day": 0}
+	assert_eq([WaysideMoments.answer(toll)["id"], WaysideMoments.art(toll)], ["off", "roadside_toll_off"])
+	GameState.progression.pebbles.erase("wayside:bridge_toll:off")
+
+
 func test_an_answer_pays_and_only_the_day_is_kept() -> void:
 	var gold: int = state.pack.gold
-	var plate: String = state.questing.wayside("cart_ditch", "shove", Routes.MAP)
-	assert_eq(state.pack.gold, gold + 12)
-	assert_string_contains(plate, "12")
+	var plate: String = state.questing.wayside("cart_ditch", "cart", Routes.MAP)
+	assert_eq(state.pack.gold, gold + 140)
+	assert_string_contains(plate, "140")
 	assert_eq(state.world.wayside, {"cart_ditch": Gathering.day_of(state.world.steps)}, "the day it was done")
-	assert_eq(state.questing.wayside("cart_ditch", "unload", Routes.MAP), "", "done once")
-	assert_eq(state.pack.gold, gold + 12, "and paid once")
-	assert_true(state.last_deed.is_empty(), "a cart in a ditch is nobody's news")
+	assert_eq(state.questing.wayside("cart_ditch", "shove", Routes.MAP), "", "done once")
+	assert_eq(state.pack.gold, gold + 140, "and paid once")
+	assert_true(state.last_deed.is_empty(), "a cart in the mud is nobody's news but the jar's")
 	state.questing.wayside("pip_frog", "frog", Routes.MAP)
 	assert_eq(int(state.pack.items.get("apple", 0)), 1, "Pip's pocket apple")
 	assert_eq(state.last_deed, {"kind": "wayside", "of": "pip_frog"}, "Pip home is news")

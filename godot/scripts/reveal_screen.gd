@@ -113,6 +113,7 @@ func _set_out() -> void:
 				rise.world = world
 				rise.project_id = stops[i].get("project", "")
 				rise.grown_from = stops[i].get("grown_from", "")
+				rise.raises = stops[i].get("raises", Rect2i())
 				view.ground.add_child(rise)
 				_rises[i] = rise
 			for who: Dictionary in stops[i].get("folk", []):
@@ -170,6 +171,10 @@ func _change_town() -> void:
 				grows += 1
 				# Its own stop has it down, no other.
 				fresh.erase(world.view.houses.get(rect))
+	# So has a wing's.
+	for stop in stops:
+		if stop.has("raises"):
+			fresh.erase(world.view.houses.get(stop["raises"]))
 	var seen := get_viewport().get_visible_rect().size / world.camera_rig.camera.zoom + Vector2.ONE * MapView.TILE * 2
 	for i in range(_index, stops.size()):
 		if i != _index and not stops[i].has("raises") and not stops[i].has("age"):
@@ -228,7 +233,12 @@ func _stand_in(who: Dictionary) -> Npc:
 ## other (Maren told a courier who wasn't there they were one of hers).
 func _bring_hero(stop: Dictionary) -> void:
 	var to: Vector2 = stop["hero"] - stop["at"]
-	_hero_was.assign([] if stop.get("stays", false) else [world.player.position, world.player.facing])
+	# Where they were before the first of them, when one stop after another has
+	# them somewhere.
+	if stop.get("stays", false):
+		_hero_was.clear()
+	elif _hero_was.is_empty():
+		_hero_was.assign([world.player.position, world.player.facing])
 	_stand_hero(stop["hero"], -to)
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		if villager.position == stop["at"]:

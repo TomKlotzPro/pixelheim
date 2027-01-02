@@ -281,7 +281,7 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 		if name == place or named.has(name):
 			continue
 		named[name] = true
-		out.append({"text": name, "at": Vector2(cell) + Vector2(0.5, 0.5), "way": true})
+		out.append({"text": name, "at": Vector2(cell) + Vector2(0.5, 0.5), "way": true, "leads": to["mapId"]})
 	if map.id == Offing.MAP:
 		for id: String in Offing.ISLES:
 			if Offing.is_charted(id, seen):

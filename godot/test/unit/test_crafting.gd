@@ -32,7 +32,7 @@ func test_each_trade_starts_at_level_one() -> void:
 
 
 func test_wolves_carry_pelts_and_fafnyr_his_scales() -> void:
-	state.roll = func() -> float: return 0.4
+	state.roll = func() -> float: return 0.3
 	var won: Dictionary = state.spoils.defeat_monster(Bestiary.spawn("wolf"), "forest", "", 1)
 	# PIX-245: the pelt floats up from the wolf.
 	assert_true(won["gains"]["items"].any(func(item: Dictionary) -> bool: return item["id"] == "wolf_pelt" and item["name"] == "Wolf Pelt"))
@@ -75,7 +75,8 @@ func test_a_trade_level_is_announced() -> void:
 
 
 func test_a_missing_material_says_where_it_comes_from() -> void:
-	assert_eq(Economy.where_to_find("wolf_pelt"), "Wolf Pelt: Dire Wolf, 50% (the Whispering Forest, the Sunken Marsh, the Mountain Road)")
+	assert_eq(Economy.where_to_find("wolf_pelt"), "Wolf Pelt: sold by Merchant Odo")
+	assert_eq(Economy.where_to_find("imp_horn"), "Imp Horn: now and then in loot in the Mirefen, the Kings' Vault")
 	assert_eq(Economy.where_to_find("marsh_reed"), "Marsh Reed: picked from patches and foraged after fights in the Sunken Marsh")
 	# Fafnyr's scales lie on his old hoard (PIX-257), no old floor named.
 	assert_eq(Economy.where_to_find("dragon_scale"), "Dragon Scale: in a chest in the Kings' Vault")

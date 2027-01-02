@@ -232,6 +232,8 @@ func _run_test_harness() -> void:
 	# `--dissolve-at S`: a door's dissolve held S seconds in (PIX-269).
 	if flags.has("--dissolve-at"):
 		Dissolve.held_at = float(flags.value("--dissolve-at"))
+	if flags.has("--iris-at"):
+		Iris.held_at = float(flags.value("--iris-at"))
 	# `--sleep-at S,S`: a night's sleep held at each of those seconds.
 	if flags.has("--sleep-at"):
 		SleepScene.stops.assign(Array(flags.value("--sleep-at").split(",")).map(func(second: String) -> float: return float(second)))

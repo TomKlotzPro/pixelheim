@@ -1,0 +1,4 @@
+# What each place lacks: its report fields, `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+wants | what the hero knows each place lacks today and how many more of it it pays well for (Wants): saltmere.trade_cheese.2,saltmere.marsh_reed.2

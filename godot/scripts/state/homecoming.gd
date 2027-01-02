@@ -45,7 +45,7 @@ static func chosen(progression: ProgressionState) -> String:
 
 
 ## Whether the dragon's night is behind this hero: freed at dawn (the
-## collar off). The City asks it (town.json's `freed`).
+## collar off). No age of the town asks it.
 static func dragon_done(progression: ProgressionState) -> bool:
 	return Bells.over(progression)
 

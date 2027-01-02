@@ -145,18 +145,49 @@ func test_a_kill_pays_xp_and_gold_and_clears_the_spawn() -> void:
 
 
 func test_foraging_and_drops_land_in_the_pack() -> void:
-	# drop: chance yes, stack, apple; forage: yes, double yes
-	state.roll = _dice([0.1, 0.9, 0.5, 0.1, 0.1])
+	# drop: chance yes, stack, apple; forage: yes
+	state.roll = _dice([0.1, 0.9, 0.5, 0.1])
 	var won: Dictionary = state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("slime")), "forest", "", 1)
 	assert_eq(state.pack.items["apple"], 1)
-	assert_eq(state.pack.items["forest_herb"], 2)
+	assert_eq(state.pack.items["forest_herb"], 1)
 	# PIX-245: the drop and the herbs float up from the slime.
 	assert_eq(won["gains"]["items"], [
 		{"id": "apple", "count": 1, "rarity": "common", "name": "Apple"},
-		{"id": "forest_herb", "count": 2, "rarity": "common", "name": "Forest Herb"},
+		{"id": "forest_herb", "count": 1, "rarity": "common", "name": "Forest Herb"},
 	])
 	assert_true(won["lines"].is_empty(), "no forage line: %s" % [won["lines"]])
 	assert_eq(state.hero.jobs["foraging"]["xp"], 5)
+
+
+## Tom: too many materials fell, and the pack was soon past what one can carry.
+## A pack of three leaves one or two, and fifteen foes of anywhere weigh less than
+## a fifth of what a mage carries.
+func test_what_falls_leaves_room_in_the_pack() -> void:
+	state.new_game("Robin", "mage")
+	var carries := Skills.carry_capacity(state.hero, state.pack)
+	var materials := Bestiary.region_materials()
+	for region_id: String in materials:
+		var found := Bestiary.forage_chance(10)
+		var heavy := found * int(Catalog.item(materials[region_id])["weight"])
+		var mix: Array = Bestiary.region(region_id)["monsters"]
+		var all: int = mix.reduce(func(sum: int, one: Dictionary) -> int: return sum + int(one["weight"]), 0)
+		for one: Dictionary in mix:
+			for carried: Dictionary in Bestiary.drops_of(one["monsterId"]):
+				var often := float(carried["chance"]) * int(one["weight"]) / all
+				found += often
+				heavy += often * int(Catalog.item(carried["itemId"])["weight"])
+		assert_lt(found * 3.0, 2.3, "%s: a pack of three" % region_id)
+		assert_lt(heavy * 15.0, carries / 5.0, "%s: fifteen foes" % region_id)
+
+
+## What somebody waits for still falls for sure, until there is enough of it.
+func test_a_material_asked_for_falls_for_sure() -> void:
+	state.roll = func() -> float: return 0.99
+	var wants: Dictionary = Quests.all().filter(func(quest: Dictionary) -> bool: return quest["objective"].get("itemId", "") == "grave_moss")[0]
+	state.progression.quests[wants["id"]] = {"progress": 0, "done": false}
+	for felled in 5:
+		state.spoils.defeat_monster(Bestiary.wild(Bestiary.spawn("ghost")), "mire", "", 1)
+	assert_eq(state.pack.items.get("grave_moss", 0), int(wants["objective"]["count"]))
 
 
 func test_the_manor_garden_ripens_on_the_sixth_win() -> void:

@@ -105,6 +105,9 @@ func test_the_captain_calls_in_vain_and_signs_once_all_are_told() -> void:
 	assert_true(Garrison.unanswered("hollow_captain", all))
 	assert_false(Garrison.unanswered("greymaw", all), "nobody else's call")
 	var said := ["he staggers", "stand down", "my watch is over"]
+	assert_eq(Garrison.signed("hollow_captain", said, none), [said[0]] + Garrison.doc()["unwritten"], "nobody has written him a line yet")
+	for progression: ProgressionState in [none, all]:
+		progression.quests["letter_hale"] = {"progress": 1, "done": true}
 	assert_eq(Garrison.signed("hollow_captain", said, none), said)
 	assert_eq(Garrison.signed("hollow_captain", said, all), [said[0], Garrison.doc()["signs"], said[1], said[2]])
 	assert_eq(said.size(), 3, "his own words are left as they were")

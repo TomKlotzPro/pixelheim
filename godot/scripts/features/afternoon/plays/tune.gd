@@ -5,7 +5,7 @@ extends AfternoonPlay
 ## shine, and the hero answers with the same ones, stood under each. Three
 ## tunes, a note longer each time; one nobody answers is played again.
 
-const LINE := Vector2(28, 15)
+const LINE := Vector2(28, 20)
 ## Each bottle's note; those played, and their place from the line's middle.
 const NOTES := [0.75, 0.84, 1.0, 1.12, 1.26, 1.5]
 const USED := [0, 2, 4, 5]

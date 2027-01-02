@@ -45,7 +45,7 @@ func wear(at_age: int) -> void:
 	super(at_age)
 	_behind = Vector2.ZERO
 	if _glow == null and _knows("nine_lives"):
-		_glow = Lights.make(Vector2(0, _top() / 2.0), GLOWS, MOONLIT[Pets.kept(GameState.settlement, id)["coat"]], GLOW_ENERGY)
+		_glow = Lights.make(Vector2(0, head_y() / 2.0), GLOWS, MOONLIT[Pets.kept(GameState.settlement, id)["coat"]], GLOW_ENERGY)
 		_glow.set_meta("pulse", true)
 		add_child(_glow)
 
@@ -95,7 +95,7 @@ func _nose_about() -> void:
 	if near_one.is_empty() or _smelt.has(near_one["id"]):
 		return
 	_smelt[near_one["id"]] = true
-	world.fx.float_text(Text.t("%s smells something") % called, global_position + Vector2(0, _top()), UiStyle.GOLD)
+	world.fx.float_text(Text.t("%s smells something") % called, global_position + Vector2(0, head_y()), UiStyle.GOLD)
 
 
 func _counts_more(_foe: Enemy, first: bool) -> float:

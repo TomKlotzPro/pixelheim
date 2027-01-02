@@ -128,9 +128,9 @@ func test_a_grown_town_never_skips_the_mountain() -> void:
 	assert_eq(_next(), "confession")
 
 
-## Maren's letters are roads of their own (`anyOrder`): the road begun is gone
-## down to its end, then the first letter left is next, and the four keepsakes
-## go home to her once there are four.
+## A name in the village opens every road (Gates), so Maren's letters go out in
+## any order: the road begun is gone down to its end, then the first letter left
+## is next, and the four keepsakes go home to her once there are four.
 func test_the_letters_go_out_in_any_order() -> void:
 	var done := {"progress": 1, "done": true}
 	state.progression.quests["letter_aske"] = done
@@ -144,6 +144,45 @@ func test_the_letters_go_out_in_any_order() -> void:
 	assert_eq(_next(), "letter_wenna", "back to the first of those left")
 	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
 	assert_eq(_next(), "gate", "the four of them won: home to Maren")
+
+
+## The letters' chapters are told in the order they were begun, and no number
+## comes before the one under it.
+func test_the_letters_chapters_are_numbered_as_they_are_begun() -> void:
+	var told := func(number: int) -> int: return MainQuest.told_as(number, state.progression, state.settlement)
+	assert_eq([1, 4, 6].map(told), [1, 2, 6], "the first letter carried is chapter 2, whichever it is")
+	state.progression.story_seen.append_array(["chapter_1", "chapter_4", "chapter_2"])
+	assert_eq([2, 3, 4, 5].map(told), [3, 4, 2, 4], "Hale's, then Wenna's, then the next")
+	state.progression.story_seen.assign(["chapter_5"])
+	for quest_id: String in ["letter_wenna", "letter_pell", "letter_hale"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	assert_eq(told.call(5), 5, "three carried before there were any pages")
+
+
+## Maren's tin left until her house stands again: its step has words for that.
+func test_the_tin_left_until_her_house_stands() -> void:
+	state.progression.quests["slime_trouble"] = {"progress": 3, "done": true}
+	assert_string_contains(MainQuest.next_step(state.progression, state.settlement)["text"], "what's left of her house")
+	state.settlement.projects.assign(["the_inn"])
+	assert_eq(_next(), "tin")
+	assert_string_contains(MainQuest.next_step(state.progression, state.settlement)["text"], "tin box")
+
+
+## The lamps are asked for while the board has them: not before the village's
+## age is open, however far the story is, nor once they stand.
+func test_the_lamps_wait_for_the_villages_age() -> void:
+	for quest_id: String in ["letter_wenna", "letter_pell"]:
+		state.progression.quests[quest_id] = {"progress": 1, "done": true}
+	state.progression.hunted.append_array(["tidecaller", "seam_warden"])
+	state.progression.story_seen.append_array(["maren_tam", "maren_ingot"])
+	state.settlement.settlers.append("coast_wenna")
+	assert_eq(_next(), "letter_hale", "the Hamlet isn't built: the board has no lamps")
+	state.settlement.projects.assign(Town.projects_through(1))
+	state.settlement.town_tier = 1
+	state.settlement.thanks["load"] = 20
+	assert_eq(_next(), "lamps", "twenty thanks: the Village can have them")
+	state.settlement.projects.assign(Town.projects_through(2))
+	assert_eq(_next(), "letter_hale", "the age came first")
 
 
 ## Pell's letter handed over with Tam's ladle still in the sea cave (Tom went on

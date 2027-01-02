@@ -28,10 +28,11 @@ vec3 moonlit_land(vec3 c, float share) {
 // melted into it. White fur takes this much less of it than black (it stood
 // out as it was, and burnt out by a fire). Skin is pale too, but warm
 // (LIFT_WARM): taken for fur it turned to slate between its own brown shades.
-// Its lift makes it a dusty rose.
+// Its lift makes it a dusty rose. It counts from the first touch of warmth:
+// from 0.1 on, a cool cream was slate beside a warm one on the same shirt.
 const vec3 NIGHT_LIFT = vec3(1.4, 1.05, 0.5);
 const vec3 LIFT_SKIN = vec3(1.4, 0.86, 0.32);
-const vec2 LIFT_WARM = vec2(0.1, 0.22);
+const vec2 LIFT_WARM = vec2(0.0, 0.2);
 const float LIFT_PALE = 0.7;
 const float LIFT_MOST = 0.9;
 
