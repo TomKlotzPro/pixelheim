@@ -21,6 +21,21 @@ HAT = '''
 ..aabbb..
 ..rrrqq..
 aaaabbbcc'''.split()
+CAT_VANE = '''
+.bb..........b.b.
+bb...........bbb.
+b...........hbbbb
+bb...hhhhhh.bbbbb
+.bb.hbbbbbbbbbbb.
+..bbbbbbbbbbbbb..
+...bbbbbbbbbbb...
+...bbb....bbb....
+...b.b....b.b....
+...b.b....b.b....
+IIIIIIIIIIIIIIIII
+........i........
+........i........
+........i........'''.split()
 TALL_HAT = '''
 ....aab....
 ...aaabb...
@@ -55,6 +70,7 @@ def store(c, p):
     wall(c, EAST, 98, x1, 129, 23, 8)
     rubble(c, EAST, 128, x1, p.y, 24)
     beam(c, x1 - 2, 98, x1 - 2, 127)
+    c.rect(160, 128, 201, p.y, C('timber', 1)); c.rect(160, 131, 201, 131, C('timber', 0))
     # ---- the stall: one shelf of hats, and under it another
     c.rect(160, 111, 200, 127, C('timber', 4)); c.rect(200, 111, 200, 127, C('timber', 2)); c.rect(161, 112, 199, 125, INK); c.glow[112:126, 161:200] = C('flame', 3)
     for y in (118, 125):
@@ -76,6 +92,7 @@ def store(c, p):
             c.rect(x + i, 84 + (i if x < cx else 3 - i) // 2, x + i, 95, C('timber', t))
     c.rect(cx - 21, 96, cx + 21, 98, C('timber', 2)); c.rect(cx - 21, 96, cx + 21, 96, C('timber', 4))
     barge(c, cx, 74, 27)
+    c.map(cx - 8, 47, CAT_VANE, {'b': C('ink', 1), 'h': C('stone', 1), 'I': C('flame', 1), 'i': C('stone', 2)})
     c.rect(cx - 1, 78, cx + 1, 81, C('timber', 5)); c.rect(cx - 1, 81, cx + 1, 81, C('timber', 1)); c.rect(cx - 1, 82, cx + 1, 84, C('stone', 3)); c.dot(cx, 83, INK)
     c.rect(cx, 85, cx, 88, C('thatch', 4)); c.line(cx, 88, cx - 5, 91, C('thatch', 4)); c.line(cx, 88, cx + 5, 91, C('thatch', 3))
     def load(o):
@@ -106,18 +123,18 @@ jrrrrijrrrqj
 ..jjqqqqjj..
 ....jjjj....'''.split()
 WORK = '''
-.b......b......b.
-.b......b......b.
-.y......b......y.
-yyy.....b.....yyy
-iIj..Iiibiij..iIj
-iIj.Iiiibiiij.iIj
-iIj.Iiiibiiij.iIj
-iIj..Iiibiij..iIj
-iIj.....b.....iIj
-iIj...........iIj
-iIj...........iIj
-.i.............i.'''.split()
+...b......b..
+...b......b..
+...b......y..
+...b.....yyy.
+.iibii...iIj.
+iiibiii..iIj.
+iIibiij..iIj.
+iIibiij..iIj.
+.IibijD..iIj.
+...b.....iIj.
+...b.....iIj.
+..........i..'''.split()
 
 
 def forge(c, p):
@@ -141,7 +158,7 @@ def forge(c, p):
     # ---- her week's work on its rail, the anvil under it with the next one cooling
     c.rect(173, 106, 189, 106, C('timber', 3)); c.rect(173, 107, 189, 107, C('timber', 1))
     steel = {'b': C('timber', 3), 'y': C('flame', 2), 'i': C('stone', 3), 'I': (C('stone', 5), C('flame', 1)), 'j': C('stone', 2)}
-    c.map(173, 107, WORK, steel)
+    c.map(176, 107, WORK, {**steel, 'D': -1})
     stood(c, 174, p.y - 11, lambda o: o.map(1, 1, ANVIL, {'i': C('stone', 2), 'I': (C('stone', 4), C('flame', 2)), 'j': C('stone', 1), 'b': C('timber', 2), 'B': C('timber', 3), 'C': C('timber', 1)}), 14, 13)
     c.rect(177, 125, 183, 125, C('flame', 2)); c.rect(178, 125, 181, 125, C('flame', 3)); c.glow[125, 177:184] = C('flame', 3)
     for x in (x0, x1 - 2):
