@@ -231,13 +231,14 @@ static func _coming(steps: float, since: float, at: float) -> float:
 
 ## The clock as the square is held, `share` of the way to dawn: from where
 ## the night stood to the first grey of morning, the night's dark holding
-## most of the way and the sky turning at the end (Lights.DAY_LIGHT).
-static func sky_at(start: float, share: float) -> float:
+## most of the way and the sky turning at the end (Lights.DAY_LIGHT); `short` of it by
+## so many steps.
+static func sky_at(start: float, share: float, short := 0.0) -> float:
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	var dawn := floorf(start / day) * day + 0.91 * day
 	if dawn < start:
 		dawn += day
-	return lerpf(start, dawn, clampf(share, 0.0, 1.0))
+	return lerpf(start, maxf(start, dawn - short), clampf(share, 0.0, 1.0))
 
 
 ## The morning after: the clock at the dawn the Night of Ash ended on.

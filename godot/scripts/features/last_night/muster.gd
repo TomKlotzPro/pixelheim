@@ -291,6 +291,7 @@ func meets(dragon: Enemy) -> void:
 	# His ground is the square's middle: everybody stands round it.
 	him.hall = Rect2(Vector2(38, 26) * MapView.TILE, Vector2(4, 4) * MapView.TILE)
 	_teach(him.sprite.sprite_frames)
+	moves = []
 	hands = came.slice(0, rivets()).map(func(group: Dictionary) -> String: return group["does"])
 	_loose(LastNight.number("first"))
 	_stage()
@@ -365,7 +366,7 @@ func _physics_process(delta: float) -> void:
 				if moves.is_empty():
 					_hold()
 				else:
-					_tell(LastNight.number("again"))
+					_tell(LastNight.number("tells"))
 		HELD:
 			_stay()
 			_ropes.queue_redraw()
@@ -395,7 +396,7 @@ func _loose(seconds: float) -> void:
 	_marks.clear()
 	_shine([])
 	MusterOrders.roofs_out(self, 0.8)
-	moves = LastNight.asks(came)[mini(rivets(), LastNight.RIVETS - 1)].duplicate()
+	moves = LastNight.tries(moves, came, rivets())
 	# The hero's blows wear him down to the next rivet and no further.
 	him.fighter["keeps"] = maxi(1, _fury(rivets() + 1))
 

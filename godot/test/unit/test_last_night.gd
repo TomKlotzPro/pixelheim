@@ -88,8 +88,22 @@ func test_five_rivets_ask_everybody_once_and_two_banners_glow_at_most() -> void:
 			if glow.size() == 2:
 				assert_ne(glow[0], glow[1], "%d came, rivet %d" % [count, rivet])
 		assert_eq(asked.size(), count, "each of the %d is called" % count)
+	# One of two answered stays answered, should the other be called too late.
+	assert_eq(LastNight.tries([], all, 3), LastNight.asks(all)[3])
+	assert_eq(LastNight.tries([LastNight.asks(all)[3][1]], all, 3), [LastNight.asks(all)[3][1]])
 	assert_eq(LastNight.left(0), 1.0)
 	assert_eq(LastNight.left(LastNight.RIVETS), 0.0)
+
+
+func test_the_sky_of_the_hold_ends_where_the_first_light_begins() -> void:
+	var day := float(DayNight.DAY_CYCLE_STEPS)
+	var morning := Bells.sky_at(0.72 * day, 1.0)
+	# However often he had to begin again, each time from the hour it had come to.
+	var hour := 0.72 * day
+	for fall in 6:
+		hour = Bells.sky_at(hour, 0.8, MusterScene.GREY.x)
+	assert_lt(hour, morning - MusterScene.GREY.x)
+	assert_almost_eq(Bells.sky_at(hour, 1.0, MusterScene.GREY.x), morning - MusterScene.GREY.x, 0.01)
 
 
 func test_the_night_stands_on_open_ground_in_every_village() -> void:

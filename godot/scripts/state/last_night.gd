@@ -49,6 +49,12 @@ static func asks(came: Array) -> Array[Array]:
 	return out
 
 
+## What he tries next with so many `rivets` off: what nobody has answered yet of what he
+## was at (`left`), so that a banner called late costs its own turn and no other.
+static func tries(left: Array, came: Array, rivets: int) -> Array:
+	return left if not left.is_empty() else asks(came)[mini(rivets, RIVETS - 1)]
+
+
 ## Whose banners glow for `moves`, never more than two: theirs, and beside a single
 ## one, once the hero has seen how it goes, somebody who would waste their turn.
 static func glowing(moves: Array, came: Array, rivet: int) -> Array:
