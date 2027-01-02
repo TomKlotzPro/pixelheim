@@ -370,8 +370,8 @@ func _step(delta: float) -> void:
 	since += delta
 	_bot_waits -= delta
 	if doing in [CHOOSES, COOKS]:
-		# It waits under what falls in: the hand is at the board.
-		var came := pan.step(_to() if doing == COOKS else 0.0, delta)
+		# Until the first toss it waits under what falls in: the hand is at the board.
+		var came := pan.step(_to() if pan.tosses > 0 else 0.0, delta)
 		if came == Pan.LANDED:
 			Sound.play("douse", true, 1.7, -20.0)
 			_steam(1)
