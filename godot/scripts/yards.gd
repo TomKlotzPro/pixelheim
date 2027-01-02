@@ -186,10 +186,10 @@ const PIECES := [
 	{"art": "trade_sheaf", "cell": BAKERY, "shift": Vector2i(13, -5), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:farming_1"},
 	{"art": "trade_skeins", "cell": Vector2i(16, 18), "age": 2, "needs": "tale:farming_2"},
 	# And what came out of the forge: Bram's plough, before his new share and after, the ten
-	# spears of the guard, and whose marks are on Hilda's lintel.
+	# spears of the guard (the muster yard has its own rack of them), and whose marks are on Hilda's lintel.
 	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
 	{"art": "trade_plough_new", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
-	{"art": "trade_spears", "cell": Vector2i(58, 21), "age": 1, "needs": "tale:smithing_2"},
+	{"art": "trade_spears", "cell": Vector2i(57, 35), "age": 1, "needs": "tale:smithing_2", "till": Royal.YARD},
 	{"art": "trade_mark", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "till": "tale:smithing_3"},
 	{"art": "trade_marks", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "needs": "tale:smithing_3"},
 	# The one door nobody has ever seen open (OneSide): a goose's, in the hall's wall.
@@ -348,9 +348,9 @@ const RULINGS := [
 	{"art": "dovecote", "cell": Vector2i(73, 10), "ruling": "share:doves"},
 	# What Nell makes of the hero, kept up every morning (OneSide).
 	{"art": "school_slate", "cell": Vector2i(32, 35), "ruling": "one_side:nell"},
-	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},
-	{"art": "bench_wide", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:bench"},
-	{"art": "planter", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:stop"},
+	{"art": "woodpile", "cell": Vector2i(54, 11), "shift": Vector2i(8, 0), "paved": true, "ruling": "desk:rail:wood"},
+	{"art": "bench_wide", "cell": Vector2i(54, 11), "shift": Vector2i(8, 0), "paved": true, "ruling": "desk:rail:bench"},
+	{"art": "planter", "cell": Vector2i(54, 11), "shift": Vector2i(8, 0), "paved": true, "ruling": "desk:rail:stop"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
 ## yard along the river's bank, its straw man where the practice ground had one (Practice),
