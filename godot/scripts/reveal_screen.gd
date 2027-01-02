@@ -70,6 +70,7 @@ var _come: Array[Npc] = []
 
 func _open() -> void:
 	layer = 4
+	unasked = true
 	# The tour has the whole canvas, as a cutscene does: its "E next" stood
 	# on the HUD's clock and quill (PIX-370).
 	_put_hud_aside()
