@@ -38973,10 +38973,6 @@ msgid "Four. Something in the trees has seen it too."
 msgstr "Quatre. Quelque chose, dans les arbres, l'a vu aussi."
 
 #: assets/data/story.json
-msgid "Ground tiles by Shade (merchant-shade.itch.io)"
-msgstr "Tuiles du sol : Shade (merchant-shade.itch.io)"
-
-#: assets/data/story.json
 msgid "He carried Liane the last mile up and complained the whole way. And Hale kept it fifty years?"
 msgstr "Il a porté Liane sur la dernière lieue de la montée en râlant tout du long. Et Hale l'a gardé cinquante ans ?"
 
