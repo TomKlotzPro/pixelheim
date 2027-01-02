@@ -115,13 +115,6 @@ func _till(h: Harness, there: Callable) -> void:
 		await h.get_tree().physics_frame
 
 
-## Her sail: rolled under its yard, falling from it, or down.
-func field_sail(_report: HarnessReport) -> String:
-	if not is_instance_valid(Boat.here) or not TaleBoat.rigged(GameState):
-		return ""
-	return "rolled" if Boat.here.sail_down <= 0.0 else "down" if Boat.here.sail_down >= 1.0 else "falls"
-
-
 ## Where she is, what she does, the way she points (0 right, 4 down, of 16), her
 ## speed and what the wind gives her, and who races her: offing:86,12:sails:4:158:1.00.
 func field_boat(report: HarnessReport) -> String:
@@ -131,3 +124,10 @@ func field_boat(report: HarnessReport) -> String:
 	var cell := Packs.cell_of(boat.position)
 	return "%s:%d,%d:%s:%d:%d:%.2f%s" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands", "drifts"][boat.phase], boat.way,
 			roundi(boat.velocity.length()), Boat.pace(Vector2.from_angle(boat.heading)) / Boat.SPEED, ":dolphins" if boat.dolphins.here() else ""]
+
+
+## Her sail: rolled under its yard, falling from it, or down.
+func field_sail(report: HarnessReport) -> String:
+	if not is_instance_valid(Boat.here) or not TaleBoat.rigged(GameState):
+		return ""
+	return "rolled" if Boat.here.sail_down <= 0.0 else "down" if Boat.here.sail_down >= 1.0 else "falls"

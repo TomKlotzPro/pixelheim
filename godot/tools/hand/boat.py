@@ -378,7 +378,7 @@ def main():
     for name, sheet in over.items():
         save(sheet, os.path.join(folder, name))
     rows = BOBS + len(FALLS) - 1
-    lines = about['furled'] = -(-WAYS * rows // cols)
+    lines = about['furled_lines'] = -(-WAYS * rows // cols)
     whole, cloth = Cel(N * cols, H * lines * 4), Cel(N * cols, H * lines * 3)
     for i in range(WAYS * rows):
         for layer, cel in enumerate(boat(i % WAYS, **falls(i // WAYS))[0]):

@@ -711,7 +711,7 @@ func _pose() -> void:
 	var i := (sail * bobs + bob) * int(said["ways"]) + way
 	var shown := (bob if sail_down <= 0.0 else bobs + int(sail_down * 3.0)) * int(said["ways"]) + way if rolled else i
 	var columns := int(said["columns"])
-	var lines := int(said["furled" if rolled else "lines"])
+	var lines := int(said["furled_lines" if rolled else "lines"])
 	for layer in 5:
 		var part: Sprite2D = [_hull, _before, _before_bow, _shade, _glass][layer]
 		var row: int = [0, 1, 2, 3, 0][layer]
