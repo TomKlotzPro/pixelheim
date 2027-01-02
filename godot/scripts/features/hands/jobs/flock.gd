@@ -52,8 +52,8 @@ var _was := Vector2.ZERO
 var _tried := 0
 
 
-static func spot(map: MapData) -> Vector2i:
-	return CROOK if map.id == "town" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return CROOK if map_id == "town" else NOWHERE
 
 
 static func lies() -> Array:
