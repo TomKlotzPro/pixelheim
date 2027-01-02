@@ -89,6 +89,18 @@ func test_her_walls_go_up_while_the_hero_is_out() -> void:
 	assert_eq(Town.built(Town.BANK)["name"], "Mirelle's bank")
 
 
+## She is behind her counter by day, and at any hour for a courier with something of
+## hers; the arrow goes to her door.
+func test_she_keeps_hours() -> void:
+	var her := Npcs.by_id("settler_mirelle", ["settler_mirelle"], [Town.BANK])
+	var at := func(hour: int, waited: Array) -> Array:
+		return Homes.folk(Town.BANK, [her], hour * 60, waited).map(func(who: Dictionary) -> String: return who.get("id", ""))
+	assert_has(at.call(11, []), her["id"])
+	assert_does_not_have(at.call(23, []), her["id"])
+	assert_has(at.call(23, [her["id"]]), her["id"])
+	assert_eq(Bearing.way_out("town", Town.BANK), Yards.BANK)
+
+
 ## Out on the roads, a game saved while she had only her table finds the walls up; in
 ## the village, once its hero has been out.
 func test_an_older_save_has_them_too() -> void:
