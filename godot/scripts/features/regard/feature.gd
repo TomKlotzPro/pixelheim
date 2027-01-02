@@ -57,7 +57,7 @@ func stepped(world: World) -> void:
 		# With the dragon on a chain, lower than that, and not a word.
 		if up:
 			near.greet(feet - near.position, true, true)
-		_last = {"who": id, "how": "bows low" if up else "sits", "said": ""}
+		_last = {"who": id, "how": "stoops" if up else "sits", "said": ""}
 		return
 	if up and absi(side) == 2:
 		near.step_out(feet - near.position, bows, afraid)

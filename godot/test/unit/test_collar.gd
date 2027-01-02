@@ -87,3 +87,26 @@ func test_an_old_save_is_never_asked_and_he_is_free() -> void:
 		old.apply(SaveCodec.parse_any(FileAccess.get_file_as_string("res://test/fixtures/alpha/" + file)))
 		assert_false(Finale.in_hand(old.progression), file)
 		assert_eq(Finale.is_free(old.progression), Bells.over(old.progression), file)
+
+
+## While he lies there each has one thing to say, whoever the story waits on has theirs
+## still, and nobody anywhere has news of him that is no longer so.
+func test_the_village_goes_quiet() -> void:
+	var folk: Array = Npcs.townsfolk() + [{"id": "crowd_kid", "lines": ["Catch!", "You're it!"]}]
+	var near := Leash.hushed(folk, true, ["kid_pip"])
+	assert_eq(near.size(), folk.size() - 1, "nobody plays near him")
+	for npc: Dictionary in near:
+		if npc["id"] == "kid_pip":
+			assert_eq(npc, Npcs.by_id("kid_pip", []))
+		else:
+			assert_false(npc.has("linesWhen"), npc["id"])
+			assert_eq(Array(npc.get("lines", ["one"])).size(), 1, npc["id"])
+	assert_eq(Leash.hushed(folk, false).size(), folk.size(), "off the square, only the news of him goes")
+
+
+func test_the_hens_keep_to_the_other_side() -> void:
+	var town := MapData.load_by_id("town")
+	var hens := FarmAnimals.plan_herd(town, 3, {}, [], true).filter(func(one: Dictionary) -> bool: return one["kind"] in ["hen", "chick"])
+	assert_gt(hens.size(), 3)
+	for hen: Dictionary in hens:
+		assert_true(FarmAnimals.MARENS_YARD.has_point(hen["cell"]), str(hen["cell"]))
