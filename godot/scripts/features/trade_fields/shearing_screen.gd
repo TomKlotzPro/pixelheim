@@ -13,7 +13,7 @@ const BARN := preload("res://assets/world/shearing_barn.png")
 const SHEET := preload("res://assets/world/shearing.png")
 const OF := Vector2(427, 240)
 const BRAM := Vector2(18, 0)
-const HEAP := Vector2(168, 236)
+const HEAP := Vector2(168, 246)
 ## How far along the picture her wool goes; and of the turned fleece, its middle row and its last.
 const WIDE := 351
 const LIP := Vector2(14, 32)
@@ -24,10 +24,13 @@ const TIMES := 3
 const FROM := 6.0
 const TO := 284.0
 const QUICK := 74.0
-## How long she lets one be, how long an ear is up before she looks, how long she looks.
+## How long she lets one be, how long an ear is up before she looks, how long she looks; and of
+## that, how long she bears it. The first time she bears it while Bram says what to do.
 const EASY := Vector2(1.2, 2.3)
-const WARNS_S := 0.55
-const LOOKS_S := 0.9
+const WARNS_S := 0.5
+const LOOKS_S := 1.0
+const BEARS_S := 0.35
+const FIRST_S := 1.9
 const KICK_S := 0.45
 const SHOWN_S := 5.0
 
@@ -46,7 +49,7 @@ var _held := false
 var _off := false
 var _t := 0.0
 var _since := 0.0
-var _said := false
+var _bears := FIRST_S
 var _dice := RandomNumberGenerator.new()
 var _scene := Node2D.new()
 var _ours := Node2D.new()
@@ -99,7 +102,7 @@ func _clicked_on(event: InputEvent) -> void:
 			close()
 
 
-func _looks() -> bool:
+func looks() -> bool:
 	return _hears > WARNS_S
 
 
@@ -122,9 +125,9 @@ func _going(delta: float) -> void:
 		_off = false
 	if _hears >= 0.0:
 		_hears += delta
-		if _looks() and _cuts():
+		if _cuts() and _hears > WARNS_S + _bears:
 			_kick()
-		elif _hears > WARNS_S + LOOKS_S:
+		elif _hears > WARNS_S + LOOKS_S and not _cuts():
 			_rests()
 			Sound.play("animal_sheep", true, 0.62, -14.0)
 	elif _cuts():
@@ -132,8 +135,7 @@ func _going(delta: float) -> void:
 		if _easy <= 0.0:
 			_hears = 0.0
 			Sound.play("ui_tick", true, 0.8)
-			if not _said:
-				_said = true
+			if _bears == FIRST_S:
 				say(_says("breath"), 2.6)
 	if _cuts():
 		_goes_on(delta)
@@ -141,6 +143,7 @@ func _going(delta: float) -> void:
 
 func _rests() -> void:
 	_hears = -1.0
+	_bears = BEARS_S
 	_easy = _dice.randf_range(EASY.x, EASY.y)
 
 
@@ -208,7 +211,7 @@ func _draw_her() -> void:
 			_column("wool", x, down - off * 0.3, OF.y - down, down, her)
 			_column("lip", x, 0.0, LIP.y, down - minf(LIP.x, off), her)
 	piece_on(_scene, ART, "ruff", 0, her)
-	piece_on(_scene, ART, "head", 3 if doing == SHOWN or _kicked > 0.0 else 2 if _looks() else 1 if _hears >= 0.0 else 0, her)
+	piece_on(_scene, ART, "head", 3 if doing == SHOWN or _kicked > 0.0 else 2 if looks() else 1 if _hears >= 0.0 else 0, her)
 	if doing == SHEARS:
 		piece_on(_scene, ART, "curl", 0, _points() + Vector2(7, -12))
 	else:

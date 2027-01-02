@@ -105,3 +105,30 @@ func test_an_arm_wears_what_the_hero_wears() -> void:
 	assert_eq(HeroArt.arm(cloaked)[2], Color(FigureArt.table("hero/hero.json")["swap"]["cloth"]["blue"][2]))
 	assert_ne(HeroArt.arm(bare)[2], HeroArt.arm(cloaked)[2])
 	assert_eq(HeroArt.arm(bare)[7], Color(FigureArt.table("hero/hero.json")["swap"]["skin"]["cocoa"][2]))
+
+
+## A hand a fifth of a second behind her, which lets go when she looks; and one that never does.
+func test_whoever_lets_go_when_she_looks_never_hears_her_opinion() -> void:
+	for obeys: bool in [true, false]:
+		var screen: ShearingScreen = add_child_autofree(ShearingScreen.new())
+		var hand := GutInputSender.new(screen)
+		var seen := 0
+		var kicks := 0
+		hand.action_down("interact")
+		for tick in 2000:
+			simulate(screen, 1, 0.05)
+			if screen.doing == ShearingScreen.SHOWN:
+				break
+			if not obeys:
+				if screen.kicks > kicks:
+					kicks = screen.kicks
+					hand.action_up("interact").action_down("interact")
+				continue
+			seen = seen + 1 if screen.looks() else 0
+			if seen == 4:
+				hand.action_up("interact")
+			elif seen == 0 and not hand.is_action_pressed("interact"):
+				hand.action_down("interact")
+		assert_eq(screen.doing, ShearingScreen.SHOWN, "she is shorn all the same")
+		assert_eq(screen.kicks == 0, obeys)
+		hand.release_all()
