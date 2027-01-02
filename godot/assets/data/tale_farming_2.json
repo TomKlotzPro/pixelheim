@@ -29,17 +29,31 @@
       "do": "own",
       "text": "Shear the ewe who won't be shorn",
       "hint": "She's in the meadow by the river, and there's twice as much of her as of the others. Walk only when she looks away.",
-      "at": {"mapId": "town", "cell": [54, 31]}
+      "at": {"mapId": "town", "cell": [54, 31]},
+      "choices": [{"id": "well", "label": "In one piece", "line": "", "to": "judged"}, {"id": "ill", "label": "In several", "line": "", "to": "pieces"}]
     },
     {
       "id": "judged",
       "do": "talk",
       "with": "villager_bram",
+      "needs": {"beat": "shear", "answer": "well"},
       "text": "Bring Bram the fleece",
       "hint": "He watched from behind the well. He says he didn't.",
       "lines": [
         "(He holds it up.) In one piece. I've seen people cry in front of less wool than that.",
         "Mira's spun it already, it's on a rail by her corner. She hasn't dyed it. She's only looking at it."
+      ]
+    },
+    {
+      "id": "pieces",
+      "do": "talk",
+      "with": "villager_bram",
+      "needs": {"beat": "shear", "answer": "ill"},
+      "text": "Bring Bram the fleece",
+      "hint": "There's more than one bit of it. He has brought a bag.",
+      "lines": [
+        "(He lays the bits along the wall.) That's her back. That's her side. That one's her opinion.",
+        "Wool doesn't know how many pieces it came in. Mira's spun it already, it's on a rail by her corner."
       ]
     }
   ],

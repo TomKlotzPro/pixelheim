@@ -17,7 +17,7 @@ fields-dark | --map town --at 77,22 --town-tier 4 --day 3 --hour 23:00 --tale fa
 # The ewe is only wool till somebody asks; held, she is shorn by a hand that looks at her, by one that never does (by the river, for the crown's gardens are laid on her grass), and with Reduce motion on; and she is what one meets afterwards.
 fields-ewe | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 | ewe=woolly.* | trade town
 fields-shear | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot | ewe=shorn.* open=none tale=.*farming_2:judged.* | trade town screen story
-fields-shear-poor | --map town --at 59,34 --town-tier 4 --built royal_gardens --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot-poor | ewe=shorn.* open=none tale=.*farming_2:judged.* | trade town screen
+fields-shear-poor | --map town --at 59,34 --town-tier 4 --built royal_gardens --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot-poor | ewe=shorn.* open=none tale=.*farming_2:pieces.* | trade town screen
 fields-shear-still | --map town --at 50,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1 --tale farming_2:shear --shear bot still | ewe=shorn.* open=none | trade town screen
 # The bank by the river: a handful thrown, and what comes up of it by itself.
 fields-sow | --map town --at 45,33 --town-tier 4 --day 3 --hour 11:00 --seen tale:farming_1,tale:farming_2 --tale farming_3:sow --walk d --keys e --wait 2 | sown=1.of.3.* | trade town field

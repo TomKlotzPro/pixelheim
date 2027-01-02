@@ -32,7 +32,7 @@ static func on(at: World) -> Ewe:
 
 
 static func shorn() -> bool:
-	return Tales.told(_tale(), GameState) or Tales.beat(_tale(), GameState).get("id", "") == "judged"
+	return Tales.told(_tale(), GameState) or Tales.beat(_tale(), GameState).get("id", "") in ["judged", "pieces"]
 
 
 static func _tale() -> String:
@@ -138,7 +138,7 @@ func hold(at: World) -> ShearingScreen:
 			return
 		Trades.keep(Reaping.TRADE, "wool", how, GameState.hero)
 		Trades.find(Reaping.TRADE, "burr", GameState.hero)
-		Tales.go_on(_tale(), GameState)
+		Tales.choose(_tale(), "shear", "well" if how == Afternoons.SUPERB else "ill", GameState)
 		GameState.save_now()
 		_dress()
 		_leave(at.player)
