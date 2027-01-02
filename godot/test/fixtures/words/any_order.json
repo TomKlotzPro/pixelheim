@@ -7,7 +7,7 @@
     {"at": "^progression/(mainQuest|prologue|bells|home|relics|letters|gifts|rankTitles|deeds)/", "never": true},
     {"at": "^progression/quests/(letter_|maren_relics|wenna_tidecaller|garrick_seam|ulla_captain|aske_rimefang)", "never": true},
     {"at": "^garrison/(unwritten|signs)", "never": true},
-    {"at": "^story/(scenes/(opening|dream_courier|bells_dawn|bells_collar|ending_home|ending_stay|vault_door|first_lamp|climb_top)|lamp|readings|climb)/", "never": true},
+    {"at": "^story/(scenes/(opening|dream_courier|bells_dawn|bells_collar|march_collar|ending_home|ending_stay|vault_door|first_lamp|climb_top)|lamp|readings|climb)/", "never": true},
     {"at": "^story/elderLines/maren_confession/", "needs": [{"kind": "questDone", "questId": "maren_relics"}]},
     {"at": "^story/scenes/dream_lamps/", "needs": [{"kind": "settler", "settlerId": "mines_pell"}]},
     {"at": "^story/scenes/dream_corners/", "needs": [{"kind": "settler", "settlerId": "frost_aske"}]},
