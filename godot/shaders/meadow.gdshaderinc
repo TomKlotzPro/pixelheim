@@ -275,6 +275,16 @@ const vec4 CARVED = vec4(0.5, 0.17, -0.2, -0.52);
 const vec3 SNOW_GOLD = vec3(1.0, 0.91, 0.74);
 const vec3 SNOW_DUSK = vec3(0.9, 0.93, 1.06);
 const vec2 CRUST_GLINT = vec2(6.0, 0.988);
+// The wind never lets it lie: threads of it run along the ground in the gusts. How
+// far apart they start, how few do, how fast they go and how they lean, in pixels.
+const vec4 BLOWN = vec4(56.0, 0.982, 44.0, 0.3);
+
+bool blown_at(vec2 px) {
+	float row = floor(px.y) - floor(px.x * BLOWN.w);
+	float along = floor(px.x) - floor(world_time * BLOWN.z * (0.8 + 0.4 * ground_hash(vec2(row, 3.7))));
+	float at = mod(along, BLOWN.x);
+	return at < 22.0 && mod(at, 9.0) > 1.0 && ground_hash(vec2(floor(along / BLOWN.x), row)) > BLOWN.y && sin(world_time * 0.23 + px.x * 0.006 + px.y * 0.013) > 0.1;
+}
 
 // The snow where the wind has all year to carve it: great ridges, the small ones
 // on them, the flats between already blue, and deep in their lee.
@@ -286,6 +296,9 @@ vec3 carved_at(vec2 px, vec3 broad, vec4 fine, float low) {
 		return land_ink(LAND_SNOW, lies > CARVED.x ? 5 : 4) * mix(vec3(1.0), SNOW_GOLD, gold * (lies > CARVED.x ? 1.0 : 0.5));
 	}
 	vec3 dusk = mix(vec3(1.0), SNOW_DUSK, gold);
+	if (blown_at(px)) {
+		return land_ink(LAND_SNOW, 5) * dusk;
+	}
 	if (lies < CARVED.z / low) {
 		return land_ink(LAND_SNOW, lies < CARVED.w / low ? 2 : 3) * dusk;
 	}
@@ -309,7 +322,7 @@ vec3 snow_at(vec2 px, vec3 broad, vec4 fine, float out_px, vec2 way, bool high) 
 	}
 	float low = clamp(length(sun.xy) * 1.6, SNOW_SHADE.x, SNOW_SHADE.y);
 	if (high) {
-		return carved_at(px, broad, fine, low);
+		return carved_at(px, broad, fine, max(low, 1.0));
 	}
 	float lies = snow_crest(px) + (fine.g - 0.5) * 0.26 + (broad.r - 0.5) * 0.24;
 	if (lies < -0.2 / low) {
