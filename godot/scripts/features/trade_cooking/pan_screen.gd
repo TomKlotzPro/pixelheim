@@ -20,6 +20,7 @@ const PLACES := 8
 const PLACE := 33.0
 const SPOON := Vector2(146, 104)
 const HOOK := Vector2(89, 44)
+const ASIDE := 36.0
 const PLATE := Vector2(214, 150)
 const MANY := 3
 ## The dish of last time, where it stands among the things on the board.
@@ -292,10 +293,11 @@ func _pinches() -> void:
 		return
 	dish["pinch"] = pinch["id"]
 	since = 0.0
-	Sound.play("item_use" if pinch["id"] != "none" else "ui_page", true, 1.3, -6.0)
-	if pinch["id"] != "none":
+	var falls_in: bool = pinch["note"] != ""
+	Sound.play("item_use" if falls_in else "ui_page", true, 1.3, -6.0)
+	if falls_in:
 		for i in 46:
-			falls.append({"at": Vector2(PAN.x + randf_range(-30.0, 30.0), 92.0 - randf() * 34.0), "by": Vector2(randf_range(-6.0, 6.0), randf_range(40.0, 90.0)), "color": Color(SHOWERS[pinch["id"]])})
+			falls.append({"at": Vector2(PAN.x + pan.x + randf_range(-30.0, 30.0), 92.0 - randf() * 34.0), "by": Vector2(randf_range(-6.0, 6.0), randf_range(40.0, 90.0)), "color": Color(SHOWERS[pinch["id"]])})
 	say(Cooking.tasted(dish), 2.4)
 
 
@@ -378,6 +380,8 @@ func _step(delta: float) -> void:
 				_bot_waits = 0.35
 				_acts()
 		TASTES:
+			# It comes back before us, a little aside of the spoon.
+			pan.step(move_toward(pan.x, ASIDE, 50.0 * delta), delta)
 			for told_at: Array in [[1.3, Cooking.tasted(dish)], [4.6, hers.get("pinch", words["pinch"])]]:
 				if not dish.has("pinch") and since >= told_at[0] and since - delta < told_at[0]:
 					say(told_at[1], 3.2 if told_at[0] < 2.0 else 30.0)

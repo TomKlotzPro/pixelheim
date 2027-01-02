@@ -1,5 +1,5 @@
 # The kitchen's harness flags: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
---pan | <hearth|camp[:play|bot[:s|poor]]> | a pan over that fire (PanScreen), its bag full of what goes in one; bot cooks by itself to the end, bot:9 its first nine seconds alone, bot:poor looks elsewhere; the report's pan= | pan | 664
---dish | <thing,thing,thing[:pinch[:grade]]> | that dish on a plate in the hero's hands; the report's dish= | dish | 666
---face | <who|seven[:s]> | the plate set down before them (FaceScreen), to its end, or that many seconds of it; the report's face= | face | 667
+--pan | <hearth|camp[:play|bot[:s|poor]]> | a pan over that fire (PanScreen), its bag full of what goes in one; bot cooks by itself to the end, bot:9 its first nine seconds alone, bot:poor looks elsewhere; the report's pan= | pan | 656
+--dish | <thing,thing,thing[:pinch[:grade]]> | that dish on a plate in the hero's hands; the report's dish= | dish | 657
+--face | <who|seven[:s]> | the plate set down before them (FaceScreen), to its end, or that many seconds of it; the report's face= | face | 658

@@ -204,9 +204,9 @@ func step_face(h: Harness) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
-func field_pan(report: HarnessReport) -> String:
-	var screen := PanScreen.playing(report.world)
-	return screen.told() if screen != null else PanScreen.went
+func field_dish(report: HarnessReport) -> String:
+	var dish := Cooking.plate(GameState.hero)
+	return Cooking.name_of(dish) if not dish.is_empty() else ""
 
 
 func field_face(report: HarnessReport) -> String:
@@ -214,6 +214,6 @@ func field_face(report: HarnessReport) -> String:
 	return screen.told() if screen != null else FaceScreen.went
 
 
-func field_dish(_report: HarnessReport) -> String:
-	var dish := Cooking.plate(GameState.hero)
-	return Cooking.name_of(dish) if not dish.is_empty() else ""
+func field_pan(report: HarnessReport) -> String:
+	var screen := PanScreen.playing(report.world)
+	return screen.told() if screen != null else PanScreen.went

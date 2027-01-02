@@ -22,6 +22,8 @@ static func keep(of: Player) -> void:
 		plate.name = NODE
 		plate.hero = of
 		plate.centered = false
+		# Lit as the hero is: indoors, in the browser, it was black.
+		plate.material = Juice.fighter_material()
 		# For seven, the whole pan goes.
 		var what := "pan_held" if Cooking.lesson(Cooking.CARRY, GameState) == "cooking_3" else "plate_held"
 		plate.texture = WorldArt.texture(PanScreen.ART, what)
