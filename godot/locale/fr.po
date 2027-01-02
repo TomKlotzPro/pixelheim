@@ -30254,7 +30254,7 @@ msgstr "Vous avez vu {wish} ? En une nuit. J'ai entendu marteler, j'ai cru que
 
 #: assets/data/npcs.json
 msgid "He comes when you whistle? ...He never came when I called."
-msgstr "Il vient quand vous sifflez ? … Moi, il n'est jamais venu quand je l'appelais."
+msgstr "Il vient quand vous sifflez ? …Moi, il n'est jamais venu quand je l'appelais."
 
 #: assets/data/npcs.json
 msgid "He mended the rail. Then he sat down to look at it. That was Tuesday."

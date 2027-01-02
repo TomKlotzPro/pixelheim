@@ -9,7 +9,7 @@ extends GutTest
 ## milliseconds a frame of drawing the map beside the hero may take (One
 ## Reach, PIX-269: Slicer's budget is the machine's work); the harness's
 ## steps that measure, and its walk's frame clock (`crossing`, PIX-357).
-const MEASURES := ["perf_probe.gd", "map_view.gd", "harness.gd", "slicer.gd", "harness_steps/measure.gd", "harness_steps/travel.gd"]
+const MEASURES := ["monkey_watch.gd", "perf_probe.gd", "map_view.gd", "harness.gd", "slicer.gd", "harness_steps/measure.gd", "harness_steps/travel.gd"]
 
 ## The scripts whose timers run on behind a screen (PIX-694): a screen's own
 ## waits, a build's hush, and a blow's stopped moment, which counts real time

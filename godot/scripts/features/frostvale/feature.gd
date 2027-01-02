@@ -20,7 +20,7 @@ func every_second(world: World) -> void:
 	Frostvale.answer(world.view, NorthernLights.now())
 	# One eye, once, for whoever comes near; then she sleeps on.
 	var near := dog.global_position.distance_to(world.player.global_position) < NEAR
-	var frame := 2 if near and not _looked else Time.get_ticks_msec() / 1000 % 2
+	var frame := 2 if near and not _looked else GameClock.msec() / 1000 % 2
 	_looked = near
 	dog.texture = WorldArt.texture(Frostvale.FAMILY, "husky", frame)
 

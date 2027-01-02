@@ -20,6 +20,8 @@ One walks beside the hero, learns from their fights and changes form every five 
 
 Riding the grown dragon is `features/ride`: where it may go and land is `Flight`, read from `Gates` and `ReachPlane`. Harness: `--map overworld --at 60,36 --pet dragonet:4:ember:Braise charted ride --fly r:8,fire,hover:6,land`; report field `ride`.
 
+Tomorrow, the courier's horse, is `features/horse/tomorrow.gd`, his rules `state/horseback.gd`, his painter `tools/hand/tomorrow.py`: `whistle` (F) calls him, gets on and off; out of doors alone, and a blow throws. Harness: `--horse lent|by|ridden|owed|x,y`, field `horse=`. The rider is columns 48 to 55 of every hero sheet: a change to the rig runs `hero_beard.py` too.
+
 A trick's reach is counted from the foe struck, never from the animal's middle: a grown one strikes from 45 px off. To call others to its side (the fox's tails), `Summoned.come` takes a `row` of its own.
 
 A new kind: its row in `pets.json`, its `pet_<kind>.py`, its script in `scripts/features/pet/kinds/` with the tricks, its test on `test/pet_case.gd`, her words for it (`each` in `story.json`), its place in the castle's room, the French of all that. `test_pets.gd` holds the row to its shape.

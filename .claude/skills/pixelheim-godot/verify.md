@@ -96,6 +96,7 @@ A flow gives the same report on any machine, alone or in a crowd, in a window or
 - `--tale id:beat` records no answer: write `id:beat=answer` where what follows asks for one.
 - `i18n.py --help` runs for real and rewrites the locale.
 - `play.py` takes harness flags as one word: `"--flags=--town-tier 2 --day 3"`.
+- **Somebody who presses everything**: `python3 -B tools/monkey.py OUT [start or save] --seeds 9 --seconds 60 --fps 8` plays at random from 76 starts and sums what broke by cause, each with the line that plays it again. It sees no looks, sound nor feel.
 - Work cut over frames is counted in units in a harness run, never timed (`Slicer.counted`).
 - **Look-only flows run ten to a Godot.** A new static that holds a run's state has to be put back in `HarnessBoot._reboot`. A flow that fails only among others: run them with `FLOWS_BATCH=1` and compare.
 - **A run that leaks at quit fails.** A node that is made goes in the tree or is freed: decide to draw nothing before `Sprite2D.new()`, not after.
