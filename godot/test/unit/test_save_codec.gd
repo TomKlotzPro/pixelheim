@@ -139,6 +139,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.wants = {"day": 12, "heard:saltmere:trade_cheese": 11, "had:saltmere:trade_cheese": 2, "thanked:saltmere": 12}
 	game.settlement.share = {"day": 12, "thanks": 30, "waits": 2}
 	game.settlement.takings = {"day": 12, "bag": 110, "mat": 286, "brought": 4}
+	game.settlement.practice = {"day": 12, "times": 2}
 	game.settlement.tales = {"last_bucket": {"beat": "spring", "day": 12, "begun": 11, "answers": {"ask": "yes"}, "kept": {"seen": 2}}, "leaning_house": {"asked": 9}}
 	game.settlement.investments = {"expansions": ["town_shop"], "savings": {"principal": 5, "earned": 1, "at": 2}, "tills": {"town_shop": {"gold": 1, "earned": 2, "at": 3}}, "venture": {"x": 1}, "keepsake": 9}
 	game.progression.story_seen.assign(["chapter_1", "ending_home"])

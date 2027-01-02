@@ -46,6 +46,8 @@ var thanks := {}
 var notes: Array[String] = []
 ## The last day a hand was lent, by job (Hands); saved only once one was.
 var hands := {}
+## The day the hero last practised and how many times (Practice); saved only once they have.
+var practice := {}
 ## What the hero knows each place lacks and what each had of it today (Wants); saved
 ## only once something was heard.
 var wants := {}
@@ -78,6 +80,7 @@ static func from_dict(data: Dictionary) -> SettlementState:
 	town.thanks = data.get("thanks", {}).duplicate()
 	town.notes.assign(data.get("notes", []))
 	town.hands = data.get("hands", {}).duplicate()
+	town.practice = data.get("practice", {}).duplicate()
 	town.wants = data.get("wants", {}).duplicate()
 	town.share = data.get("share", {}).duplicate()
 	town.takings = data.get("takings", {}).duplicate()
@@ -113,6 +116,8 @@ func write_into(state: Dictionary) -> void:
 		state["notes"] = notes.duplicate()
 	if not hands.is_empty():
 		state["hands"] = hands.duplicate()
+	if not practice.is_empty():
+		state["practice"] = practice.duplicate()
 	if not wants.is_empty():
 		state["wants"] = wants.duplicate()
 	if not share.is_empty():

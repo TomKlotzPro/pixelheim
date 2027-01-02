@@ -77,6 +77,7 @@ static func offered(hearing: Dictionary, state: GameStateScript) -> Array:
 ## Heard, and answered: kept, and the village's latest news.
 static func rule(state: GameStateScript, hearing: String, option: String) -> void:
 	state.mark_seen(key(hearing, option))
+	Thanks.teach("quarrel", state)
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
 	if rulings(state.progression.story_seen).size() == 1:
 		state.settlement.realm["court"] = Gathering.day_of(state.world.steps)

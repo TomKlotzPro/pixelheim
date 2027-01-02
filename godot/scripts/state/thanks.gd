@@ -65,7 +65,23 @@ static func give(kind: String, state: GameStateScript, much := 1, whose := "") -
 	state.settlement.thanks[kind] = int(state.settlement.thanks.get(kind, 0)) + much
 	if whose != "":
 		note(kind, whose, state)
+	teach(kind, state, much)
 	state.mark_dirty()
+
+
+## What is done for people teaches too (Tom: "XP in Pixelheim itself"): a share of the
+## hero's present level for each thanks it is worth. Not for what pays its own (a
+## favour, a tale) or is won by the sword. It floats with the thanks (features/thanks).
+static func teach(kind: String, state: GameStateScript, much := 1) -> void:
+	var xp := taught(kind, state.hero.level) * much
+	state.spoils.thanked_xp += xp
+	var line := state.spoils.earn_xp(xp)
+	if line != "":
+		state.noted.emit([line])
+
+
+static func taught(kind: String, level: int) -> int:
+	return roundi(HeroState.xp_to_next_for(level) * float(Text.doc("thanks")["teaches"]) * Needs.worth(kind))
 
 
 ## Somebody's thanks, on top of the last few.

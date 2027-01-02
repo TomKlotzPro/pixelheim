@@ -59,6 +59,7 @@ static func waiting(state: GameStateScript) -> Dictionary:
 ## Heard, and answered: kept, and the village's latest news.
 static func rule(state: GameStateScript, case_id: String, option: String) -> void:
 	state.mark_seen(key(case_id, option))
+	Thanks.teach("quarrel", state)
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "desk", "of": "%s:%s" % [case_id, option]}
 	state.mark_dirty()
