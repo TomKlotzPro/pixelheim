@@ -9,6 +9,9 @@ extends MapLayer
 
 
 const FPS := 12.0
+## How much of a light shows as much in the browser, where it is added to the
+## screen's own colours, as all of it does on the desktop app's linear canvas.
+const IN_BROWSER := 0.55
 
 
 func build(view: MapView, slices: Slicer) -> void:
@@ -86,3 +89,8 @@ static func hero(view: MapView) -> Player:
 		if one is Player:
 			return one
 	return null
+
+
+## `energy`, for the canvas there is.
+static func strong(energy: float) -> float:
+	return energy if DesktopLook.linear else energy * IN_BROWSER

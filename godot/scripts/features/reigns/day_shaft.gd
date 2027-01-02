@@ -7,8 +7,8 @@ extends Node2D
 ## lies in the pool has its own colours again: it is a light, not a paint.
 
 const NOON := Color(1.0, 0.95, 0.8)
-const LOW := Color(1.0, 0.74, 0.42)
-const DUSK := Color(0.72, 0.56, 0.86)
+const LOW := Color(1.0, 0.78, 0.44)
+const DUSK := Color(0.74, 0.7, 0.8)
 const MOON := Color(0.4, 0.56, 0.95)
 const NOON_AT := 12.0
 ## How strong its pool and its beam are, by day and under the moon.
@@ -90,12 +90,12 @@ func turn(steps: float) -> void:
 	var past := hour - NOON_AT if absf(hour - NOON_AT) <= 7.0 else fposmod(hour, 24.0) - (24.0 if hour > 12.0 else 0.0)
 	position = (_from + Vector2(past * _sweeps, 0)).round()
 	light.color = DesktopLook.canvas_color(sky, DesktopLook.linear)
-	light.energy = lerpf(POOL.x, POOL.y, dark)
+	light.energy = ReignsLayer.strong(lerpf(POOL.x, POOL.y, dark))
 	if _over != null:
 		_over.color = light.color
 		_over.energy = light.energy * 0.6
 	_beam.set_shader_parameter("sky", Vector3(sky.r, sky.g, sky.b))
-	_beam.set_shader_parameter("strong", lerpf(BEAM.x, BEAM.y, dark))
+	_beam.set_shader_parameter("strong", ReignsLayer.strong(lerpf(BEAM.x, BEAM.y, dark)))
 	_beam.set_shader_parameter("comes_from", Vector2(LEAN - past * _sweeps, -HIGH))
 
 

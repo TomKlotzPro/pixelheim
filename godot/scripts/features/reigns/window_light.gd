@@ -17,9 +17,12 @@ func _init(art: String, piece: String) -> void:
 	name = "window_light"
 	texture = thrown(art, piece)
 	position = FROM
-	energy = STRONG
 	blend_mode = Light2D.BLEND_MODE_MIX
 	height = Lights.RELIEF_HEIGHT
+
+
+func _process(_delta: float) -> void:
+	energy = ReignsLayer.strong(STRONG)
 
 
 ## The glass of `piece`, its leads left dark, each pane a little into the next.

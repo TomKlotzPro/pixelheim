@@ -32,7 +32,6 @@ func _init(view: MapView, art: String, piece: String, about: Dictionary) -> void
 	material = Lights.unshaded()
 	light = Lights.make(Vector2(0, float(about["y"])), float(about["r"]), STEEL if about.get("steel", false) else COLOR, GIVES.x)
 	light.remove_from_group("lights")
-	light.energy = GIVES.x
 	add_child(light)
 
 
@@ -40,7 +39,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(_hero):
 		_hero = ReignsLayer.hero(_view)
 	if _hero != null:
-		light.energy = lerpf(GIVES.x, GIVES.y, smoothstep(HEARS.x, HEARS.y, _hero.position.distance_to(light.global_position)))
+		light.energy = ReignsLayer.strong(lerpf(GIVES.x, GIVES.y, smoothstep(HEARS.x, HEARS.y, _hero.position.distance_to(light.global_position))))
 	if _glints.is_empty() or GameState.settings.reduce_motion:
 		return
 	_time += delta

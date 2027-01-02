@@ -14,7 +14,9 @@ const DARK_FOR := Vector2(5.0, 11.0)
 ## The warm air round each: how wide, and how strong.
 const HALO := 30.0
 const HALO_TINT := Color(1.0, 0.62, 0.28, 0.13)
-## What one cluster lights: how far, for one wick and for twenty, and how much.
+## What one cluster lights: how far, for one wick and for twenty, and how much;
+## a small one this near another (in pixels) is lit by that.
+const SHARES := 60.0
 const REACH := Vector2(46.0, 110.0)
 const ENERGY := Vector2(0.48, 0.72)
 const SMOKE := Color(0.78, 0.72, 0.82)
@@ -38,13 +40,20 @@ func _init(view: MapView, at: PackedVector2Array) -> void:
 	var art := DungeonArt.family(view.dressing["look"])
 	for k in int(WorldArt.about(art, "flame")["frames"]):
 		_flame.append(WorldArt.texture(art, "flame", k))
-	if at.is_empty():
+
+
+func _ready() -> void:
+	if wicks.is_empty():
 		return
 	var middle := Vector2.ZERO
-	for wick in at:
-		middle += wick / at.size()
-	var many := clampf(at.size() / 20.0, 0.0, 1.0)
-	add_child(Lights.make(middle + Vector2(0, 10), lerpf(REACH.x, REACH.y, many), Depths.lamps(view.data.id), lerpf(ENERGY.x, ENERGY.y, many), true))
+	for wick in wicks:
+		middle += wick / wicks.size()
+	var many := clampf(wicks.size() / 20.0, 0.0, 1.0)
+	var lit: Array = _view.get_meta(&"candles_lit", [])
+	if many < 0.5 and lit.any(func(other: Vector2) -> bool: return other.distance_to(to_global(middle)) < SHARES):
+		return
+	_view.set_meta(&"candles_lit", lit + [to_global(middle)])
+	add_child(Lights.make(middle + Vector2(0, 10), lerpf(REACH.x, REACH.y, many), Depths.lamps(_view.data.id), lerpf(ENERGY.x, ENERGY.y, many), true))
 
 
 ## Where `piece`'s wicks are, from its foot.

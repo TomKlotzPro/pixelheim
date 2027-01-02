@@ -24,8 +24,9 @@ class_name DungeonLook
 ## never on a torch; what stands is drawn on a cell that already blocks.
 ## Everything is dealt by its cell: the same every visit. Pure.
 
-## A dungeon's look by its id (Depths).
-const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "vault"}
+## A dungeon's look by its id (Depths); each of the Vault's floors has its own
+## king's (`reign`), this one its first's.
+const LOOKS := {"seacave": "sea", "shafts": "mine", "cellars": "crypt", "icecave": "ice", "vault": "noon"}
 ## A cave that is no dungeon's floor, by its map's id.
 const CAVES := {"mine_heart": "ice"}
 ## What a cell that blocks is drawn as, by look: some of what a barrel's and
@@ -35,7 +36,6 @@ const STANDS := {
 	"mine": {"barrel": ["cart_full", "barrel", "cart_empty", "crate"], "crate": ["ore_heap", "ore_heap", "boulder"], "rock": ["boulder", "ore_heap", "boulder"], "winch": ["winch"]},
 	"crypt": {"barrel": ["barrel", "candles", "crate"], "crate": ["crate", "boulder", "candles"], "rock": ["boulder"], "statue": ["statue"], "grille": ["bars"]},
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
-	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"wax": {"barrel": ["candles_1", "candles_2", "candles_3"], "crate": ["tall_candle", "candles_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
@@ -62,7 +62,6 @@ const LITTER := {
 	"mine": [[0.012, false, ["puddle_1"]]],
 	"crypt": [[0.07, true, ["bones_1", "bones_2"]], [0.018, false, ["drain"]], [0.01, false, ["puddle_1"]]],
 	"ice": [[0.012, false, ["plate_2"]]],
-	"vault": [[0.05, true, ["dust_1", "dust_2"]]],
 	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
 	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
 	"wax": [[0.06, true, ["spilt_1", "spilt_2"]]],
@@ -87,7 +86,6 @@ const LONG_WALL := 6
 ## What the Kings' Vault's walls are hung with, by its floors' looks: every
 ## how many cells, from which, and the pieces, each in its turn along a wall.
 const HANGS := {
-	"vault": [[4, 0, ["pilaster"]], [4, 3, ["banner"]]],
 	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
 	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
 	"wax": [[4, 3, ["shelf_1", "shelf_2", "shelf_3", "shelf_4"]]],

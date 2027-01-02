@@ -30,7 +30,7 @@ const ROOM: Array[String] = [
 
 
 func test_a_built_room_keeps_its_corners() -> void:
-	var shape := _shape(ROOM, "vault")
+	var shape := _shape(ROOM, "noon")
 	for x in shape.size.x:
 		var inside := x >= 2 * TILE and x < 10 * TILE
 		assert_eq(shape.spans[x].size(), DungeonShape.PARTS if inside else 0, "column %d" % x)
@@ -50,7 +50,7 @@ func test_a_stair_of_cells_is_one_wall_at_a_slant() -> void:
 		"XXXX......XX",
 		"XX........XX",
 		"XXXXXXXXXXXX",
-	], "vault")
+	], "noon")
 	for x in range(4 * TILE + TILE / 2, 7 * TILE):
 		assert_between(shape.spans[x - 1][DungeonShape.FOOT] - shape.spans[x][DungeonShape.FOOT], 0, 2, "climbing evenly at %d" % x)
 

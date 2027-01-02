@@ -62,9 +62,9 @@ func _init(view: MapView, at: PackedVector2Array, overhead := false) -> void:
 	view.set_meta(&"lamps_again", all_of(view) + [self])
 
 
-## Every thing of `view` that has lamps of his on it.
+## Every thing of `view` that has lamps of his on it, and still stands.
 static func all_of(view: MapView) -> Array:
-	return view.get_meta(&"lamps_again", [])
+	return (view.get_meta(&"lamps_again", []) as Array).filter(func(one: Variant) -> bool: return is_instance_valid(one))
 
 
 ## How many of them burn.
@@ -100,13 +100,15 @@ static func hang_all(view: MapView) -> void:
 	view.dungeon_objects.add_child(LampsAgain.new(view, at))
 	for cell: Vector2i in view.prop_nodes:
 		var piece := String(view.data.pieces.get(cell, view.dressing["stands"].get(cell, "")))
-		if view.prop_nodes[cell] is Sprite2D and WorldArt.has(art, piece) and WorldArt.about(art, piece).has("flames"):
+		if view.prop_nodes[cell] is Sprite2D and not (view.prop_nodes[cell] as Node).is_queued_for_deletion() and WorldArt.has(art, piece) and WorldArt.about(art, piece).has("flames"):
 			(view.prop_nodes[cell] as Node).add_child(LampsAgain.new(view, Candles.of(art, piece)))
 	var given_back := PackedVector2Array()
 	for cell: Vector2i in view.data.grid:
 		if not DungeonLook.solid(view.data.grid, cell) and hash([cell, 9]) % 1000 < OVERHEAD * 1000.0:
 			given_back.append(Vector2(cell * MapView.TILE) + Vector2(2 + hash([cell, 1]) % 12, 3 + hash([cell, 2]) % 10))
 	view.dungeon_ground.add_child(LampsAgain.new(view, given_back, true))
+	view.dungeon_ground.add_child(ColdRoundThem.new())
+	(all_of(view)[0] as LampsAgain)._lights_of_all()
 
 
 ## The chains let down from the floor's southern edge: where each is made fast,
@@ -127,7 +129,7 @@ static func chains(map: MapData) -> Array:
 
 func _process(delta: float) -> void:
 	_time += delta
-	if all_of(_view)[0] == self:
+	if not _lights.is_empty():
 		_go_by(delta)
 	var frame := int(_time * FPS)
 	if frame == _frame:
@@ -169,8 +171,6 @@ func _draw() -> void:
 ## than the floor, its lamps take after those up here, and each stretch of the
 ## floor is the lighter for its own.
 func _go_by(delta: float) -> void:
-	if _lights.is_empty():
-		_lights_of_all()
 	var all := 0
 	var lit_ := 0
 	var stretches := {}
@@ -184,7 +184,7 @@ func _go_by(delta: float) -> void:
 			all += 1
 			lit_ += int(one.burning[i] >= 0.0)
 	for light in _lights:
-		var told: Vector2i = stretches[light.get_meta("stretch")]
+		var told: Vector2i = stretches.get(light.get_meta("stretch"), Vector2i(1, 0))
 		light.energy = move_toward(light.energy, GIVES * told.y / told.x, delta * 0.5)
 	_burn = move_toward(_burn, float(lit_) / maxi(all, 1), delta * FOLLOW)
 	_view.rock.set_shader_parameter("burn", _burn)

@@ -426,5 +426,5 @@ func test_whoever_is_behind_a_figure_of_stone_shows_on_both_sides_of_it() -> voi
 	view.build(root)
 	assert_eq((view.prop_nodes[Vector2i(52, 9)] as Sprite2D).material, MapLayer.hides_material())
 	for piece: String in DungeonLayer.FIGURES:
-		var found := DungeonArt.find("crypt" if piece == "statue" else "vault", piece)
+		var found := DungeonArt.find("crypt" if piece == "statue" else "noon", piece)
 		assert_lt(WorldArt.size(found[0], found[1]).x, 26, "%s is no wider than the hero" % piece)
