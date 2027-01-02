@@ -250,6 +250,9 @@ def winter(name, was, facts):
         on = np.nonzero((was.roof >= 0)[y:, min(x, c.w - 1)])[0]
         warm.append((x, y + int(on[-1]) if len(on) else y + 20))
     frosted(c, was, was.roof >= 0, name.startswith(GROWN + EVERGREEN))
+    if name == 'knoll':  # the land's own grass, under the land's own snow
+        c.c = np.where(was.c // 8 == RAMP['dryish'], C('snow', 0) + np.clip(was.c % 8 + 1, 2, 5), c.c)
+        return c
     if re.match(r'(rampart|fort)_\d', name):  # a wall's cells join: snow on their ledges alone
         ledges(c, was, seed)
         return c
