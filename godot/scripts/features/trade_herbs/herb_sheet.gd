@@ -22,6 +22,9 @@ var _footer: Control
 func _open() -> void:
 	layer = maxi(layer, 4)
 	dim(0.66)
+	# Whoever was pulling a root in time presses once more.
+	if fresh:
+		hush()
 	_lay()
 
 
