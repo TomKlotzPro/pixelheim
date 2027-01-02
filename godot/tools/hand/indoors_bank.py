@@ -100,9 +100,56 @@ def sack(c, x, y):
           {'k': C('madder', 2), 'a': C('hide', 4), 'b': C('hide', 3), 'c': C('hide', 2), 'g': C(G, 3)})
 
 
+def ingot(c, x, y):
+    """A bar of it, its end to us."""
+    c.map(x, y - 4, ['.YggggG.', 'YgggggGo', 'GGGGGGoo', 'oooooooo'], {'Y': C(G, 5), 'g': C(G, 4), 'G': C(G, 2), 'o': C(G, 0)})
+    c.glow[y - 4, x + 1:x + 7] = C(G, 3)
+
+
+def crown(c, x, y):
+    c.map(x, y - 6, ['o..o..o', 'YooYooY', 'YgYgYgG', 'YgrgrgG', 'ogggGGo', '.ooooo.'], {'Y': C(G, 5), 'g': C(G, 4), 'G': C(G, 2), 'r': C('madder', 3), 'o': C(G, 0)})
+
+
+def cup(c, x, y):
+    c.map(x, y - 7, ['oYgGGo', 'oYgGGo', '.ogGo.', '..oo..', '..gG..', '.ogGo.', '.oooo.'], {'Y': C(G, 5), 'g': C(G, 4), 'G': C(G, 2), 'o': C(G, 0)})
+
+
+def ingots(c, x, y, rows):
+    """Bars laid like bricks, `rows` high, the bottom row on `y`."""
+    for k in range(rows):
+        for i in range(rows - k):
+            ingot(c, x + k * 4 + i * 8, y - k * 4)
+
+
+def drift(c, line, y, seed):
+    """What no chest holds any more: coins as they fell, to the height `line` ((column, height), ...) has over row `y`."""
+    g = rng(seed)
+    xs = np.arange(line[0][0], line[-1][0] + 1)
+    up = np.interp(xs, *zip(*line)) + noise(1, len(xs), 9, seed)[0] * 2.4 - 1.2
+    steep = np.gradient(np.convolve(np.pad(up, 4, 'edge'), np.ones(9) / 9, 'valid'))
+    for x, h, s in zip(xs, up, steep):
+        for k in range(max(1, int(round(h)))):
+            deep = 1 if k < 2 else 0                                           # its foot is in its own shade
+            away = 1 if s < -.35 and (x + k) % 2 else 0                        # and so is the side the lamp doesn't see
+            c.dot(x, y - k, C(G, max(1, 3 + int((x + k * 2) % 5 == 0) - int((x * 2 + k) % 7 == 3) - deep - away)))
+        c.dot(x, y - max(1, int(round(h))) + 1, C(G, 5 if s > -.2 else 4))
+    for _ in range(len(xs) // 3):                                              # some lie flat, and catch the light
+        i = int(g.integers(1, len(xs) - 3))
+        k = int(g.random() * max(1, min(up[i:i + 3]) - 2))
+        c.rect(xs[i], y - k - 1, xs[i] + 2, y - k - 1, C(G, 5)); c.rect(xs[i], y - k, xs[i] + 2, y - k, C(G, 2))
+        if g.random() < .4:
+            c.glow[y - k - 1, xs[i]:xs[i] + 3] = C(G, 3)
+
+
+def asleep(c, x, y):
+    """The cat of her page: nobody let it in, and it fits between no two of these bars."""
+    c.map(x, y - 8, ['..k...k.........', '.kok.kokkkkk....', '.koooooaoaook...', '.kooookaoaoaook.', 'kokokooaoaoaoakk', 'koooowooooaoaook', '.kwwwwkkooooaook', '..kkkkwwkkkaaak.', '......kkkkkkkk..'],
+          {'k': C('rust', 0), 'o': C('rust', 4), 'a': C('rust', 2), 'w': C('ivory', 4)})
+
+
 def strongroom(pile):
     """Three chests against the wall, and a shelf of boxes with somebody's name on each: behind bars, and behind a lock as large as a loaf.
-    `pile`: what the hero has put in the bank, 0 to 3."""
+    `pile`: what the hero has put in the bank, 0 to 6; from 4 on the chests are lost under it."""
     c, yy, xx, cx, y1 = piece(6, 2, 34)
     w, wall, x1 = c.w, 34, c.w - 2
     c.rect(1, 2, x1, wall, C('tar', 3)); c.rect(1, wall + 1, x1, y1 - 1, C('tar', 2))
@@ -121,10 +168,21 @@ def strongroom(pile):
     c.rect(4, wall + 8, w - 6, wall + 13, C('tar', 4)); c.rect(4, wall + 14, w - 6, wall + 17, C('tar', 2)); c.rect(4, wall + 13, w - 6, wall + 13, C('tar', 5)); c.rect(4, wall + 18, w - 6, wall + 18, C('tar', 0))   # the step they stand on, out of the damp
     c.rect(cx, 2, cx, 4, C(BI, 1)); c.map(cx - 2, 5, ['.ggG.', 'gFFfG', 'gFYFG', '.gGG.'], {'g': C(G, 3), 'G': C(G, 1), 'F': C('flame', 3), 'Y': C('flame', 4), 'f': C('flame', 2)}); c.glow[6:8, cx - 1:cx + 2] = C('flame', 4)
     for k, x in enumerate((6, 36, 66)):
-        coffer(c, x, wall + 10, FULL[pile][k], 11 + k)
+        coffer(c, x, wall + 10, FULL[min(pile, 3)][k], 11 + k)
     if pile == 3:
         for x, y in ((33, 55), (60, 56), (93 - 8, 57)):
             sack(c, x - 4, y)
+    if pile == 4:                                                             # no edge to any of the chests now, and bars to keep it from rolling
+        drift(c, ((4, 17), (18, 29), (33, 22), (48, 31), (64, 22), (79, 29), (92, 17)), 58, 21)
+        ingots(c, 7, 63, 3); ingots(c, 66, 63, 3); ingot(c, 45, 14)
+    if pile == 5:                                                             # and no lids
+        drift(c, ((3, 24), (16, 33), (30, 34), (50, 45), (66, 36), (80, 34), (94, 22)), 62, 23)
+        crown(c, 15, 31)
+        ingots(c, 5, 64, 3); ingots(c, 66, 64, 3); ingot(c, 45, 14); ingot(c, 46, 10)
+    if pile == 6:                                                             # a hill, past the shelf, with the lamp for a moon
+        drift(c, ((2, 28), (12, 36), (24, 38), (37, 50), (46, 52), (56, 50), (68, 39), (84, 35), (95, 26)), 63, 25)
+        crown(c, 12, 29); cup(c, 75, 27)
+        ingots(c, 4, 65, 3); ingots(c, 68, 65, 3); asleep(c, 38, 15)
     shade = Cel(w, c.h)                                                       # the bars, and what they throw on what is behind them
     top_, low = y1 - 31, y1
     for x in range(3, w - 4, 6):
@@ -222,7 +280,7 @@ def everything():
     rooms.LOOKS['bank'] = (bank_wall, bank_floor, L)
     rooms.SHELLS['bank'] = ('bank', ROOM[0], ROOM[1], [], [(ROOM[2], 6)], ROOM[2])
     return {
-        'bank': rooms.shell('bank'), 'window_barred': window_barred(), 'sun_bank': sun_bank(), **{'strongroom_%d' % n: strongroom(n) for n in range(4)},
+        'bank': rooms.shell('bank'), 'window_barred': window_barred(), 'sun_bank': sun_bank(), **{'strongroom_%d' % n: strongroom(n) for n in range(7)},
         'counter_bank': stand([counter_bank(i) for i in range(2)], 5, 1, fps=3, flame=[5, 8]), 'map_caravan_home': map_caravan(False), 'map_caravan_out': map_caravan(True),
         'letter_boxes': letter_boxes(), 'runner_bank': runner_bank(),
     }

@@ -22285,6 +22285,10 @@ msgid "The royal box: a chair on two crates. He bows to it first, every night. I
 msgstr "La loge royale : une chaise sur deux caisses. Il la salue en premier, chaque soir. Elle n'est jamais partie avant la fin."
 
 #: assets/data/homes_bank.json
+msgid "A hill, with a cat on it. Nobody let the cat in. Nobody has thought of a reason to let it out."
+msgstr "Une colline, avec un chat dessus. Personne n'a fait entrer le chat. Personne n'a trouvé de raison de le faire sortir."
+
+#: assets/data/homes_bank.json
 msgid "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\""
 msgstr "Une plume au bout d'une chaînette, et un bordereau oublié. Sous « Combien ? », on lit : « Tout, s'il vous plaît. »"
 
@@ -22313,8 +22317,16 @@ msgid "The blue pin is out on the road. She moves it along every hour, and won't
 msgstr "L'épingle bleue est sur la route. Mirelle la fait avancer toutes les heures, et refuse de dire comment elle sait."
 
 #: assets/data/homes_bank.json
+msgid "The chests have given up. It lies on the floor like anybody's gold, with bars of more gold to stop it rolling."
+msgstr "Les coffres ont renoncé. L'or est par terre, comme chez n'importe qui, avec des lingots pour l'empêcher de rouler."
+
+#: assets/data/homes_bank.json
 msgid "The first chest has a floor of coins now. You think you know one or two of them."
 msgstr "Le premier coffre a un fond de pièces, maintenant. Vous croyez bien en reconnaître une ou deux."
+
+#: assets/data/homes_bank.json
+msgid "There are three chests under there somewhere. Mirelle has ordered a shovel. She won't say what it's for."
+msgstr "Il y a trois coffres là‑dessous, quelque part. Mirelle a commandé une pelle. Elle refuse de dire pour quoi faire."
 
 #: assets/data/homes_bank.json
 msgid "Thirty years I dug it up. Now I sit up with it. It's quieter than you'd think, gold."

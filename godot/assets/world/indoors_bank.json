@@ -1,14 +1,17 @@
 {
   "bank": {"at": [0, 0, 320, 192], "frames": 1, "foot": [160, 191], "room": [20, 11], "look": "bank"},
-  "counter_bank": {"at": [762, 0, 86, 40], "frames": 2, "foot": [43, 39], "cells": [5, 1], "fps": 3, "flame": [7, 10]},
-  "letter_boxes": {"at": [934, 0, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
-  "map_caravan_home": {"at": [0, 192, 70, 36], "frames": 1, "foot": [35, 35], "cells": [4, 0], "hung": true},
-  "map_caravan_out": {"at": [70, 192, 70, 36], "frames": 1, "foot": [35, 35], "cells": [4, 0], "hung": true},
-  "runner_bank": {"at": [728, 0, 34, 51], "frames": 1, "foot": [17, 50], "cells": [2, 3], "flat": true},
+  "counter_bank": {"at": [136, 192, 86, 40], "frames": 2, "foot": [43, 39], "cells": [5, 1], "fps": 3, "flame": [7, 10]},
+  "letter_boxes": {"at": [308, 192, 38, 36], "frames": 1, "foot": [19, 35], "cells": [2, 0], "hung": true},
+  "map_caravan_home": {"at": [346, 192, 70, 36], "frames": 1, "foot": [35, 35], "cells": [4, 0], "hung": true},
+  "map_caravan_out": {"at": [416, 192, 70, 36], "frames": 1, "foot": [35, 35], "cells": [4, 0], "hung": true},
+  "runner_bank": {"at": [102, 192, 34, 51], "frames": 1, "foot": [17, 50], "cells": [2, 3], "flat": true},
   "strongroom_0": {"at": [320, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
   "strongroom_1": {"at": [422, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
   "strongroom_2": {"at": [524, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
   "strongroom_3": {"at": [626, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
-  "sun_bank": {"at": [169, 192, 50, 34], "frames": 1, "foot": [25, 33], "cells": [3, 2], "flat": true, "panes": [3, 3, 39, 28], "shafts": []},
-  "window_barred": {"at": [140, 192, 29, 36], "frames": 1, "foot": [14, 35], "cells": [2, 0], "hung": true, "panes": [6, 8, 17, 13], "shafts": []}
+  "strongroom_4": {"at": [728, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
+  "strongroom_5": {"at": [830, 0, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
+  "strongroom_6": {"at": [0, 192, 102, 70], "frames": 1, "foot": [51, 69], "cells": [6, 2], "flame": [50, 9]},
+  "sun_bank": {"at": [515, 192, 50, 34], "frames": 1, "foot": [25, 33], "cells": [3, 2], "flat": true, "panes": [3, 3, 39, 28], "shafts": []},
+  "window_barred": {"at": [486, 192, 29, 36], "frames": 1, "foot": [14, 35], "cells": [2, 0], "hung": true, "panes": [6, 8, 17, 13], "shafts": []}
 }

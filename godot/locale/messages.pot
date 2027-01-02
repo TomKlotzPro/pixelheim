@@ -22285,6 +22285,10 @@ msgid "The royal box: a chair on two crates. He bows to it first, every night. I
 msgstr ""
 
 #: assets/data/homes_bank.json
+msgid "A hill, with a cat on it. Nobody let the cat in. Nobody has thought of a reason to let it out."
+msgstr ""
+
+#: assets/data/homes_bank.json
 msgid "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\""
 msgstr ""
 
@@ -22313,7 +22317,15 @@ msgid "The blue pin is out on the road. She moves it along every hour, and won't
 msgstr ""
 
 #: assets/data/homes_bank.json
+msgid "The chests have given up. It lies on the floor like anybody's gold, with bars of more gold to stop it rolling."
+msgstr ""
+
+#: assets/data/homes_bank.json
 msgid "The first chest has a floor of coins now. You think you know one or two of them."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "There are three chests under there somewhere. Mirelle has ordered a shovel. She won't say what it's for."
 msgstr ""
 
 #: assets/data/homes_bank.json

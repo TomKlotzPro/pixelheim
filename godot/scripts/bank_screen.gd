@@ -6,8 +6,8 @@ extends LedgerScreen
 ## owned businesses. Everything resolves from world steps, like the web. What
 ## goes in or comes out is a sum chosen on its own row (SumSlider).
 
-## What the savings hold when the coins on her table stand a pile higher.
-const PILES := [1, 1000, 5000]
+## What the savings hold when her strongroom stands a pile higher.
+const PILES := [1, 1000, 5000, 25000, 100000, 500000]
 const IN := "Deposit"
 const OUT := "Withdraw"
 
@@ -27,10 +27,10 @@ func _intro() -> String:
 
 
 func _view() -> String:
-	return "bank_%d" % pile()
+	return "bank_%d" % mini(pile(), 3)
 
 
-## How high the savings stand, 0 to 3: on the page, and in her strongroom.
+## How high the savings stand in her strongroom, 0 to 6; the coins on her page stop at 3.
 static func pile() -> int:
 	var held := int((GameState.holdings.investments().get("savings", {}) as Dictionary).get("principal", 0))
 	return PILES.filter(func(least: int) -> bool: return held >= least).size()
@@ -95,7 +95,8 @@ func _rows() -> Array[Dictionary]:
 		"verb": Text.t("deposit"), "keeps": _keeps(Text.t("Your purse keeps %dg."), Text.t("Your purse keeps nothing."), purse - some),
 		"after": [Text.t("In the bank"), pot + some],
 		"action": func() -> String:
-			_sums[IN] = some
+			# Half of what is left comes next: on the same sum, a second E emptied the purse.
+			_sums.erase(IN)
 			return Text.sum(Text.t("Deposited %dg."), some) if GameState.holdings.bank_deposit(some) else "",
 	})
 	out.append({

@@ -191,7 +191,7 @@ func _pieces(map: MapData, age: int, day := [false, false]) -> Array:
 ## What the savings are is what stands behind the bars, and her pin is out with the caravan.
 func test_the_strongroom_fills_with_the_savings() -> void:
 	var inv := GameState.holdings.investments()
-	for held: int in [0, 400, 2500, 9000]:
+	for held: int in [0, 400, 2500, 9000, 30000, 150000, 700000]:
 		inv["savings"] = {"principal": held, "earned": 0, "at": 0}
 		var names := _room()
 		assert_eq(names.filter(func(name: String) -> bool: return name.begins_with("strongroom")), ["strongroom_%d" % BankScreen.pile()], "%d in it" % held)
