@@ -3,14 +3,14 @@ extends MapLayer
 ## areas: town combat
 ## What stands on the practice ground all day (Practice), between the last house and the river:
 ## three posts and a rope, and what each way of swinging a weapon is practised on. It gets
-## better with the village's age; once the crown has its muster yard there, the straw and the
-## butt are the crown's.
+## better with the village's age; once the crown has its muster yard there, the straw is the
+## crown's.
 
 const FAMILY := "practice"
-## The ropes' middle, and what one faces to begin: {cell: its picture}. The crown's own stand
-## in for the first two.
+## The ropes' middle, and what one faces to begin: {cell: its picture}. The crown's own dummy
+## stands in for the first.
 const ROPES := Vector2(1038, 364)
-const THINGS := {Vector2i(62, 28): "rest_straw", Vector2i(66, 28): "rest_lid", Vector2i(66, 27): "stone_2"}
+const THINGS := {Yards.DUMMY: "rest_straw", Vector2i(66, 28): "rest_lid", Vector2i(66, 27): "stone_2"}
 ## Where one practises, and where whoever teaches stands (PracticePlay.STANDS): the herd
 ## keeps off both.
 const GROUND := Rect2i(62, 21, 5, 7)
@@ -59,8 +59,4 @@ static func _stand(view: MapView, piece: String, foot: Vector2) -> void:
 static func things() -> Dictionary:
 	if not Royal.stands(Royal.YARD, GameState.settlement):
 		return THINGS
-	var out := {Vector2i(66, 27): "stone_2"}
-	for piece: Dictionary in Yards.WORKS:
-		if piece["art"] in ["straw_dummy", "archery_butt"]:
-			out[piece["cell"]] = ""
-	return out
+	return THINGS.merged({Yards.DUMMY: ""}, true)
