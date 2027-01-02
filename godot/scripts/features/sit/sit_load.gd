@@ -14,6 +14,7 @@ const STEP_S := 0.16
 
 var hero: Player
 var light: PointLight2D
+var _down := 0
 var _lamp := WorldArt.sprite("story", "lianes_lantern")
 var _cheese := Sprite2D.new()
 var _halo := LightsLayer.halo_of(12, 0.5)
@@ -21,6 +22,8 @@ var _halo := LightsLayer.halo_of(12, 0.5)
 
 ## Into the arms of `of`; what they already carry stays as it is.
 static func give(of: Player) -> SitLoad:
+	# One lamp: their own stays cold.
+	of.world.lights.lantern.set_meta("unlit", true)
 	if of.carrying is SitLoad and not of.carrying.is_queued_for_deletion():
 		return of.carrying
 	var made := SitLoad.new()
@@ -42,8 +45,6 @@ func _ready() -> void:
 	add_child(_lamp)
 	_lamp.add_child(_halo)
 	_lamp.add_child(light)
-	# One lamp: their own stays cold.
-	hero.world.lights.lantern.set_meta("unlit", true)
 	_process(0.0)
 
 
@@ -52,17 +53,30 @@ func _process(_delta: float) -> void:
 	var bob := 0.0
 	if hero.gait.walking and not SitStage.still():
 		bob = float(int(GameClock.played() / STEP_S) % 2)
-	_lamp.position = LAMP_AT[way] - Vector2(0, bob)
-	_cheese.position = CHEESE_AT[way] + Vector2(0, bob)
-	_lamp.show_behind_parent = false
-	z_index = 0
+	if _lamp.get_parent() == self:
+		_lamp.position = LAMP_AT[way] - Vector2(0, bob)
+	if _cheese.get_parent() == self:
+		_cheese.position = CHEESE_AT[way] + Vector2(0, bob)
 	# Behind them as they go away from us.
 	show_behind_parent = way == "up"
 
 
-## Out of their arms: both hands free again, and their own lantern.
+## One of the two (`lamp`, or else the cheese) set down at `at` on the map, and what
+## stands there now; with both down their hands are free.
+func lay(lamp: bool, at: Vector2) -> Node2D:
+	var set_down: Node2D = _lamp if lamp else _cheese
+	set_down.reparent(hero.get_parent(), false)
+	set_down.show_behind_parent = false
+	set_down.position = at
+	set_down.add_to_group("decor")
+	_down += 1
+	if _down == 2:
+		put_down()
+	return set_down
+
+
+## Out of their arms: both hands free again.
 func put_down() -> void:
 	if is_instance_valid(hero):
 		hero.carrying = null
-		hero.world.lights.lantern.set_meta("unlit", false)
 	queue_free()

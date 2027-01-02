@@ -17,6 +17,8 @@ func _enter_tree() -> void:
 ## Whatever it changed of the world goes back with it.
 func _exit_tree() -> void:
 	world.lights.hush = 0.0
+	if is_instance_valid(world.lights.lantern):
+		world.lights.lantern.set_meta("unlit", false)
 	if world.camera_rig.is_inside_tree() and not world.camera_rig.follows:
 		world.camera_rig.take_back()
 	if is_instance_valid(world.hud) and world.hud.root != null:
@@ -53,7 +55,9 @@ static func still() -> bool:
 
 ## So many seconds of play.
 func wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout
+	var goes := create_tween()
+	goes.tween_interval(seconds)
+	await goes.finished
 
 
 ## The villager `who` on this map, null for nobody.

@@ -1,5 +1,5 @@
 {
-  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
+  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `summit`: what little is said at the top. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
   "asked": {
     "lines": [
       "(Maren is standing under the bell with the rope in her hand. She isn't pulling it.)",
@@ -103,6 +103,13 @@
       "Five rivets, courier. I drove them in hot and in a hurry. Take them out cold, and slowly. He'll tell you when.",
       "(He puts his own lamp out.) Forty-one."
     ]
+  },
+  "summit": {
+    "begins": "(He's looking for the lights. There aren't any.)",
+    "how": "(Put the lamp down, and the cheese. Then sit.)",
+    "still": "(Don't move.)",
+    "gone": "(Too quick. He's back by his stone, watching you sideways. Sit down again. He has all night.)",
+    "good": "(It was the good one.)"
   },
   "rivets": [
     {"who": "Oskar", "line": "\"Keep it till I'm home.\""},
