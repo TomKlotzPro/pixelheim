@@ -991,6 +991,19 @@ func test_a_piece_at_its_cap_says_so_at_the_forge() -> void:
 		assert_eq(counter.status.text, entry[1])
 
 
+## « The inn: work finished » wore the red of « Not enough gold ».
+func test_a_ledger_tells_good_news_in_ink() -> void:
+	GameState.pack.gold = 0
+	var hall := _open(TownHallScreen.new()) as TownHallScreen
+	var told := func() -> Color: return (hall.sheet("news").find_children("*", "Label", true, false)[0] as Label).get_theme_color("font_color")
+	hall._select(0)
+	hall._act()
+	assert_eq(told.call(), UiStyle.LAMP, "too dear")
+	hall.rows[0].merge({"enabled": true, "action": func() -> String: return "Funded."}, true)
+	hall._act()
+	assert_eq(told.call(), UiStyle.INK, "done")
+
+
 ## The Town Hall offered "E fund it" on a work already built.
 func test_a_finished_work_asks_for_nothing() -> void:
 	var works: Array = Town.age(Town.current_age(GameState.settlement))["projects"]
