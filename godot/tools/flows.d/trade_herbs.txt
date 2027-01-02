@@ -1,16 +1,16 @@
 # Herbs by the hand (features/trade_herbs): its flows, as in tools/flows.txt.
-# Each of the ten plants picked in its own way, by itself, to its sheet of the herbarium.
+# Each of the ten plants picked in its own way, by itself, to its sheet of the herbarium; three by a real E, which the hero beside it must reach.
 herb-nettle | --map town --at 13,33 --town-tier 4 --day 3 --hour 11:00 --herb nettle:bot | herb=sheet nettle | trade town
-herb-lookaway | --map overworld --at 27,60 --town-tier 4 --day 3 --hour 11:00 --herb lookaway:bot | herb=sheet lookaway | trade field
+herb-lookaway | --map overworld --at 27,60 --town-tier 4 --day 3 --hour 11:00 --herb lookaway:1.4 --keys e --wait 1.6 | herb=sheet lookaway | trade field
 herb-clover | --map overworld --at 76,47 --town-tier 4 --day 3 --hour 11:00 --herb clover:bot | herb=sheet clover | trade field
 herb-grumbler | --map overworld --at 62,60 --town-tier 4 --day 3 --hour 11:00 --herb grumbler:bot | herb=sheet grumbler | trade field
 herb-may-i | --map deepwood --at 31,21 --town-tier 4 --day 3 --hour 11:00 --herb may_i:bot | herb=sheet may_i | trade field
 herb-lily | --map overworld --at 87,51 --town-tier 4 --day 3 --hour 23:10 --herb eleven_lily:bot | herb=sheet eleven_lily | trade field night
 herb-moss | --map overworld --at 44,25 --town-tier 4 --day 3 --hour 11:00 --herb ember_moss:bot | herb=sheet ember_moss | trade field
 herb-samphire | --map saltmere --at 14,27 --town-tier 4 --day 3 --hour 11:00 --herb samphire:bot | herb=sheet samphire | trade town
-herb-frost | --map frostgate --at 6,40 --town-tier 4 --day 3 --hour 06:20 --herb frost_fern:bot still | herb=sheet frost_fern | trade town
+herb-frost | --map frostgate --at 6,40 --town-tier 4 --day 3 --hour 06:20 --herb frost_fern:1.9 still --keys e --wait 1.6 | herb=sheet frost_fern | trade town
 # The tenth only for whoever has the nine others, by the shrine's own foot.
-herb-last | --map town --at 9,7 --town-tier 4 --day 3 --hour 11:00 --pressed nine --herb forget_me_not:bot | herb=sheet forget_me_not | trade town
+herb-last | --map town --at 9,7 --town-tier 4 --day 3 --hour 11:00 --pressed nine --herb forget_me_not:0.4 --keys e --wait 1.6 | herb=sheet forget_me_not | trade town
 herb-not-yet | --map town --at 9,7 --town-tier 4 --day 3 --hour 11:00 --pressed nettle,clover --wait 0.5 | herb= | trade town
 # By day the lily sleeps, and says so to an E; the fern on the pane is gone by nine.
 herb-lily-asleep | --map overworld --at 87,51 --town-tier 4 --day 3 --hour 11:00 --herb eleven_lily:1 --keys e --wait 0.3 | herb=.*eleven_lily:0.* | trade field
