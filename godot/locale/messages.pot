@@ -21540,6 +21540,50 @@ msgstr ""
 msgid "The royal box: a chair on two crates. He bows to it first, every night. It has never once left early."
 msgstr ""
 
+#: assets/data/homes_bank.json
+msgid "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\""
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Every road on the Reach, and one blue pin. It's at home. You can see it doesn't care for it."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Full, all three, and the lids won't shut. It's yours to the last coin, and you aren't allowed in."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "I put in ten, and I've been watching them ever since. There are eleven now. I haven't touched anything."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "It lived under her table by the hall. It's empty now. Nobody has had the heart to tell it."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Letters of credit. Gold goes in on the left. What comes out on the right is paper, and very sure of itself."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "The blue pin is out on the road. She moves it along every hour, and won't say how she knows."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "The first chest has a floor of coins now. You think you know one or two of them."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Thirty years I dug it up. Now I sit up with it. It's quieter than you'd think, gold."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Three chests, open and empty, behind more iron than there is in the smithy. Mirelle says they aren't empty. They're ready."
+msgstr ""
+
+#: assets/data/homes_bank.json
+msgid "Two chests half full, and a start on the third. It's all yours. You may look."
+msgstr ""
+
 #: assets/data/homes_baths.json
 msgid "(His eyes are shut.) That's the courier. Your left boot has been wet since the Mirefen. Towels are on the right."
 msgstr ""
@@ -44865,6 +44909,10 @@ msgid "Court"
 msgstr ""
 
 #: assets/data/town.json
+msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
+msgstr ""
+
+#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr ""
 
@@ -45358,6 +45406,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Mirelle's bank"
 msgstr ""
 
 #: assets/data/town.json
@@ -47689,10 +47741,6 @@ msgid "A wing on its east side, as solid as the rest: %d%% more rent, every day 
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "All you put in and all it earned, back in your purse."
-msgstr ""
-
-#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr ""
 
@@ -47709,11 +47757,11 @@ msgid "Collect the caravan"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Deposit %dg"
+msgid "Deposit"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Deposit all"
+msgid "Deposit %dg"
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47741,11 +47789,15 @@ msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work.
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "It is still on the road."
+msgid "In the bank"
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Mirelle's bank"
+msgid "In your purse"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "It is still on the road."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47754,10 +47806,6 @@ msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Not a coin to deposit."
-msgstr ""
-
-#: scripts/bank_screen.gd
-msgid "Not enough gold."
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -47793,6 +47841,14 @@ msgid "Send a caravan"
 msgstr ""
 
 #: scripts/bank_screen.gd
+msgid "The bank keeps %dg."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "The bank keeps nothing."
+msgstr ""
+
+#: scripts/bank_screen.gd
 msgid "The caravan is back. Collect what it brought."
 msgstr ""
 
@@ -47809,11 +47865,31 @@ msgid "The caravan rolls out. Give it half a day on the road."
 msgstr ""
 
 #: scripts/bank_screen.gd
-msgid "Withdraw all"
+msgid "What it earned goes first, then what you put in. The rest goes on earning."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Withdraw"
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Withdraw %dg"
 msgstr ""
 
 #: scripts/bank_screen.gd
 msgid "Withdrawn: %dg. Mirelle stamps the ledger."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps %dg."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps nothing."
+msgstr ""
+
+#: scripts/bank_screen.gd
+msgid "adjust"
 msgstr ""
 
 #: scripts/bank_screen.gd
@@ -48246,6 +48322,10 @@ msgstr ""
 
 #: scripts/council_screen.gd
 msgid "NOT YET"
+msgstr ""
+
+#: scripts/council_screen.gd
+msgid "Not enough gold."
 msgstr ""
 
 #: scripts/council_screen.gd
@@ -51414,10 +51494,6 @@ msgstr ""
 
 #: scripts/options_screen.gd
 msgid "The weather, the birds and the fires. Lower it when a long rain wears on you."
-msgstr ""
-
-#: scripts/options_screen.gd
-msgid "adjust"
 msgstr ""
 
 #: scripts/options_screen.gd

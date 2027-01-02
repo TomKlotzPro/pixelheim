@@ -21540,6 +21540,50 @@ msgstr "Le quorum dort les yeux ouverts. C'est ce qui lui a valu sa place. D'apr
 msgid "The royal box: a chair on two crates. He bows to it first, every night. It has never once left early."
 msgstr "La loge royale : une chaise sur deux caisses. Il la salue en premier, chaque soir. Elle n'est jamais partie avant la fin."
 
+#: assets/data/homes_bank.json
+msgid "A quill on a chain, and a slip somebody left. Under \"How much?\" it says: \"All of it, please.\""
+msgstr "Une plume au bout d'une chaînette, et un bordereau oublié. Sous « Combien ? », on lit : « Tout, s'il vous plaît. »"
+
+#: assets/data/homes_bank.json
+msgid "Every road on the Reach, and one blue pin. It's at home. You can see it doesn't care for it."
+msgstr "Toutes les routes de la Marche, et une épingle bleue. Elle est à la maison. On voit bien que ça ne lui plaît pas."
+
+#: assets/data/homes_bank.json
+msgid "Full, all three, and the lids won't shut. It's yours to the last coin, and you aren't allowed in."
+msgstr "Pleins, tous les trois, et les couvercles ne ferment plus. C'est à vous jusqu'à la dernière pièce, et l'entrée vous est interdite."
+
+#: assets/data/homes_bank.json
+msgid "I put in ten, and I've been watching them ever since. There are eleven now. I haven't touched anything."
+msgstr "J'en ai mis dix, et je les surveille depuis. Il y en a onze. Je n'ai touché à rien."
+
+#: assets/data/homes_bank.json
+msgid "It lived under her table by the hall. It's empty now. Nobody has had the heart to tell it."
+msgstr "Il vivait sous la table de Mirelle, près de la mairie. Il est vide, maintenant. Personne n'a eu le cœur de le lui dire."
+
+#: assets/data/homes_bank.json
+msgid "Letters of credit. Gold goes in on the left. What comes out on the right is paper, and very sure of itself."
+msgstr "Lettres de crédit. L'or entre à gauche. Ce qui sort à droite, c'est du papier, et très sûr de lui."
+
+#: assets/data/homes_bank.json
+msgid "The blue pin is out on the road. She moves it along every hour, and won't say how she knows."
+msgstr "L'épingle bleue est sur la route. Mirelle la fait avancer toutes les heures, et refuse de dire comment elle sait."
+
+#: assets/data/homes_bank.json
+msgid "The first chest has a floor of coins now. You think you know one or two of them."
+msgstr "Le premier coffre a un fond de pièces, maintenant. Vous croyez bien en reconnaître une ou deux."
+
+#: assets/data/homes_bank.json
+msgid "Thirty years I dug it up. Now I sit up with it. It's quieter than you'd think, gold."
+msgstr "Pendant trente ans, je l'ai sorti de terre. Maintenant, je le veille. C'est plus calme qu'on ne croit, l'or."
+
+#: assets/data/homes_bank.json
+msgid "Three chests, open and empty, behind more iron than there is in the smithy. Mirelle says they aren't empty. They're ready."
+msgstr "Trois coffres ouverts et vides, derrière plus de fer qu'il n'y en a à la forge. Mirelle dit qu'ils ne sont pas vides. Ils sont prêts."
+
+#: assets/data/homes_bank.json
+msgid "Two chests half full, and a start on the third. It's all yours. You may look."
+msgstr "Deux coffres à moitié pleins, et un début dans le troisième. Tout est à vous. Vous avez le droit de regarder."
+
 #: assets/data/homes_baths.json
 msgid "(His eyes are shut.) That's the courier. Your left boot has been wet since the Mirefen. Towels are on the right."
 msgstr "(Les yeux fermés.) C'est la poste. Votre botte gauche est mouillée depuis les Marais de Fange. Serviettes à droite."
@@ -44865,6 +44909,10 @@ msgid "Court"
 msgstr "Cour"
 
 #: assets/data/town.json
+msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
+msgstr "De la pierre de taille, une porte presque toute en fer, et une pièce d'or au-dessus. Elle a revendu la table, avec un bénéfice."
+
+#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr "Ne la cabossez pas, Majesté."
 
@@ -45359,6 +45407,10 @@ msgstr "Les cuves de Mira"
 #: assets/data/town.json
 msgid "Mira's dye tubs are filled tonight. By morning she'll be blue to the elbow, she says, and happy."
 msgstr "Les cuves de Mira se remplissent cette nuit. Au matin, elle sera bleue jusqu'au coude, dit-elle, et heureuse."
+
+#: assets/data/town.json
+msgid "Mirelle's bank"
+msgstr "La banque de Mirelle"
 
 #: assets/data/town.json
 msgid "More people came to say thank you. They brought their furniture: Pixelheim can grow into a Town."
@@ -47689,10 +47741,6 @@ msgid "A wing on its east side, as solid as the rest: %d%% more rent, every day 
 msgstr "Une aile côté est, aussi solide que le reste : %d %% de loyer en plus, chaque jour désormais."
 
 #: scripts/bank_screen.gd
-msgid "All you put in and all it earned, back in your purse."
-msgstr "Tout votre dépôt et tout ce qu'il a rapporté, de retour dans votre bourse."
-
-#: scripts/bank_screen.gd
 msgid "Already expanded."
 msgstr "Déjà agrandi."
 
@@ -47709,12 +47757,12 @@ msgid "Collect the caravan"
 msgstr "Accueillir la caravane"
 
 #: scripts/bank_screen.gd
-msgid "Deposit %dg"
-msgstr "Déposer %d or"
+msgid "Deposit"
+msgstr "Déposer"
 
 #: scripts/bank_screen.gd
-msgid "Deposit all"
-msgstr "Tout déposer"
+msgid "Deposit %dg"
+msgstr "Déposer %d or"
 
 #: scripts/bank_screen.gd
 msgid "Deposited %dg."
@@ -47741,12 +47789,16 @@ msgid "Idle gold is lazy gold. Savings, a caravan, an expansion: put it to work.
 msgstr "L'or qui dort est un or paresseux. Épargne, caravane, agrandissement : mettez-le au travail."
 
 #: scripts/bank_screen.gd
-msgid "It is still on the road."
-msgstr "Elle est encore en route."
+msgid "In the bank"
+msgstr "En banque"
 
 #: scripts/bank_screen.gd
-msgid "Mirelle's bank"
-msgstr "La banque de Mirelle"
+msgid "In your purse"
+msgstr "Dans votre bourse"
+
+#: scripts/bank_screen.gd
+msgid "It is still on the road."
+msgstr "Elle est encore en route."
 
 #: scripts/bank_screen.gd
 msgid "No caravan on the road. Stake %dg: two roads in three come home heavy."
@@ -47755,10 +47807,6 @@ msgstr "Aucune caravane en route. Misez %d or : deux fois sur trois, elle ren
 #: scripts/bank_screen.gd
 msgid "Not a coin to deposit."
 msgstr "Pas une pièce à déposer."
-
-#: scripts/bank_screen.gd
-msgid "Not enough gold."
-msgstr "Pas assez d'or."
 
 #: scripts/bank_screen.gd
 msgid "Nothing deposited. %s%% a day on what's in, up to %d%% in all."
@@ -47793,6 +47841,14 @@ msgid "Send a caravan"
 msgstr "Envoyer une caravane"
 
 #: scripts/bank_screen.gd
+msgid "The bank keeps %dg."
+msgstr "La banque garde %d or."
+
+#: scripts/bank_screen.gd
+msgid "The bank keeps nothing."
+msgstr "La banque ne garde rien."
+
+#: scripts/bank_screen.gd
 msgid "The caravan is back. Collect what it brought."
 msgstr "La caravane est rentrée. Récupérez sa cargaison."
 
@@ -47809,12 +47865,32 @@ msgid "The caravan rolls out. Give it half a day on the road."
 msgstr "La caravane s'ébranle. Laissez-lui une demi-journée de route."
 
 #: scripts/bank_screen.gd
-msgid "Withdraw all"
-msgstr "Tout retirer"
+msgid "What it earned goes first, then what you put in. The rest goes on earning."
+msgstr "Les intérêts sortent d'abord, puis votre dépôt. Le reste continue de rapporter."
+
+#: scripts/bank_screen.gd
+msgid "Withdraw"
+msgstr "Retirer"
+
+#: scripts/bank_screen.gd
+msgid "Withdraw %dg"
+msgstr "Retirer %d or"
 
 #: scripts/bank_screen.gd
 msgid "Withdrawn: %dg. Mirelle stamps the ledger."
 msgstr "Retrait : %d or. Mirelle tamponne le registre."
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps %dg."
+msgstr "Votre bourse garde %d or."
+
+#: scripts/bank_screen.gd
+msgid "Your purse keeps nothing."
+msgstr "Votre bourse ne garde rien."
+
+#: scripts/bank_screen.gd
+msgid "adjust"
+msgstr "régler"
 
 #: scripts/bank_screen.gd
 msgid "collect"
@@ -48247,6 +48323,10 @@ msgstr "Libérez la route d'un village, et il envoie quelqu'un devant votre trô
 #: scripts/council_screen.gd
 msgid "NOT YET"
 msgstr "PAS ENCORE"
+
+#: scripts/council_screen.gd
+msgid "Not enough gold."
+msgstr "Pas assez d'or."
 
 #: scripts/council_screen.gd
 msgid "Paid once, there for good. The mayor has a speech ready for each."
@@ -51415,10 +51495,6 @@ msgstr "Les mêmes airs en deux versions : un grand orchestre, ou le chiptune 
 #: scripts/options_screen.gd
 msgid "The weather, the birds and the fires. Lower it when a long rain wears on you."
 msgstr "Le temps qu'il fait, les oiseaux et les feux. À baisser quand une longue pluie vous lasse."
-
-#: scripts/options_screen.gd
-msgid "adjust"
-msgstr "régler"
 
 #: scripts/options_screen.gd
 msgid "keep the old one"
