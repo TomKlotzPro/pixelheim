@@ -14,6 +14,7 @@ A few beats over a few days, each something else to do, and something in the vil
 - One is offered a morning: the lowest `order` whose `when` holds. "Not now" (`to: ""`) puts it behind the others until another day.
 - The ledger gets `tale:<id>:begun`, `tale:<id>:<answer>`, `tale:<id>`. Any `when` of kind `seen` waits on them; a crowd row and a piece of `Yards.PIECES` take one in `needs` or `till`. Both are laid as the map is next entered, not under the hero's eyes.
 - `when` must bring its own people and open its own roads: `test_tales` makes it so, and nothing else, then looks for both.
+- A tale with `trade` is a lesson (`trades.md`): it waits for no morning, only for its teacher to have nothing else due.
 - A `look` comes before what its cell does on other days. A `reach` is on foot, not riding in the air.
 - A piece for the yards that doesn't fit is left out without a word: `test_yards` lays every tale told, and names it.
 - A beat with night `hours`: followed, whoever it is with waits up; else they keep their own evening (`homes.md`).
@@ -23,5 +24,5 @@ A few beats over a few days, each something else to do, and something in the vil
 - Nothing in a tale is failed: the wrong answer is the droll one. Each leaves something seen from the street and something to do again another day.
 - `when: {kind: feast}` waits for a season's feast. Under `--tale` conditions count as met, so it reads `due`. The autumn feast: `--season autumn --day 18`; `--season summer` is the plain season and has none, use `--calendar`.
 - `left: true` on a beat: the journal also says what is still to be handed over (Seven Envelopes). A scene that walks an `Npc` while the world is held sets `sync_to_physics = false`, or physics puts them back.
-- Told so far: bucket, geraniums, bakery, dinner, hessa, den, cheese, lamp and dog, play, duet, dance, back pay; each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.
+- Told so far: bucket, geraniums, bakery, dinner, hessa, den, cheese, lamp and dog, play, duet, dance, back pay, the boat and the isles (`sea.md`); each one's flag and report field is in its flows file, `tools/flows.d/tale_<id>.txt`.
 - A beat whose end is played in code says it with `Tales.tells[<id>]`; `Tales.wanted(state)` is the tale the morning offers. In the evening's tour a stop may `close` a shutter; an afternoon's watchers speak with `cheers`; the play's nights: `PlayNight.goes(state)`.

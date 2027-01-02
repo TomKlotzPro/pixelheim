@@ -44,6 +44,14 @@ func _init(these: Array) -> void:
 	blows = these
 
 
+## What a piece the hero makes begins with (trades.json's `irons`): its own iron, its set's, or what
+## goes there on anybody.
+static func iron_of(item_id: String) -> String:
+	var irons: Dictionary = Trades.by_id("smithing")["irons"]
+	var item := Catalog.item(item_id)
+	return irons.get(item_id, irons.get(item.get("set", ""), irons.get(item.get("slot", ""), "")))
+
+
 ## The piece of the day, never the same two days running.
 static func piece_of(day: int, age: int) -> String:
 	return PIECES[posmod(day, clampi(age, 1, Town.MAX_TIER) + 1)]

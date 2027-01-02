@@ -1,0 +1,23 @@
+{
+  "basin": {"at": [550, 160, 32, 21], "frames": 1, "foot": [14, 20]},
+  "boot": {"at": [833, 160, 17, 18], "frames": 1, "foot": [8, 17]},
+  "box": {"at": [510, 0, 34, 32], "frames": 11, "foot": [17, 27]},
+  "burrow": {"at": [850, 160, 24, 16], "frames": 1, "foot": [12, 13]},
+  "carried": {"at": [264, 160, 26, 24], "frames": 11, "foot": [13, 21]},
+  "chick": {"at": [912, 160, 13, 14], "frames": 4, "foot": [6, 12]},
+  "chick_run": {"at": [964, 160, 13, 14], "frames": 2, "foot": [6, 12]},
+  "chick_sulk": {"at": [990, 160, 13, 14], "frames": 2, "foot": [6, 12]},
+  "cliff": {"at": [0, 0, 226, 160], "frames": 1, "foot": [9, 15], "row": 11, "column": 9},
+  "cliff_far": {"at": [226, 0, 98, 144], "frames": 1, "foot": [9, 15], "row": 10, "column": 27},
+  "elder": {"at": [582, 160, 17, 20], "frames": 2, "foot": [8, 18]},
+  "jump": {"at": [874, 160, 38, 16], "frames": 1, "foot": [17, 15]},
+  "lamp": {"at": [472, 0, 19, 36], "frames": 1, "foot": [9, 35], "flame": [14, 9]},
+  "lamp_off": {"at": [491, 0, 19, 36], "frames": 1, "foot": [9, 35], "flame": [14, 9]},
+  "pail": {"at": [811, 160, 22, 19], "frames": 1, "foot": [9, 18]},
+  "puffin": {"at": [616, 160, 15, 20], "frames": 4, "foot": [7, 18]},
+  "puffin_bow": {"at": [676, 160, 15, 20], "frames": 5, "foot": [7, 18]},
+  "puffin_walk": {"at": [751, 160, 15, 20], "frames": 4, "foot": [7, 18]},
+  "school": {"at": [324, 0, 104, 102], "frames": 1, "cells": [5, 3], "foot": [52, 101], "door": [43, 67, 60, 96], "chimneys": [[82, 16]], "lamp": [69, 78], "sign": null, "sway": []},
+  "slate": {"at": [428, 0, 44, 39], "frames": 1, "foot": [21, 38], "board": [7, 7, 30, 19]},
+  "surf": {"at": [0, 160, 66, 30], "frames": 4, "foot": [1, 17]}
+}

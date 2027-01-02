@@ -1,0 +1,4 @@
+# The night market's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name; its
+# function is in feature.gd.
+lanterns | in the Offing, the night market's boats tied up of all it has, its sellers at their boards, and what the hero told and had there: 35/35 sellers12 told:tea:boots

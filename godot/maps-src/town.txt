@@ -83,7 +83,7 @@ map
 .#^^.=============================================================.~~~~~....="""".#FF....FFF..FFF...F.......FFF..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
 .#^..=============================================================.~~~~~....="""".#F.........................FF..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
 .#^............................===.............===.SSSSSSSSSS......~~~~~....="""".#.............F.............F..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..FF#.
-.#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FF................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
+.#^.FFFFF...+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FF................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
 .#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FFF...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
 .#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSS......~~~~.....="""".#............FFF...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....#.
 .#^.FFFFFF..+*****.TTTTTTTTT...===.SSSSSSSSSSS.===.SSSSSSSSSSc.....~~~~.....=+++++#F...........FFF...............SSSSSSSSSSSSSSSSSSdSSSSSSSSSSSSSSSSSS..FF#.

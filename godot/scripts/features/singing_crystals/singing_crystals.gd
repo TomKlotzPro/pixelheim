@@ -33,6 +33,8 @@ const HALL := Vector2i(20, 16)
 class Singer:
 	var at: Vector2
 	var note: float
+	## A great one wakes from further off.
+	var near := NEAR
 	var awake := false
 	var glow := 0.0
 	var flash := 0.0
@@ -66,15 +68,17 @@ static func grow(on: MapView, laid: Dictionary) -> void:
 		var one := Singer.new()
 		one.at = Vector2(told["x"], told["y"]) * MapView.TILE
 		one.note = told["note"]
-		var body := WorldArt.sprite(DungeonArt.MORE, told["piece"])
+		one.near = told.get("near", NEAR)
+		var art: String = told.get("art", DungeonArt.MORE)
+		var body := WorldArt.sprite(art, told["piece"])
 		body.position = one.at
 		body.add_to_group("decor")
 		on.actors.add_child(body)
-		var inside := WorldArt.sprite(DungeonArt.MORE, told["piece"])
-		inside.texture = WorldArt.texture(DungeonArt.MORE, told["piece"], 1)
+		var inside := WorldArt.sprite(art, told["piece"])
+		inside.texture = WorldArt.texture(art, told["piece"], 1)
 		one.shows = ShaderMaterial.new()
 		one.shows.shader = preload("res://shaders/crystal_light.gdshader")
-		one.shows.set_shader_parameter("tall", float(WorldArt.size(DungeonArt.MORE, told["piece"]).y))
+		one.shows.set_shader_parameter("tall", float(WorldArt.size(art, told["piece"]).y))
 		inside.material = one.shows
 		body.add_child(inside)
 		var colour := Color(String(told["colour"]))
@@ -124,9 +128,9 @@ func _process(delta: float) -> void:
 func live(delta: float, at: Vector2, world: World = null) -> void:
 	for one in singers:
 		var off := one.at.distance_to(at)
-		if off < NEAR and one.ready:
+		if off < one.near and one.ready:
 			ring(one, world)
-		elif off > NEAR + AGAIN:
+		elif off > one.near + AGAIN:
 			one.ready = true
 		one.glow = move_toward(one.glow, 1.0 if one.awake else 0.0, delta / WAKES)
 		one.flash = move_toward(one.flash, 0.0, delta / FLASH)

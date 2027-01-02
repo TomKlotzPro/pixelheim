@@ -7,7 +7,7 @@ class_name Hamlet
 ## villagers beside them), and Morvax's smithy at the top of the mountain
 ## road (PIX-312: the stock cottage, no chimney, no fire). A settlement's
 ## look gives:
-## - its stores: the map's barrels and crates drawn at the Puny folk's
+## - its stores: the map's barrels and crates drawn at its folk's
 ##   scale (HamletArt), as its trade keeps them (a quenching tub and coal
 ##   at the forge, a woodpile by the hermit's hut);
 ## - its set dressing, placed by hand (DRESSING): Saltmere's boats, drying

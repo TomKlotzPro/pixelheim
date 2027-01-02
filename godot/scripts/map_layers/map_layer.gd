@@ -134,7 +134,7 @@ static func sways(node: Node) -> bool:
 ## A soft shadow on the ground under what stands with the middle of its foot
 ## at `foot` (the drawing's pixels, the bottom of its lowest row), `wide`
 ## pixels across and `tall` high (ShadowsLayer, PIX-449): a tree, a bush, a
-## lamp. Not for Shade's Puny World pieces, which carry their own.
+## lamp.
 static func cast(view: MapView, foot: Vector2, wide: float, tall: float) -> void:
 	view.casters.append(Vector4(foot.x, foot.y, wide, tall))
 

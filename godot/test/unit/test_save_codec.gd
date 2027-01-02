@@ -59,6 +59,12 @@ func test_a_fixture_saved_again_is_the_file_it_was() -> void:
 		for key: String in SECTIONS + ["pixelheim", "savedAt", "playSeconds"]:
 			var was: Variant = raw.get(key)
 			var now: Variant = again.get(key)
+			if key == "hero":
+				# A trade opened since starts from what they already knew (Trades.settle).
+				now = now.duplicate(true)
+				for trade: Dictionary in Trades.all():
+					if trade.get("open", false) and not was["jobs"].has(trade["id"]):
+						now["jobs"].erase(trade["id"])
 			if key == "hero" and now["skills"]["nodes"] != was["skills"]["nodes"]:
 				assert_eq(int(now["skillPoints"]), Skills.earned(int(now["level"])), "%s: every point back" % path)
 				was = _unlearned(was)
@@ -136,6 +142,9 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
 	game.settlement.wishes = {"wish_bram_fence": 3}
 	game.settlement.banquet = {"menu": "supper", "day": 12, "held": 2, "last": {"menu": "spring", "day": 5}}
+	game.settlement.boat = {"x": 89, "y": 18, "way": 4}
+	game.settlement.turtle = {"x": 49, "y": 86, "way": 6, "day": 12, "sx": 37, "sy": 26, "itches": 3, "free": true}
+	game.settlement.glass = {"made": 2, "kept": [{"c": 1, "r": 12, "l": 30, "d": 0, "b": 14}], "at": {"mast": {"c": 0, "r": 20, "l": 34, "d": 10, "b": 2}}, "read": 3}
 	game.settlement.wants = {"day": 12, "heard:saltmere:trade_cheese": 11, "had:saltmere:trade_cheese": 2, "thanked:saltmere": 12}
 	game.settlement.share = {"day": 12, "thanks": 30, "waits": 2}
 	game.settlement.takings = {"day": 12, "bag": 110, "mat": 286, "brought": 4}
@@ -164,6 +173,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.world.wayside = {"pip_frog": 12}
 	game.world.deepest = 7
 	game.world.sledge_best = 61.4
+	game.world.timber = {"deep_islet": {"way": "n", "at": 30000, "grade": 2, "planted": 21, "over": "n"}}
 	game.post.loads = {"out": {"cake": {"hurt": 1, "since": 12}, "pies": {"hurt": 0, "since": 3, "at": {"mapId": "overworld", "x": 40, "y": 41}}}, "gone": {"bust": 3}, "today": {"bust": 3, "clock": 3}, "stands": {"clock": {"day": 2, "hurt": 0, "at": {"mapId": "saltmere", "x": 10, "y": 10}}}}
 	game.play_seconds = 4321.7
 	var state: Dictionary = game.to_dict()
@@ -181,6 +191,7 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	assert_eq(doc["playSeconds"], 4321)
 	assert_eq(doc["world"]["deepest"], 7, "the deepest floor of the Kings' Deep, all it leaves (PIX-643)")
 	assert_eq(doc["world"]["sledgeBest"], 61.4, "the best time down the glass mountain")
+	assert_eq(doc["world"]["timber"]["deep_islet"]["over"], "n", "the tree that lies over the water")
 	assert_eq(doc["hero"]["skills"]["forgot"], ["skills", "training"], "what the shrine's keeper made the hero forget (PIX-331)")
 	assert_eq_deep(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(doc))), state)
 
@@ -293,11 +304,14 @@ func test_a_fully_explored_heros_save_is_small() -> void:
 		var map := MapData.load_by_id(file.get_basename())
 		var seen: Dictionary = game.world.discovered.get_or_add(map.id, {})
 		for cell: Vector2i in map.grid:
-			seen[cell] = true
+			# Sailing clears no fog: only an isle is walked over.
+			if map.id != Offing.MAP or Offing.isle_at(cell) != "":
+				seen[cell] = true
 	var text := SaveCodec.serialize(SaveCodec.to_file(game.to_dict()))
-	# 291 KB in the first edition's format, the fog an "x,y" a cell.
-	assert_lt(text.length(), 16 * 1024, "%d bytes" % text.length())
-	assert_lt(game.save_code().length(), 16 * 1024)
+	# 291 KB in the first edition's format, the fog an "x,y" a cell; the Offing's
+	# eight isles are a kilobyte and a half of it.
+	assert_lt(text.length(), 18 * 1024, "%d bytes" % text.length())
+	assert_lt(game.save_code().length(), 18 * 1024)
 	var back := _game()
 	back.apply(SaveCodec.parse_any(text))
 	for id: String in game.world.discovered:

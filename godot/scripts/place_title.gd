@@ -25,6 +25,9 @@ const AGAIN_MS := 180000
 static func at(map: MapData, cell: Vector2i, regions: bool) -> Dictionary:
 	if Ways.indoors(map):
 		return {}
+	if map.id == Offing.MAP:
+		var isle := Offing.isle_at(cell)
+		return {"place": Catalog.place_name(map.id), "region": Offing.name_of(isle) if isle != "" else ""}
 	var region := map.region_at(cell) if regions else ""
 	return {"place": Catalog.place_name(map.id), "region": Atlas.region_title(region, map) if region != "" else ""}
 

@@ -20,7 +20,7 @@
         },
         {
           "id": "story_waits",
-          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "townTier", "tier": 2}],
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "townTier", "tier": 1}],
           "until": {"kind": "delivered", "questId": "letter_aske"},
           "alone": true,
           "line": "(She taps your satchel.) Something of mine in there, still. It's waited fifty years, courier. It can wait for your supper. I only like to know it's dry."
@@ -265,6 +265,11 @@
           "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
         },
         {
+          "id": "sheep_home_bram",
+          "when": [{"kind": "seen", "sceneId": "find:islet_sheep"}],
+          "line": "Forty-one. Counted twice, I kept dropping off. She walked in with dry feet and looked at me as if I was the late one."
+        },
+        {
           "id": "bram_wheel",
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},
@@ -457,6 +462,12 @@
           "when": [{"kind": "seen", "sceneId": "standing:4"}],
           "line": "The boss, in person! For you, half price on the smile.",
           "until": {"kind": "seen", "sceneId": "crowned"}
+        },
+        {
+          "id": "market_shopkeeper",
+          "when": [{"kind": "seen", "sceneId": "tale:boat"}],
+          "until": {"kind": "seen", "sceneId": "isle:lanterns"},
+          "line": "There's a market on the water! South-west, eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
         },
         {
           "id": "pelts_shopkeeper",
@@ -1570,12 +1581,59 @@
         },
         {"when": {"kind": "owed", "placeId": "saltmere"}, "lines": ["One bell, when you've a moment. No hurry. It's only fog."]},
         {
+          "when": {"kind": "seen", "sceneId": "smoke:mast"},
+          "lines": ["There's a coloured light coming in off the sea at night. My book has no column for that. I've put \"festive\"."]
+        },
+        {
           "when": {"kind": "hub", "place": "saltmere", "step": 3},
           "lines": ["She's lit. Every boat in the bay came home last night, and two that aren't ours. We kept those."]
         },
         {
           "when": {"kind": "hub", "place": "saltmere", "step": 1},
           "lines": ["It's only a tower until it's lit. I say so every morning, in case it's listening."]
+        }
+      ]
+    },
+    {
+      "id": "signe",
+      "about": "The Puffin Stacks (features/isle_gulls, her tale_isle_gulls.json), before her school. Her other words are her tale's.",
+      "mapId": "offing",
+      "x": 145,
+      "y": 16,
+      "sprite": "signe",
+      "name": "Signe",
+      "wander": false,
+      "face": "down",
+      "lines": ["Ten thousand and six. ...Ten thousand and five. No. He's behind you."]
+    },
+    {
+      "id": "vesna",
+      "about": "The glass island (features/isle_smoke)",
+      "mapId": "offing",
+      "x": 143,
+      "y": 65,
+      "sprite": "vesna",
+      "name": "Vesna the Glassblower",
+      "wander": false,
+      "face": "down",
+      "lines": [
+        "I blow glass on her. She keeps better time than an oven, but she has moods.",
+        "She only wants somebody to talk to. The pipe's by the fire. Mind your eyebrows."
+      ],
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:sparks"},
+          "lines": [
+            "Forty years I've read to her. She did that for a stranger with four pages and a wet coat.",
+            "I'm not hurt. I'm blowing a very large, very jealous bowl."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:made"},
+          "lines": [
+            "You've the hands for it. You had the eyebrows, too.",
+            "Read to her, off the flat stone. When she's pleased she smokes in rings, and the glass stays soft longer."
+          ]
         }
       ]
     },
@@ -1621,6 +1679,13 @@
           "when": {"kind": "chosen"},
           "lines": [
             "A dragon flew over with somebody's letter in his teeth. The gulls have never been so polite.",
+            "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
+          ]
+        },
+        {
+          "when": {"kind": "seen", "sceneId": "smoke:ola"},
+          "lines": [
+            "A glass float, off the jetty! It isn't for fishing, now. I just like knowing where it is.",
             "Fishing? Stand at the end of the jetty, face the water, and cast. The fish come back every little while."
           ]
         },
@@ -2026,6 +2091,17 @@
       "knows": {"appointment_boots": "My boots! I had an appointment. ...With my bed. I was under it for two days. Keep them. They know the way out."}
     },
     {
+      "id": "constance",
+      "about": "The Isle of Lost Letters (features/isle_letters, her tale_isle_letters.json), by her scale before the office. Every hour finds her up. She says her own lines only where her feature has nothing to say.",
+      "mapId": "offing",
+      "x": 100,
+      "y": 26,
+      "sprite": "constance",
+      "name": "Constance",
+      "wander": false,
+      "lines": ["I don't read them. I weigh them. This one's an apology."]
+    },
+    {
       "id": "mire_pike",
       "about": "PIX-584: the Mirefen's side story (pike_wisp), at the east end of the bridge that took his trade.",
       "mapId": "mirefen",
@@ -2097,6 +2173,98 @@
       "linesWhen": [
         {"when": {"kind": "kept", "placeId": "blackiron"}, "lines": ["Snikt is last in queue for bath. Water is warm. Water is brown. Is best water."]}
       ]
+    },
+    {
+      "id": "pirate_agatha",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 15,
+      "y": 64,
+      "sprite": "pirate_agatha",
+      "name": "Black Agatha",
+      "wander": false,
+      "face": "down",
+      "linesWhen": [
+        {
+          "when": {"kind": "seen", "sceneId": "isle_pirates:slippers"},
+          "lines": ["Somebody's been trying on slippers. Did they fit? I'm asking for six people.", "One eye. And that one's guessing. It guessed your size."]
+        }
+      ],
+      "lines": ["Terror of the southern seas, retired. Mind the geraniums.", "One eye. And that one's guessing."]
+    },
+    {
+      "id": "pirate_bastien",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 15,
+      "y": 71,
+      "sprite": "pirate_bastien",
+      "name": "Silent Bastien",
+      "wander": false,
+      "face": "up",
+      "lines": [
+        "They call me Silent Bastien. I was asleep when they chose it. I've been explaining ever since. So, my uncle...",
+        "I don't like to go on. Anyway, where was I? The whale. The FIRST whale."
+      ]
+    },
+    {
+      "id": "pirate_fingers",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 11,
+      "y": 71,
+      "sprite": "pirate_fingers",
+      "name": "Two-Fingers",
+      "wander": false,
+      "face": "up",
+      "lines": ["Ten of them. Count. \"Two fingers\" was what I ordered, at the bar. Names stick.", "I'd play with you. I've nothing on until I die."]
+    },
+    {
+      "id": "pirate_hugh",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 28,
+      "y": 71,
+      "sprite": "pirate_hugh",
+      "name": "Gentle Hugh",
+      "wander": false,
+      "face": "up",
+      "lines": ["I did the boarding. I always knocked.", "Would you like some soup? It's only loud when it boils."]
+    },
+    {
+      "id": "pirate_odile",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 24,
+      "y": 64,
+      "sprite": "pirate_odile",
+      "name": "Odile the Exact",
+      "wander": false,
+      "face": "down",
+      "lines": ["I was the navigator. We were going to the Spice Islands. ...I don't wish to discuss it.", "Seven paces by three. I did say roughly."]
+    },
+    {
+      "id": "pirate_noll",
+      "about": "Port Slippers (features/isle_pirates)",
+      "mapId": "offing",
+      "x": 27,
+      "y": 64,
+      "sprite": "pirate_noll",
+      "name": "Old Noll",
+      "wander": false,
+      "face": "down",
+      "lines": ["Seven to... Hm? Who's winning? What year?", "I keep the score. I keep it somewhere. It'll turn up."]
+    },
+    {
+      "id": "marin",
+      "about": "Undertow, the village under the tide (features/isle_drowned), by his bench under the belfry. The feature says what he says; his own line only where it has nothing.",
+      "mapId": "offing",
+      "x": 91,
+      "y": 68,
+      "sprite": "marin",
+      "name": "Marin",
+      "wander": false,
+      "lines": ["They'll be back for the winter things."]
     },
     {
       "id": "saltmere_hob",
@@ -2210,8 +2378,8 @@
     {
       "id": "recruit_spear",
       "mapId": "town",
-      "x": 59,
-      "y": 28,
+      "x": 52,
+      "y": 35,
       "sprite": "recruit_spear",
       "name": "Ned",
       "wander": false,
@@ -2237,7 +2405,7 @@
     {
       "id": "recruit_shield",
       "mapId": "town",
-      "x": 52,
+      "x": 48,
       "y": 35,
       "sprite": "recruit_shield",
       "name": "Bess",
@@ -2552,6 +2720,7 @@
       "sprite": "mirelle",
       "found": {"mapId": "overworld", "x": 52, "y": 36, "wander": false},
       "home": {"x": 46, "y": 14, "wander": false},
+      "homeBuilt": {"project": "town_bank", "mapId": "town_bank", "x": 10, "y": 4, "wander": false},
       "minTownTier": 2,
       "ask": {"kind": "deliver", "itemId": "gem", "count": 2},
       "meetLines": [

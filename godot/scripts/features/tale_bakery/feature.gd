@@ -185,7 +185,7 @@ static func breakfast() -> Array:
 		var stands: Array = [[94.7, 30.8], [96.1, 30.8], [95.4, 31.9]][i]
 		# They come up to the table from the road, on the tips of their toes.
 		out.append({"kind": "actor", "name": who, "villager": npc["sprite"], "path": [[103, 31], stands], "seconds": 2.6, "t": t - 1.4})
-		out.append({"kind": "caption", "text": "%s: \"%s\"" % [npc["name"], tale["said"][who][said[who]]], "hold": 3.6, "t": t + 0.8})
+		out.append({"kind": "caption", "text": Text.t("%s: \"%s\"") % [npc["name"], tale["said"][who][said[who]]], "hold": 3.6, "t": t + 0.8})
 		t += 5.6
 	out.append({"kind": "fade", "to": "black", "seconds": 0.5, "t": t})
 	# In the order they are due, those due together as they were written.

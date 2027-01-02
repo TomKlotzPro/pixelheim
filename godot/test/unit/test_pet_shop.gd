@@ -30,9 +30,9 @@ func test_it_is_offered_once_she_has_been_met_and_goes_up_when_paid_for() -> voi
 	assert_eq(state.pack.gold, 0)
 
 
-## The town with the shop at `tier`, and every cell of it walked to from the gate.
+## The town with the shop at `tier`, and Mirelle's bank, and every cell of it walked to from the gate.
 func _town(tier: int) -> Array:
-	var works := Town.projects_through(tier) + [SHOP]
+	var works := Town.projects_through(tier) + [SHOP, Town.BANK]
 	var map := MapData.load_tiered("town", works, 1)
 	MapView.new(map, null).plan(map.spawn)
 	var gate := Vector2i(40, 3)

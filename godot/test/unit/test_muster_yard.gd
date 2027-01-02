@@ -35,11 +35,12 @@ func _sheep(ordered: Array[String]) -> Array:
 
 func test_no_sheep_before_the_archer() -> void:
 	var before := _sheep([])
+	var archer := Npcs.by_id("recruit_bow", [])
 	for ordered: Array[String] in [[Royal.YARD] as Array[String], [Royal.YARD, Royal.GARDENS] as Array[String]]:
 		var after := _sheep(ordered)
 		assert_eq(after.size(), before.size(), "every one of them, with %s" % [ordered])
 		for sheep: Dictionary in after:
-			assert_false(sheep["area"].any(func(cell: Vector2i) -> bool: return cell.y == 32 and cell.x > 60), "none in the line of fire")
+			assert_false(sheep["area"].any(func(cell: Vector2i) -> bool: return cell.y == int(archer["y"]) and cell.x >= int(archer["x"])), "none in the line of fire")
 
 
 func test_three_at_their_drill_by_day() -> void:

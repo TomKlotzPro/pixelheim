@@ -25,12 +25,12 @@ func test_the_card_says_a_potions_heal_once() -> void:
 	var heal := RegEx.create_from_string(HEAL)
 	for item_id: String in ["potion_hp", "greater_potion", "elixir", "antidote", "troll_salve", "city_banquet"]:
 		var item := Catalog.item(item_id)
-		var card := HomeScreen._describe(item_id)
+		var card := InventoryScreen.stat_line(item, 0)
 		var said := heal.search_all(card).size()
 		var restores := int(item.has("restoreHp")) + int(item.has("restoreMp"))
 		assert_eq(said, restores, "%s: each heal once, in %s" % [item_id, card])
 		if item.has("restoreHp"):
-			assert_string_contains(card, "Restores %d HP" % GameState.upkeep.hp_restore(item), "the computed heal, a share of health where it has one")
+			assert_string_contains(card, "+%d HP" % GameState.upkeep.hp_restore(item), "the computed heal, a share of health where it has one")
 
 
 # ---- decimals and counts -----------------------------------------------------------

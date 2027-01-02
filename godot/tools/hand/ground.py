@@ -15,12 +15,29 @@ python -B ground.py   writes godot/assets/world/land_*.png:
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
+               right of them the rock that walls the maps and the rivers' banks, 256 px (crags.py);
   the inks     and last a row a country of the land (LANDS), a column a tone, then the marks' (the meadow's, the road's, the
-               fire's, the miners'), the stones', the moss's, the stubble's and the char's:
+               fire's, the miners'), the stones', the moss's, the stubble's, the char's, the year's
+               and the burnt rock's:
                kit.py's own colours, so no shader names one.
 Nothing in a block touches its border, so the shader deals them by a hash, mirrored or not, and no field repeats.
+
+And the plan the land lies by: ground.png, a tile for each way four cells' grounds meet at a corner, and ground.json, which
+tile that is (PunySheet): "the ground's at the top left, the top right, the bottom right, the bottom left" -> its tiles.
 """
+import crags
 from kit import *
+
+# A ground's code on the plan: what the shaders know it by (paintbox.gdshaderinc's PLAN_*, written by water.py) and draw
+# the ground itself over, so that none of them is seen bare but the water, past a map's last cell. Earth's is yellower than
+# any earth of ours: is_dirt (open_ground.gdshaderinc) tells it so. Of the trees only where they stand is read.
+PLAN = {'grass': C('grass', 3), 'dirt': C('thatch', 3), 'sand': C('sand', 3), 'water': C('water', 2)}
+# (Rock stands on the grass, drawn by cliffs.gdshaderinc; how deep a sea lies is sea.gdshaderinc's.)
+CODES = {**PLAN, 'cliff': PLAN['grass'], 'trees': PLAN['grass'], **{w: PLAN['water'] for w in ('river', 'seawater-light', 'seawater-medium', 'seawater-deep')}}
+# A row of the plan: a ground, the one that meets it, and how far past its cells that one reaches, in pixels (a road's
+# shoulders, a beach's rim, water under the rock it washes).
+PAIRS = [('grass', 'dirt', 5.5), ('grass', 'sand', 4.5), ('grass', 'cliff', 0), ('grass', 'river', 4), ('sand', 'seawater-light', 4),
+         ('seawater-light', 'seawater-medium', 0), ('seawater-medium', 'seawater-deep', 0), ('air', 'trees', 0)]
 
 LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool', 'minefield', 'underwood']
 MARKS = [C('plaster', 5), C('thatch', 5), C('thatch', 3), C('red', 2), C('lilac', 2), C('lilac', 1), C('flame', 0), C('flame', 2)]
@@ -745,7 +762,7 @@ def stones():
 
 def inks():
     marks = (MARKS, STONES, BURNT, MINED)
-    year = [[C(ramp, t) for t in range(8)] for ramp in ('springing', 'turning', 'wintered')] + [FALLEN]
+    year = [[C(ramp, t) for t in range(8)] for ramp in ('springing', 'turning', 'wintered')] + [FALLEN, [C('cinder', t) for t in range(8)]]  # and the burnt boulders'
     out = np.zeros((len(LANDS) + len(marks) + len(LOOKS) + 3, 8, 3), np.uint8)
     for j, name in enumerate(LANDS):
         for tone in range(8):
@@ -759,12 +776,37 @@ def inks():
     return np.vstack([out, [[DAY[c] for c in row] for row in year]]).astype(np.uint8)
 
 
+def plan():
+    """The plan's picture, a row a pair, a column the corner's cells that are the second ground's (1 the top left, 2 the top
+    right, 4 the bottom right, 8 the bottom left), and its table."""
+    code = lambda ground: (*DAY[CODES[ground]], 255) if ground in CODES else (0, 0, 0, 0)
+    fx, fy = np.meshgrid(*[(np.arange(16) + .5) / 16] * 2)
+    sheet, table = np.zeros((16 * len(PAIRS), 16 * 16, 4), np.uint8), {}
+    for row, (one, other, reach) in enumerate(PAIRS):
+        for held in range(16):
+            # Water that touches itself at two corners across floods there (PunyTerrain.settle).
+            if held in (5, 10) and CODES[other] == PLAN['water']:
+                continue
+            tl, tr, br, bl = (held >> k & 1 for k in range(4))
+            table[','.join(other if k else one for k in (tl, tr, br, bl))] = [row * 16 + held]
+            # The line the shaders read between the cells of a mask, so the two never part.
+            lies = (tl * (1 - fx) + tr * fx) * (1 - fy) + (bl * (1 - fx) + br * fx) * fy > .5 - reach / 16
+            sheet[row * 16:row * 16 + 16, held * 16:held * 16 + 16] = np.where(lies[..., None], code(other), code(one))
+    # A cliff standing in another ground (PunyTerrain.rimmed) leaves that ground bare to the eye.
+    for held in range(1, 16):
+        table[','.join('cliff-transparent' if held >> k & 1 else 'air' for k in range(4))] = table['air,air,air,air']
+    return sheet, table
+
+
 def make(folder=WORLD):
     os.makedirs(folder, exist_ok=True)
     marks = np.hstack([np.dstack([tufts(), cracks(), crossed()]), np.dstack([strewn(), worked(), left()]), np.dstack([fallen(), blown(), np.zeros((N, N), int)])]) * CODE
-    sheet = np.vstack([marks.astype(np.uint8), *(np.pad(a, ((0, 0), (0, 3 * N - a.shape[1]), (0, 0))) for a in (stones(), inks()))])
+    sheet = np.vstack([marks.astype(np.uint8), np.hstack([stones(), (crags.sheet() * CODE).astype(np.uint8)]), np.pad(inks(), ((0, 0), (0, 3 * N - 8), (0, 0)))])
     for name, a in (('shapes', shapes()), ('grain', grain()), ('sheet', sheet)):
         Image.fromarray(a).save(os.path.join(folder, 'land_%s.png' % name))
+    sheet, table = plan()
+    Image.fromarray(sheet).save(os.path.join(folder, 'ground.png'))
+    write(os.path.join(folder, 'ground.json'), table)
 
 
 if __name__ == '__main__':

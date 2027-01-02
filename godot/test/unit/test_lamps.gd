@@ -174,7 +174,7 @@ func test_the_reach_draws_the_ring_and_the_scorch_gives_way() -> void:
 	assert_eq(map.tile_at(meadow), "ash", "what anyone walks on unchanged")
 	var kept := KeptGround.of(map, look, MapView.EDGE_PAD)
 	assert_true(_near(kept.tint_image.get_pixelv(front), PunyTerrain.TINTS["earth"]), "bare earth toned as earth, not ash: no scorch")
-	assert_ne(PunyTerrain.tone_at(kept.tint_image, meadow), "tone", "the meadow untoned: Shade's grass")
+	assert_ne(PunyTerrain.tone_at(kept.tint_image, meadow), "tone", "the meadow untoned")
 	assert_true(_near(kept.tint_image.get_pixelv(lamp + Vector2i(0, -(Lamps.REACH + 2))), PunyTerrain.TINTS["ash"]), "the ash past it as it was")
 	var cinders := GroundDetail.kinds().find("cinders")
 	for cell: Vector2i in view.healed:

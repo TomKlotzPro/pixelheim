@@ -42,7 +42,6 @@ var _cheese: Sprite2D
 var _seat: SitSeat
 ## What is being played of his coming: another number, and it is over.
 var _turn := 0
-var _still_s := 0.0
 ## They held no key since they sat down.
 var _let_go := false
 var _told := false

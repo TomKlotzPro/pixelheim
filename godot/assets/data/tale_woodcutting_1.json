@@ -1,0 +1,67 @@
+{
+  "id": "woodcutting_1",
+  "title": "Firewood for Old Tomas",
+  "who": "deep_bertil",
+  "trade": {"id": "woodcutting", "step": 1},
+  "when": [],
+  "order": 60,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "deep_bertil",
+      "lines": [
+        "Old Tomas is cold, and he'll be dead before he says so. There's an ash by the garden fence, gone at the top.",
+        "Fell it. Not on the fence. He counts the fence. (He holds out his spare axe, handle first.)"
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll take the axe",
+          "line": "Stand where you want it to go, and cut there first. Then get out of the way. That's the trade. The rest is weather.",
+          "to": "fell"
+        },
+        {"id": "later", "label": "Another day", "line": "It's stood dead two winters. It'll stand till you're back.", "to": ""}
+      ]
+    },
+    {
+      "id": "fell",
+      "do": "own",
+      "text": "Fell the dead ash in Pixelheim",
+      "hint": "It stands by the garden fence, west of Vex's, with Bertil's chalk on it. Not on the fence.",
+      "at": {"mapId": "town", "cell": [10, 15]},
+      "choices": [{"id": "well", "label": "Clear", "line": "", "to": "judged"}, {"id": "ill", "label": "On the fence", "line": "", "to": "fence"}]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "deep_bertil",
+      "needs": {"beat": "fell", "answer": "well"},
+      "text": "Tell Bertil it is down",
+      "hint": "He'll have been to look already. He'll say he was passing.",
+      "lines": ["I was passing. I paced it out. A hand from the last post.", "Tomas came out, he counted, he went in again. That's him dancing."]
+    },
+    {
+      "id": "fence",
+      "do": "talk",
+      "with": "deep_bertil",
+      "needs": {"beat": "fell", "answer": "ill"},
+      "text": "Tell Bertil where it is down",
+      "hint": "He'll have been to look already. So will Tomas.",
+      "lines": [
+        "On the fence. I said one thing about that fence.",
+        "I've mended it. He counts it every hour now, in case. ...It was a clean cut. I'll say that, and then I'll say nothing."
+      ]
+    }
+  ],
+  "talk": {"fell": {"deep_bertil": ["By the garden fence, in the village. My chalk's on it. Look where its shadow lies before you cut anything."]}},
+  "after": {
+    "deep_bertil": [
+      "You hold it like a letter. It'll come. It took me a winter, and I'd nobody watching.",
+      "Tomas has a fire in. He told me he isn't cold. He told me twice, from in front of it."
+    ],
+    "settler_tomas": ["There's a fire in. I wasn't cold before, mind. I was resting.", "Forty-four posts. I thought you'd like to know. I like to know."]
+  },
+  "kept": "Old Tomas has a fire in, and all his posts.",
+  "reward": {"xp": 150, "gold": 0, "item": ""}
+}

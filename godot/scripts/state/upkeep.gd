@@ -190,7 +190,7 @@ static func is_mending(item: Dictionary) -> bool:
 
 ## Whether `item` is drunk or eaten at all.
 static func is_taken(item: Dictionary) -> bool:
-	return item.has("restoreHp") or item.has("restoreMp") or item.has("cures")
+	return item.has("restoreHp") or item.has("restoreMp") or item.has("cures") or item.has("opens")
 
 
 ## The potions carried that give `what` ("restoreHp", what the heal key
@@ -274,6 +274,8 @@ func put_quick(item_id: String, slot: int) -> bool:
 ## Why `item` would do nothing for the hero now, in words: what it fills is
 ## full, and it cures nothing of theirs (`ailing`). "" when it would.
 func needless(item: Dictionary, ailing: Array) -> String:
+	if item.has("opens"):
+		return NightGoods.refuses(item["opens"])
 	var hurt: bool = item.has("restoreHp") and owner.hero.hp < int(owner.hero.stats["maxHp"])
 	var spent: bool = item.has("restoreMp") and owner.hero.mp < int(owner.hero.stats["maxMp"])
 	if hurt or spent or item.get("cures", "") in ailing:
@@ -375,6 +377,9 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 		# The Everflask stays in the pack, empty, till a night's sleep (PIX-376).
 		if item.has("emptiesTo"):
 			owner.pack.add_item(item["emptiesTo"])
+	if item.has("opens"):
+		owner.pack_changed()
+		return {"used": true, "text": NightGoods.open(item["opens"]), "cures": ""}
 	var parts: Array[String] = []
 	if item.has("restoreHp"):
 		var healed := mini(int(owner.hero.stats["maxHp"]), owner.hero.hp + mends(item)) - owner.hero.hp

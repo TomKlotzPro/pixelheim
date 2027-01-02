@@ -1,0 +1,21 @@
+{
+  "baker": {"at": [96, 0, 104, 96], "frames": 1, "cells": [5, 3], "foot": [52, 95], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": [], "window": [30, 76]},
+  "belfry": {"at": [0, 0, 96, 196], "frames": 1, "foot": [47, 194], "seat": [65, 79], "bell": [47, 57], "door": [47, 193]},
+  "bench": {"at": [86, 196, 42, 26], "frames": 1, "foot": [20, 24], "lamp": [34, 6]},
+  "cobbler": {"at": [200, 0, 88, 96], "frames": 1, "cells": [4, 3], "foot": [44, 95], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": [], "window": [31, 76]},
+  "ferry_sunk": {"at": [128, 196, 54, 26], "frames": 1, "foot": [26, 22]},
+  "ferry_up": {"at": [182, 196, 54, 26], "frames": 1, "foot": [26, 22]},
+  "ferryman": {"at": [288, 0, 88, 96], "frames": 1, "cells": [4, 3], "foot": [44, 95], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": [], "window": [31, 76]},
+  "lost_a": {"at": [480, 0, 88, 90], "frames": 1, "cells": [4, 3], "foot": [44, 89], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": []},
+  "lost_b": {"at": [568, 0, 88, 90], "frames": 1, "cells": [4, 3], "foot": [44, 89], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": []},
+  "shut": {"at": [236, 196, 36, 19], "frames": 1, "foot": [18, 17]},
+  "sign_post": {"at": [56, 196, 30, 44], "frames": 1, "foot": [6, 42]},
+  "skiff_0": {"at": [656, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_1": {"at": [712, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_2": {"at": [768, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_3": {"at": [824, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_4": {"at": [880, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_5": {"at": [936, 0, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "skiff_6": {"at": [0, 196, 56, 46], "frames": 1, "foot": [28, 41], "lamp": [28, 11]},
+  "widow": {"at": [376, 0, 104, 96], "frames": 1, "cells": [5, 3], "foot": [52, 95], "door": null, "chimneys": [], "lamp": null, "sign": null, "sway": [], "window": [30, 76]}
+}

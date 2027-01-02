@@ -221,7 +221,7 @@ static func _burns(cell: Vector2i, map_id: String, burnt: Dictionary) -> bool:
 
 
 ## What `cells` holds at the four cells round plane corner `corner`, top
-## left first, clockwise (the order Shade's corner tiles read them in).
+## left first, clockwise (the order the plan's corner tiles read them in).
 static func _round(corner: Vector2i, cells: Dictionary) -> Array:
 	return [cells[corner + Vector2i(-1, -1)], cells[corner + Vector2i(0, -1)], cells[corner], cells[corner + Vector2i(-1, 0)]]
 

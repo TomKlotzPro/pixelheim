@@ -37,7 +37,7 @@ func test_morvaxs_endings_end_on_the_credits() -> void:
 		for step: Dictionary in steps:
 			if step["kind"] == "credits":
 				words.append_array(step["lines"].filter(func(line: String) -> bool: return not words.has(line)))
-		assert_eq(words, ["PIXELHEIM", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz", "Starring", "and Infinite Cheese Wheels as themselves"], "%s: every name" % choice)
+		assert_eq(words, ["PIXELHEIM", "A game by Tom Klotz", "Sounds and music by Leohpaz", "Starring", "and Infinite Cheese Wheels as themselves"], "%s: every name" % choice)
 		assert_eq(steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "caption")[-1]["text"], "Thank you for staying.")
 		var themes: Array = steps.filter(func(step: Dictionary) -> bool: return step["kind"] == "theme")
 		assert_eq(themes.size(), 1, "%s opens with its theme" % choice)
