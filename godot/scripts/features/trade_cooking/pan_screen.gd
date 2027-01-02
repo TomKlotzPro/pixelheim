@@ -548,10 +548,11 @@ class Picture:
 
 	func _board() -> void:
 		_put("board", 0, BOARD)
+		# Over where the keys are told, in a language that takes more room.
 		if of.first > 0:
-			GestureScreen.more_on(self, BOARD + Vector2(-133, 0), -1)
+			GestureScreen.more_on(self, BOARD + Vector2(-133, -6), -1)
 		if of.first + PLACES < of.things.size():
-			GestureScreen.more_on(self, BOARD + Vector2(133, 0), 1)
+			GestureScreen.more_on(self, BOARD + Vector2(133, -6), 1)
 		for nth in mini(PLACES, of.things.size() - of.first):
 			var id := of.things[of.first + nth]
 			var corner := BOARD + Vector2(-129.0 + nth * PLACE, -12)

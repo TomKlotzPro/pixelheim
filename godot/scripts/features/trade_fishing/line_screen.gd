@@ -22,7 +22,7 @@ const REEL := 0.2
 const HAND := 0.33
 ## The water one plays it in, in the picture's pixels: as far as it goes, as near, and across.
 const ROOM := {"": Rect2(84, 106, 262, 82), "mitten": Rect2(112, 140, 204, 48), "button": Rect2(128, 108, 226, 80), "lodger": Rect2(92, 108, 190, 80)}
-const BOX := Vector2(174, 219)
+const BOX := Vector2(170, 219)
 const PLACES := 9
 const PLACE := 23.0
 ## Seconds: it comes to have a look, it asks (twice), how long it has hold before it lets go again.
@@ -137,7 +137,7 @@ static func came_in(grade: int, screen: LineScreen) -> void:
 
 
 func _open() -> void:
-	_lay(SIZE, Rect2(104, 10, 219, 36))
+	_lay(SIZE, Rect2(104, 4, 219, 36))
 	words = Text.doc("great_fish")["says"]
 	line = Angling.new(row, 7 if bot else int(GameState.world.steps))
 	things = baits(GameState.pack.items)
@@ -987,9 +987,9 @@ class Picture:
 	func _box() -> void:
 		_put("box", 0, BOX)
 		if of.first > 0:
-			GestureScreen.more_on(self, BOX + Vector2(-106, 0), -1)
+			GestureScreen.more_on(self, BOX + Vector2(-106, -6), -1)
 		if of.first + PLACES < of.things.size():
-			GestureScreen.more_on(self, BOX + Vector2(106, 0), 1)
+			GestureScreen.more_on(self, BOX + Vector2(106, -6), 1)
 		for nth in mini(PLACES, of.things.size()):
 			var corner := BOX + Vector2(-106 + 5 + nth * PLACE, -17 + 5)
 			var icon := ItemIcons.texture(of.things[of.first + nth])
