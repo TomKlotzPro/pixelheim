@@ -1,4 +1,4 @@
-"""What the crown's column takes up the Ashen Mount (features/march), and what it finds on the way: a banner for each who came, in
+"""What the crown's column takes up the Ashen Mountain (features/march), and what it finds on the way: a banner for each who came, in
 their own cloth, a torch, the old kings' gate and its bars, and the stones that come down up there when he is frightened."""
 import math
 

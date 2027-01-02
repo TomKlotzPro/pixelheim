@@ -15,6 +15,8 @@ const FREE := {"sheet": "bosses/fafnyr_free", "family": "ours"}
 ## What holds him: each work (SummitView.WORKS), and where its ring is from its
 ## foot.
 const HOLDS: Array[String] = ["throne", "winch", "ringstone"]
+## The cells he takes up, whichever way he looks: nobody walks through him.
+const TAKES_UP := Rect2i(14, 15, 6, 2)
 const CELL := Vector2i(208, 144)
 const LINE := 14
 
@@ -51,6 +53,17 @@ func _ready() -> void:
 		part.centered = false
 		part.offset = -Vector2(foot[0], foot[1])
 		add_child(part)
+	var solid := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var capsule := CapsuleShape2D.new()
+	var floor_of := Rect2(Vector2(TAKES_UP.position) * 16.0 - AT, Vector2(TAKES_UP.size) * 16.0)
+	capsule.radius = floor_of.size.y / 2.0
+	capsule.height = floor_of.size.x
+	shape.shape = capsule
+	shape.rotation = PI / 2.0
+	shape.position = floor_of.get_center()
+	solid.add_child(shape)
+	add_child(solid)
 	for hold in HOLDS:
 		var chain := SummitChain.new(self, hold)
 		chains[hold] = chain

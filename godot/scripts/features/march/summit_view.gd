@@ -1,7 +1,7 @@
 class_name SummitView
 extends Node2D
 ## areas: travel story night combat +summit*
-## The top of the Ashen Mount, and all one sees from it. Far off and far below,
+## The top of the Ashen Mountain, and all one sees from it. Far off and far below,
 ## the Reach with each place's lights in its colour (a painting in the title's
 ## colours, tools/title/summit.py, so it has the title's five hours), a little
 ## behind the view as it moves; before it the rock and the old kings' floor

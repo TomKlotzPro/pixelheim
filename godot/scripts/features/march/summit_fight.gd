@@ -4,22 +4,21 @@ extends March
 ## On the mountain's top (SummitView). He is tied to it by three chains, and the
 ## crown's people keep his eyes on them, each group in its turn, while the hero
 ## breaks what holds him. He doesn't fight, he is afraid: what he does about the
-## hold the hero is at (GUARDS) is told on the floor first. It hurts and never
-## finishes anybody: whoever is worn out is stood up again by the stair, and what
-## is broken stays broken. With nothing left on him but the collar he lies down,
+## hold the hero is at (_guards) is told on the floor first. It hurts and never
+## finishes anybody: whoever is worn out is stood up again, and what is broken
+## stays broken. With nothing left on him but the collar he lies down,
 ## and its five rivets come out one at a time, each once he is still.
 
 const CAME: Array[Vector2] = [Vector2(328, 900), Vector2(328, 424)]
 ## Where each group stands round him, and how its people stand there.
 const POSTS := {
-	"guard": Vector2(174, 312), "recruits": Vector2(202, 350), "saltmere": Vector2(292, 404), "blackiron": Vector2(352, 404),
+	"guard": Vector2(142, 342), "recruits": Vector2(204, 354), "saltmere": Vector2(292, 404), "blackiron": Vector2(352, 404),
 	"mirefen": Vector2(446, 384), "greyhold": Vector2(504, 362), "frostgate": Vector2(392, 200), "village": Vector2(322, 424),
 }
 const PLACES: Array[Vector2] = [Vector2(-7, 0), Vector2(8, 2), Vector2(-5, 13), Vector2(9, 15), Vector2(-19, 7), Vector2(21, 16)]
-## The blows each hold takes, how wide it is to one, and what he does about it.
-const BLOWS := 12
+## The blows each hold takes, and how wide it is to one.
+const BLOWS := 18
 const WIDE := {"throne": 24.0, "winch": 20.0, "ringstone": 13.0}
-const GUARDS := {"throne": "tail", "winch": "rocks", "ringstone": "breath"}
 const NEAR := 100.0
 ## Seconds: till what he does lands, till he can again, and for how long a group
 ## keeps his eyes: longer for each that came, and less as his chains go.
@@ -28,8 +27,10 @@ const ROOM_S := 0.7
 const EYES_S := 3.6
 const EYES_MORE_S := 0.3
 const EYES_LESS_S := 0.5
-## What one of his frights takes, of a whole life: the same for anybody.
+## What one of his frights takes, of a whole life: the same for anybody; and where
+## whoever is worn out is stood up again, clear of everybody.
 const TAKES := 0.14
+const STOOD_UP := Vector2i(24, 21)
 ## The breath: so many strips of fire, one after another across the floor.
 const STRIPS := 4
 const SWEEP := 1.15
@@ -166,7 +167,7 @@ func _next() -> void:
 	_his = not _his
 	var hold := _at_hold()
 	if _his and hold != "":
-		call("_" + GUARDS[hold], world.player.global_position)
+		_guards(hold, world.player.global_position)
 	else:
 		_his = false
 		_call_him()
@@ -215,6 +216,16 @@ func _call_him() -> void:
 
 # --- What he does in his fear -------------------------------------------------
 
+func _guards(hold: String, hero: Vector2) -> void:
+	match hold:
+		"throne":
+			_tail()
+		"winch":
+			_rocks(hero)
+		"ringstone":
+			_breath(hero)
+
+
 func _tell(shape: PackedVector2Array, tell: float, lands: Callable, heard := true) -> void:
 	_marks = _marks.filter(func(mark: Variant) -> bool: return is_instance_valid(mark))
 	_marks.append(Telegraph.mark(world, shape, tell, func(struck_in: PackedVector2Array) -> void:
@@ -261,7 +272,7 @@ func _fire(at: Vector2) -> AnimatedSprite2D:
 	return fire
 
 
-func _tail(_hero: Vector2) -> void:
+func _tail() -> void:
 	_clock = TELLS_S + ROOM_S
 	beast.plays("windup", "right")
 	_pulls(0.9, TELLS_S)
@@ -304,7 +315,7 @@ func _drops(at: Vector2, i: int, tell: float) -> void:
 
 
 ## Whoever still stands there takes the same share of a life, and it is never
-## their last: they are stood up again by the stair.
+## their last: they are stood up again, and the next to call him gives them time.
 func _hurts(shape: PackedVector2Array) -> void:
 	var player := world.player
 	if stage != "chains" or not Geometry2D.is_point_in_polygon(player.global_position, shape):
@@ -315,7 +326,8 @@ func _hurts(shape: PackedVector2Array) -> void:
 		return
 	Sound.play("stood_down")
 	GameState.make_whole()
-	player.respawn(MapView.center(Ascent.COMES_TO[Ascent.SUMMIT]))
+	player.respawn(MapView.center(STOOD_UP))
+	_his = true
 	world.messages.flash(Ascent.words()["winded"])
 
 
@@ -492,9 +504,9 @@ func leads() -> Dictionary:
 			var hold := _at_hold()
 			if hold == "" and not left.is_empty():
 				hold = left.keys().reduce(func(a: String, b: String) -> String: return a if _far(a) < _far(b) else b)
-			return Bearing.at_place(title, Text.t("Break what his chains are tied to"), Ascent.SUMMIT, Packs.cell_of(SummitView.WORKS[hold][1])) if hold != "" else {}
-		"neck":
-			return Bearing.at_place(title, Text.t("Take his collar off, a rivet at a time"), Ascent.SUMMIT, Packs.cell_of(beast.position))
+			return Bearing.at_place(title, Text.t("Break what his chains are tied to"), Ascent.SUMMIT, Packs.cell_of(SummitView.WORKS[hold][1])).merged({"progress": "%d/%d" % [SummitBeast.HOLDS.size() - left.size(), SummitBeast.HOLDS.size()]}, true) if hold != "" else {}
+		"calms", "neck", "won":
+			return Bearing.at_place(title, Text.t("Take his collar off, a rivet at a time"), Ascent.SUMMIT, Packs.cell_of(beast.position + Vector2(beast.collar().x, 14.0))).merged({"progress": "%d/%d" % [out, RIVETS]}, true)
 	return {}
 
 

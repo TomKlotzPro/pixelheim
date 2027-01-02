@@ -15,7 +15,11 @@ const CAME := {
 	Ascent.ROAD: [[Vector2(280, 860), Vector2(280, 376)], 424.0],
 }
 ## Who sees them off, along the way out: each cell, and the way they look.
-const DOORS := [[109, 19, "down"], [103, 24, "up"], [98, 19, "down"], [91, 24, "up"], [85, 19, "down"], [75, 18, "down"]]
+const DOORS := [[106, 19, "down"], [101, 19, "down"], [95, 19, "down"], [90, 19, "down"], [85, 19, "down"], [79, 19, "down"]]
+const PIP := [39, 3, "down"]
+## The lamp each has in hand: where it hangs from their feet, and its light.
+const LAMP := Vector2(8, -10)
+const LAMP_REACH := 58.0
 ## The kings' gate across the road: the middle of its foot, and where its bars are
 ## stopped and where they give.
 const GATE := Vector2(440, 250)
@@ -81,6 +85,14 @@ func _sets_out() -> void:
 	world.camera_rig.stands_back = true
 	if map_id == Ascent.ROAD:
 		_set_road()
+	else:
+		for door: Array in DOORS:
+			var lamp := WorldArt.sprite("garrison", "lamp_lit")
+			lamp.material = Lights.unshaded()
+			lamp.position = Packs.middle(Vector2i(door[0], door[1])) + Vector2(0, 1)
+			lamp.offset += LAMP
+			lamp.add_child(Lights.make(LAMP, LAMP_REACH, Marcher.TORCH_LIGHT, 0.8, true))
+			add_child(lamp)
 
 
 ## The road from its foot to `spot`, for a column found already on it.
@@ -305,7 +317,9 @@ func leads() -> Dictionary:
 
 
 func says() -> String:
-	return "%s; %s" % [super(), "at the doors" if world.map.id == Ascent.TOWN else "gate %s%s%s" % [gate_is, "; windy" if wind > 0.3 else "", "; letter read" if Ascent.letter_read(GameState) else ""]]
+	if world.map.id == Ascent.TOWN:
+		return super() + "; avenue"
+	return "%s; gate %s%s%s" % [super(), gate_is, ".windy" if wind > 0.3 else "", ".read" if Ascent.letter_read(GameState) else ""]
 
 
 func _exit_tree() -> void:

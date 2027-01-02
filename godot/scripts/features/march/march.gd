@@ -40,6 +40,7 @@ static func morning(of: World) -> void:
 	await of.hushed_build(true)
 	of.go(of.load_map(Ascent.TOWN), Town.square() + Vector2i(0, 4), Passage.CUT)
 	of.messages.log_lines(said)
+	of.hud.next.look_again()
 
 
 ## Whoever speaks for the army, before the great map: what it means, once, and

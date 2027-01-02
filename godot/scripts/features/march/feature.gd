@@ -20,21 +20,22 @@ func every_second(world: World) -> void:
 		world.messages.log_here(Ascent.words()["pin"])
 
 
-## Those who see them off, at the edge of the avenue, a lamp in hand.
+## Who sees them off, each at the edge of the avenue with a lamp, and Pip against
+## the gate: nobody else is out, and nobody makes a speech.
 func placed(folk: Array, map_id: String) -> Array:
 	if map_id != Ascent.TOWN or not Ascent.running(GameState.progression):
 		return folk
-	var out := []
-	var doors: Array = Ascent.words()["doors"].keys()
-	for npc: Dictionary in folk:
-		if npc["id"] in doors:
-			var spot: Array = MarchRoad.DOORS[doors.find(npc["id"]) % MarchRoad.DOORS.size()]
-			var there := npc.duplicate()
-			there.merge({"x": spot[0], "y": spot[1], "face": spot[2], "wander": false, "lines": [Ascent.words()["doors"][npc["id"]]]}, true)
-			there.erase("hours")
-			there.erase("stall")
-			out.append(there)
+	var said := Ascent.words()
+	var out := [_stands("kid_pip", MarchRoad.PIP, said["pip_says"]).merged({"pose": "grave"})]
+	for id: String in said["doors"]:
+		out.append(_stands(id, MarchRoad.DOORS[out.size() - 1], said["doors"][id]))
 	return out
+
+
+## `id` for tonight only, with the one line they have for it.
+static func _stands(id: String, at: Array, line: String) -> Dictionary:
+	var who := Npcs.by_id(id, GameState.settlement.settlers)
+	return {"id": "march_" + id, "mapId": Ascent.TOWN, "name": who["name"], "sprite": who["sprite"], "x": at[0], "y": at[1], "face": at[2], "wander": false, "lines": [line]}
 
 
 func lead(world: World) -> Dictionary:
@@ -112,7 +113,8 @@ func step_march(h: Harness) -> void:
 	for _tick in 60 * 300:
 		await h.get_tree().physics_frame
 		var march := March.on(world)
-		if _behind(to, world, march):
+		var fight := march as SummitFight
+		if _behind(to, world, fight):
 			break
 		world.player.scripted_dir = Vector2.ZERO
 		if Screen.holds() > 0 or (march != null and march.prompt() != null):
@@ -126,12 +128,15 @@ func step_march(h: Harness) -> void:
 		var out := _out_of_it(world, at)
 		if out != Vector2.ZERO:
 			world.player.scripted_dir = out
-		elif march is SummitFight and march.stage == "chains" and at.distance_to(goal) < 30.0:
+		elif fight != null and fight.stage == "chains" and at.distance_to(goal) < 30.0:
 			world.player.face(goal - at)
 			await h.tap(KEY_J)
 		else:
-			var grid: AStarGrid2D = grounds.get_or_add(world.map.id, Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size)))
-			var way := Packs.route(grid, world.player_cell, lead["cell"])
+			if not grounds.has(world.map.id):
+				grounds[world.map.id] = Packs.route_grid(world.map, Rect2i(Vector2i.ZERO, world.map.size))
+				if fight != null:
+					(grounds[world.map.id] as AStarGrid2D).fill_solid_region(SummitBeast.TAKES_UP)
+			var way := Packs.route(grounds[world.map.id], world.player_cell, lead["cell"])
 			if way.size() > 1:
 				world.player.scripted_dir = at.direction_to(Packs.middle(way[1]))
 	world.player.scripted_dir = Vector2.ZERO
@@ -151,7 +156,7 @@ func _out_of_it(world: World, at: Vector2) -> Vector2:
 	return Vector2.DOWN
 
 
-static func _behind(to: String, world: World, march: March) -> bool:
+static func _behind(to: String, world: World, fight: SummitFight) -> bool:
 	match to:
 		"town":
 			return world.map.id == Ascent.ROAD
@@ -164,7 +169,7 @@ static func _behind(to: String, world: World, march: March) -> bool:
 		"road":
 			return world.map.id == Ascent.SUMMIT
 		"chains":
-			return march is SummitFight and march.stage == "neck"
+			return fight != null and fight.stage == "neck"
 		"rivets":
 			return Finale.way(GameState.progression) == Finale.MARCH
 		"home":

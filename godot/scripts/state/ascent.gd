@@ -1,7 +1,7 @@
 class_name Ascent
 extends RefCounted
 ## areas: story combat town travel +summit*
-## The crown's march on the Ashen Mount, one of the dragon's three evenings
+## The crown's march on the Ashen Mountain, one of the dragon's three evenings
 ## (Finale.MARCH): ordered at the great map once the five letters are understood
 ## and before the fifth is delivered, it leaves by the avenue at dusk with
 ## everybody Army says, climbs the mountain road, hands Morvax his letter at his

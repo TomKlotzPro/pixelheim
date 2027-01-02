@@ -802,12 +802,14 @@
         "on": "height"
       },
       {"kind": "strip", "strip": "thud", "cell": [16.5, 16.1]},
-      {"kind": "camera", "to": [20.5, 12.0], "seconds": 3.0},
+      {"kind": "camera", "to": [20.5, 12.4], "seconds": 2.0},
       {"kind": "actor", "name": "hero", "anim": "idle", "dir": "up"},
       {"kind": "caption", "text": "He leaves you a scale, still warm, and goes once round the mountain. For nothing. Because he can.", "hold": 4.6, "t": 26.4},
       {"kind": "prop", "name": "scale", "family": "story", "piece": "scale_warm", "cell": [19.3, 16.9], "t": 27.3},
       {"kind": "strip", "strip": "spark_burst", "cell": [19.3, 16.3]},
       {"kind": "glow", "name": "scale", "cell": [19.3, 16.2], "radius": 60, "color": "#ffa050", "energy": 0.9},
+      {"kind": "actor", "name": "hero", "anim": "walk", "path": [[20.6, 16.6], [21.0, 13.9]], "seconds": 1.3, "t": 28.0},
+      {"kind": "camera", "to": [20.5, 9.3], "seconds": 1.5},
       {
         "kind": "actor",
         "name": "fafnyr",
@@ -816,11 +818,11 @@
         "anim": "fly",
         "dir": "left",
         "fly": true,
-        "scale": 0.4,
-        "path": [[36, 10.2], [24, 9.9], [8, 10.6]],
-        "seconds": 3.0,
-        "t": 28.4
+        "path": [[38, 11.2], [24, 10.5], [2, 10.0]],
+        "seconds": 3.2,
+        "t": 28.5
       },
+      {"kind": "actor", "name": "hero", "anim": "idle", "dir": "up", "t": 29.3},
       {"kind": "fade", "to": "black", "seconds": 0.8, "t": 31.0}
     ],
     "march_home": [

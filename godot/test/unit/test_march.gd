@@ -1,5 +1,5 @@
 extends GutTest
-## The crown's march on the Ashen Mount (Ascent, features/march): who may order
+## The crown's march on the Ashen Mountain (Ascent, features/march): who may order
 ## it and when, that a save keeps it, that everybody Army says has a picture, a
 ## banner and a place up there, that the way is open from the castle's stair to
 ## the collar, and that it leaves the story where the night on the square does.
@@ -115,6 +115,7 @@ func test_the_way_is_open() -> void:
 	for door: Array in MarchRoad.DOORS:
 		assert_true((maps[Ascent.TOWN] as MapData).is_walkable(Vector2i(door[0], door[1])), "somebody stands at %s" % [door])
 	assert_gte(MarchRoad.DOORS.size(), (Ascent.words()["doors"] as Dictionary).size())
+	assert_true((maps[Ascent.SUMMIT] as MapData).is_walkable(SummitFight.STOOD_UP), "whoever is worn out is stood up somewhere")
 
 
 ## What the fight says is as many as there is of it.
@@ -125,6 +126,6 @@ func test_its_words_are_all_there() -> void:
 	assert_eq((said["broken"] as Array).size(), SummitBeast.HOLDS.size())
 	assert_eq(SummitFight.HOURS.size(), SummitBeast.HOLDS.size() + 1)
 	for hold: String in SummitBeast.HOLDS:
-		assert_true(SummitFight.GUARDS.has(hold) and SummitFight.WIDE.has(hold), hold)
+		assert_true(SummitFight.WIDE.has(hold), hold)
 	for id: String in Ascent.SCENES:
 		assert_true(Cutscene.scenes().has(id), id)

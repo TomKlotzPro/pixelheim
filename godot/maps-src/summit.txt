@@ -1,4 +1,4 @@
-# The top of the Ashen Mount, above the forge and above the clouds: the last place there is to go up to. The old kings paved it
+# The top of the Ashen Mountain, above the forge and above the clouds: the last place there is to go up to. The old kings paved it
 # and sat there to look at what was theirs; what they kept there is still there, tied to three things they left (SummitBeast).
 # The map is painted whole (SummitView: tools/hand/summit.py the rock and the works, tools/title/summit.py all one sees from it),
 # so its cells only say where one walks: the rock, the kings' floor, the snow; the works (o), the pit (#), and the air (^).

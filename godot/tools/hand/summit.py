@@ -1,4 +1,4 @@
-"""The top of the Ashen Mount (maps-src/summit.txt), a texel a pixel of the map: the rock, the old kings' floor with its five rays, the pit that
+"""The top of the Ashen Mountain (maps-src/summit.txt), a texel a pixel of the map: the rock, the old kings' floor with its five rays, the pit that
 glows; what the kings left standing on it, and the links of the chain. Run it to paint assets/summit/ground.png (and its _lit) and pack
 assets/world/summit.png. What lies beyond is the title's painter's (tools/title/summit.py)."""
 from things_village import *

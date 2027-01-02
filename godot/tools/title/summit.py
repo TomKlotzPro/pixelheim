@@ -1,4 +1,4 @@
-"""What one sees from the top of the Ashen Mount (maps-src/summit.txt, SummitView): the whole Reach, a long way down, each place with its lights on.
+"""What one sees from the top of the Ashen Mountain (maps-src/summit.txt, SummitView): the whole Reach, a long way down, each place with its lights on.
 `python3 godot/tools/title/summit.py [OUT.png]` paints it with the title's own brushes and colours into assets/summit/: the sky, the land under it,
 the thin clouds that drift across, its colours hour by hour (as pack.py's) and where the lights are. OUT.png: a look at the five hours."""
 import json, sys

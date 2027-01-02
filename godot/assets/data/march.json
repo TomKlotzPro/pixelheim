@@ -1,5 +1,5 @@
 {
-  "about": "The crown's march on the Ashen Mount (Ascent, features/march): who walks in each group's file (`files`, folk.json's sheets; the guard's are whoever has signed, and `village` always comes), and what is said on the way. `ask`: whoever speaks for the army, at the great map, and the two answers; `gate`, `ledge`: what the group named says and does there, or, without it, what the others make of it; `letter`: Morvax at his door, after his letter's own answer; `calls`: what is heard in the fight; `rivets`: what each of the collar's five is for.",
+  "about": "The crown's march on the Ashen Mountain (Ascent, features/march): who walks in each group's file (`files`, folk.json's sheets; the guard's are whoever has signed, and `village` always comes), and what is said on the way. `ask`: whoever speaks for the army, at the great map, and the two answers; `gate`, `ledge`: what the group named says and does there, or, without it, what the others make of it; `letter`: Morvax at his door, after his letter's own answer; `calls`: what is heard in the fight; `rivets`: what each of the collar's five is for.",
   "files": {
     "recruits": ["recruit_spear", "recruit_shield", "recruit_bow", "recruit_spear", "recruit_shield"],
     "saltmere": ["hob", "ola", "home_sailor", "marta", "home_saltmere_keeper"],
@@ -60,5 +60,6 @@
     "One for Maren, who kept her word too long.",
     "And one for Morvax, who put them in."
   ],
-  "slept": "Pixelheim slept through it: +%d XP."
+  "slept": "Pixelheim slept through it: +%d XP.",
+  "pip_says": "I'm awake! I've been awake the whole... (He's asleep.)"
 }

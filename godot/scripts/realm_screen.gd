@@ -85,7 +85,7 @@ func _rows() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if Ascent.may_order(GameState):
 		out.append({
-			"camp": MOUNT, "picture": _figure(SummitBeast.SPEC), "label": Text.t("The Ashen Mount"),
+			"camp": MOUNT, "picture": _figure(SummitBeast.SPEC), "label": Text.t("The Ashen Mountain"),
 			"done": false, "enabled": true, "why": "", "action": _march, "note": Text.t("TONIGHT"), "line": Ascent.words()["row"]["line"], "words": Ascent.words()["row"]["words"],
 		})
 	for entry: Dictionary in Realm.camps():
