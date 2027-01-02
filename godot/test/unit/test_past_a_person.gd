@@ -341,3 +341,25 @@ func test_a_villager_waits_rather_than_shove_the_hero() -> void:
 	assert_false(Npc.shoves(MapView.center(Vector2i(20, 25)), MapView.center(Vector2i(20, 25)), box, middle), "where it ends alone is clear")
 	assert_true(Npc.shoves(MapView.center(Vector2i(19, 26)), MapView.center(Vector2i(20, 25)), box, middle), "the diagonal on its way is not")
 
+
+## Stopped under somebody, the hero hid all of them but their hair while they talked.
+func test_a_talk_gives_whoever_speaks_some_air() -> void:
+	_person(PERSON)
+	var who: Npc = get_tree().get_nodes_in_group("npcs").back()
+	for case: Array in [
+		[Vector2(0, Npc.BODY_FOOT + 1.0), PlayerMoves.AIR, "stopped right under them, half a step back"],
+		[Vector2(0, MapView.TILE), PlayerMoves.AIR, "on the cell under theirs as well"],
+		[Vector2(MapView.TILE, 2.0), 2.0, "beside them, none"],
+		[Vector2(0, -MapView.TILE), -MapView.TILE, "nor behind them"]]:
+		_hero.position = who.position + case[0]
+		await wait_physics_frames(2)
+		_hero.moves.give_air(who)
+		await wait_seconds(PlayerMoves.AIR_S + 0.1)
+		assert_almost_eq(_hero.position.y - who.position.y, float(case[1]), 0.01, case[2])
+		assert_lt(Packs.cell_of(_hero.position).y, PERSON.y + 2, "and never a cell further than the one under theirs")
+	_solid(Rect2(who.position + Vector2(-8, MapView.TILE + Player.BODY_AT.y + Player.BODY.y / 2.0 + 3.0), Vector2(16, 8)))
+	_hero.position = who.position + Vector2(0, MapView.TILE)
+	await wait_physics_frames(2)
+	_hero.moves.give_air(who)
+	await wait_seconds(PlayerMoves.AIR_S + 0.1)
+	assert_between(_hero.position.y - who.position.y, float(MapView.TILE), MapView.TILE + 3.0, "a bench behind them: as far as it")

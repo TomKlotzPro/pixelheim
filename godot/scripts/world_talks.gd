@@ -72,6 +72,7 @@ func meet(beside: Dictionary) -> void:
 		interaction.things.open_bank()
 	else:
 		var towards := -(beside["side"] as Vector2i)
+		world.player.moves.give_air(beside["who"])
 		if changes_hands(id):
 			world.player.drawing.hold_out()
 			(beside["who"] as Npc).hold_out(towards)

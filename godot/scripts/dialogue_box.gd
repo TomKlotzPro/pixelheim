@@ -27,6 +27,8 @@ const FRAME := 11
 const RISE := 48.0
 ## How far off whoever speaks may stand, in world pixels.
 const EARSHOT := 80.0
+## How high an answer hops when E comes with none lit (_beckon).
+const HOP := 6.0
 
 var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
@@ -58,6 +60,7 @@ var tab: PanelContainer
 ## The speaker's face, null for a narrator or someone not drawn yet.
 var face: TextureRect
 var _move: Tween
+var _hop: Tween
 ## The dock stands under the window and is put aside while a talk is open
 ## (PIX-669: a French rank's long line made it wider than the window, its
 ## ends out either side of the Kings' Deep stair's question): see-through,
@@ -292,10 +295,10 @@ func _command(event: InputEvent) -> Callable:
 		for step: Array in [["move_up", -answers.columns], ["move_left", -1], ["move_down", answers.columns], ["move_right", 1]]:
 			if event.is_action_pressed(step[0]):
 				return _choose.bind(int(step[1]))
-		# E or A gives the answer chosen; with none chosen yet it waits, so
-		# a page-turning thumb never answers by accident.
-		if choice_focus >= 0 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_accept")):
-			return _pick.bind(choice_focus)
+		# E or A gives the answer chosen; with none chosen yet it only shows
+		# them, so a page-turning thumb never answers by accident.
+		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
+			return _pick.bind(choice_focus) if choice_focus >= 0 else _beckon
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 			return _close
 		return Callable()
@@ -337,6 +340,18 @@ func _choose(step: int) -> void:
 	for index in choice_buttons.size():
 		UiStyle.focus(choice_buttons[index], index == choice_focus)
 	_ask_hints()
+
+
+## E with no answer lit: they hop one after another, there to be chosen from.
+func _beckon() -> void:
+	Sound.play("ui_tick")
+	if GameState.settings.reduce_motion or _hop != null and _hop.is_running():
+		return
+	_hop = create_tween().set_parallel()
+	for index in choice_buttons.size():
+		var at := choice_buttons[index].position.y
+		_hop.tween_property(choice_buttons[index], "position:y", at - HOP, 0.08).set_delay(index * 0.07).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		_hop.tween_property(choice_buttons[index], "position:y", at, 0.12).set_delay(index * 0.07 + 0.08).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 
 
 ## The keys that answer too, as a ledger names its own (PIX-614: "Esc not yet"

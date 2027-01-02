@@ -23,6 +23,10 @@ const CATCH := 3
 ## to a cell, or brushed past where there is no room; and whoever stands behind
 ## them at once, or a crowd would hold the hero one after the other (Tom).
 const BRUSH_SECONDS := 0.35
+## How far under somebody the hero stands to talk to them (give_air): clear of their face, and
+## still on the cell under theirs; and how long the half step back takes.
+const AIR := 23.0
+const AIR_S := 0.16
 
 var hero: Player
 ## Walking slower under a pack past what they can carry, as the walk last
@@ -106,6 +110,22 @@ func pace_now() -> float:
 		if overloaded:
 			hero.world.messages.log_now(Text.t("Too heavy: slower"), func() -> bool: return overloaded)
 	return pace
+
+
+## A step back from `who`, before the hero and over them on the screen, so that a talk shows
+## them both: under AIR of them, as far as the ground there is open.
+func give_air(who: Node2D) -> void:
+	var off := hero.position - who.position
+	if absf(off.x) > MapView.TILE / 2.0 or off.y <= 0.0 or off.y >= AIR:
+		return
+	var back := Vector2(0.0, AIR - off.y)
+	var stops := KinematicCollision2D.new()
+	if hero.test_move(hero.global_transform, back, stops):
+		back.y = floorf(stops.get_travel().y)
+	if back.y < 1.0:
+		return
+	hero.create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_process_mode(Tween.TWEEN_PROCESS_PHYSICS) \
+			.tween_property(hero, "position", hero.position + back, 0.0 if GameState.settings.reduce_motion else AIR_S)
 
 
 ## Stopped dead walking `way` (one of the eight): `far` pixels at most round

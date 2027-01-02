@@ -450,6 +450,21 @@ func test_a_click_beside_a_question_answers_nothing() -> void:
 	assert_false(box.is_queued_for_deletion(), "and the question waits")
 
 
+## E on a question did nothing at all until an arrow had lit an answer: it shows them now,
+## and still gives none.
+func test_e_on_a_question_shows_its_answers() -> void:
+	var picked := []
+	var box := DialogueBox.new()
+	box.npc = {"id": "nobody", "name": "Nobody", "lines": ["Well?"]}
+	box.choices = ["Yes", "No"]
+	box.on_choice = func(index: int) -> void: picked.append(index)
+	add_child_autofree(box)
+	box._unhandled_input(_press(&"interact"))
+	assert_true(box._hop != null and box._hop.is_running(), "they hop")
+	box._unhandled_input(_press(&"interact"))
+	assert_eq([picked, box.choice_focus], [[], -1], "and wait, however often it comes")
+
+
 ## PIX-614: a question's footer said only "Esc not yet".
 func test_a_questions_footer_names_the_keys_that_answer() -> void:
 	var box := DialogueBox.new()
