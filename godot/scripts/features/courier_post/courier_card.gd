@@ -48,6 +48,8 @@ static func words(on: Control, of: Dictionary, room: Rect2) -> void:
 		out.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if line == says:
 			out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			# Or it stands as tall as its words one under the other.
+			out.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD
 		else:
 			out.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			out.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM

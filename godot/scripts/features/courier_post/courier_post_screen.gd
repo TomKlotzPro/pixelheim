@@ -7,8 +7,8 @@ extends Screen
 ## it all for the journal, where every card already is.
 
 const AT := Vector2(384, 60)
-const SACK := Rect2(14, 444, 318, 282)
-const MOUTH := Vector2(170, 490)
+const SACK := Rect2(14, 438, 318, 282)
+const MOUTH := Vector2(170, 484)
 const HEAP := Vector2(44, 96)
 ## A card on the heap: a pixel of its own to one of the screen's.
 const READ := 1.0 / 3.0
