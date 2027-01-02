@@ -94,10 +94,12 @@ int crag_along(float x, int row) {
 
 // The rock over the ground's pixel at map pixel `p` (`px` its place in the
 // plane), the `tone` of its stone or its turf; `shade` how dark the ground
-// under it lies, 0 to 1.
-int cliff_at(vec2 p, vec2 px, out int tone, out float shade) {
+// under it lies, 0 to 1, and `off` how many pixels before it or beside it, 7
+// at the most.
+int cliff_at(vec2 p, vec2 px, out int tone, out float shade, out float off) {
 	tone = 0;
 	shade = 0.0;
+	off = 7.0;
 	int code = 0;
 	bool top = false;
 	// A boulder by itself, the nearer over the farther.
@@ -115,24 +117,29 @@ int cliff_at(vec2 p, vec2 px, out int tone, out float shade) {
 	}
 	if (near > 0.0) {
 		vec2 bent = p + (vec2(value_noise(vec2(px.y / CLIFF_BENDS, 5.7)), value_noise(vec2(px.x / CLIFF_BENDS, 87.1))) - 0.5) * 2.0 * CLIFF_WANDER;
-		// (Water comes right up to it.)
-		float dry = 1.0 - min(texture(water_map, (p - mask_origin + vec2(0.0, 12.0)) / map_pixels).r * 2.0, 1.0);
-		vec2 bay = bent + vec2(0.0, floor(value_noise(vec2(px.x / 27.0, 31.3)) * CLIFF_BAYS * dry));
-		top = in_rock(bay) >= 0.0;
-		if (top && in_rock(bent) < 0.0) {
+		float kept = in_rock(bent) >= 0.0 ? 1.0 : -1.0;
+		// From its foot up the face, or under 0, out over the land before it.
+		float foot = kept * rock_run(bent, vec2(0.0, kept), kept, kept > 0.0 ? 16.0 : 4.0) + min(kept, 0.0);
+		// (Water comes right up to it: asked at its foot, one answer a column, or
+		// its upper rows slid down over the lower.)
+		float dry = 1.0 - min(texture(water_map, (p - mask_origin + vec2(0.0, foot + 8.0)) / map_pixels).r * 2.0, 1.0);
+		float back = floor(value_noise(vec2(px.x / 27.0, 31.3)) * CLIFF_BAYS * dry);
+		vec2 bay = bent + vec2(0.0, back);
+		if (kept < 0.0 && in_rock(bay) >= 0.0) {
 			return CLIFF_NONE;
 		}
-		float kept = top ? 1.0 : -1.0;
-		// From its foot up the face, or out over the land before it.
-		float foot = rock_run(bay, vec2(0.0, kept), kept, top ? 16.0 : 4.0);
-		float west = rock_run(bay, vec2(-kept, 0.0), kept, top ? 8.0 : 2.0);
-		float east = rock_run(bay, vec2(kept, 0.0), kept, top ? 8.0 : 2.0);
+		foot -= back;
+		top = foot >= 0.0;
+		kept = top ? 1.0 : -1.0;
+		float west = rock_run(bay, vec2(-kept, 0.0), kept, top ? 8.0 : 4.0);
+		float east = rock_run(bay, vec2(kept, 0.0), kept, top ? 8.0 : 4.0);
 		float side = min(west, east);
+		off = top ? 0.0 : min(-foot - 1.0, side);
 		// It is round at its two ends, low at the last and up to its lip some
 		// pixels in.
 		float turn = top ? max(5.0 - side, 0.0) : 0.0;
 		float stands = 14.0 - 0.4 * turn * turn;
-		int row = CRAG_FOOT + (top ? -int(foot) : int(foot) + 1);
+		int row = CRAG_FOOT - int(foot);
 		if (row >= 0 && row < CRAG_HIGH && (turn <= 0.0 || (foot < stands && foot >= turn - 4.0))) {
 			code = crag_along(px.x, row);
 			if (top && code > 1 && code < CRAG_SHADE - 1) {

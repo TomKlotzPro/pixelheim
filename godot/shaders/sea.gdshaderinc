@@ -270,9 +270,10 @@ vec3 sea_ink(vec2 px, float shore, float deep, float white, out float lift) {
 }
 
 // Saltmere's sea and its beach at map pixel `p` (`px` its place in the
-// plane), `base` the ground's code on the plan, then the ground as it is now, `lift` how
-// the swell stands there (crest_at).
-int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
+// plane), `off_rock` pixels from the cliffs (cliff_at), `base` the ground's code
+// on the plan, then the ground as it is now, `lift` how the swell stands there
+// (crest_at).
+int sea_at(vec2 p, vec2 px, float off_rock, inout vec3 base, out float lift) {
 	lift = 0.0;
 	vec2 here = plan_read(rock_plan, (p - rock_origin) / rock_pixels).rg;
 	vec4 east = vec4(plan_read(rock_plan, (p + vec2(8.0, 8.0) - rock_origin) / rock_pixels).rg, plan_read(rock_plan, (p + vec2(8.0, -8.0) - rock_origin) / rock_pixels).rg);
@@ -311,8 +312,8 @@ int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 			ink = sea_ink(px, shore, plan_read(bed_plan, (p - rock_origin) / rock_pixels).r, white, lift);
 			if (steep) {
 				// It slaps the rock and falls back.
-				foam = shore < 1.5 + 2.0 * swept * run + 2.0 * white && broken > 0.3;
-				ink = !foam && shore < 4.0 && grain < 0.4 * swept ? INK_WATER[4] : ink;
+				foam = off_rock < (1.5 + 2.5 * swept * run + 2.0 * white) * (broken * 1.6 - 0.3);
+				ink = !foam && off_rock < 4.0 && grain < 0.4 * swept ? INK_WATER[4] : ink;
 			} else {
 				// The next wave: a pale back a way out, breaking as it comes.
 				float front = SURF_FROM * (1.0 - c) * run + (broken - 0.5) * 2.0;

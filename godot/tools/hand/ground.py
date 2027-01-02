@@ -15,7 +15,7 @@ python -B ground.py   writes godot/assets/world/land_*.png:
   the stones   the pavings (LOOKS, streets.gd's order) and the hoed soil, 128 px each, seamless: red what a pixel is of
                its stone (0 what lies under, 1 the joint, 2 its shaded side, 3..5 its face, 6 its lit side, 7 a gleam),
                green and blue how far its stone's middle is (16 more, by 8): a stone is laid whole where its middle is;
-               right of them the rock that walls the maps, 256 px (crags.py);
+               right of them the rock that walls the maps and the rivers' banks, 256 px (crags.py);
   the inks     and last a row a country of the land (LANDS), a column a tone, then the marks' (the meadow's, the road's, the
                fire's, the miners'), the stones', the moss's, the stubble's, the char's, the year's
                and the burnt rock's:

@@ -297,14 +297,14 @@ def verge(seed=22):
     while x < AROUND:
         # Tufts in families: a tuft's blades come out of one foot, the middle ones the taller.
         for _ in range(int(g.choice([1, 2, 3, 4]))):
-            blades, top = int(g.integers(3, 8)), g.uniform(.5, 1.1) * (VERGE - 1)
+            blades, top = int(g.integers(3, 7)), g.uniform(.55, 1.1) * (VERGE - 1)
             for k in sorted(range(blades), key=lambda k: -abs(k - blades / 2)):
                 off = k - (blades - 1) / 2
                 tall = int(np.clip(round(top * g.uniform(.75, 1) - abs(off) * .9), 2, VERGE - 1))
                 for j in range(tall):
-                    at = round(x + off * (.7 + .8 * (j / tall) ** 1.6)) % AROUND
+                    at = round(x + off * (.8 + 1.5 * (j / tall) ** 1.4)) % AROUND
                     strip[j, at] = TURF + (4 if j == tall - 1 and off < 1 else 3 if off < -.6 and j > 1 else 2 if off < .8 else 1)
-            x += blades + int(g.integers(0, 5))
+            x += blades + int(g.integers(2, 7))
         x += int(g.integers(14, 52))
     return strip
 

@@ -529,8 +529,9 @@ void fragment() {
 	// The rock that walls the map stands over whatever ground is at its foot;
 	// the plateau on it is grass.
 	float under_rock = 0.0;
+	float off_rock = 7.0;
 	int cut = 0;
-	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), cut, under_rock) : CLIFF_NONE;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), cut, under_rock, off_rock) : CLIFF_NONE;
 	if (rock == CLIFF_TOP) {
 		base.rgb = PLAN_GRASS;
 	} else if (rock != CLIFF_NONE) {
@@ -556,7 +557,7 @@ void fragment() {
 	}
 	bool drawn_back = inland == INLAND_LAND;
 	float lift = 0.0;
-	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, lift) : SEA_NONE;
+	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), off_rock, base.rgb, lift) : SEA_NONE;
 	if (waters_alone && sea == SEA_NONE && (inland == INLAND_NONE || inland == INLAND_LAND)) {
 		discard;
 	}
