@@ -1,6 +1,7 @@
 # Mining (features/trade_mine): its flows, as in tools/flows.txt.
 # Garrick's first lesson, its block asked of the rock and come away whole: he has only to be shown it.
 mine-whole | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot | mine=blackiron.superb.\+5.cart tale=mining_1:whole.due | town story
+mine-still | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot still | mine=blackiron.superb.\+5.cart tale=mining_1:whole.due | town story
 # Less a corner, he has something to say of the corner.
 mine-corner | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot:good | mine=blackiron.good.\+3.cart tale=mining_1:corner.due | town story
 # In crumbs, it is asked again: there is another block behind it.

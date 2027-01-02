@@ -3,6 +3,7 @@
 joinery-trestle | --map town --at 91,20 --town-tier 4 --day 3 --hour 11:00 --tale joinery_1:make --keys w,e,wait | open=bench_screen bench=craft_tomas_chair.can.* | trade town screen
 # A bow worked to its end by a good hand: a shaving in one piece twice, the line, the tenon the right way round.
 joinery-bow | --map town --at 91,20 --town-tier 4 --day 3 --hour 11:00 --level 14 --goods marsh_reed:6 --bench joinery:2:hunting_bow:bot | bench=held.hunting_bow.epic.* | trade town screen
+joinery-still | --map town --at 91,20 --town-tier 4 --day 3 --hour 11:00 --level 14 --goods marsh_reed:6 --bench joinery:2:hunting_bow:bot still | bench=held.hunting_bow.epic.* | trade town screen
 # The chair, sat on: then Gudrun wants his exact words, and the seal comes down.
 joinery-chair | --map town --town-tier 4 --day 3 --hour 11:00 --goods tomas_chair:1 --tale joinery_1:make --talk-to settler_tomas --keys e,wait,e,wait,e,wait | tale=joinery_1:judged.* | trade town story
 joinery-words | --map town --town-tier 4 --day 3 --hour 11:00 --tale joinery_1:judged --talk-to gudrun --keys e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=joinery.1.*Apprenticeship | trade town story screen
