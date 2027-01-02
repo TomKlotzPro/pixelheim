@@ -239,17 +239,25 @@ func bank_deposit(amount: int) -> bool:
 	return true
 
 
-## BANK_WITHDRAW: the whole pot, interest included. Returns the gold paid out.
-func bank_withdraw() -> int:
+## BANK_WITHDRAW: `amount` of the pot, all of it unless told: what it earned
+## goes first, then what was put in, and the day's clock runs on as for a
+## top-up. Returns the gold paid out.
+func bank_withdraw(amount := -1) -> int:
 	var inv := investments()
 	var savings: Dictionary = inv.get("savings", {})
 	if savings.is_empty():
 		return 0
-	var value := _savings_now(savings)
-	owner.pack.gold += value
-	inv.erase("savings")
+	var now := Town.savings_accrued(savings, steps_now(), perk_grown("settler_mirelle"))
+	var pot := int(now["principal"]) + int(now["earned"])
+	var paid := pot if amount < 0 else mini(amount, pot)
+	if paid == pot:
+		inv.erase("savings")
+	else:
+		var earned := maxi(0, int(now["earned"]) - paid)
+		inv["savings"] = {"principal": pot - paid - earned, "earned": earned, "at": int(now["at"])}
+	owner.pack.gold += paid
 	owner.pack_changed()
-	return value
+	return paid
 
 
 ## FUND_VENTURE: one caravan on the road at a time.
@@ -283,8 +291,10 @@ func settle_venture() -> Dictionary:
 	return Town.venture_outcome(venture["stake"], venture["at"])
 
 
-func _savings_now(savings: Dictionary) -> int:
-	return Town.savings_value(savings, steps_now(), perk_grown("settler_mirelle"))
+## What the savings are worth to take out now, interest included; 0 for none.
+func banked() -> int:
+	var savings: Dictionary = investments().get("savings", {})
+	return 0 if savings.is_empty() else Town.savings_value(savings, steps_now(), perk_grown("settler_mirelle"))
 
 
 ## A settler living here whose arc is done (PIX-157): their perk has grown.

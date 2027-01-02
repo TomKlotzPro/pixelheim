@@ -13,6 +13,10 @@ def line_():
 def bead():
     """A drop of red sealing wax, worn round by thumbs."""
     p = Plate(9, 11); p.put(shift(oval(4.5, 5.5, 4, 4.6), 0, 1) & box(0, 0, 9, 11), 'b99a62'); m = oval(4.5, 5, 3.2, 4); p.put(near(m), '4a1420'); p.cel(m, ['ff9c7c', 'dc4a34', 'b02c30', '841e2c'], 2); p.put({(3, 2), (3, 3), (4, 2)}, 'ffe4d0'); p.put({(4, 5), (4, 6), (5, 5), (5, 6)}, 'b02c30'); return p
+def slid_coin():
+    """A gold piece pushed along the line by a thumb: its milled edge, its rim, and a cut gem struck in the middle."""
+    p = Plate(12, 12); m = oval(5.5, 5.5, 4.4, 4.4); p.put(shift(m, 1, 1), 'b99a62'); p.put(near(m), '4a2a1c'); p.cel(m, ['fff0a8', 'f2bc48', 'd08c30', 'a05c28'], 1)
+    i = oval(5.5, 5.5, 2.9, 2.9); p.put(near(i) & m, 'c48030'); p.put(i, 'f6cc60'); p.put({(5, 3), (4, 4), (5, 4), (4, 5)}, 'fff0a8'); p.put({(6, 5), (5, 6), (6, 6), (6, 7)}, 'c88430'); return p
 def on():
     """Struck square and full of ink, the tick left in the paper's colour."""
     p = Plate(26, 13); m = box(0, 0, 25, 12) - {(0, 0), (24, 0), (0, 11), (24, 11)}; p.put(shift(m, 1, 1), 'cdb27c'); p.put(m, '9c2430'); i = box(1, 1, 24, 11) - {(1, 1), (23, 1), (1, 10), (23, 10)}; p.put(i, 'cc3e34'); p.put(rim(i, 0, -1), 'e8705a'); p.put(box(3, 2, 22, 3) | box(3, 9, 22, 10), 'a82c30'); p.put(box(3, 2, 4, 10) | box(21, 2, 22, 10), 'a82c30')
@@ -117,6 +121,6 @@ def dry(im):
     return im
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ['line', 'bead', 'on', 'off', 'opt_sound', 'opt_display', 'opt_access', 'opt_keys']:
+    for n in sys.argv[1:] or ['line', 'bead', 'slid_coin', 'on', 'off', 'opt_sound', 'opt_display', 'opt_access', 'opt_keys']:
         im = globals()[{'line': 'line_'}.get(n, n)]().image()
         (dry(im) if n == 'opt_access' else im).save(os.path.join(OUT, n + '.png'))

@@ -1,0 +1,4 @@
+# Mirelle's bank (BankScreen): its flows, as in tools/flows.txt.
+# A sum chosen with left and right on either row, and only that moved: 6000 of 20000 in, 5500 of them out.
+bank-sum | --map town bank --keys e,a,a,e,wait,s,a,e,wait --wait 0.4 overflow --lang fr | open=bank_screen gold=19500 overflow=0 | town trade screen
+bank-sum-large | --map town bank large --own town_shop,town_smith --keys e,e,s,a,a --wait 0.4 overflow --lang fr | open=bank_screen gold=10000 overflow=0 | town trade screen lang
