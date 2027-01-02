@@ -460,3 +460,4 @@ func test_a_project_is_named_in_a_sentence_with_its_capitals_and_its_article() -
 		heard[Npcs.reaction(npc, state.last_deed).get_slice("!", 0).get_slice(".", 0)] = true
 	assert_has(heard, "They say you killed the Drowned Knight")
 	assert_has(heard, "So the Drowned Knight is gone")
+	assert_eq(Npcs.reaction(Npcs._data()["festivalBarker"], state.last_deed), "", "the barker cries his rings, he doesn't gossip")
