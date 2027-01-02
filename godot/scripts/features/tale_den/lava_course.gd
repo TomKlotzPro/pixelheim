@@ -198,7 +198,7 @@ func _land() -> void:
 	if rule > told:
 		set_meta("told", rule)
 		Guards.cries(world, NightGuard.NELL, ["", "rule_two", "rule_three"][rule])
-	elif deaths >= HELPED_AFTER and NightGuard.stone(on) != "G":
+	elif deaths >= HELPED_AFTER and NightGuard.way_home(on, sunk) != Vector2i.ZERO:
 		Guards.cries(world, NightGuard.NELL, CALLS[NightGuard.way_home(on, sunk)])
 	match NightGuard.stone(on):
 		"O":
@@ -269,6 +269,8 @@ func _hold(held: bool) -> void:
 
 
 func _exit_tree() -> void:
+	for key: String in CALLS.values() if _down != "" else []:
+		Input.action_release("move_" + key)
 	if is_instance_valid(world) and is_instance_valid(world.pet):
 		world.pet.waits_at = Pet.NO_CELL
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if is_instance_valid(world) and world.is_inside_tree() else []:
@@ -297,13 +299,23 @@ func describe() -> String:
 ## The way across, as it is hopped by somebody who has died four times.
 const WAY := "lldlllullldllul"
 var _hopped := 0
+var _down := ""
 
 
-## The harness: a hop further along WAY; `badly` straight on till the lava, once.
+## The harness: a hop further along WAY; `badly` straight on till the lava, once;
+## `rolls` by the keys themselves, each pressed with the last one still down.
 func played_by(how: String) -> void:
 	if on == Npc.NOWHERE:
 		_hopped = 0
 		world.player.position = MapView.center(NightGuard.FROM)
+	elif how == "rolls":
+		var key: String = "move_" + CALLS.get(NightGuard.way_home(on, sunk), "")
+		if key not in ["move_", _down] and not _hopping:
+			for other: String in CALLS.values():
+				if "move_" + other != _down:
+					Input.action_release("move_" + other)
+			Input.action_press(key)
+			_down = key
 	elif not _hopping:
 		pressed = {"l": Vector2i.LEFT, "u": Vector2i.UP, "d": Vector2i.DOWN}["l" if how == "badly" and deaths == 0 else WAY[_hopped]]
 		_hopped += 1

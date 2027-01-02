@@ -6,6 +6,8 @@ den-password-seen | --map town --town-tier 4 --day 3 --hour 18:00 --tale den --t
 # The lava crossed without a foot wrong; and with one: dead, back to the well, alive, across.
 den-lava | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:stones --at 31,33 --den well | tale=den:count.due open=none | town story
 den-lava-dead | --map town --town-tier 4 --day 3 --hour 15:00 --tale den:stones --at 31,33 --den badly | tale=den:count.due open=none | town story
+# By the keys, each pressed before the last is let go: no turn of it is hopped aslant into the lava.
+den-lava-rolls | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:stones --at 31,33 --den rolls | tale=den:count.due open=none | town story
 # A key only tapped is a hop too: three of them, and one stands on the fourth stone.
 den-lava-taps | --map town --town-tier 2 --day 3 --hour 15:00 --tale den:stones --at 31,33 --keys wait,a,wait,a,wait,a,wait | den=stones:4.deaths.0 | town story
 # Left half way, the course is there again from its start.
