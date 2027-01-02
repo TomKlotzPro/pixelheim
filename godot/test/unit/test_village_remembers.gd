@@ -280,6 +280,9 @@ func test_a_few_villagers_are_out_after_dark_on_open_ground() -> void:
 				assert_false(Npcs.near(cell, still), "age %d: %s at nobody's elbow" % [age, id])
 				for board: Vector2i in [Town.project_board(), Town.bounty_board(), Post.box_cell()]:
 					assert_false(Npcs.near(cell, {board: true}), "age %d: %s leaves the boards open" % [age, id])
+				# Ana seemed to sit on the lamp she stood behind.
+				for down in [1, 2]:
+					assert_ne(map.grid.get(cell + Vector2i(0, down), ""), "lamp", "age %d: %s behind no lamp-post" % [age, id])
 			else:
 				var room := MapData.load_by_id(npc["mapId"])
 				assert_true(room.is_walkable(cell), "%s in the room" % id)
