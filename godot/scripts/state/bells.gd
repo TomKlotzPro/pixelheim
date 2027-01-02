@@ -21,6 +21,9 @@ const EMBERS := 2
 const HOLD := 3
 ## Fafnyr has stood down: the dawn and the collar are playing.
 const DAWN := 4
+## Not the night but the evening in its place, the bells left unrung (Sit): the
+## village as still as on the night, and nothing of the night's in it.
+const SIT := 5
 ## Each beat by name (the harness reports it).
 const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn"}
 

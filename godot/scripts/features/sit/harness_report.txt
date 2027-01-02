@@ -1,0 +1,3 @@
+# The quiet evening's report field: `field | says`, as the core's
+# (scripts/harness_fields/), which it joins after its head, by name.
+sit | the part the quiet evening is at and how far: lamps:2/7 (put out, of how many), climb:3 (the words that came back), summit:near, rivets:4, home:flies

@@ -1,0 +1,132 @@
+{
+  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `lastLamp`: Morvax at his door. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
+  "asked": {
+    "lines": [
+      "(Maren is standing under the bell with the rope in her hand. She isn't pulling it.)",
+      "You've read it all, haven't you. Hale's book, Liane's sums, that wall of his. So you know. It's the bells that wake him, courier, and the lamps he can't help looking at.",
+      "He never came for the village. He came for the noise we make about it.",
+      "We could also not ring them."
+    ],
+    "choices": ["Then let's not.", "Ring them."],
+    "replies": [
+      "(She lets go of the rope. It takes her two tries.) Good. Then it's the lamps, every one, and you'll have to go and ask. They've spent fifty years being told to keep them lit.",
+      "(She nods, and takes a better hold of the rope.) Then we ring, and we ring properly. I only wanted somebody to have said it."
+    ]
+  },
+  "doors": [
+    {
+      "who": "shopkeeper",
+      "at": [31, 11],
+      "door": [30, 10],
+      "way": "snuff",
+      "line": "(Odo snuffs it with a coin, and looks at the coin.) The dark's on the house."
+    },
+    {
+      "who": "alchemist_vex",
+      "at": [24, 20],
+      "door": [23, 19],
+      "way": "cover",
+      "line": "(Vex turns a jar over the flame, and counts.) Eleven seconds. I had money on nine."
+    },
+    {
+      "who": "villager_bram",
+      "at": [25, 26],
+      "door": [24, 25],
+      "way": "pinch",
+      "line": "(Bram licks two fingers and pinches it out.) Ow. Every night of my life."
+    },
+    {
+      "who": "mayor",
+      "at": [41, 20],
+      "door": [40, 19],
+      "way": "blow",
+      "line": "(Aldric has a speech. He looks at the dark behind you, folds it up, and uses the breath on the lamp.)"
+    },
+    {"who": "smith", "at": [56, 19], "door": [55, 18], "way": "pinch", "line": "(Hilda closes her bare hand on the wick.) What? It's out."},
+    {
+      "who": "innkeeper",
+      "at": [51, 11],
+      "door": [50, 10],
+      "way": "down",
+      "line": "(Sela turns hers down slowly, the way she does for a guest who has nodded off.)"
+    },
+    {
+      "who": "frost_aske",
+      "at": [43, 24],
+      "door": [43, 24],
+      "way": "blow",
+      "line": "(Aske kept one lamp lit for fifty years. He looks at it a good while.) ...Well. They know the way by now."
+    }
+  ],
+  "clapper": {
+    "who": [
+      {
+        "who": "tilly",
+        "at": [38, 24],
+        "line": "(Tilly has the bell's clapper in both arms, like a goose that might go off.) Doors first. I'm not putting this down twice.",
+        "last": "(Tilly holds the clapper tighter.) I've lit that lamp every night since I came. My hands are full. You do it."
+      },
+      {
+        "who": "greyhold_teo",
+        "at": [38, 24],
+        "line": "(Brother Teo has the bell's clapper in both arms. He is whispering to it.) The doors first. We're quite all right here.",
+        "last": "(Brother Teo looks at the last lamp, and then at the clapper.) My hands are full, courier. You do it."
+      }
+    ],
+    "lamp": [41, 27]
+  },
+  "watch": [
+    {"who": "elder", "at": [43, 20], "line": "Door to door, courier. Ask them nicely. I'd do it, but they'd think I was ill."},
+    {"who": "saltmere_wenna", "at": [53, 12], "line": "Tam said a stew tastes better in the dark. You can't see what he put in it."},
+    {"who": "mines_pell", "at": [54, 20], "line": "I've known darker. I had a canary with me."},
+    {"who": "greyhold_ulla", "at": [42, 5], "line": "Gate's open. First time I've left it open after dusk. I don't care for it."},
+    {"who": "kid_pip", "at": [36, 26], "line": "I'm being quiet. This is me being quiet."}
+  ],
+  "stars": ["\"...Has that always been up there?\"", "\"Every night.\""],
+  "given": [
+    ["elder", "(She puts Liane's lantern in your hand. It is the only light in the valley.) One. He'll want something to look at."],
+    ["villager_bram", "(He puts a whole wheel under your arm, and doesn't quite let go.) It's the good one. Tell him it's the good one."]
+  ],
+  "passing": [
+    {"at": [17, 26], "line": "\"Is that a lamp? Put it out. Please. I can't not look at it.\""},
+    {"at": [18, 18], "line": "\"A thing chained a hundred years will burn anything.\""},
+    {"at": [24, 15], "line": "\"You walk like someone with a letter. ...It won't be for me.\""},
+    {"at": [30, 11], "line": "\"We went up. I agreed. I was wrong.\""},
+    {"at": [23, 9], "line": "\"New one by the bridge. Crooked. Tell her.\""}
+  ],
+  "lastLamp": {
+    "who": "mountain_morvax",
+    "at": [21, 6],
+    "lines": [
+      "Forty, last night. I counted tonight, and there are none. (He counts again.) ...She asked them to. For him.",
+      "Five rivets, courier. I drove them in hot and in a hurry. Take them out cold, and slowly. He'll tell you when.",
+      "(He puts his own lamp out.) Forty-one."
+    ]
+  },
+  "rivets": [
+    {"who": "Oskar", "line": "\"Keep it till I'm home.\""},
+    {"who": "Liane", "line": "\"Don't seal the dragon. Free him.\""},
+    {"who": "Tam", "line": "\"I've brought cheese. Nobody fights over cheese.\""},
+    {"who": "Morvax", "line": "\"Let her think I'm dead. It's kinder.\""},
+    {"who": "Maren", "line": "\"Nobody's angry. I'm angry, but come home anyway.\""}
+  ],
+  "collar": "It comes away. It takes both your arms, and then it takes your knees. He wore it for a hundred years.",
+  "home": {
+    "first": ["villager_bram", "...Well? Did he like it?"],
+    "last": [
+      "elder",
+      "(Maren takes Liane's lantern out of your hand. She always said she'd blow it out herself, when they were all home. So Maren does it for her.)"
+    ]
+  },
+  "next": {
+    "lamps": "Ask for the dark, door to door (%d of %d)",
+    "last": "Put out the last lamp, on the green",
+    "gate": "Out by the gate, and up",
+    "climb": "Up the mountain road, to the top",
+    "summit": "Put the lamp down, and the cheese, and sit",
+    "still": "Don't move",
+    "rivets": "",
+    "home": ""
+  },
+  "barred": "The village is dark for you, courier. Up, not away."
+}

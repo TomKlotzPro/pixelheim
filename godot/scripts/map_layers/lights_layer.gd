@@ -130,6 +130,19 @@ static func light_lamps(view: MapView, lit: int, from := Vector2i.ZERO) -> void:
 	_hold_dark(view, lit < near.size())
 
 
+## One window or one street lamp (`what`: a pane, or a row of the view's lamps) put
+## out by a story, its light with it, and it stays so.
+static func put_out(view: MapView, what: Variant) -> void:
+	if what is Dictionary:
+		what["out"] = true
+		if is_instance_valid(what["flame"]):
+			what["flame"].visible = false
+			_show(view, what["glow"], false)
+	elif is_instance_valid(what):
+		(what as Node2D).set_meta("dark", true)
+		_show(view, what, false)
+
+
 ## The garlands' lanterns and the candles out with the street lamps, or free to
 ## burn again at light_evening's next second. A tent stays lit: on the Night of
 ## Bells Iva's shows the hero where to be healed.

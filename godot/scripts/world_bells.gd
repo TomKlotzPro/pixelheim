@@ -70,9 +70,9 @@ var _said := {}
 var _watch_left := 0.0
 
 
-## Whether the night runs.
+## Whether the night runs (not the evening in its place, Sit).
 func running() -> bool:
-	return GameState.progression.bells != Bells.NONE
+	return GameState.progression.bells not in [Bells.NONE, Bells.SIT]
 
 
 func beat() -> int:
@@ -93,7 +93,7 @@ func arrive(next: MapData) -> void:
 
 ## The bell: the night begins, everyone at their places.
 func begin() -> void:
-	if world.map == null or world.map.id != "town" or running():
+	if world.map == null or world.map.id != "town" or GameState.progression.bells != Bells.NONE or SitFeature.asks(world):
 		return
 	bucket = false
 	acted.clear()
@@ -650,6 +650,8 @@ func _raise() -> void:
 ## What bars the ways out of town tonight, "" when nothing does: everyone
 ## holds the square till dawn.
 func barred() -> String:
+	if Sit.on(GameState.progression):
+		return Sit.doc()["barred"]
 	if not running() or world.map == null or world.map.id != "town":
 		return ""
 	return String(Bells.data()["barred"])
@@ -681,6 +683,8 @@ func _pitch_tent() -> void:
 
 ## The Next line tonight.
 func objective() -> String:
+	if Sit.on(GameState.progression):
+		return SitFeature.objective(world)
 	return Bells.objective(beat(), lit.size(), embers_left, Bells.roofs().size() - doused.size(), hold_left)
 
 
