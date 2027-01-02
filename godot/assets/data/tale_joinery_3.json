@@ -3,7 +3,7 @@
   "id": "joinery_3",
   "title": "The Door of the Hall",
   "who": "gudrun",
-  "when": [],
+  "when": [{"kind": "townTier", "tier": 3}],
   "order": 72,
   "trade": {"id": "joinery", "step": 3},
   "beats": [

@@ -37,6 +37,9 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 				# What a letter's paper drank shows the paper through it.
 				if name == "hands_post" and piece.begins_with("mark_") and said.begins_with("half-transparent"):
 					continue
+				# And the lamp over the bench is a light.
+				if name == "bench" and piece == "light" and said.begins_with("half-transparent"):
+					continue
 				if said != "":
 					fail_test("%s's %s, frame %d: %s" % [name, piece, frame, said])
 	pass_test("%d families" % families)

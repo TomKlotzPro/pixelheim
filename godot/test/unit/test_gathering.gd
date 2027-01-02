@@ -86,6 +86,7 @@ func test_patches_grow_only_on_their_regions_open_ground() -> void:
 		for row: Dictionary in Mining.faces():
 			for index: int in row["at"].size() if row["mapId"] == map_id else 0:
 				stands.append_array(MineFaces.cells(row, index))
+		stands.append_array(Felling.on_map(map_id).map(Felling.cell_of))
 		stands.append_array(Climb.CAIRNS if map_id == Climb.MAP else [])
 		for region: String in view.patch_decks:
 			var deck: Array = view.patch_decks[region]

@@ -1,7 +1,8 @@
 """What woodcutting leaves about (features/trade_wood/): a log seen from its end, of each wood, for the stack in Gudrun's yard;
 the peg Bertil marks a young tree's place with; the board on his fence, where he counts what fell on it; and what the
 trade's page keeps of two bridges: a sheep's bell with her wool in its strap, and the fare box of a ferry. And what joinery
-does (features/trade_joinery/, Yards): Gudrun's trestle, the props under the wall by the bakery and its new beam, the hall's door."""
+does (features/trade_joinery/, Yards): Gudrun's trestle, the props under the wall by the bakery and its new beam, the hall's door.
+And the forge: Bram's plough before its new share and after, the guard's ten spears, whose marks are on the lintel."""
 import sys
 from things_village import *
 
@@ -86,7 +87,7 @@ def farebox():
 
 def trestle():
     """Two pairs of legs, a plank as thick as a hand, a pale board on it with her plane where she left it, and what came off it."""
-    c = Cel(44, 36)
+    c = Cel(45, 37)
     def legs(n):
         for a, b, t in ((9, 5, 3), (11, 15, 2), (29, 25, 3), (31, 35, 2)):
             for k in range(3):
@@ -95,10 +96,10 @@ def trestle():
             n.rect(a, 25, b, 26, C('timber', 2)); n.rect(a, 25, b, 25, C('timber', 3))
     lay(c, legs, line=('cocoa', 0))
     def plank(n):
-        n.rect(2, 14, 38, 18, C('oak', 3)); n.rect(2, 14, 38, 14, C('oak', 5)); n.rect(2, 15, 38, 15, C('oak', 4)); n.rect(2, 18, 38, 18, C('oak', 1))
+        n.rect(3, 14, 38, 18, C('oak', 3)); n.rect(3, 14, 38, 14, C('oak', 5)); n.rect(3, 15, 38, 15, C('oak', 4)); n.rect(3, 18, 38, 18, C('oak', 1))
         for x in (11, 30):
             n.rect(x, 15, x + 1, 16, C('oak', 2))
-        n.rect(2, 15, 3, 18, C('oak', 2))
+        n.rect(3, 15, 4, 18, C('oak', 2))
     lay(c, plank, line=('cocoa', 0))
     def board(n):
         n.rect(5, 10, 41, 13, C('pale', 4)); n.rect(5, 10, 41, 10, C('pale', 5)); n.rect(5, 13, 41, 13, C('pale', 2)); n.rect(24, 11, 40, 11, C('pale', 3)); n.rect(28, 12, 37, 12, C('pale', 3))
@@ -109,12 +110,13 @@ def trestle():
     for x, y in ((18, 31), (22, 32), (20, 29), (37, 32), (4, 32)):
         c.map(x, y, ['.55', '54.', '.3.'], {'5': C('pale', 5), '4': C('pale', 4), '3': C('pale', 2)})
     c.map(13, 7, ['.5', '54', '5.'], {'5': C('pale', 5), '4': C('pale', 3)})
+    ink(c)
     return c, dict(foot=[20, 33])
 
 
 def props():
     """Nine years: two fir poles against a wall, wedged, and her string down beside it, to see whether it has moved. It has."""
-    c = Cel(46, 68)
+    c = Cel(47, 69)
     def plate(n):
         n.rect(38, 8, 42, 40, C('timber', 3)); n.rect(38, 8, 38, 40, C('timber', 4)); n.rect(42, 8, 42, 40, C('timber', 1))
         for y in (12, 24, 36):
@@ -134,6 +136,7 @@ def props():
         lay(c, lambda n: (n.rect(x, y, x + 8, y + 1, C('pale', 3)), n.rect(x + 2, y - 1, x + 8, y - 1, C('pale', 4))), line=('cocoa', 0))
     c.rect(11, 46, 15, 48, C('madder', 3)); c.rect(11, 46, 15, 46, C('madder', 4)); c.line(11, 49, 9, 53, C('madder', 3)); c.line(12, 49, 11, 52, C('madder', 2))    # a rag, so that nobody walks into it twice
     c.line(32, 6, 32, 37, C('ivory', 4)); c.rect(32, 5, 38, 6, C('timber', 4)); c.map(30, 38, ['.ggg.', 'GggGd', '.Gdd.', '..d..'], {'g': C('oldgold', 5), 'G': C('oldgold', 3), 'd': C('oldgold', 1)})
+    ink(c)
     return c, dict(foot=[30, 64])
 
 
@@ -173,6 +176,76 @@ def hall_door():
     return c, dict(foot=[10, 28])
 
 
+def plough(new):
+    """Bram's. The stone it met is where he can keep an eye on it. `new`, with a share that will go through clay like a spoon."""
+    c = Cel(47, 31)
+    yy, xx = np.mgrid[:31, :47]
+    def stone(n):
+        m = np.hypot((xx - 39) / 1.25, yy - 24) < 3.6
+        n.fill(m, 'silver', 2); n.fill(m & (xx + yy < 62), 'silver', 4); n.fill(m & (yy > 25), 'silver', 1)
+    lay(c, stone, line=('ink', 0))
+    def handles(n):
+        for dx, t in ((3, 2), (0, 4)):
+            for k in range(2):
+                n.line(20 + dx, 17 + k, 31 + dx, 4 + k, C('timber', t - k)); n.line(31 + dx, 4 + k, 35 + dx, 3 + k, C('timber', t - k))
+    lay(c, handles, line=('cocoa', 0))
+    def wheel(n):
+        d = np.hypot(xx - 7, yy - 20)
+        n.fill((d < 5.4) & (d > 3.2), 'timber', 3); n.fill((d < 5.4) & (d > 3.2) & (xx + yy < 26), 'timber', 4); n.rect(7, 16, 7, 24, C('timber', 2)); n.rect(3, 20, 11, 20, C('timber', 2)); n.rect(6, 19, 8, 21, C('iron', 3))
+    lay(c, wheel, line=('cocoa', 0))
+    def beam(n):
+        for k, t in enumerate((5, 4, 2)):
+            n.line(6, 14 + k, 25, 15 + k, C('timber', t))
+        n.rect(14, 12, 15, 22, C('iron', 3)); n.rect(14, 12, 14, 22, C('iron', 4))                                                    # the knife before the share
+    lay(c, beam, line=('cocoa', 0))
+    def share(n):
+        if new:
+            n.fill(((xx >= 17) & (xx <= 30) & (yy >= 18) & (yy <= 26) & (yy >= 18 + (30 - xx) * .0) & (yy - 26 <= 0) & (yy >= 26 - (xx - 15) * .9)), 'iron', 4)
+            n.line(17, 25, 26, 18, C('iron', 5)); n.line(18, 25, 27, 18, C('iron', 5)); n.rect(17, 26, 30, 26, C('iron', 2)); n.rect(28, 19, 30, 25, C('iron', 3)); n.dot(26, 21, C('iron', 2)); n.dot(27, 23, C('iron', 2))
+        else:
+            n.fill(((xx >= 17) & (xx <= 30) & (yy >= 18) & (yy <= 26) & (yy >= 26 - (xx - 15) * .9)) & ~(np.hypot(xx - 18, yy - 25) < 4) & ~(np.hypot(xx - 23.5, yy - 27) < 2.2), 'rust', 2)
+            n.line(21, 22, 26, 18, C('rust', 3)); n.rect(28, 19, 30, 25, C('rust', 1)); n.dot(26, 21, C('rust', 0)); n.dot(27, 23, C('rust', 0))
+    lay(c, share, line=('ink', 0))
+    if new:
+        c.map(20, 20, ['.5.', '555', '.5.'], {'5': C('ivory', 5)})
+    ink(c)
+    return c, dict(foot=[21, 26])
+
+
+def spears():
+    """Ten, all alike, on a rail. Hilda still looks for the first."""
+    c = Cel(54, 46)
+    def rack(n):
+        for x in (4, 47):
+            n.rect(x, 16, x + 2, 42, C('timber', 3)); n.rect(x, 16, x, 42, C('timber', 4)); n.rect(x + 2, 16, x + 2, 42, C('timber', 1))
+        n.rect(2, 41, 8, 42, C('timber', 2)); n.rect(45, 41, 51, 42, C('timber', 2)); n.rect(6, 37, 47, 39, C('timber', 3)); n.rect(6, 37, 47, 37, C('timber', 4))
+    lay(c, rack, line=('cocoa', 0))
+    def spear(x):
+        def draw(n):
+            n.rect(x, 11, x, 37, C('pale', 3)); n.map(x - 1, 2, ['.5.', '.5.', '.5.', '554', '554', '554', '554', '.4.', '.3.'], {'5': C('iron', 5), '4': C('iron', 4), '3': C('iron', 2)})
+            n.rect(x, 11, x, 12, C('madder', 3))
+        return draw
+    for i in range(10):
+        lay(c, spear(9 + i * 4), line=('ink', 0))
+    def rail(n):
+        n.rect(3, 21, 50, 23, C('timber', 4)); n.rect(3, 21, 50, 21, C('timber', 5)); n.rect(3, 23, 50, 23, C('timber', 2))
+    lay(c, rail, line=('cocoa', 0))
+    ink(c)
+    return c, dict(foot=[27, 42])
+
+
+def marks(both):
+    """Burnt in the lintel of the forge: a hammer, and with time a letter beside it. Beside: she measured."""
+    c = Cel(25, 11)
+    c.rect(2, 2, 22, 8, C('timber', 4)); c.rect(2, 2, 22, 2, C('timber', 5)); c.rect(2, 8, 22, 8, C('timber', 2)); c.rect(2, 3, 2, 8, C('timber', 3))
+    c.map(5, 3, ['kkkk', 'kkkk', '.kk.', '.kk.', '.kk.'], {'k': C('cocoa', 0)})
+    if both:
+        c.map(13, 3, ['kkkkkkk', 'k.k.k.k', 'k..k..k', 'k.....k', 'kkkkkkk'], {'k': C('cocoa', 0)})
+    ink(c)
+    return c, dict(foot=[12, 32], over=True)  # the door's own
+
+
 if __name__ == '__main__':
     pack('wood_things', {**{'end_' + kind: end(kind) for kind in ENDS}, 'peg': peg(), 'tally': tally(), 'bell': bell(), 'farebox': farebox(),
-                         'joinery_trestle': trestle(), 'joinery_props': props(), 'joinery_beam': beam(), 'joinery_door': hall_door()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+                         'trade_trestle': trestle(), 'trade_props': props(), 'trade_beam': beam(), 'trade_door': hall_door(),
+                         'trade_plough': plough(False), 'trade_plough_new': plough(True), 'trade_spears': spears(), 'trade_mark': marks(False), 'trade_marks': marks(True)}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

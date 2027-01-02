@@ -3,7 +3,7 @@
   "id": "joinery_2",
   "title": "The Wall One Doesn't Touch",
   "who": "gudrun",
-  "when": [],
+  "when": [{"kind": "townTier", "tier": 3}],
   "order": 71,
   "trade": {"id": "joinery", "step": 2},
   "beats": [

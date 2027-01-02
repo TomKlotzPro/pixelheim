@@ -42,7 +42,7 @@
     {"id": "fen_ash", "mapId": "mirefen", "x": 14, "y": 40, "kind": "ash", "lies": {"e": "stream", "w": "clear", "n": "clear"}, "leans": "w"},
     {"id": "ash_giant", "mapId": "overworld", "x": 20, "y": 26, "kind": "burnt", "lies": {"s": "stream", "n": "path"}, "leans": "n"},
     {"id": "reach_oak", "mapId": "overworld", "x": 39, "y": 37, "kind": "oak", "lies": {"e": "clear", "w": "clear"}, "leans": "e"},
-    {"id": "reach_marsh_ash", "mapId": "overworld", "x": 20, "y": 47, "kind": "ash", "lies": {"w": "path", "e": "clear", "s": "clear"}, "leans": "w"},
+    {"id": "reach_marsh_ash", "mapId": "overworld", "x": 20, "y": 52, "kind": "ash", "lies": {"w": "path", "e": "clear", "s": "clear"}, "leans": "w"},
     {"id": "reach_west_fir", "mapId": "overworld", "x": 22, "y": 39, "kind": "fir", "lies": {"e": "clear", "s": "clear", "n": "path"}, "leans": "n"},
     {"id": "reach_east_oak", "mapId": "overworld", "x": 84, "y": 39, "kind": "oak", "lies": {"e": "clear", "w": "clear", "s": "clear"}, "leans": "s"}
   ],

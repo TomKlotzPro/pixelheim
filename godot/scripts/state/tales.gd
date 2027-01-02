@@ -283,10 +283,11 @@ static func keep(id: String, key: String, value: Variant, state: GameStateScript
 ## only offered), else "talk" (what they say of one meanwhile), else "after" (of one
 ## that is told: one of its lines a day, in turn).
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
-	var fresh := lesson(npc_id, state)
+	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
+	# A lesson can wait: what one has come to them about can't.
+	var fresh := lesson(npc_id, state) if own.is_empty() else ""
 	if fresh == "":
 		fresh = offered(state)
-	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
 	if fresh != "" and by_id(fresh)["beats"][0]["with"] == npc_id and _open(fresh, by_id(fresh)["beats"][0], state):
 		own.append(by_id(fresh))
 	for tale: Dictionary in own:

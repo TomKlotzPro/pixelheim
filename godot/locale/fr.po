@@ -44810,7 +44810,7 @@ msgstr "(Il trébuche. Il la ramasse. Il la tire, et même les pigeons se taisen
 
 #: assets/data/tale_smithing_3.json
 msgid "A Sword for Somebody Who Won't Ask"
-msgstr "Une épée pour quelqu'un qui ne demandera pas"
+msgstr "Une épée qu'il ne demandera pas"
 
 #: assets/data/tale_smithing_3.json
 msgid "Don't say it's for him. Leave it where he'll trip over it."

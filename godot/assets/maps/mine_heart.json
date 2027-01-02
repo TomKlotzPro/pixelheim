@@ -5,7 +5,7 @@
   "style": "cave",
   "spawn": {"x": 4, "y": 15},
   "portals": [
-    {"x": 3, "y": 16, "to": {"kind": "map", "mapId": "shafts", "x": 12, "y": 27}}
+    {"x": 3, "y": 16, "to": {"kind": "map", "mapId": "shafts", "x": 10, "y": 27}}
   ],
   "tiles": [
     ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],

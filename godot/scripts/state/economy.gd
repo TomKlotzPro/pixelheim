@@ -451,11 +451,15 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 		var maps := {}
 		for row: Dictionary in rows:
 			if (Felling.kind(row)["wood"] if way == "felled" else row["gives"]) == item_id and not row.has("piece") and not row.has("tale"):
-				maps[row["mapId"]] = place_stage(row["mapId"])
+				var region_id: String = map_of(row["mapId"]).region_at(Vector2i(row["at"][0][0], row["at"][0][1]) if row.has("at") else Felling.cell_of(row))
+				var where := Lamps.said(region_id)
+				if where == "":
+					where = Text.mid(Catalog.place_name(row["mapId"]))
+				maps[where] = minf(maps.get(where, 99.0), place_stage(row["mapId"], region_id))
 		if not maps.is_empty():
 			var near := maps.keys()
 			near.sort_custom(func(a: String, b: String) -> bool: return maps[a] < maps[b])
-			out.append(_lead(way, (Text.t("felled in %s") if way == "felled" else Text.t("dug in %s")) % ", ".join(near.slice(0, 3).map(func(map_id: String) -> String: return Text.mid(Catalog.place_name(map_id)))), maps[near[0]]))
+			out.append(_lead(way, (Text.t("felled in %s") if way == "felled" else Text.t("dug in %s")) % ", ".join(near.slice(0, 3)), maps[near[0]]))
 	for chest: Dictionary in Interactables._data()["chests"]:
 		if chest.get("loot", {}).get("itemId", "") == item_id:
 			# A planned floor's find is in its dungeon's region (the Kings'

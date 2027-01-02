@@ -1,0 +1,13 @@
+# Joinery (features/trade_joinery): Gudrun's trestle before the guildhall, the plane, the saw and the tenon, her three pieces and what each leaves in the village.
+# E at the trestle, with the chair asked for: it is under the hand as the bench opens.
+joinery-trestle | --map town --at 91,20 --town-tier 4 --day 3 --hour 11:00 --tale joinery_1:make --keys w,e,wait | open=bench_screen bench=craft_tomas_chair.can.* | trade town screen
+# A bow worked to its end by a good hand: a shaving in one piece twice, the line, the tenon the right way round.
+joinery-bow | --map town --at 91,20 --town-tier 4 --day 3 --hour 11:00 --level 14 --goods marsh_reed:6 --bench joinery:2:hunting_bow:bot | bench=held.hunting_bow.epic.* | trade town screen
+# The chair, sat on: then Gudrun wants his exact words, and the seal comes down.
+joinery-chair | --map town --town-tier 4 --day 3 --hour 11:00 --goods tomas_chair:1 --tale joinery_1:make --talk-to settler_tomas --keys e,wait,e,wait,e,wait | tale=joinery_1:judged.* | trade town story
+joinery-words | --map town --town-tier 4 --day 3 --hour 11:00 --tale joinery_1:judged --talk-to gudrun --keys e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=joinery.1.*Apprenticeship | trade town story screen
+# It stands where the old one leaned, in his own house.
+joinery-sat | --map town_shingles --at 13,7 --town-tier 4 --day 3 --hour 11:00 --seen tale:joinery_1 --walk u --keys e --wait 0.6 --lang en | plate=.*looked.under.it.twice.* | trade rooms
+# The wall and the door, each brought to her, and there from then on.
+joinery-wall | --map town --town-tier 4 --day 3 --hour 11:00 --goods straight_beam:1 --seen tale:joinery_1 --tale joinery_2:make --talk-to gudrun --keys e,wait,e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=joinery.2.*Fellowship | trade town story screen
+joinery-seen | --map town --at 88,21 --town-tier 4 --day 3 --hour 11:00 --seen tale:joinery_1,tale:joinery_2,tale:joinery_3 | traded=.*trestle.*beam.*door.* | trade town

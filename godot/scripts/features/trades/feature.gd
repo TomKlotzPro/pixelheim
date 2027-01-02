@@ -14,6 +14,13 @@ func every_second(world: World) -> void:
 		world.screens.open_screen("trades")
 
 
+## The captain wears what he tripped over (tale_smithing_3).
+func placed(folk: Array, _map_id: String) -> Array:
+	if not GameState.has_seen("tale:smithing_3"):
+		return folk
+	return folk.map(func(npc: Dictionary) -> Dictionary: return npc.merged({"sprite": "captain_sword"}, true) if npc.get("sprite", "") == "captain" else npc)
+
+
 ## Each `<trade>:<level>` as far as it says, the notebook open at the first; `fresh`, its last seal coming down.
 func step_notebook(h: Harness) -> void:
 	var words := Array(h.flags.value("--notebook").split(","))
@@ -52,11 +59,16 @@ func step_bench(h: Harness) -> void:
 
 # --- The report's fields, by name ---------------------------------------------
 
+func field_bench(report: HarnessReport) -> String:
+	var bench := report.world.find_children("*", "BenchScreen", true, false)
+	return "" if bench.is_empty() else (bench[0] as BenchScreen).told()
+
+
 func field_notebook(report: HarnessReport) -> String:
 	var book := report.world.find_children("*", "TradesScreen", true, false)
 	return "" if book.is_empty() else "%s %d %s" % [TradesScreen.at, Trades.step(TradesScreen.at, GameState.hero), (book[0] as TradesScreen).told()]
 
 
-func field_bench(report: HarnessReport) -> String:
-	var bench := report.world.find_children("*", "BenchScreen", true, false)
-	return "" if bench.is_empty() else (bench[0] as BenchScreen).told()
+func field_traded(report: HarnessReport) -> String:
+	var arts: Array = report.world.view.hamlet.get("pieces", []).map(func(piece: Dictionary) -> String: return piece.get("art", "")) if report.world.view != null else []
+	return " ".join(arts.filter(func(art: String) -> bool: return art.begins_with("trade_")).map(func(art: String) -> String: return art.trim_prefix("trade_")))

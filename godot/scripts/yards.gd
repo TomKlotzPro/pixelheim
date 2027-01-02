@@ -171,10 +171,17 @@ const PIECES := [
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
 	# What joinery does over there (features/trade_joinery): Gudrun's trestle, the wall one
 	# doesn't touch till somebody has, and the hall's door.
-	{"art": "joinery_trestle", "cell": Vector2i(91, 19), "by": GUILDHALL, "age": 3},
-	{"art": "joinery_props", "cell": Vector2i(84, 29), "shift": Vector2i(8, 0), "by": BAKERY, "age": 3, "till": "tale:joinery_2"},
-	{"art": "joinery_beam", "cell": BAKERY, "shift": Vector2i(-7, 0), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:joinery_2"},
-	{"art": "joinery_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
+	{"art": "trade_trestle", "cell": Vector2i(91, 19), "by": GUILDHALL, "age": 3},
+	{"art": "trade_props", "cell": Vector2i(84, 29), "shift": Vector2i(8, 0), "by": BAKERY, "age": 3, "till": "tale:joinery_2"},
+	{"art": "trade_beam", "cell": BAKERY, "shift": Vector2i(-7, 0), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:joinery_2"},
+	{"art": "trade_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
+	# And what came out of the forge: Bram's plough, before his new share and after, the ten
+	# spears of the guard, and whose marks are on Hilda's lintel.
+	{"art": "trade_plough", "cell": Vector2i(27, 32), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
+	{"art": "trade_plough_new", "cell": Vector2i(27, 32), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
+	{"art": "trade_spears", "cell": Vector2i(61, 21), "age": 1, "needs": "tale:smithing_2"},
+	{"art": "trade_mark", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "till": "tale:smithing_3"},
+	{"art": "trade_marks", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "needs": "tale:smithing_3"},
 	# The one door nobody has ever seen open (OneSide): a goose's, in the hall's wall.
 	{"art": "oak_door", "cell": Vector2i(37, 19), "wall": true, "by": HALL, "age": 1},
 	# Old Tomas's last bucket, by where he sits of an evening.

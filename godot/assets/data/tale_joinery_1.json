@@ -3,7 +3,7 @@
   "id": "joinery_1",
   "title": "A Chair for Old Tomas",
   "who": "gudrun",
-  "when": [],
+  "when": [{"kind": "townTier", "tier": 3}],
   "order": 70,
   "trade": {"id": "joinery", "step": 1},
   "beats": [

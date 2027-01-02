@@ -7,7 +7,7 @@
 id mine_heart
 style cave
 spawn 4 15
-portal 3 16 map shafts 12 27
+portal 3 16 map shafts 10 27
 key X wall -
 key . floor -
 key ~ ice -

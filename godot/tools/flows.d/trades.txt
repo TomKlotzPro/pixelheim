@@ -4,10 +4,14 @@ trades-sword | --map town_smith --at 9,5 --level 14 --bench smithing:6:warden_lo
 # The first lesson, from the asking to the anvil: the hand is on the ploughshare as the bench opens.
 trades-lesson | --map town_smith --tale smithing_1:make station | open=bench_screen bench=craft_ploughshare.can.* | trade screen story
 # A ploughshare in hand, shown to Hilda: judged, and the seal comes down in the book.
-trades-seal | --map town_smith --at 8,4 --tale smithing_1:make --bench smithing:1:ploughshare:good --keys e,wait,esc,wait,w,e,wait,e,e,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.1.*Apprentice | trade screen story
+trades-seal | --map town_smith --at 8,4 --tale smithing_1:make --bench smithing:1:ploughshare:good --keys e,wait,esc,wait,w,e,wait,e,e,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.1.*Apprenticeship | trade screen story
+# The second one's ten spears: shown, mixed up, and hung in a row by the forge from then on.
+trades-ten | --map town_smith --at 8,4 --tale smithing_2:make --bench smithing:3:ten_spearheads:good --keys e,wait,esc,wait,w,e,wait,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.2.*Fellowship | trade screen story
+# What the three leave about the village: the share on Bram's plough, the spears, the mark on the lintel.
+trades-seen | --map town --at 60,22 --town-tier 1 --seen tale:smithing_1,tale:smithing_2,tale:smithing_3 | traded=.*plough_new.*spears.*marks | trade town
 # The third lesson's sword, left in the captain's way at his post; then Hilda has heard, and the last seal is hers to put.
 trades-captain | --map town --town-tier 4 --house-tier 4 --at 128,21 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain --goods plain_sword:1 --tale smithing_3:leave --talk-to greyhold_fenwick --keys e,wait,e,wait,e,wait | tale=smithing_3:lintel.due open=none | trade story town
-trades-lintel | --map town_smith --at 8,4 --seen guard:captain --tale smithing_3:lintel --keys w,e,wait,e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.3.*Master | trade story screen
+trades-lintel | --map town_smith --at 8,4 --seen guard:captain --tale smithing_3:lintel --keys w,e,wait,e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.3.*Mastery | trade story screen
 # What a villager waits for, made at the bench: each of these quests is then to be handed in.
 trades-buckler | --map town_smith --taken hildas_buckler --bench smithing:1:reed_buckler:good | bench=held.reed_buckler.fine.for.smith | trade quest
 trades-oilskin | --map town_smith --taken brin_oilskin --bench smithing:3:oilskin_coat:good | bench=held.oilskin_coat.fine.for.saltmere_brin | trade quest
