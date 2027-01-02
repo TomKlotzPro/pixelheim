@@ -385,7 +385,7 @@ def bench_apprentice():
     lay(c, lambda n: n.map(14, 15, ['yyyyyyx', '.dddcb.', '..cb...', '.dcbb..'], K), line=('hide', 1))    # an anvil the size of a hand
     lay(c, lambda n: n.map(21, 14, ['.H....G.', '..HG.GF.', '...GGF..', '.HHGHHG.', 'HIHHGHGF', 'HHHGHGGF', '.GGGGFF.'], K), line=('hide', 1))
     c.rect(5, 20, 9, 21, C('gilt', 1)); c.rect(5, 20, 8, 20, C('gilt', 3)); f = candle(c, 7, 19, 4)
-    return stand(c, 2, 1, flame=f)
+    return stand(c, 2, 1, flame=f, through=True)
 
 
 def coal_bin():

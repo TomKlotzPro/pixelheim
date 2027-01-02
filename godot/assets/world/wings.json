@@ -1,6 +1,6 @@
 {
   "alchemist_2": {"at": [0, 0, 432, 208], "frames": 1, "foot": [216, 207], "room": [27, 12], "look": "home_mended"},
-  "bench_apprentice": {"at": [418, 416, 38, 45], "frames": 1, "foot": [19, 44], "cells": [2, 1], "flame": [9, 15]},
+  "bench_apprentice": {"at": [418, 416, 38, 45], "frames": 1, "foot": [19, 44], "cells": [2, 1], "flame": [9, 15], "through": true},
   "buckets": {"at": [456, 416, 28, 44], "frames": 1, "foot": [14, 43], "cells": [1, 1]},
   "coal_bin": {"at": [732, 416, 22, 30], "frames": 1, "foot": [11, 29], "cells": [1, 1]},
   "counter_lanterns": {"at": [348, 416, 70, 47], "frames": 1, "foot": [35, 46], "cells": [4, 1], "flame": [23, 13], "through": true},
