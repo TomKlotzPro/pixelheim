@@ -25,6 +25,8 @@ const FACE := 64 * FACE_PX
 const FRAME := 11
 ## How far down a face starts as the talk opens, before it rises.
 const RISE := 48.0
+## How far off whoever speaks may stand, in world pixels.
+const EARSHOT := 80.0
 
 var npc: Dictionary
 ## A question at the end (PIX-192): the answers' labels, and what picks one.
@@ -400,6 +402,21 @@ func _show() -> void:
 	else:
 		hints.add_child(UiStyle.hints(["{key:interact}", "next", "Esc", "leave"]))
 	more.visible = not last
+	# As tall as its page needs a few frames on.
+	get_tree().create_timer(0.05).timeout.connect(_make_room)
+
+
+## Who speaks, and what the hero looks at, seen over the window however tall its answers
+## make it: the view goes down for them.
+func _make_room() -> void:
+	var world := get_parent() as World
+	if world == null or world.player == null or world.camera_rig == null:
+		return
+	var feet := world.player.position.y + maxf(0.0, world.player.facing.y) * World.TILE
+	for who: Npc in get_tree().get_nodes_in_group("npcs"):
+		if who.data["name"] == npc["name"] and who.position.distance_to(world.player.position) < EARSHOT:
+			feet = maxf(feet, who.position.y)
+	world.camera_rig.make_room(offset.y + AT.y + tab.position.y, feet)
 
 
 ## The talk over: heard to its end (E, Esc or a step on the last line), or
@@ -437,6 +454,9 @@ func _exit_tree() -> void:
 		var dock := _dock()
 		if _talks == 0 and dock != null:
 			dock.modulate.a = 1.0
+			var rig: CameraRig = (get_parent() as World).camera_rig
+			if rig != null:
+				rig.take_room_back()
 	super()
 
 

@@ -11,6 +11,8 @@ enum { GATHER, GRAIN, BLOW, COLD, DONE }
 const ART_PX := 3.0
 ## Where the glass is held on the bench, in the fire, and hung, in the picture's pixels.
 const ON_BENCH := Vector2(252, 126)
+## Held up to the window, over the box that asks where it is to live.
+const HELD_UP := Vector2(252, 66)
 const IN_FIRE := Vector2(104, 122)
 const HUNG := Vector2(236, 74)
 const BOX := Vector2(200, 200)
@@ -214,6 +216,8 @@ func _process(delta: float) -> void:
 			glass.heat = maxf(0.0, glass.heat - delta * 0.2)
 			# Its crook shown from the side it is best seen from.
 			glass.angle = lerp_angle(glass.angle, PI / 2.0 - glass.sag.angle(), 1.0 - exp(-4.0 * delta))
+		DONE:
+			to = HELD_UP
 	_at = _at.lerp(to, 1.0 - exp(-9.0 * delta))
 	_ahead = Vector2.from_angle(lerp_angle(_ahead.angle(), ahead.angle(), 1.0 - exp(-8.0 * delta)))
 	_show()

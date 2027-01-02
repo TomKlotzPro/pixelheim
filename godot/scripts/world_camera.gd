@@ -115,6 +115,12 @@ const BOUNDS_WALK := 90.0
 const PICK_UP := 400.0
 var _walked := false
 var _pace := INF
+## How much of the view's foot a talk's window covers (canvas pixels, 0 for none), and the
+## feet, in the world, that are to stand so far clear of it (make_room).
+const CLEAR := 24.0
+var _covered := 0.0
+var _feet := 0.0
+var _gives: Tween
 
 
 func _ready() -> void:
@@ -171,7 +177,10 @@ func _hold() -> void:
 	# Not while something else frames the shot (the overview frees it).
 	if camera == null or not _held.has_area() or not follows:
 		return
-	var limits := [int(floorf(_held.position.x)), int(floorf(_held.position.y)), int(ceilf(_held.end.x)), int(ceilf(south_edge(_held.end.y, dock_top(), camera.zoom.y)))]
+	var south := south_edge(_held.end.y, dock_top(), camera.zoom.y)
+	if _covered > 0.0:
+		south = maxf(south, _feet + _covered / camera.zoom.y)
+	var limits := [int(floorf(_held.position.x)), int(floorf(_held.position.y)), int(ceilf(_held.end.x)), int(ceilf(south))]
 	if [camera.limit_left, camera.limit_top, camera.limit_right, camera.limit_bottom] != limits:
 		camera.limit_left = limits[0]
 		camera.limit_top = limits[1]
@@ -292,6 +301,33 @@ func come_down() -> void:
 		_follow_hero(0.0), back, 0.0, 0.0 if GameState.settings.reduce_motion else 0.5)
 
 
+## A talk's window covers the view from `top` of the canvas down: the view goes down as far
+## as it takes for `feet`, a height in the world, to be seen over it, the world held as it
+## is, and stays where it stands if they are.
+func make_room(top: float, feet: float) -> void:
+	var view := Touch.view_size(world).y
+	if camera == null or not follows or view / 2.0 + (feet - view_centre().y) * camera.zoom.y + CLEAR <= top:
+		return
+	_feet = feet
+	_give_room(view - top + CLEAR)
+
+
+## That talk over: the view where it was.
+func take_room_back() -> void:
+	if _covered > 0.0:
+		_give_room(0.0)
+
+
+func _give_room(covered: float) -> void:
+	if _gives != null:
+		_gives.kill()
+	_gives = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_gives.tween_method(func(by: float) -> void:
+		_covered = by
+		_hold()
+		_follow_hero(0.0), _covered, covered, 0.0 if GameState.settings.reduce_motion else 0.35)
+
+
 ## How much higher the view stands before the castle, its middle at `at` on the
 ## map without: up to the map's top, the hero clear of the dock.
 func _lean(at: float) -> float:
@@ -378,8 +414,11 @@ func _follow_hero(delta: float) -> void:
 	_lag_shown = lag
 	_hero_px = hero_px
 	_look_up = lerpf(_look_up, _head_room(), 1.0 - exp(-LOOK_EASE * delta))
-	var up := Vector2(0, roundf((_look_up + (_lean(drawn.y) if back > 0.0 else 0.0)) * pixels_per_unit))
-	camera.global_position = (hero_px - lag - up + (_punch * pixels_per_unit).round()) / pixels_per_unit
+	var up := _look_up + (_lean(drawn.y) if back > 0.0 else 0.0)
+	if _covered > 0.0:
+		var middle := (hero_px - lag).y / pixels_per_unit - up
+		up -= maxf(0.0, _feet - middle - (Touch.view_size(world).y / 2.0 - _covered) / camera.zoom.y)
+	camera.global_position = (hero_px - lag - Vector2(0, roundf(up * pixels_per_unit)) + (_punch * pixels_per_unit).round()) / pixels_per_unit
 
 
 ## How far the view must go up for the head of the boss on the bar to stand
