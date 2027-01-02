@@ -203,5 +203,6 @@ func field_gulls(report: HarnessReport) -> String:
 		return ""
 	var out := PufflingHunt.here.young.size() if is_instance_valid(PufflingHunt.here) else 0
 	var cliff := report.world.get_children().filter(func(child: Node) -> bool: return child is PufflingDawn)
-	return "out.%d:box.%d:flown.%d:back.%d%s%s%s" % [out, Pufflings.boxed(GameState).size(), Pufflings.flown(GameState), Pufflings.back(GameState),
-			":mate" if Pufflings.mate(GameState) >= 0 else "", ":queue.%d" % colony.place if colony != null and colony.place >= 0 else "", ":cliff.%d" % cliff[0].flown.size() if not cliff.is_empty() else ""]
+	return "out.%d:box.%d:flown.%d:back.%d%s%s%s%s" % [out, Pufflings.boxed(GameState).size(), Pufflings.flown(GameState), Pufflings.back(GameState),
+			":mate" if Pufflings.mate(GameState) >= 0 else "", ":queue.%d" % colony.place if colony != null and colony.place >= 0 else "", ":cliff.%d" % cliff[0].flown.size() if not cliff.is_empty() else "",
+			":crate" if is_instance_valid(PufflingHunt.here) and PufflingHunt.here.carries() else ""]
