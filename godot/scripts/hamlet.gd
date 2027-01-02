@@ -137,6 +137,7 @@ const DRESSING := {
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
 		# A lamp every few yards from the gate to the furnace, the doors and the
 		# mine: the shift walks it in the dark.
+		{"lamp": true, "cell": Vector2i(51, 29), "look": "beam"},
 		{"lamp": true, "cell": Vector2i(46, 28), "look": "beam"},
 		{"lamp": true, "cell": Vector2i(46, 23), "look": "beam"},
 		{"lamp": true, "cell": Vector2i(37, 18), "look": "beam"},
