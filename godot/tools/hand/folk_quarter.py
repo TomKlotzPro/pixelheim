@@ -57,7 +57,7 @@ QUARTER['perrine'] = dict(
 # He has been the hero since Tuesday. The hair is wrong, the sword is wrong, and the bag is right to the buckle.
 QUARTER['auberon'] = dict(
     build='man', rows=(8, 9), skin='fair', H=('gilt', 3), A=('wine', 3), C=('soot', 2), X=('timber', 4), sleeve='AaB', key={'^': C('soot', 1)},
-    drop=1, 
+    drop=1,
     head=((0, R('''....HHhhh....
                    ..HH**hhhhj..
                    .HH*HHhhhhhj.
@@ -157,7 +157,7 @@ QUARTER['gudrun'] = dict(
 TOWELS = R('.WWWWWWWw. WwwwwwwwwV .LLLLLLLl. WWWWWWWWwV wwwwwwwwwV .LLLLLLLl. WwwwwwwwvV')
 QUARTER['osmund'] = dict(
     build='stout_robe', skin='brown', H=('plaster', 5), A=('water', 3), C=('water', 2), X=('plaster', 5), sleeve='Aab', bare=.5, props={'towels': (TOWELS, (5, -3)), 'towels_s': (R('.WWWWw. Wwwwwv .LLLl. WWWWwv wwwwwv .LLLl. Wwwwvv'), (2, 5))},
-    drop=1, 
+    drop=1,
     head=((0, R('''....FFFff....
                    ..FFFFfffff..
                    .FFFffffffff.

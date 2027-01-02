@@ -115,7 +115,7 @@ PLAITS = {0: R('...54443... ..5443322.. .554433221. .HHhhhhhjj. HHhhfffhhjj Hhff
 SHIELD = R('..YYYyo.. .YRRRrro. YRRRrrrqo YRr554rqo YRr543rqo yrr432rqo orrrrrqqo .orqqqqo. ..ooooo..')
 SHORT = (R('.5. .54 .54 .54 .54 .54 .43 ooO .u. .u.'), (1, 8))
 SWUNG = (R('..o....... ..o455555. uuO4444445 ..O.......'), (1, 2))
-GUARD['recruit_shield'] = recruit(drop=2, 
+GUARD['recruit_shield'] = recruit(drop=2,
     build='stout', skin='brown', H=('soot', 2), head=(PLAITS[0], PLAITS[1], PLAITS[2]),
     props={'shield': (SHIELD, (4, 4)), 'sword': SHORT, 'swung': SWUNG},
     rest={0: {'l': [(16, 30), (14, 32), (17, 32)], 'r': [(30, 30), (33, 33), (34, 31)]}, 1: {'l': [(24, 29), (29, 33), (34, 33)], 'r': [(21, 29), (22, 33), (26, 33)]}, 2: {'l': [(16, 30), (13, 33), (12, 31)], 'r': [(30, 30), (33, 32), (32, 33)]}},

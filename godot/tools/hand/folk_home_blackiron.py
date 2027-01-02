@@ -10,7 +10,7 @@ HOMES['home_lampman'] = dict(
     build='bent', skin='fair', H=('mist', 5), A=('canvas', 3), C=('timber', 2), X=('soot', 3), bare=.5, sit='mug', bowed=1,
     key={**FLAME, '6': C('gilt', 4), '7': C('gilt', 2), '8': C('gilt', 1), '5': C('mist', 5), '9': (C('flame', 4), C('flame', 4))},
     props={'can': OIL_CAN, 'lamp': PIT_LAMP, 'rag': (R('.Ww. WWwv wWvv .wv.'), (2, 1))},
-    drop=1, 
+    drop=1,
     head=((0, R('''....FFFff....
                    ..FFFFfffff..
                    .FFfffffffss.

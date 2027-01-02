@@ -1853,7 +1853,7 @@ WHO['mirelle'] = dict(
 PLATES = (R('.LLLLLl. ..WWWWW. rrRRRRrr .WWWWWv. yyYYYYoo ...yy...'), (3, 6))
 WHO['jory'] = dict(
     build='man', skin='tan', H=('hair', 2), A=('flame', 3), C=('red', 1), X=('red', 2), props={'plates': PLATES},
-    drop=1, 
+    drop=1,
     head=(R('''....HHHhh....
                ..HH**hhhhj..
                .HH*HHhhhhhj.
@@ -2428,7 +2428,7 @@ WHEEL2 = R('''....uuuuu....
               ....UUUUU....''')
 WHO['dunstan'] = dict(
     build='stout', skin='fair', H=('tile', 3), A=('khaki', 3), C=('timber', 3), props={'wheel': (WHEEL, (11, 6)), 'wheel_r': (WHEEL, (1, 6)), 'wheel2': (WHEEL2, (11, 6)), 'wheel2_r': (WHEEL2, (1, 6))}, rolls={'wheel': 'wheel2', 'wheel_r': 'wheel2_r'},
-    drop=1, 
+    drop=1,
     head=(R('''....HHHhgg...
                ..HH**hhhhg..
                .HH*HHhhhhhj.

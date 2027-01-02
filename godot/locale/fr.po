@@ -6549,6 +6549,10 @@ msgid "Below a quarter of your health, the health bar beats, and in a fight you 
 msgstr "Sous le quart de vos points de vie, la barre de vie bat, et en combat vous entendez votre cœur"
 
 #: assets/data/changelog.json
+msgid "Between two places the dark closes round you like a lantern being carried off, and opens again on the other side: no more brown screen"
+msgstr "Entre deux lieux, la nuit se referme autour de vous comme une lanterne qu'on emporte, et se rouvre de l'autre côté : plus d'écran marron"
+
+#: assets/data/changelog.json
 msgid "Beyond the Ring"
 msgstr "Au-delà du cercle"
 
@@ -7647,6 +7651,10 @@ msgstr "Chacun projette une ombre, et un vignettage discret encadre le monde"
 #: assets/data/changelog.json
 msgid "Everyone has grown up: you, the villagers, the pirates and the skeletons. Each has a build of their own, and the doors fit them"
 msgstr "Tout le monde a grandi : vous, les villageois, les pirates et les squelettes. Chacun a sa carrure, et les portes sont à leur taille"
+
+#: assets/data/changelog.json
+msgid "Everyone in Pixelheim has a new face, and you first: calm eyes, hair in fine locks, softer lines, and a smile when they are glad to see you"
+msgstr "Tout le monde à Pixelheim a un nouveau visage, vous en premier : un regard calme, des cheveux en belles mèches, des traits plus doux, et un sourire quand on est content de vous voir"
 
 #: assets/data/changelog.json
 msgid "Everyone who speaks to you has a new face, painted like the pictures of the story, and so has your own hero in the pack"
@@ -9481,6 +9489,10 @@ msgid "Nobody Home"
 msgstr "Personne à la maison"
 
 #: assets/data/changelog.json
+msgid "Nobody bars your way in a crowd any more: keep walking, and you slip past"
+msgstr "Dans la foule, plus personne ne vous barre la route : continuez d'avancer, et vous vous faufilez"
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours aussi définitif que ça l'est."
 
@@ -9775,6 +9787,10 @@ msgstr "La première nuit, les feux mangent ce qui les porte : les flammes sor
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
 msgstr "La première nuit, les maisons en feu éclairent la place en halos doux : fini les zones claires et sombres coupées en lignes droites"
+
+#: assets/data/changelog.json
+msgid "On the lava stones you can hop aslant, and your animal waits for you on the bank"
+msgstr "Sur les pierres de lave, vous pouvez sauter de travers, et votre animal vous attend au bord"
 
 #: assets/data/changelog.json
 msgid "On the map, a gold diamond stands beside the name of the place to go to, and beside the waypoint that takes you nearest"
@@ -10363,6 +10379,10 @@ msgstr "Départ rapide"
 #: assets/data/changelog.json
 msgid "Quick wins stack: a pack's kills rise as one float that counts up, not a pile of lines"
 msgstr "Les gains rapprochés s'additionnent : les victimes d'une meute montent en un seul nombre qui grimpe, pas en une pile de lignes"
+
+#: assets/data/changelog.json
+msgid "Quiet Eyes"
+msgstr "Un regard calme"
 
 #: assets/data/changelog.json
 msgid "Quiet Fights"
@@ -13773,6 +13793,10 @@ msgid "Twin recipes say what they're made from, hero creation names its stats, a
 msgstr "Les recettes jumelles disent de quoi elles sont faites, la création du héros nomme ses caractéristiques, et le tableau, la vieille Hessa, la carte et la fiche de vente parlent clairement"
 
 #: assets/data/changelog.json
+msgid "Two greetings took you for the mayor, who was standing right there: they know better now"
+msgstr "Deux saluts vous prenaient pour le maire, alors qu'il était juste à côté : c'est réglé"
+
+#: assets/data/changelog.json
 msgid "Two more great works at the council table: a muster yard and the royal gardens"
 msgstr "Deux grands travaux de plus à la table du conseil : une place d'armes et les jardins royaux"
 
@@ -14047,6 +14071,10 @@ msgstr "Ce qu'on vous a demandé tombe à coup sûr jusqu'à ce que vous en ayez
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
 msgstr "Ce que gardent les profondeurs"
+
+#: assets/data/changelog.json
+msgid "What there is only one of in the world can no longer be sold, broken down or dropped by mistake"
+msgstr "Ce qui n'existe qu'en un seul exemplaire ne peut plus être vendu, démonté ni jeté par mégarde"
 
 #: assets/data/changelog.json
 msgid "What was dropped on the path by the wall glints now, and the journal says where to look once you have met the one who lost it"
