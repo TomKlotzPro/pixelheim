@@ -42,6 +42,11 @@ func test_every_day_camp_hides_a_stash_beside_its_tent() -> void:
 			assert_between(maxi(absi(cell.x - home.x), absi(cell.y - home.y)), 2, CampsLayer.CAMP_REACH, "%s's stash off its pack's square" % spawn_id)
 			assert_lte(maxi(absi(cell.x - tent.x), absi(cell.y - tent.y)), 2, "%s's stash by its tent" % spawn_id)
 			assert_true(map.is_walkable(cell) and not map.portals.has(cell) and not camps.has(cell), "%s's stash on open ground" % spawn_id)
+		# A pack with a nest for a camp: its stash where it says.
+		for spawn: Dictionary in Bestiary.spawns_on(map_id):
+			if spawn.has("nest"):
+				camped.append(spawn["id"])
+				assert_true(cells.has(spawn["id"]) and map.is_walkable(cells[spawn["id"]]), "%s's nest" % spawn["id"])
 	camped.sort()
 	var listed: Array[String] = []
 	listed.assign(CampStashes.stashes().keys())

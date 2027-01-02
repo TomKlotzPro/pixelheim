@@ -23,10 +23,21 @@ const ROAD := "mountain_road"
 const SUMMIT := "summit"
 const COMES_TO := {TOWN: Vector2i(107, 22), ROAD: Vector2i(17, 23), SUMMIT: Vector2i(20, 26)}
 const HOURS := {TOWN: 19 * 60 + 40, ROAD: 22 * 60, SUMMIT: 23 * 60 + 40}
+## The ground the kings' gate (MarchRoad.GATE) has to itself on the road, the year
+## round: nothing grows there and nobody camps there.
+const GATE_GROUND := Rect2i(21, 9, 10, 8)
 
 
 static func words() -> Dictionary:
 	return Text.doc("march")
+
+
+## The cells of `map_id` the kings' gate keeps.
+static func gate_cells(map_id: String) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for i in GATE_GROUND.get_area() if map_id == ROAD else 0:
+		out.append(GATE_GROUND.position + Vector2i(i % GATE_GROUND.size.x, i / GATE_GROUND.size.x))
+	return out
 
 
 ## Whether the crown may point at the mountain: the fifth letter in the satchel,

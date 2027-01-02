@@ -213,11 +213,11 @@ func test_packs_camp_beside_their_homes() -> void:
 				assert_lte(_apart(cell, home), CampsLayer.CAMP_REACH, "%s at %s near its home" % [who, cell])
 				assert_false(cell - home in CampsLayer.PACK_SQUARE, "%s at %s off the pack's square" % [who, cell])
 				assert_false(cell in rails, "%s at %s off the mine's rails" % [who, cell])
-		assert_eq(fires, Bestiary.spawns_on(map_id).filter(func(spawn: Dictionary) -> bool: return not Packs.of_the_night(spawn)).size() if map.style != "cave" else 0, "%s: a fire to each day camp" % map_id)
+		assert_eq(fires, Bestiary.spawns_on(map_id).filter(func(spawn: Dictionary) -> bool: return not Packs.of_the_night(spawn) and not spawn.has("nest")).size() if map.style != "cave" else 0, "%s: a fire to each day camp" % map_id)
 		for cell: Vector2i in view.camps:
 			assert_true(map.covered.has(cell), "a camp at %s blocks" % cell)
 			assert_false(map.portals.has(cell))
-	assert_eq(camps, 38, "38 camps under the sky")
+	assert_eq(camps, 37, "37 camps under the sky")
 
 
 static func _apart(a: Vector2i, b: Vector2i) -> int:

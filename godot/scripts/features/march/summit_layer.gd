@@ -6,6 +6,11 @@ extends MapLayer
 ## tied to it (SummitBeast), until he isn't.
 
 
+func plan(view: MapView, slices: Slicer) -> void:
+	if view.data.id == Ascent.ROAD:
+		slices.add("plan_march_gate", MarchRoad.clear_ground.bind(view))
+
+
 func build(view: MapView, slices: Slicer) -> void:
 	if view.data.id == Ascent.ROAD:
 		slices.add("march_gate", MarchRoad.stand_gate.bind(view))

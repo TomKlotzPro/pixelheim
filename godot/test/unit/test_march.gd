@@ -118,6 +118,23 @@ func test_the_way_is_open() -> void:
 	assert_true((maps[Ascent.SUMMIT] as MapData).is_walkable(SummitFight.STOOD_UP), "whoever is worn out is stood up somewhere")
 
 
+## The kings' gate has its ground to itself (Tom, 2027-01-02: a tent, a pot, a log and a
+## chest stood right under it), the road goes through its middle, and there is no way
+## round its piers.
+func test_the_kings_gate_stands_alone() -> void:
+	var map := MapData.load_by_id(Ascent.ROAD)
+	var view := MapView.new(map, null)
+	view.plan(map.spawn)
+	for camps: Dictionary in [CampsLayer.plan_camps(map), view.camps]:
+		assert_gt(camps.size(), 0)
+		assert_eq(camps.keys().filter(func(cell: Vector2i) -> bool: return Ascent.GATE_GROUND.has_point(cell)), [], "nobody camps there")
+	assert_eq(view.solid_scatter.keys().filter(func(cell: Vector2i) -> bool: return Ascent.GATE_GROUND.has_point(cell)), [], "nothing grows there")
+	var row := Packs.cell_of(MarchRoad.GATE).y
+	var open := range(Ascent.GATE_GROUND.position.x, Ascent.GATE_GROUND.end.x).filter(func(x: int) -> bool: return map.is_walkable(Vector2i(x, row)))
+	assert_eq(open, [25, 26, 27], "one goes through it, never round it")
+	assert_almost_eq((MarchRoad.GATE.x - 400.0) / 16.0, 0.5, 1.0, "the road is under its middle")
+
+
 ## What the fight says is as many as there is of it.
 func test_its_words_are_all_there() -> void:
 	var said := Ascent.words()

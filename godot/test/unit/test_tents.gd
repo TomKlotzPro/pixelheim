@@ -14,7 +14,7 @@ const CAMPS := {
 	"pirate": ["coast_2", "coast_4", "coast_captain"],
 	"bandit": ["greyhold_1", "greyhold_2", "greyhold_3", "greyhold_4", "greyhold_5"],
 	"yeti": ["frost_3", "frost_4"],
-	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3", "road_1", "road_2", "road_3"],
+	"traveller": ["ash_4", "forest_1", "forest_3", "marsh_3", "deep_4", "coast_1", "coast_3", "road_1", "road_3"],
 	"traveller_snow": ["frost_1", "frost_2"],
 }
 const FRIENDS := ["sela", "mabel", "iva", "fair_teal", "fair_red", "crown", "crown_letter", "crown_blue", "crown_green", "crown_plum"]
@@ -111,7 +111,7 @@ func test_who_sleeps_there_decides_the_tent() -> void:
 	var camped := {}
 	for spawn: Dictionary in Bestiary._data()["spawns"]:
 		var map := MapData.load_by_id(spawn["mapId"])
-		if map.style != "cave" and not Packs.of_the_night(spawn):
+		if map.style != "cave" and not Packs.of_the_night(spawn) and not spawn.has("nest"):
 			var tent := TentArt.of(Bestiary.species_of(spawn, map.region_at(Vector2i(spawn["x"], spawn["y"]))), map.id)
 			camped.get_or_add(tent, []).append(spawn["id"])
 	for tent: String in CAMPS:

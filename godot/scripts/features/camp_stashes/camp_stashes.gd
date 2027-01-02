@@ -46,10 +46,14 @@ static func shown(world: WorldState, spawn_id: String) -> bool:
 ## an opened stash stands for good). plan_camps keeps the first such cell
 ## for it (the camp's "stash", kept clear by what the plan lays after), so
 ## it takes that one while it is open. A camp left without one says so (a
-## prop over its whole ring).
+## prop over its whole ring). A pack with a `nest` for a camp says itself
+## where its stash lies.
 static func plan_on(map: MapData, camps: Dictionary, worked := {}) -> Dictionary:
 	var out := {}
 	var taken := {}
+	for spawn: Dictionary in Bestiary.spawns_on(map.id):
+		if spawn.has("nest"):
+			out[spawn["id"]] = Routes.cell_of(spawn["nest"])
 	for tent: Vector2i in camps:
 		var spawn_id := String(camps[tent].get("spawn", ""))
 		if not stashes().has(spawn_id):
