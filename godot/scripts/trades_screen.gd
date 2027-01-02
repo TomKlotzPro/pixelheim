@@ -24,6 +24,7 @@ const PIECE := 18.6
 const FINDS := 6
 const FIND := 31.0
 const FACES := 40.0
+const FACE_TALL := 37.0
 ## How long a seal takes to come down, and from how high it does.
 const FALLS_S := 0.32
 const HIGH := 2.4
@@ -201,23 +202,29 @@ func _tool(one: Dictionary) -> void:
 func _right(one: Dictionary) -> void:
 	var y := RIGHT.position.y
 	var pieces := pieces_of(one)
+	var finds: Array = one.get("finds", [])
+	var who_waits := waiting(one)
+	# Closer together where it is too much for one page.
+	var lines := ceilf(pieces.size() / float(PIECES))
+	var tight := lines * PIECE + ceilf(finds.size() / float(FINDS)) * FIND + 12.0 + (FACE_TALL if who_waits else 0.0) > RIGHT.size.y
+	var line := 16.5 if tight else PIECE
+	var deep := 28.0 if tight else FIND
 	for nth in pieces.size():
 		var piece := pieces[nth]
 		var made: bool = piece["grade"] > Afternoons.MISSED
-		var corner := Vector2(RIGHT.position.x + PIECE * (nth % PIECES) + 1, y + PIECE * (nth / PIECES))
+		var corner := Vector2(RIGHT.position.x + PIECE * (nth % PIECES) + 1, y + line * (nth / PIECES))
 		var icon: Texture2D = piece["icon"]
 		page.add_child(Book.drawn(icon if made else SkillsScreen.pencilled(icon, "far"), corner + ((Vector2(16, 16) - icon.get_size()) / 2.0).round()))
 		if Trades.is_open(at) and piece["grade"] >= Afternoons.SUPERB:
 			page.add_child(Book.drawn(WorldArt.texture("bench", "mark"), corner + Vector2(10, 9)))
 		_row(corner + Vector2(8, 8), 11, piece["name"], _takes(piece["needs"]), _how_well(piece["grade"]) if Trades.is_open(at) else "")
-	y = _under(y, PIECE * ceilf(pieces.size() / float(PIECES)))
-	var finds: Array = one.get("finds", [])
+	y = _under(y, line * lines, tight)
 	var found := Trades.finds(at, GameState.hero)
 	for nth in finds.size():
 		var find: Dictionary = finds[nth]
 		var has: bool = find["id"] in found
 		var picture := WorldArt.texture(find["art"][0], find["art"][1])
-		var middle := Vector2(RIGHT.position.x + FIND * (nth % FINDS + 0.5), y + FIND * (nth / FINDS + 0.5) - 1)
+		var middle := Vector2(RIGHT.position.x + FIND * (nth % FINDS + 0.5), y + deep * (nth / FINDS + 0.5) - 1)
 		page.add_child(Book.drawn(picture if has else BenchScreen.chalked(picture, SkillsScreen.PENCIL["far"], SkillsScreen.PENCIL_PALE), (middle - picture.get_size() / 2.0).round()))
 		if not has and Trades.has_heard(at, find["id"], GameState):
 			_row(middle, 17, find["name"], find["said"], Npcs.by_id(find["who"], GameState.settlement.settlers).get("name", ""))
@@ -225,11 +232,17 @@ func _right(one: Dictionary) -> void:
 			_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else _half_told(find["id"]))
 		if has and at == Herbs.TRADE:
 			rows[-1]["sheet"] = find["id"]
-	y = _under(y, FIND * ceilf(finds.size() / float(FINDS)))
-	var who_waits := waiting(one)
-	for nth in mini(who_waits.size(), 4):
+	var last := y + deep * (ceilf(finds.size() / float(FINDS)) - 1.0)
+	y = _under(y, deep * ceilf(finds.size() / float(FINDS)), tight)
+	var faces := Vector2(RIGHT.position.x + 4, y + (0 if tight else 2))
+	var many := mini(who_waits.size(), 4)
+	# No room under it all: beside the last of the finds.
+	if many > 0 and y + FACE_TALL > RIGHT.end.y + 1.0:
+		many = mini(many, int(FIND * (FINDS - 1 - (finds.size() - 1) % FINDS) / FACES))
+		faces = Vector2(RIGHT.end.x - FACES * many, last)
+	for nth in many:
 		var who := Npcs.by_id(who_waits[nth]["who"], GameState.settlement.settlers)
-		var corner := Vector2(RIGHT.position.x + 4 + FACES * nth, y + 2)
+		var corner := faces + Vector2(FACES * nth, 0)
 		_stamped(who, corner)
 		_row(corner + Vector2(16, 16), 22, who.get("name", ""), who_waits[nth]["says"], Text.t("Waiting for it."))
 
@@ -241,16 +254,16 @@ static func _half_told(id: String) -> String:
 
 
 ## What follows `tall` of things begun at `y` begins here, past a rule in pencil.
-func _under(y: float, tall: float) -> float:
+func _under(y: float, tall: float, tight := false) -> float:
 	if tall <= 0.0:
 		return y
 	var rule := ColorRect.new()
 	rule.color = Color(SkillsScreen.PENCIL_PALE, 0.7)
-	rule.position = Vector2(RIGHT.position.x, y + tall + 2).round() * Book.PX
+	rule.position = Vector2(RIGHT.position.x, y + tall + (1 if tight else 2)).round() * Book.PX
 	rule.size = Vector2(RIGHT.size.x, 1) * Book.PX
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(rule)
-	return y + tall + 6
+	return y + tall + (4 if tight else 6)
 
 
 ## A face on the stamp of where they live, as the journal's People have them.
