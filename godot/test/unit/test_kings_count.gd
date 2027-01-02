@@ -247,7 +247,7 @@ func test_nothing_of_his_ever_lies_out_of_sight() -> void:
 				assert_true(view.data.is_walkable(lies) and not _count.hidden(lies), "put down at %s it can be seen" % feet)
 
 
-func test_a_blow_on_the_hero_drops_it_and_one_on_him_costs_him_one() -> void:
+func test_a_blow_on_either_rolls_the_last_one_back_and_what_the_hero_carries() -> void:
 	_give(1)
 	_give(2)
 	assert_eq(_count.describe(), "2/5 put 2 lost 0")
@@ -257,9 +257,11 @@ func test_a_blow_on_the_hero_drops_it_and_one_on_him_costs_him_one() -> void:
 	assert_eq((_count.things[2]["node"] as Node2D).position, _count.things[2]["home"], "back where it lay")
 	_at(RING)
 	_count.interact()
+	_at(Vector2i(44, 9))
 	_world.player.blow_taken.emit()
-	assert_eq(_count.describe(), "1/5 put 2 lost 1", "out of the hero's hands")
+	assert_eq(_count.describe(), "0/5 put 2 lost 3", "out of the hero's hands, and the last off the pile")
 	assert_null(_world.player.carrying)
+	assert_eq((_count.things[0]["node"] as Node2D).position, _count.things[0]["home"], "not where they stood: back where it lay")
 
 
 ## Asked twice in a breath, he printed twice over himself.

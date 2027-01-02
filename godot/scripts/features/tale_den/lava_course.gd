@@ -30,6 +30,8 @@ var _hopping := false
 var _rest := 0.0
 ## How long a key has been down since the last hop.
 var _leaning := 0.0
+## The way of a key just down, which may yet be one of two: let go, it is a hop alone.
+var _tapped := Vector2i.ZERO
 ## The key that walked them onto the first stone is still down: it hops nowhere.
 var _held_over := false
 ## Stepped off it: it takes them again once they have been away.
@@ -103,8 +105,12 @@ func _physics_process(delta: float) -> void:
 	if way == Vector2i.ZERO:
 		_rest = minf(_rest, 0.0)
 		_held_over = false
-	elif _rest <= 0.0 and not _held_over and (_leaning > TOGETHER_S or way.x != 0 and way.y != 0):
-		_hop(way)
+		if _tapped != Vector2i.ZERO:
+			_hop(_tapped)
+	elif _rest <= 0.0 and not _held_over:
+		_tapped = way
+		if _leaning > TOGETHER_S or way.x != 0 and way.y != 0:
+			_hop(way)
 
 
 ## The way the keys go, one of the eight (Tom: the next stone was aslant).
@@ -121,6 +127,7 @@ func _pressed() -> Vector2i:
 
 
 func _hop(way: Vector2i) -> void:
+	_tapped = Vector2i.ZERO
 	var to := NightGuard.hop(on, way, sunk)
 	var hero := world.player
 	hero.face(Vector2(way))

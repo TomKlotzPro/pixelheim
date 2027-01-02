@@ -534,23 +534,12 @@ func close() -> void:
 	# Skipped, every building on the tour stands.
 	for index: int in _rises:
 		_stand(index)
-	for figure in _folk:
-		var gone := figure.create_tween()
-		gone.tween_property(figure, "modulate:a", 0.0, TourScene.seconds(0.4))
-		gone.tween_callback(figure.queue_free)
 	for stop in stops:
 		if stop.has("set"):
 			stop["set"].queue_free()
-	for villager in _come:
-		villager.fete = false
-		villager.unmarked = false
-		if villager.position.distance_to(MapView.center(villager.cell)) > world.camera_rig.view_rect().size.x:
-			villager.head_back()
-		else:
-			villager.place_at(villager.cell)
-		villager.sync_to_physics = true
 	if not _hero_was.is_empty():
 		_stand_hero(_hero_was[0], _hero_was[1])
+	_part()
 	world.camera_rig.camera.process_mode = Node.PROCESS_MODE_INHERIT
 	world.lights.process_mode = Node.PROCESS_MODE_INHERIT
 	# The camera eases back to the hero from the last thing it looked at.
@@ -565,3 +554,39 @@ func close() -> void:
 	super.close()
 	if on_done.is_valid():
 		on_done.call()
+
+
+## A last look, the first of them so long and each after them a little longer; one in
+## three has a word for it, just before they go.
+const LAST_LOOK := 1.2
+const APART := 0.45
+const WORD_BEFORE := 0.8
+
+
+## Everybody who came leaves as people do, each their own way; whoever came out of a house
+## (or stood in for somebody in one) goes in at its door, last of all.
+func _part() -> void:
+	var leaving := _come.duplicate()
+	for figure in _folk:
+		var door := Bearing.way_out(world.map.id, String(Npcs.by_id(figure.data["id"], GameState.settlement.settlers).get("mapId", "")))
+		if door == Bearing.NOWHERE:
+			var gone := figure.create_tween()
+			gone.tween_property(figure, "modulate:a", 0.0, TourScene.seconds(0.4))
+			gone.tween_callback(figure.queue_free)
+			continue
+		figure.process_mode = Node.PROCESS_MODE_INHERIT
+		figure.home = door + Vector2i.DOWN
+		leaving.append(figure)
+	var words: Array = Town.standings()["parting"].duplicate() if not _come.is_empty() else []
+	for i in leaving.size():
+		var villager: Npc = leaving[i]
+		villager.fete = false
+		villager.unmarked = false
+		var stays := LAST_LOOK + i * APART
+		villager.head_back(stays)
+		villager.sync_to_physics = true
+		# (Not the dog.)
+		if i % 3 == 0 and not words.is_empty() and villager.sprite.sprite_frames.has_animation("grave_down"):
+			var said := villager.create_tween()
+			said.tween_interval(stays - WORD_BEFORE)
+			said.tween_callback(world.fx.say.bind(words.pop_front(), villager.position + Player.OVER))

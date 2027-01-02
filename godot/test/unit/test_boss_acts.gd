@@ -399,6 +399,25 @@ func test_the_kings_floor_is_answered_by_stepping_back() -> void:
 	assert_eq(hero.hits, 1, "one who stays on the second square is struck")
 
 
+## Caught with both hands full of his gold, one pays for it (`laden`).
+func test_the_kings_blow_weighs_more_on_full_hands() -> void:
+	var tiles: Dictionary = Hunts.named("hollow_king")["move"].duplicate()
+	tiles["tell"] = 0.1
+	tiles["step"] = 0.3
+	var hero := _world.player as StubHero
+	var lost: Array[int] = []
+	for carrying: Sprite2D in [null, autofree(Sprite2D.new())]:
+		hero.carrying = carrying
+		GameState.hero.hp = 10000
+		var foe := _named("hollow_king")
+		assert_true(_tell(foe, tiles))
+		await wait_seconds(0.2)
+		lost.append(10000 - GameState.hero.hp)
+		foe.free()
+	assert_gt(lost[0], 0)
+	assert_gt(lost[1], lost[0] * 2)
+
+
 ## The King's squares are drawn a pixel in from their cells' edges, but each
 ## strikes its whole cell: a hero half a pixel from their cell's edge is
 ## struck by their own square, and half a pixel over it, by the other

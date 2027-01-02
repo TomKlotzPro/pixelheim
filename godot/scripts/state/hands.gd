@@ -19,12 +19,14 @@ static func job(id: String) -> Dictionary:
 	return Catalog.one(jobs(), id)
 
 
-## Whether there is such work at all by now: its `when` met, and whoever it is for
-## at it. One that has the square to itself waits for a day with nothing else on.
+## Whether there is such work at all by now: its `when` met, its ground not given to
+## something else, and whoever it is for at it. One that has the square to itself waits
+## for a day with nothing else on.
 static func there(id: String, state: GameStateScript) -> bool:
 	var row := job(id)
 	return not row.is_empty() and ResourceLoader.exists(JOBS % id) and state.progression.prologue == Prologue.DONE and state.progression.bells == Bells.NONE \
 		and row["when"].all(func(when: Dictionary) -> bool: return MainQuest.holds(when, state.progression, state.settlement)) \
+		and not row.get("unless", []).any(func(work: String) -> bool: return work in Town.done_projects(state.settlement)) \
 		and Post.present(row["who"], state.progression, state.settlement) and (not row.has("stands") or Duet.quiet(state))
 
 

@@ -117,7 +117,7 @@
         "Not a drop! (He tastes.) ...It's soup. I'd stake my life on it. I just did."
       ],
       "missed": "Sela's soup crossed the square without you. The boy carried it. The boy says it was safe.",
-      "trace": {"piece": "soup", "x": 38, "y": 32, "frame": 0},
+      "trace": {"piece": "soup", "x": 41, "y": 32, "frame": 0},
       "talk": {
         "innkeeper": "You carried my soup through the whole village, with a crown on. I've raised the price. Of that one bowl.",
         "villager_bram": "Soup, Tuesday: safe. I've started a book."

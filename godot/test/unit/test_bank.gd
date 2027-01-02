@@ -176,7 +176,8 @@ func test_nothing_is_lost_behind_it() -> void:
 				var wide := WorldArt.size(PracticeGround.FAMILY, piece if piece != "" else "rest_straw").x
 				assert_false(front.grow_side(SIDE_RIGHT, 2).intersects(Rect2((cell.x + 0.5) * MapView.TILE - wide / 2.0, (cell.y + 1) * MapView.TILE - 30, wide, 28)), "%s at %s, age %d, %s" % [piece, cell, age, works])
 				assert_true(town["map"].is_walkable(cell) and cell not in town["planned"]["blocks"] or piece == "" and cell in there, "%s stands on its own ground, age %d, %s" % [cell, age, works])
-	assert_false(front.has_point(PracticePlay.STANDS), "whoever teaches there")
+			assert_eq(Yards.DUMMY in there and Guard.HOUSE in works, false, "no straw man behind the guardhouse, age %d" % age)
+	assert_gt(PracticePlay.STANDS.x - 9.0, front.end.x + 2.0, "grass between the wall and whoever teaches")
 
 
 func _pieces(map: MapData, age: int, day := [false, false]) -> Array:

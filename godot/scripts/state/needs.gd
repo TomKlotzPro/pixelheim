@@ -4,7 +4,8 @@ extends RefCounted
 ## Who needs the courier today, and for what: one list, whatever it is (Tom: "let
 ## the player do a bit what they want"). Each is {id, kind (Thanks'), who (the
 ## villager), says (one line, in the imperative: "Carry Hilda's anvil to Brin"),
-## mapId and cell where it isn't at theirs, pays (gold, 0 for none), worth (in
+## mapId and cell where it isn't at theirs, way (what gives its lead, where that isn't
+## to `who`: a thing wanted is had elsewhere), pays (gold, 0 for none), worth (in
 ## thanks), taken (already under way)}. The core's are the errands nobody has taken
 ## yet and the day's tale; a feature says its own (Feature.needs: loads, things
 ## wanted, hands to lend, quarrels). None expires: one left today is there
@@ -43,12 +44,13 @@ static func worth(kind: String) -> int:
 ## Where need `id` leads (Bearing's form); {} once nobody has it any more.
 static func lead(id: String, state: GameStateScript) -> Dictionary:
 	var need := by_id(id, state)
-	return {} if need.is_empty() else _leads(need, state).merged({"row": KEY + id})
+	return {} if need.is_empty() else (need["way"].call() if need.has("way") else _leads(need, state)).merged({"row": KEY + id})
 
 
 static func _leads(need: Dictionary, state: GameStateScript) -> Dictionary:
 	if need.has("cell"):
-		return Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"])
+		var lead := Bearing.at_place(need["says"], need["says"], need["mapId"], need["cell"])
+		return lead.merged({"over": need["over"]}) if need.has("over") else lead
 	# What an errand or a tale is about is theirs to say, once one is there.
 	var called := String(Npcs.by_id(need["who"], state.settlement.settlers).get("name", ""))
 	var step: String = Text.t("Go and see %s") % Text.mid(called) if need["kind"] in ["errand", "tale"] and called != "" else need["says"]

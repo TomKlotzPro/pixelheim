@@ -9,9 +9,20 @@ extends AfternoonPlay
 const MIDDLE := Vector2(1034, 404)
 ## Further than this from the middle they have walked off.
 const OFF := 6.0 * TILE
-## Where whoever teaches stands, and where they come from and go back to.
-const STANDS := Vector2(984, 428)
+## What is set out is solid only once the hero is this far off it: a candle that rose on their
+## toes held them there for good, between it, the stone they had pressed E on and the river.
+const CLEAR := 16.0
+## Where whoever teaches stands, some grass between them and the wall of Mirelle's bank, where their words
+## are from there, off the candles, and where they come from and go back to.
+const STANDS := Vector2(990, 428)
+const WORDS := Vector2(-40, -34)
 const COMES := Vector2(806, 428)
+## Where the hero's animal waits meanwhile, by the road: a grown one stood before the candles.
+const PET_WAITS := Vector2i(61, 21)
+## By night a lantern hangs on each end post of the ropes (from ROPES), and how far they shine:
+## an arm coming round, or a target, was dark on the dark. The candles are their own light.
+const LANTERNS: Array[Vector2] = [Vector2(-30, -17), Vector2(27, -17)]
+const LANTERN_REACH := 104.0
 ## How long the village's ways have them walk, and what is said stays up.
 const WALK := 74.0
 const SAID_S := 2.0
@@ -32,6 +43,9 @@ func centre() -> Vector2:
 
 ## The day's first, or one after it.
 func _begin() -> void:
+	_clear(true)
+	if row["kind"] != "candles" and Weather.lamps_lit(world.map, GameState.world.steps):
+		_hang_lanterns()
 	for row_: Dictionary in Practice.rules()["teachers"]:
 		teacher = _come(row_)
 		if teacher != null:
@@ -42,6 +56,24 @@ func _begin() -> void:
 		world.messages.flash(Practice.rules()["alone"][row["kind"]])
 	else:
 		tell(words[row["kind"]]["how" if first else "again"])
+
+
+func _hang_lanterns() -> void:
+	var posts := Node2D.new()
+	posts.position = PracticeGround.ROPES + Vector2.DOWN
+	for at in LANTERNS:
+		KeptThings.lamp(posts, at).add_child(Lights.make(Vector2(0, 8), LANTERN_REACH, Lights.LAMP, Lights.LAMP_ENERGY, true))
+	world.actors.add_child(posts)
+	_things.append(posts)
+
+
+## Nothing stands before what has to be seen: the hero's animal, nor the candle on its stone.
+func _clear(on: bool) -> void:
+	if world.pet != null:
+		world.pet.waits_at = PET_WAITS if on else Pet.NO_CELL
+	var candle := world.view.actors.get_node_or_null("practice_" + PracticeGround.CANDLE) as Node2D
+	if candle != null:
+		candle.visible = not on
 
 
 ## Whoever it is of `teachers`, over from their wall, or back from the way home; null when
@@ -77,7 +109,7 @@ func _process(delta: float) -> void:
 	_quiet -= delta
 	if _quiet > 0.0 or _queue.is_empty() or teacher == null or not teacher.there:
 		return
-	say(_queue.pop_front(), teacher.position + Vector2(0, -38))
+	say(_queue.pop_front(), teacher.position + WORDS)
 	_quiet = SAID_S
 
 
@@ -90,6 +122,9 @@ func slip() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	for node in _things:
+		if is_instance_valid(node) and node is StaticBody2D and hero().distance_to(node.position) > CLEAR:
+			(node as StaticBody2D).collision_layer = 1
 	if not over and hero().distance_to(MIDDLE) > OFF:
 		end(Afternoons.MISSED)
 
@@ -101,6 +136,7 @@ func end(grade: int) -> void:
 
 func _leave() -> void:
 	world.player.swing.mark = null
+	_clear(false)
 	if teacher != null and is_instance_valid(teacher):
 		teacher.go_home()
 	super()

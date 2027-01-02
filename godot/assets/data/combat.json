@@ -6568,6 +6568,7 @@
       "also": [
         {
           "move": "cleave",
+          "laden": 3.0,
           "every": 1.9,
           "tell": 0.7,
           "spent": 0.8,
@@ -6579,7 +6580,18 @@
           "sound": "knight_attack"
         }
       ],
-      "move": {"move": "tiles", "every": 7.0, "spent": 1.4, "tell": 1.0, "step": 0.8, "range": [0, 7.0], "size": 5, "power": 1.18, "sound": "strike"},
+      "move": {
+        "move": "tiles",
+        "laden": 3.0,
+        "every": 7.0,
+        "spent": 1.4,
+        "tell": 1.0,
+        "step": 0.8,
+        "range": [0, 7.0],
+        "size": 5,
+        "power": 1.18,
+        "sound": "strike"
+      },
       "entrance": {"sound": "rumble", "does": ["unfold", "shake", "roar"]},
       "act": {
         "roar": "The Hollow King flings his hoard - it's raining gold!",

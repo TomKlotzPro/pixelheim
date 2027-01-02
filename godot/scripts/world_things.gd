@@ -206,14 +206,19 @@ func cap_over(kind: StringName, cell: Vector2i) -> Rect2:
 ## middle alone), with the hero up against one of its posts, or hiding them,
 ## who stand behind it in its own cell (the hint said E, and E did nothing),
 ## unless what stands there answers for itself: the post box, by the bounty
-## board, or the first of the morning's loads (E opened the board).
+## board, the first of the morning's loads (E opened the board), or somebody
+## (Vex on the first morning, a step from the works' board at the hero's back).
 func meant(cell: Vector2i) -> Vector2i:
 	for kind in rows:
 		if rows[kind].has("wide"):
 			for by: Vector2i in [cell + Vector2i.LEFT, cell + Vector2i.RIGHT, world.player_cell, world.player_cell + Vector2i.LEFT, world.player_cell + Vector2i.RIGHT]:
-				if rows[kind]["on"].call(by) and takes(cell) == &"" and LoadsLayer.at(world.view, cell).get("what", "brought") == "brought":
+				if rows[kind]["on"].call(by) and takes(cell) == &"" and LoadsLayer.at(world.view, cell).get("what", "brought") == "brought" and not _somebody_on(cell):
 					return by
 	return cell
+
+
+func _somebody_on(cell: Vector2i) -> bool:
+	return is_inside_tree() and get_tree().get_nodes_in_group("npcs").any(func(villager: Npc) -> bool: return not villager.away and villager.cell == cell)
 
 
 ## On the Night of Ash the rebuilding isn't begun, or spoken of: the dawn

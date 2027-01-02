@@ -59,8 +59,8 @@ var _spoke := 0
 var _thanked: Array[Npc] = []
 
 
-static func spot(map: MapData) -> Vector2i:
-	return PEG if map.id == "town_inn" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return PEG if map_id == "town_inn" else NOWHERE
 
 
 static func lies() -> Array:

@@ -116,7 +116,9 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 			house["piece"] += GROWN
 		if map_id == "town" and house["door"] in [Yards.HOME, Yards.CASTLE]:
 			var size := Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
-			house["piece"] = OWN[size] if house["door"] == Yards.HOME else "castle_great" if size == OWN.size() - 1 else "castle_ruin"
+			# The village's letter on its cloths, and the crown once whoever lives there wears it.
+			var castle := "castle_ruin" if size < OWN.size() - 1 else "castle_crowned" if GameState.has_seen(Crowning.CROWNED) else "castle_great"
+			house["piece"] = OWN[size] if house["door"] == Yards.HOME else castle
 	return out
 
 

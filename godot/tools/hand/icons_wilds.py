@@ -260,7 +260,7 @@ aaad.uuuuuuuuuuuuuuuuuu.dc
 
 
 def reed_robe(c):
-    """Moss-dark and to the ground, reeds standing round the neck, and lights in the hem that nobody sewed there."""
+    """Moss-dark and to the ground, a cape of reeds tied over it, and lights in the hem that nobody sewed there."""
     big_ = c.w > 16
     n = 1 if big_ else .5
     yy, xx = np.mgrid[0:c.h, 0:c.w]
@@ -281,15 +281,20 @@ def reed_robe(c):
     c.fill(gown & ~move(gown, 0, -2 if big_ else -1), 'mire', 1)
     belt = gown & (np.abs(yy - 15.5 * n) < (1 if big_ else .5))
     c.fill(belt, 'khaki', 3 - (xx > c.w * .55))
-    x0, y0 = c.w / 2 - .5, 11 * n
-    c.fill(ellipse(c.h, c.w, x0, y0 - n, 5 * n, 2.6 * n), 'khaki', 1)
-    for i, turn in enumerate(range(186, 360, 12 if big_ else 24)):
-        far, dx, dy = (11 - 2 * (i % 2)) * n, np.cos(np.radians(turn)), np.sin(np.radians(turn)) * .92
-        c.line(round(x0 + dx * 4 * n), round(y0 + dy * 4 * n), round(x0 + dx * far), round(y0 + dy * far), C('khaki', 5 - i % 2 * 2 - (turn > 270)))
-        if i % 4 == 2:
-            for r in (far - 1.4, far):
-                c.dot(round(x0 + dx * r), round(y0 + dy * r), C('cocoa', 3))
-    c.fill(ellipse(c.h, c.w, x0, y0, 3.4 * n, 2.2 * n), 'mire', 0)
+    mid, cape = c.w / 2 - .5, Cel(c.w, c.h)
+    for row, (drop, half) in enumerate(((12 if big_ else 9, 11), (7 if big_ else 5, 9))):  # its cape: the lower row first, the upper over it, no two reeds the same length
+        for x in range(round(mid - half * n + .5), round(mid + half * n) + 1):
+            off, k = abs(x - mid) / (half * n), (x * 7 + row * 3) % 4
+            y0 = (4 + 5 * off * off) * n
+            low = y0 + (drop + (1, 0, 2, 1)[k] - 3 * off) * n
+            tone = (3, 3, 4, 2)[k] - (x > mid + 1.5 * n) - (x > mid + 7 * n) + row - 1
+            cape.line(x, round(y0), x, round(low) - 1, C('khaki', tone + (row and off < .6)))
+            cape.dot(x, round(low), C('khaki', tone - 1))
+    before(c, cape)
+    c.fill(ellipse(c.h, c.w, mid, 4.6 * n, 3.6 * n, 1.9 * n), 'mire', 0)
+    if big_:  # the cord it is tied with, and a bulrush left on
+        c.map(12, 7, ['bccb', '.bc.', '.b.c'], key(oak='.bc'))
+        c.map(18, 1, ['....o', '...oO', '...oO', '..oO.', '..g..', '.g...', '.g...'], dict(o=C('cocoa', 4), O=C('cocoa', 2), g=C('khaki', 2)))
     for x, y, t in ((8, 22, 5), (18, 21, 4), (14, 19, 3), (12, 24, 4), (20, 24, 5)) if big_ else ((4, 11, 5), (9, 10, 4), (7, 11, 3)):
         c.dot(x, y, C('gel', t))
     c.c[[0, -1]] = c.c[:, [0, -1]] = -1
@@ -452,7 +457,7 @@ fF.faaaaaaaa++abbbbbbcc...
 
 
 def night_leathers(c):
-    """Midnight leather, strapped across; and on one shoulder, feathers laid as a folded wing's."""
+    """Midnight leather, strapped across; over the shoulders, a mantle of feathers laid as a folded wing's."""
     yy, xx = np.mgrid[0:28, 0:28]
 
     def cloth(*pts, by=0):
@@ -472,42 +477,30 @@ def night_leathers(c):
     c.map(13, 10, ['GG', 'gn'], key(silver='..ngG'))
     c.fill(trunk & (yy > 16) & (yy < 19), 'wine', 1 + (xx < 14))
     c.map(14, 17, ['Gg', 'gn'], key(silver='..ngG'))
-    c.map(1, 2, '''
-......aabb..
-....a+abbbc.
-..a+abca+abc
-.a+abcabbcab
-.abca+abcabc
-abcabbcabbc.
-bcaabbcabbc.
-cabbcaabbcd.
-abcaabcabbd.
-abcabbcabc..
-abcabbcabc..
-abcabbcab+..
-+bcabbc+bd..
-Fbca+bcFcd..
-.+cdFbcd....
-.F.d+cdF....
-...dF.d.....
-....d.......'''.split(), key(basalt='.dcba+', plaster='...F'))
+    mantle = Cel(28, 28)
+    for row, (y, at) in enumerate(((12, ((6, 0), (2, 2))), (7, ((5, 0), (1, 3))), (2, ((6, 0), (2, 2))))):  # the lowest row first
+        for x, down in at:
+            for side in (0, 1):
+                mantle.map(23 - x if side else x, y + down, ('.sab.', 'asabd', 'asabd', 'asabd', 'asabd', 'asbbd', 'dsbd.', '.Fd..'),
+                           dict({a: C('basalt', 2 + row // 2 + by - side) for a, by in (('s', 2), ('a', 1), ('b', 0))}, d=C('basalt', 0), F=C('plaster', 3 - side)))
+    before(c, mantle)
 
 
 SMALL['nightjar_leathers'] = hand('''
-...a+b3k23....
-.aa+abkk332...
-a+aca+c33j32..
-abca+bcj3j331.
-bca+bcj3Gj321.
-cabbca3jj2j221
-abcabd3G22211k
-abcabd33jj2.21
-+bcab3322j2.11
-dFc+bnnnnnn.kk
-.+cdFonnnok...
-..F.3322211...
-....3322211...
-....111.111...''', basalt='.dcba+', plaster='...F', silver='...G', wine='.kno', jet='j', slate='1234')
+.....jjjj.....
+..a+bj32jbbc..
+.a+bcj33jabbc.
+a+bcabj3bcabbc
+a+bcabGjbcabbc
+abbcabj3bcabcc
+a+b+bbjjbba+bc
+abcabcnnbcabcd
+abcFbcnkFbcbcd
+Fbc.Fj32.Fc.Fd
+.F.433221.F...
+...4332211....
+..443322211...
+..111111111...''', basalt='.dcba+', plaster='...F', silver='...G', wine='.kno', jet='j', slate='1234')
 
 SMALL['nightjar_gloves'] = gloves(grip('slate', -1, h=C('jet', 2), H=C('jet', 1), F=C('basalt', 5), f=C('basalt', 3), g=C('basalt', 1)), '''
     .....hh.H..
@@ -648,81 +641,65 @@ LARGE['emberforged_helm'] = hand('''
 
 
 def forged_plate(c):
-    """Shoulders first. The forge is still in the seams."""
+    """Shoulders first, each drawn out to a point. The forge is still in the seams."""
     k = key(**HOT)
-    yy, xx = np.mgrid[0:28, 0:28]
-    m = poly(28, 28, ((9, 4), (18, 4), (20, 10), (19, 18), (21, 25), (6, 25), (8, 18), (7, 10)))
-    c.fill(m, 'tile', np.where(xx < 12, 3, 2) - (xx > 16))
-    c.shade(m & ~move(m, -1, 0), -1)
-    c.fill(poly(28, 28, ((11, 3), (16, 3), (15, 6), (12, 6))), 'jet', 0)
-    c.map(8, 4, '''
-Eq........qQ
-.EEq....qEQ.
-..WEEqqEEq..
-...qEWWEq...
-.++..qq.....
-.++..c......
-.+...c......
-.....c......
-.....c......
-ccccccdddddd
-aaabbbbbbccc
-aa.bbcbb.ccc
-aaabbcbbbccc
-ccccccdddddd
-aa.bbcbb.ccc
-aaabbcbbbccc
-aa.bbcbb.ccc'''.split(), k)
-    left = '''
-...aaaa...
-.aa+++aab.
-aa+++aaabb
-a++aaaabbb
-a+aaaabbbc
-aaaaabbbbc
-aaabbbbbcc
-EWEEWEEqqq
-.a++aabbc.
-.aa+abbbc.
-.aaabbbcc.
-.qEEqEqqQ.
-..a+abbc..
-..aabbcc..
-...ccc....'''.split()
-    c.map(1, 2, left, k)
-    c.map(17, 2, '''
-...bbbb...
-.ab++abbc.
-aa++abbbcc
-b++abbbbcc
-b+abbbbccc
-bbbbbbbccd
-bbbbbccccd
-qqEqqEqqQQ
-.b+abbccd.
-.bbbbbccd.
-.bbbbcccd.
-.qqEqqQQQ.
-..babccd..
-..bbcccd..
-...ddd....'''.split(), k)
+    xx = np.mgrid[0:28, 0:28][1]
+    for pts, tone in ((((4, 9), (7, 9), (8, 19), (4, 19)), 3), (((20, 9), (23, 9), (23, 19), (19, 19)), 1)):  # the arms
+        m = poly(28, 28, pts)
+        c.fill(m, 'tile', tone - (m & ~move(m, -2, 0)))
+    c.rect(4, 15, 8, 15, C('tile', 1))
+    c.rect(19, 15, 23, 15, C('tile', 0))
+    m = poly(28, 28, ((9, 4), (18, 4), (20, 11), (18, 16), (20, 25), (7, 25), (9, 16), (7, 11)))
+    chest = Cel(28, 28)
+    chest.fill(m, 'tile', np.where(xx < 13, 3, 2) + (m & (xx > 9) & (xx < 12)) - (xx > 16))
+    chest.fill(m & ((xx == 13) | (xx == 14)), 'tile', np.where(xx == 13, 4, 1))
+    for y, a, b in ((16, 'E', 'q'), (20, 'c', 'd'), (21, 'a', 'b')):
+        chest.c[y] = np.where(m[y], np.where(xx[y] < 14, k[a], k[b]), chest.c[y])
+    chest.fill(poly(28, 28, ((10, 3), (17, 3), (15, 7), (12, 7))), 'jet', 0)
+    chest.map(9, 4, ['Eq......qQ', '.Eq....qQ.', '..Eq..qQ..', '...EEqq...', '....Eq....'], k)
+    before(c, chest)
+    for x, lames in ((1, '''
+a+.......
+aa+......
+.aa++aa..
+.aa+++aaa
+.aaa++aab
+.EWEEWEEq
+..aa+aabb
+..aaaabbb
+..EWEEEqq
+...aabbc.
+....bbc..'''), (18, '''
+.......bb
+......bbc
+..aabbbc.
+bb+abbbc.
+bb+bbbcc.
+qEqqEqqQ.
+bbbbbcc..
+bbbbccc..
+qqEqqqQ..
+.bbccc...
+..ccc....''')):
+        front = Cel(28, 28)
+        front.map(x, 2, lames.split(), k)
+        before(c, front)
 
 
 SMALL['emberforged_plate'] = hand('''
-.aaa..kk..bbb.
-a++aaqkkqb+bbc
-a+aabEEEEbbbcc
-aaabcbEqbbbccd
-EEqqbbbbbcqqQQ
-.aabbbcbbbbcd.
-.aabb+cbbbbcd.
-.Eqb+bcbbbbqQ.
-...aabcbbbc...
-...ccccdddd...
-...aabcbbbc...
-...aabcbbcc...
-...ccccdddd...
-...aabbbbcc...''', tile='dcba+', flame='QqEAW', jet='k')
+a+..........bb
+aa+..kkkk..bbc
+.aa++EkkQabbc.
+.aaa+aEQbbbbc.
+.EWEqcaacqqqQ.
+..aabcaacbbc..
+..aa.a+bbc.cc.
+..ab.a+bbc.cc.
+..ab.EEqqQ.cc.
+.....a+bbc....
+....aa+bbcc...
+....ccccddd...
+....aa+bbcc...''', tile='dcba+', flame='QqEAW', jet='k')
 
 SMALL['emberforged_gauntlets'] = gloves(grip('tile', 0, h=C('tile', 5), H=C('tile', 3), E=C('flame', 2), q=C('flame', 1), Q=C('flame', 0)), '''
     .....hh.H..
