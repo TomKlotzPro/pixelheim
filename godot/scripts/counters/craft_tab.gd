@@ -66,7 +66,7 @@ func rows() -> Array[Dictionary]:
 	var at := job()
 	var awaited := Quests.all().filter(func(quest: Dictionary) -> bool: return BenchWall.waits(quest, GameState.progression)).map(func(quest: Dictionary) -> String: return quest["objective"]["itemId"])
 	var entries := Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool:
-		return entry["job"]["id"] == at and (not Brewing.is_brew(entry) or Brewing.knows(entry["id"], GameState.hero) or entry["itemId"] in awaited))
+		return entry["job"]["id"] == at and (not Brewing.is_brew(entry) or Brewing.knows(entry["id"], GameState.hero) or entry.has("lesson") or entry["itemId"] in awaited))
 	for entry: Dictionary in entries:
 		var tag := Economy.twin_tag(entry, entries)
 		out.append({
@@ -81,14 +81,14 @@ func rows() -> Array[Dictionary]:
 	return out
 
 
-## The recipe here that a quest taken still asks for, chosen as the counter
-## opens; "" for none.
+## The recipe here that a lesson or a quest taken still asks for, chosen as the
+## counter opens; "" for none.
 func wanted() -> String:
+	var key := _lesson()
 	for quest: Dictionary in Quests.all():
-		var key := _asked_by(quest)
-		if key != "":
-			return key
-	return ""
+		if key == "":
+			key = _asked_by(quest)
+	return key
 
 
 ## Opens the counter here, on the bench if its makings are in the pack, while
@@ -96,12 +96,22 @@ func wanted() -> String:
 ## forge » sent one to the tab of that name, which makes nothing. The piece is
 ## chosen, unless the next E would make it there and then. Whether they wait.
 func open_awaited() -> bool:
+	var key := _lesson()
 	for quest: Dictionary in Quests.all():
-		var key := _asked_by(quest)
-		if key != "" and Economy.shop_at(String(Npcs.by_id(quest["giver"], []).get("mapId", ""))) == counter.shop_id:
-			counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key)
-			return true
-	return false
+		if key == "" and Economy.shop_at(String(Npcs.by_id(quest["giver"], []).get("mapId", ""))) == counter.shop_id:
+			key = _asked_by(quest)
+	if key == "":
+		return false
+	counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key)
+	return true
+
+
+## The piece of a lesson under way, still to be made.
+func _lesson() -> String:
+	for row in rows():
+		if row["recipe"].has("lesson") and not GameState.pack.items.has(row["recipe"]["itemId"]):
+			return row["key"]
+	return ""
 
 
 func _asked_by(quest: Dictionary) -> String:

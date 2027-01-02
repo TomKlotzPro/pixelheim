@@ -403,6 +403,17 @@ func test_a_counter_opens_where_what_its_keeper_waits_for_is_made() -> void:
 		assert_eq([benches.call(_counter("", shop_map)).size(), _screen.tab], [0, 0], "made: the shelves again")
 
 
+## Hilda asks for a ploughshare, her first lesson, and E at her counter bought
+## a rusty sword: it opens on her bench for a lesson as for a quest.
+func test_a_counter_opens_where_its_keepers_lesson_is_made() -> void:
+	GameState.progression.story_seen.append("tale:smithing_1:begun")
+	var counter := _counter("", "town_smith")
+	var benches := counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen)
+	assert_eq(benches.map(func(bench: BenchScreen) -> String: return bench.recipe()["id"]), ["craft_ploughshare"])
+	GameState.pack.add_item("ploughshare")
+	assert_eq(_counter("", "town_smith").tab, 0, "made: the shelves again")
+
+
 ## Two tiny dots that took no press were all that told of more shelves.
 func test_a_press_on_the_dots_turns_the_shelves() -> void:
 	var counter := _counter("Buy", "town_smith")
