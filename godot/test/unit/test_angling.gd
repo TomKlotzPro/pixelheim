@@ -1,0 +1,55 @@
+extends GutTest
+## The great fish on the line (Angling): each can be brought in by whoever gives as it runs and winds as
+## it tires, in about half a minute; whoever winds and winds loses it; and each has its water, its hour,
+## its pictures and something in the bag it is fond of.
+
+const LINE := "res://scripts/features/trade_fishing/line_screen.gd"
+
+
+## [how it ended, seconds, seconds of a pale line] of `id` played by `hand` (Angling) -> [winds, lean].
+func _played(id: String, seed_of: int, hand: Callable) -> Array:
+	var line := Angling.new(Angling.by_id(id), seed_of)
+	for tick in 60 * 180:
+		var does: Array = hand.call(line)
+		var came := line.step(does[0], does[1], 1.0 / 60.0)
+		if came in [Angling.BROKE, Angling.LANDED]:
+			return [came, tick / 60.0, line.pale_for]
+	return [Angling.NOTHING, 180.0, line.pale_for]
+
+
+func test_a_hand_that_gives_and_takes_brings_each_in() -> void:
+	var good := func(line: Angling) -> Array:
+		return [line.doing in [Angling.RESTS, Angling.SPENT] and line.told <= 0.1, -0.8 * line.way if line.doing == Angling.RUNS else 0.0]
+	var simple := func(line: Angling) -> Array:
+		return [line.doing in [Angling.RESTS, Angling.SPENT], 0.0]
+	for fish: Dictionary in Angling.all():
+		var took: Array[float] = []
+		for from in 12:
+			var won := _played(fish["id"], from, good)
+			assert_eq(won[0], Angling.LANDED, "%s comes in, %d" % [fish["id"], from])
+			took.append(won[1])
+			assert_eq(_played(fish["id"], from, simple)[0], Angling.LANDED, "%s comes in by E alone, %d" % [fish["id"], from])
+		assert_between(took.min(), 12.0, 75.0, fish["id"])
+		assert_between(took.max(), 12.0, 75.0, fish["id"])
+
+
+func test_whoever_only_winds_loses_it() -> void:
+	for fish: Dictionary in Angling.all():
+		if fish["pull"] >= 0.8:
+			for from in 12:
+				assert_eq(_played(fish["id"], from, func(_line: Angling) -> Array: return [true, 0.0])[0], Angling.BROKE, "%s, %d" % [fish["id"], from])
+
+
+func test_each_has_its_water_its_pictures_and_its_taste() -> void:
+	var looks: Dictionary = load(LINE).get_script_constant_map()["LOOKS"]
+	var spots: Array = Text.doc("combat")["fishingSpots"].map(func(spot: Dictionary) -> String: return spot["id"])
+	for fish: Dictionary in Angling.all():
+		assert_true(fish.has("sea") or fish["spot"] in spots, fish["id"])
+		assert_true(ResourceLoader.exists("res://assets/world/great_water_%s.png" % fish["id"]), fish["id"])
+		for piece: String in ["held_", "leap_", "slate_"]:
+			assert_true(WorldArt.has("great_fish", piece + fish["id"]), piece + fish["id"])
+		assert_true(looks.has(fish["id"]), fish["id"])
+		for item: String in fish["fond"]:
+			assert_ne(Catalog.item(item), {}, "%s is fond of %s" % [fish["id"], item])
+		for word: String in ["name", "sign", "no", "gone", "held", "long", "line"]:
+			assert_ne(String(fish.get(word, "")), "", "%s %s" % [fish["id"], word])
