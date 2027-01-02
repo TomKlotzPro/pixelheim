@@ -11,7 +11,7 @@ extends RefCounted
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 const WORK := "clerk_round"
 const WHO := "prudence"
-## Mirelle's table, among the doors she goes to.
+## Mirelle's, among the doors she goes to.
 const BANK := "bank"
 ## So many mornings in, she says little but the number.
 const WEEK := 7

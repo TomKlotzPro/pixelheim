@@ -121,6 +121,8 @@ home |  | the house's fixtures (with --map town_house) | home | 450
 hall |  | the town ledger, 20000g in hand | hall | 460
 bank |  | Mirelle's bank, 20000g in hand | bank | 470
 --own | <map ids> | those deeds held (town_shop,town_smith), four days of rent in each till, or so many (town_shop:1) (PIX-178)
+--savings | <gold> | so much put in Mirelle's bank today: her page, and the chests of her strongroom (--map town_bank --settlers mirelle --built town_bank)
+--caravan | <steps> | her caravan sent out so many steps ago: 720 and it is back
 saves |  | the saves screen | saves | 480
 --slots | <dir> | the slots read from that folder, for saves (res://test/fixtures/slots: three heroes, the longest lines a card shows, PIX-230; slots_unread: saves the game can't read, PIX-303; slots_backup: a hero from the save before; slots_older: a save from before v5 beside a hero, PIX-302), nothing written or erased
 launch |  | with --slots: the run opens the folder's slot 1 as a plain launch opens the last slot played, nothing written (PIX-303: one it can't read stands in, and New Game goes to a free slot)

@@ -36,6 +36,15 @@ static func pile() -> int:
 	return PILES.filter(func(least: int) -> bool: return held >= least).size()
 
 
+## What stands in her bank as the hero has it (homes_bank.json's `improved`): how full
+## the strongroom is, and her pin, out for as long as a caravan is.
+static func laid(map_id: String) -> Dictionary:
+	if map_id != Town.BANK:
+		return {}
+	var venture: Dictionary = GameState.holdings.investments().get("venture", {})
+	return {"strongroom": pile(), "caravan": int(not venture.is_empty() and not Town.venture_ready(venture["at"], GameState.holdings.steps_now()))}
+
+
 func _info() -> String:
 	var inv := GameState.holdings.investments()
 	var steps := GameState.holdings.steps_now()

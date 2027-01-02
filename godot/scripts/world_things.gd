@@ -537,11 +537,14 @@ func _open_projects(_cell: Vector2i) -> void:
 
 ## The ledgers lying open on a desk, by what E opens there: the
 ## village's on its table in the hall ("hall"), and Mirelle's on her
-## counting table by it once she's settled ("bank"); their cells.
+## counting table by it once she's settled, then on her counter ("bank");
+## their cells.
 func _ledgers() -> Dictionary:
 	if world.map.id == "town_hall":
 		return {"hall": RoomArt.placed(world.map.id + world.map.variant, "desk")}
-	if world.map.id == "town" and GameState.holdings.is_settled("settler_mirelle"):
+	if world.map.id == Town.BANK:
+		return {"bank": RoomArt.placed(Town.BANK, "counter_bank")}
+	if world.map.id == "town" and GameState.holdings.bank_at_table():
 		return {"bank": Town.bank_desk()}
 	return {}
 
@@ -563,11 +566,11 @@ func _open_ledger(cell: Vector2i) -> void:
 		open_bank()
 
 
-## Mirelle's bank, from her table or a word with her: a wing paid for goes up as
+## Mirelle's bank, from her table, her counter or a word with her: a wing paid for goes up as
 ## it closes.
 func open_bank() -> void:
 	var bank := preload("res://scripts/bank_screen.gd").new()
-	bank.tree_exited.connect(world.stage.after_board)
+	bank.tree_exited.connect(world.stage.after_bank.bind(BankScreen.laid(world.map.id)))
 	world.add_child(bank)
 	world.hud.hint("bank")
 

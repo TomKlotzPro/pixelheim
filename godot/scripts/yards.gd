@@ -70,6 +70,9 @@ const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 ## Hortense's shop, a work of the board's (town.json's `pet_shop`).
 const PETS := Vector2i(22, 32)
+## Mirelle's bank (Town.BANK), between the last house and the river, on part of the
+## kitchen garden there.
+const BANK := Vector2i(59, 30)
 ## The castle on its hill, past the east gate: a ruin until the hero signs for it.
 const CASTLE := Vector2i(131, 17)
 ## The eight past the east gate (town.json's `east_bank` houses), four from the
@@ -122,9 +125,9 @@ const PIECES := [
 	{"art": "chopping_block", "cell": Vector2i(3, 31), "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(6, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_4", "cell": Vector2i(7, 28), "flat": true, "by": THATCH, "age": 2},
-	{"art": "kitchen_garden_1", "cell": Vector2i(58, 30), "flat": true, "age": 2},
-	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 30), "flat": true, "age": 2},
-	{"art": "kitchen_garden_2", "cell": Vector2i(60, 30), "flat": true, "age": 2},
+	{"art": "kitchen_garden_1", "cell": Vector2i(58, 31), "flat": true, "age": 2},
+	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 31), "flat": true, "before": BANK, "age": 2},
+	{"art": "kitchen_garden_2", "cell": Vector2i(60, 31), "flat": true, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(79, 9), "by": FARM, "age": 2},
 	# The Town: the square's rims kept, the lawns worked, the doors lit.
 	{"art": "washing_3", "line": 3, "cell": Vector2i(11, 28), "by": MOSS, "age": 3},
@@ -137,10 +140,10 @@ const PIECES := [
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
-	{"art": "kitchen_garden_3", "cell": Vector2i(58, 31), "flat": true, "age": 3},
-	{"art": "kitchen_garden_4", "cell": Vector2i(59, 31), "flat": true, "age": 3},
-	{"art": "kitchen_garden_4", "cell": Vector2i(60, 31), "flat": true, "age": 3},
-	{"art": "scarecrow", "cell": Vector2i(61, 30), "age": 3},
+	{"art": "kitchen_garden_3", "cell": Vector2i(58, 30), "flat": true, "before": BANK, "age": 3},
+	{"art": "kitchen_garden_4", "cell": Vector2i(59, 30), "flat": true, "before": BANK, "age": 3},
+	{"art": "kitchen_garden_4", "cell": Vector2i(60, 30), "flat": true, "before": BANK, "age": 3},
+	{"art": "scarecrow", "cell": Vector2i(61, 30), "before": BANK, "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(71, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
 	# A kite, where the wind left it: caught on the eave.
@@ -331,8 +334,8 @@ const RULINGS := [
 	{"art": "planter", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:stop"},
 ]
 ## What the crown's works lay out (Royal), each by the work's id: the muster
-## yard from the kitchen garden down to the river's bank, a dummy two cells from whoever hits it and
-## the butt four from the archer, who wants it nearer (npcs.json's recruits);
+## yard along the river's bank, its straw man where the practice ground had one (Practice),
+## a dummy two cells from whoever hits it and the butt four from the archer, who wants it nearer (npcs.json's recruits);
 ## the rack where the lane ends, its spears over nobody's cabbages. And the
 ## commission paid for before there was a crown, the Five in bronze (PIX-180's
 ## was seen nowhere): between the well and the stalls, where the square opens
@@ -342,9 +345,10 @@ const WORKS := [
 	{"art": "five_in_bronze", "cell": Vector2i(39, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
 	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": DUMMY, "work": Royal.YARD},
+	{"art": "straw_dummy", "cell": Vector2i(50, 35), "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(54, 35), "work": Royal.YARD},
 	{"art": "archery_butt", "cell": Vector2i(61, 35), "work": Royal.YARD},
-	{"art": "standard_crown", "cell": Vector2i(58, 32), "work": Royal.YARD},
+	{"art": "standard_crown", "cell": Vector2i(46, 35), "work": Royal.YARD},
 ]
 ## Hortense's yard, on the shop's right: its gate is open by the wall, and
 ## the old grove's chest is still where it was.
@@ -418,6 +422,9 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 	var built := wishes + (["pet_shop"] if map.tile_at(PETS).begins_with("door") else []) as Array
 	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age, built) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
 		if entry.get("lent", false) and (market or festival) or entry.has("needs") and entry["needs"] not in wishes:
+			continue
+		# What stood there until that door did.
+		if entry.has("before") and map.tile_at(entry["before"]).begins_with("door"):
 			continue
 		if int(entry["age"]) <= age and int(entry.get("until", age)) >= age and (not entry.has("by") or map.tile_at(entry["by"]).begins_with("door")):
 			out.append(entry)

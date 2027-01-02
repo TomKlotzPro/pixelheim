@@ -702,7 +702,14 @@
     "desk": {
       "x": 46,
       "y": 15,
-      "about": "PIX-338: Mirelle's counting table, its head here and a cell long below it, just below where she stands once settled (npcs.json's home): her ledger open on it, E there opens her bank. The City's flower beds on that side start below it."
+      "about": "PIX-338: Mirelle's counting table, its head here and a cell long below it, just below where she stands once settled (npcs.json's home): her ledger open on it, E there opens her bank. The City's flower beds on that side start below it. Gone once her bank stands."
+    },
+    "house": {
+      "about": "Town.BANK: the walls Mirelle puts up while the hero is out on the roads (Holdings.raise_bank), at every age, between the last house and the river (Yards.BANK). The room behind the door is homes_bank.json's.",
+      "id": "town_bank",
+      "name": "Mirelle's bank",
+      "blurb": "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit.",
+      "house": {"rect": [58, 28, 60, 30], "roof": "roof_slate", "door": [59, 30]}
     }
   },
   "crowning": {

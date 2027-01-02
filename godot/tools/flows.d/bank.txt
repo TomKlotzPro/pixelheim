@@ -2,3 +2,11 @@
 # A sum chosen with left and right on either row, and only that moved: 6000 of 20000 in, 5500 of them out.
 bank-sum | --map town bank --keys e,a,a,e,wait,s,a,e,wait --wait 0.4 overflow --lang fr | open=bank_screen gold=19500 overflow=0 | town trade screen
 bank-sum-large | --map town bank large --own town_shop,town_smith --keys e,e,s,a,a --wait 0.4 overflow --lang fr | open=bank_screen gold=10000 overflow=0 | town trade screen lang
+# Her walls go up before the village's eyes, and she keeps her book behind the door by day.
+bank-rises | --map town --town-tier 2 --settlers mirelle --rise town_bank --wait 1.6 | open=reveal_screen rise=built | town story screen
+bank-door | --map town --at 59,32 --town-tier 4 --settlers mirelle --built town_bank --day 3 --hour 11:00 --walk u,u --keys wait,wait,wait,wait | map=town_bank household=home_bank_saver,settler_mirelle | homes rooms town
+bank-counter | --map town_bank --at 9,6 --town-tier 2 --settlers mirelle --built town_bank --day 3 --hour 11:00 --purse 2000 --keys w,e,wait,e,e,wait,esc,wait,wait,wait --wait 0.6 --lang en | map=town_bank open=none gold=1000 | homes rooms trade screen
+# After hours the old miner sits up with the gold, and the book is open all the same.
+bank-night | --map town_bank --at 9,6 --town-tier 2 --settlers mirelle --built town_bank --savings 9000 --day 3 --hour 23:00 --keys w,e,wait --wait 0.4 overflow --lang fr | map=town_bank open=bank_screen household=home_bank_watch overflow=0 | homes rooms trade screen
+# Her table by the hall is gone.
+bank-no-table | --map town --settlers mirelle --built town_bank --at 47,15 --keys a,e,wait | map=town open=none | town trade

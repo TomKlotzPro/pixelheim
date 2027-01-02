@@ -264,6 +264,12 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		GameState.settlement.properties.append(deed.get_slice(":", 0))
 		var days := int(deed.get_slice(":", 1)) if ":" in deed else 4
 		(GameState.holdings.investments().get_or_add("tills", {}) as Dictionary)[deed.get_slice(":", 0)] = {"gold": 0, "earned": 900, "at": GameState.holdings.steps_now() - int(Town.bank("daySteps")) * days}
+	# `--savings 6000`: so much put in the bank today; `--caravan 300`: one sent out so
+	# many steps ago.
+	if flags.has("--savings"):
+		GameState.holdings.investments()["savings"] = {"principal": int(flags.value("--savings")), "earned": 0, "at": GameState.holdings.steps_now()}
+	if flags.has("--caravan"):
+		GameState.holdings.investments()["venture"] = {"stake": int(Town.bank("ventureCost")), "at": GameState.holdings.steps_now() - int(flags.value("--caravan"))}
 	if flags.value("--sent").ends_with(":today"):
 		GameState.settlement.realm["out"]["since"] = int(GameState.world.steps)
 	# `--folk-at villager_ana@16,26` (PIX-692): that villager still on that

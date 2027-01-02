@@ -1,5 +1,6 @@
 extends GutTest
-## Mirelle's bank: the sums chosen on its page (SumSlider).
+## Mirelle's bank: the sums chosen on its page (SumSlider), the house that takes the
+## place of her table, and its room, which fills as the savings do.
 
 var _kept := {}
 
@@ -58,6 +59,83 @@ func test_the_page_moves_the_sum_chosen() -> void:
 	assert_eq([bank.selected, bank.rows[1]["sum"]], [1, 400], "a hand on the line chooses the row and the sum")
 	_press(bank, &"interact")
 	assert_eq([GameState.pack.gold, GameState.holdings.banked()], [1600, 400])
+
+
+## She starts at her table; her walls are up once the hero has been out on the roads,
+## seen going up once, whatever had been built stands still, and she is in her bank.
+func test_her_walls_go_up_while_the_hero_is_out() -> void:
+	GameState.settlement.town_tier = 2
+	GameState.world.map_id = "town"
+	_go("overworld")
+	assert_false(_up(), "nobody to put them up")
+	_go("town")
+	GameState.settlement.settlers.append("settler_mirelle")
+	assert_true(GameState.holdings.bank_at_table())
+	_go("town_inn")
+	_go("town")
+	assert_false(_up(), "a night at Sela's isn't out")
+	assert_eq(_hers()["mapId"], "town", "at her table")
+	_go("overworld")
+	assert_true(_up())
+	assert_false(GameState.holdings.bank_at_table())
+	assert_eq(Town.done_projects(GameState.settlement), Town.projects_through(2) + [Town.BANK])
+	assert_eq(GameState.holdings.unseen_wings(true), [Town.BANK])
+	_go("town")
+	_go("overworld")
+	assert_eq(GameState.holdings.unseen_wings(), [], "told once")
+	assert_eq(_hers()["mapId"], Town.BANK)
+	assert_eq(Town.built(Town.BANK)["name"], "Mirelle's bank")
+
+
+func _go(map_id: String) -> void:
+	GameState.move_to(MapData.load_by_id(map_id), Vector2i(5, 5), Vector2.DOWN)
+
+
+func _up() -> bool:
+	return Town.BANK in Town.done_projects(GameState.settlement)
+
+
+func _hers() -> Dictionary:
+	return Npcs.by_id("settler_mirelle", ["settler_mirelle"], Town.done_projects(GameState.settlement))
+
+
+## At every age: the door opens from the street, nothing of the garden is left where
+## the house or its step is, and all of it is there without the bank.
+func test_it_stands_at_every_age() -> void:
+	var house := Town.rect_of(Town.built(Town.BANK)["house"]["rect"])
+	var step := Yards.BANK + Vector2i.DOWN
+	for age: int in [2, 3, 4]:
+		var before := _pieces(MapData.load_tiered("town", Town.projects_through(age), 1), age)
+		var map := MapData.load_tiered("town", Town.projects_through(age) + [Town.BANK], 1)
+		assert_eq(map.portals[Yards.BANK]["mapId"], Town.BANK, "age %d" % age)
+		assert_true([step, step + Vector2i.DOWN].all(map.is_walkable), "age %d: up to the door" % age)
+		var left := _pieces(map, age)
+		assert_false(left.any(func(cell: Vector2i) -> bool: return house.has_point(cell) or cell == step), "age %d: %s" % [age, left])
+		assert_true(before.has(step), "age %d: a garden till then" % age)
+
+
+func _pieces(map: MapData, age: int) -> Array:
+	return Yards.plan(map, age).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+
+
+## What the savings are is what stands behind the bars, and her pin is out with the caravan.
+func test_the_strongroom_fills_with_the_savings() -> void:
+	var inv := GameState.holdings.investments()
+	for held: int in [0, 400, 2500, 9000]:
+		inv["savings"] = {"principal": held, "earned": 0, "at": 0}
+		var names := _room()
+		assert_eq(names.filter(func(name: String) -> bool: return name.begins_with("strongroom")), ["strongroom_%d" % BankScreen.pile()], "%d in it" % held)
+		assert_has(names, "map_caravan_home")
+	inv["venture"] = {"stake": 500, "at": GameState.holdings.steps_now()}
+	assert_has(_room(), "map_caravan_out")
+	assert_does_not_have(_room(), "map_caravan_home")
+	GameState.world.steps += int(Town.bank("ventureSteps"))
+	assert_has(_room(), "map_caravan_home", "back, and its gold waits")
+	assert_eq(BankScreen.laid("town_inn"), {})
+
+
+func _room() -> Array:
+	return RoomArt.plan(Town.BANK, MapData.load_by_id(Town.BANK).grid, BankScreen.laid(Town.BANK))["pieces"].map(func(piece: Dictionary) -> String: return piece["name"])
 
 
 func _press(bank: BankScreen, action: StringName) -> void:

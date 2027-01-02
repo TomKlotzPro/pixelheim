@@ -206,9 +206,12 @@ func grown(map_id: String) -> bool:
 
 
 ## The wings the hero hasn't seen go up yet: just paid for, or in a game saved
-## when one was only more rent. `seen`: they are about to.
+## when one was only more rent; and Mirelle's bank. `seen`: they are about to.
 func unseen_wings(seen := false) -> Array:
-	var out := Town.grown(owner.settlement).filter(func(map_id: String) -> bool: return "wing:" + map_id not in owner.progression.story_seen)
+	var up := Town.grown(owner.settlement)
+	if Town.BANK in Town.done_projects(owner.settlement):
+		up.append(Town.BANK)
+	var out := up.filter(func(map_id: String) -> bool: return "wing:" + map_id not in owner.progression.story_seen)
 	if seen:
 		for map_id: String in out:
 			owner.mark_seen("wing:" + map_id)
@@ -315,6 +318,18 @@ func walk_bonus() -> float:
 
 func is_settled(id: String) -> bool:
 	return id in owner.settlement.settlers
+
+
+## Whether Mirelle still keeps the bank at her table by the hall.
+func bank_at_table() -> bool:
+	return is_settled("settler_mirelle") and Town.BANK not in Town.done_projects(owner.settlement)
+
+
+## She has walls put up while the hero is out on the roads; seen going up as they
+## come home (unseen_wings).
+func raise_bank() -> void:
+	if bank_at_table():
+		owner.settlement.projects.assign(Town.done_projects(owner.settlement) + [Town.BANK])
 
 
 ## The settlers the story brings home (PIX-255: Old Wenna, once her letter

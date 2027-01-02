@@ -414,6 +414,15 @@ func after_board() -> void:
 		play_reveals()
 
 
+## Back from Mirelle's book: in her own bank the room is drawn again, if what stands in
+## it isn't as it was `before` (BankScreen.laid).
+func after_bank(before: Dictionary) -> void:
+	if world.is_inside_tree() and BankScreen.laid(world.map.id) != before:
+		world.arrival.draw_grown()
+	else:
+		after_board()
+
+
 ## A piece of post handed over at a hub that it made grow (PIX-324): the
 ## place is drawn again the same way, then has its tour.
 func after_post() -> void:
@@ -616,10 +625,11 @@ func tell_age_open() -> void:
 		play_reveals(false, true)
 
 
-## A business's wing goes up as its owner first stands in the village to see it.
+## A business's wing goes up as its owner first stands in the village to see it, and
+## Mirelle's bank as somebody does.
 func note_wings() -> void:
 	if world.map.id == "town" and GameState.progression.bells == Bells.NONE:
-		GameState.reveals.append_array(GameState.holdings.unseen_wings(true).map(func(map_id: String) -> String: return "wing:" + map_id))
+		GameState.reveals.append_array(GameState.holdings.unseen_wings(true).map(func(map_id: String) -> String: return ("project:" if map_id == Town.BANK else "wing:") + map_id))
 
 
 ## The village has a new name for the courier (Standing): told last on the
