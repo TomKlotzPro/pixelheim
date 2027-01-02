@@ -159,7 +159,7 @@ def year(name, c, every):
         fall = dry(c, 'late' if not name.startswith('fern') else 'brown', ('leaf', 'grass'))
         cold = laid(dry(c, 'dead', ('leaf', 'grass')), seed, 1, .5)
         new = dry(c, 'fresh', ('leaf',))
-    elif name.startswith(('flower', 'heather')):  # gone to seed: brown heads on dry stalks
+    elif name.startswith(('flower', 'fireweed', 'heather')):  # gone to seed: brown heads on dry stalks
         cold = laid(dry(c, 'dead', [n for n in RAMP if n != 'ink']), seed, 1, .5)
     elif name.startswith(('wheat_gold', 'wheat_green')):  # sown in spring, cut before the snow
         cold = reaped(c, seed)

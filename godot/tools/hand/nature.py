@@ -328,6 +328,36 @@ def reeds():
     return out
 
 
+def fireweed():
+    """What flowers first where the fire went: red stalks in narrow leaves, each a spire of pink, open below and still in bud at its tip."""
+    out = {}
+    for n, stalks in enumerate((
+            ((12, 23, 1), (8, 20, -1), (16, 17, 2), (4, 15, -2), (20, 12, 3)),
+            ((14, 21, 1), (7, 18, -1), (11, 14, 1), (3, 11, -2)),
+            ((5, 15, -1), (9, 11, 1), (2, 8, -1)))):
+        c = Cel(28, 31)
+        for k, (x, tall, lean) in enumerate(stalks):
+            foot, blooms = 27 + k % 2, round(tall * .42)
+            for i in range(tall):
+                at, y = round(x + 2 + lean * (i / tall) ** 2), foot - i
+                if i < blooms:
+                    c.dot(at, y, C('tile', 1))
+                    if i % 2:
+                        side = 1 if (i // 2 + k) % 2 else -1
+                        c.dot(at + side, y - 1, C('leaf', 3)); c.dot(at + 2 * side, y - 2, C('leaf', 4 if side < 0 else 2)); c.dot(at - side, y, C('leaf', 2))
+                    continue
+                f = (i - blooms) / (tall - blooms)
+                wide = 2 if f < .4 else 1 if f < .78 else 0
+                for d in range(-wide, wide + 1):
+                    if wide and abs(d) == wide and (i + d + k) % 2:
+                        continue                                # ragged at its edges
+                    tone = 0 if f > .86 else 1 if f > .7 or d > 0 or (i + d) % 3 == 0 else 3 if d < 0 and f < .5 and i % 2 else 2
+                    c.dot(at + d, y, C('petal', tone))
+            blade(c, x + 1, foot, 3 + k % 2, -2, (2, 3)); blade(c, x + 3, foot, 3, 2, (1, 2))
+        out['fireweed_%d' % (n + 1)] = trim(c, line=False)
+    return out
+
+
 def meadow():
     """Tall grass in seed, and heather."""
     out = {}
@@ -619,7 +649,7 @@ def pieces():
     """{name: (cel, facts)}: its foot (the middle of its base, on the row the outline ends) and what of it sways."""
     out = {}
     wood = trees()
-    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **meadow(), **wintered(), **low(), **rocks(), **fields()}.items():
+    for name, c in {**wood, **tufts(), **flowers(), **reeds(), **fireweed(), **meadow(), **wintered(), **low(), **rocks(), **fields()}.items():
         facts = {'foot': c.foot}
         if name in wood:
             facts['sway'] = crown_box(c)
