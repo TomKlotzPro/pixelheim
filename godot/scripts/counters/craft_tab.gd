@@ -74,8 +74,9 @@ func rows() -> Array[Dictionary]:
 			"label": Catalog.item_name(entry["itemId"]), "icon": entry["itemId"], "tag": tag,
 			"note": "" if tag != "" or BenchWall.knows(entry, GameState.hero) else Trades.step_name(BenchWall.step_of(entry)), "verb": verb(),
 			"enabled": Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs),
-			# What it still lacks, said when E is pressed on it.
-			"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs),
+			# What it still lacks, said when E is pressed on it. Its card names
+			# whose seal it takes: the keeper said it of themselves, by their name.
+			"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs).replace(BenchWall.brought_by(entry), Text.t("That one waits for a seal you haven't got.")),
 			"action": _craft.bind(entry),
 		})
 	return out

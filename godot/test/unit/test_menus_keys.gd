@@ -358,6 +358,9 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 	assert_eq(brews.map(func(row: Dictionary) -> String: return row["key"]), ["brew_potion_hp"], "the others are found, never listed")
 	GameState.progression.quests[quest["id"]]["progress"] = 1
 	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
+	for row: Dictionary in counter.counters["Craft"].rows():
+		assert_string_contains(row["why_of"].call().replace("Still missing", "a seal you haven't got"), "a seal you haven't got", row["key"])
+		assert_false(row["why_of"].call().contains("Vex"), "she doesn't say « Vex shows it » of herself: %s" % row["key"])
 
 
 ## Hilda hands over the reeds of a shield to weave « at my forge »: the tab of
