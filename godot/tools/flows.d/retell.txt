@@ -9,3 +9,6 @@ retell-sit | --retell sit:flight --town-tier 4 --wait 110 | map=town save=town\(
 # Broken off from the pause menu, or fallen in: the shrine again, and nothing of it left.
 retell-left | --retell hold:2 --town-tier 4 --leave-it 2 --wait 2 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night screen
 retell-fell | --retell hold:2 --town-tier 4 hurt die --wait 8 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night combat
+# Its page of the journal, over Maren's letters: a picture a way, in pencil till it is told; its words a third longer, and in large reading text. (The harness's `journal` fills their satchel: that is what told= ends with.)
+retell-page | --retell asked --town-tier 4 --seen crowned,told:march journal --tab nights --keys s,s overflow --pseudo | open=journal_screen overflow=0 told=;hold\.march;\S* | story quest screen lang
+retell-page-large | --retell asked --town-tier 4 --seen crowned,told:march large journal --tab nights --keys s,s overflow --lang fr | open=journal_screen overflow=0 told=;hold\.march;\S* | story quest screen lang
