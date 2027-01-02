@@ -182,7 +182,7 @@ var turning: Array = []
 ## Where a broad tree stands by itself, its leaves not down yet
 ## (GroundLayer._shed).
 var sheds: Array[Vector2] = []
-## Field decor that blocks: cell -> Puny World tile.
+## Field decor that blocks: cell -> what stands there (Scatter.solid).
 var solid_scatter := {}
 ## The field decor the drawing grew, cell -> what (Scatter.choice): the wheat,
 ## the stumps, stones and logs. The harness reports how many (decor=).
@@ -513,7 +513,7 @@ func look() -> Dictionary:
 	return drawn.merged(drawn_as, true) if not drawn_as.is_empty() else drawn
 
 
-## Whether this drawing's ground is laid from Puny tiles (the open air).
+## Whether this drawing's ground is laid from the plan's tiles (the open air).
 func has_ground_layers() -> bool:
 	return ground_layer != null and is_instance_valid(ground_layer)
 

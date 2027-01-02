@@ -24,7 +24,7 @@ const BODY := Vector2(20, 17)
 ## Smith) stopped a hero walking by along the row over them.
 const BODY_FOOT := 14.0
 const BODY_TOP := -8.0
-## A figure's width (the hero's and every Puny villager's, at most), and
+## A figure's width (the hero's and every villager's, at most), and
 ## how far under its middle its feet are drawn.
 const FIGURE_WIDE := 16.0
 const FIGURE_FOOT := FigureArt.GROUND

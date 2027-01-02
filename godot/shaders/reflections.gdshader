@@ -27,7 +27,7 @@ uniform vec2 view_origin;
 uniform vec2 view_size = vec2(320.0, 180.0);
 
 const float CELL = 16.0;
-// Shade's sea spills about this far past its cells.
+// The sea spills about this far past its cells.
 const float SPILL = 4.0;
 // A pier's piles (Jetty.PILE_AT + PILE_SIZE.y: the first row of water under
 // one, in its cell beside the deck; PILE_SIZE.x wide) and the legs under its

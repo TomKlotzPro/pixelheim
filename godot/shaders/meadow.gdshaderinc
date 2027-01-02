@@ -1,5 +1,5 @@
 // The land, drawn by our own hand, for region_tint.gdshaderinc (`meadow_life`:
-// the ground, and the tops of the cliffs standing in it). Shade's tiles say
+// the ground, and the tops of the cliffs standing in it). The plan's tiles say
 // what lies where, a region's tone which country it is; every colour is
 // kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
 // stretches of one tone, lighter and darker drifts across them whose edges

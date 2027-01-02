@@ -77,69 +77,6 @@ func test_past_a_reach_maps_edges_lies_what_lies_there() -> void:
 	assert_true(kept.ground_at(Vector2i(-2, 20)) in cliff, "past its rock, the ridge's rock")
 
 
-## PIX-680 (PIX-434): Shade's thin back rim of the rock (109), straight
-## along the Deepwood's south edge under the woods, read as a stray line
-## across its floor; the Frostgate's south edge had the same in white. A
-## straight run of it with the forest crowning the rock behind lies as the
-## floor's ground; a ragged rim round a ridge's bays (the Reach's,
-## Greyhold's) still outlines the rock, and so does a rim over another
-## ground (the Mirefen's murk).
-func test_a_ruled_rim_under_the_woods_is_not_drawn() -> void:
-	var rim := PunyTerrain.corner_tile(["grass", "grass", "cliff", "cliff"], 0)
-	for case: Array in [["deepwood", 46, 0], ["frostgate", 46, 0], ["overworld", 62, 20], ["greyhold", 38, 10], ["mirefen", 46, 40]]:
-		var map := MapData.load_by_id(case[0])
-		var kept := KeptGround.of(map, map.grid, MapView.EDGE_PAD)
-		var drawn := 0
-		for x in range(1, map.size.x):
-			drawn += int(kept.ground_at(Vector2i(x, case[1])) == rim)
-		if case[2] == 0:
-			assert_eq(drawn, 0, "%s: no rim along its south edge" % case[0])
-		else:
-			assert_gte(drawn, case[2], "%s: its rim round the rock still drawn (%d)" % [case[0], drawn])
-	# The floor's ground in its place, as the cells before it.
-	var deepwood := KeptGround.of(MapData.load_by_id("deepwood"), MapData.load_by_id("deepwood").grid, MapView.EDGE_PAD)
-	assert_eq(deepwood.ground_at(Vector2i(30, 46)), PunyTerrain.corner_tile(["grass", "grass", "grass", "grass"], hash(Vector2i(30, 46))))
-
-
-## PIX-685: read with its own regions, the Reach's pad toned the
-## Frostgate's rock unlike its snow, so the ruled back rim the Frostgate
-## doesn't draw (above) ran straight across the snow off Greyhold's west
-## lawn, 23 corners on end. Every map's pad draws the rim over another map's
-## cells as that map does, but where the two read the burn apart, never more
-## than three corners on end.
-func test_a_pad_draws_the_back_rim_as_the_map_under_it() -> void:
-	var rim := PunyTerrain.corner_tile(["grass", "grass", "cliff", "cliff"], 0)
-	var kept := {}
-	for map_id: String in ReachPlane.maps():
-		var map := MapData.load_by_id(map_id)
-		kept[map_id] = KeptGround.of(map, map.grid, MapView.EDGE_PAD)
-	var runs: Array[String] = []
-	var compared := 0
-	for map_id: String in kept:
-		var mine: KeptGround = kept[map_id]
-		var origin := ReachPlane.origin(map_id)
-		var corners := mine.corners()
-		for y in range(corners.position.y, corners.end.y):
-			var run := 0
-			for x in range(corners.position.x, corners.end.x + 1):
-				var apart := false
-				var plane := origin + Vector2i(x, y)
-				var under: String = ReachPlane.at(plane).get("map", "")
-				if x < corners.end.x and under != "" and under != map_id \
-						and [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0)].all(func(step: Vector2i) -> bool: return ReachPlane.at(plane + step).get("map", "") == under):
-					compared += 1
-					var theirs: KeptGround = kept[under]
-					apart = mine.ground_at(Vector2i(x, y)) == rim and theirs.ground_at(plane - ReachPlane.origin(under)) != rim
-				if apart:
-					run += 1
-					continue
-				if run > AshLand.STRAIGHT:
-					runs.append("%s's pad over %s: %d corners to %s" % [map_id, ReachPlane.at(plane + Vector2i.LEFT).get("map", ""), run, plane])
-				run = 0
-	assert_gt(compared, 1000, "pads over other maps' cells")
-	assert_eq(runs, [] as Array[String], "no ruled rim a pad draws and the map under it doesn't")
-
-
 ## PIX-685 (pinned by PIX-691): a pad's crowns over a map beside take that
 ## map's tone (_beside_row into ridge_snow_image): drawn beside the Reach,
 ## the far woods' crown tops over the Frostgate's snow stood green. The

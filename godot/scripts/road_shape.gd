@@ -2,10 +2,10 @@ class_name RoadShape
 extends RefCounted
 ## areas: travel field +deepwood* +blackiron* +mirefen* +saltmere* +frostgate* +overworld* +mountain_road*
 ## The shape of a country road's ends and turns (PIX-404), as a mask the
-## ground's shader reads (shaders/road_shape.gdshaderinc). Shade's dual grid
-## draws a road as its cells' block, its dirt a few pixels past their edges
+## ground's shader reads (shaders/road_shape.gdshaderinc). The dual grid
+## lays a road as its cells' block, its dirt a few pixels past their edges
 ## and its corners barely rounded, so the Deepwood glade's stubs ended in
-## square blocks of dirt; and where a road and its ground are both his dirt
+## square blocks of dirt; and where a road and its ground are both dirt
 ## (Blackiron's ash), the edge was the region tint's cell boundary, and the
 ## roads stepped in sharp rectangles. Now the shader smooths the road's
 ## cells, each by its weight, into one field: a turn rounds out on its outside

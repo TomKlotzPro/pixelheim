@@ -24,10 +24,6 @@ else
   git clone --quiet --depth 1 https://github.com/TomKlotzPro/pixelheim-assets.git "$src"
 fi
 
-# What older checkouts still hold and the game no longer draws (every picture
-# is ours since v0.485): the export takes every file under assets/.
-rm -rf godot/assets/puny/{medieval,shade,animals}
-
 # Leohpaz's sounds, prepared (PIX-411): each event's takes and the list the
 # game reads them by (godot/assets/audio/paid.json names where each is from).
 sounds="$src/retro-rpg/leohpaz/pixelheim"

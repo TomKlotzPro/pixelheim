@@ -1,5 +1,5 @@
 extends GutTest
-## WorldTiles says what the hero may walk on; Shade's layers draw it all
+## WorldTiles says what the hero may walk on; the map's layers draw it all
 ## (PIX-137). Its walkability is pinned: every map and save was made on it.
 
 

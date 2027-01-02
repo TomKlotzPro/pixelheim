@@ -1,7 +1,7 @@
 extends GutTest
 ## Ice drawn frozen wherever it lies (PIX-255, PIX-398). The ice cave's
 ## floors had cracks, polish and glints (shaders/frozen.gdshader); the
-## Frostgate's lake in the open air was one flat pale fill, Shade's sand
+## Frostgate's lake in the open air was one flat pale fill, sand
 ## frosted, stepped cell by cell. Both share one look now
 ## (shaders/frozen.gdshaderinc), the lake drawn by the ground's own shader
 ## over the snow it lies on, its shore rounded and bent off the grid, a
@@ -66,7 +66,7 @@ func test_the_frostgates_lake_is_frozen_in_the_open_air() -> void:
 	assert_eq(_frozen_cells(view.frozen), ice.size(), "every cell of it")
 	assert_between(view.ice_lights.size(), 3, 8, "a little cold light over it at night")
 	# Over the snow it lies on, toned as the snow beside it: no beach of
-	# Shade's sand stepping round it cell by cell.
+	# sand stepping round it cell by cell.
 	assert_eq(PunyTerrain.ground_of("ice"), "grass")
 	assert_eq(map.grid[Vector2i(30, 22)], "snow")
 	for cell: Vector2i in ice:

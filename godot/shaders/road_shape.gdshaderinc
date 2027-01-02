@@ -29,8 +29,8 @@ uniform int road_stills = 0;
 const float ROAD_IN = 3.0;
 const float ROAD_STILL = 3.0;
 
-// Where the field's edge falls: Shade's dirt meets his grass some 5.5 art
-// pixels past a straight road's cells (the field's value there).
+// Where the field's edge falls: some 5.5 art pixels past a straight road's
+// cells (the field's value there), as on the plan.
 const float ROAD_GROUND_EDGE = 0.2557;
 // How far a road is bent off its cells, its ruts with it, from end to end.
 const float ROAD_BEND = 16.0;
@@ -48,16 +48,6 @@ const float ROAD_SHRINKS = 5.0;
 const float ROAD_LOST = 0.45;
 // How many pixels its ruts sway.
 const float RUTS_SWAY = 5.0;
-// Shade's grass, the greens and yellows of his dirt's edge from the grass
-// in, and his dirt (display colours): what sand_shape reads his tiles by.
-const vec3 ROAD_INKS[6] = vec3[6](
-	vec3(0.522, 0.651, 0.263),
-	vec3(0.616, 0.655, 0.278),
-	vec3(0.722, 0.686, 0.286),
-	vec3(0.718, 0.635, 0.282),
-	vec3(0.753, 0.671, 0.290),
-	vec3(0.769, 0.698, 0.325)
-);
 
 // The mask's texel for map cell `cell` (zero off it).
 vec4 road_texel(ivec2 cell) {

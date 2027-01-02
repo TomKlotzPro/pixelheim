@@ -1,10 +1,7 @@
 extends GutTest
-## PunyTerrain: Shade's wang tables read from his .tsx, the dual grid laid
-## over our cells, and the pieces that stand on them (bridges, ramparts).
-## Expected tile ids come from the .tsx itself. The town seen from afar is
-## test_skyline's.
-
-const GRASS := [0, 1, 2, 27, 28, 29, 54, 55, 56]
+## PunyTerrain: the plan the ground is laid by and its table, the dual grid
+## laid over our cells, and the pieces that stand on them (bridges, ramparts).
+## The town seen from afar is test_skyline's.
 
 
 func _grid(rows: Array) -> Dictionary:
@@ -20,16 +17,31 @@ func _grid(rows: Array) -> Dictionary:
 	return grid
 
 
-func test_corner_tiles_come_from_the_tsx() -> void:
-	for pick in 9:
-		assert_has(GRASS, PunyTerrain.corner_tile(["grass", "grass", "grass", "grass"], pick))
-	assert_eq(PunyTerrain.corner_tile(["river", "river", "river", "river"], 0), 305)
-	assert_eq(PunyTerrain.corner_tile(["cliff", "cliff", "cliff", "cliff"], 0), 136)
-	assert_eq(PunyTerrain.corner_tile(["grass", "grass", "dirt", "dirt"], 0), 11, "road along the bottom half")
-	assert_eq(PunyTerrain.corner_tile(["grass", "grass", "river", "grass"], 0), 277, "water in one corner")
+## Each tile of the plan tells its four cells' grounds apart where they lie, in
+## the codes the shaders know them by (tools/hand/ground.py's PLAN).
+func test_the_plan_tells_each_ground_where_it_lies() -> void:
+	var plan := PunyTerrain.PLAN.get_image()
+	var shader := (load("res://shaders/paintbox.gdshaderinc") as ShaderInclude).code
+	var told := func(grounds: Array, at: Vector2i) -> String:
+		var tile := PunyTerrain.corner_tile(grounds, 0)
+		var ink := plan.get_pixelv(Vector2i(tile % PunySheet.OWN_COLUMNS, tile / PunySheet.OWN_COLUMNS) * PunySheet.TILE + at)
+		return ink.to_html() if ink.a > 0.0 else "clear"
+	for ground: String in ["grass", "dirt", "sand"]:
+		var code := RegEx.create_from_string("PLAN_%s = vec3\\(([\\d.]+), ([\\d.]+), ([\\d.]+)\\)" % ground.to_upper()).search(shader)
+		var known := Color(float(code.get_string(1)), float(code.get_string(2)), float(code.get_string(3))).to_html()
+		assert_eq(told.call([ground, ground, ground, ground], Vector2i(8, 8)), known, "%s as the shaders know it" % ground)
+	assert_gt(PunyTerrain._combos().size(), 100, "the table was read")
+	var wrong := []
+	for key: String in PunyTerrain._combos():
+		var grounds := Array(key.split(","))
+		for i in 4:
+			var ground: String = grounds[i]
+			if told.call(grounds, [Vector2i(0, 0), Vector2i(15, 0), Vector2i(15, 15), Vector2i(0, 15)][i]) != told.call([ground, ground, ground, ground], Vector2i(8, 8)):
+				wrong.append("%s, corner %d" % [key, i])
+	assert_eq(wrong, [])
 
 
-func test_terrains_shade_never_paired_settle_onto_grass() -> void:
+func test_terrains_never_paired_settle_onto_grass() -> void:
 	assert_eq(PunyTerrain.settle(["cliff", "river", "grass", "dirt"]), ["cliff", "grass", "grass", "grass"])
 	assert_eq(PunyTerrain.settle(["dirt", "sand", "sand", "dirt"]), ["dirt", "grass", "grass", "dirt"])
 	assert_eq(
@@ -44,20 +56,7 @@ func test_the_dual_grid_puts_each_cell_in_four_corner_tiles() -> void:
 	assert_eq(tiles.size(), 16, "one tile per cell corner: (3+1) x (3+1)")
 	assert_eq(tiles[Vector2i(1, 1)], PunyTerrain.corner_tile(["grass", "grass", "river", "grass"], 0))
 	assert_eq(tiles[Vector2i(2, 2)], PunyTerrain.corner_tile(["river", "grass", "grass", "grass"], 0))
-	assert_has(GRASS, tiles[Vector2i(0, 0)], "off-map corners repeat the edge")
-
-
-func test_water_ripples_in_frames_four_rows_apart() -> void:
-	assert_eq(PunyTerrain.animation(270), [[270, 0.1], [378, 0.1], [486, 0.1], [594, 0.1]])
-	assert_eq(PunyTerrain.animation(305), [], "open water holds still")
-	var layer := TileMapLayer.new()
-	layer.tile_set = PunyTerrain.tileset()
-	PunyTerrain.place(layer, Vector2i.ZERO, 270)
-	var slot: Array = PunyTerrain.sheet().slot(270)
-	var source := PunyTerrain.tileset().get_source(slot[0]) as TileSetAtlasSource
-	assert_eq(source.get_tile_animation_frames_count(slot[1]), 4)
-	assert_eq(source.get_tile_animation_separation(slot[1]), Vector2i(0, 3), "separation counts tiles")
-	layer.free()
+	assert_eq(tiles[Vector2i(0, 0)], PunyTerrain.corner_tile(["grass", "grass", "grass", "grass"], 0), "off-map corners repeat the edge")
 
 
 func test_pines_crown_only_mountains_walled_in_on_all_sides() -> void:

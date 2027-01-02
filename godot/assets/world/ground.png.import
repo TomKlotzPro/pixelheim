@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://capj8tkrbofhl"
-path="res://.godot/imported/punyworld-overworld-tileset.png-e74b59dd1fcf39ded8f5e136a5a5cae8.ctex"
+uid="uid://c8rq8gwe8w23a"
+path="res://.godot/imported/ground.png-ed83d48c31b88f8fd50cd32ad89572f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/puny/world/punyworld-overworld-tileset.png"
-dest_files=["res://.godot/imported/punyworld-overworld-tileset.png-e74b59dd1fcf39ded8f5e136a5a5cae8.ctex"]
+source_file="res://assets/world/ground.png"
+dest_files=["res://.godot/imported/ground.png-ed83d48c31b88f8fd50cd32ad89572f0.ctex"]
 
 [params]
 

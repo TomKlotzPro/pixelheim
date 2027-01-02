@@ -1,47 +1,43 @@
 class_name PunyTerrain
 ## areas: travel field
-## Shade's Puny World overworld (assets/puny/world, CC0, PIX-130) drawn over
-## the web game's maps. The tile grid stays the truth for walking; Puny's
-## corner wang tiles go on the dual grid: one tile on every cell corner, whose
+## The ground laid over the maps. The tile grid stays the truth for walking; the
+## plan's tiles (PunySheet) go on the dual grid: one on every cell corner, whose
 ## four quarters belong to the four cells meeting there. A terrain boundary
-## therefore falls on the very cell edges the hero collides on.
-##
-## The wang tables come straight from Shade's Tiled tileset (.tsx) through
-## PunySheet: which tile has which terrain in each corner, and how the water
-## animates.
+## therefore falls on the very cell edges the hero collides on. The plan tells
+## the grounds apart, a code each, and the shaders draw them there
+## (region_tint.gdshaderinc and what it includes).
 
-const SHEET := "res://assets/puny/world/punyworld-overworld-tileset.png"
-const TSX := "res://assets/puny/world/punyworld-overworld-tiles.tsx"
-const COLUMNS := 27
+const PLAN := preload("res://assets/world/ground.png")
+const TABLE := "res://assets/world/ground.json"
 const TILE := 16
 
-## Our tile id -> the overworld wang terrain its ground is drawn as; anything
+## Our tile id -> the terrain of the plan its ground is drawn as; anything
 ## else stands on grass (forests, flowers, houses, props...).
 const GROUND := {
 	"water": "river", "bridge": "river", "mountain": "cliff",
 	"path": "dirt", "ash": "dirt", "sand": "sand",
-	# PIX-164: Shade's sea in three depths (it meets sand, then itself);
-	# snow is his grass whitened, stone his dirt greyed. Ice lies on the snow,
-	# toned as its region's ground, and is drawn frozen over it as the ice
-	# cave's (PIX-398, frozen.gdshaderinc): his sand frosted gave a lake
-	# stepped cell by cell, its edges his beach's.
+	# PIX-164: the sea in three depths (it meets sand, then itself); snow is
+	# grass whitened, stone dirt greyed. Ice lies on the snow, toned as its
+	# region's ground, and is drawn frozen over it as the ice cave's
+	# (PIX-398, frozen.gdshaderinc): sand frosted gave a lake stepped cell by
+	# cell, its edges a beach's.
 	"shore": "seawater-light", "dock": "seawater-light", "sea": "seawater-medium", "deep_sea": "seawater-deep",
 	"snow": "grass", "ice": "grass", "stone": "dirt",
 	# A cave mouth is the rock's own (PIX-269): the cliff runs on unbroken
 	# over it, its dark mouth at the cliff's foot, not a notch of grass cut
 	# in the ridge with a mound standing in it.
 	"cave": "cliff",
-	# The ash healed round a lamp to bare earth (PIX-323, Lamps): Shade's
-	# dirt, toned as earth, not ash.
+	# The ash healed round a lamp to bare earth (PIX-323, Lamps): dirt, toned
+	# as earth, not ash.
 	"earth": "dirt",
 }
-## Shade's sea, the shallows first (KeptGround._rock_rows).
+## The sea, the shallows first (KeptGround._rock_rows).
 const SEAS := ["seawater-light", "seawater-medium", "seawater-deep"]
-## Shade pairs every terrain with grass only. Where two others meet at one
+## The plan pairs every terrain with grass only. Where two others meet at one
 ## corner, the first of these keeps its corners and the rest fall back to
 ## grass: cliffs stand over water, water over roads, roads over sand.
 const STRENGTH := ["cliff", "seawater-deep", "seawater-medium", "seawater-light", "river", "dirt", "sand", "trees"]
-## Regions Shade didn't paint, toned from his grass and dirt by
+## Regions toned from the grass and the dirt by
 ## shaders/region_tint.gdshaderinc: tile id -> hue. Ash wastes go a burnt warm
 ## grey, the mire a murky green.
 const TINTS := {
@@ -61,7 +57,7 @@ const TINTS := {
 ## What each cell of the tint mask asks of region_tint.gdshaderinc, in its
 ## alpha (PIX-305): the region's tone over all its ground; the mire's, which
 ## lays its murk and puddles too (MIRES); or, in a cell of grass or rock
-## beside a region toned from Shade's dirt, that tone over the cell's dirt
+## beside a region toned from the dirt, that tone over the cell's dirt
 ## alone (tint_fringe_rows). Each pixel takes one cell's tone, whole.
 const KIND_TONE := 1.0
 const KIND_MIRE := 0.75
@@ -74,7 +70,7 @@ const MIRES := ["marsh"]
 ## in it (Scatter's `fen`, by the Reach's region).
 const MIRE_PATCHES := ["overworld"]
 ## Regions whose grass takes another tone: the Mirefen's is the mire's own
-## (PIX-305: its tussocks, two cells square, were Shade's bright lawn
+## (PIX-305: its tussocks, two cells square, were a bright lawn
 ## dithered into the murk in blobs that read as camouflage; the mire's
 ## murk, sedge and puddles are the shader's now, open_ground.gdshaderinc).
 ## Blackiron's few cells of grass are burnt (PIX-308): toned and dressed
@@ -82,7 +78,7 @@ const MIRE_PATCHES := ["overworld"]
 ## grass at the Ash's edge, its dirt alone toned.)
 const REGION_GRASS := {"mire": "marsh", "mines": "ash"}
 ## The grounds a dirt-toned region's edge reaches into: the grass beside the
-## ash, where Shade's dirt runs a few pixels past the cell's edge in tufts,
+## ash, where the dirt runs a few pixels past the cell's edge,
 ## and the rock, whose cliff stands in the ash at its foot.
 const FRINGED := ["grass", "cliff"]
 ## Regions whose every ground cell takes a tone, trees' included (the pass's
@@ -109,12 +105,11 @@ const SKYLINE_MAPS := ["overworld"]
 static var _sheet: PunySheet
 
 
-## Shade's overworld sheet, read once, with every tile the open air draws
-## on tile layers made in its tileset at once (prepare).
+## The plan, read once, with every tile the open air draws on tile layers made
+## in its tileset at once (_prepare).
 static func sheet() -> PunySheet:
 	if _sheet == null:
-		_sheet = PunySheet.new(SHEET, TSX, COLUMNS)
-		_sheet.own = DECKS
+		_sheet = PunySheet.new(PLAN, TABLE, DECKS)
 		_prepare(_sheet)
 	return _sheet
 
@@ -128,13 +123,12 @@ const DECK_ROWS := 8
 const BOARDS := [0, 2, 1, 3, 1, 0, 3, 2, 0, 3]
 
 
-## Makes every tile the ground, the crowns and what stands on them may draw
-## (Shade's corner tiles, the objects, the gates in the rock,
-## the field's growth) before any layer is drawn with the tileset (One
-## Reach, PIX-269). Made as first used, a tile new to the session changed
-## the tileset under every layer drawn with it, and they all drew again in
-## that frame: drawing the map beside the hero's redrew the hero's, some
-## 10 ms. Two hundred tiles, a couple of milliseconds once.
+## Makes every tile the ground, the crowns and the decks on them may draw
+## before any layer is drawn with the tileset (One Reach, PIX-269). Made as
+## first used, a tile new to the session changed the tileset under every layer
+## drawn with it, and they all drew again in that frame: drawing the map beside
+## the hero's redrew the hero's, some 10 ms. Two hundred tiles, a couple of
+## milliseconds once.
 static func _prepare(puny: PunySheet) -> void:
 	var sorted := made_ahead(puny).keys()
 	sorted.sort()
@@ -145,17 +139,16 @@ static func _prepare(puny: PunySheet) -> void:
 ## The tiles _prepare makes: id -> true.
 static func made_ahead(puny: PunySheet) -> Dictionary:
 	var ids := {}
-	for wangset: String in puny.corners:
-		for key: String in puny.corners[wangset]:
-			for id: int in puny.corners[wangset][key]:
-				ids[id] = true
+	for key: String in puny.corners:
+		for id: int in puny.corners[key]:
+			ids[id] = true
 	for at in DECK_ROWS * PunySheet.OWN_COLUMNS:
 		ids[PunySheet.OWN + at] = true
 	return ids
 
 
 static func _combos() -> Dictionary:
-	return sheet().corners.get("overworld", {})
+	return sheet().corners
 
 
 ## The ground terrain a cell of ours is drawn as.
@@ -181,7 +174,7 @@ static func ground_at(grid: Dictionary, cell: Vector2i) -> String:
 
 
 ## The tile for four corner terrains [tl, tr, br, bl]; `pick` chooses among
-## equal tiles (grass has nine) so fields don't repeat.
+## equal tiles, where the plan has several.
 static func corner_tile(corners: Array, pick: int) -> int:
 	var key := ",".join(corners)
 	if not _combos().has(key):
@@ -190,7 +183,7 @@ static func corner_tile(corners: Array, pick: int) -> int:
 	return tiles[absi(pick) % tiles.size()]
 
 
-## Corners Shade never drew together, reduced to ones he did: the strongest
+## Corners the plan never puts together, reduced to ones it does: the strongest
 ## terrain keeps its corners, the others become grass; a pairing still
 ## missing (water touching only diagonally) floods with the strong terrain so
 ## no blocked cell ever looks walkable.
@@ -207,19 +200,18 @@ static func settle(corners: Array) -> Array:
 
 
 ## Grounds a cliff stands in, not over a strip of grass (One Reach, PIX-269).
-## Shade drew his cliffs with grass alone, so where one met the sea, a river,
-## a beach, a road or the ash, that ground settled to grass at its foot, and
-## the grass ended in a straight edge where the ground's own tiles began: a
-## block of grass along every cliff by the water and on the ash, the sea's
-## corner cut square. His transparent cliffs stand on any ground: the water
-## and the road run on under them.
+## Rock is paired with grass alone, so where a cliff met the sea, a river, a
+## beach, a road or the ash, that ground settled to grass at its foot, and the
+## grass ended in a straight edge where the ground's own tiles began: a block of
+## grass along every cliff by the water and on the ash, the sea's corner cut
+## square. The water and the road run on under it instead.
 const RIM_GROUNDS := ["dirt", "sand", "river", "seawater-light", "seawater-medium", "seawater-deep"]
 
 
 ## The tiles at a corner of four terrains [tl, tr, br, bl]: [the ground, the
 ## cliff standing on it (-1 for none)]. A cliff by the water, sand or a
-## road stands on it (Shade's transparent cliff over it, its foot in it);
-## by grass the ground is corner_tile's and no cliff stands on it.
+## road stands on it, its foot in it; by grass the ground is corner_tile's and
+## no cliff stands on it.
 static func rimmed(corners: Array, pick: int) -> Array:
 	if "cliff" in corners:
 		for terrain: String in STRENGTH:
@@ -294,18 +286,18 @@ static func _dual_tiles(size: Vector2i, terrain_at: Callable, pad := 0) -> Dicti
 	return tiles
 
 
-## The grounds Shade draws as water: the river and the sea's three depths
+## The grounds that are water: the river and the sea's three depths
 ## (under bridges and docks too).
 const WATER_GROUNDS := ["river", "seawater-light", "seawater-medium", "seawater-deep"]
 
 
 ## Water inland (PIX-306): rivers, ponds, the Deepwood's lake, the Mirefen's
-## pools. Shade drew them one flat colour, so the shaders give them what his
-## sea has, from the water mask: how deep each cell lies, and what water it
+## pools. The shaders draw them from the water mask: how deep each cell lies,
+## and what water it
 ## is - its tone, by the map it lies in (`WATER_TONES`: the mire's murk, the
 ## Deepwood's dark, the Frostgate's cold, clear elsewhere), whether it runs
-## and which way, and whether a bridge stands in it. The sea keeps Shade's
-## own three depths (tone 0).
+## and which way, and whether a bridge stands in it. The sea is tone 0
+## (sea.gdshaderinc).
 const WATER_CLEAR := 1
 const WATER_MIRE := 2
 const WATER_DEEP := 3
@@ -341,11 +333,10 @@ const RUN_CELLS := 8
 const TONE_BIT := 16
 const SPAN_BIT := 8
 ## On the land by a bank the code's low bits say which ground it is, so
-## where the bank bends back the shader draws Shade's own tile of it there:
-## grass (the mire's, the snow's and the ice's too, toned; and the rock's
-## foot, as the rock's own top is his grass: PIX-431, his dirt there drew a
-## ruled yellow strip round green rock by the water), dirt (a road, the
-## ash), sand (the beach).
+## where the bank bends back the shader lays that ground there: grass (the
+## mire's, the snow's and the ice's too, toned; and the rock's foot, as the
+## rock's own top is grass: PIX-431, dirt there drew a ruled yellow strip round
+## green rock by the water), dirt (a road, the ash), sand (the beach).
 const BANK_GROUNDS := {"grass": 0, "dirt": 1, "cliff": 0, "sand": 2}
 
 static var _wet := {}
@@ -553,8 +544,8 @@ static func toned_as(tile: String, region: String) -> String:
 	if tile == "path" and REGION_PATHS.has(region):
 		return REGION_PATHS[region]
 	# A wall and a house stand on their region's grass (PIX-381: between a
-	# ruin's fallen stones in the mire showed Shade's bright lawn, and at the
-	# foot of Blackiron's huts).
+	# ruin's fallen stones in the mire showed a bright lawn, and at the foot of
+	# Blackiron's huts).
 	if (tile in ["grass", "wall"] or tile.begins_with("roof") or tile.begins_with("door")) and REGION_GRASS.has(region):
 		return REGION_GRASS[region]
 	if not TINTS.has(tile) and REGION_TINTS.has(region):
@@ -563,9 +554,9 @@ static func toned_as(tile: String, region: String) -> String:
 
 
 ## Rows [from, to) of the fringe (PIX-305): an untoned cell of grass or
-## rock beside a cell toned from Shade's dirt takes its tone over its own
-## dirt alone (KIND_FRINGE), so the ash's dirt reaching past its cells in
-## tufts, or under a cliff's foot, isn't left a yellow rim round it. Read
+## rock beside a cell toned from the dirt takes its tone over its own
+## dirt alone (KIND_FRINGE), so the ash's dirt reaching past its cells, or
+## under a cliff's foot, isn't left a yellow rim round it. Read
 ## once every row of tint_rows is in; it writes untoned cells only.
 static func tint_fringe_rows(image: Image, grid: Dictionary, from: int, to: int) -> void:
 	var size := Vector2i(image.get_width(), image.get_height())
@@ -1000,21 +991,11 @@ static func _lands(grid: Dictionary, cell: Vector2i, step: Vector2i) -> int:
 	return 1 if WorldTiles.is_walkable(grid.get(span_end(grid, cell, step), "")) else 0
 
 
-## A Puny tile's rectangle on the sheet, for sprites cut from it.
-static func region(tile_id: int) -> Rect2:
-	return sheet().region(tile_id)
-
-
-## The animation frames of a tile ([] when it holds still).
-static func animation(tile_id: int) -> Array:
-	return sheet().animation(tile_id)
-
-
-## One TileSet over the Puny sheet, its tiles created on first use.
+## One TileSet over the plan and the decks (PunySheet).
 static func tileset() -> TileSet:
 	return sheet().tileset
 
 
-## Sets `cell` of `layer` (built on tileset()) to Puny tile `tile_id`.
+## Sets `cell` of `layer` (built on tileset()) to tile `tile_id`.
 static func place(layer: TileMapLayer, cell: Vector2i, tile_id: int) -> void:
 	sheet().place(layer, cell, tile_id)

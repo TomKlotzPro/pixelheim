@@ -2,7 +2,7 @@ class_name KeptGround
 extends RefCounted
 ## areas: town rooms travel +town-age*
 ## A map's ground as its first visit this session worked it out (One Reach,
-## PIX-269, step 4): Shade's corner tiles on the dual grid, the forest's
+## PIX-269, step 4): the plan's corner tiles on the dual grid, the forest's
 ## crowns on the ridges, the region tint and the water masks the shaders
 ## read, and where the map's wild patches may grow. Working those out was
 ## most of what entering a map cost (the Ashenreach's 60 ms of 110, the
@@ -25,7 +25,7 @@ extends RefCounted
 ## holds: corner i is `corner + Vector2i(i % width, i / width)`.
 var corner := Vector2i.ZERO
 var width := 0
-## Shade's tile at each corner, row by row, the cliff standing on it where
+## The plan's tile at each corner, row by row, the cliff standing on it where
 ## one stands in water, sand or a road (PunyTerrain.rimmed) and the crowns'
 ## (-1 where none).
 var ground := PackedInt32Array()
@@ -115,7 +115,7 @@ var ridge_snow_image: Image
 ## The cells the forest crowns, on the map and past it as far as its pad's
 ## crowns are drawn (half a cell past EDGE_PAD on the dual grid), row by row
 ## (_crowned_rows): what the rims' woods stand over (WoodsLayer._decor_rims,
-## PIX-663: the crowns alone are Shade's one pine in a ruled grid).
+## PIX-663).
 var crowned: Array[Vector2i] = []
 ## The layers as the first visit filled them (TileMapLayer.tile_map_data).
 var ground_cells := PackedByteArray()
@@ -150,10 +150,6 @@ var _origin := Vector2i.ZERO
 ## (PIX-306: a river's row is about a third of a millisecond).
 const ROWS_A_SLICE := 4
 const WATER_ROWS_A_SLICE := 1
-## How many corners on end the rock's back rim (Shade's 109: rock in a
-## corner's two lower cells, open ground in its two upper) runs straight
-## before it reads as a ruled line (_ruled_rims, PIX-680).
-const RULED_RIM := 5
 ## How many cells past its half cell the far woods come in over a pad
 ## (_wooded_past, PIX-685).
 const WOODED_IN := 2
@@ -588,14 +584,10 @@ func _corner_rows(from: int) -> void:
 	for y in range(from, mini(from + ROWS_A_SLICE, last + 1)):
 		var up := _index(Vector2i(0, y - 1))
 		var down := _index(Vector2i(0, y))
-		var hidden := _ruled_rims(y, up, down)
 		for x in range(-_pad, _data.size.x + 1 + _pad):
 			var cell := Vector2i(x, y)
 			var at := (x + _pad) + (y + _pad) * width
 			var corners := [_terrain[up + x - 1], _terrain[up + x], _terrain[down + x], _terrain[down + x - 1]]
-			if hidden.has(x):
-				# The ground before it runs on to the woods' feet.
-				corners = [corners[0], corners[1], corners[1], corners[0]]
 			var tiles := PunyTerrain.rimmed(corners, hash(cell))
 			ground[at] = tiles[0]
 			rims[at] = tiles[1]
@@ -603,61 +595,6 @@ func _corner_rows(from: int) -> void:
 				"trees" if _crowned[up + x - 1] else "air", "trees" if _crowned[up + x] else "air",
 				"trees" if _crowned[down + x] else "air", "trees" if _crowned[down + x - 1] else "air"], hash(cell))
 			crowns[at] = -1 if crown == air else crown
-
-
-## The corners of corner row `y` (its cells' rows from `up` and `down` in
-## the cell arrays) whose back rim isn't drawn (PIX-680): a
-## straight run of it RULED_RIM corners or longer, where the forest crowns
-## the rock behind it within two rows. Under the woods no rock shows, and
-## Shade's thin rim ran ruled through the trees as a stray line across the
-## floor (the Deepwood's south edge, the Frostgate's). A ragged rim round
-## the bays of a ridge (the Reach's, Greyhold's) still outlines the rock;
-## bare or burnt rock keeps its rim, and so does a rim over another ground
-## than the rock's top (_back_rim).
-func _ruled_rims(y: int, up: int, down: int) -> Dictionary:
-	var out := {}
-	var run: Array[int] = []
-	for x in range(-_pad, _data.size.x + 2 + _pad):
-		# Rock under Shade's grass (not a road, the sand, the ash or water:
-		# a cliff stands in those) by its arrays first: asked of every corner.
-		if x <= _data.size.x + _pad and _terrain[down + x] == "cliff" and _terrain[down + x - 1] == "cliff" \
-				and _terrain[up + x] == "grass" and _terrain[up + x - 1] == "grass" and _back_rim(x, y, up):
-			run.append(x)
-			continue
-		if run.size() >= RULED_RIM:
-			for at: int in run:
-				if [Vector2i(at - 1, y + 1), Vector2i(at, y + 1), Vector2i(at - 1, y + 2), Vector2i(at, y + 2)].any(func(cell: Vector2i) -> bool: return _crowned[_index(cell)] == 1):
-					out[at] = true
-		run.clear()
-	return out
-
-
-## Whether the back rim at corner (x, y), rock in its two lower cells and
-## Shade's grass in its two upper (row `up` in the cell arrays), lies over
-## open ground toned as the rock's top (the floor, a wood's, the snow). Over
-## the mire's murk or at a wall's foot the rim is where that ground ends,
-## and without it the two would meet ruled.
-func _back_rim(x: int, y: int, up: int) -> bool:
-	if _tiles[up + x] not in PunyTerrain.OUTDOOR or _tiles[up + x - 1] not in PunyTerrain.OUTDOOR:
-		return false
-	var tone := _tone(Vector2i(x, y))
-	return _tone(Vector2i(x - 1, y)) == tone and _tone(Vector2i(x, y - 1)) == tone and _tone(Vector2i(x - 1, y - 1)) == tone
-
-
-## The tint `cell` takes (PunyTerrain.tone), as tint_rows gives it; past the
-## map's edges on the plane as its masks lay it there: the map beside as its
-## file tones it (_beside_row), its rock burnt as this map reads it
-## (PIX-685: read with this map's regions, the Frostgate's rock under the
-## Reach's pad wasn't toned as its snow, so its ruled back rim stayed drawn,
-## a straight seam across the snow off Greyhold's west lawn).
-func _tone(cell: Vector2i) -> Color:
-	if not _plane or Rect2i(Vector2i.ZERO, _data.size).has_point(cell):
-		return PunyTerrain.tone(_tiles[_index(cell)], _data.regions.get(cell, ""), burnt.has(cell), _data.id, cell)
-	var there := ReachPlane.at(_origin + cell)
-	if there.is_empty():
-		return PunyTerrain.tone(_tiles[_index(cell)], "", burnt_read.has(cell), _data.id, cell)
-	var at: Vector2i = there["cell"]
-	return PunyTerrain.tone(_tiles[_index(cell)], MapData.region_by_id(there["map"], at), burnt_read.has(cell), there["map"], at)
 
 
 ## Where `data`'s wild patches may grow (Gathering.decks, read from the map
@@ -692,8 +629,7 @@ static func decks_working(data: MapData, slices: Slicer) -> void:
 const DECK_CELLS := 600
 
 
-## The props Shade's pack stands on `data` as planned so far (MapProps
-## .compose): kept for the maps under the Reach's sky, read only.
+## The props standing on `data` as planned so far (MapProps.compose): kept for the maps under the Reach's sky, read only.
 static func props(data: MapData) -> Dictionary:
 	if not ReachPlane.holds(data.id):
 		return MapProps.plan(data.grid)

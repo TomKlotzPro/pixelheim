@@ -68,8 +68,8 @@ const DETAIL := {
 	# Mirefen's pools along the mire's too (PIX-401). In stands (STAND).
 	"bank": [45, ["reeds"]],
 	# A beach's first cell by the grass, the woods or a road, and the grass's
-	# last by the beach (PIX-543: `dune`): Shade's sand meets them on the
-	# cells' own straight lines, so marram grows along both sides of the
+	# last by the beach (PIX-543: `dune`): the sand's cells meet them on their
+	# own straight lines, so marram grows along both sides of the
 	# line, each tuft against it (detail_variant), the grass's own out over
 	# the sand, and it reads as a dune's ragged foot.
 	"dune": [75, ["tuft", "tuft", "tuft", "tuft_small", "tuft_small"]],

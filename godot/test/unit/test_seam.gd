@@ -319,6 +319,15 @@ func _kept_and_read() -> Array[Dictionary]:
 	return [kept, reads]
 
 
+## The corners of plane rect `rect`, from a map's `origin`.
+func _corners_of(rect: Rect2i, origin: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in range(rect.position.y, rect.end.y + 1):
+		for x in range(rect.position.x, rect.end.x + 1):
+			out.append(Vector2i(x, y) - origin)
+	return out
+
+
 ## PIX-659: where the Reach meets Blackiron and the Mirefen, a line of two of
 ## them read the third's burnt rock as green and crowned it, a strip of pines
 ## one wide with the Reach's dead trees drawn across it (overworld 0,26). Each
@@ -337,8 +346,8 @@ func test_no_line_crowns_rock_that_burns_where_three_maps_meet() -> void:
 			var grids := {map_id: _map(map_id).grid, other: _map(other).grid}
 			var changes := Seam.stitch(map_id, other, grids, kept[map_id], MapView.EDGE_PAD, {map_id: reads[map_id], other: reads[other]})
 			var origin := ReachPlane.origin(map_id)
-			for corner: Vector2i in changes:
-				if changes[corner][1] < 0:
+			for corner: Vector2i in _corners_of((ReachPlane.rect_of(other).grow(1)).intersection(ReachPlane.rect_of(map_id).grow(MapView.EDGE_PAD)), origin):
+				if (changes[corner][1] if changes.has(corner) else (kept[map_id] as KeptGround).crown_at(corner)) < 0:
 					continue
 				crowned += 1
 				var four: Array[Vector2i] = [corner + Vector2i(-1, -1), corner + Vector2i(0, -1), corner, corner + Vector2i(-1, 0)]
@@ -346,7 +355,7 @@ func test_no_line_crowns_rock_that_burns_where_three_maps_meet() -> void:
 	assert_gt(crowned, 10, "the lines crown their pines")
 
 
-## PIX-659: the ridge between two maps lay untoned, Shade's green, under the
+## PIX-659: the ridge between two maps lay untoned, a bright green, under the
 ## burn between Blackiron and the Mirefen, a lawn ruled along its row beside
 ## the burnt farmstead. Laid with the maps' burn, its rock that burns is
 ## toned burnt rock, as the map it takes after reads it (PIX-661: its own
@@ -475,7 +484,7 @@ func test_every_road_out_is_a_way_two_cells_wide() -> void:
 	assert_eq(roads, 12)
 
 
-## PIX-663: four cells of the crowns tiled were Shade's one pine in a ruled
+## PIX-663: four cells of the crowns tiled were one pine in a ruled
 ## grid past every map's edge, a block of it the screen's height west of the
 ## Frostgate. The ridge is rock under a mixed wood now, a tile wider than
 ## most of the screen (a tree comes again once at most), no two cells alike.
@@ -553,7 +562,7 @@ func test_the_ridge_lies_under_its_snow_and_its_burn() -> void:
 ## wood under its falling snow. Where the snow lies (PunyTerrain.snow_mask:
 ## off a snowfield, its own cells too, for a map not drawn) the ridge is drawn
 ## in its snowy tile over the green (Neighbours, shaders/ridge_snow): the
-## Frostgate's own woods, Shade's snowy trees, on his rock and crowns toned as
+## Frostgate's own woods, its snowy trees, on rock and crowns toned as
 ## the snow tones them; as square as the green, no two cells alike.
 func test_the_ridge_is_snowy_where_the_snow_lies() -> void:
 	var green := Seam.ridge_texture().get_image()

@@ -2,13 +2,13 @@ class_name SandShape
 extends RefCounted
 ## areas: travel field +saltmere*
 ## Where Saltmere's sand meets its grass and its road (PIX-551), as a mask the
-## ground's shader reads (shaders/sand_shape.gdshaderinc). Shade's dual grid
-## draws the sand as its cells' block, so the dunes met the grass on a
+## ground's shader reads (shaders/sand_shape.gdshaderinc). The dual grid
+## lays the sand as its cells' block, so the dunes met the grass on a
 ## staircase of whole cells beside a sea whose own shoreline is ragged; and
-## he pairs sand with grass only, so a road through the sand wore a ruled
+## it pairs sand with grass only, so a road through the sand wore a ruled
 ## green strip along its side. Now the shader smooths the sand's cells into
-## one field (RoadShape's spline), bends its edge off the grid, and draws his
-## sand and grass again to it; a road's own edge lies on the sand. Only the
+## one field (RoadShape's spline), bends its edge off the grid, and lays the
+## sand and the grass again to it; a road's own edge lies on the sand. Only the
 ## drawing changes: the grid, and so where the hero walks, doesn't. Pure.
 
 ## The maps drawn so: the fix is Saltmere's (PIX-551 goes to no other map).
@@ -19,13 +19,13 @@ const RING := RoadShape.RING
 ## beside the other (or sand beside a road), nothing round it but sand,
 ## grass, sea and road: NEAR a road, where the sand has its share of what the
 ## road leaves, or PLAIN away from one. Beside rock or a river the cell keeps
-## Shade's own (a cliff's grassy top is no dune). ROADSIDE: a road's own cell
+## the plan's own (a cliff's grassy top is no dune). ROADSIDE: a road's own cell
 ## with sand beside it, NEAR in all but name; rock beside it but corner to
 ## corner leaves it so (the cave road's turn).
 const ROADSIDE := 0.25
 const NEAR := 0.5
 const PLAIN := 1.0
-## The grounds the sand's field counts as sand: his sea meets his sand
+## The grounds the sand's field counts as sand: the sea meets the sand
 ## already (PIX-532's waterline stays), so the edge never bends toward it.
 const SANDY := ["sand", "seawater-light", "seawater-medium", "seawater-deep"]
 ## The grounds the mask tells apart, a byte a cell (KINDS); anything else is
@@ -53,7 +53,7 @@ var _rock_by := PackedByteArray()
 ## `beyond(cell)` says what lies past its edges, at once: red the cell's
 ## weight in the sand's field, green where the ground is drawn again
 ## (ROADSIDE, NEAR, PLAIN), blue how far the edge may wander there (1, or 0 within two cells
-## of rock or a river, where a cell keeps Shade's own and the two must meet).
+## of rock or a river, where a cell keeps the plan's own and the two must meet).
 static func image_of(look: Dictionary, beyond: Callable, size: Vector2i) -> Image:
 	var shaping := SandShape.new(look, beyond, size)
 	shaping.read_rows(0, shaping.read_count())

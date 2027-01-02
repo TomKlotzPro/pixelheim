@@ -270,7 +270,7 @@ vec3 sea_ink(vec2 px, float shore, float deep, float white, out float lift) {
 }
 
 // Saltmere's sea and its beach at map pixel `p` (`px` its place in the
-// plane), `base` the ground as Shade drew it, then as it is now, `lift` how
+// plane), `base` the ground's code on the plan, then the ground as it is now, `lift` how
 // the swell stands there (crest_at).
 int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 	lift = 0.0;
@@ -339,7 +339,7 @@ int sea_at(vec2 p, vec2 px, inout vec3 base, out float lift) {
 		base = foam ? moonlit(INK_ICE[5]) : (glint ? (beam > 0.0 ? INK_FLAME[4] : INK_WATER[5]) : ink);
 		return SEA_WATER;
 	}
-	bool sand = drawn || distance(base, SAND_INKS[3]) < 0.03 || shore > -BEACH * 0.5;
+	bool sand = drawn || distance(base, PLAN_SAND) < 0.03 || shore > -BEACH * 0.5;
 	if (shore < -BEACH || !sand) {
 		return SEA_NONE;
 	}

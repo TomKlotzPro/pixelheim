@@ -27,8 +27,7 @@
 
 // What inland_water made of a pixel: nothing (no inland water near), the
 // bank (to be toned as the land is), the water (drawn, kept as it is), the
-// land under where Shade's water was (its sheet's pixel to read in the
-// colour's red and green, then toned as the bank is), or what floats or
+// land where the bank draws back from the water's cells, or what floats or
 // stands in the water (kept as it is; no moon or lamp comes apart on it).
 const int INLAND_NONE = 0;
 const int INLAND_BANK = 1;
@@ -36,9 +35,6 @@ const int INLAND_WATER = 2;
 const int INLAND_LAND = 3;
 const int INLAND_THING = 4;
 
-// How far past his water's cells Shade drew his water (about 4) and his
-// bank, which the land's own tile covers where the bank draws back.
-const float SHADE_BANK = 9.5;
 // How far the bank darkens the water under it, at the most.
 const float BANK_SHADE = 5.0;
 // The mask's blue (cells from the bank / 3) where the water starts to
@@ -55,8 +51,7 @@ const float BANK_SIDE = 3.0;
 // a second); how far apart the strokes lie, across and down.
 const float DRIFT_SPEED = 4.0;
 const float STREAK_SPEED = 9.0;
-// A bridge's piles stand every PILE_EVERY pixels, as Shade's legs under his
-// planks (875-877), the heap at each swelling to about PILE_R and sinking
+// A bridge's piles stand every PILE_EVERY pixels, the heap at each swelling to about PILE_R and sinking
 // to nothing, each its own size, beat, pace and quiet spells (all alike, a
 // row of mounds); a wake runs up to WAKE_LONG downstream (each pile's its
 // own length, dashes and quiet spells: all alike they read as a comb, and
@@ -92,26 +87,16 @@ vec3 water_ink(int tone, int ink) {
 	return INK_WATER[tone == TONE_DEEP && ink > 0 ? ink - 1 : ink];
 }
 
-// Shade's full tiles of the land a bank may stand on (PunyTerrain
-// .BANK_GROUNDS): his nine grasses, his dirt, his sand.
-const int GRASS_TILES[9] = int[9](0, 1, 2, 27, 28, 29, 54, 55, 56);
-const int DIRT_TILE = 38;
-const int SAND_TILE = 50;
-const float SHEET_COLUMNS = 27.0;
-
-// The land by the bank where it bends back over what Shade drew as water:
-// his own tile of that land's ground (marked on the land's cells by the
-// bank), at this pixel's place in the dual grid's tile, so it runs on from
-// the land round it; toned after as the land is. Where to read it on the
-// tile layer's sheet (`sheet_pixel` its texel's size), in its pixels: the
-// fragment reads it (a function can't be handed the TEXTURE built-in).
-// `fallback`: the ground where no land cell is that near (a meandering
-// river's bank drawn a cell in, river_swung). Where a region's toned dirt
-// and another ground reach the bank together (the Ash's border, PIX-437),
-// each pixel takes the ground of the land cell nearest where its tone is
-// read (`toned_at`, tone_read), so the two end on the tone's ragged edge: one
-// ground for the whole tile drew Shade's grass under the ash, a grey square.
-vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 toned_at) {
+// The land by the bank where it bends back from the water's cells: the code
+// of that land's ground on the plan, marked on the land's cells by the bank
+// (PunyTerrain.BANK_GROUNDS), so it runs on from the land round it; toned
+// after as the land is. `fallback`: the ground where no land cell is that near
+// (a meandering river's bank drawn a cell in, river_swung). Where a region's
+// toned dirt and another ground reach the bank together (the Ash's border,
+// PIX-437), each pixel takes the ground of the land cell nearest where its
+// tone is read (`toned_at`, tone_read), so the two end on the tone's ragged
+// edge: one ground for the whole tile drew grass under the ash, a grey square.
+vec3 bank_land(vec2 local_px, int fallback, vec2 toned_at) {
 	ivec2 corner = ivec2(floor((local_px - CELL * 0.5) / CELL));
 	int ground = fallback;
 	bool border = false;
@@ -133,25 +118,15 @@ vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 
 	if (border) {
 		ground = nearest_ground;
 	}
-	// The ground layer lies half a tile up-left of the cells.
-	vec2 dual = floor((map_px + CELL * 0.5) / CELL);
-	int tile = ground == 1 ? DIRT_TILE : (ground == 2 ? SAND_TILE : GRASS_TILES[int(hash(dual + 0.17) * 8.99)]);
-	// The tile layer draws from Godot's padded copy of the sheet: each tile
-	// a pixel in from its slot's edges.
-	float slot = 1.0 / sheet_pixel.x / SHEET_COLUMNS;
-	vec2 origin = vec2(mod(float(tile), SHEET_COLUMNS), floor(float(tile) / SHEET_COLUMNS)) * slot + (slot - CELL) * 0.5;
-	vec2 in_tile = mod(floor(map_px) + CELL * 0.5, CELL);
-	return origin + in_tile + 0.5;
+	return ground == 1 ? PLAN_DIRT : (ground == 2 ? PLAN_SAND : PLAN_GRASS);
 }
 
 // Whether the land lies under the waters' own layer at `at` (plane pixels):
-// wherever Shade drew his water or its rim, which that layer covers or its
-// bank draws back from. `from` becomes where to read it (bank_land).
-bool land_under(vec2 at, vec2 sheet_pixel, inout vec2 from) {
-	vec2 px = floor(at) + 0.5;
-	vec2 local_px = px - map_origin - mask_origin;
-	vec4 plain = texture(water_map, local_px / map_pixels);
-	if (plain.a <= 0.0 || (plain.r - 0.5) * CELL < -SHADE_BANK) {
+// round every cell of theirs, which that layer covers or its bank draws back
+// from. `base` becomes that land's (bank_land).
+bool land_under(vec2 at, inout vec3 base) {
+	vec2 local_px = floor(at) + 0.5 - map_origin - mask_origin;
+	if (texture(water_map, local_px / map_pixels).a <= 0.0) {
 		return false;
 	}
 	ivec2 cell = ivec2(floor(local_px / CELL));
@@ -165,7 +140,7 @@ bool land_under(vec2 at, vec2 sheet_pixel, inout vec2 from) {
 		bool north = local_px.y - float(rows.x + 1) * CELL < float(rows.y) * CELL - local_px.y;
 		ground = int(round(mask_texel(ivec2(cell.x, north ? rows.x : rows.y)).a * 255.0)) % 16;
 	}
-	from = bank_land(local_px, px - map_origin, sheet_pixel, ground, tone_read(at));
+	base = bank_land(local_px, ground, tone_read(at));
 	return true;
 }
 
@@ -361,12 +336,7 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 			base = tone == TONE_ICE ? INK_ICE[5] : (tone == TONE_MIRE ? INK_FEN[sunny ? 4 : 3] : INK_GRASS[sunny ? 4 : 3]);
 			return INLAND_BANK;
 		}
-		// The land's own ground where the bank draws back over Shade's water
-		// and his rim.
-		if ((texture(water_map, local_px / map_pixels).r - 0.5) * CELL >= -SHADE_BANK) {
-			return INLAND_LAND;
-		}
-		return INLAND_NONE;
+		return INLAND_LAND;
 	}
 	// How far down the bank's face the pixel lies, or past its foot in the
 	// water; and how far out from the waterline.
@@ -491,7 +461,7 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 		}
 		float edge = toward.x < 0 ? into.x : (toward.x > 0 ? CELL - into.x : (toward.y < 0 ? into.y : CELL - into.y));
 		float along = toward.x != 0 ? into.y : into.x;
-		// Shade's legs every PILE_EVERY from the cell's edge: one on the edge
+		// Its legs every PILE_EVERY from the cell's edge: one on the edge
 		// is the cell beside's too, so it is never cut.
 		float off = along - round(along / PILE_EVERY) * PILE_EVERY;
 		// Each pile its own beat, the same from either cell it stands

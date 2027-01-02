@@ -8,8 +8,8 @@ class_name Lamps
 ## behind it the land grows a stage each morning, so a lamp's ring is whole
 ## REACH mornings after it was lit. Only the ash heals: the roads, the rock
 ## and the green land stay as they are, and nothing changes what anyone
-## walks on (MapView draws the healed ground as its look: Shade's dirt and
-## grass on the dual grid, so its edge is soft, and the v0.243 scorch gives
+## walks on (MapView draws the healed ground as its look: dirt and grass
+## on the dual grid, so its edge is soft, and the v0.243 scorch gives
 ## way there).
 ## Inside a lamp's ring the night is kinder: no night pack rises there
 ## (`keeps_off`), and the Ash's heat and embers fade over it (`shelters`:

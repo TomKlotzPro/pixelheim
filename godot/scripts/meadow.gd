@@ -2,7 +2,7 @@ class_name Meadow
 ## areas: town travel field
 ## The open country's grass: how tall it stands and where its tufts grow
 ## (shaders/meadow.gdshaderinc draws it). Every field was one lime green with
-## Shade's tuft stamped in each cell. Now one slow noise over the Reach's
+## one tuft stamped in each cell. Now one slow noise over the Reach's
 ## plane raises and lowers it in broad shapes, and what the land holds
 ## pushes those about: tall and thick by the trees, the water and a fence,
 ## short by a road, trodden round a camp. Pure: KeptGround lays the push a

@@ -46,18 +46,9 @@ const float CLIFF_DEEP = 9.0;
 const float CLIFF_BROW = 11.0;
 // The night's blue on its stone, that is blue enough already.
 const vec3 CLIFF_NIGHT = vec3(0.92, 0.88, 0.72);
-// Shade's plain grass, for the plateau's ground where his cliff was drawn.
-const vec3 CLIFF_GRASS = vec3(0.5216, 0.651, 0.2627);
 
 float rock_read(vec2 p) {
 	return plan_read(rock_plan, (p - rock_origin) / rock_pixels).r;
-}
-
-// Whether the tile drawn at `texel` of his padded sheet is one of Shade's
-// fifteen of rock in his grass: his rock is drawn anew over the grass.
-bool rock_tile(vec2 texel) {
-	vec2 slot = floor(texel / (CELL + 2.0));
-	return slot.x < 5.0 && slot.y > 3.0 && slot.y < 7.0;
 }
 
 // How many pixels inside the rock's drawn edge the map pixel `p` lies, once
