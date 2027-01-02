@@ -85,8 +85,8 @@ uniform bool year_life = false;
 // A beach's salt keeps it bare of snow but where that lies deeper than this.
 const float SAND_BARE = 0.2;
 uniform sampler2D water_map : filter_linear, repeat_disable;
-// Bridges' planks (PIX-306): Shade drew his river showing between them,
-// which takes the water's own look under them.
+// Bridges' planks (PIX-306): what shows between them takes the water's own
+// look under them.
 #ifndef planks
 uniform bool planks = false;
 #endif
@@ -150,7 +150,7 @@ const float MOONLIT_FEN = 0.5;
 const vec2 MOON_PATH = vec2(150.0, 84.0);
 const vec3 MOON_PALE = vec3(0.77, 0.86, 0.93);
 const vec3 MOON_BLUE = vec3(0.44, 0.59, 0.78);
-// Shade's river between his planks.
+// What shows between the planks, on the decks' picture (things_harbour.py).
 const vec3 PLANK_GAP = vec3(0.039, 0.565, 0.627);
 
 // A cell of the ground, in pixels.
@@ -173,7 +173,7 @@ const float EDGE_BAYS = 24.0;
 #include "res://shaders/light_pool.gdshaderinc"
 #include "res://shaders/relief.gdshaderinc"
 
-// Shade's water, river and sea: blue-green with little red.
+// The plan's water, river and sea: blue-green with little red.
 bool is_water(vec3 c) {
 	return c.b > 0.5 && c.r < 0.45;
 }
@@ -356,7 +356,7 @@ vec4 region_tone(vec2 px, vec3 broad, vec4 fine, vec2 way, bool on_road) {
 }
 
 // The land's inks (meadow.gdshaderinc's rows) under a tone of the mask: open
-// country, or the road through it; `dirt` where his tile is dirt off a road.
+// country, or the road through it; `dirt` where the plan has dirt off a road.
 
 int land_of(vec3 hue, int kind, bool on_road, bool dirt) {
 	if (kind == KIND_MIRE) {
@@ -420,8 +420,8 @@ vec3 earth_lit(vec3 earth) {
 	return earth * mix(vec3(1.0), light / tone, spared * clamp((earth.r - earth.b) * 3.3, 0.0, 1.0));
 }
 
-#include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/cliffs.gdshaderinc"
+#include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/sea.gdshaderinc"
 
 // The moon's stroke over the water's pixel `px` (plane pixels): its colour,
@@ -516,7 +516,7 @@ void fragment() {
 	vec4 tint = white && !on_road ? vec4(SNOW_TINT, 1.0) : region_tone(art, broad, fine, road.yz, on_road);
 	bool charred = canopy && tone_kind(tint.a) == KIND_TONE && tinted(tint.rgb, ASH_TINT);
 	if (charred) {
-		base.rgb = CLIFF_GRASS;  // drawn as the land is, darkened under its trunks below
+		base.rgb = PLAN_GRASS;  // drawn as the land is, darkened under its trunks below
 		on_road = false;
 	}
 	ivec2 block = ivec2(floor(world_pos / 2.0)) & ivec2(3);
@@ -527,20 +527,26 @@ void fragment() {
 	// Rivers, ponds and pools drawn again with their banks (PIX-306); the
 	// bank is toned as the land is, the water keeps its own.
 	// The rock that walls the map stands over whatever ground is at its foot;
-	// the plateau on it, and what of Shade's rock is left bare, are his grass.
+	// the plateau on it is grass.
 	float under_rock = 0.0;
-	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), snowed_in, tone_kind(tint.a) != KIND_TONE, base.rgb, under_rock) : CLIFF_NONE;
-	bool plain = rock == CLIFF_TOP || (rock_life && rock == CLIFF_NONE && rock_tile(UV / TEXTURE_PIXEL_SIZE));
-	if (plain) {
-		base.rgb = CLIFF_GRASS;
+	float off_rock = 7.0;
+	int cut = 0;
+	int rock = rock_life ? cliff_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), cut, under_rock, off_rock) : CLIFF_NONE;
+	if (rock == CLIFF_TOP) {
+		base.rgb = PLAN_GRASS;
+	} else if (rock != CLIFF_NONE) {
+		base.rgb = cliff_ink(rock, cut, tint.rgb, tone_kind(tint.a) == KIND_TONE, art, broad, year);
 	}
 	// (Asked for once, for the ground and for the gaps between planks alike:
 	// a second call is all its code again in the shader, 0.5 ms a frame.)
 	bool gap = planks && distance(base.rgb, PLANK_GAP) < 0.03;
 	vec3 shown = base.rgb;
-	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, year, shown) : INLAND_NONE;
+	int over = white ? TONE_SNOWED : (tone_kind(tint.a) == KIND_TONE && !tinted(tint.rgb, SNOW_TINT) ? TONE_BURNT : 0);
+	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, year, over, shown) : INLAND_NONE;
 	base.rgb = shown;
-	if (waters_over && rock == CLIFF_NONE && land_under(world_pos, TEXTURE_PIXEL_SIZE, base.xy)) {
+	// (Such a bank is in that land's inks already.)
+	bool inked = over != 0 && inland == INLAND_BANK;
+	if (waters_over && rock == CLIFF_NONE && land_under(world_pos, base.rgb)) {
 		inland = INLAND_LAND;
 	}
 	if (gap) {
@@ -552,7 +558,7 @@ void fragment() {
 	}
 	bool drawn_back = inland == INLAND_LAND;
 	float lift = 0.0;
-	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), base.rgb, lift) : SEA_NONE;
+	int sea = sea_life && rock == CLIFF_NONE && inland == INLAND_NONE ? sea_at(floor(world_pos) + 0.5 - map_origin, floor(world_pos), off_rock, base.rgb, lift) : SEA_NONE;
 	if (waters_alone && sea == SEA_NONE && (inland == INLAND_NONE || inland == INLAND_LAND)) {
 		discard;
 	}
@@ -570,7 +576,6 @@ void fragment() {
 		}
 	}
 	if (drawn_back) {
-		base.rgb = to_display(texture(TEXTURE, base.xy * TEXTURE_PIXEL_SIZE).rgb);
 		inland = INLAND_BANK;
 	}
 	bool water = inland == INLAND_WATER || inland == INLAND_THING || sea == SEA_WATER || (inland == INLAND_NONE && base.b > base.g);
@@ -579,7 +584,7 @@ void fragment() {
 		base.rgb = sand_ground_at(base.rgb, art + 0.5 - map_origin, on_road);
 	}
 	if (ground_life && !water && !turf) {
-		bool dry = distance(base.rgb, SAND_INKS[3]) < 0.03;
+		bool dry = distance(base.rgb, PLAN_SAND) < 0.03;
 		bool blade = distance(base.rgb, INK_GRASS[1]) < 0.005;
 		turf = dry || blade || distance(base.rgb, INK_SAND[2]) < 0.005;
 		base.rgb = dry ? sand_at(floor(world_pos)) : base.rgb;
@@ -661,14 +666,9 @@ void fragment() {
 		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
 			base.rgb = earth_lit(base.rgb);
 		}
-	} else if (meadow_life && rock == CLIFF_TURF && tinted(tint.rgb, SNOW_TINT)) {
-		// What hangs over it is snow: a lip in the light, blue under.
-		base.rgb = land_ink(LAND_SNOW, base.g > 0.55 ? 5 : (base.g > 0.42 ? 4 : 3));
-	} else if (!water && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
+	} else if (!water && !inked && rock == CLIFF_NONE && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
-		// Snow lies on the rock's ledges, its stone stays bare.
-		float most = rock == CLIFF_ROCK && tinted(tint.rgb, SNOW_TINT) ? strength * 0.3 : strength;
-		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : most);
+		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
 	}
 	// The ice over the ground; the water in a hole in it left as it is.
 	bool iced = false;
@@ -690,8 +690,7 @@ void fragment() {
 		base.rgb *= mix(vec3(1.0), CLIFF_NIGHT, world_tone.w);
 	}
 	// Light relief (PIX-528, PIX-529), of the art as it is drawn here, in its
-	// form: none on the water, a puddle, the ice or a bank drawn again over
-	// Shade's.
+	// form: none on the water, a puddle, the ice or a bank.
 	if (relief > 0.0 && relief_form != RELIEF_PLAIN && !water && !puddle && !iced && inland == INLAND_NONE) {
 		NORMAL_MAP = RELIEF_SHAPE(relief_form, relief_tiles);
 	} else {

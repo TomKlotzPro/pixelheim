@@ -32,7 +32,7 @@ static func open_air(view: MapView) -> bool:
 	return view.data.style != "cave" and view.room.is_empty()
 
 
-## The ground in Shade's Puny World tiles (PunyTerrain): grass, roads, sand,
+## The ground in the plan's tiles (PunyTerrain): grass, roads, sand,
 ## cliffs and rippling water on the dual grid, half a tile up-left of the
 ## cells so every terrain edge sits on a cell edge. All of it at once (the
 ## town's tour draws a past town over the town with it, draw_ground).
@@ -111,7 +111,7 @@ static func _ground_layers(view: MapView) -> Node2D:
 	# Worked out on the map's first visit this session, and kept (PIX-269).
 	if view.kept == null:
 		view.kept = KeptGround.of(view.data, view.look(), MapView.EDGE_PAD)
-	# Ash and mire are toned from Shade's dirt and grass, decor included.
+	# Ash and mire are toned from the dirt and the grass, decor included.
 	view.toned = []
 	view.ground_tint = ShaderMaterial.new()
 	view.ground_tint.shader = preload("res://shaders/region_tint.gdshader")
@@ -206,9 +206,8 @@ static func _ground_layers(view: MapView) -> Node2D:
 	if view.kept.shade_map != null:
 		root.add_child(_canopy_shade(view))
 	root.add_child(view.growing_layer)
-	# Shade's cliffs standing in the water, the sand and the roads
-	# (PunyTerrain.rimmed), toned as the ground is, but still: the water
-	# under them swells.
+	# Where a cliff stands in the water, the sand or a road (PunyTerrain
+	# .rimmed), for the shadows to lie under; the ground's shader draws it.
 	view.rim_layer = MapView.tile_layer_of(PunyTerrain.tileset())
 	view.rim_layer.position = view.ground_layer.position
 	view.rim_layer.visible = false
@@ -236,10 +235,10 @@ static func _ground_layers(view: MapView) -> Node2D:
 		view.canopy.set_shader_parameter("tint_map", view.kept.crown_map)
 	view.crown_layer.material = view.canopy
 	root.add_child(view.crown_layer)
-	# Bridges and cave mouths stand on that ground as Puny objects.
+	# Bridges and docks stand on that ground.
 	view.objects_layer = MapView.tile_layer_of(PunyTerrain.tileset())
-	# The river Shade drew between a bridge's planks takes the water's own
-	# look (PIX-306): the mire's murk under its bridges, not his cyan.
+	# What shows between a bridge's planks takes the water's own look
+	# (PIX-306): the mire's murk under its bridges.
 	var planks := _toning(view, preload("res://shaders/planks.gdshader"))
 	planks.set_shader_parameter("year_life", false)
 	planks.set_shader_parameter("strength", 0.0)
@@ -462,7 +461,7 @@ static func draw_now(view: MapView) -> void:
 		view.crown_layer.update_internals()
 
 
-## This plan's ground drawn on its own over `windows`: Shade's terrain (on the
+## This plan's ground drawn on its own over `windows`: its terrain (on the
 ## dual grid, so it spills half a cell past each window), crowns, spans,
 ## flowers, houses and the flat field decor over all it spills on, without the
 ## actors, lights or bodies a visit adds. The town's tour draws the town as it

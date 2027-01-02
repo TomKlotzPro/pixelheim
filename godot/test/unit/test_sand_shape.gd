@@ -1,7 +1,7 @@
 extends GutTest
 ## Where Saltmere's sand meets its grass and its road (PIX-551): the mask the
 ## ground's shader draws the dunes' edge from. It marks the cells either side
-## of that edge, weighs the sand and the sea as one, keeps Shade's own by rock,
+## of that edge, weighs the sand and the sea as one, keeps the plan's own by rock,
 ## and changes nothing of the grid or of where the hero walks.
 
 
@@ -31,7 +31,7 @@ func test_the_cells_either_side_of_the_sand_s_edge_are_drawn_again() -> void:
 func test_the_sea_weighs_as_sand_and_is_never_drawn_again() -> void:
 	var image := _mask({Vector2i(3, 4): "sand", Vector2i(4, 4): "sand", Vector2i(5, 4): "shore", Vector2i(6, 4): "sea"})
 	assert_eq(_texel(image, Vector2i(5, 4)).r, 1.0, "the edge never bends toward the waterline")
-	assert_eq(_texel(image, Vector2i(5, 4)).g, 0.0, "the shallows keep Shade's waterline")
+	assert_eq(_texel(image, Vector2i(5, 4)).g, 0.0, "the shallows keep their waterline")
 	assert_eq(_texel(image, Vector2i(6, 4)).g, 0.0)
 	assert_eq(_texel(image, Vector2i(4, 4)).g, SandShape.PLAIN, "the beach between grass and sea is drawn")
 
@@ -48,10 +48,10 @@ func test_a_road_s_turn_counts_with_rock_corner_to_corner_but_not_straight_besid
 	var image := _mask({Vector2i(3, 3): "path", Vector2i(2, 2): "mountain", Vector2i(3, 4): "sand", Vector2i(5, 3): "path",
 		Vector2i(6, 3): "mountain", Vector2i(5, 4): "sand"})
 	assert_almost_eq(_texel(image, Vector2i(3, 3)).g, SandShape.ROADSIDE, 0.01, "the cave road's turn")
-	assert_eq(_texel(image, Vector2i(5, 3)).g, 0.0, "a cliff straight beside it keeps Shade's own")
+	assert_eq(_texel(image, Vector2i(5, 3)).g, 0.0, "a cliff straight beside it keeps the plan's own")
 
 
-func test_rock_keeps_shade_s_own_and_stills_the_edge_round_it() -> void:
+func test_rock_keeps_the_plan_s_own_and_stills_the_edge_round_it() -> void:
 	var image := _mask({Vector2i(2, 4): "sand", Vector2i(3, 4): "sand", Vector2i(4, 4): "sand", Vector2i(5, 4): "sand", Vector2i(6, 4): "mountain"})
 	assert_eq(_texel(image, Vector2i(5, 4)).g, 0.0, "a cliff's grassy top is no dune")
 	assert_eq(_texel(image, Vector2i(4, 4)).g, SandShape.PLAIN)

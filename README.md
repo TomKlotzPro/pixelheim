@@ -134,7 +134,7 @@ godot/                 the game (Godot 4.7, GDScript)
     world.gd           the play: actors, the HUD, interaction, combat, music
     map_view.gd        a map as drawn: the order its parts go in, each a layer in map_layers/ (ground, props, lights...)
     *_screen.gd        menus and screens, all styled by ui_style.gd
-    puny_*.gd          the overworld's terrain, laid in Shade's corner tiles
+    puny_*.gd          the ground's terrains, a tile on each corner of the cells
   assets/              art, fonts, audio, and the game's data:
     data/              items, monsters, quests, villagers, the town, the changelog (JSON)
     maps/              every map, one row of tiles per line (JSON); new ones drawn as sketches in godot/maps-src/
@@ -148,7 +148,7 @@ docs/                  screenshots, and the reports behind two big changes (Soli
 - **The data is edited where it lives.** Maps (`godot/assets/maps/`, or a sketch in `godot/maps-src/` run through `mapgen.py`) and data tables (`godot/assets/data/`) are the source; the unit tests check every map file (known tiles, the spawn and every way's landing on open ground, the packs in their regions) and every chest (its own id, known loot, clear of the packs).
 - **Our own save format.** Saves are Pixelheim's own (v5): a section for each part of the game, a card the Saves screen reads alone, the fog of war packed a bit per cell (a fully explored hero's save is 9 KB, written in about a millisecond), and every write read back before it replaces the last. A hero saved since the alpha (v0.496) loads in every later version, and the tests load real ones to keep it so.
 - **The look lives in one place.** `ui_style.gd` draws every window and picks every font size; text renders at whole pixel sizes only, the pixel fonts at whole multiples.
-- **Verified by playing.** Besides the unit tests, `godot/tools/flows.sh` walks the release flows (spawn, doors, chests, shops, crafting, quests, rank-ups, fights, death, saves, conversations, smooth walking) through a real window and checks each one, several at a time, each the same run every time (stepped on the game's own clock, with the same dice, and hunted for flakes every night); every pull request runs them headless, and boots every map by day and at night, after the unit tests, and runs them again in a virtual window beside that, leaving every flow's picture and the look book on the pull request (on Shade's free art only).
+- **Verified by playing.** Besides the unit tests, `godot/tools/flows.sh` walks the release flows (spawn, doors, chests, shops, crafting, quests, rank-ups, fights, death, saves, conversations, smooth walking) through a real window and checks each one, several at a time, each the same run every time (stepped on the game's own clock, with the same dice, and hunted for flakes every night); every pull request runs them headless, and boots every map by day and at night, after the unit tests, and runs them again in a virtual window beside that, leaving every flow's picture and the look book on the pull request (without the bought sounds).
 
 ## History
 
@@ -170,4 +170,4 @@ Pixelheim began as a React + TypeScript + PixiJS game in the browser. It moved t
 
 ## License
 
-The code is MIT. The tiles in `godot/assets/puny/` are Shade's CC0 work (see its `LICENSE.txt`); everything else drawn is this repository's own. Leohpaz's sound and music bundles are licensed to the author and kept private. Fonts: Alegreya (OFL, cut for the game by `godot/tools/type_cut.py`), Pixeloid (OFL) and Press Start 2P (OFL).
+The code is MIT, and every picture is this repository's own. Leohpaz's sound and music bundles are licensed to the author and kept private. Fonts: Alegreya (OFL, cut for the game by `godot/tools/type_cut.py`), Pixeloid (OFL) and Press Start 2P (OFL).
