@@ -30265,6 +30265,10 @@ msgid "I sneeze from the first bud to the last. That's how I know it's a good ye
 msgstr "J'éternue du premier bourgeon au dernier. C'est comme ça que je reconnais une bonne année."
 
 #: assets/data/npcs.json
+msgid "I sold Mirelle the green for her bank. A very fair price, friend. (He looks round.) It wasn't my green."
+msgstr "J'ai vendu le pré à Mirelle, pour sa banque. Un prix très honnête, je vous dis. (Il jette un œil autour de lui.) Ce n'était pas mon pré."
+
+#: assets/data/npcs.json
 msgid "I stay by the path now. Nobody robs a bog. I've looked."
 msgstr "Je reste près du chemin, maintenant. Personne ne cambriole un marais. J'ai vérifié."
 
@@ -31211,6 +31215,10 @@ msgstr "Notre drapeau ! Le numéro douze. Le conseil l'a choisi en mon absence
 #: assets/data/npcs.json
 msgid "Paved streets! My cart has never rolled so smooth."
 msgstr "Des rues pavées ! Ma charrette n'a jamais roulé aussi bien."
+
+#: assets/data/npcs.json
+msgid "Paved streets! My cart has never rolled so smooth. I go round by the bank to hear it not rattle."
+msgstr "Des rues pavées ! Ma charrette n'a jamais roulé aussi doux. Je fais le tour par la banque, rien que pour l'entendre ne pas grincer."
 
 #: assets/data/npcs.json
 msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
@@ -53533,10 +53541,6 @@ msgid "Court"
 msgstr "Cour"
 
 #: assets/data/town.json
-msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
-msgstr "De la pierre de taille, une porte presque toute en fer, et une pièce d'or au-dessus. Elle a revendu la table, avec un bénéfice."
-
-#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr "Ne la cabossez pas, Majesté."
 
@@ -53631,6 +53635,10 @@ msgstr "Quarante recrues, neuf casques. Chacune son tour. La pelouse du potager 
 #: assets/data/town.json
 msgid "Forty-five thanks make a Town - by then they have started bringing cake"
 msgstr "Quarante-cinq mercis font un bourg - à ce stade, les gens apportent du gâteau"
+
+#: assets/data/town.json
+msgid "Four columns, a green dome, and a coin over the door. Fenn sold her the ground. She sold the table, at a profit."
+msgstr "Quatre colonnes, un dôme vert, et une pièce au-dessus de la porte. Fenn lui a vendu le terrain. Elle, elle a vendu la table, avec bénéfice."
 
 #: assets/data/town.json
 msgid "Four walls around the cauldron, and the smell kept mostly inside."

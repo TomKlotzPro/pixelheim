@@ -274,7 +274,7 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 				"delivered", "questDone":
 					assert_false(Quests.by_id(String(when["questId"])).is_empty(), "%s: %s" % [npc["id"], when["questId"]])
 				"project":
-					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty(), "%s: a waystation, or a work of the crown's" % npc["id"])
+					assert_true(Routes.places().any(func(place: String) -> bool: return Routes.station(place).get("work", "") == when["projectId"]) or not Royal.work(String(when["projectId"])).is_empty() or when["projectId"] == Town.BANK, "%s: a waystation, a work of the crown's or the bank" % npc["id"])
 				"seen":
 					var hired: Array = Town.guard()["hires"].map(func(hire: Dictionary) -> String: return Guard.key(hire["id"]))
 					if String(when["sceneId"]).begins_with(Tales.KEY):

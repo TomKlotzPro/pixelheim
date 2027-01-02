@@ -1029,6 +1029,15 @@
       "wander": true,
       "minTownTier": 4,
       "lines": ["Paved streets! My cart has never rolled so smooth.", "I sell to the merchants here now. City prices, friend. City prices."],
+      "linesWhen": [
+        {
+          "when": {"kind": "project", "projectId": "town_bank"},
+          "lines": [
+            "I sold Mirelle the green for her bank. A very fair price, friend. (He looks round.) It wasn't my green.",
+            "Paved streets! My cart has never rolled so smooth. I go round by the bank to hear it not rattle."
+          ]
+        }
+      ],
       "deedLines": {"court:mother:carpet": "A red carpet to a barn door. My cart's gone round it twice. I've started wiping the wheels."}
     },
     {

@@ -30265,6 +30265,10 @@ msgid "I sneeze from the first bud to the last. That's how I know it's a good ye
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I sold Mirelle the green for her bank. A very fair price, friend. (He looks round.) It wasn't my green."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I stay by the path now. Nobody robs a bog. I've looked."
 msgstr ""
 
@@ -31210,6 +31214,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Paved streets! My cart has never rolled so smooth."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Paved streets! My cart has never rolled so smooth. I go round by the bank to hear it not rattle."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -53533,10 +53541,6 @@ msgid "Court"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
-msgstr ""
-
-#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr ""
 
@@ -53630,6 +53634,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Forty-five thanks make a Town - by then they have started bringing cake"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Four columns, a green dome, and a coin over the door. Fenn sold her the ground. She sold the table, at a profit."
 msgstr ""
 
 #: assets/data/town.json

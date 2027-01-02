@@ -22,12 +22,11 @@ const PAIRS := [
 	["sentry_box", "sentry_box", 110, 19], ["bed_1", "bed_2", 117, 19], ["griffin_left", "griffin_right", 125, 20],
 	["lamp", "lamp", 110, 23], ["statue_morvax", "statue_oskar", 114, 24], ["statue_tam", "statue_liane", 119, 24], ["brazier", "brazier", 124, 24],
 	["urn_1", "urn_2", 110, 30], ["balustrade", "balustrade_gap", 114, 30], ["balustrade", "balustrade", 116.5, 30], ["pole", "pole", 123, 30],
-	["orange_1", "", 113, 34], ["yew_rounds", "yew_rounds", 117, 34], ["lamp", "lamp", 121, 34], ["bench", "bench", 125, 34],
-	["bed_2", "bed_1", 112, 38],
+	["orange_1", "yew_rounds", 117, 34], ["lamp", "lamp", 121, 34], ["bench", "bench", 125, 34],
 ]
 ## [what, its first cell (a half: across the middle of the axis), its foot's row].
 const ALONE := [
-	["stair_great", 127, 19], ["fountain_great", 128, 27], ["statue_maren", 130.5, 33], ["barrow", 149, 34],
+	["stair_great", 127, 19], ["fountain_great", 128, 27], ["statue_maren", 130.5, 33], ["barrow", 149, 34], ["bed_1", 146, 38],
 	["lamp", 94, 19], ["lamp", 98, 19], ["lamp", 94, 23], ["lamp", 98, 23],
 ]
 const OLD := [["fountain_dry", 128, 27], ["statue_liane", 142, 24], ["plinth", 147, 24], ["statue_fallen", 146, 29]]
