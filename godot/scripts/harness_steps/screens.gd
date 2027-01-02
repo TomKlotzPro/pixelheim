@@ -305,7 +305,7 @@ func step_saves() -> void:
 
 
 func step_loading() -> void:
-	GameState.title_seen = true
+	GameState.title_seen = not h.flags.has("title")
 	Loading.cover(h.get_tree(), 0.0)
 	await h.get_tree().create_timer(0.3).timeout
 

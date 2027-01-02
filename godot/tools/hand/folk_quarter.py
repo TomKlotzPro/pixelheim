@@ -15,40 +15,39 @@ PEEL = R('TTTTTTTTu TTTTTTTTu TWWtTTTtu TWWtTTTtu TTWtTTTtu TTTtTWTtu TTTtTWTtu 
 QUARTER['perrine'] = dict(
     nightcap=(4, 'blue'),
     build='woman', skin='fair', H=('timber', 3), A=('slate', 3), C=('slate', 3), sleeve='Wwv', line='V', bare=.55, props={'peel': (PEEL, (3, 18))},
-    head=((1, R('''...WWWWww....
-                   .WWWWWWWwwv..
-                   WWWwWWWWwwwv.
-                   WWwWWWwWwwvv.
-                   .vWWwwwwwvv..
-                   ..hhjhhhjhj..
-                   .hffffffffj..
-                   .hffffffffj..
-                   .hfeeffeefj..
-                   .hWWffffpsj..
-                   ..hWfmmfsj...
-                   ...sffffs....''')),
-          (0, R('''..WWWWww....
-                   .WWWWWWwwv..
-                   WWwWWWwwwvv.
-                   WWWWwwWwwv..
-                   .vwwwwwwv...
-                   .HhhhhhfF...
-                   .Hhhjhfff...
-                   .hhjFfsffff.
-                   .hhjsffeeff.
-                   ..jj.WWfff..
-                   .....sffmm..
-                   ......sff...''')),
+    head=((0, R('''....WWWWww....
+                   ..WWWWWWWwwv..
+                   .WWWwWWWWwwwv.
+                   .WWwWWWwWwwvv.
+                   ..vWWwwwwwvv..
+                   ..HhfffffhhJ..
+                   ..hfffffffhj..
+                   ..sf^fff^fsj..
+                   ..sfefffefs...
+                   ..pWWffffpj...
+                   ...Wsfffs.....''')),
+          (0, R('''..WWWWww.....
+                   .WWWWWWwwv...
+                   WWwWWWwwwvv..
+                   WWWWwwWwwwv..
+                   .vwwwwwwwv...
+                   .HhhhhhhffF..
+                   .Hhhjhhjjfff.
+                   .hhjhhjjff^f.
+                   .hhjFfjssfeff
+                   ..jj..sWWffp.
+                   .......ssff..''')),
           (0, R('''....WWWWww...
                    ..WWWWWWwwv..
                    .WWWwWWWwwwv.
                    .WWwWWwWwwvv.
                    ..vwwwwwwvv..
+                   ..HhhhhhhhJ..
                    ..HhhjhhjhJ..
-                   ..HhjhhjhjJ..
-                   ..hhjhjhhjJ..
+                   ..hhjhhjhhJ..
                    ...hjhhjjJ...
-                   ....jssjJ....'''))),
+                   ....jsssJ....
+                   ....sssss....'''))),
     over={0: (-4, 0, R('.WWffWw. ..WWWw.. .WWWWwv. .WWWWwv.')), 1: (-3, 0, R('...Wf.. ...WWw. ...WWww ...WWww')), 2: (-4, 0, R('..W..w.. ...Ww... ..W..w.. .wwWWwv.'))},
     low={0: (-4, 4, R('.WWWWwv. .WWWWwv. .WWWWWwv WWWWWWwv wwwwwwvv')), 1: (0, 4, R('WWww WWwv WWwv WWWwv wwwvv'))},
     rest={0: {'l': [(18, 29), (20, 32), (28, 31)], 'r': [(28, 29), (32, 32), (32, 28)]}, 1: {'l': [(23, 29), (27, 32), (31, 32)], 'r': [(21, 29), (26, 31), (31, 28)]}, 2: {'l': [(18, 29), (15, 31), (15, 28)]}},
@@ -58,45 +57,46 @@ QUARTER['perrine'] = dict(
 # He has been the hero since Tuesday. The hair is wrong, the sword is wrong, and the bag is right to the buckle.
 QUARTER['auberon'] = dict(
     build='man', rows=(8, 9), skin='fair', H=('gilt', 3), A=('wine', 3), C=('soot', 2), X=('timber', 4), sleeve='AaB', key={'^': C('soot', 1)},
-    head=((0, R('''...HHHhh.....
-                   .HHHhhHhhj...
-                   HHhHHhhhhhj..
-                   HhHhhjhhjhhj.
-                   Hhjhhhfffff3.
-                   Hhjfffffffs32
-                   hhjf^fff^fs32
-                   Hhjfefffefs2.
-                   hhj.fffFffj..
-                   Hhj.44m44.hj.
-                   hhj.s444s.hhj
-                   .hj...4...hj.''')),
+    drop=1,
+    head=((0, R('''....HHhhh....
+                   ..HH**hhhhj..
+                   .HH*HHhhhhhj.
+                   HHHhhhjhhhhj.
+                   HHhhjhfffffhj
+                   Hhhfffffff3hj
+                   Hhsf^fff^f32j
+                   hhsfefffef3jj
+                   Hhj.pfFfp.jhj
+                   hhj.44444.jhj
+                   .hj..s4s...j.
+                   .....444.....''')),
           (0, R('''...HHHhh.....
-                   ..HHhHhhhj...
-                   .HHhhHhhhhj..
-                   .HhhhjhhhhF..
-                   HHhhjhhffff..
-                   HhhjhhjffffF.
-                   hhjhhj3ff^ff.
-                   HhhjhJ3ffefff
-                   hhjhhj.sfffF.
-                   HhhjhJ.s444..
-                   .hhjhj..444..
-                   ..hj.....4...''')),
-          (0, R('''....HHHhh....
-                   ..HHHhhHhhj..
-                   .HHhHhhhhhhj.
-                   .HhhHhhhjhhj.
-                   HHhjhhHhjhhhj
-                   HhhjhhjhhjhhJ
-                   hhjhhhjhhjhhj
-                   HhhjhhjhhjhhJ
-                   hhjhhjhhjhhjj
-                   HhhjhhjhhjhhJ
+                   ..HH**hhhhj..
+                   .HH*HHhhhhhj.
+                   .HHHhjhhhhhF.
+                   HHhhhjhhffff.
+                   HhhhjhhjFfff.
+                   hhjhhjj3ff^f.
+                   hhhjhJ3ssfeff
+                   hhjhhj.sfffp.
+                   .hhjhj..4444.
+                   ..hhj...444..
+                   ..jj.....4...''')),
+          (0, R('''....HHhhh....
+                   ..HH**hhhhj..
+                   .HH*HHhhhhhj.
+                   .HHHhhhjhhhj.
+                   HHhhjhhhjhhhj
+                   HhhhjhhhjhhjJ
+                   HhhjhhjhhhjhJ
+                   hhhjhhjhhjhhj
+                   Hhjhhjhhhjhjj
+                   hhjhhjhhjhhjJ
                    .hjhhjhhjhhj.
                    ..hj.hjj.hj..'''))),
     over={0: (-5, 0, R('.WwWWwWWv. ..wWwWwv.. .Tt....... ..uTt..... ....uTt... ......uTt.')), 1: (-3, 0, R('.WwWw.. ..wWv.. ....tT. ...tTu. ..tTu.. ')), 2: (-5, 0, R('.WwWWwWWv. .......tT. .....tTu. ...tTu... .tTu......'))},
     low={0: (3, 5, R('.xXxz XXxxz XxYxz xxOzZ xzzzZ')), 1: (-2, 5, R('XXxxz XxYxz xxOzZ xzzzZ')), 2: (-8, 5, R('XXxxz Xxxxz xxxzZ xzzzZ'))},
-    faces={'grand': [(5, 10, R('.m.'))]},
+    faces={'grand': [(5, 9, R('mmm'))]},
     task=[{'r': [(29, 29), (33, 30), (37, 26)], 'front': 'r', 'face': 'grand'}, {'r': [(29, 29), (33, 29), (37, 24)], 'front': 'r', 'face': 'grand', 'head': (0, -1)}, {'r': [(29, 29), (33, 29), (37, 24)], 'front': 'r', 'face': 'shut'},
           {'l': [(17, 29), (15, 32), (21, 31)], 'front': 'l'}])
 
@@ -104,93 +104,99 @@ QUARTER['auberon'] = dict(
 QUARTER['gudrun'] = dict(
     build='stout', skin='tan', H=('ash', 4), A=('madder', 3), C=('slate', 1), X=('straw', 2), sleeve='Aab', bare=.6, drop=3,
     props={'plumb': (plumb(12), (1, 0)), 'plumb_l': (['..v'] * 3 + ['.v.'] * 5 + ['v..'] * 4 + R('O.. yO. yO. O..'), (2, 0)), 'plumb_s': (plumb(9), (1, 0))},
-    head=((0, R('''...HHHhhh...
-                   ..HHhHhhhhj.
-                   .HHhhhhhhhjJ
-                   .HhhhhhhhhjJ
-                   .HhffffffhjJ
-                   .Fffffffffsf
-                   .ff^fff^ffsF
-                   .sfefffefssS
-                   ..pffFffpss.
-                   ..sfmmmffhj.
-                   ...sffffsHhj
-                   .........hHj
-                   .........Hhj
-                   .........xxz''')),
-          (0, R('''...HHhhhh...
-                   ..HHhhhhhh..
-                   .HHhhhhhhhj.
-                   HHhhhhhhhhj.
-                   HHhhhjhfff..
-                   .hhhjjfffFF.
-                   .hhFfjsff^f.
-                   ..jsfsffeffF
-                   ...ssffffff.
-                   ....sfffmm..
-                   .....sffff..
-                   ............
-                   ............
-                   ............''')),
-          (0, R('''...HHHhhh...
-                   ..HHhHhhhhj.
-                   .HHhhhhhhhjJ
-                   .HhhhjhhjhjJ
-                   .HhhjhhjhhjJ
-                   .hhjhhjhhjjJ
-                   FhhhjhjhhjjF
-                   ..hjhhjhjjj.
-                   ...sHhjsss..
-                   ...shHjsss..
-                   ....Hhj.....
-                   ....xxz.....
-                   ............'''))),
+    head=((0, R('''....HHHhh....
+                   ..HH**hhhhj..
+                   .HH*HHhhhhhj.
+                   .HHHhhhhhhhjJ
+                   .HhhffffffhjJ
+                   .Fhfffffffhj.
+                   .Fsf^fff^fsF.
+                   .ssfefffefss.
+                   ..ppffFffpp..
+                   ...sfffffshj.
+                   ....sffsshHj.
+                   .........hHj.
+                   .........Hhj.
+                   .........xxz.''')),
+          (0, R('''....HHHhh....
+                   ...HH**hhhh..
+                   ..HH*HHhhhhj.
+                   .HHHhhhhhhhj.
+                   .HHhhhhhhfff.
+                   .Hhhjhhhjfff.
+                   .hhjhhjsff^f.
+                   .jhjFfjssfeff
+                   ..jj.ssfffpp.
+                   .....sssfff..
+                   ......sssff..
+                   .............
+                   .............
+                   .............''')),
+          (0, R('''....HHHhh....
+                   ..HH**hhhhj..
+                   .HH*HHhhhhhj.
+                   .HHHhhhhhhhjJ
+                   .HhhhjhhhjhjJ
+                   .HhhjhhjhhhjJ
+                   .Fhhjhhjhhjf.
+                   .shhjhhjhjjs.
+                   ..jhhhjhhjj..
+                   ...shHhjsss..
+                   ....sHhjss...
+                   .....Hhj.....
+                   .....hHj.....
+                   .....xxz.....'''))),
     over={0: (-5, 0, R('..tu..tu.. ..Tu..tU.. ..TTTTtu.. ..TtYYtU.. ..TTtttU..')), 1: (-3, 0, R('...tu.. ...tu.. ..TTtu. ..TttU. ..TttU.')), 2: (-5, 0, R('..tu..tu.. ...tutu... ....tu.... ...tutu... ..tu..tu..'))},
     low={0: (-5, 5, R('.TTttttuU. .TtttttuU. .TttuttuU.'))},
     rest={0: {'l': [(16, 30), (13, 33), (17, 35)], 'r': [(30, 30), (35, 29), (36, 24)]}, 1: {'r': [(21, 29), (27, 29), (33, 25)]}, 2: {'l': [(16, 30), (11, 29), (10, 24)], 'r': [(30, 30), (33, 33), (29, 35)]}},
     held={0: [('plumb', 'r', 0)], 1: [('plumb_s', 'r', 0)], 2: [('plumb', 'l', 0)]}, give='l',
-    faces={'squint': [(7, 6, R('f')), (7, 7, R('ee'))]},
+    faces={'squint': [(7, 6, R('fff fee'))]},
     task=[{}, {'face': 'squint', 'head': (1, 0)}, {'face': 'squint', 'head': (1, 0), 'things': [('plumb_l', 'r', 0)]}, {'face': 'squint'}])
 
 # He has heard everything everybody has ever sung, and folds towels so as not to say so.
 TOWELS = R('.WWWWWWWw. WwwwwwwwwV .LLLLLLLl. WWWWWWWWwV wwwwwwwwwV .LLLLLLLl. WwwwwwwwvV')
 QUARTER['osmund'] = dict(
     build='stout_robe', skin='brown', H=('plaster', 5), A=('water', 3), C=('water', 2), X=('plaster', 5), sleeve='Aab', bare=.5, props={'towels': (TOWELS, (5, -3)), 'towels_s': (R('.WWWWw. Wwwwwv .LLLl. WWWWwv wwwwwv .LLLl. Wwwwvv'), (2, 5))},
-    head=((0, R('''...FFfff....
-                   ..FffffffS..
-                   .Fffffffffs.
-                   .fffffffffsS
-                   .fHHfffHHfsS
-                   .ff^fff^fssS
-                   Fsfefffefssf
-                   .HpffFffpsH.
-                   .HHhHHHHhHh.
-                   .HHHhmmhHHh.
-                   ..HHHHhhhh..
-                   ...hHhhhj...''')),
-          (0, R('''...FFfff...
-                   ..Ffffffff..
-                   .Fffffffff..
-                   .ffffffffff.
-                   .ffffffHHfF.
-                   .sffFssff^f.
-                   .ssfsssfeffF
-                   .hhssHffffff
-                   ..HHHHHhHHh.
-                   ..HHHHHHhmm.
-                   ...hHHHhhh..
-                   ....hhhhj...''')),
-          (0, R('''...FFfff....
-                   ..FffffffS..
-                   .Fffffffffs.
-                   .ffffffffssS
-                   .fffffffsssS
-                   Fffssssssssf
-                   sHhssssssshS
-                   .HHhhhhhhhh.
-                   .hHhhhhhhhj.
-                   ..hssssssj..
-                   ...ssssss...'''))),
+    drop=1,
+    head=((0, R('''....FFFff....
+                   ..FFFFfffff..
+                   .FFFffffffff.
+                   .FffffffffsS.
+                   .FfHHHfHHHfs.
+                   .Fsf^fff^fsF.
+                   .ssfefffefss.
+                   .HhpffFffphj.
+                   .HHHHHHHHHhj.
+                   .HHHhsffhHhj.
+                   ..HHHHhHHhj..
+                   ...HHhHhhj...
+                   ....hhhj.....''')),
+          (0, R('''....FFFff....
+                   ..FFFFFfff...
+                   .FFFffffffff.
+                   .Ffffffffffff
+                   .ffffffffHHH.
+                   .fffsfffff^f.
+                   .sffFfsssfeff
+                   .hhss.HHsfffp
+                   ..hHHHHHHHHh.
+                   ..HHHHHHHHsff
+                   ...HHHHHhHHh.
+                   ....HHHhHhh..
+                   .....hhhhj...''')),
+          (0, R('''....FFFff....
+                   ..FFFFfffff..
+                   .FFFfffffffs.
+                   .FfffffffffsS
+                   .ffffffffffss
+                   .Fffffffffssf
+                   .ssssssssssS.
+                   .HHhhhhhhhhj.
+                   .hHhhhhhhhjj.
+                   ..hssssssssj.
+                   ...sssssss...
+                   ....sssss....
+                   .............'''))),
     over={0: (-5, 0, R('.XXxffxxX. .XXx..xXX. .XX....XX. .Xx....Xx. .LL....LL.')), 1: (-3, 0, R('.XXxf.. .XXxx.. ..Xx... ..Xx... ..LL...')), 2: (-5, 0, R('.XXXxxxxX. .xXXXXXXx. ...xxxx...'))},
     rest={0: {'l': [(16, 30), (15, 33), (19, 34)], 'r': [(30, 30), (31, 33), (27, 34)]}, 1: {'r': [(21, 29), (24, 32), (29, 33)]}},
     held={0: [('towels', 'c', 0)], 1: [('towels_s', 'r', 0)]}, give='l',
@@ -199,42 +205,40 @@ QUARTER['osmund'] = dict(
 # One coin short since the first day: there is a gap on her frame, and she knows which.
 FRAME = R('TttttttttttU tRrRrRr.RrRU tvvvvvvvvvvU tLlLlLlLlLlU tvvvvvvvvvvU tYyYyYyYyYyU TttttttttttU')
 QUARTER['prudence'] = dict(
-    build='woman', skin='pale', H=('jet', 3), A=('chestnut', 2), C=('chestnut', 2), X=('soot', 1), sleeve='XxZ', line='Z', drop=1,
+    build='woman', skin='pale', H=('jet', 3), A=('chestnut', 2), C=('chestnut', 2), X=('soot', 1), sleeve='XxZ', line='Z',
     props={'frame': (FRAME, (6, -3)), 'frame_s': (R('tttttU tRr.rU tvvvvU tLlLlU tvvvvU tYyYyU tttttU'), (2, 3))},
-    head=((0, R('''....HHhj...
-                   ....HhhjJ..
-                   ...HHhhjj..
-                   .HHhhHhhhj.
-                   HHhhjfjhhhj
-                   HhjffffffhJ
-                   hjffffffsjJ
-                   hff^fff^fsj
-                   .ffefffefs.
-                   .sfffFfffs.
-                   ..sfmmffs..
-                   ...sfffs...''')),
-          (0, R('''.HHh.......
-                   HHhhj......
-                   Hhhj.HHhh..
-                   .hjHHhhhhh.
-                   .HHhhhhhfff
-                   .Hhhjhhffff
-                   .hhjFfsff^f
-                   .jjssfsfeff
-                   ....ssfffff
-                   .....sfffm.
-                   ......sff..''')),
-          (0, R('''....HHhj...
-                   ...HHhhjJ..
-                   ...HhjhjJ..
-                   .HHhjjjhhj.
-                   HHhhhhhhhjJ
-                   HhhjhhjhhjJ
-                   hhjhhhhjhjJ
-                   hjhhjhjhjjJ
-                   .jhjhhjhjJ.
-                   ..jjssjjJ..
-                   ...sssss...'''))),
+    head=((0, R('''.....HHhj....
+                   .....H*hjJ...
+                   ....HHhhjj...
+                   ..HH**Hhhhj..
+                   .HH*HHjhhhhj.
+                   .HHhhffjhhhj.
+                   .Hhfffffffhj.
+                   .hsf^fff^fsj.
+                   .hsfefffefsj.
+                   ..hpfffffpj..
+                   ....sfffs....''')),
+          (0, R('''.HHh.........
+                   HH*hj........
+                   Hhhj.HHhh....
+                   .hjHH**hhhh..
+                   ..HH*HHhhhff.
+                   .HHhhhhhjfff.
+                   .Hhhjhhjff^f.
+                   .hhjFfjssfeff
+                   ..jj.ssffffp.
+                   .......ssff..''')),
+          (0, R('''.....HHhj....
+                   .....H*hjJ...
+                   ....HHhhjj...
+                   ..HH*jjjhhj..
+                   .HHHhhhhhhhj.
+                   .HHhhjhhhhhjJ
+                   .HhhjhhhjhjJ.
+                   .hhjhhjhhhjj.
+                   ..jhjhhjhjj..
+                   ...jjsssjj...
+                   ....sssss....'''))),
     over={0: (-4, 0, R('.WWffWw. ..WWWw.. ...ww...')), 1: (-3, 0, R('...Wf.. ...WWw.')), 2: (-4, 0, R('.WWWWWw.'))},
     rest={0: {'l': [(18, 29), (15, 32), (18, 34)], 'r': [(28, 29), (32, 32), (29, 34)]}, 1: {'r': [(21, 29), (25, 33), (29, 33)]}},
     held={0: [('frame', 'c', 0)], 1: [('frame_s', 'r', 0)]}, give='l',
@@ -252,35 +256,35 @@ QUARTER['tilly'] = dict(
                    ..XXXxxxxxzz..
                    .XXxxxxxxxxzz.
                    .zzzzzzzzzzzz.
-                   ..HhhhhhhhhjJ.
-                   ..HhffffffshJ.
-                   ..hf^fff^fsj..
-                   .hhfefffefsjj.
-                   .HjpsffspssHj.
-                   .hj.ffmmfs.hj.
+                   ..HhfffffhhJ..
+                   ..hfffffffhj..
+                   ..sf^fff^fsj..
+                   .Hsfefffefshj.
+                   .Hhppfffpphhj.
+                   .hj.sfffs.jhj.
                    .Yo........Yo.
                    .hj........hj.''')),
-          (0, R('''....XXXxx....
-                   ..XXXxxxxz...
-                   .XXxxxxxxxzz.
-                   .zzzzzzzzzzz.
-                   ..HHhhhhhff..
-                   ..Hhhhhjfff..
-                   ..hhhjsff^f..
-                   ..hHhjsffeff.
-                   ...Hhj.spfff.
-                   ...hhj.sffm..
-                   ...Yo........
-                   ...hj........''')),
+          (0, R('''....XXXxx.....
+                   ..XXXxxxxz....
+                   .XXxxxxxxxzz..
+                   .zzzzzzzzzzz..
+                   ..HHhhhhhff...
+                   ..Hhhhhhjfff..
+                   ..hhhjhjff^f..
+                   ..hHhjjssfeff.
+                   ...Hhj.sffpp..
+                   ...hhj..sff...
+                   ...Yo.........
+                   ...hj.........''')),
           (0, R('''....XXXxxz....
                    ..XXXxxxxxzz..
                    .XXxxxxxxxxzz.
                    .zzzzzzzzzzzz.
-                   ..HhhhjjhhhjJ.
-                   ..HhhhjjhhhhJ.
-                   ..HhhhjjhhhhJ.
-                   .hhhhhjjhhhjj.
-                   .Hj.jjssjj.Hj.
+                   ..HHhhhhhhjJ..
+                   ..HhhhjhhhhJ..
+                   ..HhhjhhhjhJ..
+                   .hhhjhhjhhhjj.
+                   .Hj.jhhjjj.Hj.
                    .hj..ssss..hj.
                    .Yo........Yo.
                    .hj........hj.'''))),

@@ -10,42 +10,46 @@ HOMES['home_lampman'] = dict(
     build='bent', skin='fair', H=('mist', 5), A=('canvas', 3), C=('timber', 2), X=('soot', 3), bare=.5, sit='mug', bowed=1,
     key={**FLAME, '6': C('gilt', 4), '7': C('gilt', 2), '8': C('gilt', 1), '5': C('mist', 5), '9': (C('flame', 4), C('flame', 4))},
     props={'can': OIL_CAN, 'lamp': PIT_LAMP, 'rag': (R('.Ww. WWwv wWvv .wv.'), (2, 1))},
-    head=((-1, R('''....FFFff....
-                    ..FFfffffss..
-                    .FfffffffffS.
-                    .uuuuuuuuuuu.
-                    HU565uU565uUj
-                    HhU6uuuU6uUhj
-                    HhWWWffWWWshj
-                    .hf^fff^fsjj.
-                    ..fefffefss..
-                    ..pffFffps...
-                    ..HHHHHhhj...
-                    ..HhmmmHhj...
-                    ...hhhhj.....''')),
-          (-1, R('''....FFff....
-                    ...FFfffff..
-                    ..Ffffffff..
-                    .uuuuuuuuu..
-                    HHhhUuuU565.
-                    HhhhhfffU6..
-                    .Hhhfff^WWf.
-                    .hhjsffefff.
-                    ..jssfpfffFf
-                    ...jssHHHhf.
-                    ....jHhhmm..
-                    .....hhhj...''')),
-          (0, R('''...FFFffff...
-                   ..FFffffffs..
+    drop=1,
+    head=((0, R('''....FFFff....
+                   ..FFFFfffff..
+                   .FFfffffffss.
+                   .uuuuuuuuuuu.
+                   HU565UuU565Uj
+                   HhU6UuuuU6Uhj
+                   HhsWWWfWWWshj
+                   .hsf^fff^fsj.
+                   .hsfefffefsj.
+                   ..ppfffffpp..
+                   ..HHHsffHHj..
+                   ..HHhhhhhhj..
+                   ...hhhhhj....''')),
+          (0, R('''....FFFff....
+                   ..FFFFFfff...
+                   .FFffffffff..
+                   .uuuuuuuuuuu.
+                   HHhhhUuuU565.
+                   HhhhhhffU6U..
+                   .HhhhhhffWWW.
+                   .Hhhhhhjff^f.
+                   .hhhjFfssfeff
+                   ..hj.ssfffpp.
+                   .....sHHHsff.
+                   .....HHhhhhh.
+                   ......hhhhj..''')),
+          (0, R('''....FFFff....
+                   ..FFFFfffff..
                    .FFfffffffss.
                    .uuuuuuuuuuu.
                    HHhUUUUUUUhhj
                    HhHhhhhhhhhhj
-                   .HhhHhHhhjjj.
-                   ..fhhjhjhjs..
-                   ...jhhhjjj...
+                   .HhhHhHhhhhj.
+                   .fhhhjhhjhjf.
+                   ..shhjhhjjs..
+                   ...jjhhjjj...
                    ...ssssssS...
-                   ....sssss....'''))),
+                   ....sssss....
+                   .............'''))),
     over={0: (-4, 0, R('..X..x.. ..XXxx.. .XXxxxz. .Xxxxxz. .Xx77xz.')), 1: (-3, 0, R('...X... ...Xxx. ...Xxxz ...Xxxz .zzxxxz')), 2: (-4, 0, R('..X..z.. ...Xx... ..X..z.. ........ .zzxxzz.'))},
     low={0: (-4, 4, R('.Xxxxxz. .Xxxxxz. .Xxxxxzz XXxxxxxz')), 1: (0, 4, R('Xxxz Xxxz Xxxz Xxxxz'))},
     rest=HANGS, held={0: [('can', 'l', 0)], 1: [('can', 'r', 0)], 2: [('can', 'r', 0)]}, give='r',
@@ -57,39 +61,42 @@ HOMES['home_lampman'] = dict(
 # Dagny's father, who stood at the winding engine for thirty years and has never been down himself: big hands, a clean collar.
 HOMES['home_winder'] = dict(
     build='stout', skin='tan', H=('mist', 5), A=('slate', 4), C=('umber', 2), X=('hide', 3), bare=.5, sit='talk', over=BRACES, bowed=1,
-    head=((0, R('''...XXXxxx....
-                   .XXXXxxxxxz..
-                   XXXxxxxxxxzz.
+    head=((0, R('''....XXXxx....
+                   ..XXXXxxxxz..
+                   .XXXxxxxxxxz.
+                   XXXxxxxxxxxzz
                    .zzzzzzzzzzz.
-                   HhffffffffshJ
-                   HhWWWffWWWshj
-                   .hf^fff^fsjj.
-                   .sfefffefsSj.
-                   ..fffFffffs..
-                   ..HHHhHhhhj..
-                   .HHhhmmhhhjj.
-                   ..j.sffs..j..
-                   ....ssss.....''')),
-          (0, R('''..XXXXxx....
-                   .XXXXxxxx...
-                   XXXxxxxxxxx.
-                   ..zzzzzzzzzz
-                   .HHhhfffff..
-                   .HhhhFfWWW..
-                   ..hhsfff^ff.
-                   ..hjsffefff.
-                   ...jsfffffFf
-                   ....ssHHHHf.
-                   ....sHHhhhh.
-                   ....sssffj..''')),
-          (0, R('''...XXXxxx....
-                   .XXXXxxxxxz..
-                   XXXxxxxxxxzz.
-                   .XXxxxxxxxz..
+                   HhhfffffffhhJ
+                   HhsWWWfWWWshj
+                   .hsf^fff^fsj.
+                   .hsfefffefsj.
+                   ..ppffFffpp..
+                   ..HHHHHHHHj..
+                   .HHhhsffhhhj.
+                   ..hj.sff.hj..''')),
+          (0, R('''...XXXXxx....
+                   ..XXXXxxxx...
+                   .XXXxxxxxxxx.
+                   .XXxxxxxxxxxx
+                   ..zzzzzzzzzzz
+                   .HHhhhhhffff.
+                   .HhhhhhhfWWW.
+                   .Hhhhhhjff^f.
+                   .hhhjFfssfeff
+                   ..hj.ssfffpp.
+                   ....HHHHHHHh.
+                   ....HHhhhsff.
+                   .....hhj.sff.''')),
+          (0, R('''....XXXxx....
+                   ..XXXXxxxxz..
+                   .XXXxxxxxxxz.
+                   XXXxxxxxxxxzz
+                   .XXxxxxxxxxz.
                    .zzzzzzzzzzz.
                    .HHhHhhhhhhj.
-                   .HhhhhhhhhjJ.
-                   ..fhhhjhhjs..
-                   ...jhhhjjj...
+                   .HhhhhhhhhhjJ
+                   .fhhhjhhjhjf.
+                   ..jhhjhhjjj..
                    ...ssssssS...
+                   ....sssss....
                    ....sssss....'''))))

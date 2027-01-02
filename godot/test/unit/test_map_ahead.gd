@@ -97,7 +97,7 @@ func test_a_world_started_over_finds_the_dark_it_is_built_under() -> void:
 
 ## The painting of the chapter the hero is in lies on that table with its
 ## name, for a hero who is somewhere in the story; on the way back to the title
-## the table is bare.
+## no bare table shows, only the dark the title rises out of.
 func test_the_dark_shows_the_heros_chapter() -> void:
 	var seen := GameState.title_seen
 	var night := GameState.progression.prologue
@@ -109,6 +109,7 @@ func test_the_dark_shows_the_heros_chapter() -> void:
 		assert_eq(words.map(func(label: Label) -> String: return label.text), [] if case[2] < 0 else [SlotCard.chapter(case[2])], "%s" % [case])
 		var plates := cover.find_children("*", "TextureRect", true, false)
 		assert_eq(plates.map(func(plate: TextureRect) -> Texture2D: return plate.texture), [] if case[2] < 0 else [ChapterScreen.plate_of(case[2])], "%s: its painting" % [case])
+		assert_eq(cover._table.color == Iris.DARK, case[2] < 0, "%s: the title's dark" % [case])
 		cover.get_parent().free()
 	GameState.title_seen = seen
 	GameState.progression.prologue = night

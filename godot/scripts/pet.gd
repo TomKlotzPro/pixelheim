@@ -102,6 +102,8 @@ var _look_left := 0.0
 var _shadow: Sprite2D
 var _face: Texture2D
 var _by_bed := NO_CELL
+## Where somebody has it wait till they say otherwise (LavaCourse).
+var waits_at := NO_CELL
 var _abed := false
 ## How it fights at its age (Pets.fights).
 var fights := {}
@@ -368,9 +370,10 @@ func _give_way(to: Vector2, delta: float) -> void:
 		global_position = global_position.move_toward(out, HURRY * delta)
 
 
-## Where it waits by itself, however far the hero goes in this room, or NO_CELL.
+## Where it waits by itself, however far the hero goes in this room, or NO_CELL:
+## here, where it was told to (the children's stones, which one so large hid).
 func _bides() -> Vector2i:
-	return NO_CELL
+	return waits_at
 
 
 ## Where it goes beside a hero at `hero`: behind them, on the side it is on

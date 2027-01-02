@@ -143,7 +143,7 @@ func _ticks(count: int) -> void:
 
 
 ## Whether the screen is on its way somewhere: the dark of a door, a sleep
-## or a new map (Crossing._fade_rect), a change of place waiting on the
+## or a new map (Iris), a change of place waiting on the
 ## music's hush, a screen that asked for a reload (Screen.reload_world), no
 ## world at all between two, or the title's veil lifting after one.
 func fading() -> bool:

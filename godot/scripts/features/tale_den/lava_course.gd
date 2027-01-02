@@ -10,6 +10,10 @@ const HOP_S := 0.2
 const HOP_PX := 11.0
 ## Held down, a key hops again after so long.
 const AGAIN_S := 0.3
+## Two keys pressed this close are one hop, aslant.
+const TOGETHER_S := 0.07
+## Where the hero's animal waits, off the stones.
+const PET_WAITS := NightGuard.FROM + Vector2i(3, 2)
 const GHOST := Color(0.72, 0.84, 1.0, 0.5)
 ## Dead at least so long: the words said of it are read before the next.
 const DEAD_S := 1.5
@@ -24,6 +28,8 @@ var sunk := {}
 var _stones := {}
 var _hopping := false
 var _rest := 0.0
+## How long a key has been down since the last hop.
+var _leaning := 0.0
 ## The key that walked them onto the first stone is still down: it hops nowhere.
 var _held_over := false
 ## Stepped off it: it takes them again once they have been away.
@@ -50,8 +56,11 @@ func _ready() -> void:
 	_clear()
 
 
-## Whoever stands on the course steps down to the bank to watch.
+## Whoever stands on the course steps down to the bank to watch, and the animal
+## waits by the well's side.
 func _clear() -> void:
+	if world.pet != null:
+		world.pet.waits_at = PET_WAITS
 	for villager: Npc in get_tree().get_nodes_in_group("npcs"):
 		var at := NightGuard.FROM - villager.cell
 		if not villager.away and -at.y in [0, 1] and at.x in range(NightGuard.LANES[0].length()) and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
@@ -90,22 +99,25 @@ func _physics_process(delta: float) -> void:
 	if _hopping:
 		return
 	var way := _pressed()
+	_leaning = _leaning + delta if way != Vector2i.ZERO else 0.0
 	if way == Vector2i.ZERO:
 		_rest = minf(_rest, 0.0)
 		_held_over = false
-	elif _rest <= 0.0 and not _held_over:
+	elif _rest <= 0.0 and not _held_over and (_leaning > TOGETHER_S or way.x != 0 and way.y != 0):
 		_hop(way)
 
 
+## The way the keys go, one of the eight (Tom: the next stone was aslant).
 func _pressed() -> Vector2i:
 	if pressed != Vector2i.ZERO:
 		var way := pressed
 		pressed = Vector2i.ZERO
+		_leaning = AGAIN_S
 		return way
 	var keys := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if keys.length() < 0.5:
 		return Vector2i.ZERO
-	return Vector2i(int(signf(keys.x)), 0) if absf(keys.x) >= absf(keys.y) else Vector2i(0, int(signf(keys.y)))
+	return Vector2i(Vector2.from_angle(snappedf(keys.angle(), PI / 4.0)).round())
 
 
 func _hop(way: Vector2i) -> void:
@@ -224,6 +236,8 @@ func _hold(held: bool) -> void:
 
 
 func _exit_tree() -> void:
+	if is_instance_valid(world) and is_instance_valid(world.pet):
+		world.pet.waits_at = Pet.NO_CELL
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if is_instance_valid(world) and world.is_inside_tree() else []:
 		if villager.gather_at.y == NightGuard.FROM.y + 2 and villager.data["id"] not in [NightGuard.PIP, NightGuard.NELL]:
 			villager.gather_at = Npc.NOWHERE
