@@ -5901,6 +5901,10 @@ msgid "A fine piece's French name no longer stacks two « de », and a door's na
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A finished game isn't finished. Of an evening, by the shrine, Maren asks for that night again: tell it her another way and you play it, in your own village, with your own people. Your game waits as you left it, and your journal keeps a picture of each"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fire on the snow glows amber to its very edge, the roads that climb are worn like roads, and the Mirefen's is the marsh's own peat."
 msgstr ""
 
@@ -9869,6 +9873,10 @@ msgid "Nobody lives on the Far Isle, but it has a post box, and somebody rows ou
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nobody sleeps through the bells any more: the whole village is up, and at its post"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr ""
 
@@ -10278,6 +10286,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Once the Tidecaller is down, Bram leaves his wall and walks to Blackiron with you, if you'll have him: he talks on the road, fights with a cheese, and gets back up when he falls"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Once the story is over the post comes for you, for once: a sack at your own door, and cards from people who know you, each about something you really did"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12101,6 +12113,10 @@ msgid "Teeth and Claws"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Tell It Again"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Ten at a Time"
 msgstr ""
 
@@ -13033,6 +13049,10 @@ msgid "The game has sound: hits, heals, coins, level-ups, loot drops"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The game is a little over two megabytes lighter to load"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The game is live on the web, with auto-deploys on every change"
 msgstr ""
 
@@ -13225,6 +13245,10 @@ msgid "The last five homes are furnished: the round playhouse with its stage, th
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The last night can be lived in three ways now, and it goes by who you have become: hold the square when the bells ring, climb the mountain with a whole country behind you, or a third that nobody will tell you about. It is for whoever reads everything and talks to everybody"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr ""
 
@@ -13366,6 +13390,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The mini-map no longer hides under the sound and settings buttons"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The morning after is yours to settle too, and the village has its own way of saying what it thinks of it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13566,6 +13594,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The rims' trees off the screen are no longer sorted and drawn every frame, so a frame by the Deepwood costs up to 0.4 ms less in the browser, with every picture as before"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The river runs on under the trees of the Deepwood and into the Mirefen, instead of stopping at a rock"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14693,6 +14725,10 @@ msgid "Who Has Work"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Whoever agrees to join you walks to the village while you watch, horse and all, instead of vanishing"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
 msgstr ""
 
@@ -14714,6 +14750,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whoever wears the crown can hire a guard: go to the council table in your castle's hall, and sign. The captain first, then a pair of twins, a grandmother, a very large man, and somebody who is always late"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever you have helped comes when the bells ring: your guard, your recruits, a banner from every town that joined you. Each of them knows one thing to do against a dragon, and you are the one who calls it, in time if you can"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14786,6 +14826,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "With a bucket in hand, the arrow points to the nearest home still burning, and the line above the dock says to pour it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "With a crown you needn't wait for him. There is an order to give on the great map, for the first time, and the column leaves at dusk, by lantern"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -15046,6 +15090,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your own door opens to you whichever side of the street you come from"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your pages turn from one to another by their own key, without closing anything; and out at sea, the golden arrow knows the way home"
 msgstr ""
 
 #: assets/data/changelog.json

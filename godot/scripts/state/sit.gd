@@ -182,4 +182,3 @@ static func close(state: Node) -> void:
 	var seen: Array = state.progression.story_seen
 	state.progression.story_seen.assign(seen.filter(func(id: String) -> bool: return not id.begins_with(MARK)))
 	state.mark_seen(Finale.WAY + Finale.SIT)
-

@@ -1,6 +1,24 @@
 {
   "releases": [
     {
+      "version": "0.538.0",
+      "date": "2027-01-02",
+      "codename": "Tell It Again",
+      "notes": [
+        "The last night can be lived in three ways now, and it goes by who you have become: hold the square when the bells ring, climb the mountain with a whole country behind you, or a third that nobody will tell you about. It is for whoever reads everything and talks to everybody",
+        "Whoever you have helped comes when the bells ring: your guard, your recruits, a banner from every town that joined you. Each of them knows one thing to do against a dragon, and you are the one who calls it, in time if you can",
+        "With a crown you needn't wait for him. There is an order to give on the great map, for the first time, and the column leaves at dusk, by lantern",
+        "The morning after is yours to settle too, and the village has its own way of saying what it thinks of it",
+        "Once the story is over the post comes for you, for once: a sack at your own door, and cards from people who know you, each about something you really did",
+        "A finished game isn't finished. Of an evening, by the shrine, Maren asks for that night again: tell it her another way and you play it, in your own village, with your own people. Your game waits as you left it, and your journal keeps a picture of each",
+        "Nobody sleeps through the bells any more: the whole village is up, and at its post",
+        "The river runs on under the trees of the Deepwood and into the Mirefen, instead of stopping at a rock",
+        "Your pages turn from one to another by their own key, without closing anything; and out at sea, the golden arrow knows the way home",
+        "Whoever agrees to join you walks to the village while you watch, horse and all, instead of vanishing",
+        "The game is a little over two megabytes lighter to load"
+      ]
+    },
+    {
       "version": "0.537.0",
       "date": "2027-01-02",
       "codename": "Made by You",

@@ -5901,6 +5901,10 @@ msgid "A fine piece's French name no longer stacks two « de », and a door's na
 msgstr "Le nom d'une belle pièce n'enchaîne plus deux « de », et la plaque d'une porte reste entière en haut de l'écran"
 
 #: assets/data/changelog.json
+msgid "A finished game isn't finished. Of an evening, by the shrine, Maren asks for that night again: tell it her another way and you play it, in your own village, with your own people. Your game waits as you left it, and your journal keeps a picture of each"
+msgstr "Une partie finie ne l'est pas vraiment. Le soir, près du sanctuaire, Maren redemande cette nuit-là : racontez-la-lui autrement, et vous la jouez, dans votre village, avec vos gens. Votre partie vous attend comme vous l'avez laissée, et votre journal garde une image de chaque façon"
+
+#: assets/data/changelog.json
 msgid "A fire on the snow glows amber to its very edge, the roads that climb are worn like roads, and the Mirefen's is the marsh's own peat."
 msgstr "Un feu sur la neige brille ambré jusqu'à son bord, les routes qui montent sont usées comme de vraies routes, et celle des Marais de Fange a la couleur de la tourbe."
 
@@ -9869,6 +9873,10 @@ msgid "Nobody lives on the Far Isle, but it has a post box, and somebody rows ou
 msgstr "Personne n'habite l'île lointaine, mais elle a une boîte aux lettres, et quelqu'un vient la relever tous les jours, à la rame, de l'autre côté de la brume. En neuf ans, il n'y a jamais rien eu dedans"
 
 #: assets/data/changelog.json
+msgid "Nobody sleeps through the bells any more: the whole village is up, and at its post"
+msgstr "Plus personne ne dort pendant que les cloches sonnent : tout le village est debout, à son poste"
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours aussi définitif que ça l'est."
 
@@ -10279,6 +10287,10 @@ msgstr "Une fois le Gardien du Filon tombé, la cage à minerai vous remonte jus
 #: assets/data/changelog.json
 msgid "Once the Tidecaller is down, Bram leaves his wall and walks to Blackiron with you, if you'll have him: he talks on the road, fights with a cheese, and gets back up when he falls"
 msgstr "L'Appelle-Marée vaincu, Bram quitte son mur et vous accompagne jusqu'à Fernoir, si vous voulez de lui : il bavarde en route, se bat avec un fromage, et se relève quand il tombe"
+
+#: assets/data/changelog.json
+msgid "Once the story is over the post comes for you, for once: a sack at your own door, and cards from people who know you, each about something you really did"
+msgstr "Et quand l'histoire est finie, pour une fois, le courrier est pour vous : un sac devant votre porte, et des cartes de gens qui vous connaissent, chacune sur une chose que vous avez vraiment faite"
 
 #: assets/data/changelog.json
 msgid "Once the story is over, the last night of every Reach year is Lantern Night: the town keeps a festival, the lamps wait in the dark, and Fafnyr crosses the stars to light every one of them (Esc skips it; with Reduce motion they all light at once)"
@@ -12101,6 +12113,10 @@ msgid "Teeth and Claws"
 msgstr "Crocs et griffes"
 
 #: assets/data/changelog.json
+msgid "Tell It Again"
+msgstr "Racontez-la encore"
+
+#: assets/data/changelog.json
 msgid "Ten at a Time"
 msgstr "Dix d'un coup"
 
@@ -13033,6 +13049,10 @@ msgid "The game has sound: hits, heals, coins, level-ups, loot drops"
 msgstr "Le jeu a du son : coups, soins, pièces, montées de niveau, butin qui tombe"
 
 #: assets/data/changelog.json
+msgid "The game is a little over two megabytes lighter to load"
+msgstr "Le jeu pèse un peu plus de deux mégaoctets de moins à charger"
+
+#: assets/data/changelog.json
 msgid "The game is live on the web, with auto-deploys on every change"
 msgstr "Le jeu est en ligne, avec un déploiement automatique à chaque changement"
 
@@ -13225,6 +13245,10 @@ msgid "The last five homes are furnished: the round playhouse with its stage, th
 msgstr "Les cinq dernières maisons sont meublées : le théâtre rond et sa scène, la maison bleue et ses géraniums, la maison de Dagny à Blackiron, et les deux salles de garde de Greyhold, où le temps s'est arrêté"
 
 #: assets/data/changelog.json
+msgid "The last night can be lived in three ways now, and it goes by who you have become: hold the square when the bells ring, climb the mountain with a whole country behind you, or a third that nobody will tell you about. It is for whoever reads everything and talks to everybody"
+msgstr "La dernière nuit peut maintenant se vivre de trois façons, selon votre chemin jusque-là : tenir la place quand les cloches sonnent, monter sur la montagne avec tout un pays derrière vous, ou une troisième dont personne ne vous parlera. Elle est pour qui lit tout et parle à tout le monde"
+
+#: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr "Le registre garde son texte dans son cadre et porte le nom de l'époque : Chantiers du village, Travaux du bourg, Commandes de la cité"
 
@@ -13367,6 +13391,10 @@ msgstr "La mini-carte connaît les repères : des points dorés marquent la fo
 #: assets/data/changelog.json
 msgid "The mini-map no longer hides under the sound and settings buttons"
 msgstr "La mini-carte ne se cache plus sous les boutons du son et des réglages"
+
+#: assets/data/changelog.json
+msgid "The morning after is yours to settle too, and the village has its own way of saying what it thinks of it"
+msgstr "Le lendemain matin aussi, c'est à vous de décider, et le village a sa façon à lui de dire ce qu'il en pense"
 
 #: assets/data/changelog.json
 msgid "The morning after the Night of Bells, Morvax waits by the fountain with Maren's letter and one question: do they want him back?"
@@ -13567,6 +13595,10 @@ msgstr "La crête entre les régions apparaît là où vous l'avez vue, les rela
 #: assets/data/changelog.json
 msgid "The rims' trees off the screen are no longer sorted and drawn every frame, so a frame by the Deepwood costs up to 0.4 ms less in the browser, with every picture as before"
 msgstr "Les arbres des rebords hors de l'écran ne sont plus triés ni dessinés à chaque image : près des Bois-Profonds, une image coûte jusqu'à 0,4 ms de moins dans le navigateur, sans rien changer à ce qu'on voit"
+
+#: assets/data/changelog.json
+msgid "The river runs on under the trees of the Deepwood and into the Mirefen, instead of stopping at a rock"
+msgstr "La rivière continue sous les arbres des Bois-Profonds et jusque dans les Marais de Fange, au lieu de s'arrêter contre un rocher"
 
 #: assets/data/changelog.json
 msgid "The river's foam turns over a pixel at a time, and a post's ring on still water frays in as it frays out"
@@ -14693,6 +14725,10 @@ msgid "Who Has Work"
 msgstr "Qui a du travail"
 
 #: assets/data/changelog.json
+msgid "Whoever agrees to join you walks to the village while you watch, horse and all, instead of vanishing"
+msgstr "Qui accepte de vous rejoindre part à pied vers le village, sous vos yeux, cheval compris, au lieu de disparaître"
+
+#: assets/data/changelog.json
 msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
 msgstr "Ceux qui sont venus entendre votre nouveau nom repartent comme tout le monde : un dernier regard, un mot, et chacun rentre à pied"
 
@@ -14715,6 +14751,10 @@ msgstr "Tous ceux qui vous parlent ont un visage : soixante-dix, dessinés un 
 #: assets/data/changelog.json
 msgid "Whoever wears the crown can hire a guard: go to the council table in your castle's hall, and sign. The captain first, then a pair of twins, a grandmother, a very large man, and somebody who is always late"
 msgstr "Qui porte la couronne peut engager une garde : allez à la table du conseil, dans la grande salle de votre château, et signez. D'abord le capitaine, puis des jumeaux, une grand-mère, un très grand gaillard, et quelqu'un qui est toujours en retard"
+
+#: assets/data/changelog.json
+msgid "Whoever you have helped comes when the bells ring: your guard, your recruits, a banner from every town that joined you. Each of them knows one thing to do against a dragon, and you are the one who calls it, in time if you can"
+msgstr "Ceux que vous avez aidés viennent quand les cloches sonnent : votre garde, vos recrues, une bannière de chaque ville ralliée. Chacun sait faire une chose contre un dragon, et c'est vous qui l'appelez, à temps si possible"
 
 #: assets/data/changelog.json
 msgid "Whoever you talk to turns to face you. The hole in the ice can be fished from every side, fur boots hold on black ice, and a runaway cart flattens whatever stands before it"
@@ -14787,6 +14827,10 @@ msgstr "Avec Réduire les animations, les gains apparaissent en fondu sur place"
 #: assets/data/changelog.json
 msgid "With a bucket in hand, the arrow points to the nearest home still burning, and the line above the dock says to pour it"
 msgstr "Un seau à la main, la flèche montre la maison en feu la plus proche, et la ligne au-dessus du dock dit de le verser"
+
+#: assets/data/changelog.json
+msgid "With a crown you needn't wait for him. There is an order to give on the great map, for the first time, and the column leaves at dusk, by lantern"
+msgstr "Avec une couronne, rien ne vous oblige à l'attendre. Sur la grande carte, il y a pour la première fois un ordre à donner, et la colonne part à la tombée du jour, à la lanterne"
 
 #: assets/data/changelog.json
 msgid "With the four keepsakes home, Maren tells it all at the shrine and gives you her fifth letter: it has an address now"
@@ -15047,6 +15091,10 @@ msgstr "Votre apparence vous suit partout : dans le monde, en combat, sur le m
 #: assets/data/changelog.json
 msgid "Your own door opens to you whichever side of the street you come from"
 msgstr "Votre porte s'ouvre à vous, d'où que vous arriviez dans la rue"
+
+#: assets/data/changelog.json
+msgid "Your pages turn from one to another by their own key, without closing anything; and out at sea, the golden arrow knows the way home"
+msgstr "On passe d'une de vos pages à l'autre avec sa touche, sans rien refermer ; et en mer, la flèche dorée sait rentrer"
 
 #: assets/data/changelog.json
 msgid "Your shadow stopped following you around like a curse: figures lost the double-dark contact blob and keep one honest sun shadow, with softer shade everywhere"
