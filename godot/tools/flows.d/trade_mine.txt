@@ -1,0 +1,24 @@
+# Mining (features/trade_mine): its flows, as in tools/flows.txt.
+# Garrick's first lesson, its block asked of the rock and come away whole: he has only to be shown it.
+mine-whole | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot | mine=blackiron.superb.\+5.cart tale=mining_1:whole.due | town story
+# Less a corner, he has something to say of the corner.
+mine-corner | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot:good | mine=blackiron.good.\+3.cart tale=mining_1:corner.due | town story
+# In crumbs, it is asked again: there is another block behind it.
+mine-crumbs | --map blackiron --at 33,18 --day 3 --hour 11:00 --tale mining_1:block --mine blackiron:bot:poor | mine=blackiron.poor open=dialogue_box tale=mining_1:block.* | town story
+# E on the face, from the ground in front of it, and Esc: nothing of it is kept.
+mine-left | --map blackiron --at 33,17 --day 3 --hour 11:00 --tale mining_1:block --keys w,e,wait,e,wait,esc,wait --wait 0.4 | mine= open=none tale=mining_1:block.* | town story
+# Nobody has shown the hero how: it is rock.
+mine-untaught | --map blackiron --at 33,17 --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | open=none mine= | town story
+# He is told he has his hammer, and the trade is the hero's.
+mine-told | --map blackiron --at 34,17 --day 3 --hour 11:00 --tale mining_1:whole --talk-to mines_garrick --keys e,wait,e,wait | tale=mining_1:told open=.* | town story
+# The fall, down the shaft, and the cart under it.
+mine-fall | --map shafts --at 28,28 --day 3 --tale mining_2:block --mine fall:bot alone | mine=fall.superb.\+9.cart tale=mining_2:cart.due | dungeon story
+# The heart of Blackiron.
+mine-heart | --map shafts --at 12,28 --day 3 --tale mining_3:block --mine heart:bot alone | mine=heart.superb.\+10.cart tale=mining_3:heart.due | dungeon story
+# The light behind the last block: E goes in, and among the crystals there is somebody to tell.
+mine-heart-in | --map shafts --at 12,27 --day 3 --tale mining_3:heart alone --mine heart:opened --keys w,e,wait --wait 1.5 | map=mine_heart cell=\(4, 15\) singers=0.of.8 | dungeon travel story
+mine-heart-seen | --map mine_heart --at 11,15 --day 3 --tale mining_3:heart --walk r,r,r,r,r --wait 0.5 | tale=mining_3:tell.* singers=[1-8].of.8.* | dungeon story
+# Its name over it, and the hero's share in the cart that waited.
+mine-share | --map shafts --at 28,27 --day 3 --tale mining_3:told alone --mine fall:opened:70,heart:opened:65 --keys w,e,wait --wait 0.5 | mine=board floats=Blackiron.Ore.x\d plate=Your.share.* | dungeon story
+# What was dug lies by Hilda's wall the next morning.
+mine-heap | --map town --town-tier 2 --at 62,20 --day 3 --hour 11:00 --mine blackiron:opened:6 | mine=heap | town

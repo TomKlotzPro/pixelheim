@@ -1,0 +1,62 @@
+{
+  "about": "Mining's master piece: the heart of Blackiron, and what is behind it (features/trade_mine). How to read a tale: tale_last_bucket.json.",
+  "id": "mining_3",
+  "title": "Lower, and to the Left",
+  "who": "mines_garrick",
+  "trade": {"id": "mining", "step": 3},
+  "when": [{"kind": "road", "gateId": "bridge"}],
+  "order": 2,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mines_garrick",
+      "lines": [
+        "Every seam comes from somewhere. My master looked for where. So did hers.",
+        "They both said: lower, and to the left. They were both wrong, or both tired."
+      ],
+      "choices": [
+        {"id": "yes", "label": "Lower, and to the left", "line": "That's what they said. In that voice, too.", "to": "block"},
+        {"id": "later", "label": "Another day", "line": "It's been there since before there was a there.", "to": ""}
+      ]
+    },
+    {
+      "id": "block",
+      "do": "own",
+      "text": "Find where the seam comes from, down the shaft: lower, and to the left",
+      "hint": "Three generations have looked for it. Garrick is down there already, pretending he isn't.",
+      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
+    },
+    {
+      "id": "heart",
+      "do": "own",
+      "text": "Go and see where the light comes from",
+      "hint": "There is a light behind the block. There is no reason for a light to be there.",
+      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
+    },
+    {
+      "id": "tell",
+      "do": "talk",
+      "with": "mines_garrick",
+      "text": "Tell Garrick where it was",
+      "hint": "He didn't go in. He said one of you ought to go first, and that it wasn't him.",
+      "lines": [
+        "(He sits down. Nobody here has ever seen him sit down.) So that's where it was.",
+        "Put your name on the gallery. No, higher. People ought to have to look up."
+      ],
+      "at": {"mapId": "shafts", "cell": [10, 27]}
+    }
+  ],
+  "talk": {
+    "block": {
+      "mines_snikt": ["Snikt dig left. Foreman say right. Was left. Snikt say nothing. (He says it loudly.)"],
+      "mines_brann": ["Lower and to the left. It's what you say here instead of « I don't know »."]
+    }
+  },
+  "after": {
+    "mines_garrick": ["I go and stand in it, before the shift. I tell them it's to check the props. There are no props."],
+    "mines_brann": ["I was asked to count them. The crystals. I have put: « some »."]
+  },
+  "kept": "Every seam comes from somewhere. It was lower, and to the left.",
+  "reward": {"xp": 600, "gold": 0, "item": ""}
+}

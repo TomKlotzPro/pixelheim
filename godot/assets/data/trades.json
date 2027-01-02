@@ -6,7 +6,31 @@
       "name": "Mining",
       "teacher": "mines_garrick",
       "feeds": ["smithing"],
-      "tool": ["Garrick's second hammer", "A hammer of your own", "The hammer that found the heart"]
+      "tool": ["Garrick's second hammer", "A hammer of your own", "The hammer that found the heart"],
+      "open": true,
+      "says": [
+        "Ask it first. Then hit it. Most people do it the other way round.",
+        "You hear it before I do now. I don't say so. I'm saying so once.",
+        "There's nothing I can tell you about rock. Ask the rock."
+      ],
+      "finds": [
+        {"id": "fern", "name": "A fern, pressed flat", "line": "It was green when nobody was there to say so.", "art": ["mine_things", "small_fern"]},
+        {"id": "geode", "name": "A geode", "line": "Plain as a potato outside. You very nearly threw it on the heap.", "art": ["mine_things", "small_geode"]},
+        {"id": "button", "name": "A button", "line": "Somebody went home with one cuff open, three hundred years ago.", "art": ["mine_things", "small_button"]},
+        {"id": "lamp", "name": "A lamp from the year One", "line": "Out of oil. You shake it all the same, to be sure.", "art": ["mine_things", "small_lamp"]},
+        {"id": "shell", "name": "A shell of stone", "line": "Curled up tight. It isn't coming out.", "art": ["mine_things", "small_shell"]},
+        {"id": "beetle", "name": "A beetle in the ice", "line": "Mid-step, and quite sure of where it was going.", "art": ["mine_things", "small_beetle"]},
+        {"id": "spoon", "name": "A spoon, bent", "line": "The garrison's soup had a reputation.", "art": ["mine_things", "small_spoon"]},
+        {"id": "tear", "name": "A drop of black glass", "line": "Still warm on one side. You hold it by the other.", "art": ["mine_things", "small_tear"]}
+      ],
+      "pieces": [
+        {"id": "blackiron", "name": "Blackiron rock", "art": ["mine_things", "small_blackiron"]},
+        {"id": "old_steel", "name": "The old wall", "art": ["mine_things", "small_old_steel"]},
+        {"id": "ember", "name": "Warm rock", "art": ["mine_things", "small_ember"]},
+        {"id": "ice", "name": "Blue ice", "art": ["mine_things", "small_ice"]},
+        {"id": "sea", "name": "Sea rock", "art": ["mine_things", "small_sea"]},
+        {"id": "black_seam", "name": "The black seam", "art": ["mine_things", "small_black_seam"]}
+      ]
     },
     {
       "id": "smithing",

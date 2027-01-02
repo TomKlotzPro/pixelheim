@@ -125,8 +125,9 @@ func _process(delta: float) -> void:
 	_keys = says
 	if footer != null:
 		footer.queue_free()
-	footer = UiStyle.plated_footer(says, Vector2(1264, 660))
-	add_child(footer)
+	footer = UiStyle.plated_footer(says, Vector2(1264, 660)) if says != "" else null
+	if footer != null:
+		add_child(footer)
 
 
 func _hands_changed() -> void:

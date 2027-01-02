@@ -237,7 +237,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 		"hunted":
 			hero.progression.hunted.append(when["named"])
 		"road":
-			_make_so(Gates.by_id(when["gateId"])["opens"][-1]["when"], hero)
+			for need: Dictionary in Gates.by_id(when["gateId"])["opens"]:
+				_make_so(need["when"] if need.has("when") else MainQuest.step(need["step"])["when"], hero)
 
 
 # --- The rules --------------------------------------------------------------------
