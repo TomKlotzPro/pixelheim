@@ -292,8 +292,14 @@ func _draw_past() -> void:
 func _stand_old() -> void:
 	var old := WorldArt.sprite(HouseArt.family_of(grown_from), grown_from)
 	if wing():
-		_old = _among_actors(HouseArt.foot_of(Town.rect_of(Town.deeds()[project_id]["house"])))
+		var shop := Town.rect_of(Town.deeds()[project_id]["house"])
+		_old = _among_actors(HouseArt.foot_of(shop))
 		_old.add_child(old)
+		for entry: Dictionary in _view.door_signs:
+			if shop.has_point(entry["door"]):
+				var board := ShopSign.build(entry["label"])
+				board.position = HouseArt.point(grown_from, Vector2.ZERO, HouseArt.about(grown_from)["sign"])
+				_old.add_child(board)
 		return
 	_old = _among_actors(HouseArt.foot_of(_footprint[0]))
 	old.material = _view.ground_tint.duplicate()
@@ -342,6 +348,10 @@ func _lift_houses() -> void:
 		if stood == null:
 			continue
 		_hide(stood)
+		if wing():
+			# Nor does the chimney it brings smoke before it is there.
+			for thread: Sprite2D in stood.get_meta("smoke", []).slice((HouseArt.about(grown_from)["chimneys"] as Array).size()):
+				_hide(thread)
 		var root := _among_actors(stood.position)
 		root.visible = false
 		var timber := CASTLE_WORKS if castle() else HouseArt.sized("raised", rect, 0)
@@ -423,8 +433,8 @@ func _hold_back() -> void:
 
 
 func _hold_lights() -> void:
-	# The castle's chimneys stand well over the ground it takes, a wing's a little.
-	var over := Vector2(0, CASTLE_CHIMNEYS if castle() else TILE if wing() else 0)
+	# The castle's chimneys stand well over the ground it takes.
+	var over := Vector2(0, CASTLE_CHIMNEYS if castle() else 0)
 	for node: Node in _view.props.get_children():
 		if node is Node2D and (_inside(Vector2i(((node as Node2D).position / TILE).floor())) or _inside(Vector2i((((node as Node2D).position + over) / TILE).floor()))):
 			_hide(node as Node2D)
