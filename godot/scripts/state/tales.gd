@@ -14,6 +14,9 @@ extends RefCounted
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## Every tale, sorted. One whose file isn't there yet is simply not a tale.
 const IDS := [
+	"alchemy_1",
+	"alchemy_2",
+	"alchemy_3",
 	"back_pay",
 	"bakery",
 	"boat",
@@ -23,6 +26,9 @@ const IDS := [
 	"dinner",
 	"dog",
 	"duet",
+	"foraging_1",
+	"foraging_2",
+	"foraging_3",
 	"geraniums",
 	"hessa",
 	"isle_gulls",

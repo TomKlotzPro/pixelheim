@@ -1,0 +1,12 @@
+{
+  "clover": {"at": [0, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "eleven_lily": {"at": [132, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "ember_moss": {"at": [264, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "forget_me_not": {"at": [396, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "frost_fern": {"at": [528, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "grumbler": {"at": [660, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "lookaway": {"at": [792, 0, 132, 172], "frames": 1, "foot": [66, 170]},
+  "may_i": {"at": [0, 172, 132, 172], "frames": 1, "foot": [66, 170]},
+  "nettle": {"at": [132, 172, 132, 172], "frames": 1, "foot": [66, 170]},
+  "samphire": {"at": [264, 172, 132, 172], "frames": 1, "foot": [66, 170]}
+}

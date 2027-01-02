@@ -132,7 +132,7 @@ func test_the_first_brew_brews_at_every_stage() -> void:
 			state.trade.stall_shop = Economy.station_shop("alchemy")
 		state.pack.add_item("forest_herb")
 		state.pack.add_item("marsh_reed")
-		assert_true(state.trade.craft("brew_potion_hp")["made"], "brewed (her house built: %s)" % built)
+		assert_true(state.trade.craft("brew_potion_hp", Afternoons.GOOD)["made"], "brewed (her house built: %s)" % built)
 		state.trade.stall_shop = ""
 		state.questing.resolve_quests(VEX)
 		assert_true(state.progression.quests["herbs_for_vex"]["done"], "handed in (her house built: %s)" % built)

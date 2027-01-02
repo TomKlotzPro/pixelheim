@@ -667,10 +667,15 @@ func _ask_forgetting(npc: Dictionary, box: DialogueBox) -> void:
 	var paid := Skills.FORGOT_SKILLS in hero.forgot and Skills.FORGOT_TRAINING in hero.forgot
 	npc["lines"] = npc["lines"] + [forgetting["ask"] if paid else forgetting["askFree"]]
 	box.npc = npc
-	box.choices = [forget_skills, forget_training, Text.t("Not today")]
+	box.choices = [forget_skills, forget_training, Text.t("Ask her about a plant"), Text.t("Not today")]
+	# One riddle at a time (Herbs), the same again till the morning.
+	var plant := Herbs.riddle(GameState)
+	box.replies = ["", "", plant["riddle"] if not plant.is_empty() else String(Text.doc("herbs")["none"])]
 	box.on_choice = func(index: int) -> void:
 		if index < 2:
 			world.messages.flash(_forget(index == 0))
+		elif index == 2 and not plant.is_empty():
+			Herbs.tell(plant["id"], GameState)
 	world.add_child(box)
 
 

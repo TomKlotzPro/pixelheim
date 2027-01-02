@@ -62,17 +62,21 @@ func test_a_fixture_saved_again_is_the_file_it_was() -> void:
 			if key == "hero":
 				# A trade opened since starts from what they already knew, and what they had
 				# made in it is written down (Trades.settle).
-				now = now.duplicate(true)
-				for trade: Dictionary in Trades.all():
-					if trade.get("open", false) and not was["jobs"].has(trade["id"]):
-						now["jobs"].erase(trade["id"])
-					elif trade.get("open", false) and not was["jobs"][trade["id"]].has("best"):
-						now["jobs"][trade["id"]].erase("best")
+				was = was.duplicate(true)
+				was["jobs"] = _settled(was["jobs"], raw["quests"].get("crafted", {}))
 			if key == "hero" and now["skills"]["nodes"] != was["skills"]["nodes"]:
 				assert_eq(int(now["skillPoints"]), Skills.earned(int(now["level"])), "%s: every point back" % path)
 				was = _unlearned(was)
 				now = _unlearned(now)
 			assert_eq(now, was, "%s: %s" % [path, key])
+
+
+## A file's trades as they go by now.
+func _settled(jobs: Dictionary, crafted: Dictionary) -> Dictionary:
+	var hero := HeroState.new()
+	hero.jobs = jobs
+	Trades.settle(hero, crafted)
+	return SaveCodec.parse_json(JSON.stringify(hero.jobs))
 
 
 ## A file's hero less what their skills are and grew.

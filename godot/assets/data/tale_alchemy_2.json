@@ -1,0 +1,61 @@
+{
+  "about": "An alchemist's second seal: the mayor's hedge, which was knee-high (Yards `brew_hedge`), and is the mayor now.",
+  "id": "alchemy_2",
+  "title": "Two Drops",
+  "who": "alchemist_vex",
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 72,
+  "trade": {"id": "alchemy", "step": 2},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "alchemist_vex",
+      "lines": [
+        "The mayor has a hedge. You'll have stepped over it. He'd like it to be a hedge people look UP at.",
+        "There's a tonic. It cost me a greenhouse. The greenhouse was inside it, by the end."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll try",
+          "line": "Plenty of green, and a thing that's made for coming out of. And tell him two drops. Say it twice.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "He's in no hurry. It's the hedge that isn't growing.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "mayor",
+      "item": "hedge_tonic",
+      "count": 1,
+      "text": "Find a Hedge Tonic in Vex's cauldron, and take it to Mayor Aldric",
+      "hint": "Plenty of green, and a thing that's made for coming out of. Two drops: say it twice.",
+      "lines": [
+        "Two drops. Two. Quite so. (He upends the bottle.) I've always found it pays to be generous.",
+        "(Something outside goes past the window. Upwards.)"
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "alchemist_vex",
+      "text": "Go and see what Vex thinks",
+      "hint": "It can be seen from a long way off.",
+      "lines": [
+        "I can see it from here. I've no window on that side.",
+        "He's had it clipped into himself. He says the chin was the hedge's idea. Cut yourself a proper spoon, you've a hand for this."
+      ]
+    }
+  ],
+  "after": {
+    "mayor": [
+      "A likeness, they tell me. I hadn't noticed. I have it trimmed on Tuesdays.",
+      "A wren has nested in my left ear. I've had it entered as a resident."
+    ]
+  },
+  "kept": "The mayor's hedge grew in one night and was clipped into the mayor. He says it's a likeness.",
+  "reward": {"xp": 120, "gold": 0}
+}

@@ -501,16 +501,16 @@ func _sleep_at_inn(cell: Vector2i, until := 0) -> void:
 
 
 ## A station faced: a forge or an anvil is its trade's bench; the cauldron,
-## whose trade isn't open yet, its keeper's counter on the Craft tab; the inn's
+## from close by, where one tries (BrewScreen); the inn's
 ## hearth, which cooks nothing a hero can, says where the stew is brewed.
 func _station(cell: Vector2i) -> void:
 	var job := _station_at(cell)
 	if job == "hearth":
 		world.messages.flash(Text.t("Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."))
-	elif Trades.is_open(job):
-		world.screens.open_bench([job])
+	elif job == "alchemy":
+		world.screens.open_brew()
 	else:
-		interaction.talks.open_shop("Craft")
+		world.screens.open_bench([job])
 
 
 ## What a cell is to E as a station: its trade ("smithing", "alchemy"),

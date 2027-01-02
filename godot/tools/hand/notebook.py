@@ -249,6 +249,33 @@ def plane(step):
     return l.image()
 
 
+def basket(step):
+    """Old Hessa's: the small basket, the knife that has never cut bread, then her own basket, full."""
+    l = Layer(66, 27)
+    if step == 2:
+        haft(l, 6, 32, 13, 2); m = poly((32, 9), (50, 9), (60, 15), (50, 17), (32, 17)); metal(l, m, .7); l.put({q for q in m if q[1] == 16}, STEEL[0]); l.ink(box(31, 8, 2, 11), GOLD[2], LINE, None); return l.image()
+    x0, x1, y0 = (21, 45, 12) if step == 1 else (13, 53, 11)
+    arch = {(round((x0 + x1) / 2 + math.cos(a / 60) * ((x1 - x0) / 2 - 2)), round(y0 - math.sin(a / 60) * (8 if step == 1 else 9))) for a in range(189)}
+    l.put({(a, b + 1) for a, b in arch}, OAK[4]); l.put(arch, OAK[1])
+    if step == 3:
+        for k, x in enumerate(range(x0 + 5, x1 - 3, 4)):
+            for b in range(3 + k % 3 * 2): l.put({(x + (b // 3) * (1 if k % 2 else -1), y0 - b)}, '4f8a3c' if k % 2 else '6fa94a')
+            l.put({(x + d, y0 - 3 - k % 3 * 2 + abs(d)) for d in (-1, 0, 1)}, ('8a74c0', '8fc060', 'e0a63c')[k % 3])
+    m = poly((x0, y0), (x1, y0), (x1 - 4, 24), (x0 + 4, 24)); l.ink(m, OAK[1], LINE); l.put({q for q in m if (q[0] // 3 + q[1] // 2) % 2}, OAK[2]); l.put({q for q in m if q[1] % 2 and (q[0] // 3 + q[1] // 2) % 2}, OAK[3]); r = box(x0 - 1, y0 - 1, x1 - x0 + 3, 3); l.ink(r, OAK[1], LINE, None); l.put(edge(r, 0, -1), OAK[0]); l.put({q for q in r if q[0] % 4 == 0}, OAK[3])
+    return l.image()
+
+
+def spoon(step):
+    """Vex's: her second best, which something has had the end of; one with both its ends; then the long one, of copper."""
+    l = Layer(66, 27); tone = {1: OAK, 2: STEEL, 3: GOLD}[step]; x1 = 46 if step < 3 else 61
+    h = box(18, 12, x1 - 18, 3); l.ink(h, tone[2], LINE); l.put(edge(h, 0, -1), tone[1]); l.put({q for q in h if q[1] == 14}, tone[3])
+    for x in (12, 53) if step == 2 else (12,):
+        b = oval(x, 13, 9, 7); l.ink(b, tone[2], LINE); l.put({q for q in b if (q[0] - x) + (q[1] - 13) < -5}, tone[1]); i = oval(x, 13, 6, 4); l.put(i, tone[3]); l.put({q for q in i if (q[0] - x) + (q[1] - 13) > 2}, tone[2]); l.put(edge(i, 0, -1), tone[4])
+    if step == 1: l.put({(45, 12), (45, 14), (44, 13), (43, 12)}, LINE); l.put({(25, 13), (26, 13), (27, 14), (33, 12), (34, 13)}, OAK[4])
+    if step == 3: l.put({(a, 13) for a in range(24, 58, 5)}, tone[4]); k = oval(61, 13, 3, 3); l.ink(k, tone[1], LINE, None); l.put({(61, 13)}, LINE)
+    return l.image()
+
+
 def ribbon(chosen):
     """A page's mark, its tail hanging over the edge: longer and red, the one the book is open at."""
     c = 'd86a4c b63a2a 8c2720 5e1a1a'.split() if chosen else PAPER[1:]; h = 24 if chosen else 19; l = Layer(19, 27)
@@ -269,6 +296,8 @@ def pieces():
         l = Layer(13, 13); l.put(emblem(of), INK); out['mark_' + of] = ([l.image()], (6, 6)); l = Layer(13, 13); l.put(emblem(of), PAPER[0]); out['lit_' + of] = ([l.image()], (6, 6)); l = Layer(13, 13); l.put(emblem(of), PENCIL); out['pale_' + of] = ([l.image()], (6, 6))
         for step in (1, 2, 3): out['seal_%s_%d' % (of, step)] = ([seal(of, step)], (18, 17))
     for of, draw in (('smithing', hammer), ('mining', pick), ('woodcutting', axe), ('joinery', plane)):
+        for step in (1, 2, 3): out['tool_%s_%d' % (of, step)] = ([draw(step)], (33, 13))
+    for of, draw in (('foraging', basket), ('alchemy', spoon)):
         for step in (1, 2, 3): out['tool_%s_%d' % (of, step)] = ([draw(step)], (33, 13))
     return out
 

@@ -1,0 +1,51 @@
+{
+  "about": "Herbs' master seal: the garden of remedies, sown with Hessa across the way from the shrine where everybody sees it. It comes up, flowers, has its bees and sleeps under straw (HerbsLayer).",
+  "id": "foraging_3",
+  "title": "Something to Take Back Down",
+  "who": "shrine_keeper",
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 83,
+  "trade": {"id": "foraging", "step": 3},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "lines": [
+        "Folk come up here to put down what's too heavy. I've never given them anything to take back down.",
+        "I've dug a bed across the way, and I've seeds in my pockets older than you. Will you help me sow?"
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll help you sow", "line": "Three rows. You press, I'll tell you what it is. If I still know.", "to": "sow"},
+        {"id": "later", "label": "Another day", "line": "They've waited in this pocket since my wedding. They'll keep.", "to": ""}
+      ]
+    },
+    {
+      "id": "sow",
+      "do": "own",
+      "text": "Sow the three rows with Hessa, across the way from the shrine",
+      "hint": "She's standing by the bed, turning out her pockets.",
+      "at": {"mapId": "town", "cell": [14, 13]}
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "days": 1,
+      "text": "Come back in the morning",
+      "hint": "Seeds don't like to be watched. Nor does she.",
+      "lines": [
+        "I've been up since four. Something has come up. I've looked at it from every side, and it's green.",
+        "They'll pull leaves off it without asking. That's what it's for. I've nothing left to teach you. Come anyway."
+      ]
+    }
+  ],
+  "talk": {"judged": {"shrine_keeper": ["Nothing yet. I've only looked eleven times."]}},
+  "after": {
+    "innkeeper": ["Somebody's had the sage. Nobody saw. The whole street's talking less."],
+    "villager_ana": ["I've told the dog it isn't for him. He's told the bees."],
+    "mayor": ["A public garden, with no form, no budget and no fence. I go there every evening."]
+  },
+  "kept": "There is a garden of remedies across the way from the shrine. Everybody takes a leaf, and nobody has ever seen anybody do it.",
+  "reward": {"xp": 500, "gold": 0}
+}

@@ -100,6 +100,8 @@ const OPEN_SKY := Color(0.99, 1.01, 1.06)
 const STORM_INDOORS := 0.6
 ## What is left of the night's light under fireworks: the lamps keep theirs.
 const HUSHED := Color(0.62, 0.62, 0.7)
+## The night to whoever has owl drops in them.
+const OWL := Color(0.86, 0.9, 1.0)
 ## Where the lantern the hero carries burns, from their feet: at their feet
 ## since it casts shadows (PIX-490; it was 6 pixels up, at the chest), as
 ## the hero's body keeps their feet out of every wall, and a light inside a
@@ -527,6 +529,9 @@ func _process(delta: float) -> void:
 	light = light.lerp(Lights.INDOOR_NIGHT, STORM_INDOORS * indoors)
 	if world.view != null and world.view.yard != null:
 		_light_yard(world.view.yard, indoors)
+	# With owl drops in them, the dark is a colour and hides nothing (Brewing).
+	if Brewing.under("owl", GameState.hero, GameState.world.steps):
+		light = light.lerp(OWL, Lights.darkness(light) * 0.75)
 	darkness.color = light
 	RenderingServer.global_shader_parameter_set("world_tone", Vector4(light.r, light.g, light.b, night(world.map)))
 	RenderingServer.global_shader_parameter_set("season", Seasons.now(GameState))

@@ -560,6 +560,114 @@
       "description": "Regrows what you were sure was gone.",
       "restoreHp": 80
     },
+    "hares_tea": {
+      "name": "Hare's Tea",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 16,
+      "description": "You walk faster until morning. So do the hares.",
+      "drunk": "hare"
+    },
+    "owl_drops": {
+      "name": "Owl Drops",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 30,
+      "description": "For one night, the dark is only a colour.",
+      "drunk": "owl"
+    },
+    "night_in_a_bottle": {
+      "name": "A Night in a Bottle",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 30,
+      "description": "Eight hours' sleep in one swallow. Find a tree to lean on first.",
+      "drunk": "night"
+    },
+    "hens_voice": {
+      "name": "Hen's Voice",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "For saying what a hen would say. It keeps a few hours.",
+      "drunk": "hen"
+    },
+    "hiccup_syrup": {
+      "name": "Hiccup Syrup",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "\"Shake well before use.\" You do the shaking.",
+      "drunk": "hiccups"
+    },
+    "borrowed_beard": {
+      "name": "Borrowed Beard",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "It has to be back by morning.",
+      "drunk": "beard"
+    },
+    "late_shadow": {
+      "name": "Late Shadow",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "It'll catch you up.",
+      "drunk": "shadow"
+    },
+    "hands_breadth": {
+      "name": "A Hand's Breadth",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "Up, but not so far that anybody would call it flying.",
+      "drunk": "float"
+    },
+    "own_weather": {
+      "name": "Weather of One's Own",
+      "category": "potions",
+      "sprite": "potion_green",
+      "weight": 1,
+      "value": 0,
+      "description": "A small cloud, for one person.",
+      "drunk": "cloud"
+    },
+    "everlasting_bubbles": {
+      "name": "Everlasting Bubbles",
+      "category": "quest",
+      "sprite": "potion",
+      "weight": 0,
+      "value": 6,
+      "quest": true,
+      "description": "They go up. Nobody has said anything about down."
+    },
+    "hedge_tonic": {
+      "name": "Hedge Tonic",
+      "category": "quest",
+      "sprite": "potion",
+      "weight": 0,
+      "value": 18,
+      "quest": true,
+      "description": "Two drops. It says so twice on the label."
+    },
+    "second_spring": {
+      "name": "A Second Spring",
+      "category": "quest",
+      "sprite": "potion",
+      "weight": 0,
+      "value": 24,
+      "quest": true,
+      "description": "It smells of the first warm day, with the cork in."
+    },
     "deeproot_bow": {
       "name": "Deeproot Bow",
       "category": "weapons",

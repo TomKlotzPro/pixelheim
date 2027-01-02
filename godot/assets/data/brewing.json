@@ -1,0 +1,351 @@
+{
+  "about": "A brew at Vex's cauldron (Brewing, features/trade_alchemy): nobody is ever shown a recipe, the brew answers. `jars`, what may go in by the pinch, with the colour it gives the brew: those of Vex's own shelf are free (`shelf`), the others come out of the pack. `brews`, one a recipe of economy.json: the three pinches it is made `of`, which way the spoon goes (`stir`: left or right), how the `flame` is (low or high), its `colour`, what Vex says of it, `line`, and `before` for what a save of before could brew already. `says`, her other words. `tastes`, `people` and `clucks`: what one says of a mouthful of the ones that are drunk, and what whoever one passes says of it (OddBrews), `all` for anybody. `orders`: who orders what of it, why, and what they say of it in their hands (HandOrders).",
+  "jars": {
+    "honey": {"name": "honey", "colour": "f0b040", "shelf": true},
+    "rainwater": {"name": "rainwater", "colour": "7cb8dc", "shelf": true},
+    "soap": {"name": "soap", "colour": "d8b0cc", "shelf": true},
+    "pepper": {"name": "pepper", "colour": "b8402e", "shelf": true},
+    "soot": {"name": "soot", "colour": "453c50", "shelf": true},
+    "feather": {"name": "feathers", "colour": "f6eee0", "shelf": true},
+    "eggshell": {"name": "eggshells", "colour": "9cccbc", "shelf": true},
+    "treacle": {"name": "treacle", "colour": "7a4426", "shelf": true},
+    "goats_beard": {"name": "goat's beard", "colour": "b4b0be", "shelf": true},
+    "forest_herb": {"colour": "74a850"},
+    "marsh_reed": {"colour": "c0b464"},
+    "ember_shard": {"colour": "ff8434"},
+    "deep_root": {"colour": "94607a"},
+    "grave_moss": {"colour": "3f8a74"},
+    "sea_glass": {"colour": "54c8a8"},
+    "frost_lily": {"colour": "bce4f4"},
+    "pearl": {"colour": "ece4f2"},
+    "dragon_scale": {"colour": "c83c50"},
+    "potion_hp": {"colour": "c8404a"},
+    "potion_mp": {"colour": "5a86d8"}
+  },
+  "brews": [
+    {
+      "id": "brew_potion_hp",
+      "of": ["forest_herb", "marsh_reed", "honey"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "d0424a",
+      "line": "Cherries. Nobody puts cherries in. It does that by itself.",
+      "before": true
+    },
+    {
+      "id": "brew_potion_mp",
+      "of": ["marsh_reed", "marsh_reed", "rainwater"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "4f7fd6",
+      "line": "Fizzy. Don't burp near the curtains.",
+      "before": true
+    },
+    {
+      "id": "brew_antidote",
+      "of": ["forest_herb", "forest_herb", "soot"],
+      "stir": "left",
+      "flame": "high",
+      "colour": "6cae4c",
+      "line": "Swamp in, swamp out. That's the whole of medicine, child.",
+      "before": true
+    },
+    {
+      "id": "brew_ember_salve",
+      "of": ["ember_shard", "ember_shard", "soap"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "f0a050",
+      "line": "Fire that's been made to sit still.",
+      "before": true
+    },
+    {
+      "id": "brew_stamina",
+      "of": ["marsh_reed", "marsh_reed", "forest_herb"],
+      "stir": "left",
+      "flame": "high",
+      "colour": "b4c84c",
+      "line": "Drink it standing. You won't be standing for long.",
+      "before": true
+    },
+    {
+      "id": "brew_hares_tea",
+      "of": ["marsh_reed", "feather", "pepper"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "d8a850",
+      "line": "For people who are late, and for hares, who never are."
+    },
+    {
+      "id": "brew_owl_drops",
+      "of": ["grave_moss", "grave_moss", "soot"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "6a5cb0",
+      "line": "You'll see in the dark. You won't always be glad of it."
+    },
+    {
+      "id": "brew_lantern_draught",
+      "of": ["sea_glass", "sea_glass", "honey"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "f4d878",
+      "line": "It glows. That's normal. I've decided that's normal."
+    },
+    {
+      "id": "brew_elixir",
+      "of": ["forest_herb", "marsh_reed", "ember_shard"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "a868c8",
+      "line": "A bit of everything. It took me a year, and a ceiling.",
+      "before": true
+    },
+    {
+      "id": "brew_greater",
+      "of": ["forest_herb", "forest_herb", "ember_shard"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "b02840",
+      "line": "Strong, that one. It'd put a wall back on its feet.",
+      "before": true
+    },
+    {
+      "id": "brew_troll_salve",
+      "of": ["deep_root", "deep_root", "forest_herb"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "7c8a4a",
+      "line": "Don't get any on your nose. You'd have two.",
+      "before": true
+    },
+    {
+      "id": "brew_fountain_tonic",
+      "of": ["frost_lily", "frost_lily", "rainwater"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "62c8d0",
+      "line": "It tastes a bit of coins. That'll be the wishes."
+    },
+    {
+      "id": "brew_night_in_a_bottle",
+      "of": ["forest_herb", "feather", "honey"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "46509c",
+      "line": "Eight hours, with the snoring taken out."
+    },
+    {
+      "id": "brew_dragon_tonic",
+      "of": ["dragon_scale", "forest_herb", "marsh_reed"],
+      "stir": "left",
+      "flame": "high",
+      "colour": "f0c050",
+      "line": "One scale. He has thousands, and no mirror.",
+      "before": true
+    },
+    {
+      "id": "brew_phoenix_draught",
+      "of": ["ember_shard", "feather", "pearl"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "ff7038",
+      "line": "Hold the lid. HOLD the lid."
+    },
+    {
+      "id": "steep_potion_hp",
+      "of": ["potion_hp", "potion_hp", "treacle"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "b02840",
+      "line": "Two small ones make a big one. People too, now and then.",
+      "before": true
+    },
+    {
+      "id": "steep_potion_mp",
+      "of": ["potion_mp", "potion_mp", "treacle"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "a868c8",
+      "line": "Patience, in a bottle. I can't drink it myself.",
+      "before": true
+    },
+    {
+      "id": "brew_hens_voice",
+      "of": ["eggshell", "feather", "pepper"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "f0dca0",
+      "line": "Say something. ...No. Say something else."
+    },
+    {"id": "brew_hiccup_syrup", "of": ["soap", "pepper", "rainwater"], "stir": "left", "flame": "high", "colour": "e0a8c0", "line": "Wait for it."},
+    {
+      "id": "brew_borrowed_beard",
+      "of": ["goats_beard", "goats_beard", "treacle"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "a07850",
+      "line": "It suits you. It suited the last three as well."
+    },
+    {
+      "id": "brew_late_shadow",
+      "of": ["soot", "soot", "treacle"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "4c4468",
+      "line": "Don't look round. It's only running late."
+    },
+    {
+      "id": "brew_hands_breadth",
+      "of": ["feather", "feather", "soap"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "e4ecf4",
+      "line": "Feet, child. They're under you somewhere."
+    },
+    {
+      "id": "brew_own_weather",
+      "of": ["rainwater", "rainwater", "soot"],
+      "stir": "left",
+      "flame": "high",
+      "colour": "8c98b4",
+      "line": "It isn't one of mine. It followed you in."
+    },
+    {
+      "id": "brew_everlasting_bubbles",
+      "of": ["soap", "honey", "rainwater"],
+      "stir": "right",
+      "flame": "low",
+      "colour": "c0d8e8",
+      "line": "They don't burst. I've one under the bed from the spring."
+    },
+    {
+      "id": "brew_hedge_tonic",
+      "of": ["forest_herb", "forest_herb", "eggshell"],
+      "stir": "left",
+      "flame": "low",
+      "colour": "58b048",
+      "line": "Two drops. TWO. Write that on your hand."
+    },
+    {
+      "id": "brew_second_spring",
+      "of": ["ember_shard", "honey", "rainwater"],
+      "stir": "right",
+      "flame": "high",
+      "colour": "f4c8c8",
+      "line": "(She holds it up to the window for a long time.) That one isn't in any book of mine."
+    }
+  ],
+  "says": {
+    "first": "Three pinches. No, I won't say which.",
+    "known": "You two have met.",
+    "two": "Those two know each other.",
+    "gives_back": "It's giving that back. Don't take it to heart.",
+    "ditch": "That's a ditch, child. Out of the window with it.",
+    "on": "Oh. Now it's listening. Take the spoon.",
+    "wrong_way": "It's stirring you.",
+    "right_way": "There. Hear that?",
+    "too_hot": "It's climbing out to have a word with you.",
+    "too_cold": "It's gone to sleep.",
+    "spoon": "It ate the spoon. Ask me for a longer one, one of these days.",
+    "tipped": "The ditch thanks you.",
+    "again": "Three. You didn't even look.",
+    "superb": "Not a drop on the floor. I checked the ceiling too.",
+    "good": "It'll hold. Keep it the right way up.",
+    "poor": "(She pushes it an arm's length away, with the spoon.)"
+  },
+  "tastes": {
+    "hare": "Your feet would like to go now. They don't mind where.",
+    "owl": "The corners of the dark come out to meet you.",
+    "night": "You shut one eye, then the other one.",
+    "hen": "Feathers and pepper. You open your mouth to say so, and it isn't you who says it.",
+    "hiccups": "Sweet. And nothing happens at all, so you were worr... Hic!",
+    "beard": "It tickles from the inside. Then from the outside.",
+    "shadow": "Burnt sugar. Behind you, something is in no hurry.",
+    "float": "Light, with a note of soap. The floor has gone down a little.",
+    "cloud": "It tastes of Thursday. It's raining, but only on you."
+  },
+  "clucks": ["Bok?", "Bok bok.", "Bwaaak!", "Bok bok BOK."],
+  "people": {
+    "hen": {
+      "all": ["Could you say that again? Slowly?", "There's a hen somewhere. ...There's a hen very near.", "I'll take that as a yes."],
+      "elder": "I had an aunt who did that. We never found out why.",
+      "mayor": "Is that a vote for, or a vote against?",
+      "kid_pip": "Do it again. Do it AGAIN.",
+      "shopkeeper": "I don't buy eggs after noon.",
+      "shrine_keeper": "I've forgotten the answer to that one."
+    },
+    "hiccups": {
+      "all": ["Hold your breath. Longer. ...Not that long.", "Boo! ...No? It works on Pip.", "Bless you. And the bubbles."],
+      "kid_nell": "That one's mine! I saw it first!",
+      "mayor": "We'll put it in the minutes as applause.",
+      "shrine_keeper": "Drink from the wrong side of the cup. It doesn't help, but it passes the time."
+    },
+    "beard": {
+      "all": ["Have you always had that?", "There's a crumb in it. Already.", "It makes you look wise. Don't say anything."],
+      "kid_nell": "Can I pull it? I've washed my hands. I've washed one.",
+      "kid_pip": "When I've got one I'll keep things in it.",
+      "mayor": "On no account let it stand for election.",
+      "elder": "I knew one like that. There was a spoon in it."
+    },
+    "shadow": {
+      "all": ["Your shadow's only just come round the corner.", "Somebody's following you. Oh. It's you.", "Is it meant to be doing that?"],
+      "kid_pip": "I waved at it. It waved back after you'd gone.",
+      "shrine_keeper": "Mine used to do that, on Mondays."
+    },
+    "float": {
+      "all": ["You're taller. No. Higher.", "Your boots will last for years like that.", "Mind the lintel."],
+      "kid_nell": "Can you reach the jam?",
+      "elder": "Wipe your feet all the same.",
+      "mayor": "Is there a tax on that? There will be."
+    },
+    "cloud": {
+      "all": ["It's quite dry over here.", "Is that one yours?", "Could you go and stand by my beans?"],
+      "kid_pip": "Jump! There's a puddle under you! It comes with you!",
+      "elder": "Not on my clean step, please.",
+      "shrine_keeper": "Somebody up there has very good aim."
+    }
+  },
+  "orders": [
+    {
+      "who": "villager_bram",
+      "itemId": "hares_tea",
+      "count": 1,
+      "pays": 48,
+      "says": "The sheep have learnt the gate. I need to be as quick as a sheep. An hour would do it. Hare's Tea, they call it.",
+      "thanks": "I got to the gate first! They'd never seen me from that side. Nor had I."
+    },
+    {
+      "who": "kid_pip",
+      "itemId": "hens_voice",
+      "count": 1,
+      "pays": 12,
+      "says": "I talk to the hens every day and they never answer. I think it's my accent. I've got twelve coins.",
+      "thanks": "(Bok. Bok bok?) They answered! They say you walk too loud. ...I'm not telling you the rest."
+    },
+    {
+      "who": "tilly",
+      "itemId": "owl_drops",
+      "count": 2,
+      "pays": 150,
+      "says": "I light them by feel. I've done two lamps and a hat this week. Something to see by, before the lamps are lit?",
+      "thanks": "So THAT's what stands at the end of the lane. I've wished it good evening for a year. It's a barrel."
+    },
+    {
+      "who": "prudence",
+      "itemId": "night_in_a_bottle",
+      "count": 1,
+      "pays": 84,
+      "says": "I do the accounts in my sleep. Four years of them. I'd like a night of doing nothing in it, just to compare.",
+      "thanks": "Nothing. I dreamt of nothing at all. I checked it twice, and it comes out exactly right."
+    },
+    {
+      "who": "guard_wick",
+      "itemId": "borrowed_beard",
+      "count": 1,
+      "pays": 40,
+      "says": "I'm twenty-six. People ask me to fetch a guard. One evening with a beard. That's all I want out of life.",
+      "thanks": "Somebody called me sir! I was so moved that I sent them the wrong way."
+    }
+  ]
+}

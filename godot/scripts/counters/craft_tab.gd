@@ -18,18 +18,26 @@ func job() -> String:
 
 
 ## An open trade is worked at its bench, its hand on `recipe_id`: over the counter, which Esc comes
-## back to on this tab. Whether it is.
+## back to on this tab. Whether it is. Vex's stall has its cauldron on it; in the brewery that stands
+## behind her, and the bench has what is known.
 func to_bench(recipe_id := "") -> bool:
 	if not Trades.is_open(job()):
 		return false
-	var bench := BenchScreen.new()
-	bench.trades = [job()]
-	bench.first = recipe_id
+	var work: Screen
+	if job() == "alchemy" and (GameState.world.map_id != "town_alchemist" or BenchScreen.hangs(["alchemy"]).is_empty()):
+		var brew := BrewScreen.new()
+		brew.on_done = func(_grade: int) -> void: pass
+		work = brew
+	else:
+		var bench := BenchScreen.new()
+		bench.trades = [job()]
+		bench.first = recipe_id
+		work = bench
 	# What was made there, and what it took.
-	bench.tree_exited.connect(func() -> void:
+	work.tree_exited.connect(func() -> void:
 		if counter.is_inside_tree():
 			counter.refresh())
-	counter.open_over(bench)
+	counter.open_over(work)
 	return true
 
 

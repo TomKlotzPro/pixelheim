@@ -61,6 +61,7 @@ static func lift(id: String, to: int, hero: HeroState) -> void:
 ## out of (`from`), and one learnt by XP stands at its step, every recipe it could
 ## make still its own, and what it ever made (`crafted`) was made well.
 static func settle(hero: HeroState, crafted := {}) -> void:
+	Brewing.settle(hero)
 	var was := hero.jobs.duplicate(true)
 	for trade: Dictionary in all().filter(func(one: Dictionary) -> bool: return one.get("open", false)):
 		var id: String = trade["id"]
