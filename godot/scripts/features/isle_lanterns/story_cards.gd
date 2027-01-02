@@ -18,6 +18,8 @@ const HELD := Vector2(640, 364)
 const LIFT := 26.0
 const WINDOW := Rect2(150, 36, 980, 176)
 const PX := 4
+## The sheet of what is held out, seen close.
+const CLOSE := "market_goods"
 
 var world: World
 var who := ""
@@ -165,12 +167,15 @@ static func _picture(art: Texture2D, box: Rect2) -> TextureRect:
 	out.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	out.texture = art
 	out.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	var px := maxf(1.0, floorf(minf(box.size.x / art.get_width(), box.size.y / art.get_height())))
+	# Small things stay small: a hat filling the card is a handful of squares.
+	var px := clampf(floorf(minf(box.size.x / art.get_width(), box.size.y / art.get_height())), 1.0, 4.0)
 	out.size = art.get_size() * px
 	out.position = (box.get_center() - out.size / 2.0).round()
 	return out
 
 
+## `good` as it lies on its stall; CLOSE has it as it is held out (tools/hand/market_goods.py),
+## but for the carpet, which is big enough already.
 static func _ware_art(good: String) -> Texture2D:
 	var piece: String = {"moon_tea": "flask", "jar": "jar_storm", "rumour": "scroll"}.get(good, good)
 	return WorldArt.texture(MarketBoats.FAMILY, piece)
@@ -317,11 +322,11 @@ func _go_on() -> void:
 	_say("%s\n%s" % [said["name"], NightMarket.rumour(GameState) if good == "rumour" else said["line"]])
 	_hand.hide()
 	_ware = Panel.new()
-	_ware.size = Vector2(300, 240)
-	_ware.position = Vector2(490, 380)
+	_ware.size = Vector2(240, 210)
+	_ware.position = Vector2(520, 392)
 	_ware.add_theme_stylebox_override("panel", UiStyle.window(14))
 	_ware.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ware.add_child(_picture(_ware_art(good), Rect2(30, 34, 240, 172)))
+	_ware.add_child(_picture(_ware_art(good) if good == "carpet" else WorldArt.texture(CLOSE, good), Rect2(20, 24, 200, 164)))
 	add_child(_ware)
 	Sound.play("quest_done")
 	_burn(NightMarket.COSTS)

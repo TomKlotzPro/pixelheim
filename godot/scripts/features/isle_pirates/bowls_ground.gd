@@ -28,6 +28,7 @@ var _rack: Array[Node2D] = []
 var _asks: Sprite2D
 ## Seconds ashore before whoever is to be the partner calls across: the isle's name read.
 var _calls_in := 2.8
+var _called: Label
 ## The map it is laid on: the Offing's is drawn beside Saltmere too.
 var _on := ""
 
@@ -92,7 +93,7 @@ func _process(delta: float) -> void:
 	_calls_in -= delta
 	for who: Npc in get_tree().get_nodes_in_group("npcs") if _calls_in <= 0.0 else []:
 		if who.data["id"] == Text.doc(ART)["partner"]["id"]:
-			world.fx.say(Text.t("You there! We're one short!"), who.position + Vector2(0, -34))
+			_called = world.fx.say(Text.t("You there! We're one short!"), who.position + Vector2(0, -34))
 
 
 func size() -> Vector2:
@@ -140,6 +141,9 @@ func prompt(cell: Vector2i) -> Variant:
 
 
 func take(cell: Vector2i) -> bool:
+	# Answered: nothing of it is left hanging behind the box.
+	if is_instance_valid(_called):
+		_called.queue_free()
 	if _by_pig(cell):
 		_look_under()
 		return true
