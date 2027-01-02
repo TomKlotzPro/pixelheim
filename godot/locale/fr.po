@@ -9577,6 +9577,10 @@ msgid "Mirelle has walls at last: a stone house by the river, and behind its doo
 msgstr "Mirelle a enfin des murs : une maison de pierre près de la rivière et, derrière la porte, une salle des coffres qui se remplit de ce que vous déposez"
 
 #: assets/data/changelog.json
+msgid "Mirelle's strongroom goes on filling past five thousand: bars of gold, then a heap, then a hill. Somebody has found it comfortable"
+msgstr "La salle forte de Mirelle continue de se remplir après cinq mille pièces : des lingots, puis un tas, puis une colline. Quelqu'un l'a trouvée confortable"
+
+#: assets/data/changelog.json
 msgid "Mirror Mirror"
 msgstr "Miroir, mon beau miroir"
 

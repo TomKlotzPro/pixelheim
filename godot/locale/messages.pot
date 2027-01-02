@@ -9577,6 +9577,10 @@ msgid "Mirelle has walls at last: a stone house by the river, and behind its doo
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Mirelle's strongroom goes on filling past five thousand: bars of gold, then a heap, then a hill. Somebody has found it comfortable"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Mirror Mirror"
 msgstr ""
 
