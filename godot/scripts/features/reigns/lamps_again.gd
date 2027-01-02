@@ -44,6 +44,9 @@ var _overhead := false
 var _view: MapView
 var _hero: Player
 var _lights: Array[PointLight2D] = []
+## Of each stretch, how many lamps there are and how many burn; and of all, the share.
+var _told := {}
+var _share := 0.0
 var _time := 0.0
 var _frame := -1
 var _burn := 0.0
@@ -90,11 +93,13 @@ static func hang_all(view: MapView) -> void:
 	for chain: Array in hung:
 		at.append(chain[1] + Candles.of(art, chain[2])[0])
 	var down := Node2D.new()
+	# Every chain, then every lamp: what is of one picture goes in one draw.
 	down.draw.connect(func() -> void:
 		for chain: Array in hung:
 			down.draw_rect(Rect2(chain[0], Vector2(1, chain[1].y - chain[0].y + 1.0)), Color("252c44"))
 			for y in range(int(chain[0].y), int(chain[1].y), 4):
 				down.draw_rect(Rect2(chain[0].x, y, 1, 2), Color("5d6e95"))
+		for chain: Array in hung:
 			down.draw_texture(WorldArt.texture(art, chain[2]), chain[1] - WorldArt.foot(art, chain[2])))
 	view.dungeon_objects.add_child(down)
 	view.dungeon_objects.add_child(LampsAgain.new(view, at))
@@ -135,6 +140,8 @@ func _process(delta: float) -> void:
 	if frame == _frame:
 		return
 	_frame = frame
+	if not _lights.is_empty():
+		_count()
 	if not is_instance_valid(_hero):
 		_hero = ReignsLayer.hero(_view)
 	var by := to_local(_hero.global_position) if _hero != null else Vector2.INF
@@ -152,44 +159,48 @@ func _draw() -> void:
 	var seen := (get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()).grow(40.0)
 	var still: bool = GameState.settings.reduce_motion
 	var glow := GLOW / sqrt(maxf(1.0, wicks.size() * 0.45)) if get_parent() is Sprite2D else GLOW
-	for i in wicks.size():
-		if burning[i] < 0.0 or not seen.has_point(wicks[i]):
-			continue
+	var lit_here := range(wicks.size()).filter(func(i: int) -> bool: return burning[i] >= 0.0 and seen.has_point(wicks[i]))
+	for i: int in lit_here:
 		var flare := 0.0 if still else maxf(0.0, 1.0 - burning[i] / FLARE)
 		var beat := 0 if still else (_frame + hash(i * 7)) % 3
 		if _overhead:
 			draw_texture_rect(Lights.soft(), Rect2(wicks[i] - Vector2(6, 10), Vector2(13, 21)), false, Color(WARM, 0.26 + 0.03 * beat))
-			draw_rect(Rect2(wicks[i] - Vector2(0, 1), Vector2(1, 3)), Color(1.0, 0.86, 0.58, 0.5))
 			continue
 		for share: float in [1.0, 0.45]:
 			var wide := Vector2.ONE * (HALO * share * (1.0 + 0.4 * flare) - beat * 2.0)
 			draw_texture_rect(Lights.soft(), Rect2(wicks[i] - wide / 2.0, wide), false, Color(WARM, glow * (1.5 - share) * (1.0 + 0.5 * flare)))
-		draw_texture(WorldArt.texture(art, "wick", beat), wicks[i] - Vector2(2, 5))
+	for i: int in lit_here:
+		if _overhead:
+			draw_rect(Rect2(wicks[i] - Vector2(0, 1), Vector2(1, 3)), Color(1.0, 0.86, 0.58, 0.5))
+		else:
+			draw_texture(WorldArt.texture(art, "wick", 0 if still else (_frame + hash(i * 7)) % 3), wicks[i] - Vector2(2, 5))
 
 
 ## The first of them sees to what they do together: the drop goes by more slowly
 ## than the floor, its lamps take after those up here, and each stretch of the
 ## floor is the lighter for its own.
 func _go_by(delta: float) -> void:
-	var all := 0
-	var lit_ := 0
-	var stretches := {}
+	for light in _lights:
+		var told: Vector2i = _told.get(light.get_meta("stretch"), Vector2i(1, 0))
+		light.energy = move_toward(light.energy, GIVES * told.y / told.x, delta * 0.5)
+	_burn = move_toward(_burn, _share, delta * FOLLOW)
+	_view.rock.set_shader_parameter("burn", _burn)
+	var middle := get_viewport().get_canvas_transform().affine_inverse() * (get_viewport_rect().size / 2.0)
+	_view.rock.set_shader_parameter("behind", Vector2.ZERO if GameState.settings.reduce_motion else (middle * FAR).floor())
+
+
+func _count() -> void:
+	var all := Vector2i.ZERO
+	_told.clear()
 	for one: LampsAgain in all_of(_view):
 		if one._overhead:
 			continue
 		for i in one.wicks.size():
 			var stretch := int((one.global_position.x + one.wicks[i].x) / STRETCH)
-			var told: Vector2i = stretches.get(stretch, Vector2i.ZERO)
-			stretches[stretch] = told + Vector2i(1, int(one.burning[i] >= 0.0))
-			all += 1
-			lit_ += int(one.burning[i] >= 0.0)
-	for light in _lights:
-		var told: Vector2i = stretches.get(light.get_meta("stretch"), Vector2i(1, 0))
-		light.energy = move_toward(light.energy, GIVES * told.y / told.x, delta * 0.5)
-	_burn = move_toward(_burn, float(lit_) / maxi(all, 1), delta * FOLLOW)
-	_view.rock.set_shader_parameter("burn", _burn)
-	var middle := get_viewport().get_canvas_transform().affine_inverse() * (get_viewport_rect().size / 2.0)
-	_view.rock.set_shader_parameter("behind", Vector2.ZERO if GameState.settings.reduce_motion else (middle * FAR).floor())
+			var lamp := Vector2i(1, int(one.burning[i] >= 0.0))
+			_told[stretch] = (_told.get(stretch, Vector2i.ZERO) as Vector2i) + lamp
+			all += lamp
+	_share = float(all.y) / maxi(all.x, 1)
 
 
 func _lights_of_all() -> void:
