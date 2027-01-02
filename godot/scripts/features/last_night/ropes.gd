@@ -12,6 +12,7 @@ const NEXT := Color("ffe08a")
 
 var _muster: Muster
 var _tied := []
+var _ends := PackedVector2Array()
 
 
 ## Those who hold him, by what their order `does`; nobody, once he is loose.
@@ -25,18 +26,36 @@ func tie(muster: Muster, hands: Array) -> void:
 		reset_physics_interpolation()
 
 
+## Drawn again as he breathes or somebody moves, and only then: a pixel at a time, it
+## is felt in the browser.
+func _process(_delta: float) -> void:
+	if _tied.is_empty() or not is_instance_valid(_muster.him):
+		return
+	var ends := PackedVector2Array([_muster.rivet_at(2)])
+	for does: String in _tied:
+		ends.append_array(_hands(does))
+	if ends != _ends:
+		_ends = ends
+		queue_redraw()
+
+
+## Where the lines of those whose order `does` are held: the winch pulls its own;
+## anybody else's are in their hands, at both ends of them.
+func _hands(does: String) -> PackedVector2Array:
+	var id: String = _muster.group_that(does)["id"]
+	if does == "chains":
+		return PackedVector2Array([_muster.things[id][0].position + Vector2(-6, -20)])
+	var who := _muster.people[id]
+	return PackedVector2Array([who.front().position + Vector2(0, -11), who.back().position + Vector2(0, -11)])
+
+
 func _draw() -> void:
 	if _tied.is_empty() or not is_instance_valid(_muster.him):
 		return
 	var collar := _muster.rivet_at(2) - position
 	for does: String in _tied:
-		var id: String = _muster.group_that(does)["id"]
-		# The winch pulls its own; anybody else's are in their hands, at both ends of them.
-		if does == "chains":
-			_line(_muster.things[id][0].position + Vector2(-6, -20) - position, collar, CHAIN)
-			continue
-		for who: Mustered in [_muster.people[id].front(), _muster.people[id].back()]:
-			_line(who.position + Vector2(0, -11) - position, collar, ROPE)
+		for hand in _hands(does):
+			_line(hand - position, collar, CHAIN if does == "chains" else ROPE)
 	for i in range(_muster.rivets(), LastNight.RIVETS):
 		var at := (_muster.rivet_at(i) - position).round()
 		draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 3)), RIVET[1])

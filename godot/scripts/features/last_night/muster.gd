@@ -361,7 +361,6 @@ func _physics_process(delta: float) -> void:
 				_lands()
 		WORKS:
 			_stay()
-			ropes.queue_redraw()
 			if _left <= 0.0:
 				moves.pop_front()
 				if moves.is_empty():
@@ -370,7 +369,6 @@ func _physics_process(delta: float) -> void:
 					_tell(LastNight.number("tells"))
 		HELD:
 			_stay()
-			ropes.queue_redraw()
 			if _left <= 0.0:
 				world.messages.flash(String(LastNight.data()["late"]))
 				_break_loose()
