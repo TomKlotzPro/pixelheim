@@ -105,6 +105,8 @@ func keep(steps: float, now: float) -> void:
 	_poured.self_modulate = Color(DULL.lerp(RED, fresh), smoothstep(0.0, 0.25, fresh))
 	_poured.visible = fresh > 0.0
 	_light.set_meta("energy", ENERGY * maxf(red * 0.7, fresh))
+	# Nobody works where nobody sees it.
+	set_physics_process(doing != "stirs" or GreatWheel.near_screen(self))
 	if doing != "stirs" or GameState.settings.reduce_motion or not GreatWheel.near_screen(self):
 		return
 	_wait -= 1.0
