@@ -60,6 +60,16 @@ func test_an_answer_and_a_fall_are_news() -> void:
 	assert_eq(state.last_deed, {}, "a new hero has done nothing yet")
 
 
+## Fallen in the dark, one wakes with the morning, the night's road behind
+## them; by day, or brought back by their own soldiers, the hour it was.
+func test_a_fall_in_the_dark_wakes_at_dawn() -> void:
+	var at := func(minute: int) -> float: return 3 * DayNight.DAY_CYCLE_STEPS + fposmod(minute - DayNight.MORNING_MINUTE, DayNight.DAY_CYCLE_STEPS)
+	for fell: Array in [[22 * 60, false, 4, 360], [4 * 60, false, 4, 360], [13 * 60, false, 3, 13 * 60], [22 * 60, true, 3, 22 * 60]]:
+		state.world.steps = at.call(fell[0])
+		state.upkeep.wake_at_inn("ash", {}, fell[1])
+		assert_eq([Gathering.day_of(state.world.steps), DayNight.minute_of(state.world.steps)], [fell[2], fell[3]], "fallen at minute %d" % fell[0])
+
+
 func test_rooks_take_can_go_back_to_saltmere() -> void:
 	state.progression.quests["rook_captain"] = {"progress": 1, "done": false}
 	assert_eq(state.questing.choose("rook_captain", "nobody"), "", "only an answer on offer")

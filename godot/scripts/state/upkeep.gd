@@ -514,6 +514,10 @@ func sleep_till(until := 0) -> bool:
 func wake_at_inn(region := "", by := {}, among_ours := false, level := 0) -> Dictionary:
 	owner.last_deed = {"kind": "fall", "of": region}
 	var inn := fall(among_ours)
+	# Fallen in the dark, they wake with the morning: the same night's road
+	# had them down again within the minute.
+	if not among_ours and DayNight.is_night(owner.world.steps):
+		sleep_till()
 	Hessa.felled(String(by.get("kind", "")), owner)
 	var keeper := owner.spoils.hold_grudge(String(by.get("spawn", "")), String(by.get("kind", "")), int(inn["lost"]))
 	owner.save_now()
