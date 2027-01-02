@@ -3,12 +3,12 @@ extends Feature
 ## areas: story night town travel +town-age* +mountain_road* +summit*
 ## The evening nobody strikes a blow (Sit), in the world: Maren's question before
 ## the bell, then one stage for each part of it, stood on the part's own map as it
-## is drawn (SitLamps, SitClimb, SitSummit, SitHome). A save made on the way takes
+## is drawn (SitLamps, SitClimb, SitSummit, SitFlight, SitHome). A save made on the way takes
 ## up at the part it was in. `--sit` and the report's sit=; its flows are
 ## tools/flows.d/sit.txt.
 
 ## Where each part begins on its map.
-const STARTS := {Sit.LAMPS: Vector2i(40, 26), Sit.CLIMB: Vector2i(17, 28), Sit.SUMMIT: Vector2i(20, 25), Sit.RIVETS: Vector2i(23, 20), Sit.HOME: Vector2i(40, 27)}
+const STARTS := {Sit.LAMPS: Vector2i(40, 26), Sit.CLIMB: Vector2i(17, 28), Sit.SUMMIT: Vector2i(20, 25), Sit.RIVETS: Vector2i(20, 20), Sit.FLIGHT: Vector2i(48, 10), Sit.HOME: Vector2i(38, 27)}
 const STAGE := "sit"
 
 
@@ -108,7 +108,7 @@ static func tend(world: World) -> void:
 	var part := Sit.part(GameState.progression)
 	if part == "" or world.view == null or Sit.PLACES[part] != world.map.id or stage(world) != null:
 		return
-	var made: SitStage = {Sit.LAMPS: SitLamps, Sit.CLIMB: SitClimb, Sit.SUMMIT: SitSummit, Sit.RIVETS: SitSummit, Sit.HOME: SitHome}[part].new()
+	var made: SitStage = {Sit.LAMPS: SitLamps, Sit.CLIMB: SitClimb, Sit.SUMMIT: SitSummit, Sit.RIVETS: SitSummit, Sit.FLIGHT: SitFlight, Sit.HOME: SitHome}[part].new()
 	made.name = STAGE
 	made.world = world
 	made.add_to_group("decor")
@@ -125,7 +125,8 @@ func placed(folk: Array, map_id: String) -> Array:
 		return folk
 	if map_id == Sit.PLACES[Sit.CLIMB]:
 		return Sit.at_the_top(GameState.settlement.settlers, GameState.town_tier())
-	return Sit.folk(GameState.settlement.settlers, GameState.town_tier(), Sit.GIVEN in GameState.progression.story_seen) if map_id == "town" else []
+	var part := Sit.part(GameState.progression)
+	return Sit.folk(GameState.settlement.settlers, GameState.town_tier(), part == Sit.LAMPS and Sit.GIVEN in GameState.progression.story_seen, part == Sit.HOME) if map_id == "town" else []
 
 
 func every_second(world: World) -> void:

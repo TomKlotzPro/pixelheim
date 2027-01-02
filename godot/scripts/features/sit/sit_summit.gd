@@ -328,7 +328,7 @@ func _free() -> void:
 	_beast.rests("stretch_free", true, 0.34)
 	await wait(5.4)
 	await words.say(Sit.doc()["summit"]["shoulder"], true)
-	SitFeature.go(world, Sit.HOME)
+	SitFeature.go(world, Sit.FLIGHT)
 
 
 func lead() -> Dictionary:

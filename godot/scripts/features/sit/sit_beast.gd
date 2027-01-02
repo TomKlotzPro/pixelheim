@@ -27,6 +27,8 @@ static var _about := {}
 var skin := Sprite2D.new()
 var night := Sprite2D.new()
 var turned := false
+## Whether the kings' chains are on him (not any more, once he is home).
+var tied := true
 ## What he is playing.
 var play := ""
 var way := AWAY
@@ -43,6 +45,10 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
+	if not tied:
+		for hold: String in chains.keys():
+			(chains[hold] as SummitChain).queue_free()
+		chains.clear()
 	skin.texture = load(DIR + "fafnyr.png")
 	skin.material = Juice.fighter_material()
 	night.texture = load(DIR + "fafnyr_lit.png")
@@ -174,6 +180,24 @@ func startled(high: float) -> void:
 	lit.show()
 	_shown = -1
 	plays("idle", "up_left" if left else "up")
+
+
+## Up and away from where he stands, `high`, with nothing on him to stop him.
+func flies_off(high: float, seconds: float) -> void:
+	_begin("gone")
+	body.sprite_frames = Figures.frames(FREE)
+	lit.sprite_frames = FigureArt.lit(FREE)
+	skin.hide()
+	night.hide()
+	body.show()
+	lit.show()
+	plays("fly", "left" if turned else "right", 1.3)
+	Sound.play("dodge", false, 0.45, -4.0)
+	_moves = create_tween().set_parallel()
+	_moves.tween_property(self, "up", high, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_moves.tween_property(self, "position:x", position.x + (-150.0 if turned else 150.0), seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await _moves.finished
+	hide()
 
 
 ## A picture of his walk, his `beat`th, as he goes `to`.

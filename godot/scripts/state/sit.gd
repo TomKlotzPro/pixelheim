@@ -13,8 +13,9 @@ const LAMPS := "lamps"
 const CLIMB := "climb"
 const SUMMIT := "summit"
 const RIVETS := "rivets"
+const FLIGHT := "flight"
 const HOME := "home"
-const PARTS: Array[String] = [LAMPS, CLIMB, SUMMIT, RIVETS, HOME]
+const PARTS: Array[String] = [LAMPS, CLIMB, SUMMIT, RIVETS, FLIGHT, HOME]
 const MARK := "sit:"
 ## Maren was told to ring them.
 const RUNG := "sit:rung"
@@ -30,7 +31,7 @@ const LATE := 0.72
 const WAY_OUT := Vector2i(40, 12)
 const WAY_WIDE := 2
 ## Where each part is played.
-const PLACES := {LAMPS: "town", CLIMB: "mountain_road", SUMMIT: "summit", RIVETS: "summit", HOME: "town"}
+const PLACES := {LAMPS: "town", CLIMB: "mountain_road", SUMMIT: "summit", RIVETS: "summit", FLIGHT: "overworld", HOME: "town"}
 
 
 static func doc() -> Dictionary:
@@ -107,8 +108,9 @@ static func dark(settlers: Array, town_tier: int, progression: ProgressionState)
 
 ## Everybody out tonight where the evening has them, as villagers: at their doors,
 ## those who only watch, and the one with the clapper; once the lamps are out and the
-## lantern `given`, along the way to the gate.
-static func folk(settlers: Array, town_tier: int, given := false) -> Array[Dictionary]:
+## lantern `given`, along the way to the gate; and as he brings them `home`, about the
+## square, as near as they dare.
+static func folk(settlers: Array, town_tier: int, given := false, home := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var last := holder(settlers, town_tier)
 	for row: Dictionary in doors(settlers, town_tier) + [last] + doc()["watch"]:
@@ -121,6 +123,10 @@ static func folk(settlers: Array, town_tier: int, given := false) -> Array[Dicti
 			var west := out.size() % 2 == 0
 			at = Vector2i(WAY_OUT.x + (-WAY_WIDE if west else WAY_WIDE), WAY_OUT.y - out.size() / 2)
 			face = "right" if west else "left"
+		if home:
+			var place: Array = doc()["home"]["places"][out.size() % (doc()["home"]["places"] as Array).size()]
+			at = Vector2i(place[0], place[1])
+			face = place[2]
 		npc.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [row["line"]], "face": face}, true)
 		npc.erase("stall")
 		out.append(npc)
@@ -141,7 +147,7 @@ static func at_the_top(settlers: Array, town_tier: int) -> Array[Dictionary]:
 static func hour(name: String, steps: float) -> float:
 	if name == LAMPS:
 		return Bells.night_start(steps)
-	if name == HOME:
+	if name in [FLIGHT, HOME]:
 		return sunrise(steps)
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	return maxf(steps, (floorf(steps / day) + LATE) * day + HOURS[name])
