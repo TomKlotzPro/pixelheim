@@ -627,17 +627,24 @@ func still_asked(item_id: String) -> bool:
 		return objective["kind"] == "deliver" and objective["itemId"] == item_id and not entry.is_empty() and not entry["done"] and Catalog.held(owner.pack.items, item_id) < int(objective["count"]))
 
 
-## The accepted delivery that spending `costs` (item id -> count) would set
+## The errand in hand that spending `costs` (item id -> count) would set
 ## back (PIX-206): {quest, item}, or {} when none is touched.
 func delivery_dip(costs: Dictionary) -> Dictionary:
 	for quest: Dictionary in Quests.all():
-		var entry: Dictionary = owner.progression.quests.get(quest["id"], {})
-		var objective: Dictionary = quest["objective"]
-		if objective["kind"] != "deliver" or entry.is_empty() or entry["done"] or not costs.has(objective["itemId"]):
-			continue
-		if _dips(objective["itemId"], int(objective["count"]), costs):
-			return {"quest": quest["name"], "item": Catalog.item_name(objective["itemId"])}
+		var kept := Quests.kept_for(quest, owner.progression.quests)
+		for item_id: String in kept:
+			if costs.has(item_id) and _dips(item_id, int(kept[item_id]), costs):
+				return {"quest": quest["name"], "item": Catalog.item_name(item_id)}
 	return {}
+
+
+## Whether `what` is the very piece a giver handed the goods over for: then
+## nothing else has a say (Hilda's own bench refused her three reeds, the inn
+## wanting as many).
+func _handed_for(what: String) -> bool:
+	return Quests.all().any(func(quest: Dictionary) -> bool:
+		return quest.has("gives") and not Quests.kept_for(quest, owner.progression.quests).is_empty() \
+			and _story_bill({"kind": "questDone", "questId": quest["id"]}).get("what", "") == what)
 
 
 ## The step of the story's chapter that spending `costs` on `what` would
@@ -688,6 +695,8 @@ func _dips(item_id: String, count: int, costs: Dictionary) -> bool:
 ## question, the same again within a few seconds goes ahead (""). `what`
 ## names the spend.
 func ask_before_dip(what: String, costs: Dictionary) -> String:
+	if _handed_for(what):
+		return ""
 	var dip := delivery_dip(costs)
 	var story := story_dip(what, costs) if dip.is_empty() else {}
 	if dip.is_empty() and story.is_empty():

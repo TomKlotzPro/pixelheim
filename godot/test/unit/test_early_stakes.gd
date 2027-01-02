@@ -81,6 +81,31 @@ func test_spending_what_a_delivery_needs_asks_first() -> void:
 	assert_true(state.questing.delivery_dip({"marsh_reed": 2}).is_empty(), "with reeds to spare, no question")
 
 
+## Hilda hands over three reeds for a shield, and the inn wants three. Her
+## bench asks nothing for them, the board asks before it takes them, and the
+## story still sends the hero to pick the inn's own. Made, they are free.
+func test_what_a_giver_hands_over_is_for_the_piece_they_asked() -> void:
+	var errand := Quests.by_id("hildas_buckler")
+	var gives: Dictionary = errand["gives"]
+	state.settlement.town_tier = 0
+	state.progression.quests = {"slime_trouble": {"progress": 3, "done": true}, "hildas_buckler": {"progress": 0, "done": false}}
+	for item_id: String in gives:
+		state.pack.add_item(item_id, gives[item_id])
+	var inn := _needs("project:the_inn")
+	assert_eq(state.questing.ask_before_dip("craft:craft_reed_buckler", _needs("craft:craft_reed_buckler")), "", "they are for this")
+	assert_string_contains(state.questing.ask_before_dip("project:the_inn", inn), Text.t(errand["name"]))
+	assert_false(state.questing.delivery_dip(gives).is_empty(), "nor sold for junk")
+	assert_eq(_inns_lead()["progress"], "0/%d" % int(inn["marsh_reed"]), "the inn's are still to pick")
+	assert_eq(_inns_lead()["gather"], "marsh_reed")
+	state.progression.quests["hildas_buckler"]["progress"] = 1
+	assert_true(state.questing.delivery_dip(gives).is_empty(), "made: whatever reeds are left are free")
+	assert_eq(_inns_lead()["gather"], "", "and the inn's are there")
+
+
+func _inns_lead() -> Dictionary:
+	return Bearing.of_step(MainQuest.step("rebuild"), state.progression, state.settlement, state.pack.items)
+
+
 ## A newcomer paid the inn's reeds and the first brew's waited on a lucky
 ## drop. Whatever the first day's marsh and forest are spent on, in whatever
 ## order, the inn and the brew are both still there to do by night: a spend
@@ -110,6 +135,7 @@ func test_the_first_days_harvest_meets_the_story_in_every_order() -> void:
 				state.settlement.projects.append(spend.get_slice(":", 1))
 			elif spend == "craft:brew_potion_hp":
 				state.progression.crafted["potion_hp"] = 1
+				state.progression.quests["herbs_for_vex"]["progress"] = 1
 		walked += 1
 		if "the_inn" not in state.settlement.projects or not state.progression.crafted.has("potion_hp"):
 			missed.append(order)
