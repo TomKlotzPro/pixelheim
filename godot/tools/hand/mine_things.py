@@ -14,10 +14,11 @@ import sitter as S
 from brushes import *
 from PIL import Image
 from hands_forge import dusk, pack, rgb, WORLD
+from reaping import SKIN, arm
 
 LINE = '1c1228'
 IRON, WOOD, LEATHER, WINE, RED, BRASS, ASH, JET, COAL = S.IRON, S.WOOD, S.LEATHER, S.WINE, S.RED, S.BRASS, S.ASH, S.JET, S.COAL
-GLOVE = 'dba063 a86c40 74483a 482e33 24172a'.split()
+GLOVE = SKIN
 CHALK, CHALKED = 'e6ddcf', '9a919f'
 N = 128
 
@@ -89,15 +90,9 @@ def rod(l, a, b, w, cols):
     l.tone(m, [cols[0], cols[1], cols[1], cols[2]], lambda x, y: (across(x, y) + 1) * 2); return m
 
 
-SLEEVE = '3a2b45 2b1f37 21172c 170f21'.split()
-
-
 def sleeve(l, *pts):
-    """Our own arm, between us and the lamp: all dark, one line of light along it, and broader as it comes to us."""
-    m = brush(pts, 12, 21, 33, 44); l.ink(m, SLEEVE[1], SLEEVE[3]); left = lambda i: {q for q in m if (q[0] - i, q[1] - (i > 2)) not in m}
-    l.put(left(7), SLEEVE[0]); l.put({q for q in m if (q[0] + 6, q[1]) not in m}, SLEEVE[2]); top = pts[0][1]; l.put({q for q in left(1) if q[1] < top + 150}, '7a5040'); l.put({q for q in left(1) if q[1] < top + 62}, 'cf935a')
-    (x, y) = pts[1]
-    for i, n in ((-12, 7), (0, 10), (9, 8)): l.put(stroke([(x - n, y + i + 4), (x - 1, y + i), (x + n * .6, y + i + 1)]), SLEEVE[2], m)
+    """Our own arm, broader as it comes to us."""
+    return arm(l, *pts, wide=(12, 21, 33, 44))
 
 
 def hammer():

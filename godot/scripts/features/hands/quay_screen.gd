@@ -158,8 +158,13 @@ func _reads_at_once() -> bool:
 func _act() -> void:
 	if doing == SWINGING:
 		_drop()
-	elif doing == DONE and since > 0.8:
+	elif counted():
 		close()
+
+
+## Whether E may end it: the last crate lies still and the bell has rung.
+func counted() -> bool:
+	return doing == DONE and since > 0.8
 
 
 func _clicked_on(event: InputEvent) -> void:
@@ -375,14 +380,15 @@ func _plays_itself() -> void:
 
 
 func _say_keys() -> void:
-	var says := "{key:interact}  go on" if doing == DONE else "{key:move_left}/{key:move_right}  swing      {key:interact}  let go      Esc  leave"
+	var says := ("{key:interact}  go on" if counted() else "") if doing == DONE else "{key:move_left}/{key:move_right}  swing      {key:interact}  let go      Esc  leave"
 	if says == _keys:
 		return
 	_keys = says
 	if footer != null:
 		footer.queue_free()
-	footer = UiStyle.plated_footer(says, Vector2(530, 660))
-	add_child(footer)
+	footer = UiStyle.plated_footer(says, Vector2(530, 660)) if says != "" else null
+	if footer != null:
+		add_child(footer)
 
 
 func _hands_changed() -> void:

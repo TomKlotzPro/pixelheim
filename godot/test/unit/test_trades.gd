@@ -72,6 +72,12 @@ func test_a_save_of_before_keeps_every_recipe_it_could_make() -> void:
 		# What the forge used to make and Gudrun makes now, at the level it had.
 		for piece: Array in [["emberwood_staff", 4], ["greenwood_buckler", 6], ["deeproot_bow", 7]]:
 			assert_true(level < piece[1] or BenchWall.knows(Economy.recipe("craft_" + piece[0]), hero), "%s at %d" % [piece[0], level])
+		# What the forge made of leather, and the cauldron of cloth, is Mira's.
+		for piece: Array in [["smithing", "craft_oilskin_coat", 3], ["smithing", "craft_nightjar_leathers", 7], ["alchemy", "craft_fenlight_robe", 4], ["alchemy", "craft_starweave_robe", 6]]:
+			var tailor := HeroState.create("Robin", "warrior")
+			tailor.jobs = {piece[0]: {"level": level, "xp": 0}}
+			Trades.settle(tailor)
+			assert_true(level < piece[2] or BenchWall.knows(Economy.recipe(piece[1]), tailor), "%s at %d" % [piece[1], level])
 		var once := hero.jobs.duplicate(true)
 		Trades.settle(hero)
 		assert_eq(hero.jobs, once, "settled once and for all")
@@ -133,15 +139,20 @@ func test_an_old_hand_is_still_shown_what_nobody_asked_of_them() -> void:
 	assert_eq(Trades.step("joinery", state.hero), Trades.COMPANION)
 	state.mark_seen("guard:captain")
 	assert_eq(Tales.lesson("smith", state), "smithing_3", "the forge's next, and none of those before it")
-	for id: String in ["joinery_1", "joinery_2", "joinery_3"]:
+	for lesson: Array in [["gudrun", "joinery", 1], ["gudrun", "joinery", 2], ["gudrun", "joinery", 3], ["settler_mira", "sewing", 1], ["settler_mira", "sewing", 2], ["settler_mira", "sewing", 3]]:
+		var id := "%s_%d" % [lesson[1], lesson[2]]
 		state.world.steps += 1440.0
-		assert_eq(Tales.lesson("gudrun", state), id)
+		assert_eq(Tales.lesson(lesson[0], state), id)
 		Trades.fresh = {}
 		Tales.choose(id, "ask", "yes", state)
-		assert_eq(Tales.lesson("gudrun", state), "", "one at a time")
+		assert_eq(Tales.lesson(lesson[0], state), "", "one at a time")
+		var asks := Tales.beat(id, state)
+		assert_eq(Tales.lead(id, state)["step"], asks["text"], "to be made, and brought")
+		state.pack.items[asks["item"]] = 1
+		assert_eq(Tales.lead(id, state)["step"], asks["made"], "made: only to be brought")
 		while not Tales.told(id, state):
 			Tales.go_on(id, state)
-		assert_eq(Trades.fresh, {} if id != "joinery_3" else {"id": "joinery", "step": Trades.MASTER}, id)
+		assert_eq(Trades.fresh, {} if lesson[2] != Trades.MASTER else {"id": lesson[1], "step": Trades.MASTER}, id)
 	Trades.fresh = {}
 
 

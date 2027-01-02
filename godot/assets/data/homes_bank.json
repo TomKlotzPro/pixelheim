@@ -4,7 +4,7 @@
     {
       "id": "town_bank",
       "mapId": "town",
-      "door": [59, 30],
+      "door": [57, 25],
       "name": "Mirelle's bank",
       "shell": "bank",
       "size": [20, 11],

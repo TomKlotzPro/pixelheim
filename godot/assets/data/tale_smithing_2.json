@@ -24,6 +24,7 @@
       "item": "ten_spearheads",
       "count": 1,
       "text": "Forge ten spearheads at Hilda's anvil, and show them to her",
+      "made": "Show Hilda the ten spearheads",
       "hint": "She'll mix them up. She always does.",
       "lines": ["(She lays them in a row, shuts one eye, and mixes them up.) ...Which was the first? (You don't know either.) Good."]
     }

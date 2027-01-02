@@ -24,7 +24,7 @@ const STANDS := {
 		Yards.INN: "inn", Yards.HALL: "hall", Yards.FORGE: "smith", Yards.ODO: "shop", Yards.VEX: "alchemist",
 		Yards.MAREN: "home_moss", Yards.UPPER: "home_tile", Yards.LANE_WEST: "home_tile_west", Yards.HOME: "home_wide",
 		Yards.LANE_EAST: "cottage_moss", Yards.FARM: "farmhouse", Yards.THATCH: "cottage_thatch", Yards.MOSS: "cottage_east",
-		Yards.SLATE: "barn", Yards.LAWN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house", Yards.PETS: "pet_shop",
+		Yards.SLATE: "barn", Yards.FENN: "lawn_house", Yards.WEST: "blue_house", Yards.STEAD: "crimson_house", Yards.PETS: "pet_shop",
 		Yards.BANK: "town_bank",
 		# The new quarter, over the river.
 		Vector2i(89, 18): "guildhall", Vector2i(103, 18): "playhouse", Vector2i(88, 29): "bakery", Vector2i(102, 29): "tall_house_red",
@@ -391,7 +391,7 @@ static func glaze(view: MapView, root: Node2D, piece: String, spilt: Array, spil
 		view.panes.append(pane)
 		var middle := box.position.x + box.size.x / 2.0
 		var under := Vector2(root.position.x + pane.offset.x + box.size.x / 2.0, root.position.y)
-		# (Never onto the front of a house that stands right before it: the last house's, behind Mirelle's bank.)
+		# (Never onto the front of a house that stands right before it: the forge's, behind Mirelle's bank.)
 		if spills and WorldArt.foot(family, piece).y - box.end.y <= GROUND_FLOOR and not spilt.any(func(other: float) -> bool: return absf(other - middle) < SPILLS_APART) \
 				and not view.data.tile_at(Vector2i((under + Vector2(0, WINDOW_SPILL)) / TILE)).begins_with("roof"):
 			spilt.append(middle)

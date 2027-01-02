@@ -78,7 +78,7 @@ OPENING = (26, 105, 34)  # from, to, and the row its lintel ends at
 
 def gate():
     """They shut the mountain when they left it. Two piers of one stone each and a lintel nobody has known how to lift since."""
-    c, yy, xx = canvas(*GATE)
+    c, yy, xx = canvas(GATE[0], GATE[1] + 10)
     a, b, top = OPENING
     for x0, x1 in ((6, a - 1), (b + 1, 126)):
         pier = face(c, [(x0, 98), (x0 + 1, 24), (x1 - 1, 24), (x1, 98)], K, 3)
@@ -95,10 +95,34 @@ def gate():
     for pts in ([(33, 12), (35, 18), (32, 24)], [(104, 13), (101, 19), (104, 26), (102, 31)], [(14, 52), (18, 58), (16, 64)], [(116, 70), (112, 77), (114, 83)]):
         for p, q in zip(pts, pts[1:]):
             c.line(*p, *q, C(K, 0))
-    # under it, what the lintel keeps dark
-    snowy(c, [(4, 20, 14, 2), (40, 70, 9, 2), (96, 122, 12, 2), (4, 12, 92, 2)])
+    snowy(c, [(4, 20, 14, 2), (40, 70, 9, 2), (4, 12, 92, 2)])
+    c.c = np.roll(c.c, 10, axis=0)  # room over it
     ink(c)
+    nest(c, yy, xx, 104, 19)
     return done(c, 66)
+
+
+def nest(c, yy, xx, x, y):
+    """A wyvern's, up on the lintel: branches, a tuft of somebody's wool, and two eggs. Somebody has painted a smile on one."""
+    n = Cel(c.w, c.h)
+    for ex, ey, tone in ((x + 6, y - 5, 4), (x - 5, y - 6, 5)):
+        egg = ((xx - ex) / 4.7) ** 2 + ((yy - ey) / (6.2 if tone > 4 else 5.6)) ** 2 < 1
+        n.fill(egg, 'plaster', np.where(xx - ex + (yy - ey) * .5 < .6, tone, tone - 1)); n.fill(egg & (xx - ex > 2.4), 'plaster', tone - 2)
+    for dx, dy in ((-8, -9), (-3, -10), (-2, -7), (5, -9), (8, -6), (4, -6)):
+        n.dot(x + dx, y + dy, C('sand', 1))
+    for dx, dy in ((-7, -5), (-6, -4), (-5, -4), (-4, -4), (-3, -5)):
+        n.dot(x + dx, y + dy, C('red', 2))
+    n.fill((((xx - x) / 15.) ** 2 + ((yy - y) / 5.) ** 2 < 1) & (yy >= y - 2), 'timber', 1)
+    g = rng(37)
+    for i in range(34):
+        px, py, run = x - 15 + g.random() * 21, y - 2 + g.random() * 6, 5 + g.random() * 6
+        if ((px + run / 2 - x) / 15.) ** 2 + ((py - y) / 5.) ** 2 < 1:
+            n.line(round(px), round(py), round(px + run), round(py + (g.random() - .5) * 3), C('timber', (4, 3, 2, 3)[i % 4]))
+    for px, py, qx, qy in ((x - 13, y, x - 18, y - 4), (x + 12, y, x + 18, y - 2), (x + 10, y - 2, x + 15, y - 7), (x - 10, y - 2, x - 14, y - 7)):
+        n.line(px, py, qx, qy, C('timber', 3)); n.dot(qx, qy, C('timber', 4))
+    n.rect(x + 7, y, x + 10, y + 1, C('plaster', 4)); n.rect(x + 8, y + 2, x + 9, y + 3, C('plaster', 3))
+    ink(n)
+    c.c = np.where(n.a, n.c, c.c)
 
 
 def bars():

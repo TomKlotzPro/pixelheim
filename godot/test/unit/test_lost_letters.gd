@@ -62,7 +62,10 @@ func test_a_bag_a_day_until_all_are_home_and_hers_is_the_last_word() -> void:
 		assert_eq(LostLetters.stands(state), "carry")
 		assert_eq(LostLetters.carried_for("nobody", state), {})
 		for letter: Dictionary in bag:
-			assert_string_contains(Tales.lead(LostLetters.TALE, state)["hint"], letter["address"])
+			var says := Tales.lead(LostLetters.TALE, state)
+			assert_string_contains(says["step"] + says["hint"], letter["address"])
+			assert_ne(says["hint"], "", "something more than the objective again")
+			assert_false(says["step"] in says["hint"], "the one under way isn't said twice")
 			LostLetters.deliver(LostLetters.carried_for(letter["for"], state), state)
 		if LostLetters.stands(state) != "yours":
 			assert_eq(LostLetters.stands(state), "tomorrow")

@@ -551,6 +551,21 @@ def dish_swan():
     return served(c, cx)
 
 
+def dish_seven():
+    """One big pan with nothing in it to please anybody, and round it seven little bowls, for whoever knows better."""
+    c, yy, xx, cx, y = dish(34, 24)
+    def bowl(x, v, ramp, t):
+        c.map(x, v, ['.dedc.', 'dooooc', 'ceddcb', '.cbba.'], {**F, 'o': C(ramp, t)}); c.dot(x + 2, v + 1, C(ramp, t + 1))
+    for x, v, ramp, t in ((3, y - 13, 'moss', 2), (13, y - 15, 'straw', 4), (23, y - 13, 'gilt', 2)): bowl(x, v, ramp, t)
+    m = ellipse(c.h, c.w, cx, y - 6, 11, 4.4)
+    c.fill(move(m, 0, 2), IRON, 1); c.fill(move(m, 0, 1), IRON, 2); c.fill(m, IRON, 3); c.fill(m & ~move(m, 1, 1), IRON, 4)
+    w = ellipse(c.h, c.w, cx, y - 6, 9, 3); c.fill(w, 'rust', 1); c.fill(w & (xx < cx + 2), 'rust', 2)
+    c.map(9, y - 8, ['.67..CD.ts.', '67.tsC.67.D', '.CD.67.ts6.', '..ts.DC.7..'], F)
+    c.rect(26, y - 5, 31, y - 4, C(IRON, 3)); c.rect(26, y - 5, 31, y - 5, C(IRON, 4))
+    for x, v, ramp, t in ((1, y - 6, 'ivory', 4), (4, y - 1, 'tar', 1), (13, y + 1, 'wine', 2), (22, y - 1, 'umber', 2)): bowl(x, v, ramp, t)
+    return served(c, cx)
+
+
 def cloche():
     """What is under it is nobody's business before seven."""
     c, yy, xx, cx, y = dish(28, 22)
@@ -625,7 +640,7 @@ def banquet():
         out['table_high_' + state], out['table_high_crown_' + state] = table_high(False, state), table_high(True, state)
     for season in ('spring', 'summer', 'autumn', 'winter'):
         out['garland_' + season], out['swag_' + season], out['posy_' + season] = garland(season), swag(season), posy(season)
-    for one in (dish_greens, dish_lamb, dish_strawberries, dish_fish, dish_melons, dish_soup, dish_pies, dish_game, dish_pumpkins, dish_stew, dish_pot, dish_roast, dish_oranges, dish_wine, dish_bread, dish_cheese, dish_wheel_pie, dish_swan):
+    for one in (dish_greens, dish_lamb, dish_strawberries, dish_fish, dish_melons, dish_soup, dish_pies, dish_game, dish_pumpkins, dish_stew, dish_pot, dish_roast, dish_oranges, dish_wine, dish_bread, dish_cheese, dish_wheel_pie, dish_swan, dish_seven):
         out[one.__name__] = one()
     for name, draw, w in (('candles_three', candles_three, 9), ('candles_three_2', lambda i: candles_three(i, (3, 4, 2)), 9), ('candles_three_3', lambda i: candles_three(i, (1, 2, 1)), 9), ('candle_low', candle_low, 6)):
         lit = [draw(i) for i in range(4)]

@@ -74,6 +74,7 @@ func _open() -> void:
 		line.append(roundi(work.line_at(x)))
 	picture = Picture.new()
 	picture.of = self
+	picture.material = arms(0.15)
 	_put_on(picture)
 	says("plane", 3.0)
 
@@ -187,8 +188,13 @@ func _knock() -> void:
 			Sound.play("crystal", false, 1.0, -10.0)
 
 
+## Whether E may end it: one has had a look.
+func looked_at() -> bool:
+	return doing == SHOWN and since > 0.6
+
+
 func _enough() -> void:
-	if since > 0.6:
+	if looked_at():
 		close()
 
 
@@ -409,7 +415,7 @@ func _keys_now() -> String:
 		KNOCKING:
 			return "{key:interact}  knock      Esc  leave"
 		SHOWN:
-			return "{key:interact}  go on"
+			return "{key:interact}  go on" if looked_at() else ""
 	return ""
 
 

@@ -17,6 +17,11 @@ const PET_WAITS := NightGuard.FROM + Vector2i(3, 2)
 const GHOST := Color(0.72, 0.84, 1.0, 0.5)
 ## Dead at least so long: the words said of it are read before the next.
 const DEAD_S := 1.5
+## After so many lives Nell calls the way, a hop at a time; and with each one lost
+## the stones that sink hold a little longer, which nobody is told.
+const HELPED_AFTER := 3
+const KINDER_S := 0.25
+const CALLS := {Vector2i.LEFT: "left", Vector2i.RIGHT: "right", Vector2i.UP: "up", Vector2i.DOWN: "down"}
 
 var world: World
 ## Where the hero stands on the course; NOWHERE off it.
@@ -32,6 +37,10 @@ var _rest := 0.0
 var _leaning := 0.0
 ## The way of a key just down, which may yet be one of two: let go, it is a hop alone.
 var _tapped := Vector2i.ZERO
+## What was down at the last hop and still is; and what was pressed in the air, for
+## when they land.
+var _kept := Vector2i.ZERO
+var _ahead := Vector2i.ZERO
 ## The key that walked them onto the first stone is still down: it hops nowhere.
 var _held_over := false
 ## Stepped off it: it takes them again once they have been away.
@@ -90,27 +99,40 @@ func _physics_process(delta: float) -> void:
 		if not _off and far < 9.0 and hero.can_act() and not hero.attacking:
 			_hold(true)
 			_held_over = true
+			_tapped = Vector2i.ZERO
+			_ahead = Vector2i.ZERO
 			on = NightGuard.FROM
 			hero.position = MapView.center(on)
 			hero.reset_physics_interpolation()
 			hero.face(Vector2.LEFT)
 			hero.drawing.play("idle")
 			_rest = AGAIN_S
-			Guards.cries(world, NightGuard.NELL, "go")
-		return
-	if _hopping:
+			Guards.cries(world, NightGuard.NELL, "go" if deaths < HELPED_AFTER else "helps")
 		return
 	var way := _pressed()
-	_leaning = _leaning + delta if way != Vector2i.ZERO else 0.0
+	_kept = Vector2i(_kept.x if _kept.x == way.x else 0, _kept.y if _kept.y == way.y else 0)
 	if way == Vector2i.ZERO:
 		_rest = minf(_rest, 0.0)
 		_held_over = false
+	if _hopping or _rest > 0.0:
+		if way != _kept and not _held_over:
+			_ahead = way - _kept
+		return
+	var next := _ahead
+	_ahead = Vector2i.ZERO
+	if next != Vector2i.ZERO and NightGuard.safe(NightGuard.hop(on, next, sunk), sunk):
+		_kept = way
+		_hop(next)
+		return
+	_leaning = _leaning + delta if way != Vector2i.ZERO else 0.0
+	if way == Vector2i.ZERO:
 		if _tapped != Vector2i.ZERO:
 			_hop(_tapped)
-	elif _rest <= 0.0 and not _held_over:
-		_tapped = way
-		if _leaning > TOGETHER_S or way.x != 0 and way.y != 0:
-			_hop(way)
+	elif not _held_over:
+		_tapped = NightGuard.meant(on, way, _kept, sunk)
+		if _tapped != Vector2i.ZERO and (_leaning > TOGETHER_S or way.x != 0 and way.y != 0):
+			_kept = way
+			_hop(_tapped)
 
 
 ## The way the keys go, one of the eight (Tom: the next stone was aslant).
@@ -128,6 +150,7 @@ func _pressed() -> Vector2i:
 
 func _hop(way: Vector2i) -> void:
 	_tapped = Vector2i.ZERO
+	_ahead = Vector2i.ZERO
 	var to := NightGuard.hop(on, way, sunk)
 	var hero := world.player
 	hero.face(Vector2(way))
@@ -175,6 +198,8 @@ func _land() -> void:
 	if rule > told:
 		set_meta("told", rule)
 		Guards.cries(world, NightGuard.NELL, ["", "rule_two", "rule_three"][rule])
+	elif deaths >= HELPED_AFTER and NightGuard.way_home(on, sunk) != Vector2i.ZERO:
+		Guards.cries(world, NightGuard.NELL, CALLS[NightGuard.way_home(on, sunk)])
 	match NightGuard.stone(on):
 		"O":
 			_sink(on)
@@ -184,12 +209,13 @@ func _land() -> void:
 
 ## It goes down under whoever stands on it, by halves.
 func _sink(cell: Vector2i) -> void:
+	var half := (NightGuard.HOLDS_S + KINDER_S * mini(deaths, 4)) / 2.0
 	var under := create_tween()
-	under.tween_interval(NightGuard.HOLDS_S / 2.0)
+	under.tween_interval(half)
 	under.tween_callback(func() -> void:
 		(_stones[cell] as Sprite2D).texture = WorldArt.texture("tale_den", "sunk_0")
 		Sound.play("step_mud", true, 0.8, -4.0))
-	under.tween_interval(NightGuard.HOLDS_S / 2.0)
+	under.tween_interval(half)
 	under.tween_callback(func() -> void:
 		sunk[cell] = true
 		(_stones[cell] as Sprite2D).texture = WorldArt.texture("tale_den", "sunk_1")
@@ -243,6 +269,8 @@ func _hold(held: bool) -> void:
 
 
 func _exit_tree() -> void:
+	for key: String in CALLS.values() if _down != "" else []:
+		Input.action_release("move_" + key)
 	if is_instance_valid(world) and is_instance_valid(world.pet):
 		world.pet.waits_at = Pet.NO_CELL
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs") if is_instance_valid(world) and world.is_inside_tree() else []:
@@ -271,13 +299,23 @@ func describe() -> String:
 ## The way across, as it is hopped by somebody who has died four times.
 const WAY := "lldlllullldllul"
 var _hopped := 0
+var _down := ""
 
 
-## The harness: a hop further along WAY; `badly` straight on till the lava, once.
+## The harness: a hop further along WAY; `badly` straight on till the lava, once;
+## `rolls` by the keys themselves, each pressed with the last one still down.
 func played_by(how: String) -> void:
 	if on == Npc.NOWHERE:
 		_hopped = 0
 		world.player.position = MapView.center(NightGuard.FROM)
+	elif how == "rolls":
+		var key: String = "move_" + CALLS.get(NightGuard.way_home(on, sunk), "")
+		if key not in ["move_", _down] and not _hopping:
+			for other: String in CALLS.values():
+				if "move_" + other != _down:
+					Input.action_release("move_" + other)
+			Input.action_press(key)
+			_down = key
 	elif not _hopping:
 		pressed = {"l": Vector2i.LEFT, "u": Vector2i.UP, "d": Vector2i.DOWN}["l" if how == "badly" and deaths == 0 else WAY[_hopped]]
 		_hopped += 1

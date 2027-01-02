@@ -126,7 +126,7 @@ func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 	var french := InventoryState.gear_name(fine)
 	var french_epic := InventoryState.gear_name(epic)
 	Text.apply("en")
-	assert_string_starts_with(french, "Superbe épée de fer d", "the adjective first, the item's capital gone to it")
+	assert_string_starts_with(french, "Solide épée de fer d", "the adjective first, the item's capital gone to it")
 	assert_false(french.contains("de qualité"), french)
 	assert_string_contains(french_epic, "Épée de fer épique d")
 	var pack := InventoryState.new()
@@ -137,7 +137,7 @@ func test_fine_and_epic_gear_carry_affixes_that_count() -> void:
 	assert_gt(Economy.gear_value(epic), Economy.gear_value(InventoryState.create_gear("iron_sword", "epic", _dice([0.0]))) - 1)
 
 
-## « Superbe gants », « Bottes épique »: both adjectives take the plural of a
+## « Solide gants », « Bottes épique »: both adjectives take the plural of a
 ## French name whose first word has one, over the catalogue's every piece. A
 ## new piece in the plural adds its word here; one in -x (« Anneaux ») needs
 ## gear_name to read it first.
@@ -157,13 +157,13 @@ func test_a_french_pieces_adjective_agrees_in_number() -> void:
 		var s := "s" if first in PLURAL else ""
 		var fine := InventoryState.gear_name({"itemId": item_id, "rarity": "fine"})
 		var epic := InventoryState.gear_name({"itemId": item_id, "rarity": "epic"})
-		if not fine.begins_with("Superbe%s " % s) or not epic.ends_with(" épique%s" % s) or first.ends_with("x"):
+		if not fine.begins_with("Solide%s " % s) or not epic.ends_with(" épique%s" % s) or first.ends_with("x"):
 			wrong.append("%s / %s" % [fine, epic])
 	var gloves := InventoryState.gear_name({"itemId": "wool_gloves", "rarity": "fine"})
 	Text.apply("en")
 	assert_gt(pieces, 100)
 	assert_eq(wrong, [] as Array[String])
-	assert_eq(gloves, "Superbes gants de laine")
+	assert_eq(gloves, "Solides gants de laine")
 	assert_eq(InventoryState.gear_name({"itemId": "wool_gloves", "rarity": "fine"}), "Fine Wool Gloves", "English has nothing to agree")
 
 

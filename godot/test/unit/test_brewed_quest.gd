@@ -25,7 +25,7 @@ func before_each() -> void:
 func _brew() -> void:
 	state.pack.add_item("forest_herb")
 	state.pack.add_item("marsh_reed")
-	assert_true(state.trade.craft("brew_potion_hp")["made"], "brewed at Vex's cauldron")
+	assert_true(state.trade.craft("brew_potion_hp", Afternoons.GOOD)["made"], "brewed at Vex's cauldron")
 
 
 func test_a_brew_before_the_quest_counts_once_it_is_taken() -> void:
@@ -74,5 +74,5 @@ func test_a_brew_away_from_the_cauldron_counts_nothing() -> void:
 	state.world.map_id = "town"
 	state.pack.add_item("forest_herb")
 	state.pack.add_item("marsh_reed")
-	assert_false(state.trade.craft("brew_potion_hp")["made"])
+	assert_false(state.trade.craft("brew_potion_hp", Afternoons.GOOD)["made"])
 	assert_true(state.progression.crafted.is_empty())

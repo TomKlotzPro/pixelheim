@@ -1,7 +1,7 @@
 # Before the castle (Esplanade): a feature's flows, read after tools/flows.txt as
 # its own (scripts/features/esplanade/), a line each as in flows.txt.
 # The City and the castle signed for: all of it; else what the old kings left.
-esplanade-whole | --map town --town-tier 4 --house-tier 4 --at 131,24 --day 3 --hour 11:00 | esplanade=whole:39:open | town
+esplanade-whole | --map town --town-tier 4 --house-tier 4 --at 131,24 --day 3 --hour 11:00 | esplanade=whole:37:open | town
 esplanade-old | --map town --town-tier 3 --at 139,26 --day 3 --hour 11:00 | esplanade=old:4:open | town
 esplanade-boarded | --map town --town-tier 1 --at 79,21 --day 3 --hour 11:00 | esplanade=old:4:boarded | town
 # Under the arch, from the old village onto the avenue.

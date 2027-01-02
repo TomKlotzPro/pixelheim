@@ -20,7 +20,7 @@
         },
         {
           "id": "story_waits",
-          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "townTier", "tier": 1}],
+          "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "project", "projectId": "the_inn"}],
           "until": {"kind": "delivered", "questId": "letter_aske"},
           "alone": true,
           "line": "(She taps your satchel.) Something of mine in there, still. It's waited fifty years, courier. It can wait for your supper. I only like to know it's dry."
@@ -1029,6 +1029,15 @@
       "wander": true,
       "minTownTier": 4,
       "lines": ["Paved streets! My cart has never rolled so smooth.", "I sell to the merchants here now. City prices, friend. City prices."],
+      "linesWhen": [
+        {
+          "when": {"kind": "project", "projectId": "town_bank"},
+          "lines": [
+            "I sold Mirelle the green for her bank. A very fair price, friend. (He looks round.) It wasn't my green.",
+            "Paved streets! My cart has never rolled so smooth. I go round by the bank to hear it not rattle."
+          ]
+        }
+      ],
       "deedLines": {"court:mother:carpet": "A red carpet to a barn door. My cart's gone round it twice. I've started wiping the wheels."}
     },
     {
@@ -1163,6 +1172,11 @@
       "sprite": "child_alt",
       "name": "Nell",
       "once": [
+        {
+          "id": "kite_nell",
+          "when": [{"kind": "seen", "sceneId": "kite_down"}],
+          "line": "MY KITE! I checked every tree on that road, one by one. I ticked them all off. I never once looked up. ...Thank you. It's going back up there. On purpose, this time."
+        },
         {
           "id": "after_nell",
           "when": [{"kind": "chosen"}],
@@ -2746,7 +2760,7 @@
         "I count coins for caravans that never stop anywhere worth banking in.",
         "Give me a vault worth guarding, and I will make Pixelheim's money WORK."
       ],
-      "askLine": "Two gems for the vault, and the bank follows you home.",
+      "askLine": "Two flawless emeralds for the vault, and the bank follows you home.",
       "tierLine": "A bank needs streets and lamps, not a few roofs and a lot of hope. Grow Pixelheim into a village and we will talk.",
       "joinedLine": "Capital received. Find my ledger by the city hall - bring your idle gold.",
       "townLines": [
@@ -3047,6 +3061,12 @@
     "lines": [
       "Roll up, roll up! Three rings, one peg - land two and the prize is yours!",
       "Free to play on a festival day. The mayor's paying, so throw as often as you like."
-    ]
+    ],
+    "toss": {
+      "hit": ["Hear that? Best sound of the festival.", "On the peg! I'd clap, but my arm's full."],
+      "miss": ["Close. I say that to everybody, but close.", "The table thanks you."],
+      "won": "I was fond of those pies.",
+      "lost": "The peg wins. It gets more practice."
+    }
   }
 }

@@ -21,7 +21,7 @@ def leaf_at(x, y):
 
 def leafy(h, ramp, tone, dry):
     """A cloak of leaves; one here and there has turned (`dry`)."""
-    cloth = h.cloak(ramp, tone, cape=True)
+    cloth = h.cloak(ramp, tone, cape=True, own=False)
     yy, xx = np.mgrid[0:48, 0:48]
 
     def draw(c, p, when):

@@ -121,6 +121,11 @@
   "reward": {"xp": 150, "gold": 0, "item": ""},
   "cries": {
     "go": ["Hop! Pale ones only!"],
+    "helps": ["I'm not telling you anything. Left!"],
+    "left": ["Left!"],
+    "right": ["Right!"],
+    "up": ["Up!"],
+    "down": ["Down!"],
     "dead": ["You're dead!", "Dead again!", "That's lava. You're soup.", "You were nearly good."],
     "back": ["Back to the well, and you're alive!"],
     "alive": ["Alive!"],

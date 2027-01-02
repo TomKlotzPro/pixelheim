@@ -35,8 +35,16 @@ const BESIDE: Array[Vector2i] = [Vector2i(-6, -3), Vector2i(-4, -3), Vector2i(-6
 const ITCHES: Array[Vector2i] = [Vector2i(7, 3), Vector2i(-8, -1), Vector2i(0, -3)]
 ## How near a scratch must be, in cells, to be felt: a little, well, and there.
 const FELT: Array[float] = [7.5, 4.2, 1.8]
-## Once round the capstan, and how many it takes.
+## How many times round the capstan it takes, and how fast one goes at most, in radians a
+## second: some six seconds in all.
 const TURNS := 2.0
+const PUSHES := 3.1
+
+
+## How fast its bar goes, pushed `along` (-1 to 1) of its way with so much `turned` already:
+## never stuck at a quarter turn, and harder as the chain comes taut.
+static func pushed(along: float, turned: float) -> float:
+	return PUSHES * clampf(absf(along), 0.75, 1.0) * (1.0 - 0.35 * absf(turned) / (TAU * TURNS))
 
 
 ## Where she lies: `at`, the cell whose corner is her middle, and her `way`.

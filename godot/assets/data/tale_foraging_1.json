@@ -1,0 +1,57 @@
+{
+  "about": "Herbs' first seal (tale_smithing_1.json says how a lesson goes): the bold nettle, hung to dry at Ana's window for good (HerbsLayer).",
+  "id": "foraging_1",
+  "title": "Something for a Cough",
+  "who": "shrine_keeper",
+  "when": [{"kind": "townTier", "tier": 1}],
+  "order": 81,
+  "trade": {"id": "foraging", "step": 1},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "lines": [
+        "Ana coughs at night. I hear it from up here. I'd mind less if she kept time.",
+        "There's a nettle for that, at the end of the river path. It bites whoever dithers."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll fetch it", "line": "Take hold of it and don't let go to say sorry. Then hang it at her window, head down.", "to": "pick"},
+        {"id": "later", "label": "Another day", "line": "She'll cough without you, then. She's very able.", "to": ""}
+      ]
+    },
+    {
+      "id": "pick",
+      "do": "own",
+      "text": "Pick the bold nettle at the end of the river path",
+      "hint": "Hold on to it. A tap only makes it angry.",
+      "at": {"mapId": "town", "cell": [4, 33]}
+    },
+    {
+      "id": "hang",
+      "do": "look",
+      "text": "Hang the nettle at Ana's window",
+      "hint": "Head down, and higher than the dog.",
+      "at": {"mapId": "town", "cell": [62, 10], "cells": [[61, 10], [63, 10]]},
+      "lines": ["(Head down, higher than the dog. It looks like washing. It smells like a good idea.)"]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "shrine_keeper",
+      "text": "Go and see what Hessa says",
+      "hint": "She'll have been listening.",
+      "lines": [
+        "I slept. I'd forgotten what that was like. I forget most things, but that one I missed.",
+        "You held on, and you've ten red fingers to show for it. Those are the hands. Take the small basket."
+      ]
+    }
+  ],
+  "talk": {
+    "pick": {"villager_ana": ["(She coughs.) Sorry. (The dog coughs.) He does that now. He thinks it's how we talk."]},
+    "hang": {"villager_ana": ["Is that a nettle? Is it cross?"]}
+  },
+  "after": {"villager_ana": ["I don't cough any more. The dog still does. He's proud of it."]},
+  "kept": "A bunch of nettles dries at Ana's window, head down. Nobody coughs there at night. The dog pretends.",
+  "reward": {"xp": 60, "gold": 0}
+}

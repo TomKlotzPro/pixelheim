@@ -1,149 +1,253 @@
 class_name RingTossScreen
-extends Screen
+extends GestureScreen
 ## areas: town
-## The festival's ring toss (PIX-159): a ring slides along the rail, back and
-## forth, quicker each throw; E throws it, and it lands if it's over the
-## peg. Three throws, two on the peg wins the festival's prize (once per
-## festival; after that it's just for fun). Free to play, as often as you
-## like. Esc leaves.
+## The festival's ring toss (PIX-159), at Jory's stall, by lamplight once it is dusk: a ring
+## hangs from a wheel that runs along the cord, back and forth, quicker each throw; E lets it
+## go, and it lands if it's over the peg's foot. Three throws, two on the peg wins the
+## festival's prize (once per festival; after that it's just for fun). Free to play, as often
+## as you like. Esc leaves. The pictures are tools/hand/hands_rings.py's.
 
-const RAIL := Rect2(240, 300, 800, 24)
-const PEG_WIDTH := 70.0
-const RING := 36.0
+const ROOM := preload("res://assets/world/hands_rings_room.png")
+const BY_DAY := preload("res://assets/world/hands_rings_day.png")
+const ART := "hands_rings"
+## The painter's own numbers, in the picture's pixels: the cord from post to post, how high
+## it is tied, how far it sags, and how far under it a ring hangs.
+const CORD := Vector2(108, 388)
+const TIED := 33.0
+const SAG := 5.0
+const HANGS := 17.0
+## A ring's middle runs from here to there, and lands so far from the peg's own at most.
+const RUN := Vector2(121, 376)
+const FOOT := 35.0 / PX
+const PEG_Y := 160.0
+const HIM := Vector2(238, 117)
+const PRIZE := Vector2(134, 98)
+## The rings still to throw are on this wrist.
+const WRIST := Vector2(290, 104)
+const SAID := Rect2(112, 60, 122, 44)
+const PAGE := Rect2(39, 560, 880, 148)
+const FALL_S := 0.34
+const LOOK_S := 0.6
+const MOVE_S := 0.34
+enum { SLIDING, FALLING, LYING, OVER }
+## Jory's looks: elsewhere, up at the ring, pleased for you.
+enum { ASIDE, UP, GLAD }
+const NOWHERE := Vector2.INF
 
 var throws := 0
 var hits := 0
-## Where along the rail the ring is (0..1) and which way it's going.
+## Where along the cord the wheel is (0..1), which way it's going, and where the peg stands.
 var at := 0.0
 var going := 1.0
 var speed := 0.55
 var peg_at := 0.5
-var ring: TextureRect
-var peg: ColorRect
-var post: Panel
+var doing := LYING
+## The middle of the ring in play, NOWHERE between two; which way the last one down tips; how he looks.
+var ring := NOWHERE
+var tips := 0
+var look := ASIDE
+## Where each one thrown came to lie, NOWHERE for on the peg.
+var lie: Array[Vector2] = []
 var score: Label
 var status: Label
-## A throw each: to come, on the peg or off it, by its shape.
-var marks: Array[TextureRect] = []
-var done := false
+var _stall: Stall
+var _words: Dictionary = Npcs.festival_barker()["toss"]
 
 
 func _open() -> void:
-	layer = 5
-	dim()
-	var page := UiStyle.page(Rect2(200, 150, 880, 400))
-	add_child(page)
-	# The title and its line over the page as a ledger's stand over theirs,
-	# the line UiStyle.GAP clear of the page's frame (PIX-669: it sat on its
-	# top edge).
-	add_child(UiStyle.heading("Ring Toss", 20, UiStyle.CREAM, Vector2(220, 74)))
-	var rule := UiStyle.label("Throw when the ring is over the peg. Two of three wins the prize.", 14, UiStyle.DUSK, Vector2(220, 112))
-	rule.set_meta(Layout.CLEAR, true)
-	add_child(rule)
-	var rail := Panel.new()
-	rail.add_theme_stylebox_override("panel", UiStyle.bar_frame())
-	rail.position = RAIL.position
-	rail.size = RAIL.size
-	add_child(rail)
-	# Where a throw lands: a lighter strip on the rail, a peg standing in it.
-	peg = ColorRect.new()
-	peg.color = Color("c9a46a")
-	peg.size = Vector2(PEG_WIDTH, RAIL.size.y - 12)
-	add_child(peg)
-	post = Panel.new()
-	post.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.WOOD_LIGHT, UiStyle.WOOD_DARK, 0))
-	post.size = Vector2(10, 64)
-	add_child(post)
-	ring = TextureRect.new()
-	ring.texture = UiStyle.desk("hoop")
-	ring.size = Vector2(RING, RING)
-	add_child(ring)
-	for i in int(Town.festival("throws")):
-		var mark := TextureRect.new()
-		mark.size = Vector2(22, 22)
-		mark.position = Vector2(560 + i * 34, 376)
-		add_child(mark)
-		marks.append(mark)
-	# The score and the throw's word read as the ledger's status does, at
-	# the reading size (PIX-672: with Large reading text they stayed small),
-	# a prize's two lines of it inside the page.
-	score = UiStyle.strong("", UiStyle.reading(16), UiStyle.INK, Vector2(240, 410))
+	on_done = func(_grade: int) -> void: pass
+	_lay(ROOM.get_size(), SAID)
+	_stall = Stall.new()
+	_stall.of = self
+	_put_on(_stall)
+	add_child(UiStyle.page(PAGE))
+	var inside := PAGE.grow(-UiStyle.INSET)
+	# The score and the throw's word at the reading size (PIX-672), a prize's lines of it
+	# inside the page.
+	score = UiStyle.strong("", UiStyle.reading(20), UiStyle.INK, inside.position)
+	score.size = Vector2(210, inside.size.y)
+	score.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	score.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(score)
-	status = UiStyle.label("", UiStyle.reading(14), UiStyle.INK, Vector2(240, 456))
-	status.custom_minimum_size = Vector2(800, 0)
+	status = UiStyle.label("", UiStyle.reading(20), UiStyle.INK, inside.position + Vector2(226, 0))
+	status.size = Vector2(inside.size.x - 226, inside.size.y)
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(status)
-	add_child(UiStyle.screen_footer("{key:interact}  throw      Esc  close"))
 	_new_round()
 
 
 func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack"):
-		return _throw
+		return throw
 	return Callable()
 
 
-func _process(delta: float) -> void:
+func _touched(_at: Vector2) -> void:
+	throw()
+
+
+func _keys_now() -> String:
+	return "{key:interact}  throw      Esc  close"
+
+
+func _going(delta: float) -> void:
 	at += going * speed * delta
 	if at > 1.0 or at < 0.0:
 		going = -going
 		at = clampf(at, 0.0, 1.0)
-	_place()
+	if doing == SLIDING:
+		ring = hung()
+	_stall.queue_redraw()
 
 
-func _place() -> void:
-	ring.position = Vector2(RAIL.position.x + at * (RAIL.size.x - RING), RAIL.position.y - 6)
-	peg.position = Vector2(RAIL.position.x + peg_at * (RAIL.size.x - PEG_WIDTH), RAIL.position.y + 6)
-	post.position = Vector2(peg.position.x + (PEG_WIDTH - post.size.x) / 2.0, RAIL.position.y - 48)
+## The cord under the wheel, and the middle of a ring that hangs from it.
+func wheel() -> Vector2:
+	var x := lerpf(RUN.x, RUN.y, at)
+	var along := (x - CORD.x) / (CORD.y - CORD.x)
+	return Vector2(x, TIED + SAG * 4.0 * along * (1.0 - along))
 
 
-## A throw: on the peg when the ring's middle is over it.
-func _throw() -> void:
-	if done:
+func hung() -> Vector2:
+	return wheel() + Vector2(0, HANGS)
+
+
+func peg() -> Vector2:
+	return Vector2(lerpf(RUN.x, RUN.y, peg_at), PEG_Y)
+
+
+func over_the_peg() -> bool:
+	return absf(wheel().x - peg().x) <= FOOT
+
+
+## The ring let go: down the peg, or off its knob and onto the boards.
+func throw() -> void:
+	if doing == OVER:
 		_new_round()
 		return
-	var middle := ring.position.x + RING / 2.0
-	var landed := middle >= peg.position.x and middle <= peg.position.x + PEG_WIDTH
-	marks[throws].texture = UiStyle.desk("throw_hit" if landed else "throw_miss")
+	if doing != SLIDING:
+		return
+	doing = FALLING
+	look = UP
+	Sound.play("whiff", true, 1.2, -10.0)
+	var on := over_the_peg()
+	var from := hung()
+	var to := peg() - Vector2(0, 3 + 4 * hits)
+	if not on:
+		to = Vector2(peg().x + signf(from.x - peg().x) * maxf(absf(from.x - peg().x), 20.0), PEG_Y + 8 + 4 * throws)
+	var way := create_tween()
+	way.tween_method(func(far: float) -> void: ring = Vector2(lerpf(from.x, to.x, smoothstep(0.3, 0.78, far)), lerpf(from.y, to.y, far * far)), 0.0, 1.0, FALL_S)
+	way.tween_callback(_landed.bind(on, to))
+
+
+func _landed(on: bool, to: Vector2) -> void:
+	doing = LYING
+	ring = NOWHERE
+	lie.append(NOWHERE if on else to)
 	throws += 1
-	hits += 1 if landed else 0
-	Sound.play("ring_hit" if landed else "ring_miss")
-	# Each throw the ring slides quicker and the peg moves.
-	speed += 0.25
-	peg_at = randf_range(0.1, 0.9)
+	hits += int(on)
+	look = GLAD if on else ASIDE
+	Sound.play("ring_hit" if on else "ring_miss")
 	_score()
-	if throws >= marks.size():
-		_finish()
+	# Each throw the ring slides quicker.
+	speed += 0.25
+	var rest := create_tween()
+	for tip: int in [0] if still else [1, 2, 1, 2, 0]:
+		rest.tween_callback(func() -> void: tips = tip)
+		rest.tween_interval(0.06)
+	rest.tween_interval(LOOK_S)
+	if throws >= int(Town.festival("throws")):
+		rest.tween_callback(_finish)
+		return
+	say(_words["hit" if on else "miss"][throws % 2])
+	rest.tween_callback(_next.bind(randf_range(0.12, 0.88)))
+
+
+## The peg moves, he looks elsewhere, and the next ring goes up from his wrist.
+func _next(to: float) -> void:
+	look = ASIDE
+	var way := create_tween().set_parallel()
+	if still:
+		peg_at = to
+	else:
+		way.tween_property(self, "peg_at", to, MOVE_S).set_trans(Tween.TRANS_SINE)
+	way.tween_method(func(far: float) -> void: ring = WRIST.lerp(hung(), far), 0.0, 1.0, MOVE_S)
+	way.chain().tween_callback(func() -> void: doing = SLIDING)
 
 
 func _finish() -> void:
-	done = true
+	doing = OVER
 	if hits >= int(Town.festival("hitsToWin")):
 		var prize := GameState.holdings.win_ring_toss()
 		Sound.play("ring_prize" if prize != "" else "ring_done")
 		status.text = prize if prize != "" else Controls.say(Text.t("On the peg again! The prize is already yours this festival. Press {key:interact} to throw again."))
 		if prize != "":
 			status.text += Controls.say(Text.t(" Press {key:interact} to throw again."))
+			say(_words["won"])
 	else:
 		status.text = Controls.say(Text.t("Not this time. Press {key:interact} to throw again."))
+		say(_words["lost"])
 
 
 func _new_round() -> void:
-	done = false
 	throws = 0
 	hits = 0
 	speed = 0.55
 	at = 0.0
 	going = 1.0
-	peg_at = randf_range(0.2, 0.8)
-	for mark in marks:
-		mark.texture = UiStyle.desk("throw")
-	status.text = ""
+	lie.clear()
+	status.text = Text.t("Throw when the ring is over the peg. Two of three wins the prize.")
+	word.text = ""
 	_score()
-	_place()
+	doing = LYING
+	_next(randf_range(0.22, 0.78))
 
 
 ## Rings on the peg of the round's throws (PIX-665: of those thrown, a
 ## round opened on « 0 of 0 »).
 func _score() -> void:
-	score.text = Text.t("On the peg: %d of %d") % [hits, marks.size()]
+	score.text = Text.t("On the peg: %d of %d") % [hits, int(Town.festival("throws"))]
+
+
+## The stall and he in it, the wheel, the peg and every ring, whose near half is before the
+## peg and whose far half is behind it.
+class Stall:
+	extends Control
+
+	var of: RingTossScreen
+	var _room := RingTossScreen.ROOM if DayNight.is_dusk(GameState.world.steps) or DayNight.is_night(GameState.world.steps) else RingTossScreen.BY_DAY
+
+
+	func _draw() -> void:
+		draw_texture(_room, Vector2.ZERO)
+		var given := of.throws + int(of.ring != NOWHERE)
+		GestureScreen.piece_on(self, ART, "jory", of.look * 3 + clampi(3 - given, 0, 2), HIM)
+		if not GameState.settlement.festival.get("won", false):
+			GestureScreen.piece_on(self, ART, "prize", 0, PRIZE)
+		var foot := of.peg()
+		if of.doing == LYING and of.ring != NOWHERE:
+			draw_line(foot, Vector2(WRIST.x, 118), Color("e8d8b0", 0.5))    # (and that is how it moves)
+		var hangs := of.doing == SLIDING
+		if hangs or of.doing == FALLING:
+			draw_set_transform(Vector2(of.ring.x, PEG_Y + 1), 0.0, Vector2(1, 0.4))
+			draw_circle(Vector2.ZERO, 11.0, Color(UiStyle.NIGHT, 0.35))
+			draw_set_transform(Vector2.ZERO)
+		GestureScreen.piece_on(self, ART, "runner", 0 if hangs else 1, of.wheel())
+		for half: String in ["far", "near"]:
+			var high := 0
+			for i in of.lie.size():
+				var last := of.tips if i == of.lie.size() - 1 else 0
+				if of.lie[i] == NOWHERE:
+					_ring(i, half, foot - Vector2(0, 3 + 4 * high), last)
+					high += 1
+				elif half == "near":
+					_ring(i, "far", of.lie[i], last)
+					_ring(i, "near", of.lie[i], last)
+			if of.ring != NOWHERE:
+				_ring(of.throws, half, of.ring, 0)
+			if half == "far":
+				GestureScreen.piece_on(self, ART, "peg", 0, foot)
+
+
+	func _ring(i: int, half: String, middle: Vector2, tipped: int) -> void:
+		GestureScreen.piece_on(self, ART, "ring_%s_%d" % [half, i % 3], tipped, middle)

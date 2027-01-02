@@ -1,0 +1,78 @@
+{
+  "about": "Fishing's first piece (Angling, features/trade_fishing): news of Button, for Pip, who let it go in the river and never said. How to read a tale: tale_last_bucket.json.",
+  "id": "fishing_1",
+  "title": "How Is Button?",
+  "who": "mire_pike",
+  "trade": {"id": "fishing", "step": 1},
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 0,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mire_pike",
+      "lines": [
+        "There's fish, and there's fish with a name. The first sort you eat. The others, you go and ask how they are.",
+        "A small lad in your village wrote to me. He put a goldfish in the river once. He'd like to know if it's eating."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll go and ask it",
+          "line": "Take my rod, then. It pulls, you give. It tires, you take. That's all there is. It took me forty years.",
+          "to": "line"
+        },
+        {"id": "later", "label": "Another day", "line": "It's a goldfish. It'll be glad of it again each time.", "to": ""}
+      ]
+    },
+    {
+      "id": "line",
+      "do": "own",
+      "text": "Ask Button how it is, under the bridge at home",
+      "hint": "It's about in the mornings, until eleven. Pip will be there. He's brought bread. He's eaten some.",
+      "at": {"mapId": "town", "cell": [66, 21], "within": 3}
+    },
+    {
+      "id": "tell",
+      "do": "talk",
+      "with": "kid_pip",
+      "text": "Tell Pip how Button is",
+      "hint": "He was there. He'd like to be told all the same.",
+      "lines": ["(He holds his hands apart. They don't go far enough. He asks for yours.)"],
+      "choices": [
+        {
+          "id": "big",
+          "label": "It was THIS big",
+          "line": "He came in a JAR. I said he'd like the room. Everybody said he wouldn't like the room.",
+          "to": "back"
+        },
+        {"id": "asked", "label": "It asked after you", "line": "(He has to look at the river for a bit.) ...It's the wind. It's only the wind.", "to": "back"}
+      ],
+      "at": {"mapId": "town", "cell": [66, 23]}
+    },
+    {
+      "id": "back",
+      "do": "talk",
+      "with": "mire_pike",
+      "text": "Take the news back to Old Pike",
+      "hint": "He says he isn't waiting. He's at the landing.",
+      "lines": [
+        "You had it in your hands, and you let it go. ...Good. Any fool can keep a fish.",
+        "Keep the rod. I've another one. It's worse.",
+        "There's seven more worth a name. Whoever lives by the water will tell you about theirs. They always do."
+      ]
+    }
+  ],
+  "talk": {
+    "line": {
+      "kid_pip": ["He's called Button. He's THIS big. He was. Bring bread."],
+      "mayor": ["A gold one? Under the bridge? It ate my speech. Page four. It was the good page."]
+    }
+  },
+  "after": {
+    "kid_pip": ["I go and see him every morning. He does a circle. That means hello. Two circles means bread."],
+    "mire_pike": ["That lad wrote back. It's mostly a drawing. It's on the wall. Don't look at the wall."]
+  },
+  "kept": "Pip put a goldfish in the river, because it would like the room. It did.",
+  "reward": {"xp": 120, "gold": 0, "item": ""}
+}

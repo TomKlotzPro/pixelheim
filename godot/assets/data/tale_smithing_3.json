@@ -27,6 +27,7 @@
       "item": "plain_sword",
       "count": 1,
       "text": "Forge a plain sword at Hilda's anvil, and leave it in the captain's way",
+      "made": "Leave the sword in the captain's way",
       "hint": "He'll trip over it. Don't say a word.",
       "lines": ["(He trips. He picks it up. He draws it, and even the pigeons go quiet.) ...The scabbard was stiff."]
     },

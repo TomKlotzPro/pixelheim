@@ -41,6 +41,17 @@ static var _dims := 0
 const SETTLE := 0.4
 static var _quiet_until := 0
 
+## How long a page nobody asked for takes no key nor click at all, and then
+## none until all that was held as it came is let go (a stick that drifts
+## never is: HELD_MOST): « next » pressed once more at the end of a reveal
+## closed the chapter's page before a word of it was written.
+const ARRIVES := 0.6
+const HELD_MOST := 2.0
+## Whether this one comes by itself.
+var unasked := false
+## The physics tick it begins to take keys at, 0 once it does.
+var _hears_at := 0
+
 ## Actions besides Esc and the menu key that close this screen (its own key:
 ## I closes the pack).
 var closing_actions: Array[StringName] = []
@@ -71,6 +82,16 @@ func _ready() -> void:
 		UiStyle.enter(self)
 	if Touch.enabled() and _wants_tap_bar():
 		_tap_bar()
+	if unasked:
+		_hears_at = Engine.get_physics_frames() + roundi(ARRIVES * Engine.physics_ticks_per_second)
+		get_tree().physics_frame.connect(_let_keys_in)
+
+
+func _let_keys_in() -> void:
+	var late := Engine.get_physics_frames() - _hears_at
+	if late >= 0 and not Input.is_anything_pressed() or late > HELD_MOST * Engine.physics_ticks_per_second:
+		_hears_at = 0
+		get_tree().physics_frame.disconnect(_let_keys_in)
 
 
 func _eases_in() -> bool:
@@ -99,6 +120,9 @@ func _command(_event: InputEvent) -> Callable:
 ## taken here, before a list or a card under it stops the mouse. A scene that
 ## passes by itself keeps it from skipping all of it.
 func _input(event: InputEvent) -> void:
+	if _hears_at > 0 and event.is_pressed() and on_top():
+		get_viewport().set_input_as_handled()
+		return
 	var click := event as InputEventMouseButton
 	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_RIGHT and _wants_tap_bar() and not _is_scene() and on_top():
 		get_viewport().set_input_as_handled()

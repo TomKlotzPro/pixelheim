@@ -13,6 +13,9 @@ const ALL_S := 11.0
 const EACH := 0.3
 ## How far out each comes from.
 const COMES := 54.0
+## Bumped, it swings on its rope so far, and for so long.
+const SWINGS := 5.0
+const ROCKS_S := 1.6
 const WARM := Color(1.0, 0.56, 0.2)
 const TINTS := {"amber": Color(1.0, 0.56, 0.2), "red": Color(1.0, 0.26, 0.2), "sea": Color(0.3, 0.9, 0.86)}
 ## The others: each skiff's foot in the isle's pixels, and which.
@@ -54,6 +57,9 @@ class Moored:
 	## The water that is its own: so far to each side of its foot, and up.
 	var holds := Vector2(20, 12)
 	var line := -1
+	## Since it was bumped, and which way that sent it.
+	var rocked := INF
+	var sent := Vector2.ZERO
 
 var view: MapView
 var boats: Array[Moored] = []
@@ -222,6 +228,9 @@ func _process(delta: float) -> void:
 	var quick: bool = GameState.settings.reduce_motion
 	tide = move_toward(tide, float(open), delta / (1.5 if quick else ALL_S))
 	_bird.visible = tide <= 0.0
+	for one in boats:
+		if one.rocked < ROCKS_S:
+			_swing(one, delta)
 	if tide == _was:
 		return
 	_was = tide
@@ -265,6 +274,34 @@ func _hold(one: Moored, there: bool) -> void:
 					view.data.covered.erase(cell)
 	if there and is_instance_valid(Boat.here):
 		Boat.here.make_way()
+
+
+## The one that whoever sails to `at`, so far from her middle to her ends and her sides,
+## would lie over; null for none.
+func against(at: Vector2, half: Vector2) -> Moored:
+	for one in boats:
+		if one.hull == Vector4.ZERO or not one.get_meta("held", false):
+			continue
+		var apart := (at - one.at + Vector2(0, 5)) / (half + Vector2((one.hull.z - one.hull.x) / 2.0, 7))
+		if apart.length_squared() < 1.0:
+			return one
+	return null
+
+
+## Bumped by somebody on their way `by`: it swings on its rope, less each time.
+func rock(one: Moored, by: Vector2) -> void:
+	if not GameState.settings.reduce_motion:
+		one.rocked = 0.0
+		one.sent = by.normalized()
+
+
+func _swing(one: Moored, delta: float) -> void:
+	one.rocked += delta
+	var left := maxf(0.0, 1.0 - one.rocked / ROCKS_S)
+	var off := one.sent * SWINGS * sin(one.rocked * TAU / 0.8) * left * left
+	for node in one.nodes:
+		if node.has_meta("at"):
+			node.position = ((node.get_meta("at") as Vector2) + off).round()
 
 
 ## The report's: how many boats are in, of how many.

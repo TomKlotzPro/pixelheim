@@ -1,0 +1,63 @@
+{
+  "about": "An alchemist's third seal: the black tree by Maren's door (BrewedLayer), which burned with the village, and the branch of it that has flowered since. It takes a night.",
+  "id": "alchemy_3",
+  "title": "A Second Spring",
+  "who": "alchemist_vex",
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 73,
+  "trade": {"id": "alchemy", "step": 3},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "alchemist_vex",
+      "lines": [
+        "You know the black tree by Maren's door. It burned with the rest. She says good morning to it all the same, out of manners.",
+        "I've been thirty years at the one that would wake it. I'm not asking you. I'm only saying it out loud while you're here."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Say a little more of it",
+          "line": "What burned it. What the bees would want of it. And water. I've always had the water wrong.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "It's waited. So have I. We're both rather good at it.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "elder",
+      "item": "second_spring",
+      "count": 1,
+      "text": "Find a Second Spring in Vex's cauldron, and take it to Maren",
+      "made": "Take the Second Spring to Maren",
+      "hint": "What burned it, what the bees would want of it, and water. Vex has always had the water wrong.",
+      "lines": [
+        "(She pours it out at the foot of the black tree, all of it, slowly, the way one fills somebody's cup.)",
+        "It gave very bad apples. I won't hear a word against them. Go home, child. I'll sit with it a while."
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "days": 1,
+      "with": "alchemist_vex",
+      "text": "Go past Maren's door in the morning, then see Vex",
+      "hint": "She'll have been to look. She'll say that she hasn't.",
+      "lines": [
+        "One branch. I went up at dawn in my slippers. One black branch, and it's white from end to end.",
+        "Thirty years, and it was the RAINWATER. I'd been using the good water. Take the long spoon. It reaches the bottom. So do you."
+      ]
+    }
+  ],
+  "after": {
+    "elder": [
+      "It has got the season wrong. Nobody has told it, and nobody is going to.",
+      "I said good morning to it this morning. I won't tell you what I think it did."
+    ]
+  },
+  "kept": "Maren's tree burned with the village. It has one branch in flower now, whatever the month.",
+  "reward": {"xp": 200, "gold": 0}
+}

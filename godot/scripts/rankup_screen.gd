@@ -136,6 +136,7 @@ static func light_of(role_id: String) -> Color:
 
 func _open() -> void:
 	layer = 6
+	unasked = true
 	still = GameState.settings.reduce_motion
 	_art = BookSheet.of("rankup")
 	_large = GameState.settings.large_text

@@ -1,0 +1,61 @@
+{
+  "id": "farming_3",
+  "title": "For Whoever Walks Past",
+  "who": "villager_bram",
+  "trade": {"id": "farming", "step": 3},
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 68,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "villager_bram",
+      "lines": [
+        "There's the bank below the south street. Nothing but grass since the Night of Ash, and everybody walks past it.",
+        "I've some seed over. Blue, mostly. No reason. It's what there was."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll sow it", "line": "From the hip, left, right. You don't aim seed. It's been doing this longer than you.", "to": "sow"},
+        {
+          "id": "who",
+          "label": "Who is it for?",
+          "line": "Whoever walks past. (He ties the bag up again, twice.) She walks past at nine, and at five.",
+          "to": "sow"
+        },
+        {"id": "later", "label": "Another day", "line": "It's waited eleven years. So have I. For the seed, I mean.", "to": ""}
+      ]
+    },
+    {
+      "id": "sow",
+      "do": "own",
+      "text": "Sow the bank below the south street",
+      "hint": "Three places, along the river, below the square. A handful to the left, a handful to the right.",
+      "at": {"mapId": "town", "cell": [45, 35]}
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "villager_bram",
+      "days": 2,
+      "text": "Meet Bram by the bank once it's in flower",
+      "hint": "Two mornings, with seed like that. He'll have been there since eight.",
+      "lines": [
+        "Ana stopped. She never stops. She said, somebody's sown cornflowers. I said, have they.",
+        "(He's quiet for as long as it takes to cross a field.) I've nothing to teach you that's better than that."
+      ]
+    }
+  ],
+  "talk": {
+    "sow": {"villager_bram": ["Along the river, below the square. Three good handfuls. No, don't tell her."]},
+    "judged": {"villager_bram": ["Give it two mornings. I've been down to look four times. It's still seed."]}
+  },
+  "after": {
+    "villager_bram": [
+      "She walks past at five. I'm generally here at five. It's a coincidence. It's been one for years.",
+      "It sows itself now. That's the whole secret, and I've told it you."
+    ],
+    "villager_ana": ["Cornflowers. I've only ever told one person that I like blue. (She's looking at the well. Bram's behind it.)"]
+  },
+  "kept": "It's blue along the river, and somebody stops there at five.",
+  "reward": {"xp": 500, "gold": 0, "item": ""}
+}

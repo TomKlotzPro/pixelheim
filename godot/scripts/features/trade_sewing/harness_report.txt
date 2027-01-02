@@ -1,0 +1,3 @@
+# Sewing's report field: `field | says`, as the core's; its function is
+# `field_cloak(report)` in feature.gd.
+cloak | the hero's own cloak: its cloth, its lining and its emblem, or none till it is sewn: blue red feather

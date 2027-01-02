@@ -567,12 +567,16 @@ func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictio
 	if not at_station(job):
 		return {"made": false, "count": 0}
 	var by_hand := Trades.is_open(job)
+	# What is known of a cauldron's is made again by threes.
+	var batch := Vector2i.ONE
 	if by_hand and grade == Afternoons.MISSED:
 		grade = Trades.best(job, recipe_id, owner.hero)
 		if grade == Afternoons.MISSED:
 			return {"made": false, "count": 0}
+		if Brewing.is_brew(entry):
+			batch = Brewing.batch(entry, owner.pack.items)
 	for item_id: String in entry["needs"]:
-		owner.pack.spend(item_id, entry["needs"][item_id])
+		owner.pack.spend(item_id, entry["needs"][item_id] * batch.x)
 	var count := 1
 	if by_hand:
 		Trades.keep(job, recipe_id, grade, owner.hero)
@@ -581,7 +585,9 @@ func craft(recipe_id: String, grade := Afternoons.MISSED, picks := {}) -> Dictio
 		piece["made"] = {"grade": grade}
 		owner.pack.gear.append(piece)
 	elif by_hand:
-		count = 2 if grade == Afternoons.SUPERB and not entry.get("steep", false) and not entry.has("lesson") else 1
+		count = batch.y
+		if batch == Vector2i.ONE and grade == Afternoons.SUPERB and not entry.get("steep", false) and not entry.has("lesson"):
+			count = 2
 		owner.pack.add_item(entry["itemId"], count)
 	elif Catalog.item(entry["itemId"]).has("slot"):
 		# Mastery shows in the work (PIX-182): Fine or Epic the more levels

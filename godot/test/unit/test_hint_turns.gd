@@ -433,6 +433,16 @@ func test_a_hint_read_gives_its_place_to_the_fight() -> void:
 	assert_eq(_up(), "", "the roll's: as long as a line, no longer: %s" % said)
 
 
+## « Dark out? » came back whole after each door, three times in a minute: up for half
+## its time, a hint was read.
+func test_a_hint_half_read_is_not_said_again() -> void:
+	hud.hint("fright")
+	(world.messages.log_box.get_child(0).get_meta("fade") as Tween).custom_step(Messages.HINT_SECONDS / 2.0 + 0.01)
+	hud.cards.title_card("Saltmere", "")
+	world.messages.update()
+	assert_eq(_up(), "", "gone behind the place's name")
+
+
 ## Wenna's rope and the post box's word, said on the road's edge, stood over the
 ## pack that came next: what can wait steps aside as a fight starts, a line of
 ## the fight stays, and it is said in full once it is over.
@@ -1082,6 +1092,9 @@ func test_the_lanterns_hint_keeps_off_story_nights_and_out_of_caves() -> void:
 	assert_false(hud.hints.hint_there("lantern"), "nor on the Night of Ash")
 	story.prologue = Prologue.DONE
 	assert_true(hud.hints.hint_there("lantern"), "any other night under the sky")
+	GameState.settlement.house["storage"][Lights.HAND_LANTERN] = 1
+	assert_false(hud.hints.hint_there("lantern"), "but to who has one, at home in the barrel")
+	GameState.settlement.house["storage"].erase(Lights.HAND_LANTERN)
 	# PIX-543: the evening's rose is past LANTERN_DARK half an hour before
 	# the lamps light, and it said "Dark out?" in daylight.
 	world.lights.dark = 0.6
@@ -1252,6 +1265,15 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 	hud.cards.name_place(town, Vector2i.ZERO)
 	assert_not_null(hud.cards.place_card, "the first step after it names the place again")
 	assert_eq(hud.cards._place_named, Catalog.place_name("town"))
+	hud.cards.give_way()
+	assert_null(hud.cards.place_card, "nor does it stand over somebody who speaks")
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.cards.place_card, "who is heard first")
+	var dated := hud.cards.title_card("Summer, day 4", "")
+	hud.cards.step_aside(true)
+	assert_false(dated.visible, "nor the day's, held with the world for as long as they speak")
+	hud.cards.step_aside(false)
+	assert_true(dated.visible, "which is read after them")
 
 
 ## PIX-602: the forest's card stood over Old Greymaw's level and name, idle

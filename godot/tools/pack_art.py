@@ -1064,8 +1064,10 @@ def shop() -> None:
     lay("shop/own", drawing(LEAF, hx("33401f")), AT)
     lay("shop/pick", drawing(ROSETTE), AT)
     lay("shop/again", drawing(AGAIN), AT)
-    lay("shop/pip", lambda img: put(img, disc(*AT, 1.2), WOOD[3]), AT)
-    lay("shop/pip_on", lambda img: part(img, disc(*AT, 2.3), BRASS, 1), AT)
+    # On the face of the shelves' foot, six pixels high: a peg hole for each shelf, a brass peg in the one seen.
+    lay("shop/pip", lambda img: part(img, disc(*AT, 1.5), [WOOD[3]] * 4, 1), AT)
+    lay("shop/pip_on", lambda img: part(img, disc(*AT, 1.5), BRASS, 1), AT)
+    lay("shop/more", drawing("RRRRR\n.RRR.\n..R..", None), AT)
     lay("shop/makes", makes)
     lay("shop/plus", drawing("..K..\n..K..\nKKKKK\n..K..\n..K..", None), AT)
     lay("shop/anvil", anvil)

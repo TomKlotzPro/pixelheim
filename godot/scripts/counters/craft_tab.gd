@@ -17,13 +17,27 @@ func job() -> String:
 	return ""
 
 
-## An open trade is worked at its bench: over the counter, which Esc comes back to. Whether it is.
-func to_bench() -> bool:
+## An open trade is worked at its bench, its hand on `recipe_id`: over the counter, which Esc comes
+## back to on this tab. Whether it is. Vex's stall has its cauldron on it; in the brewery that stands
+## behind her, and the bench has what is known.
+func to_bench(recipe_id := "") -> bool:
 	if not Trades.is_open(job()):
 		return false
-	var bench := BenchScreen.new()
-	bench.trades = [job()]
-	counter.open_over(bench)
+	var work: Screen
+	if job() == "alchemy" and (GameState.world.map_id != "town_alchemist" or BenchScreen.hangs(["alchemy"]).is_empty()):
+		var brew := BrewScreen.new()
+		brew.on_done = func(_grade: int) -> void: pass
+		work = brew
+	else:
+		var bench := BenchScreen.new()
+		bench.trades = [job()]
+		bench.first = recipe_id
+		work = bench
+	# What was made there, and what it took.
+	work.tree_exited.connect(func() -> void:
+		if counter.is_inside_tree():
+			counter.refresh())
+	counter.open_over(work)
 	return true
 
 
@@ -71,15 +85,17 @@ func wanted() -> String:
 	return ""
 
 
-## Whether the keeper here waits for a piece they asked for themselves, its
-## makings in the pack: the counter then opens on its bench. Hilda's « at my
-## forge » sent one to the tab of that name, which makes nothing.
-func awaited() -> bool:
-	return Quests.all().any(func(quest: Dictionary) -> bool:
-		if Economy.shop_at(String(Npcs.by_id(quest["giver"], []).get("mapId", ""))) != counter.shop_id:
-			return false
+## Opens the counter here, on the bench if its makings are in the pack, while
+## the keeper waits for a piece they asked for themselves: Hilda's « at my
+## forge » sent one to the tab of that name, which makes nothing. The piece is
+## chosen, unless the next E would make it there and then. Whether they wait.
+func open_awaited() -> bool:
+	for quest: Dictionary in Quests.all():
 		var key := _asked_by(quest)
-		return key != "" and Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs))
+		if key != "" and Economy.shop_at(String(Npcs.by_id(quest["giver"], []).get("mapId", ""))) == counter.shop_id:
+			counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key)
+			return true
+	return false
 
 
 func _asked_by(quest: Dictionary) -> String:
@@ -117,9 +133,11 @@ func takes(row: Dictionary) -> Array[Dictionary]:
 	return out
 
 
-## A craft, unless it would take what a taken delivery needs: then it asks
-## first, and the same craft again goes ahead.
+## A craft, at its bench where it has one, unless it would take what a taken
+## delivery needs: then it asks first, and the same craft again goes ahead.
 func _craft(entry: Dictionary) -> void:
+	if to_bench(entry["id"]):
+		return
 	var ask := GameState.questing.ask_before_dip("craft:" + String(entry["id"]), entry["needs"])
 	if ask != "":
 		counter.status.text = ask

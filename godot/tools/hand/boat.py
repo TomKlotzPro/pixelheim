@@ -5,7 +5,8 @@ pictures each of her ride on the swell; and bare, as she is before her story (Ta
 A picture has four sheets of rows: all of her; what passes before whoever sits at her tiller; what passes before whoever lies in her bow; and the
 shade she throws on the water. Her sail's patch is one of three (PATCHES), hers the blue, and Constance may have stamped it: patch_<id>.png and late.png
 have what each changes of the first three, and boat_cloth.png the pale of her sail alone, for a dye. furled.png is her at her moorings, the sail
-rolled under its yard, and let fall from it by the third (FALLS); furled_cloth.png its pale. `python boat.py` writes them all in
+rolled under its yard and the yard laid along her, so that whoever stands behind her is seen; and hoisted and let fall by the third (FALLS);
+furled_cloth.png its pale. `python boat.py` writes them all in
 assets/world/boat, with boat.png, _lit.png (her lantern) and boat.json;
 `python boat.py OUT.png [way ...]`: some of them, large."""
 import json
@@ -24,6 +25,7 @@ PATCHES = ('blue', 'yellow', 'check')
 STERN, BOW = -28., 32.
 MAST = (7., 0.)
 TOP = 74.
+LAID = 11.  # how high her yard lies when it is down
 SEAT, LIES = (-18., 6.), (19.5, 5.6)  # along her and up: who steers, who lies in her bow
 FAR = -1e6
 # which way her sail lies from the mast for each way she heads, in degrees on the sea's plane (0 right, 90 towards us): nearly as the
@@ -199,6 +201,10 @@ def ball(m, at, size, ramp, tone, group):
 def rigging(m, way, yaw, set_, flutter, patch='blue', late=False, down=1.):
     """Mast, yard, sail and pennant, on the wind; `down` of the sail let fall, the rest of it in a roll."""
     of = np.radians(LIES_TO[way] + {'slack': -8, 'draws': 0, 'full': 6}[set_] * np.sign(np.sin(yaw) + .001)) - yaw
+    # rolled up, its yard lies over her thwarts, straight aft; hoisted, it swings out to the wind
+    up = min(1., down / FALLS[-1])
+    if up < 1:
+        of = np.pi + (np.mod(of, 2 * np.pi) - np.pi) * up
     aft = np.array([np.cos(of), 0, np.sin(of)])
     m.rod((MAST[0], 1, 0), (MAST[0], TOP, 0), 3, 'timber', 4, 10)
     foot, head, low, high = 17., TOP - 13., 34., 25.
@@ -212,7 +218,8 @@ def rigging(m, way, yaw, set_, flutter, patch='blue', late=False, down=1.):
     belly = much * np.sin(np.pi * np.clip(u, 0, 1) ** .8) * (.40 + .60 * np.sin(np.pi * (.12 + .76 * (1 - v))))
     ripple = (2. if set_ == 'slack' else .25) * np.sin(u * 7 - flutter + v * 3) * u
     p = np.array([MAST[0], 0, 0]) + aft * (chord * u - 2.)[..., None] + across * turn * (belly + ripple)[..., None]
-    p[..., 1] = foot + (head - foot) * v + 9.5 * u * v - 3. * np.sin(np.pi * u) * (1 - v) * (.4 if set_ == 'slack' else 1)  # its yard climbs aft
+    p[..., 1] = foot + (head - foot) * v + 9.5 * up * u * v - 3. * np.sin(np.pi * u) * (1 - v) * (.4 if set_ == 'slack' else 1)  # its yard climbs aft
+    p[..., 1] -= (head - LAID) * (1 - up)
     if down < 1:
         rolled(m, p[0], across, down)
     light = m.lit(p) + .25 * (v - .5)

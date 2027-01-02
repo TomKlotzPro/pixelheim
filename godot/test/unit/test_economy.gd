@@ -93,11 +93,8 @@ func test_jobs_level_chain_and_cap() -> void:
 	assert_eq(Economy.job_xp_to_next(1), 35)
 	assert_eq(Economy.job_xp_to_next(9), 155)
 	var jobs := HeroState.fresh_jobs()
-	assert_eq(Economy.grant_job_xp(jobs, "alchemy", Economy.job_xp_to_next(1) + Economy.job_xp_to_next(2)), 2)
-	assert_eq(jobs["alchemy"]["level"], 3)
-	jobs["foraging"]["level"] = 10
-	assert_eq(Economy.grant_job_xp(jobs, "foraging", 999), 0)
-	assert_eq(jobs["foraging"]["level"], 10)
+	for job: String in ["alchemy", "foraging"]:
+		assert_eq(Economy.grant_job_xp(jobs, job, 999), 0, "%s learns by pieces" % job)
 
 
 func test_double_brew_odds() -> void:
@@ -239,14 +236,13 @@ func test_refuses_a_recipe_above_the_job_level() -> void:
 	assert_eq(state.pack.items["wolf_pelt"], 2)
 
 
-func test_a_skilled_alchemist_brews_doubles() -> void:
+func test_a_brew_one_knows_is_made_again_by_threes() -> void:
 	_stand_in("town_alchemist")
-	state.roll = func() -> float: return 0.01
-	state.hero.jobs["alchemy"]["level"] = 6
-	state.pack.items = {"forest_herb": 1, "marsh_reed": 1}
-	assert_eq(state.trade.craft("brew_potion_hp")["count"], 2)
-	assert_eq(state.pack.items["potion_hp"], 2)
-	assert_eq(state.hero.jobs["alchemy"]["xp"], 10, "a level-1 brew")
+	state.pack.items = {"forest_herb": 2, "marsh_reed": 2}
+	assert_false(state.trade.craft("brew_potion_hp")["made"], "nobody has found it yet")
+	Trades.keep("alchemy", "brew_potion_hp", Afternoons.GOOD, state.hero)
+	assert_eq(state.trade.craft("brew_potion_hp")["count"], 3)
+	assert_eq(state.pack.items["potion_hp"], 3)
 
 
 func test_refuses_to_craft_away_from_the_station() -> void:
@@ -267,6 +263,7 @@ func test_the_home_workbench_makes_again_what_was_made_well_and_brews_only_at_ho
 	assert_false(state.trade.craft("craft_beast_cleaver")["made"], "never made yet by one's own hand")
 	Trades.keep("smithing", "craft_beast_cleaver", Afternoons.GOOD, state.hero)
 	assert_true(state.trade.craft("craft_beast_cleaver")["made"])
+	Trades.keep("alchemy", "brew_potion_hp", Afternoons.GOOD, state.hero)
 	assert_true(state.trade.craft("brew_potion_hp")["made"])
 	_stand_in("town")
 	state.pack.items = {"wolf_pelt": 2, "ember_shard": 2}
@@ -309,15 +306,18 @@ func test_every_station_stands_in_its_room() -> void:
 ## right now."): the materials and how many, the trade level, or where.
 func test_a_refused_craft_says_what_it_lacks() -> void:
 	var stew := Economy.recipe("brew_stew")
-	var skilled := {"smithing": {"level": 1, "xp": 0}, "alchemy": {"level": 3, "xp": 0}}
-	var green := {"smithing": {"level": 1, "xp": 0}, "alchemy": {"level": 1, "xp": 0}}
+	var skilled := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 3, "xp": 0}}
+	var green := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 1, "xp": 0}}
 	var stocked := {"fresh_fish": 1, "forest_herb": 2}
 	assert_eq(Economy.craft_refusal(stew, {"forest_herb": 1}, skilled), "Still missing: 1\u00a0×\u00a0Fresh Fish, 1\u00a0×\u00a0Forest Herb.")
-	assert_eq(Economy.craft_refusal(stew, stocked, green), "That takes Alchemy 3.")
-	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "That takes Alchemy 3. Still missing: 2\u00a0×\u00a0Forest Herb.")
+	assert_eq(Economy.craft_refusal(stew, stocked, green), "That takes Cooking 3.")
+	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "That takes Cooking 3. Still missing: 2\u00a0×\u00a0Forest Herb.")
 	assert_eq(Economy.craft_refusal(stew, stocked, skilled), "", "it can be made")
-	assert_eq(Economy.craft_refusal(stew, stocked, skilled, false, ["vexs_brewery"]), "Craft at Vex's cauldron\u00a0- the BREWS door in town.")
-	assert_eq(Economy.craft_refusal(stew, stocked, skilled, false, []), "Craft at Vex's stall on the square.", "in the Ashes")
+	var potion := Economy.recipe("brew_elixir")
+	var brewer := {"alchemy": {"level": 4, "xp": 0}}
+	var shelf := {"forest_herb": 1, "marsh_reed": 1, "ember_shard": 1}
+	assert_eq(Economy.craft_refusal(potion, shelf, brewer, false, ["vexs_brewery"]), "Craft at Vex's cauldron\u00a0- the BREWS door in town.")
+	assert_eq(Economy.craft_refusal(potion, shelf, brewer, false, []), "Craft at Vex's stall on the square.", "in the Ashes")
 
 
 # ---- PIX-180: late-game gold -----------------------------------------------------

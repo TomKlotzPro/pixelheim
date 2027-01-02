@@ -89,7 +89,7 @@ static func changes_hands(id: String) -> bool:
 ## The keeper's counter, on `tab` when named (a station opens "Craft"), their
 ## word of the moment over it when they have one (counter_word).
 func open_shop(tab := "", greeting := "") -> void:
-	if _shut(GameState.trade.active_shop()):
+	if shut(GameState.trade.active_shop()):
 		return
 	var screen := preload("res://scripts/shop_screen.gd").new()
 	screen.start_tab = tab
@@ -99,7 +99,7 @@ func open_shop(tab := "", greeting := "") -> void:
 
 ## A stall's counter: the shop as if in its building, until the screen closes.
 func open_stall(shop_id: String, greeting := "") -> void:
-	if _shut(shop_id):
+	if shut(shop_id):
 		return
 	GameState.trade.stall_shop = shop_id
 	var screen := preload("res://scripts/shop_screen.gd").new()
@@ -109,7 +109,7 @@ func open_stall(shop_id: String, greeting := "") -> void:
 
 
 ## Nobody behind it today: the note says so, and why (Leaning).
-func _shut(shop_id: String) -> bool:
+func shut(shop_id: String) -> bool:
 	var away := Leaning.stands(shop_id, GameState) == "shut"
 	if away:
 		world.messages.flash(Leaning.of(shop_id)["note"])
@@ -198,7 +198,13 @@ func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	# hero who comes to her later, and her ask for the relics with them.
 	# Closing it gives the letters (Questing).
 	if npc["id"] == "elder" and Letters.tin_waits(GameState.progression):
-		npc = _saying(npc, Letters.tin_lines(Town.done_projects(GameState.settlement)))
+		var done := Town.done_projects(GameState.settlement)
+		# The stone lifted first, seen; her words after it.
+		if Letters.dig_spot(done).x >= 0 and not GameState.has_seen("hearthstone"):
+			box.free()
+			world.stage.play_story("hearthstone", talk.bind(npc))
+			return true
+		npc = _saying(npc, Letters.tin_lines(done))
 		# Her own ask comes with the letters: she says it.
 		if GameState.questing.tin_gives_relics():
 			npc["lines"] = npc["lines"] + [Quests.by_id(Relics.quest_id())["accepted"]]
@@ -549,6 +555,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"])), "alone": once.get("alone", false)}
+	# Of what a trade may come upon, to somebody learning it.
+	var known := Trades.word(id, GameState)
+	if not known.is_empty():
+		return known
 	# Of a deed kind or hard that wasn't done to them.
 	var seen := Pebbles.word(id, GameState)
 	if not seen.is_empty():
@@ -667,10 +677,15 @@ func _ask_forgetting(npc: Dictionary, box: DialogueBox) -> void:
 	var paid := Skills.FORGOT_SKILLS in hero.forgot and Skills.FORGOT_TRAINING in hero.forgot
 	npc["lines"] = npc["lines"] + [forgetting["ask"] if paid else forgetting["askFree"]]
 	box.npc = npc
-	box.choices = [forget_skills, forget_training, Text.t("Not today")]
+	box.choices = [forget_skills, forget_training, Text.t("Ask her about a plant"), Text.t("Not today")]
+	# One riddle at a time (Herbs), the same again till the morning.
+	var plant := Herbs.riddle(GameState)
+	box.replies = ["", "", plant["riddle"] if not plant.is_empty() else String(Text.doc("herbs")["none"])]
 	box.on_choice = func(index: int) -> void:
 		if index < 2:
 			world.messages.flash(_forget(index == 0))
+		elif index == 2 and not plant.is_empty():
+			Herbs.tell(plant["id"], GameState)
 	world.add_child(box)
 
 

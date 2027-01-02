@@ -110,12 +110,12 @@ func test_the_ice_hole_gives_icefin() -> void:
 	assert_eq(int(state.pack.items.get("icefin", 0)), 1)
 
 
-func test_the_frostweave_is_woven_at_vexs() -> void:
+func test_the_frostweave_is_sewn_at_miras_and_the_rest_of_it_brewed() -> void:
 	var set_def := Catalog.armour_set("frostweave")
 	assert_eq(set_def["pieces"].size(), 5)
 	for item_id: String in set_def["pieces"] + ["rime_staff"]:
 		var recipes: Array = Economy._data()["recipes"].filter(func(r: Dictionary) -> bool: return r["itemId"] == item_id)
 		assert_eq(recipes.size(), 1, item_id)
-		assert_eq(recipes[0]["job"]["id"], "alchemy", "%s is woven at the cauldron" % item_id)
+		assert_eq(recipes[0]["job"]["id"], "alchemy" if Catalog.item(item_id)["slot"] in ["offhand", "weapon"] else "sewing", item_id)
 	assert_false(Economy.material_sources("frost_lily").is_empty())
 	assert_false(Economy.material_sources("yeti_fur").is_empty())

@@ -265,6 +265,29 @@ func test_a_bolt_lands_in_the_blows_time() -> void:
 	assert_false(sprite.visible, "landed, back in the pool")
 
 
+## An arrow that meets nobody stands a moment where it fell, its feathers to
+## where it came from: how far a bow reaches is seen. One that lands leaves
+## nothing but its blow.
+func test_a_missed_arrow_stands_where_it_fell() -> void:
+	for way: float in [1.0, -1.0]:
+		var fx: SkillFx = add_child_autofree(SkillFx.new())
+		fx.swing("bow", Vector2.ZERO, null, Vector2(48 * way, 0), 0.1)
+		_end_flight(fx)
+		assert_eq([fx._pool[0].visible, fx._pool[0].sprite_frames, fx._pool[0].position.x, fx._pool[0].scale.x], [true, ItemIcons.effect("arrow_stuck", false), 48 * way, way])
+	var met: SkillFx = add_child_autofree(SkillFx.new())
+	var foe: Node2D = add_child_autofree(Node2D.new())
+	met.swing("bow", Vector2.ZERO, foe, foe.position, 0.1)
+	_end_flight(met)
+	assert_false(met._pool.any(func(sprite: AnimatedSprite2D) -> bool: return sprite.visible), "none stands by a foe it struck")
+
+
+## Stepped by hand: a frame's delta in a test run is no measure.
+func _end_flight(fx: SkillFx) -> void:
+	var flight: Tween = fx._pool[0].get_meta("tween")
+	flight.pause()
+	flight.custom_step(0.101)
+
+
 ## A cut goes the way its blow goes: mirrored to the left, and what flies from
 ## the point struck turned a quarter for a blow that goes up or down.
 func test_a_strip_goes_the_way_the_blow_goes() -> void:

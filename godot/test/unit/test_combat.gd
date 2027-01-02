@@ -156,7 +156,7 @@ func test_foraging_and_drops_land_in_the_pack() -> void:
 		{"id": "forest_herb", "count": 1, "rarity": "common", "name": "Forest Herb"},
 	])
 	assert_true(won["lines"].is_empty(), "no forage line: %s" % [won["lines"]])
-	assert_eq(state.hero.jobs["foraging"]["xp"], 5)
+	assert_eq(state.hero.jobs["foraging"]["xp"], 0, "herbs are learnt with Hessa, not by the handful")
 
 
 ## Tom: too many materials fell, and the pack was soon past what one can carry.

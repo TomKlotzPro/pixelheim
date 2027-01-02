@@ -62,17 +62,19 @@ const LANE_EAST := Vector2i(24, 25)
 const THATCH := Vector2i(7, 32)
 const MOSS := Vector2i(16, 32)
 ## The houses the ages raise (Town.age_houses): the farmhouse in the
-## orchard, the house on the east lawn, the house by the west woods and the
+## orchard, Fenn's by the pond, the house by the west woods and the
 ## farmstead in the south-east woods.
 const FARM := Vector2i(76, 9)
-const LAWN := Vector2i(57, 25)
+const FENN := Vector2i(111, 38)
 const WEST := Vector2i(6, 18)
 const STEAD := Vector2i(76, 36)
 ## Hortense's shop, a work of the board's (town.json's `pet_shop`).
 const PETS := Vector2i(22, 32)
-## Mirelle's bank (Town.BANK), between the last house and the river, on part of the
-## kitchen garden there.
-const BANK := Vector2i(59, 30)
+## Mirelle's bank (Town.BANK), on the green between the square and the bridge, its
+## steps down to a court of flags that runs on from the square's. It was three cells
+## wide, by the river behind a house and a herd of cows (Tom, 2027-01-02: « je veux
+## vraiment une belle banque, et mieux placée »).
+const BANK := Vector2i(57, 25)
 ## The castle on its hill, past the east gate: a ruin until the hero signs for it.
 const CASTLE := Vector2i(131, 17)
 ## The eight past the east gate (town.json's `east_bank` houses), four from the
@@ -126,7 +128,7 @@ const PIECES := [
 	{"art": "kitchen_garden_2", "cell": Vector2i(6, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_4", "cell": Vector2i(7, 28), "flat": true, "by": THATCH, "age": 2},
 	{"art": "kitchen_garden_1", "cell": Vector2i(58, 31), "flat": true, "age": 2},
-	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 31), "flat": true, "before": BANK, "age": 2},
+	{"art": "kitchen_garden_1_2", "cell": Vector2i(59, 31), "flat": true, "age": 2},
 	{"art": "kitchen_garden_2", "cell": Vector2i(60, 31), "flat": true, "age": 2},
 	{"art": "chopping_block", "cell": Vector2i(79, 9), "by": FARM, "age": 2},
 	# The Town: the square's rims kept, the lawns worked, the doors lit.
@@ -140,14 +142,14 @@ const PIECES := [
 	{"grows": "hay_bale", "cell": Vector2i(72, 18), "by": SLATE, "age": 3},
 	{"grows": "hay_rick", "cell": Vector2i(71, 28), "age": 3},
 	{"art": "bench_wide", "cell": Vector2i(38, 35), "age": 3},
-	{"art": "kitchen_garden_3", "cell": Vector2i(58, 30), "flat": true, "before": BANK, "age": 3},
-	{"art": "kitchen_garden_4", "cell": Vector2i(59, 30), "flat": true, "before": BANK, "age": 3},
-	{"art": "kitchen_garden_4", "cell": Vector2i(60, 30), "flat": true, "before": BANK, "age": 3},
-	{"art": "scarecrow", "cell": Vector2i(61, 30), "before": BANK, "age": 3},
+	{"art": "kitchen_garden_3", "cell": Vector2i(58, 30), "flat": true, "age": 3},
+	{"art": "kitchen_garden_4", "cell": Vector2i(59, 30), "flat": true, "age": 3},
+	{"art": "kitchen_garden_4", "cell": Vector2i(60, 30), "flat": true, "age": 3},
+	{"art": "scarecrow", "cell": Vector2i(61, 30), "age": 3},
 	{"grows": "hay_bale", "cell": Vector2i(71, 10), "by": FARM, "age": 3},
-	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
+	{"art": "chopping_block", "cell": Vector2i(116, 37), "by": FENN, "age": 3},
 	# A kite, where the wind left it: caught on the eave.
-	{"art": "kite", "cell": Vector2i(54, 25), "wall": true, "by": LAWN, "age": 3},
+	{"art": "kite", "cell": Vector2i(108, 38), "wall": true, "by": FENN, "age": 3},
 	# The City: dressed for the whole Reach to see.
 	{"art": "kitchen_garden_4", "cell": Vector2i(17, 28), "flat": true, "by": MOSS, "age": 4},
 	{"art": "flowerbed_blue", "cell": Vector2i(18, 6), "shift": Vector2i(-4, 0), "by": MAREN, "age": 4},
@@ -178,6 +180,12 @@ const PIECES := [
 	{"art": "trade_props", "cell": Vector2i(84, 29), "shift": Vector2i(8, 0), "by": BAKERY, "age": 3, "till": "tale:joinery_2"},
 	{"art": "trade_beam", "cell": BAKERY, "shift": Vector2i(-7, 0), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:joinery_2"},
 	{"art": "trade_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
+	# A quilt by Maren's door, a square of it from every house (features/trade_sewing).
+	{"art": "trade_quilt", "cell": Vector2i(9, 8), "paved": true, "age": 1, "needs": "tale:sewing_3"},
+	# What the fields gave (features/trade_fields): a sheaf over the baker's door, and the white
+	# ewe's wool on a rail before Mira's tubs, not dyed.
+	{"art": "trade_sheaf", "cell": BAKERY, "shift": Vector2i(13, -5), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:farming_1"},
+	{"art": "trade_skeins", "cell": Vector2i(13, 18), "age": 2, "needs": "tale:farming_2"},
 	# And what came out of the forge: Bram's plough, before his new share and after, the ten
 	# spears of the guard, and whose marks are on Hilda's lintel.
 	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
@@ -244,7 +252,7 @@ const MARKET := [
 	{"art": "stall_cloth", "cell": Vector2i(47, 32), "paved": true, "lent": true, "age": 3},
 	# In a clearing (`clearing`, MapView's bare cells: a pine's crown on
 	# 54,28 hid its end).
-	{"art": "handcart", "cell": Vector2i(52, 27), "age": 4, "clearing": true},
+	{"art": "handcart", "cell": Vector2i(52, 27), "before": BANK, "age": 4, "clearing": true},
 ]
 ## The trades' signs by their doors (PIX-382 step 4): the brewery's cauldron,
 ## the forge's anvil and its grindstone.
@@ -311,7 +319,7 @@ const RULINGS := [
 	{"art": "cheese_tax", "cell": Vector2i(139, 18), "ruling": "court:tax:cheese"},
 	{"art": "chest", "cell": Vector2i(139, 18), "ruling": "court:tax:gold"},
 	{"art": "wardrobe", "cell": Vector2i(13, 5), "paved": true, "ruling": "court:wardrobe:stays"},
-	{"art": "wardrobe_home", "cell": Vector2i(55, 27), "paved": true, "ruling": "court:wardrobe:home"},
+	{"art": "wardrobe_home", "cell": Vector2i(59, 28), "ruling": "court:wardrobe:home"},
 	{"art": "cat_debt", "cell": Vector2i(35, 10), "ruling": "court:cushion:debt"},
 	{"art": "cat_cushion", "cell": Vector2i(35, 10), "ruling": "court:cushion:cat"},
 	{"art": "anvil_bed", "cell": Vector2i(64, 16), "ruling": "court:anvil:mattress"},

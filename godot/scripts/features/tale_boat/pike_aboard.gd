@@ -54,7 +54,8 @@ func _process(delta: float) -> void:
 			_say(MastScene.words()["laps"][race.laps - 1])
 		return
 	var done := lesson.now()
-	if lesson.tick(delta, boat.heading, boat.velocity.length(), boat.full):
+	var out := boat.world.map.id == Offing.MAP and Offing.open_sea().has_point(Packs.cell_of(boat.position))
+	if lesson.tick(delta, boat.heading, boat.velocity.length(), boat.full, out):
 		Sound.play("ui_confirm", true, 1.0, -6.0)
 		_say(step_words(done)["said"])
 		if lesson.now() == "home":

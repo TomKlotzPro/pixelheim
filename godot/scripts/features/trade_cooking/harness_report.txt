@@ -1,0 +1,5 @@
+# The kitchen's report fields: `field | says`, as the core's (scripts/harness_fields/),
+# by name; each field's function is `field_<name>(report)` in feature.gd.
+dish | the dish in the hero's hands, by its name
+face | who has the plate before them and what they are doing; or how the last of them took it: theirs, polite, minds or burnt
+pan | the pan over the fire: what one is doing, how many things are in it, how far what lies there has coloured, how many pieces the fire had, and the dish; or how the last one came out

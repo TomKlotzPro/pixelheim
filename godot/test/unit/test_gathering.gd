@@ -215,7 +215,7 @@ func test_a_patch_picked_stays_picked_till_the_morning() -> void:
 	assert_eq(Gains.summary(picked["gains"]), "Forest Herb")
 	assert_true(picked["lines"].is_empty())
 	assert_eq(state.pack.items["forest_herb"], 1)
-	assert_eq(state.hero.jobs["foraging"]["xp"], 5)
+	assert_eq(state.hero.jobs["foraging"]["xp"], 0, "Herbs are learnt of Hessa, not by the number")
 	assert_true(Gains.is_empty(state.spoils.gather("forest_patch_1", "forest_herb")["gains"]), "picked bare")
 	assert_true(Gathering.is_ready(state.world, "forest_patch_2"), "the day's other patch is still there")
 	state.world.steps = 4 * DAY - 0.5
@@ -281,7 +281,7 @@ func test_a_first_brew_for_vex_and_a_buckler_for_hilda() -> void:
 	state.pack.items.merge({"forest_herb": 1, "marsh_reed": 1})
 	assert_false(Quests.is_ready(Quests.by_id("herbs_for_vex"), state.progression.quests, state.pack.items))
 	state.roll = func() -> float: return 0.99
-	assert_true(state.trade.craft("brew_potion_hp")["made"])
+	assert_true(state.trade.craft("brew_potion_hp", Afternoons.GOOD)["made"])
 	assert_true(Quests.is_ready(Quests.by_id("herbs_for_vex"), state.progression.quests, state.pack.items), "one brewed")
 	# The plate names the potion the accept line promised (PIX-614).
 	assert_string_starts_with(state.questing.resolve_quests("alchemist_vex"), "Quest complete: A First Brew. +70 gold, +25 XP, Greater Health Potion.")

@@ -1,4 +1,4 @@
-"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, the scale he leaves, and the lamp Morvax counts; the five keepsakes, which stay at the feet of the square's lanterns (LampArt.five); and the beam that fell across Bram (Npc._pin)."""
+"""What a scene of the story lays down for the time it is told (cutscene.gd's "prop"): Fafnyr's collar, off him, the scale he leaves, and the lamp Morvax counts; the five keepsakes, which stay at the feet of the square's lanterns (LampArt.five); the beam that fell across Bram (Npc._pin); and Maren's hearthstone, with what lay under it."""
 import sys
 from things_shapes import *
 from things import cobble_foot, crook
@@ -192,6 +192,46 @@ def beam_fallen():
     return done(c, 12)
 
 
+def hearthstone():
+    """The slab before Maren's fire, sixty years of slippers in the middle of it and the soot along its far edge."""
+    c, yy, xx = canvas(40, 24)
+    top = poly(c.h, c.w, [(6, 4), (33, 4), (36, 13), (3, 13)])
+    c.fill(top, 'stone', 3)
+    c.fill(ellipse(c.h, c.w, 19, 9, 9, 3) & top, 'stone', 4)
+    c.fill(top & (yy < 6) & ((xx * 7) % 11 < 8), 'char', 2)
+    c.fill(top & ~move(top, 1, 0), 'stone', 5)
+    c.line(24, 5, 27, 9, C('stone', 1)); c.line(27, 9, 26, 12, C('stone', 1))
+    c.rect(3, 14, 36, 17, C('stone', 1)); c.rect(3, 14, 35, 14, C('stone', 5)); c.rect(4, 17, 36, 17, C('stone', 0)); c.rect(11, 15, 11, 16, C('stone', 0))
+    ink(c)
+    return done(c, 20)
+
+
+def hearth_hole():
+    """What was under it: a hole in the floor as deep as an arm, and in it a tin box with five letters, the fifth's seal not like the others'."""
+    c, yy, xx = canvas(40, 26)
+    hole = poly(c.h, c.w, [(7, 6), (32, 6), (35, 21), (4, 21)])
+    c.fill(hole, 'char', 0)
+    c.fill(hole & (yy < 10), 'earth', np.where((xx * 5 + yy * 3) % 13 < 3, 2, 1))
+    c.fill(hole & ~move(hole, 0, 1), 'ash', 1)
+    c.fill(move(hole, 0, 1) & ~hole, 'ash', 5)
+    c.map(11, 5, '''
+.......kkkk........
+...kkkkpppkkkkk....
+..kpppkpppkpppkkk..
+.kkppqkpppkqppkppk.
+kppkpqkpppkqpkpppk.
+kpppkqkprpkqkpppk..
+kqppkqkrRrkqkppqk..
+kkqpkkkprpkkkpqkk..
+ktttttttttttttttk..
+kTTTTTTTTTTTTTTuk..
+kTuTTTToTTTTTTTuk..
+kTTTTTTTTTTToTuuk..
+kuuuuuuuuuuuuuvvk..
+.kkkkkkkkkkkkkkk...'''.split(), {**key(plaster='...q.p', iron='.vuTt.', red='..rR.'), 'o': C('rust', 3)})
+    return done(c, 20)
+
+
 if __name__ == '__main__':
     pack('story', {'collar_open': collar_open(), 'scale_warm': scale_warm(), 'scale_sunk': done([scale_sunk(f) for f in range(24)], 35, under=[35, 84], over=True), 'lamp_crooked': lamp_crooked(), 'tams_ladle': tams_ladle(), 'lianes_lantern': lianes_lantern(),
-                   'oskars_shield': oskars_shield(), 'marens_promise': marens_promise(), 'last_ingot': last_ingot(), 'beam_fallen': beam_fallen()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)
+                   'oskars_shield': oskars_shield(), 'marens_promise': marens_promise(), 'last_ingot': last_ingot(), 'beam_fallen': beam_fallen(), 'hearthstone': hearthstone(), 'hearth_hole': hearth_hole()}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

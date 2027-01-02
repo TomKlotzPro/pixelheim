@@ -206,7 +206,7 @@ func test_the_data_is_whole() -> void:
 		var data := MapData.load_by_id(map_id)
 		for area: Dictionary in doc[map_id]:
 			assert_true(area.has("name") and area.has("ground") and area.has("from"), "%s: %s" % [map_id, area])
-			assert_true(not area.has("work") or not Royal.work(area["work"]).is_empty(), "%s is a work of the crown's" % area.get("work", ""))
+			assert_true(not area.has("work") or not Royal.work(area["work"]).is_empty() or area["work"] == Town.BANK, "%s is a work of the crown's, or the bank" % area.get("work", ""))
 			for look: String in (area["from"] as Dictionary).values():
 				assert_true(Streets.LOOKS.has(look), "%s's %s is a look" % [map_id, look])
 			for ground: String in area["ground"]:

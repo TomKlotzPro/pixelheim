@@ -1,0 +1,52 @@
+{
+  "about": "A tailor's second seal (tale_sewing_1.json): a cape for Pip, cut from the hero's own cloth, which he wears from then on in whatever colour they go in (features/trade_sewing).",
+  "id": "sewing_2",
+  "title": "A Cape for Pip",
+  "who": "settler_mira",
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 77,
+  "trade": {"id": "sewing", "step": 2},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "settler_mira",
+      "lines": [
+        "Pip's been jumping off my wall in my good tablecloth. He says it nearly works.",
+        "I want my tablecloth. He wants to be you. Cut him a small one, out of what's left of yours."
+      ],
+      "choices": [
+        {"id": "yes", "label": "How small?", "line": "He stood still for one second. It was last Tuesday. I've got him in pencil, on my table.", "to": "make"},
+        {"id": "later", "label": "Another day", "line": "Then it's the curtains next. I know that boy.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "kid_pip",
+      "item": "pip_cape",
+      "count": 1,
+      "text": "Make a small cape at Mira's table, and take it to Pip",
+      "made": "Take the cape to Pip",
+      "hint": "He's with the goose, or up something.",
+      "lines": [
+        "It's the SAME! It's the same as yours! (He's on the wall already.) Watch. Are you watching?",
+        "(He lands.) That was longer than yesterday. You saw. It was a bit longer."
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "settler_mira",
+      "text": "Go and tell Mira whether it held",
+      "hint": "Eleven jumps, by her count.",
+      "lines": [
+        "Eleven jumps. I counted from the window. He went home with both knees and a whole cape.",
+        "I left him a hem to grow into. Don't look so pleased, you forgot it. I let it down while he was telling me about flying."
+      ]
+    }
+  ],
+  "after": {"kid_pip": ["I told the goose nothing can get through it. She bit it. Nothing DID!"]},
+  "kept": "Pip jumps off things in the same colours as you. He says it nearly works.",
+  "reward": {"xp": 120, "gold": 0}
+}

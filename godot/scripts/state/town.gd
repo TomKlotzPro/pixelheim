@@ -583,8 +583,9 @@ static func wing(map_id: String) -> Rect2i:
 ## households on the lots the town grows into, where it meets the fields,
 ## as town.json's ages have them: every cell of a `rect` its `roof`, its
 ## `door` shut, no room behind it, and its `yard` (if any) cleared to grass,
-## so the trees of the woods it stands in don't hide its front. cell ->
-## tile, for each age every one of whose projects is `done`.
+## so the trees of the woods it stands in don't hide its front; a `court`
+## (rects) is paved. cell -> tile, for each age every one of whose projects
+## is `done`.
 static func age_houses(done: Array) -> Dictionary:
 	var out := {}
 	for entry in _finished(done):
@@ -627,15 +628,14 @@ static func plots(done: Array) -> Array[Dictionary]:
 ## One of them as tiles.
 static func house_tiles(house: Dictionary) -> Dictionary:
 	var out := {}
-	if house.has("yard"):
-		var yard := rect_of(house["yard"])
-		for y in range(yard.position.y, yard.end.y):
-			for x in range(yard.position.x, yard.end.x):
-				out[Vector2i(x, y)] = "grass"
-	var rect := rect_of(house["rect"])
-	for y in range(rect.position.y, rect.end.y):
-		for x in range(rect.position.x, rect.end.x):
-			out[Vector2i(x, y)] = house["roof"]
+	var grounds: Array = [[house["yard"], "grass"]] if house.has("yard") else []
+	for court: Array in house.get("court", []):
+		grounds.append([court, "path"])
+	for ground: Array in grounds + [[house["rect"], house["roof"]]]:
+		var rect := rect_of(ground[0])
+		for y in range(rect.position.y, rect.end.y):
+			for x in range(rect.position.x, rect.end.x):
+				out[Vector2i(x, y)] = ground[1]
 	out[Vector2i(int(house["door"][0]), int(house["door"][1]))] = "door_shut"
 	return out
 

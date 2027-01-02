@@ -152,7 +152,10 @@ func take(cell: Vector2i) -> bool:
 	var against := today()
 	var box := DialogueBox.new()
 	# The whole of the rules, the first time.
-	var rules: Array = [] if GameState.has_seen("bowls:played") else [Text.t("The pig's the jack. Nearest to it wins. And nobody wakes it.")]
+	var rules: Array = [] if GameState.has_seen("bowls:played") else [
+		Text.t("The pig's the jack. Nearest to it wins. And nobody wakes it."),
+		Controls.say(Text.t("We cheat. It's tradition. See it done, press {key:interact}, and it costs us a ball.")),
+	]
 	box.npc = Npcs.by_id(against["id"], []).merged({"id": "bowls", "lines": rules + [against["says"]["start"]], "linesWhen": [], "once": []}, true)
 	box.choices = [Text.t("A short one, to seven"), Text.t("The proper length, to thirteen"), Text.t("Another time")]
 	box.on_choice = func(index: int) -> void:

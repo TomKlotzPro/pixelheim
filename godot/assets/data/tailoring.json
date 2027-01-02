@@ -1,0 +1,63 @@
+{
+  "about": "A tailor's work (Tailoring, features/trade_sewing). `pieces`, each thing sewn: the chalk `line` the scissors follow and the `cloth` it is cut from; any other goes by its slot (`other`) and its set (`cloths`). `lines`, the chalk's way over the cloth, in its pixels (320 by 114), from left to right, from one edge to another: what is under it is kept. `finds`, what is come upon in a piece once it is cut open (trades.json's). `says`, Mira's words. `stand`, the stand by her table before it is anybody's. `fitting`, what she says of each cloth, each lining and each emblem as it is tried on.",
+  "pieces": {
+    "bram_jacket": {"line": "patch", "cloth": "jacket"},
+    "pip_cape": {"line": "cape", "cloth": "wool"},
+    "maren_quilt": {"line": "swallow", "cloth": "quilt"},
+    "own_cloak": {"line": "cloak", "cloth": "wool"}
+  },
+  "other": {"head": "hood", "body": "yoke", "hands": "sleeve", "feet": "wave", "neck": "wave", "offhand": "cape"},
+  "cloths": {"oilskin": "oil", "greenwood": "leaf", "fenlight": "leaf", "nightjar": "night", "frostweave": "fur", "starweave": "stars"},
+  "lines": {
+    "hood": [[0, 98], [42, 62], [92, 26], [160, 12], [228, 26], [278, 62], [320, 98]],
+    "yoke": [[0, 22], [52, 26], [100, 50], [132, 88], [188, 88], [220, 50], [268, 26], [320, 22]],
+    "sleeve": [[0, 88], [70, 80], [118, 42], [160, 16], [202, 42], [250, 80], [320, 88]],
+    "wave": [[0, 62], [54, 30], [110, 34], [162, 72], [216, 92], [270, 64], [320, 30]],
+    "cape": [[0, 92], [60, 90], [110, 60], [136, 18], [184, 18], [210, 60], [260, 90], [320, 92]],
+    "cloak": [[16, 114], [26, 74], [66, 32], [124, 12], [196, 12], [254, 32], [294, 74], [304, 114]],
+    "swallow": [[0, 40], [44, 88], [92, 92], [124, 50], [152, 16], [192, 20], [210, 62], [244, 96], [286, 80], [320, 28]],
+    "patch": [[52, 114], [58, 70], [84, 32], [128, 14], [192, 14], [236, 32], [262, 70], [268, 114]]
+  },
+  "finds": {
+    "bram_jacket": {"id": "lining", "says": "A bit of paper in the lining. It says \"Ana\", and nothing else. (Mira is looking at the ceiling.)"},
+    "wolfstooth_collar": {"id": "tooth", "says": "A tooth, still in the fur. (She holds out a saucer for it, without looking.)"},
+    "oilskin_coat": {"id": "hook", "says": "Ow. A fish hook. (She has a tin of them.)"}
+  },
+  "says": {
+    "cut": "There's the chalk. Lead them along it, and don't stop to admire the view.",
+    "strays": "The chalk's over there. It hasn't moved.",
+    "stopped": "You stopped. It shows. It'll always show.",
+    "kept": "(She turns it over, and looks for the chalk.) Well. You've cut it clean off.",
+    "ragged": "That's an edge. Goats have made worse.",
+    "needle": "Now the needle. In, out. Any pace you like, so long as it's the same one.",
+    "long": "That's not a stitch, that's a washing line.",
+    "even": "(She has stopped talking. She's listening.)",
+    "poor": "It's holding hands. It isn't sewn.",
+    "good": "It'll keep the wind out. That's what it's for.",
+    "superb": "(She runs her thumb along it, and doesn't find it.) Where's the seam?"
+  },
+  "stand": "No arms, and no opinion. Mira tries everything on it first.",
+  "fitting": {
+    "start": "Stand still. No, stiller. What colour are you?",
+    "cloth": {
+      "red": "Red. They'll see you coming. That's the idea of a courier.",
+      "blue": "Blue. It gets everywhere. (She shows you her hands.)",
+      "green": "Green. Everybody asks for the secret. It's soup.",
+      "plum": "Plum. Vex will say it was hers. Let her."
+    },
+    "hem": {
+      "red": "Red inside. Nobody sees it till the wind does.",
+      "blue": "Blue inside. Like a river under a road.",
+      "green": "Green inside. Very quiet. Very sure of itself.",
+      "plum": "Plum inside. Somebody has secrets."
+    },
+    "emblem": {
+      "letter": "A letter. So there's no mistake.",
+      "crown": "A crown. Modest. (She threads the gold.)",
+      "flame": "A flame. He'll be flattered, up there.",
+      "tower": "A tower. It doesn't bend. Nor does gold thread, mind.",
+      "feather": "A feather. It weighs nothing. You'll still feel it."
+    },
+    "done": "Turn round. Again. (She bites the thread.) There. That's you."
+  }
+}

@@ -64,8 +64,8 @@ func test_a_new_fish_does_wherever_a_fresh_fish_is_asked() -> void:
 	# The fresh fish goes first, then the others as they came.
 	assert_eq([Catalog.held(state.pack.items, "fresh_fish"), int(state.pack.items.get("moss_eel", 0))], [1, 1])
 	var stew := Economy.recipe("brew_stew")
-	var jobs := {"smithing": {"level": 1, "xp": 0}, "alchemy": {"level": 3, "xp": 0}}
-	assert_true(Economy.can_craft(stew, {"bridge_trout": 1, "forest_herb": 2}, jobs), "Vex stews a trout")
+	var jobs := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 3, "xp": 0}}
+	assert_true(Economy.can_craft(stew, {"bridge_trout": 1, "forest_herb": 2}, jobs), "a trout does for a stew")
 	assert_eq(Economy.missing_names(stew, {"lost_hat": 1, "forest_herb": 2}), ["1\u00a0×\u00a0Fresh Fish"], "but not a hat")
 	var fishing: Array = Economy.material_sources("fresh_fish").filter(func(lead: Dictionary) -> bool: return lead["kind"] == "fishing")
 	assert_eq(fishing.size(), 1)

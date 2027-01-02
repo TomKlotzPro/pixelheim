@@ -768,13 +768,14 @@ func _hold_hint_for_card() -> void:
 
 ## The log's lines showing, or just those given, go back to the head of the
 ## queue, to show again in full once the plate or the card is done. One up for
-## half its reading time has been read, and goes (but a hint, PIX-433): Wenna's
-## rope was handed over anew after each talk in Saltmere, and in the Sea Cave.
+## half its time has been read, and goes (but the roll's hint, _roll_hint_after):
+## Wenna's rope was handed over anew after each talk in Saltmere, and in the Sea
+## Cave, and « Dark out? » behind every door.
 func _step_aside(entries := _log.showing.duplicate()) -> void:
 	for entry: Dictionary in entries:
 		var chip: Node = entry.get("chip")
-		if is_instance_valid(chip) and not entry.has("hint") \
-				and (chip.get_meta("fade") as Tween).get_total_elapsed_time() >= UiStyle.reading_seconds(entry["text"]) / 2.0:
+		if is_instance_valid(chip) and entry.get("hint", "") != "dodge" \
+				and (chip.get_meta("fade") as Tween).get_total_elapsed_time() >= (HINT_SECONDS if entry.has("hint") else UiStyle.reading_seconds(entry["text"])) / 2.0:
 			_drop(entry)
 			continue
 		entry.erase("chip")

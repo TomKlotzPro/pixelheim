@@ -1,0 +1,57 @@
+{
+  "about": "A tailor's first seal (Tales' lesson, Trades): Bram's elbow, mended rather than made, at the table in Mira's house (features/trade_sewing). He wears it from then on (folk_home_worn.py), and the stand beside her table is the hero's: their own cloak (Tailoring).",
+  "id": "sewing_1",
+  "title": "An Elbow for Bram",
+  "who": "settler_mira",
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 76,
+  "trade": {"id": "sewing", "step": 1},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "settler_mira",
+      "lines": [
+        "Courier. You tie your own knots? Show me. (She looks.) Well. It can be taught.",
+        "Bram leans on things. So his elbow goes. I've mended it nine times, and I'd like to be asked about somebody else's."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Hand me the needle",
+          "line": "Scissors first. The jacket's on my table, at home. He's out there in his shirt, so don't be all week.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "He'll lean on the other one, then.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "villager_bram",
+      "item": "bram_jacket",
+      "count": 1,
+      "text": "Mend Bram's jacket at Mira's table, and take it to him",
+      "made": "Take the jacket back to Bram",
+      "hint": "The table's in her house, at the bottom of the lane.",
+      "lines": [
+        "(He puts it on. He finds a fence, and leans on it, to see.) That's a good elbow, that.",
+        "You didn't find anything in the lining? No. Good. There's nothing in the lining."
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "settler_mira",
+      "text": "Go and tell Mira how it leans",
+      "hint": "She'll ask about the lining.",
+      "lines": [
+        "You found the paper, then. So did I, nine times. One sews it back in and says nothing. That's most of the trade.",
+        "(She looks at your scarf.) Who chose that red? Nobody, I thought so. There's an empty stand by my table. It's yours."
+      ]
+    }
+  ],
+  "after": {"villager_bram": ["It's the best part of me, this elbow. I've started leaning on the other side to be fair."]},
+  "kept": "Bram leans on everything in the village, on an elbow of yours.",
+  "reward": {"xp": 60, "gold": 0}
+}

@@ -21,8 +21,10 @@ const PIP := [39, 3, "down"]
 const LAMP := Vector2(8, -10)
 const LAMP_REACH := 58.0
 ## The kings' gate across the road: the middle of its foot, and where its bars are
-## stopped and where they give.
-const GATE := Vector2(440, 250)
+## stopped and where they give. It has its ground to itself (Ascent.GATE_GROUND; its wyverns
+## nest up on the lintel), its west pier in the pass's trees and its east one on open ground.
+const GATE := Vector2(416, 250)
+const PIER: Array[Vector2i] = [Vector2i(28, 15), Vector2i(29, 15)]
 const GATE_WIDE := 80.0
 const HEARS := 74.0
 const LIFTS := 62.0
@@ -52,12 +54,24 @@ var _pip_said := false
 var _blown := false
 
 
+static func clear_ground(view: MapView) -> void:
+	for cell in Ascent.gate_cells(view.data.id):
+		if view.solid_scatter.erase(cell):
+			view.data.covered.erase(cell)
+		view.bare[cell] = true
+	for cell in PIER:
+		view.data.covered[cell] = true
+
+
 ## The gate as it stands on the mountain road the year round, its bars up.
 static func stand_gate(view: MapView) -> void:
 	var frame := WorldArt.sprite("march", "gate")
 	frame.name = "kings_gate"
 	frame.position = GATE
+	frame.material = MapLayer.see_through_material()
 	view.stand.add_child(frame)
+	for cell in PIER:
+		MapLayer.block(view, cell)
 	var iron := WorldArt.sprite("march", "bars")
 	iron.name = "bars"
 	iron.show_behind_parent = true

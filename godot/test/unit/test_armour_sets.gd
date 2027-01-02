@@ -52,4 +52,4 @@ func test_the_oilskin_is_crafted_from_the_coast() -> void:
 		var recipes: Array = Economy._data()["recipes"].filter(func(r: Dictionary) -> bool: return r["itemId"] == item_id)
 		assert_eq(recipes.size(), 1, "%s has a recipe" % item_id)
 		assert_true("sea_glass" in recipes[0]["needs"], "%s needs the coast's sea glass" % item_id)
-		assert_eq(recipes[0]["job"]["id"], "smithing")
+		assert_eq(recipes[0]["job"]["id"], "sewing" if item_id.begins_with("oilskin") else "smithing")

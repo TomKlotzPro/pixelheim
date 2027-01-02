@@ -65,6 +65,7 @@ class Tree:
             low = int(np.argmin(np.abs(trunk[:, 2] - pts[0])))
             chain([trunk[low], *pts[1:]], low, 1.1)
         self.at, self.come = np.array(at), np.array(come)
+        self.whole = self.at  # what its canvas is cut for, the same all year
         self.girth = thick(self.at, self.come, r, [at[:self.stems]])
         # The stem stays as thick as a trunk is: what grows out of it only tapers it.
         up = np.clip(self.at[:self.stems, 2] / max(trunk[:, 2].max(), 1), 0, 1)
@@ -250,13 +251,14 @@ def ring(c, tree, foot, way='n', tilt=0):
     return c
 
 
-def trees_():
+def trees_(bare=False):
+    """`bare`, as winter has them: a few boughs one sees through, and the ash's bark brown like its neighbours'."""
     out = {}
     out['oak'] = Tree(84, 4.2, [(0, 0, 0), (1, 0, 14), (-1, 0, 30), (1, 0, 58)], [
-        (1, -3, 52, 19, -.2), (22, 2, 41, 10, 0), (-20, 3, 43, 10, .02), (15, -3, 57, 13, .02), (3, 0, 71, 13, .12), (-14, 2, 62, 13, .14), (2, 9, 53, 13, .05), (-8, 9, 41, 10, .02), (11, 9, 42, 9, .05)], seed=311)
+        (1, -3, 52, 19, -.2), (22, 2, 41, 10, 0), (-20, 3, 43, 10, .02), (15, -3, 57, 13, .02), (3, 0, 71, 13, .12), (-14, 2, 62, 13, .14), (2, 9, 53, 13, .05), (-8, 9, 41, 10, .02), (11, 9, 42, 9, .05)], seed=311, twigs=6 if bare else 13)
     out['oak'].fall = ('rust', 'gold')
     out['ash'] = Tree(82, 3.2, [(0, 0, 0), (0, 0, 18), (1, 0, 40), (0, 0, 66)], [
-        (0, -2, 50, 13, -.18), (11, 1, 44, 8, .02), (-11, 2, 41, 8, .04), (-8, 0, 58, 10, .14), (8, -1, 59, 9, .05), (0, 6, 50, 10, .06), (3, 6, 36, 7, .04)], bark='khaki', seed=427,
+        (0, -2, 50, 13, -.18), (11, 1, 44, 8, .02), (-11, 2, 41, 8, .04), (-8, 0, 58, 10, .14), (8, -1, 59, 9, .05), (0, 6, 50, 10, .06), (3, 6, 36, 7, .04)], bark='timber' if bare else 'khaki', seed=427, twigs=4 if bare else 13,
         dead=([64, (4, 0, 74), (9, 0, 82)], [62, (-3, 0, 72), (-5, 0, 80)], [70, (2, 0, 78), (1, 0, 86)], [72, (7, 0, 76), (14, 0, 78)]))
     out['ash'].fall = ('gold', 'late')
     out['fir'] = Tree(106, 3.6, [(0, 0, 0), (0, 0, 50), (0, 0, 102)], tiers=[(31, 11, 7)] + [(35 + i * 7.4, 17.5 - i * 1.66, 8.5 - i * .35) for i in range(10)], ramp='pine', tones=(0, 4), calm=.14, seed=515)
@@ -264,6 +266,9 @@ def trees_():
         (0, -3, 41, 17, -.25), (-18, 1, 35, 11, 0), (18, 1, 36, 11, -.02), (1, 0, 52, 13, .08), (-10, 3, 46, 11, .1), (10, 3, 45, 11, .02), (0, 7, 40, 12, .02)], ramp='pine', bark='russet', tones=(0, 4), calm=.12, seed=633)
     out['burnt'] = Tree(104, 5.6, [(0, 0, 0), (1, 0, 30), (-2, 0, 60), (1, 0, 96)], bark='cinder', seed=741, branches=(
         [52, (-10, 2, 62), (-18, 2, 74), (-19, 2, 82)], [44, (10, 2, 52), (20, 3, 58), (27, 3, 68)], [66, (9, -2, 76), (13, -2, 88)], [72, (-8, -3, 82), (-11, -3, 92)], [34, (-7, 4, 38), (-14, 5, 40)], [84, (5, 0, 92), (8, 0, 102)], [90, (-3, 0, 98), (-3, 0, 104)]))
+    if bare:
+        for name, full in trees_().items():
+            out[name].whole = full.at
     return out
 
 
@@ -272,7 +277,7 @@ LOOKS = {'oak': ('summer', 'autumn', 'winter', 'spring'), 'ash': ('summer', 'aut
 
 def room(tree, way, tilts=TILTS):
     """The canvas a tree needs as it goes that way, and its foot on it."""
-    pts = np.concatenate([tree.at] + [l[3] for l in tree.leaves])
+    pts = np.concatenate([tree.whole] + [l[3] for l in tree.leaves])
     low, high = np.array([1e9, 1e9]), -np.array([1e9, 1e9])
     for tilt in tilts:
         p = seen(grounded(over(pts, way, tilt)), (0, 0))
@@ -310,7 +315,7 @@ def young(tree, share, look):
     """The same tree some years before: all of it `share` of its size, its leaves as big as ever."""
     small = Tree.__new__(Tree)
     small.__dict__.update(tree.__dict__)
-    small.at, small.girth = tree.at * share, np.maximum(tree.girth * share ** .8, .4)
+    small.at, small.whole, small.girth = tree.at * share, tree.whole * share, np.maximum(tree.girth * share ** .8, .4)
     small.leaves = [(c * share, max(b * share, 2.5), l + .1, p * share, n) for c, b, l, p, n in tree.leaves]
     if share < .5:
         small.leaves = [(c, b, l, p[::max(1, int(.35 / share ** 1.5))], n[::max(1, int(.35 / share ** 1.5))]) for c, b, l, p, n in small.leaves]
@@ -333,7 +338,7 @@ AGES = {1: .17, 2: .32, 3: .52, 4: .76}
 def falls(job):
     """One way of coming down, its frames: the stump under the trunk till it is past it, then over its butt."""
     name, way, look = job
-    tree = trees_()[name]
+    tree = trees_(look == 'winter')[name]
     w, h, foot = room(tree, way)
     out = []
     base = stump(tree, w, h, foot, look == 'winter' and tree.bark != 'cinder')
@@ -348,7 +353,7 @@ def falls(job):
 
 def stills(job):
     name, look = job
-    tree = trees_()[name]
+    tree = trees_(look == 'winter')[name]
     out = {name: standing(tree, look), name + '_tall': standing(tree, look, False), name + '_stump': left(tree, look)}
     for way in WAYS:
         out[name + '_stem_' + way] = lying(tree, way, look, 'stem')

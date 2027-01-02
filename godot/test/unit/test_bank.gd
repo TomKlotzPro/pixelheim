@@ -141,26 +141,25 @@ func _hers() -> Dictionary:
 
 
 ## At every age, whatever the day and with all the crown has ordered: the door opens from
-## the street, nothing stands where the house or its step is, and the garden is there till then.
+## the square, nothing stands where the house or its step is, and the green is there till then.
 func test_it_stands_at_every_age() -> void:
 	var house := Town.rect_of(Town.built(Town.BANK)["house"]["rect"])
 	var step := Yards.BANK + Vector2i.DOWN
 	for age: int in [2, 3, 4]:
-		var before := _pieces(MapData.load_tiered("town", Town.projects_through(age), 1), age)
+		assert_true(MapData.load_tiered("town", Town.projects_through(age), 1).is_walkable(Yards.BANK), "age %d: a green till then" % age)
 		var map := MapData.load_tiered("town", Town.projects_through(age) + [Town.BANK], 1)
 		assert_eq(map.portals[Yards.BANK]["mapId"], Town.BANK, "age %d" % age)
 		assert_true([step, step + Vector2i.DOWN].all(map.is_walkable), "age %d: up to the door" % age)
 		for day: Array in [[false, false], [true, false], [false, true]]:
 			var left := _pieces(map, age, day)
 			assert_false(left.any(func(cell: Vector2i) -> bool: return house.has_point(cell) or cell == step), "age %d, %s: %s" % [age, day, left])
-		assert_true(before.has(step), "age %d: a garden till then" % age)
 
 
-## It is tall: nothing one must see, strike or speak to is where it would hide it, and the
-## last house's window throws no light on its front.
+## It is tall: nothing one must see, strike or speak to is where its roof would hide it, and
+## the practice ground beside it keeps its own things.
 func test_nothing_is_lost_behind_it() -> void:
 	GameState.new_game("Tom", "warrior")
-	var behind := Rect2i(58, 25, 3, 3)
+	var behind := Rect2i(53, 20, 9, 2)
 	var front := Rect2(Town.rect_of(Town.built(Town.BANK)["house"]["rect"]).position * MapView.TILE, Vector2.ZERO).grow_individual(0, WorldArt.foot("houses_bank", Town.BANK).y - 3 * MapView.TILE, 3 * MapView.TILE, 0)
 	for works: Array in [[], [Royal.GARDENS, Royal.YARD], [Royal.GARDENS, Royal.YARD, Guard.HOUSE]]:
 		for age in range(2, Town.MAX_TIER + 1):

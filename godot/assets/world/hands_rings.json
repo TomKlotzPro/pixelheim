@@ -1,0 +1,12 @@
+{
+  "jory": {"at": [0, 0, 66, 66], "frames": 9, "foot": [1, 64]},
+  "peg": {"at": [594, 0, 34, 50], "frames": 1, "foot": [17, 42]},
+  "prize": {"at": [628, 0, 212, 34], "frames": 1, "foot": [1, 1]},
+  "ring_far_0": {"at": [908, 0, 34, 22], "frames": 3, "foot": [17, 11]},
+  "ring_far_1": {"at": [0, 66, 34, 22], "frames": 3, "foot": [17, 11]},
+  "ring_far_2": {"at": [102, 66, 34, 22], "frames": 3, "foot": [17, 11]},
+  "ring_near_0": {"at": [204, 66, 34, 22], "frames": 3, "foot": [17, 11]},
+  "ring_near_1": {"at": [306, 66, 34, 22], "frames": 3, "foot": [17, 11]},
+  "ring_near_2": {"at": [408, 66, 34, 22], "frames": 3, "foot": [17, 11]},
+  "runner": {"at": [840, 0, 34, 34], "frames": 2, "foot": [17, 8]}
+}

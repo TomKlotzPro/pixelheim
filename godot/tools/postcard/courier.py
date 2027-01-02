@@ -362,7 +362,8 @@ def bertil():
 
 
 def mirelle():
-    im = day(67); put(im, 'houses_bank', 'town_bank', 132, 104); [put(im, 'things', 'lantern_1', x, 108) for x in (86, 178)]; put(im, 'nature', 'oak_great', 34, 100); put(im, 'houses_homes', 'cottage_thatch', 236, 96); who(im, 'mirelle', 156, 114, 'left'); return im
+    """The card hardly holds it, and she has chosen the largest there is."""
+    im = day(67); put(im, 'houses_homes', 'cottage_thatch', 250, 96); put(im, 'nature', 'oak_great', 14, 98); put(im, 'houses_bank', 'town_bank', 122, 117); who(im, 'mirelle', 219, 116, 'left'); return im
 
 
 def maren():

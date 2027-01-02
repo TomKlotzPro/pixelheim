@@ -1,9 +1,12 @@
 # The main story by day: Maren's letters, the journal and the chapters, coming
 # home, Morvax's choice. How a flow is written: tools/flows.txt.
 
-# In the Ashes Maren digs in front of her house: the tin, its five lines and her ask for the relics,
-# and four letters in the pack; one handed to Old Wenna in Saltmere.
-tin | --map town --town-tier 0 talk --keys e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+ \S+\)\. | town story
+# In the Ashes Maren digs in front of her house: the stone lifted with her, seen, then her word on it
+# and her ask for the relics, and four letters in the pack; the scene passed over, she says the same;
+# one handed to Old Wenna in Saltmere.
+tin-stone | --map town --town-tier 0 talk --keys wait,wait,e,e,e,e --wait 1.5 | map=town scene=hearthstone | town story
+tin-passed | --map town --town-tier 0 talk --keys wait,wait,esc,wait,wait,e,e,e,e | open=none letters=4 delivered=0 | town story
+tin | --map town --town-tier 0 talk --keys wait,wait,e,e,e,e,wait,wait,wait,e,e,e,e,e,e,wait,wait,wait,e,e,e,e,e,e | open=none letters=4 delivered=0 plate=\S+ \S+ \S+ \S+ \S+ \(\S+ \S+\)\. | town story
 letter | --map saltmere --ready letter_wenna --talk-to saltmere_wenna --keys e,e,e | open=none letters=0 delivered=1 | story quest
 # The courier's satchel (PIX-253 step 2): the journal's Letters page reads
 # the two delivered and keeps the rest sealed; a chapter's page as the
@@ -36,7 +39,7 @@ choice | --map town choice --keys s,s,e --wait 0.5 | open=reveal_screen ending=s
 # ending; the credits' first page to its last line; a hero home sees him on his bench by
 # the fountain, one he left up the mountain finds him at his forge, and
 # on festival days on his bench.
-home-waits | --map town --bells 3 daybreak --keys esc,esc --wait 0.5 | map=town bells=done morvax=\(32, 25\) next=morvax_choice | story town
+home-waits | --map town --bells 3 daybreak --keys wait,wait,esc,wait,wait,esc --wait 1.0 | map=town bells=done morvax=\(32, 25\) next=morvax_choice | story town
 home-ask | --map town --seen bells_collar --talk-to mountain_morvax --keys e,e,e,e | map=town open=throne_screen next=morvax_choice | story town screen
 # E pressed on at a reader's pace answers nothing: only up or down chooses
 # an answer (PIX-486).
@@ -81,11 +84,11 @@ morvax | --map morvax_forge --ready letter_morvax --talk-to mountain_morvax --ke
 # (The letters still out are the story's rows too, PIX-253 step 2; the
 # delivered ones are read on the Letters page.)
 follow | --map town journal --keys s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen
-# The story waits, out loud, once: from the first name on (the Hamlet, where the jobs and the loads
-# open: nothing said so before the Village), a letter still in the satchel, Maren says it can wait,
-# and nothing after it; the next word with her has what comes next, once, then her small talk.
+# The story waits, out loud, once: from Sela's inn on (the last thing asked before the objective
+# turns to the letters, an age before the Hamlet's jobs and loads), a letter still in the satchel,
+# Maren says it can wait, and nothing after it; the next word with her has what comes next, once, then her small talk.
 # To who follows something else she says no more of it.
-story-can-wait | --map town --town-tier 1 --day 3 --hour 11:00 --seen maren_tin --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
+story-can-wait | --map town --town-tier 0 --built the_inn --day 3 --hour 11:00 --seen maren_tin --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
 story-asks-then-waits | --map town --town-tier 1 --day 3 --hour 11:00 --seen maren_tin --talk-to elder --keys e --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
 story-then-next | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=Wenna's letter, then.* | town story
 story-not-followed | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --follow slime_trouble --talk-to elder --lang en | open=dialogue_box speaker=elder said=(?!Wenna's letter).+ | town story

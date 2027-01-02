@@ -42,6 +42,8 @@ var legend := {}
 ## The marked trees felled (Felling), by the tree's id: {way, at, grade, planted,
 ## over}. Saved only once there is one.
 var timber := {}
+## The fields cut (Reaping), by the field's id: {day, grade, nest}. Saved only once there is one.
+var mown := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
 ## Those about on the hero's map who have an evening (Evenings), by id:
@@ -169,6 +171,9 @@ static func from_dict(data: Dictionary) -> WorldState:
 			if was.has(count):
 				was[count] = int(was[count])
 		world.timber[tree_id] = was
+	var cut: Dictionary = world_data.get("mown", {})
+	for field_id: String in cut:
+		world.mown[field_id] = {"day": int(cut[field_id]["day"]), "grade": int(cut[field_id]["grade"]), "nest": bool(cut[field_id]["nest"])}
 	world.steps = data.get("worldSteps", 0)
 	return world
 
@@ -200,4 +205,6 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["legend"] = legend.duplicate()
 	if not timber.is_empty():
 		state["world"]["timber"] = timber.duplicate(true)
+	if not mown.is_empty():
+		state["world"]["mown"] = mown.duplicate(true)
 	state["worldSteps"] = int(steps)

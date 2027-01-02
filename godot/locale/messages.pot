@@ -1501,6 +1501,10 @@ msgid "The recruits"
 msgstr ""
 
 #: assets/data/banquet.json
+msgid "(Asleep.) Nobody salts it. Nobody salts it... (She slaps a hand. It was Bram's.)"
+msgstr ""
+
+#: assets/data/banquet.json
 msgid "+15% XP from every fight"
 msgstr ""
 
@@ -1589,11 +1593,19 @@ msgid "I had eleven more pages on that. You're welcome."
 msgstr ""
 
 #: assets/data/banquet.json
+msgid "I had prepared a few words about unity."
+msgstr ""
+
+#: assets/data/banquet.json
 msgid "I had written four pages."
 msgstr ""
 
 #: assets/data/banquet.json
 msgid "I walked home in the dark, singing. Me! The wolves kept well away. It was the singing."
+msgstr ""
+
+#: assets/data/banquet.json
+msgid "I'm guarding the cheese. I asked to. It's going well. There's less of it to guard."
 msgstr ""
 
 #: assets/data/banquet.json
@@ -1629,6 +1641,10 @@ msgid "It's dark by five, and the road is under snow."
 msgstr ""
 
 #: assets/data/banquet.json
+msgid "Light on foot, and hard to tire"
+msgstr ""
+
+#: assets/data/banquet.json
 msgid "Loras sang. All of it. Now we know."
 msgstr ""
 
@@ -1642,6 +1658,10 @@ msgstr ""
 
 #: assets/data/banquet.json
 msgid "Ola says fish brings luck with money. She sells fish."
+msgstr ""
+
+#: assets/data/banquet.json
+msgid "One pan down the middle, and seven little bowls round it. The cook adds nothing. It's the hardest thing she has ever done."
 msgstr ""
 
 #: assets/data/banquet.json
@@ -1665,7 +1685,15 @@ msgid "Sela has just lit the fire with them. To the table, then!"
 msgstr ""
 
 #: assets/data/banquet.json
+msgid "Sela has sent the big pan up, with a note tied to the handle: Hands off."
+msgstr ""
+
+#: assets/data/banquet.json
 msgid "Sela's pot, bread, cheese. The pot has fed forty before. It has also put out a fire."
+msgstr ""
+
+#: assets/data/banquet.json
+msgid "Seven Ways"
 msgstr ""
 
 #: assets/data/banquet.json
@@ -1729,6 +1757,10 @@ msgid "There were six of them. They're sitting down."
 msgstr ""
 
 #: assets/data/banquet.json
+msgid "They're already passing the salt. Never mind."
+msgstr ""
+
+#: assets/data/banquet.json
 msgid "Three helpings. You could walk all night without getting tired."
 msgstr ""
 
@@ -1754,6 +1786,10 @@ msgstr ""
 
 #: assets/data/banquet.json
 msgid "Winter is over."
+msgstr ""
+
+#: assets/data/banquet.json
+msgid "You had it your way. So had everybody else. It may never happen again."
 msgstr ""
 
 #: assets/data/banquet.json
@@ -2217,6 +2253,10 @@ msgid "Whoever's late. There's always one."
 msgstr ""
 
 #: assets/data/banquet_evening.json
+msgid "You put in what you like. Your neighbour puts in what you don't. It's very good, both ways."
+msgstr ""
+
+#: assets/data/banquet_evening.json
 msgid "You reach for the swan. The whole hall stops breathing. You take your hand back."
 msgstr ""
 
@@ -2488,6 +2528,454 @@ msgstr ""
 msgid "With me!"
 msgstr ""
 
+#: assets/data/brewing.json
+msgid "(Bok. Bok bok?) They answered! They say you walk too loud. ...I'm not telling you the rest."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "(She holds it up to the window for a long time.) That one isn't in any book of mine."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "(She pushes it an arm's length away, with the spoon.)"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "A bit of everything. It took me a year, and a ceiling."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Bless you. And the bubbles."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Bok bok BOK."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Bok bok."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Bok?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Boo! ...No? It works on Pip."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Burnt sugar. Behind you, something is in no hurry."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Bwaaak!"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Can I pull it? I've washed my hands. I've washed one."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Can you reach the jam?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Cherries. Nobody puts cherries in. It does that by itself."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Could you go and stand by my beans?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Could you say that again? Slowly?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Do it again. Do it AGAIN."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Don't get any on your nose. You'd have two."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Don't look round. It's only running late."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Drink from the wrong side of the cup. It doesn't help, but it passes the time."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Drink it standing. You won't be standing for long."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Eggshells"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Eight hours, with the snoring taken out."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Feathers"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Feathers and pepper. You open your mouth to say so, and it isn't you who says it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Feet, child. They're under you somewhere."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Fire that's been made to sit still."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Fizzy. Don't burp near the curtains."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "For people who are late, and for hares, who never are."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Goat's beard"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Have you always had that?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Hold the lid. HOLD the lid."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Hold your breath. Longer. ...Not that long."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Honey"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I do the accounts in my sleep. Four years of them. I'd like a night of doing nothing in it, just to compare."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I don't buy eggs after noon."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I got to the gate first! They'd never seen me from that side. Nor had I."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I had an aunt who did that. We never found out why."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I knew one like that. There was a spoon in it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I light them by feel. I've done two lamps and a hat this week. Something to see by, before the lamps are lit?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I talk to the hens every day and they never answer. I think it's my accent. I've got twelve coins."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I waved at it. It waved back after you'd gone."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I'll take that as a yes."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I'm twenty-six. People ask me to fetch a guard. One evening with a beard. That's all I want out of life."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "I've forgotten the answer to that one."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Is it meant to be doing that?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Is that a vote for, or a vote against?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Is that one yours?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Is there a tax on that? There will be."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It ate the spoon. Ask me for a longer one, one of these days."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It glows. That's normal. I've decided that's normal."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It isn't one of mine. It followed you in."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It makes you look wise. Don't say anything."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It suits you. It suited the last three as well."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It tastes a bit of coins. That'll be the wishes."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It tastes of Thursday. It's raining, but only on you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It tickles from the inside. Then from the outside."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It'll hold. Keep it the right way up."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It's climbing out to have a word with you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It's giving that back. Don't take it to heart."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It's gone to sleep."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It's quite dry over here."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "It's stirring you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Jump! There's a puddle under you! It comes with you!"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Light, with a note of soap. The floor has gone down a little."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Mind the lintel."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Mine used to do that, on Mondays."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Not a drop on the floor. I checked the ceiling too."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Not on my clean step, please."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Nothing. I dreamt of nothing at all. I checked it twice, and it comes out exactly right."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Oh. Now it's listening. Take the spoon."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "On no account let it stand for election."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "One scale. He has thousands, and no mirror."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Patience, in a bottle. I can't drink it myself."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Pepper"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Rainwater"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Say something. ...No. Say something else."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "So THAT's what stands at the end of the lane. I've wished it good evening for a year. It's a barrel."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Soap"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Somebody called me sir! I was so moved that I sent them the wrong way."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Somebody up there has very good aim."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Somebody's following you. Oh. It's you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Soot"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Strong, that one. It'd put a wall back on its feet."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Swamp in, swamp out. That's the whole of medicine, child."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Sweet. And nothing happens at all, so you were worr... Hic!"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "That one's mine! I saw it first!"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "That's a ditch, child. Out of the window with it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "The corners of the dark come out to meet you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "The ditch thanks you."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "The sheep have learnt the gate. I need to be as quick as a sheep. An hour would do it. Hare's Tea, they call it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "There's a crumb in it. Already."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "There's a hen somewhere. ...There's a hen very near."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "There. Hear that?"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "They don't burst. I've one under the bed from the spring."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Those two know each other."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Three pinches. No, I won't say which."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Three. You didn't even look."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Treacle"
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Two drops. TWO. Write that on your hand."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Two small ones make a big one. People too, now and then."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Wait for it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "We'll put it in the minutes as applause."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "When I've got one I'll keep things in it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Wipe your feet all the same."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "You shut one eye, then the other one."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "You two have met."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "You'll see in the dark. You won't always be glad of it."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "You're taller. No. Higher."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Your boots will last for years like that."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Your feet would like to go now. They don't mind where."
+msgstr ""
+
+#: assets/data/brewing.json
+msgid "Your shadow's only just come round the corner."
+msgstr ""
+
 #: assets/data/camp_stashes.json
 msgid "A bandit's cheese ledger: \"Stolen: 9 wheels. Eaten: 9 wheels. Profit: none, but worth it.\""
 msgstr ""
@@ -2645,6 +3133,10 @@ msgid "\"Perrin\" is scratched on the hilt. He only ever left home with it once.
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "\"Shake well before use.\" You do the shaking."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "+10% gold: kills, quests, sales, tips"
 msgstr ""
 
@@ -2661,7 +3153,23 @@ msgid "A Door for the Hall"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A Night in a Bottle"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A Piece from Every House"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A Ploughshare for Bram"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A Second Spring"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A Small Cape"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -2886,6 +3394,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "A small cask stamped with a skull that someone has tried to scrape off. It sloshes ominously."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A small cloud, for one person."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3145,6 +3657,10 @@ msgid "Border-guard issue. The soles outlast the guards."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Borrowed Beard"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Borrowed Scythe"
 msgstr ""
 
@@ -3154,6 +3670,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Bram's Cheese"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Bram's Jacket"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3421,6 +3941,10 @@ msgid "East of the fire, a soldier folded his whole career."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Eight hours' sleep in one swallow. Find a tree to lean on first."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Eleven times round the Reach, resoled nine. They still lean a little towards the next door."
 msgstr ""
 
@@ -3485,6 +4009,10 @@ msgid "Everflask (empty)"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Everlasting Bubbles"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Every apprentice must defend their thesis. Some take it literally."
 msgstr ""
 
@@ -3506,6 +4034,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Every front door in the Reach, and not one of them was locked. Somebody always asks if you've eaten."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Every house in the village, and one square off a scarf. It's heavier than it looks."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3621,11 +4153,19 @@ msgid "For looking the part, every piece of it."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "For one night, the dark is only a colour."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "For pointing at the right star. Nobody can check. Crafted, never sold."
 msgstr ""
 
 #: assets/data/catalog.json
 msgid "For quick feet. Engraved inside, very small: \"Lean into it.\""
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "For saying what a hen would say. It keeps a few hours."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3849,6 +4389,10 @@ msgid "Hammered from the seam's own iron, dark as a cellar. Crafted, never sold.
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Hare's Tea"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Hawk Brooch"
 msgstr ""
 
@@ -3878,6 +4422,14 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Heavy, slow and certain. It holds a roof up and never mentions it."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Hedge Tonic"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Hen's Voice"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4029,6 +4581,10 @@ msgid "It has sewn up curtains, sails and, twice, Bram. She says the trick is to
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "It has to be back by morning."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "It has weather in it. The label came off. Open it under the sky, and stand back a little."
 msgstr ""
 
@@ -4041,6 +4597,10 @@ msgid "It rises early. So, for a moment, does whoever it meets."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "It smells of the first warm day, with the cork in."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "It was a small table once. Sela says this one is on the house."
 msgstr ""
 
@@ -4050,6 +4610,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "It was round already. Hilda only agreed with it. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "It'll catch you up."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4114,6 +4678,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Late Harvest"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Late Shadow"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4526,6 +5094,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Owl Brooch"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Owl Drops"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5261,6 +5833,10 @@ msgid "The road crew's. \"Done by Thursday\" is cut in the handle. Under it, sma
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "The same as yours, half the size. Tested for walls. Not for roofs."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "The sea took it from a smuggler. Ask the sea twice, with a line."
 msgstr ""
 
@@ -5306,6 +5882,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Thesis Defence"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "They go up. Nobody has said anything about down."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5361,6 +5941,10 @@ msgid "Troll Salve"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Two drops. It says so twice on the label."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Two purses for one gate. The buyer never asked for his money back. He was too embarrassed."
 msgstr ""
 
@@ -5370,6 +5954,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Unscratched Shield"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Up, but not so far that anybody would call it flying."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5453,6 +6041,10 @@ msgid "Waxed sailcloth, stiff with salt. The rain runs off it, and so do most cr
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "Weather of One's Own"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "Whatever was left at three in the morning, under a lid. Nobody has ever complained."
 msgstr ""
 
@@ -5482,6 +6074,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Wisp in a Jar"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "With an elbow in it again. It smells of cheese, and of every fence in the village."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5542,6 +6138,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Yew Wood"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "You walk faster until morning. So do the hares."
 msgstr ""
 
 #: assets/data/changelog.json
@@ -5862,6 +6462,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A delivery says how it stands as its goods come in, and when it's ready; the project board and the workbenches ask before using what a delivery you've taken still needs"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A dish is cooked in the pan, carried to somebody, and judged on their face"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6369,6 +6973,10 @@ msgid "A sword asks before it drops, the journal's Done line is in reach with la
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A talk no longer hides what it is about, and a page that opens by itself waits until you have read it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A third dream under Sela's roof, the first night after Aske comes home"
 msgstr ""
 
@@ -6505,6 +7113,10 @@ msgid "All Together Now"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "All ten trades are done by hand now. Old Hessa's herbs, Vex's cauldron, Bram's fields, Mira's needle, Old Pike's line and Sela's pan join the forge, the mine, the woods and the workbench. Each has somebody who teaches it, three pieces to make for somebody, and no gauge to fill"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Also: the town gate moved to the north wall - no more door ping-pong when holding a key"
 msgstr ""
 
@@ -6602,6 +7214,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Aske waits by Liane's door at the observatory; deliver Maren's letter and he opens it, and Liane's sums lie on her desk"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "At Mira's table the scissors follow the chalk and the needle finds its pace: an elbow, a child's cape, a quilt with a bit of every house in it. And a cloak of your own, in your own colours"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6922,6 +7538,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Bram takes your hand from under his beam as soon as you reach his, and a pail of water is thrown from two steps off"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Bram's wheat is cut with a scythe, at your own pace, at the end of the afternoon, and the sheaves stay standing in the village's field. A quail has a favour to ask. A ewe has none, and will be shorn when she says so"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7634,6 +8254,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Eight Isles, No Address"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Eight great fish have a name, each in its own water. One measures them, tells everybody, and lets them go"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8953,6 +9577,10 @@ msgid "In every class half the skills strike several foes at once, and one at le
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "In every trade, the hands at work are yours, in the sleeves and the gloves you have on"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "In hero creation, the name field keeps taking letters after Enter on an empty name, and Esc goes back to the title"
 msgstr ""
 
@@ -9573,6 +10201,10 @@ msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it ever
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Mirelle has the bank she wanted, on the green east of the square: four columns, a dome of green copper, two bronze cats. Fenn sold her the ground, and lives by the pond now. It wasn't his ground"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Mirelle has walls at last: a stone house by the river, and behind its door a strongroom whose chests fill with what you put in"
 msgstr ""
 
@@ -9706,6 +10338,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Neighbours"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Nell's kite flies again, the woven shield is the one on your arm, the marked trees are bare in winter, and Loras's verse is no longer pinned up in the fire under the soup"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10137,6 +10773,10 @@ msgid "On the Isle of Lost Letters the sea gives back the post it took. Pick it 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the Night Guard's stones, a key held a moment too long no longer sends you into the lava. And if they really won't have you, Nell calls the way"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr ""
 
@@ -10206,6 +10846,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the mountain road, the old kings' gate stands alone on its road. The wyverns who camped under it have moved upstairs"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10621,6 +11265,10 @@ msgid "Paved Ways"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "People ask you for things by name, one at a time, and know whose hands they came from"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "People bow, say good morning, and end up finding you a nickname"
 msgstr ""
 
@@ -10714,6 +11362,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Plain Words"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Plenty on Your Plate"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12126,6 +12778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Ten floors of monsters, from cellar slimes to Fafnyr the Ashen"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Ten plants have manners. One has to be grasped, one only opens when nobody is looking, one gets up at eleven at night. Hessa speaks of them one riddle at a time, and each has its page in your herbarium"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14402,6 +15058,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Vex pays FULL price for reagents and trophies; Hilda pays 60% for steel"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Vex's cauldron takes three things, a spoon and a flame, and then one sees. There are twenty-six brews to find. Six are no use at all, and show on you for a while"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -19052,6 +19712,406 @@ msgstr ""
 msgid "You're allowed to step out of the way? Nobody said."
 msgstr ""
 
+#: assets/data/cooking.json
+msgid "%s with honey"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "%s with lemon"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "%s with pepper"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "%s with salt"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "%s, for a day on the road."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "%s, just as it is"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...another ten minutes. (She has put it in the oven.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Cheese. He has brought his own. It was in his sleeve.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Leaves. He puts one behind his ear, for later.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Pepper. More pepper. Something falls out of his beard.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(She eats it as it comes. She salutes it. Then she asks for the salt.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(She's kind about it.) He'd have made a joke. I haven't got one."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(They eat round the black bits.) It's a good idea, that. The idea's very good."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Thyme, by the handful. He smells it first, for a long time.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Vinegar. He looks round for somebody to complain to. There's nobody.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Ah. Pudding. (He salts it.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "All of it, and nobody saw. Nobody ever sees."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "As last time: %s"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Carry it to somebody"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Eat it here"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Follow it! With the PAN!"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Fried bread"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Fried fish"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Fried greens"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Get the pan under it!"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Gone. The plate is cleaner than before you cooked."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Gunnar wants it hot, and Pike wants it sour. Garrick would like it greener. Toss it."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Hard to tire"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "He didn't measure. He sang till it was done. I'd say that's four verses of pepper."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "He never dropped a thing. He caught it on the song."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "He'd have bowed to that one."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Hits land harder"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Hot lemons"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "I know him. I sold him this morning. He asked after you."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It BIT me. I was only leaning over it."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It buries half. It digs it up again. What a day it's having."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It eats it. It eats the napkin. It preferred the napkin."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It eats what it likes, and lays the rest out for you in a neat row."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It looks at the plate. It looks at you. There's nothing on the plate."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It sings. When it sings higher, toss it."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It sits down to eat. The ground notices."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It sneezes. It's a bit more cooked now."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It sniffs it, and sits down next to it. It'll mind it for you."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It tastes of bread. It's very sure of itself."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It waits to be served. It is served. This is as it should be."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It was bread. It did what bread does."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's gone straight to my low notes. I've only the three."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's good. (There's a \"but\" in there. They're keeping it in.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's hot. It's hot down there, too. I came up here to get away from it."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's sweet. My bees would be flattered. I'm not my bees."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's very rich. I'm a plain man with a plain boat. It'd sink."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "It's very... There's a lot of it. I'll keep it warm for Wenna."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Keep it in the bag"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Lemon"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Light on foot"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Listen to it. When it sings higher, toss it. Don't look at me, look at it."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Lucky with gold"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Meat in its juice"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Melted cheese"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Mm. That's kind of you. (They finish it. They're being polite.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Never mind what it's missing. What's SHE missing?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "No fish? ...Is nobody going to SAY it? There's no FISH!"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "No recipe. I've told you. Something that sticks to your ribs, he'd say."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Nothing at all"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "One pinch. What does it want?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Pale on that side still."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Potions do more"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Quick to learn"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Salt"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Salt. Thirty years of salt, I've had. There's salt in my BOOTS."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Seven of them. Not fish, or Ola's off. After that, please yourself."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Six and a half plates."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Somebody has salted this. I shan't ask who. I know who taught them."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Something golden"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Sour. (He keeps his face quite still. It's frozen. But he means it, too.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Sunday lunch"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Sweet. (It's the worst word he has.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Thank you. (They look for something that isn't in it.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "That one was for the fire."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "That one was for the fire. It's always hungry, and it never pays."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "That's smoke. It's saying something too."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "The front half likes it. The back half is waiting to hear."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "There's a green bit. I found it. I found ALL the green bits. They're here, look."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "There's a leaf in mine. Take your time. I only mention the leaf."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "There's nothing left in the pan. The fire thanks you."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Three things go in a pan. There aren't three here one would eat."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Three things out of your bag. She's up to her elbows in bread all day. Not bread."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Three things. What have you got?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Under it! There's seven plates in that!"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Use his ladle, for the turning. Mind your sleeve. It's a long one."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Warm apples"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Whatever you put in, somebody will look at it. ...They've all got hands, you know."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Who's ill? ...Then why's it sweet?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "You can taste %s."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "You've a plate in your hands. It's getting looks."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "a lemon looking at you"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "the beehive"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "the fire"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "the garden"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "the sea"
+msgstr ""
+
 #: assets/data/courier_post.json
 msgid "(There's nothing written on it. One corner has been burnt, very gently.)"
 msgstr ""
@@ -20413,6 +21473,10 @@ msgid "Made at Gudrun's trestle, by the guildhall"
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Made in a pan, over a fire"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Maud"
 msgstr ""
 
@@ -20502,6 +21566,10 @@ msgstr ""
 
 #: assets/data/economy.json
 msgid "Sergeant Smug"
+msgstr ""
+
+#: assets/data/economy.json
+msgid "Sewn at Mira's table, in her house at the bottom of the lane"
 msgstr ""
 
 #: assets/data/economy.json
@@ -20634,6 +21702,82 @@ msgstr ""
 
 #: assets/data/felling.json
 msgid "Tomas"
+msgstr ""
+
+#: assets/data/fields.json
+msgid "(She looks at the fleece. She looks at you. She'll remember.)"
+msgstr ""
+
+#: assets/data/fields.json
+msgid "A quail. She'd like one tuft left standing. Wait, and it's hers."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "At your own pace. It's been standing there since April."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Bare. Bram's cart has been. The field is thinking."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Bram's scythe. It's older than the fence, and it knows the way round the field."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Cut the wheat by the river for Perrine"
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Cut, and standing up to dry. There's nothing to do here. It's a good feeling."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "From the tail to the ear, and no talking."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Green. It's coming along. It doesn't need anybody to look at it."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Let it come all the way back first. You've only tickled it."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Not in the dark. There's a quail in there, and there are your feet."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "One tuft left standing. It's let."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "She looks at you as if you'd come about the wool."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "She turns her back. It's a much smaller back."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "She's on her last sack. She's counting it out loud, by the window."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "That was her opinion."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "That was her roof. They'll be living under my cart, then."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "There's the ear. Let go. You're a tree."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "There. You can see home from here."
 msgstr ""
 
 #: assets/data/garrison.json
@@ -20950,6 +22094,362 @@ msgstr ""
 
 #: assets/data/gates.json
 msgid "Ulla's sentry, kindly: \"Greyhold's shut. Sorry. We'd open to whoever sorts out Pell's mine, or to a mayor's right hand.\""
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "(He doesn't say anything. He has gone very upright.)"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "(It takes one second. The fish doesn't go.) ...I thought it was after me. It only wanted to ask."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "(The line comes back by itself.)"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "...Now."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "...That's him."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "A fin goes by, quick and straight, as if the sea had a hem."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "A row of little lights goes by under the jetty. In step."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "A wake goes by the landing, with no boat in front of it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "A white fin stands on the water, perfectly still, with a gull asleep on it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "All her lights went out at once. Then, further off, all on again."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Bread. It's not proud."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Bubbles by the rocks. One boot comes up, looks about, and goes down again."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Bye, Button! ...He waved. You saw."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Call that an eel. (He wraps it up in his good handkerchief.)"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Give. Give. There's no hurry. There never was."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Go on, then. There's no fare."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He ate it. That's MY Button."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He likes bread. He likes ME, but he'd settle for bread."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He's coming in by himself. Look at that."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He's going! Let him go, he comes back!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He's had enough. Mind his tail."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "He's tired. Now! Gently!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Hilda keeps her beer in the quenching pail. An icefin in with it would do them both good."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "In you go. ...It's looking at my beer."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It came up, and had a good look, and went back down to think about the price of things."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It didn't move. It let you know, all the same."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It doesn't know what to do with its nose. Neither do you."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It has had enough. Bring it in."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It has kept the boot. It'll have the other one somewhere."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It isn't after supper. It came all this way, and you've nothing in its size."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It knows you. It had the manners to look surprised."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It leaps! Ease off!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It looked at that. It looked at you. It has been fed better by smaller people."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It pulls: let it have line."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It still fits in two hands. They have to be yours, and Pip's."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It tires: wind it in."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It took the hook, the bait and its time."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It wasn't angry. It was going that way."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It waved it away. With the mitten."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It went out to sea with your line, and one stitch of your sleeve."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It went round the bridge twice, and bowed."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It went through it, without stopping, to see what was on the other side."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's HIM!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's for the cat. (There are two plates out, and no cat.)"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's gone white! LET GO A BIT!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's looking past you. It's wondering about lunch."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's on!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "It's reading the sole. It has read a great many soles."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Keep it off there!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Lean away from him. I never thought of that."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Lean the other way! He hates that!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Lean the rod the other way, and it tires sooner."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Maren would like a trout. She says it's for the cat. She has no cat."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "NOW! NOW!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "No hook now. It came to your hand by itself, and looked behind you for his boat."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Not yet! He's only saying hello."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Not yet. I did it then, forty years ago. Not yet."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Not yet. It's only asking."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Nothing in the bag that anything would eat."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Now one waits."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Now take. Slowly. He's as old as I am."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Now!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Old Tomas says nobody can catch an eel any more. He said it twice, and he was looking at you."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Pip's cat wants an eel. Pip says the cat said so."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Red wool, a darn in the thumb. It's on the left fin. It suits it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She didn't notice. The gull did."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She didn't turn it down. She'll get round to it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She has come up to see who was pulling. It's you. She's glad."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She isn't going to thank you. That IS her, thanking you."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She isn't hungry. She went round it once, and her lights went dim."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "She shines on your sleeves. Somebody in the town has just said good night to the lighthouse."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Shh. SHH. ...I'm shushing you. I'm the one talking."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Something goes by under the ice. It's waving. No. It can't be waving."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Something gold turns over under the bridge, and takes its time about it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Something that isn't stew. (She writes it up on the slate. She underlines it.)"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "That's him! That's Uncle Osric. Higher up. He liked to look down on people."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "That's how I lost him. Give."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "The ice has a good edge on it. So has Gunnar's story."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "The line's going pale. Let it run!"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "The mayor wants a pike, a proud one, for the wall. He thinks it has his uncle's chin."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "There are two logs in the lake. One of them has just had a look at you."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "There's one hook in its lip, and it isn't yours. It's forty years old."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Three people have asked Sela for something that isn't stew. She's been counting."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Too late. The hook has come back clean."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Too soon. It has gone to think about it."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "Two mittens, a pair. It keeps them out of the water when it remembers."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "What does one put on the hook?"
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "You frightened him. He'll be back. He forgets."
+msgstr ""
+
+#: assets/data/great_fish.json
+msgid "You let it go. It doesn't hurry."
 msgstr ""
 
 #: assets/data/hands.json
@@ -22022,6 +23522,154 @@ msgstr ""
 
 #: assets/data/hands.json
 msgid "Your song has forty verses. We live next door."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "(He drapes it.) Ah. AH. That's not a shirt. Nobody will wave at that. One or two may leave."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "(She shuts the drawer on it, and opens it again.) There. That's the stairs. That's my father's coat."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "(She throws in all four.) Now it tastes of the woods. People will say I've travelled."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "And this one. I don't remember. We'll know when it's up. Or it will."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "At Saltmere, between two waves"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "At the very end of the river path"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "At the very end of the river path. It bites whoever dithers. Take hold, and don't let go to say sorry."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Hands."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Hrmf."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "I was ASLEEP."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "I was told that nothing flowers in the snow. I've had words about it. I should like to have been right."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the crack of my own step"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the east meadow, here and there"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the east meadow. Four leaves, and it knows it. Run and it runs. Stand still and it can't bear it."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the meadow to the south-west. It opens when nobody's looking. So don't look. Not like that. Turn your back properly."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the ring of stones, by permission"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the ring of stones, in the Deepwood. Ask it. Then let it think. It can't abide being asked twice."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the south, a good arm down"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "In the south-west meadow, behind your back"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "It grows on glass, up in Frostgate, before eight. Your own breath kills it. So does the sun. Bring paper."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Lavender, for those who don't sleep. Marigold, for those who do, on duty."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "My ghost has nothing to wear. Three handfuls of grave moss. He is playing it in his own shirt, and people wave."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "On a pane at Frostgate, before eight"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "On the burnt land, with cold hands"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "On the east pond, at eleven at night"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "On the pond, out east. It sleeps all day and gets up at eleven at night. If I lived in a pond, so would I."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "On the sand at Saltmere. The sea lends it to you between two waves. And the sea counts."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Sage. For people who talk too much. It has never worked."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "So it does. Good. I shall leave it on the table, and say nothing at all. For weeks."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Somebody from Saltmere says my stew tastes of stew. I'd like it to taste of something. Four herbs?"
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "South, past the fields. You'll hear it. Pull as it breathes out. As it breathes in, it's choosing a word for you."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "That's a proper tail! The dog's looking at it. He's looking at me. He's looking at it again."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "The kite needs a new tail. The dog had the last one. He won't say where it is."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "There's one I've looked for all my life. Small. Blue. I've forgotten what it's called."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Two deep roots, for a drawer. It smells of the house I grew up in. Tell nobody, or they'll all want drawers."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "Where the land burnt, by the north road. It can't bear a warm hand. The river does cold hands, for nothing."
+msgstr ""
+
+#: assets/data/herbs.json
+msgid "You've had all my riddles. Now go and look. Your eyes are newer than mine."
 msgstr ""
 
 #: assets/data/hints.json
@@ -25009,7 +26657,15 @@ msgid "Best of three. Best of nine."
 msgstr ""
 
 #: assets/data/isle_pirates.json
+msgid "CHEEP! CHEEP!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
 msgid "COFFEE! COFFEE!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Cheating's allowed. Being seen isn't. One ball off."
 msgstr ""
 
 #: assets/data/isle_pirates.json
@@ -25194,6 +26850,10 @@ msgstr ""
 
 #: assets/data/isle_pirates.json
 msgid "Say nothing."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Seen. That's a ball off me, then."
 msgstr ""
 
 #: assets/data/isle_pirates.json
@@ -27869,10 +29529,6 @@ msgid "Bought the old house, did you? The roof leaked over the bed in my day. Mo
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Bram"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Bram walks out to the old oak every morning now. For the shade, he says. It was raining."
 msgstr ""
 
@@ -27970,6 +29626,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Cliff road to Saltmere's clear, courier. Took the whole crew all morning. I lifted one rock. Supervised the rest."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Close. I say that to everybody, but close."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28090,10 +29750,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Dusk, I light them. Dawn, I put them out. In between, Maren and I sit on the square and talk about Liane. Fifty years nobody said her name to me."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Elder Maren"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28237,10 +29893,6 @@ msgid "Folk put down their winter coats up here. I keep telling them: only grudg
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Foreman Garrick"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Forty baths in one day. It turns out we'd counted one of the lads twice. He'd two colours."
 msgstr ""
 
@@ -28353,10 +30005,6 @@ msgid "Gudrun the Carpenter"
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Gunnar"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Halt! Who goes..."
 msgstr ""
 
@@ -28434,6 +30082,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Head of the council? Mind it still fits the helmet."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Hear that? Best sound of the festival."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28701,6 +30353,10 @@ msgid "I sneeze from the first bud to the last. That's how I know it's a good ye
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I sold Mirelle the green for her bank. A very fair price, friend. (He looks round.) It wasn't my green."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I stay by the path now. Nobody robs a bog. I've looked."
 msgstr ""
 
@@ -28766,6 +30422,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I walked past {project} three times this morning."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I was fond of those pies."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28989,10 +30649,6 @@ msgid "In spring it's hinges. The doors swell and the tempers with them. I only 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Innkeeper Sela"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?"
 msgstr ""
 
@@ -29209,11 +30865,11 @@ msgid "Loras plays a marching song with a war-horn before a hunt: +20% crit unti
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Loras the Bard"
+msgid "Lost my stable to the fire. Been walking travellers' horses by the gate ever since."
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Lost my stable to the fire. Been walking travellers' horses by the gate ever since."
+msgid "MY KITE! I checked every tree on that road, one by one. I ticked them all off. I never once looked up. ...Thank you. It's going back up there. On purpose, this time."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29254,10 +30910,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Master Auberon"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Mayor Aldric"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29306,10 +30958,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Morning, boss! ...I've been practising. Was it too much? It was too much."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Morvax"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29549,10 +31197,6 @@ msgid "Odo, Hilda and Vex trade from the square until they have roofs again. And
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Ola the Fisher"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Old Biscuit's down? Sela will want her pie dish back. ...Don't tell her what state it's in."
 msgstr ""
 
@@ -29585,23 +31229,15 @@ msgid "Old Pell is packing for Pixelheim: a forge with a room over it, nobody di
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Old Pike the Ferryman"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Old Tomas"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Old Wenna"
-msgstr ""
-
-#: assets/data/npcs.json
 msgid "Old Wenna has come to live at Sela's inn. Maren, in the doorway: \"Wenna.\""
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "Old Wenna is packing for Pixelheim: Sela's inn has a room going, and somebody has to make Tam's stew properly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "On the peg! I'd clap, but my arm's full."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29669,6 +31305,10 @@ msgid "Paved streets! My cart has never rolled so smooth."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Paved streets! My cart has never rolled so smooth. I go round by the bank to hear it not rattle."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Pell works Hilda's bellows: she tempers your gear for a tenth less again"
 msgstr ""
 
@@ -29686,14 +31326,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "People hang their grudges up now, instead of dropping them. It's tidier. I've given them a peg each."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Perrine the Baker"
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Pip"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -29974,10 +31606,6 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Six villages at one table, and every one of them wants the recipe. There is no recipe."
-msgstr ""
-
-#: assets/data/npcs.json
-msgid "Smith Hilda"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -30661,6 +32289,10 @@ msgid "The old oak past the pond, by the trolls' camp. Beams in her for ten hous
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The peg wins. It gets more practice."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The pole was Old Tomas's. He says it used to be shorter."
 msgstr ""
 
@@ -30734,6 +32366,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The swallows are back in my chimney. I've lit the fire a brick lower. You never heard it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The table thanks you."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -31029,7 +32665,7 @@ msgid "Twelve years she's been down the shafts with me. Sings flat, bites hard, 
 msgstr ""
 
 #: assets/data/npcs.json
-msgid "Two gems for the vault, and the bank follows you home."
+msgid "Two flawless emeralds for the vault, and the bank follows you home."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -33821,10 +35457,6 @@ msgid "Fawn"
 msgstr ""
 
 #: assets/data/pets.json
-msgid "Feathers"
-msgstr ""
-
-#: assets/data/pets.json
 msgid "Fetch"
 msgstr ""
 
@@ -33926,10 +35558,6 @@ msgstr ""
 
 #: assets/data/pets.json
 msgid "Hold on"
-msgstr ""
-
-#: assets/data/pets.json
-msgid "Honey"
 msgstr ""
 
 #: assets/data/pets.json
@@ -37517,10 +39145,6 @@ msgid "\"The seal only buys time. Fifty years, at most.\""
 msgstr ""
 
 #: assets/data/progression.json
-msgid "(\"Letters that aren't delivered are just paper,\" you say.)"
-msgstr ""
-
-#: assets/data/progression.json
 msgid "(Captain Hale's order book lies open on his table, the ink gone brown. The last page is fifty years old.)"
 msgstr ""
 
@@ -37590,10 +39214,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "(The forge is lit for once, and the tally marks stop at forty-one.) I tell the three about the village. Tam laughs at the cheese."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "(You lift the hearthstone together. Under it is a tin box, and in the tin five letters, addressed in a young woman's hand. The fifth says only \"Morvax\".)"
 msgstr ""
 
 #: assets/data/progression.json
@@ -38249,6 +39869,10 @@ msgid "Embers swarm the square: strike them down ({key:attack}) and mend between
 msgstr ""
 
 #: assets/data/progression.json
+msgid "Emeralds for the vault"
+msgstr ""
+
+#: assets/data/progression.json
 msgid "Every Bounty Paid"
 msgstr ""
 
@@ -38538,10 +40162,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Gate's shut and the walls are manned. Nobody leaves till dawn, courier, not even you."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Gems for the vault"
 msgstr ""
 
 #: assets/data/progression.json
@@ -39050,10 +40670,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Leave the tree be"
-msgstr ""
-
-#: assets/data/progression.json
-msgid "Leave those. They were never meant to be sent."
 msgstr ""
 
 #: assets/data/progression.json
@@ -40645,7 +42261,7 @@ msgid "Two ember shards, ground fine, make an ink that glows under a candle. No 
 msgstr ""
 
 #: assets/data/progression.json
-msgid "Two gems for the vault's first shelf. Dragons hoard them; so do the deep floors."
+msgid "Two flawless emeralds for the vault's first shelf. Dragons hoard them; so do the deep floors."
 msgstr ""
 
 #: assets/data/progression.json
@@ -40810,10 +42426,6 @@ msgstr ""
 
 #: assets/data/progression.json
 msgid "Yetis carried off the caravan's strongbox."
-msgstr ""
-
-#: assets/data/progression.json
-msgid "You came. Good. Mind that beam, it's still warm. My hearthstone's under there somewhere, and I'm too old to lift it alone."
 msgstr ""
 
 #: assets/data/progression.json
@@ -42189,6 +43801,10 @@ msgid "\"Courier. You'll want the kings' gold, then. A hundred years I lay on it
 msgstr ""
 
 #: assets/data/story.json
+msgid "\"Letters that aren't delivered are just paper,\" you say."
+msgstr ""
+
+#: assets/data/story.json
 msgid "\"Morvax?\" A long breath, somewhere under the road. \"No. Morvax coughs.\""
 msgstr ""
 
@@ -42593,7 +44209,15 @@ msgid "Maren: \"I'm not going to tell you it's all right.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Maren: \"Leave those. They were never meant to be sent.\""
+msgstr ""
+
+#: assets/data/story.json
 msgid "Maren: \"Not this one.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Maren: \"That's my hearthstone. I'm too old to lift it alone.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -42602,6 +44226,10 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "Maren: \"There was a winter's wood stacked against that wall. You could start there.\""
+msgstr ""
+
+#: assets/data/story.json
+msgid "Maren: \"You came. Good. Mind that beam, it's still warm.\""
 msgstr ""
 
 #: assets/data/story.json
@@ -42869,6 +44497,10 @@ msgid "Ulla: \"Gate's lit, Captain. Nothing to report.\""
 msgstr ""
 
 #: assets/data/story.json
+msgid "Under it, a tin box. In the tin, five letters, addressed in a young woman's hand. The fifth says only \"Morvax\"."
+msgstr ""
+
+#: assets/data/story.json
 msgid "Under the Rock"
 msgstr ""
 
@@ -42934,6 +44566,342 @@ msgstr ""
 
 #: assets/data/story.json
 msgid "{hero} came to Pixelheim with a letter that said no help was coming, and stayed."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "(She has stopped talking. She's listening.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "(She runs her thumb along it, and doesn't find it.) Where's the seam?"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "(She turns it over, and looks for the chalk.) Well. You've cut it clean off."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A bit of paper in the lining. It says \"Ana\", and nothing else. (Mira is looking at the ceiling.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A crown. Modest. (She threads the gold.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A feather. It weighs nothing. You'll still feel it."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A flame. He'll be flattered, up there."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A letter. So there's no mistake."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A tooth, still in the fur. (She holds out a saucer for it, without looking.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "A tower. It doesn't bend. Nor does gold thread, mind."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Blue inside. Like a river under a road."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Blue. It gets everywhere. (She shows you her hands.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Green inside. Very quiet. Very sure of itself."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Green. Everybody asks for the secret. It's soup."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "It'll keep the wind out. That's what it's for."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "It's holding hands. It isn't sewn."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "No arms, and no opinion. Mira tries everything on it first."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Now the needle. In, out. Any pace you like, so long as it's the same one."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Ow. A fish hook. (She has a tin of them.)"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Plum inside. Somebody has secrets."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Plum. Vex will say it was hers. Let her."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Red inside. Nobody sees it till the wind does."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Red. They'll see you coming. That's the idea of a courier."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Stand still. No, stiller. What colour are you?"
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "That's an edge. Goats have made worse."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "That's not a stitch, that's a washing line."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "The chalk's over there. It hasn't moved."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "There's the chalk. Lead them along it, and don't stop to admire the view."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "Turn round. Again. (She bites the thread.) There. That's you."
+msgstr ""
+
+#: assets/data/tailoring.json
+msgid "You stopped. It shows. It'll always show."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "(He blows. It wobbles away over the roofs. He waits for it to burst.)"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "(He waits.) It's still there. I can see it from HERE, and it's still there!"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Another day"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Find Everlasting Bubbles in Vex's cauldron, and take them to Pip"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Fourteen past my window since noon. One of them stopped and looked in."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Go and see what Vex thinks"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Make him some that don't. I won't say how. I'll stand over here and be surprised."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Nell went at Gerald with a pin. He went round the pin."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Pip has a complaint about bubbles. They burst. He's put it in writing. There's a drawing."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Pip's bubbles don't burst. They have been over the square ever since, going about their business."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "She'll have seen them go past the window."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Something that foams, something that holds, something that falls out of the sky. That's far too much. Forget I spoke."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Something that foams, something that holds, something that falls. The bubbles take the colour of what they'd like."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Take the bubbles to Pip"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "That one's called Gerald. He's the bossy one."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "The bubbles are not in the budget. They come to the meetings all the same."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "They Burst"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "They'll burst without you, then."
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "Which jars?"
+msgstr ""
+
+#: assets/data/tale_alchemy_1.json
+msgid "You tasted the spoon, didn't you? Everybody does. Keep it. It's only my second best."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "(Something outside goes past the window. Upwards.)"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "A likeness, they tell me. I hadn't noticed. I have it trimmed on Tuesdays."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "A wren has nested in my left ear. I've had it entered as a resident."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Find a Hedge Tonic in Vex's cauldron, and take it to Mayor Aldric"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "He's had it clipped into himself. He says the chin was the hedge's idea. Cut yourself a proper spoon, you've a hand for this."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "He's in no hurry. It's the hedge that isn't growing."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "I can see it from here. I've no window on that side."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "I'll try"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "It can be seen from a long way off."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Plenty of green, and a thing that's made for coming out of. And tell him two drops. Say it twice."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Plenty of green, and a thing that's made for coming out of. Two drops: say it twice."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Take the tonic to Mayor Aldric"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "The mayor has a hedge. You'll have stepped over it. He'd like it to be a hedge people look UP at."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "The mayor's hedge grew in one night and was clipped into the mayor. He says it's a likeness."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "There's a tonic. It cost me a greenhouse. The greenhouse was inside it, by the end."
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Two Drops"
+msgstr ""
+
+#: assets/data/tale_alchemy_2.json
+msgid "Two drops. Two. Quite so. (He upends the bottle.) I've always found it pays to be generous."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "(She pours it out at the foot of the black tree, all of it, slowly, the way one fills somebody's cup.)"
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Find a Second Spring in Vex's cauldron, and take it to Maren"
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Go past Maren's door in the morning, then see Vex"
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "I said good morning to it this morning. I won't tell you what I think it did."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "I've been thirty years at the one that would wake it. I'm not asking you. I'm only saying it out loud while you're here."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "It gave very bad apples. I won't hear a word against them. Go home, child. I'll sit with it a while."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "It has got the season wrong. Nobody has told it, and nobody is going to."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "It's waited. So have I. We're both rather good at it."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Maren's tree burned with the village. It has one branch in flower now, whatever the month."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "One branch. I went up at dawn in my slippers. One black branch, and it's white from end to end."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Say a little more of it"
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "She'll have been to look. She'll say that she hasn't."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Take the Second Spring to Maren"
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "Thirty years, and it was the RAINWATER. I'd been using the good water. Take the long spoon. It reaches the bottom. So do you."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "What burned it, what the bees would want of it, and water. Vex has always had the water wrong."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "What burned it. What the bees would want of it. And water. I've always had the water wrong."
+msgstr ""
+
+#: assets/data/tale_alchemy_3.json
+msgid "You know the black tree by Maren's door. It burned with the rest. She says good morning to it all the same, out of manners."
 msgstr ""
 
 #: assets/data/tale_back_pay.json
@@ -43046,10 +45014,6 @@ msgstr ""
 
 #: assets/data/tale_back_pay.json
 msgid "An iron ladle, as long as an arm. Stamped in the bowl: GREYHOLD, 80 RATIONS."
-msgstr ""
-
-#: assets/data/tale_back_pay.json
-msgid "Another day"
 msgstr ""
 
 #: assets/data/tale_back_pay.json
@@ -44129,6 +46093,10 @@ msgid "Only, if somebody says good morning, I turn round and say it back. All of
 msgstr ""
 
 #: assets/data/tale_boat.json
+msgid "Out of the bay first: sail south"
+msgstr ""
+
+#: assets/data/tale_boat.json
 msgid "Out west there's an isle of retired pirates. They play bowls round a pig. They cheat. I felt at home."
 msgstr ""
 
@@ -44206,6 +46174,10 @@ msgstr ""
 
 #: assets/data/tale_boat.json
 msgid "Sold, then. (A very straight line.) \"Sundries: none.\" First time in six years. Clean as a plate."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Still no other bank.\nI'll say when I see it."
 msgstr ""
 
 #: assets/data/tale_boat.json
@@ -44382,6 +46354,242 @@ msgstr ""
 
 #: assets/data/tale_cheese.json
 msgid "This evening, on the square. I've told it you're coming."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "(One eye is open.) I'm keeping this one open. In case you come by with a plate."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "BOTH of them? ...What colour are they?"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Carry the plate to Perrine, at the bakery"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Cook something for Perrine at Sela's fire"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Eleven years, and I never asked. I've started asking everybody. It takes all day. I love it."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Green. Well I never. Eleven years I've bought bread off that woman. (She chalks it up, next to the price of soup.)"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Is that for somebody? It smells like it's for somebody. ...No, no. I'm only leaning."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Nobody has ever cooked for Perrine. I thought of that last night. I haven't slept since."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Not bread. She said so in her sleep: something that bites back, with leaves on."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Perrine has fed this village every morning for eleven years. Asleep, mostly."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "She'll still be asleep. That's the beauty of Perrine."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "She's at her table. She's asleep. Go on anyway."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "She's told you. She tells everybody, she does it in her sleep. There's the fire, there's the pan. Three things and a pinch."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "She's wiping a table that's already clean."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Somebody Who Bakes"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Somebody cooked for Perrine. Her eyes are green. Nobody knew."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "Tell Sela about Perrine's eyes"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "That's all it is, cooking. You listen, and then you don't say a word about it. Keep my spoon."
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "What does she like?"
+msgstr ""
+
+#: assets/data/tale_cooking_1.json
+msgid "What does she like? She likes you to shut the door. ...No, wait. She eats lemons. She eats them like apples."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Carry the bowl to Wenna, and don't say whose it is"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Four Verses of Pepper"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Go on. Don't say anything. She'll know."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "How did Tam make it?"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "I sit down for mine, now. One bowl. Sela counts, to be sure."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Make Tam's stew at Sela's fire, with Tam's ladle"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Pepper. He put it in at the chorus. We were on a mountain, and he had us all joining in."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "She heard. She'd like to hear it again."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "She laughed? (She goes on wiping the same glass.) ...He'd want to know if you had the song right."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "She says somebody has to stir. ...Nobody has ever made it for her."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "She's in the inn, on her feet."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Somebody made Tam's stew for Wenna. There was too much pepper in it."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Tell Sela that Wenna laughed"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "There's no hurry. (She hangs the ladle up again. Crooked, the way he did.)"
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "There's no recipe. Something that sticks to your ribs. And then the pepper."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Too much pepper, and a song. (She takes the long ladle down. She holds on to it a moment.) Mind. It's heavy at the end."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Wenna makes her brother's stew every night. She puts it in front of everybody, and she doesn't sit down."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "Wenna sat down last night. I moved over. We had the pepper between us. It was quite enough."
+msgstr ""
+
+#: assets/data/tale_cooking_2.json
+msgid "You didn't. I could hear you from here. You were near enough."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Ask Sela if they're still talking"
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Fellow with ice in his beard gave me his honey. I've put some by. You don't finish a thing like that."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Here. (It's a ladle. It's just the right length.) I had it made the day you told me about Perrine."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "I passed a miner the honey. He passed me the pepper. I don't know what that means, where he's from. I liked it."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "I've asked seven people to supper, one from every place. They've never sat down together. I've the one table."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "If I knew that, I'd be asleep. Make the one pan. Then taste it, and think about it with the lid on."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Make one pan for seven places, at Sela's fire"
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Ola won't have fish. Pike wants it sour. Gunnar wants it hot. Garrick wants grass. And none of them will SAY so."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "One pan, and seven little bowls round it. Thirty years I've been putting the salt in FOR people."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Set the pan down in front of the seven, in Sela's inn"
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Seven at a Table"
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Seven places ate at one table, seven ways. Nobody had thought to ask them before."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "So what do we give them?"
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "They were back on Tuesday. All seven. Nobody had asked them."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "They're at the table. Nobody is talking. They're all looking at the door."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "They've asked for next week. They asked each OTHER. Nobody's told Ola it was Pike who passed her the cheese."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "They've been looking at the salt for ten minutes. Hurry up."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "They've waited since the war. They can wait till Thursday."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "Whatever you put in, somebody will look at it. And no fish."
+msgstr ""
+
+#: assets/data/tale_cooking_3.json
+msgid "You can hear them from the street."
 msgstr ""
 
 #: assets/data/tale_dance.json
@@ -44953,6 +47161,10 @@ msgid "I'm not even tired!"
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "I'm not telling you anything. Left!"
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Is it over there? It's never over there."
 msgstr ""
 
@@ -44970,6 +47182,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "Keep watch with the Night Guard"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Left!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -45038,6 +47254,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "RUN!"
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Right!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -45118,6 +47338,10 @@ msgstr ""
 
 #: assets/data/tale_den.json
 msgid "This is the end bit. I'm guarding it. Nobody's ever got this far except me, and I walked round."
+msgstr ""
+
+#: assets/data/tale_den.json
+msgid "Up!"
 msgstr ""
 
 #: assets/data/tale_den.json
@@ -46700,6 +48924,754 @@ msgstr ""
 msgid "“Your stage leans.”"
 msgstr ""
 
+#: assets/data/tale_farming_1.json
+msgid "A tuft left standing"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "All of it"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "Cut the wheat by the river with Bram's scythe"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "He has been at the gate the whole time. He'll say he was passing."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "He has heard already. There's a quail who tells everybody."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "I grow it, you cut it, she bakes it. Nobody ever thanks the rain."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "I'll take the scythe"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "I've found them room under the cart. ...They're good swathes, mind. Next year you'll go round her."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "It comes back by itself, wheat. You needn't worry about it. I do that."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "It'll keep. It's wheat. Standing there is what it's good at."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "It's on the fence, across the bridge. If your back hurts, that's you working. Let the scythe do it."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "Let it come back, let it go. You're not chopping. It isn't a quarrel."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "Perrine's Bread, Standing Up"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "Perrine's hung one over her door. She says it's for luck. It's so that I'll see it from here."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "Tell Bram the wheat is down"
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "That's Perrine's bread you're looking at, over there. It's still standing up, that's all."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "That's your sheaf over the door. It sheds in the dough. People have started asking for it."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "The scythe leans on the fence by the field, across the bridge. It swings by itself. Press when it's all the way back."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "The scythe's on the fence. It does the work, and you agree with it. Mind who lives in there."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "There's a sheaf over Perrine's door, and it sheds in the dough."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "You left the quail her tuft. That's one sheaf short. ...It's the right number, one short."
+msgstr ""
+
+#: assets/data/tale_farming_1.json
+msgid "You went through the quail's roof. She's told me. She's told the duck. It'll be all over the river."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "(He holds it up.) In one piece. I've seen people cry in front of less wool than that."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "(He lays the bits along the wall.) That's her back. That's her side. That one's her opinion."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Bring Bram the fleece"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Don't run. She can tell a person who's in a hurry. Walk when she's looking at something else."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Give me the shears"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "He watched from behind the well. He says he didn't."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "I said good morning to her. She looked at where her wool was."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "In one piece"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "In several"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "In the meadow. The large one. When she looks at you, you're a tree."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Mira has white wool, and a ewe isn't speaking to Bram."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Mira wants white wool. I've one white ewe left with any on. She won't. I've asked. (They look at each other.)"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Mira's spun it already, it's on a rail by her corner. She hasn't dyed it. She's only looking at it."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "She'll be there. So will her opinion."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "She's half the size and twice as offended. She's told the other five."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "She's in the meadow by the river, and there's twice as much of her as of the others. Walk only when she looks away."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "She's outrun me, the dog, and a man who shears for a living. He does goats now."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Shear the ewe who won't be shorn"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "The Ewe Who Won't"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "There's more than one bit of it. He has brought a bag."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "White. Everybody brings me red. I've had it out there three days and I can't bring myself to dye it."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Wool doesn't know how many pieces it came in. Mira's spun it already, it's on a rail by her corner."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "(He's quiet for as long as it takes to cross a field.) I've nothing to teach you that's better than that."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Along the river, below the square. Three good handfuls. No, don't tell her."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Ana stopped. She never stops. She said, somebody's sown cornflowers. I said, have they."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Cornflowers. I've only ever told one person that I like blue. (She's looking at the well. Bram's behind it.)"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "For Whoever Walks Past"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "From the hip, left, right. You don't aim seed. It's been doing this longer than you."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Give it two mornings. I've been down to look four times. It's still seed."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "I'll sow it"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "I've some seed over. Blue, mostly. No reason. It's what there was."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "It sows itself now. That's the whole secret, and I've told it you."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "It's blue along the river, and somebody stops there at five."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "It's waited eleven years. So have I. For the seed, I mean."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Meet Bram by the bank once it's in flower"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "She walks past at five. I'm generally here at five. It's a coincidence. It's been one for years."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Sow the bank below the south street"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "There's the bank below the south street. Nothing but grass since the Night of Ash, and everybody walks past it."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Three places, along the river, below the square. A handful to the left, a handful to the right."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Two mornings, with seed like that. He'll have been there since eight."
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Who is it for?"
+msgstr ""
+
+#: assets/data/tale_farming_3.json
+msgid "Whoever walks past. (He ties the bag up again, twice.) She walks past at nine, and at five."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "(He has to look at the river for a bit.) ...It's the wind. It's only the wind."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "(He holds his hands apart. They don't go far enough. He asks for yours.)"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "A gold one? Under the bridge? It ate my speech. Page four. It was the good page."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "A small lad in your village wrote to me. He put a goldfish in the river once. He'd like to know if it's eating."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Ask Button how it is, under the bridge at home"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "He came in a JAR. I said he'd like the room. Everybody said he wouldn't like the room."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "He says he isn't waiting. He's at the landing."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "He was there. He'd like to be told all the same."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "He's called Button. He's THIS big. He was. Bring bread."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "How Is Button?"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "I go and see him every morning. He does a circle. That means hello. Two circles means bread."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "I'll go and ask it"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "It asked after you"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "It was THIS big"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "It's a goldfish. It'll be glad of it again each time."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "It's about in the mornings, until eleven. Pip will be there. He's brought bread. He's eaten some."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Keep the rod. I've another one. It's worse."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Pip put a goldfish in the river, because it would like the room. It did."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Take my rod, then. It pulls, you give. It tires, you take. That's all there is. It took me forty years."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Take the news back to Old Pike"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "Tell Pip how Button is"
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "That lad wrote back. It's mostly a drawing. It's on the wall. Don't look at the wall."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "There's fish, and there's fish with a name. The first sort you eat. The others, you go and ask how they are."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "There's seven more worth a name. Whoever lives by the water will tell you about theirs. They always do."
+msgstr ""
+
+#: assets/data/tale_fishing_1.json
+msgid "You had it in your hands, and you let it go. ...Good. Any fool can keep a fish."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "(He looks at you. He looks at his wife. He has waited eleven winters for somebody else to say it.)"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "(His mouth opens. Nothing comes. You can't do it: you tell him.) ...Left fin. Never do that to a man again."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Eleven Winters"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Gunnar was right about the fish. He has two blue mittens now, and it has a red pair."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Ha! Left fin? The LEFT fin! Say it again. Slower. She's listening."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "He went down to the hole and threw the other one in. A pair's a pair, he says. I'm knitting. Don't tell him it's blue."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "He'd had four cups. He says three. He says the fish had the other one."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "He'll want to know who won."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "I don't take sides between married people. Go and look at the fish."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "I go down to look at noon. It has them both on. It's stopped waving. It claps."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "I said it was the cider. Eleven winters I've said it was the cider. ...I'll say this for it: it isn't the cider."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "I'll look at its hands"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "It WAVED. Nobody ever believes the waving."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "It was the cider"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "It's wearing it"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Linnea is standing where she can hear. She always is."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Look for Gunnar's mitten through the hole in the ice, up at the Frostgate"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Noon to five, when the light gets down there. It came up for a sausage, the first time."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "See how Linnea takes it"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "She has stopped stirring."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "So he was right, and she's knitting. That's a happy house."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Tell Gunnar what you saw"
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "The ice has an edge on it. Keep the line in the middle. And if it waves, don't wave back."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "They're blue. He hasn't said. He's wearing them indoors."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "They've kept it going eleven years. They'd miss it."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "Up in the snow there's a man who says a fish has his mitten. Eleven winters he's said it. His wife says it was the cider."
+msgstr ""
+
+#: assets/data/tale_fishing_2.json
+msgid "You don't pull any more. You ask. ...Here. Whalebone. It bends before you do."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "(He has one hand in his pocket. He has had it there since you met.) Something follows my ferry. Forty years. Never paid."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "(He holds the hook up to the light. He puts it on a nail. He puts the pliers back, and takes his hand out of his pocket.)"
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "Ferry's out again, evenings. One passenger. Never pays. Never gets off."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "Forty years with that in its lip. And it came back every evening, to ask. ...I'd have been cross. I was cross. It never was."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "From six in the evening until midnight. Bread. He'll be right behind you, not looking."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "He's still looking at the water."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "Hold the Passenger for Old Pike, by his landing"
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "I look round now. It looks back. We've nothing to say. It's very restful."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "I only want a word. ...From six in the evening, by the landing. Bread. It's all I ever gave it. It wasn't even a nice bit."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "I'll hold it for you"
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "I'm not nervous. I've ironed my hat. That's for the damp."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "I've nothing left to teach you. Take my old reel. It sings a bit flat. So did I."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "It took my line, the first summer, and my best hook. I said things. It's behind me every evening since. I don't look round."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "It'll be there. That's what I've been telling you. It's always there."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "Old Pike thought it was after him. It only wanted to ask. The hook hangs by his landing."
+msgstr ""
+
+#: assets/data/tale_fishing_3.json
+msgid "Stay a moment with Old Pike"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "(Head down, higher than the dog. It looks like washing. It smells like a good idea.)"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "(She coughs.) Sorry. (The dog coughs.) He does that now. He thinks it's how we talk."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "A bunch of nettles dries at Ana's window, head down. Nobody coughs there at night. The dog pretends."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Ana coughs at night. I hear it from up here. I'd mind less if she kept time."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Go and see what Hessa says"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Hang the nettle at Ana's window"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Head down, and higher than the dog."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Hold on to it. A tap only makes it angry."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "I don't cough any more. The dog still does. He's proud of it."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "I slept. I'd forgotten what that was like. I forget most things, but that one I missed."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "I'll fetch it"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Is that a nettle? Is it cross?"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Pick the bold nettle at the end of the river path"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "She'll cough without you, then. She's very able."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "She'll have been listening."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Something for a Cough"
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "Take hold of it and don't let go to say sorry. Then hang it at her window, head down."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "There's a nettle for that, at the end of the river path. It bites whoever dithers."
+msgstr ""
+
+#: assets/data/tale_foraging_1.json
+msgid "You held on, and you've ten red fingers to show for it. Those are the hands. Take the small basket."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "(She boils it, drops in a skein, waits, and lifts it out.) Oh. I'd forgotten there were others."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "A Week of Blue"
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Blue it is, then. She says it's restful. She says it very fast."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Blue. It's a lovely colour. It's a lovely, lovely colour. Is there any news of another one?"
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "I'll go and listen"
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "It muttered the whole time. I've left the lid on, but I think it's the pot that's offended now."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Mira has been on blue all week. Everything she weaves comes out like a Monday."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Mira's wool hangs out red, by her door. One can see it from the shrine, leaning a little."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Nobody has asked me for blue since. I've made myself a blue scarf. Out of pity."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Pull as it breathes out. As it breathes in, it's choosing a word for you."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Pull up the grumbling root, south of the fields"
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "She can see Mira's line from the shrine, if she leans."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "She has a pot on already. It has blue in it."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "She has hung it out where I can see it. I'd told myself red was a thing of when I was young."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Take the root to Mira the weaver"
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "There was something down there swearing at my turnips. It's stopped. The turnips seem lost."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "There's a red in the ground, in the south, past the fields. You'll hear it first. It grumbles."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "Three pulls, each as it breathes out."
+msgstr ""
+
+#: assets/data/tale_foraging_2.json
+msgid "You waited for its breath. Most people only ever wait for their own. Take my good knife."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "A public garden, with no form, no budget and no fence. I go there every evening."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Come back in the morning"
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Folk come up here to put down what's too heavy. I've never given them anything to take back down."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "I'll help you sow"
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "I've been up since four. Something has come up. I've looked at it from every side, and it's green."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "I've dug a bed across the way, and I've seeds in my pockets older than you. Will you help me sow?"
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "I've told the dog it isn't for him. He's told the bees."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Nothing yet. I've only looked eleven times."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Seeds don't like to be watched. Nor does she."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "She's standing by the bed, turning out her pockets."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Somebody's had the sage. Nobody saw. The whole street's talking less."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Something to Take Back Down"
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Sow the three rows with Hessa, across the way from the shrine"
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "There is a garden of remedies across the way from the shrine. Everybody takes a leaf, and nobody has ever seen anybody do it."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "They'll pull leaves off it without asking. That's what it's for. I've nothing left to teach you. Come anyway."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "They've waited in this pocket since my wedding. They'll keep."
+msgstr ""
+
+#: assets/data/tale_foraging_3.json
+msgid "Three rows. You press, I'll tell you what it is. If I still know."
+msgstr ""
+
 #: assets/data/tale_geraniums.json
 msgid "%s doesn't travel. Back on the cart, then. It's a dignified cart."
 msgstr ""
@@ -48249,6 +51221,10 @@ msgid "She'll want the exact words."
 msgstr ""
 
 #: assets/data/tale_joinery_1.json
+msgid "Take the chair to Old Tomas"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
 msgid "The trestle stands by the guildhall's door."
 msgstr ""
 
@@ -48266,6 +51242,10 @@ msgstr ""
 
 #: assets/data/tale_joinery_2.json
 msgid "Another day. (She looks at the wall.) You heard. Another day."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Bring Gudrun the beam"
 msgstr ""
 
 #: assets/data/tale_joinery_2.json
@@ -48302,6 +51282,10 @@ msgstr ""
 
 #: assets/data/tale_joinery_3.json
 msgid "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "Bring Gudrun the door"
 msgstr ""
 
 #: assets/data/tale_joinery_3.json
@@ -49264,6 +52248,210 @@ msgstr ""
 msgid "You, on a stage. How many steps? How many goblins? ...Five hundred exactly? May I check?"
 msgstr ""
 
+#: assets/data/tale_sewing_1.json
+msgid "(He puts it on. He finds a fence, and leans on it, to see.) That's a good elbow, that."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "(She looks at your scarf.) Who chose that red? Nobody, I thought so. There's an empty stand by my table. It's yours."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "An Elbow for Bram"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Bram leans on everything in the village, on an elbow of yours."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Bram leans on things. So his elbow goes. I've mended it nine times, and I'd like to be asked about somebody else's."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Courier. You tie your own knots? Show me. (She looks.) Well. It can be taught."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Go and tell Mira how it leans"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Hand me the needle"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "He'll lean on the other one, then."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "It's the best part of me, this elbow. I've started leaning on the other side to be fair."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Mend Bram's jacket at Mira's table, and take it to him"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Scissors first. The jacket's on my table, at home. He's out there in his shirt, so don't be all week."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "She'll ask about the lining."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "Take the jacket back to Bram"
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "The table's in her house, at the bottom of the lane."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "You didn't find anything in the lining? No. Good. There's nothing in the lining."
+msgstr ""
+
+#: assets/data/tale_sewing_1.json
+msgid "You found the paper, then. So did I, nine times. One sews it back in and says nothing. That's most of the trade."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "(He lands.) That was longer than yesterday. You saw. It was a bit longer."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "A Cape for Pip"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Eleven jumps, by her count."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Eleven jumps. I counted from the window. He went home with both knees and a whole cape."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Go and tell Mira whether it held"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "He stood still for one second. It was last Tuesday. I've got him in pencil, on my table."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "He's with the goose, or up something."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "How small?"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "I left him a hem to grow into. Don't look so pleased, you forgot it. I let it down while he was telling me about flying."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "I told the goose nothing can get through it. She bit it. Nothing DID!"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "I want my tablecloth. He wants to be you. Cut him a small one, out of what's left of yours."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "It's the SAME! It's the same as yours! (He's on the wall already.) Watch. Are you watching?"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Make a small cape at Mira's table, and take it to Pip"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Pip jumps off things in the same colours as you. He says it nearly works."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Pip's been jumping off my wall in my good tablecloth. He says it nearly works."
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Take the cape to Pip"
+msgstr ""
+
+#: assets/data/tale_sewing_2.json
+msgid "Then it's the curtains next. I know that boy."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "\"Too good to sleep under.\" She's been asleep under it since four o'clock."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "(She reads it like a letter, house by house. She stops at the red one.) That's the scarf you came in."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Before the cold, then. She'll say she isn't."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Everybody noticed. (She puts a basket on your arm.) A piece from every house. They leave them on my step."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Forty years at this, and I can't find your seam. (She gives you the scissors.) Cloth only. If they cut paper, I'll know."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Go and tell Mira what she said"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "His second-best. That's Bram's other elbow. That's from Vex, don't sniff it. There's one missing. It's yours."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "I lie there and say good night to everybody. It takes a while. Odo snores, even as a napkin."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Is that Odo's napkin?"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "It's far too good to sleep under. (She doesn't give it back.)"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Maren has one blanket. She gave the others away, the winter after the fire, and she thinks nobody noticed."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Maren sleeps under the whole village. Your square is the red one."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "One Piece from Every House"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Sew the quilt at Mira's table, and take it to Maren"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "She'll want to have heard it from you first."
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "Take the quilt to Maren"
+msgstr ""
+
+#: assets/data/tale_sewing_3.json
+msgid "There's a square for the end of your scarf. Red, from before you could choose."
+msgstr ""
+
 #: assets/data/tale_smithing_1.json
 msgid "(She drops it on the floor. It rings a long time. She waits until it has quite finished.) It'll do."
 msgstr ""
@@ -49305,6 +52493,10 @@ msgid "Mine's on its hook. The old one. You'll know it: it looks tired. The iron
 msgstr ""
 
 #: assets/data/tale_smithing_1.json
+msgid "Show Hilda the ploughshare"
+msgstr ""
+
+#: assets/data/tale_smithing_1.json
 msgid "The anvil is beside her. The iron is hers, this once."
 msgstr ""
 
@@ -49334,6 +52526,10 @@ msgstr ""
 
 #: assets/data/tale_smithing_2.json
 msgid "She'll mix them up. She always does."
+msgstr ""
+
+#: assets/data/tale_smithing_2.json
+msgid "Show Hilda the ten spearheads"
 msgstr ""
 
 #: assets/data/tale_smithing_2.json
@@ -49386,6 +52582,10 @@ msgstr ""
 
 #: assets/data/tale_smithing_3.json
 msgid "I know a doorstep"
+msgstr ""
+
+#: assets/data/tale_smithing_3.json
+msgid "Leave the sword in the captain's way"
 msgstr ""
 
 #: assets/data/tale_smithing_3.json
@@ -49949,6 +53149,10 @@ msgid "%s is waiting before the throne."
 msgstr ""
 
 #: assets/data/town.json
+msgid "%s. It answers to it already, when it feels like it."
+msgstr ""
+
+#: assets/data/town.json
 msgid "(A hand on his heart, a hand on his purse.) By appointment to the cat. ...Can I put that on the door?"
 msgstr ""
 
@@ -50429,10 +53633,6 @@ msgid "Court"
 msgstr ""
 
 #: assets/data/town.json
-msgid "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit."
-msgstr ""
-
-#: assets/data/town.json
 msgid "Don't dent it, Majesty."
 msgstr ""
 
@@ -50526,6 +53726,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Forty-five thanks make a Town - by then they have started bringing cake"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Four columns, a green dome, and a coin over the door. Fenn sold her the ground. She sold the table, at a profit."
 msgstr ""
 
 #: assets/data/town.json
@@ -52185,7 +55389,71 @@ msgid "the thatched cottage"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "(He has stopped complaining. You wait a bit. No, he has really stopped.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(He has stopped singing. All along the street, windows open.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(He isn't leaning on anything.) Nobody say a word. It'll pass."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(He looks for what's wrong with it. He finishes it, to be sure.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(He reaches for the salt. He looks at the plate. He puts the salt back.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(One eye. Then the other. BOTH of them.) ...Is it always this bright out?"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(Red to the ears.) THAT'S a fire. I could temper a hinge on that."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(She folds her napkin in four.) You may tell him that it needed no salt."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(She sits down. Nobody in here has ever seen her sit down.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "(Something falls out of his beard. It's ice. It had been there since autumn.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A Borrowed Beard"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A Hand's Breadth"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A Hen's Voice"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A Late Shadow"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A Weather of One's Own"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "A beetle in the ice"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A bit of paper with \"Ana\" on it, and nothing else. You sewed it back in."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52201,7 +55469,15 @@ msgid "A fern, pressed flat"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "A fish hook"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "A geode"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A good cheese wants nothing with it. Salt, maybe. And something to lean on."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52221,7 +55497,19 @@ msgid "A hammer with your mark"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "A knife that has never cut bread"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A ladle that is the right length"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "A lamp from the year One"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A leaf or two, and a good bit of cheese. No salt. I know a man who salts before he tastes. I still mind."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52233,11 +55521,39 @@ msgid "A plane set to your hand"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "A rod with whalebone in it"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A scythe set to your height"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A scythe, and Bram's good hat"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "A shell of stone"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "A spoon with both its ends"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A spoon, and a knife of your own"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "A spoon, bent"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A thimble that fits"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "A wolf's tooth"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52277,6 +55593,10 @@ msgid "Bertil's spare axe"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Birch leaf"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Blackiron rock"
 msgstr ""
 
@@ -52285,7 +55605,43 @@ msgid "Blue ice"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Bold Nettle"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Borrowed Samphire"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Bram"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Bram's father's scythe"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Bram's forty-first sheep"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Bread. Bread. Bread... (Asleep.) ...and something that bites back, with leaves on."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Button"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Button likes pie crust. He had a whole page of the mayor's speech once. He didn't like how it ended."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "By noon there was only a wet sheet. I've drawn it in from memory."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Can I have it again? Not another one. The SAME one."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52293,11 +55649,43 @@ msgid "Cooking"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Cornflowers"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Curled up tight. It isn't coming out."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Down there, it all tastes of iron. I'd give a day's ore for something that tastes of UP. Grass. Bees."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Elder Maren"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Eleven o'Clock Lily"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Ember Moss"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Every house in the village, and I can't find where you joined them. That's all I had to teach."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Everybody gets a boot out of the lagoon, late in the day. Nobody thinks to offer one back, love. It's looking for somebody's foot."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Everybody puts their hand on your door and nobody notices it. That's the trade."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Everything's sweet, these days. The bread's sweet. People are sweet. Nobody pickles."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52317,6 +55705,22 @@ msgid "Fishing"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "For a whole afternoon you didn't wear out one single stair."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Foreman Garrick"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Forget-Me-Not"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Four leaves. I counted them twice. It let me, this time."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Garrick's second hammer"
 msgstr ""
 
@@ -52325,7 +55729,23 @@ msgid "Goose fat"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Grumbling Madder"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Gudrun's old plane"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Gunnar"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "He's asked me whether yours flies as well. I said only when nobody's looking."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "He's leaned on it all week. It hasn't given. Neither has the fence."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52333,7 +55753,75 @@ msgid "Herbs"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Hessa's basket"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Hessa's small basket"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Hiccup Syrup"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Honey and pepper, my mother said, and you're never cold. I'm never cold. (His beard creaks.)"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Honey for the low notes, a lemon for the high one. I've had nothing else since Tuesday."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I had a speech for this. (He looks down at the plate.) I've eaten it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I look round now. That's you. I'm not saying it twice."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I pepper, I salt, and then I taste. It saves time. I've had a great deal of time to save."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I'm not allowed honey before supper. What if it's before BEFORE supper?"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "I've nothing left to teach you but sitting down. I'm still learning that."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I've nothing left to teach you. I've a ceiling you could look at."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I've nothing left to tell you. I'd have forgotten it anyway."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "I've shown you all of it. The field does the rest, and takes the credit."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "If I don't sweat, it's a drink. If there's no meat in it, it's a hedge."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "In the oilskin, where a thumb goes. It found yours."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Innkeeper Sela"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It came up the hole when I was frying sausage, he says. I'll give it that. So does he."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It caught you up in the end, out of breath."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52341,7 +55829,51 @@ msgid "It doesn't wobble. I've sat on chairs by people with certificates."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "It followed the ferry for forty years. It only wanted to ask."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It hangs old boots on people's hooks. It isn't a joke. It's asking if they're yours."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It has stopped grumbling. I rather miss it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It opens in the book too. I've stopped keeping it by the bed."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It said yes. It said no to the mayor."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It sent Bertil's lunch pail back, clean. He calls that manners."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It stung you first. That's how it says good morning."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It took Gunnar's mitten eleven winters ago, and has never been cold since."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It was gone in the morning. So was your comb."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "It was green when nobody was there to say so."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It was still in the fur. It's on your side now."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "It went through Brin's boat, in by one side and out by the other. He keeps an oar in the holes."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52349,11 +55881,23 @@ msgid "It'll do. I've written that down. Don't let it get about."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "It's never been in the sea. Not ONCE. (She kisses the plate.)"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Joinery"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Keep this page away from the others. It has singed the nettle."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Lampblack"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Lanolin"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52365,11 +55909,31 @@ msgid "Look up before you look at the axe. The tree's told you already."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Lookaway"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Loras the Bard"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Madder"
 msgstr ""
 
 #: assets/data/trades.json
 msgid "Mastery"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "May-I"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Mayor Aldric"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Me? I eat standing up. There's a jar of lemons in honey behind the flour. You haven't seen it."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52385,7 +55949,39 @@ msgid "Mining"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Mira's scissors. Cloth only"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Mira's second-best needle"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Mitten"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Morvax"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "My doctor says no butter, and nothing sweet. He said it very quietly. I may have misheard."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Nettle"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Nobody's brought salt or vinegar over since the bridge. I'm not complaining. I'm mentioning it."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Not for somebody else, not like that. Back in the fire."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Not for somebody else, not like that. The ditch. There's more where it came from."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52401,7 +55997,39 @@ msgid "Oak"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Oak gall"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Ola the Fisher"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Old Pike the Ferryman"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Old Pike's second rod"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Old Tomas"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Old Wenna"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "On my own step. I've been sweeping round it for forty years."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "One coin in the fare box, in a twist of paper: \"For the way back.\""
+msgstr ""
+
+#: assets/data/trades.json
+msgid "One tuft of the field, left standing. Six tenants. They pay in noise."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52413,11 +56041,19 @@ msgid "Ox hide"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Perrine the Baker"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Pike's other ferry"
 msgstr ""
 
 #: assets/data/trades.json
 msgid "Pine tar"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Pip"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52433,7 +56069,19 @@ msgid "Red wine"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Runaway Clover"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Salt got into the paper. So did a very small crab. I put him back."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Sea rock"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Sela's spoon"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52441,11 +56089,23 @@ msgid "Sewing"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "She lies on her side at noon and does nothing. The gulls hold their meetings on her."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "She'd been on that island since the spring, and wasn't bored."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Showers, clearing later. Mostly over you."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Silk cord"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Smith Hilda"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52457,7 +56117,19 @@ msgid "Snakeskin"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Somebody asked you the time. It floated away."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Somebody went home with one cuff open, three hundred years ago."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Something in the lake had my lunch. Cheese, pail and all, at noon sharp. Next day the pail was on the bank. Clean."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "South of Port Slippers there's one that does nothing. Noon till tea. I had an apple, she had the core. Best partner I've had."
 msgstr ""
 
 #: assets/data/trades.json
@@ -52469,11 +56141,47 @@ msgid "Still warm on one side. You hold it by the other."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Sunday"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Tam measured his pepper by how long the song was. He knew some very long songs."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Ten the same, and you couldn't find the first. Neither could I. I looked."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "That one stays here. I'll say it was the cat. Again?"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "That wall's straight. I still walk a bit to the left of it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "That's grass. That's rain, on grass. (He sits down on the rail.) ...I'd forgotten."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The Cobbler"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The Lodger"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The Needle"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The Passenger"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The Pilot"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52493,11 +56201,55 @@ msgid "The hammer that found the heart"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "The hare's short cut"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The long spoon"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "The old wall"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "The quail's tuft"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The reel that sings flat"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "The year the lighthouse was dark, she swam ahead of the boats. They all came home."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "There's nothing I can tell you about rock. Ask the rock."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "There's one with lights, by the jetty, nights. She's never hungry. She likes a bit of sea glass. She holds it up and looks through it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Thirty years of fish. Know what I dream of? Grass. Cheese. Things that never swam."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Three burrs, a button of Bram's, and a small snail who was asleep."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Too much pepper. (She laughs. She has to put the spoon down.) ...Yes. That's how much."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Under the third rail. It's been there longer than the fence."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Vex's second-best spoon"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52509,7 +56261,35 @@ msgid "Well water"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "West of the smoke, mornings. It went clean through my boat, after a herring. In by one side, out by the other. It didn't stop for the herring."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "What was in Bram's lining"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "What was in the fleece"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Wheat"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Window Fern"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Won at a fair, in a jar. It has outgrown the jar, the bucket and the trough."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Woodcutting"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Wool"
 msgstr ""
 
 #: assets/data/trades.json
@@ -52517,11 +56297,63 @@ msgid "Yew"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "You don't pull any more. You ask. I've told the heron."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You give when it pulls. You'd be surprised how few people do that, with anything."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You had a great deal to say that day. Some of it was about corn."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You had the song wrong. You had the pepper right."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You haven't burnt anything down. I've had to move the bar."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "You hear it before I do now. I don't say so. I'm saying so once."
 msgstr ""
 
 #: assets/data/trades.json
+msgid "You held on, and you've ten red fingers to show for it. Those are the hands."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You left the corner. My father left the corner."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You listen, and then you don't say a word about it."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "You stand where it's to go. Then you don't stand there any more."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You taste the spoon before you think now. It's the only way. I'd never recommend it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You wait for its breath now. Most people only ever wait for their own."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You waited till she looked away. That's the trade. The rest is wool."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You weren't looking. Nor was I. Somebody ought to have drawn it."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "You've stopped putting the salt in for people. I'm still trying."
 msgstr ""
 
 #: assets/data/trades.json
@@ -55376,6 +59208,10 @@ msgstr ""
 msgid "Once more to leave the game as it stands."
 msgstr ""
 
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Somebody is cheating. {key:interact}, quick!"
+msgstr ""
+
 #: scripts/features/isle_pirates/bowls_ground.gd
 msgid "A short one, to seven"
 msgstr ""
@@ -55402,6 +59238,10 @@ msgstr ""
 
 #: scripts/features/isle_pirates/bowls_ground.gd
 msgid "Under the pig, scratched in the shell: a cross. The pig opens one eye. It has always known."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "We cheat. It's tradition. See it done, press {key:interact}, and it costs us a ball."
 msgstr ""
 
 #: scripts/features/isle_pirates/bowls_ground.gd
@@ -55561,11 +59401,19 @@ msgid "Go ashore"
 msgstr ""
 
 #: scripts/features/isle_turtle/isle_turtle.gd
+msgid "I'll have to start again."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
 msgid "It purrs. Islands do not purr. The goats look at you as if you were slow."
 msgstr ""
 
 #: scripts/features/isle_turtle/isle_turtle.gd
 msgid "Let go"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Mind! The coast isn't dry!"
 msgstr ""
 
 #: scripts/features/isle_turtle/isle_turtle.gd
@@ -55594,6 +59442,10 @@ msgstr ""
 
 #: scripts/features/isle_turtle/isle_turtle.gd
 msgid "The haze moves aside for her. She has never noticed it."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The rocks are nearer. Rocks don't do that."
 msgstr ""
 
 #: scripts/features/isle_turtle/isle_turtle.gd
@@ -55662,6 +59514,10 @@ msgstr ""
 
 #: scripts/features/kings_count/kings_count.gd
 msgid "Dropped!"
+msgstr ""
+
+#: scripts/features/kite/feature.gd
+msgid "A red kite, mended once before. On its tail, in very careful letters: Nell."
 msgstr ""
 
 #: scripts/features/last_night/muster.gd
@@ -56420,6 +60276,146 @@ msgstr ""
 msgid "Washed ashore"
 msgstr ""
 
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "a pinch of %s"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "drink it"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "hold to stir"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "keep it for later"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "the flame"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "the jars"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "the shelf"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "three more: %s"
+msgstr ""
+
+#: scripts/features/trade_alchemy/brew_screen.gd
+msgid "tip it out"
+msgstr ""
+
+#: scripts/features/trade_alchemy/odd_brews.gd
+msgid "Hic!"
+msgstr ""
+
+#: scripts/features/trade_cooking/feature.gd
+msgid "Take a plate of something to %s"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "a pinch"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "carry it"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "in the pan"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "so be it"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "the pan"
+msgstr ""
+
+#: scripts/features/trade_cooking/pan_screen.gd
+msgid "toss"
+msgstr ""
+
+#: scripts/features/trade_fields/reaping_screen.gd
+msgid "swing, once it is all the way back"
+msgstr ""
+
+#: scripts/features/trade_fields/reaping_screen.gd
+msgid "through her roof"
+msgstr ""
+
+#: scripts/features/trade_fields/shearing_screen.gd
+msgid "hold, and let go when she looks"
+msgstr ""
+
+#: scripts/features/trade_fishing/feature.gd
+msgid "Bring %s to %s"
+msgstr ""
+
+#: scripts/features/trade_fishing/line_screen.gd
+msgid "cast"
+msgstr ""
+
+#: scripts/features/trade_fishing/line_screen.gd
+msgid "hold to wind"
+msgstr ""
+
+#: scripts/features/trade_fishing/line_screen.gd
+msgid "lean the rod"
+msgstr ""
+
+#: scripts/features/trade_fishing/line_screen.gd
+msgid "let it go"
+msgstr ""
+
+#: scripts/features/trade_herbs/feature.gd
+msgid "Cold. COLD."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "Fast asleep. It isn't eleven at night."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "Half a fern is no use in a book."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "It had nearly decided."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "It shrinks from your hand. Too warm."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "It's getting up. Give it a minute."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "May I?"
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_plant.gd
+msgid "Your sleeve is full of sea."
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_sheet.gd
+msgid ", day %d"
+msgstr ""
+
+#: scripts/features/trade_herbs/herb_sheet.gd
+msgid "leaf through"
+msgstr ""
+
 #: scripts/features/trade_joinery/joinery_screen.gd
 msgid "hold to push"
 msgstr ""
@@ -56454,6 +60450,30 @@ msgstr ""
 
 #: scripts/features/trade_mine/mine_screen.gd
 msgid "step back"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "another"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "as it was"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "in, out"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "lead the scissors"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "wear it"
+msgstr ""
+
+#: scripts/features/trade_sewing/sewing_screen.gd
+msgid "what"
 msgstr ""
 
 #: scripts/features/trade_wood/feature.gd
@@ -56574,10 +60594,6 @@ msgstr ""
 
 #: scripts/features/wants/feature.gd
 msgid "All rubbed out until morning."
-msgstr ""
-
-#: scripts/features/wants/feature.gd
-msgid "Bring %s to %s"
 msgstr ""
 
 #: scripts/features/wants/feature.gd
@@ -58465,10 +62481,6 @@ msgid "On the peg: %d of %d"
 msgstr ""
 
 #: scripts/ring_toss_screen.gd
-msgid "Ring Toss"
-msgstr ""
-
-#: scripts/ring_toss_screen.gd
 msgid "Throw when the ring is over the peg. Two of three wins the prize."
 msgstr ""
 
@@ -59036,10 +63048,6 @@ msgstr ""
 msgid "stand or pack"
 msgstr ""
 
-#: scripts/stand_screen.gd
-msgid "wear it"
-msgstr ""
-
 #: scripts/state/afternoons.gd
 msgid "Serra's mother"
 msgstr ""
@@ -59210,6 +63218,10 @@ msgstr ""
 
 #: scripts/state/choices.gd
 msgid "a postmark"
+msgstr ""
+
+#: scripts/state/cooking.gd
+msgid "%s and %s"
 msgstr ""
 
 #: scripts/state/court.gd
@@ -60513,11 +64525,19 @@ msgid " Restored %s."
 msgstr ""
 
 #: scripts/state/upkeep.gd
+msgid "It's morning. You slept standing up, and nobody heard you snore."
+msgstr ""
+
+#: scripts/state/upkeep.gd
 msgid "No coin, no bed: a night costs %d gold."
 msgstr ""
 
 #: scripts/state/upkeep.gd
 msgid "Nobody goes home from here with an empty purse."
+msgstr ""
+
+#: scripts/state/upkeep.gd
+msgid "One at a time. The last one is still at work."
 msgstr ""
 
 #: scripts/state/upkeep.gd
@@ -60977,6 +64997,10 @@ msgid "1 skill"
 msgstr ""
 
 #: scripts/world_talks.gd
+msgid "Ask her about a plant"
+msgstr ""
+
+#: scripts/world_talks.gd
 msgid "Forget my skills: %s, %s, %s"
 msgstr ""
 
@@ -61033,7 +65057,7 @@ msgid "Only cinders where the house stood. The board on the square can change th
 msgstr ""
 
 #: scripts/world_things.gd
-msgid "Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."
+msgid "Sela's stew simmers over the fire. She'd show you how, if you asked her."
 msgstr ""
 
 #: scripts/world_things.gd

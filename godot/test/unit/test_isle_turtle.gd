@@ -71,6 +71,17 @@ func test_an_itch_is_found_by_warmer_and_colder() -> void:
 	assert_eq(Turtle.beat(GameState), "map")
 
 
+## One key held, whichever way the bar goes by: a gesture, not a chore.
+func test_the_capstan_takes_some_six_seconds() -> void:
+	for each: Array in [[false, 6.0], [true, 5.0]]:
+		var turned := 0.0
+		var seconds := 0.0
+		while turned < TAU * Turtle.TURNS:
+			turned += Turtle.pushed(1.0 if each[0] else cos(turned), turned) / 60.0
+			seconds += 1.0 / 60.0
+		assert_almost_eq(seconds, each[1], 0.6)
+
+
 func test_she_is_somewhere_else_tomorrow() -> void:
 	assert_eq(Turtle.place(GameState), {"at": Turtle.HAUNTS[0], "way": Turtle.ASLEEP}, "an old save finds her at her first haunt")
 	assert_false(Turtle.roam(GameState, 3))

@@ -222,6 +222,16 @@ static func furnish(view: MapView) -> void:
 			_furnish(view, piece)
 
 
+## The row `piece` sorts by: a bed by its head, a long table and its benches by their
+## far end (everybody at them is before them), and one nudged down off its cells where
+## they end: whoever walked up against it was behind it, the king inside their throne.
+static func row_of(piece: Dictionary) -> float:
+	var foot: float = piece["foot"].y
+	if String(piece["name"]).begins_with("bed_"):
+		return foot - TILE
+	return minf(foot, (piece["cells"] as Rect2i).end.y * TILE + 1.0) - float(WorldArt.about(piece["family"], piece["name"]).get("far", 0))
+
+
 static func _furnish(view: MapView, piece: Dictionary) -> void:
 	var root := Node2D.new()
 	root.position = piece["foot"]
@@ -230,14 +240,9 @@ static func _furnish(view: MapView, piece: Dictionary) -> void:
 		root.add_to_group("decor")
 		view.actors.add_child(root)
 		still = draw_piece(root, piece)
-		if String(piece["name"]).begins_with("bed_"):
-			root.position.y -= TILE
-			still.position.y += TILE
-		# A long table and its benches by their far end: everybody at them is before them.
-		elif WorldArt.about(piece["family"], piece["name"]).has("far"):
-			root.position.y -= float(WorldArt.about(piece["family"], piece["name"])["far"])
-			still.position.y += float(WorldArt.about(piece["family"], piece["name"])["far"])
-		elif WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or String(piece["name"]).begins_with("pillar_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
+		root.position.y = row_of(piece)
+		still.position.y += piece["foot"].y - root.position.y
+		if not String(piece["name"]).begins_with("bed_") and not WorldArt.about(piece["family"], piece["name"]).has("far") and WorldArt.size(piece["family"], piece["name"]).y > PropsLayer.SEEN_OVER and (String(piece["name"]).begins_with("post_") or String(piece["name"]).begins_with("pillar_") or not WorldArt.about(piece["family"], piece["name"]).has("flame")):
 			still.material = see_through_material()
 		# The jewel case, whose flame is small and stands at its edge.
 		if WorldArt.about(piece["family"], piece["name"]).get("through", false):

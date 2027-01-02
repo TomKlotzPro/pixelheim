@@ -47,6 +47,33 @@ static func safe(cell: Vector2i, sunk := {}) -> bool:
 	return stone(cell) in ["@", "o", "O", "G"] and not sunk.has(cell)
 
 
+## The hop one means by the keys `way`, of which `kept` were down already at the last
+## one: as pressed if a stone is there, else the one of the two keys that lands, the
+## new one first. What is only held down carries nobody into the lava: ZERO.
+static func meant(cell: Vector2i, way: Vector2i, kept: Vector2i, sunk := {}) -> Vector2i:
+	var fresh := way - kept
+	for one: Vector2i in [way, fresh, Vector2i(way.x, 0), Vector2i(0, way.y)]:
+		if one != Vector2i.ZERO and safe(hop(cell, one, sunk), sunk):
+			return one
+	return fresh
+
+
+## The next hop of the shortest way home from `cell`; ZERO if none is left.
+static func way_home(cell: Vector2i, sunk := {}) -> Vector2i:
+	var first := {cell: Vector2i.ZERO}
+	var todo: Array[Vector2i] = [cell]
+	while not todo.is_empty():
+		var at: Vector2i = todo.pop_front()
+		if stone(at) == "G":
+			return first[at]
+		for way: Vector2i in [Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP, Vector2i.RIGHT]:
+			var to := hop(at, way, sunk)
+			if safe(to, sunk) and not first.has(to):
+				first[to] = way if at == cell else first[at]
+				todo.append(to)
+	return Vector2i.ZERO
+
+
 # --- Hide and seek ------------------------------------------------------------------
 
 ## The places: the cell of what one hides behind, and how far off its middle, in

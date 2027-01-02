@@ -367,7 +367,8 @@ def curls(s, m, hx, hy, sx, sy, row):
         s.map(hx + 1 + x, hy + y, ('v..v', '.vv.'), WOOL)
 
 
-def sheep(row, act, i):
+def sheep(row, act, i, shorn=False):
+    """`shorn`: what was under it all. Half of her, and the legs look longer."""
     s = Stage(32, 27)
     if act == 'sleep':
         p = Pose((-3.6, 5.4 + i * .5), (3, 5.2 + i * .4), (8, 8), ((4, 0), (2, 0), (-4, 0), (-3, 0)), [(-8, 6, 1.4), (-9, 5, 1.4)], 'shut', flat=True)
@@ -376,9 +377,16 @@ def sheep(row, act, i):
         bob = (0, 1, 0, 1)[i] * .7 if act == 'walk' else 0
         p = Pose((-3.6, 8.6 + bob), (3, 8.4 + bob), (8, 11 + bob - (act == 'idle' and i) * .2), ((3 + a[0], a[1]), (5 + b[0], b[1]), (-6 + c[0], c[1]), (-3 + d[0], d[1])),
                  [(-8, 9, 1.5), (-9, 7, 1.5)], 'chew' if act == 'idle' and i else 'calm')
+    wears = {'round': (3.1, 3., 3.1), 'tufts': None, 'coat': None} if shorn else {}
+    if shorn:
+        p = p._replace(tail=p.tail[:1]) if hasattr(p, '_replace') else p
     on_four(s, row, p, {'ramp': 'plaster', 'tones': (5, 5, 4, 3), 'cuts': (.1, .55, .8), 'round': (4.6, 4.6, 4.8), 'leg': (1.3, 1.1, 1.), 'paw': .4, 'heads': SHEEP, 'key': coat('plaster'), 'tufts': wool, 'coat': curls,
-                        'stocking': 'timber', 'hoof': 'timber', 'legtones': (2, 1, 1, 0), 'paws': (1, 1, 0, 0), 'thigh': 1, 'knee': .2, 'hock': .5, 'belly': 3})
+                        'stocking': 'timber', 'hoof': 'timber', 'legtones': (2, 1, 1, 0), 'paws': (1, 1, 0, 0), 'thigh': 1, 'knee': .2, 'hock': .5, 'belly': 3, **wears})
     return s.done()
+
+
+def shorn(row, act, i):
+    return sheep(row, act, i, True)
 
 
 PIG = {
@@ -739,6 +747,7 @@ CAST = {
     'hen_brown': (hen('hen_brown'), FARM, [9, 13, 14, 15], ()),
     'chick': (chick, FARM, [12, 20, 8, 8], ()),
     'sheep': (sheep, GRAZE, [4, 9, 24, 19], ()),
+    'sheep_shorn': (shorn, GRAZE, [4, 9, 24, 19], ()),
     'pig': (pig, GRAZE, [4, 12, 24, 16], ()),
     'cow': (cow, GRAZE, [5, 15, 37, 25], ()),
     'bull': (bull, GRAZE, [5, 13, 38, 27], ()),

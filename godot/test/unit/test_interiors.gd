@@ -195,6 +195,15 @@ func test_no_picture_covers_another() -> void:
 						assert_lt(hidden, mini(front.get_true_bit_count(), behind.get_true_bit_count()) * TOUCH, said)
 
 
+## Whoever walks up against a piece from below is before it, however far it is nudged
+## down off its cells: the king stood inside their own throne.
+func test_who_walks_up_to_a_piece_is_before_it() -> void:
+	for key: String in ROOMS:
+		for piece: Dictionary in RoomArt.plan(key, _map(key).grid)["pieces"]:
+			if piece["way"] == "stands":
+				assert_lte(RoomsLayer.row_of(piece), (piece["cells"] as Rect2i).end.y * RoomArt.TILE + 1.0, "%s: the %s" % [key, piece["name"]])
+
+
 ## The ways that bring every two pieces a room may hold side by side: bare,
 ## then every two steps of two of the house's improvements.
 func _together(key: String) -> Array:
@@ -206,10 +215,9 @@ func _together(key: String) -> Array:
 	return out
 
 
-## What is drawn over what: what hangs under all, then by the foot, a bed by
-## its head (RoomsLayer.furnish).
+## What is drawn over what: what hangs under all, then by the row each sorts by.
 func _nearness(piece: Dictionary) -> float:
-	return -1.0 if piece["way"] == "hung" else piece["foot"].y - (RoomArt.TILE if String(piece["name"]).begins_with("bed_") else 0)
+	return -1.0 if piece["way"] == "hung" else RoomsLayer.row_of(piece)
 
 
 ## The pixels `piece` draws, read once.

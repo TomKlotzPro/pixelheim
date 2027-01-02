@@ -43,14 +43,11 @@ func test_wolves_carry_pelts_and_fafnyr_his_scales() -> void:
 	assert_true("the Whispering Forest" in Bestiary.where_found("wolf"), "wolves live in the forest")
 
 
-func test_a_craft_teaches_its_own_trade() -> void:
+func test_an_open_trade_learns_nothing_by_the_number() -> void:
 	state.world.map_id = "town_alchemist"
-	state.hero.jobs["alchemy"]["level"] = 4
-	state.pack.items.merge({"wolf_pelt": 2, "grave_moss": 1})
-	var made: Dictionary = state.trade.craft("brew_wolfstooth_collar")
-	assert_true(made["made"])
-	assert_eq(state.hero.jobs["alchemy"]["xp"], Economy.craft_xp(Economy.recipe("brew_wolfstooth_collar")), "the collar is brewed")
-	assert_eq(state.hero.jobs["smithing"]["xp"], 0)
+	state.pack.items["marsh_reed"] = 2
+	assert_true(state.trade.craft("brew_potion_mp", Afternoons.SUPERB)["made"])
+	assert_eq(state.hero.jobs["alchemy"]["xp"], 0)
 
 
 func test_hilda_makes_the_crowns_own_for_a_crowned_head_alone() -> void:
@@ -63,15 +60,6 @@ func test_hilda_makes_the_crowns_own_for_a_crowned_head_alone() -> void:
 	state.mark_seen(Crowning.CROWNED)
 	assert_has(Economy.recipes_in_order(state.progression.story_seen), entry)
 	assert_true(state.trade.craft(entry["id"], Afternoons.GOOD)["made"])
-
-
-func test_a_trade_level_is_announced() -> void:
-	state.world.map_id = "town_alchemist"
-	state.hero.jobs["alchemy"]["xp"] = Economy.job_xp_to_next(1) - 5
-	state.pack.items["marsh_reed"] = 2
-	var made: Dictionary = state.trade.craft("brew_potion_mp")
-	assert_eq(made["level_line"], "Alchemy reached 2!")
-	assert_eq(Economy.job_line(state.hero.jobs, "alchemy"), "Alchemy 2 (5/50 XP)")
 
 
 func test_a_missing_material_says_where_it_comes_from() -> void:
@@ -157,6 +145,7 @@ func test_steeping_turns_bought_potions_into_practice_never_doubles() -> void:
 	state.world.map_id = "town_alchemist"
 	state.roll = func() -> float: return 0.0
 	state.hero.jobs["alchemy"]["level"] = 9
+	Trades.keep("alchemy", "steep_potion_hp", Afternoons.GOOD, state.hero)
 	state.pack.items = {"potion_hp": 2}
 	var made: Dictionary = state.trade.craft("steep_potion_hp")
 	assert_true(made["made"])

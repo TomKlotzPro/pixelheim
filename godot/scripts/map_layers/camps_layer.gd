@@ -208,7 +208,9 @@ static func plan_in(view: MapView, camps: Dictionary) -> void:
 ## its stash (CampStashes, PIX-453) no cell by the tent closing none either:
 ## the first such cell is the tent's "stash", kept from the camps after.
 ## A night pack keeps none (PIX-252): it comes out of the dark, and a camp,
-## drawn once for the visit, would stand empty all day.
+## drawn once for the visit, would stand empty all day. Nor does one with a
+## `nest` of its own (the wyverns on the kings' gate, whose tent and pot stood
+## right under it: Tom, 2027-01-02).
 static func plan_camps(map: MapData) -> Dictionary:
 	if map.style == "cave":
 		return {}
@@ -251,7 +253,7 @@ static func camps_begun(map: MapData) -> Dictionary:
 ## The camp of `spawn`'s pack laid into `plan` (camps_begun), the packs
 ## before it in the map's order laid already.
 static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
-	if Packs.of_the_night(spawn) or Sit.on(GameState.progression):
+	if Packs.of_the_night(spawn) or spawn.has("nest") or Sit.on(GameState.progression):
 		return
 	var map: MapData = plan["map"]
 	var out: Dictionary = plan["out"]
@@ -565,6 +567,8 @@ static func dressed(map_id: String) -> Dictionary:
 	for entry: Dictionary in entries:
 		for cell: Vector2i in Hamlet.cells_of(entry):
 			out[cell] = true
+	for cell in Ascent.gate_cells(map_id):
+		out[cell] = true
 	return out
 
 

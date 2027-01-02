@@ -311,9 +311,10 @@ func song_crit() -> float:
 
 
 ## How much faster the hero walks above ground: Wren's riders taught them, and
-## a spring banquet is light on the stomach.
+## a spring banquet is light on the stomach. So is hare's tea.
 func walk_bonus() -> float:
-	return (float(Town.arc("wrenWalk")) if perk_grown("settler_wren") else 0.0) + Banquet.buff("speed", owner)
+	return (float(Town.arc("wrenWalk")) if perk_grown("settler_wren") else 0.0) + Banquet.buff("speed", owner) + Cooking.buff("speed", owner) \
+		+ (Brewing.HARE if Brewing.under("hare", owner.hero, owner.world.steps) else 0.0)
 
 
 func is_settled(id: String) -> bool:

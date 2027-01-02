@@ -160,6 +160,7 @@ The menus' pictures (`book_art.py`) are in `ui.md`.
 
 - A face is 64x64, a function in a `CAST` of `tools/portraits/`, named after the villager's `sprite`, or the `id` of a talker with no small figure. `<sprite>-2` is a second mood. The README there says how to draw one.
 - `doll_art.py` is the hero's face everywhere: after it, run `hud_art.py` and `first_art.py`.
+- A new shield: its `shape` in `catalog.json`, then `arms.py`, `doll_art.py`, `stands.py`, `facts()` in `hero.py`, `first_art.py`.
 - A chapter's plate is 184x136.
 - A painting of the opening is 480x270. A 16:9 screen shows its middle 427 columns and last 240 rows, and the strip of words covers the last 38. The opening's keep under 400 KB, the endings' two under 100 (`test_opening_score`).
 - The opening is eight scripts (`rooftops`, `summit`, `road`, `maren`, `supper`, `climb`, `chain`, `eye`) and the endings two (`home`, `dawn`), each painting into folders of `tools/opening/` that git ignores.

@@ -3,6 +3,6 @@
   "body": ["leather_armor", "iron_armor", "mage_robe", "starweave_robe", "traveler_cloak", "shadow_cloak", "scaled_mail", "runic_armor", "city_plate", "crownsguard_plate", "dawnwatch_mail", "oilskin_coat", "blackiron_plate", "warden_hauberk", "frostweave_robe", "knights_mail", "ranger_jerkin", "silkweave_robe", "resignation_mail", "nobodys_cloak", "royal_mantle", "royal_gown", "fenlight_robe", "nightjar_leathers", "emberforged_plate", "greenwood_cloak"],
   "head": ["leather_cap", "iron_helm", "crownsguard_helm", "dawnwatch_circlet", "dragonscale_helm", "wyrm_visor", "greymaw_hood", "oilskin_hood", "blackiron_helm", "warden_helm", "frost_hood", "starweave_hat", "emberforged_helm", "nightjar_hood", "fenlight_hat", "greenwood_hood", "brakemans_cap", "rolfs_nightcap", "airy_hat", "village_crown"],
   "weapon": ["sword", "axe", "hammer", "dagger", "bow", "staff", "wand", "greatsword", "spear", "mace", "rapier", "scythe", "crossbow"],
-  "shield": ["buckler", "kite", "tower", "round", "heater", "tome", "door", "mantle", "orb", "lamp", "jar"],
+  "shield": ["buckler", "reed", "kite", "tower", "round", "heater", "tome", "door", "mantle", "orb", "lamp", "jar"],
   "pair": ["hands", "feet"]
 }

@@ -429,7 +429,8 @@ func swing(weapon: String, from: Vector2, target: Node2D, end: Vector2, seconds:
 	_note(strip)
 	if strip == "" or GameState.settings.reduce_motion:
 		return false
-	return fly(strip, from, target, end, seconds)
+	# One that meets nobody stands where it fell: how far it goes is seen.
+	return fly(strip, from, target, end, seconds, ItemIcons.missed(weapon) if target == null and _open(end) else "")
 
 
 ## A landed blow's small impact on whoever took it, `from` where it came

@@ -1,0 +1,5 @@
+# The fields' report fields: `field | says`, as the core's; each one's function is
+# `field_<name>(report)` in feature.gd.
+ewe | the ewe who won't be shorn: woolly or shorn, and grazes, looks or trots: woolly grazes
+mown | Bram's wheat: while it is reaped, how much of the row is down, the swings lost, one's beat in seconds; or how the last one went, its id, the swings lost, the grade; else what it is at, gold, stooks, bare or green: brams_wheat 0 superb
+sown | the handfuls of the bank by the river already sown, nothing before the first: 1 of 3

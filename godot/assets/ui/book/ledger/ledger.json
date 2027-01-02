@@ -43,6 +43,12 @@
     134
    ]
   },
+  "banquet_seven": {
+   "size": [
+    188,
+    134
+   ]
+  },
   "banquet_spring": {
    "size": [
     188,
@@ -156,6 +162,12 @@
    ]
   },
   "feast_crown": {
+   "size": [
+    30,
+    26
+   ]
+  },
+  "feast_seven": {
    "size": [
     30,
     26

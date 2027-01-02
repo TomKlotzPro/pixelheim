@@ -43,7 +43,8 @@ func interact(world: World, cell: Vector2i) -> bool:
 
 ## `--bowls start:7,throw:200:40:0.5`: a game begun against today's, throws of the hero's
 ## to those places of the ground, so high, each waited for; `end`, every throw left made
-## for them; `leave`, left.
+## for them; `catch`, the same until the others have cheated (they do, whenever they may)
+## and were seen; `leave`, left.
 func step_bowls(h: Harness) -> void:
 	var ground := BowlsGround.of(h.world)
 	if ground == null:
@@ -67,6 +68,15 @@ func step_bowls(h: Harness) -> void:
 				ground.game.plays_itself = true
 				while ground.game != null:
 					await h.get_tree().physics_frame
+			"catch":
+				ground.game.plays_itself = true
+				ground.game.sly = 1.0
+				while ground.game != null and not ground.game.at_it():
+					await h.get_tree().physics_frame
+				if ground.game != null:
+					ground.game.caught()
+				while ground.game != null and ground.game.bowls.fined[Bowls.THEIRS] == 0:
+					await h.get_tree().physics_frame
 
 
 ## Whom it is against today, the score, and what the hero has won of them.
@@ -75,5 +85,5 @@ func field_bowls(report: HarnessReport) -> String:
 	if ground == null:
 		return ""
 	var won := ground.rows.filter(func(row: Dictionary) -> bool: return GameState.has_seen("bowls:won:" + row["id"])).size()
-	var at := "-" if ground.game == null else "%d/%d" % ground.game.bowls.score
+	var at := "-" if ground.game == null else "%d/%d%s" % (ground.game.bowls.score + [" fined" if ground.game.bowls.fined[Bowls.THEIRS] > 0 else ""])
 	return "%s %s cups %d" % [ground.today()["id"], at, won]

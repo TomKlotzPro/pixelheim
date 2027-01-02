@@ -65,7 +65,7 @@ func lay() -> void:
 		var middle: Array = m["pips"]["middle"]
 		for index in pages:
 			on.add_child(page.stamp("shop/pip_on" if index == shelf else "shop/pip", float(middle[0]) + roundf((index - (pages - 1) / 2.0) * float(m["pips"]["step"])), middle[1]))
-		on.add_child(page.stamp("shared/more", float(middle[0]) + roundf((pages + 1) / 2.0 * float(m["pips"]["step"])) + 2.0, middle[1]))
+		on.add_child(page.stamp("shop/more", float(middle[0]) + roundf((pages + 1) / 2.0 * float(m["pips"]["step"])) + 2.0, middle[1]))
 	_cat(on)
 	if not page.resting and not page.rows.is_empty():
 		var row := page.rows[page.selected]

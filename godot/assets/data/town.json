@@ -211,11 +211,12 @@
       "tier": 3,
       "houses": [
         {
-          "rect": [53, 22, 61, 25],
+          "rect": [107, 35, 115, 38],
           "roof": "roof_teal",
-          "door": [57, 25],
-          "yard": [53, 22, 62, 26],
-          "about": "a gabled house on the east lawn, a verge between its back and Forge Lane (where the forge sends the hero out, facing south); its yard clears the two trees east of it that hid its woodpile and its roof's corner"
+          "door": [111, 38],
+          "yard": [106, 35, 116, 38],
+          "plot": true,
+          "about": "Fenn's gabled house, at the quiet end of the quarter's last street, by the pond: the green by the square, where it stood, went to Mirelle's bank (Yards.BANK)"
         },
         {"rect": [85, 13, 93, 18], "roof": "roof_slate", "door": [89, 18], "plot": true, "about": "the guildhall, on the avenue"},
         {"rect": [99, 13, 107, 18], "roof": "roof", "door": [103, 18], "plot": true, "about": "the playhouse across the street from it"},
@@ -231,7 +232,7 @@
         {"tile": "path", "rect": [95, 10, 97, 40]},
         {"tile": "path", "rect": [87, 10, 105, 11]},
         {"tile": "path", "rect": [87, 30, 103, 31]},
-        {"tile": "path", "rect": [87, 39, 103, 40]},
+        {"tile": "path", "rect": [87, 39, 113, 40]},
         {"tile": "path", "rect": [111, 20, 151, 30]},
         {"tile": "path", "rect": [127, 18, 135, 19]}
       ],
@@ -711,11 +712,11 @@
       "about": "PIX-338: Mirelle's counting table, its head here and a cell long below it, just below where she stands once settled (npcs.json's home): her ledger open on it, E there opens her bank. The City's flower beds on that side start below it. Gone once her bank stands."
     },
     "house": {
-      "about": "Town.BANK: the walls Mirelle puts up while the hero is out on the roads (Holdings.raise_bank), at every age, between the last house and the river (Yards.BANK). The room behind the door is homes_bank.json's.",
+      "about": "Town.BANK: the walls Mirelle puts up while the hero is out on the roads (Holdings.raise_bank), at every age, on the green east of the square (Yards.BANK), and the `court` of flags before them (streets.json lays it). The room behind the door is homes_bank.json's.",
       "id": "town_bank",
       "name": "Mirelle's bank",
-      "blurb": "Cut stone, a door that's mostly iron, and a coin over it. She sold the table, at a profit.",
-      "house": {"rect": [58, 28, 60, 30], "roof": "roof_slate", "door": [59, 30]}
+      "blurb": "Four columns, a green dome, and a coin over the door. Fenn sold her the ground. She sold the table, at a profit.",
+      "house": {"rect": [53, 22, 61, 25], "roof": "roof_slate", "door": [57, 25], "yard": [53, 22, 62, 28], "court": [[52, 26, 61, 26], [50, 27, 61, 27]]}
     }
   },
   "crowning": {
@@ -748,7 +749,7 @@
     ]
   },
   "egg": {
-    "about": "The dragon's egg brought to whoever has just been crowned (Brood): `hush`, the shouting stopped; `comes`, who brings it, Fafnyr once he is free, else two miners; `taken`, the hero with it; `kept`, what one finds looking at it by the hearth, a list for each night slept there, a line a day; `hatches`, its last morning; `asks` its name, `name` the one it gets from whoever has none, `named` once it has it; `shell`, what is left in the basket.",
+    "about": "The dragon's egg brought to whoever has just been crowned (Brood): `hush`, the shouting stopped; `comes`, who brings it, Fafnyr once he is free, else two miners; `taken`, the hero with it; `kept`, what one finds looking at it by the hearth, a list for each night slept there, a line a day; `hatches`, its last morning; `asks` its name, `name` the one it gets from whoever has none, `answers` once it has it; `shell`, what is left in the basket.",
     "hush": {
       "fafnyr": {"line": "Then the shouting stops.", "detail": "The hens saw it first."},
       "miners": {"line": "Then the shouting stops.", "detail": "Somebody is coming up the road, very, very slowly."}
@@ -778,7 +779,7 @@
     "asks": "It has picked you. What is it called?",
     "name": "Cinder",
     "answer": "That's its name",
-    "named": "%s. It answers to it already, when it feels like it.",
+    "answers": "%s. It answers to it already, when it feels like it.",
     "shell": "What's left of the shell. It still keeps your hands warm, so it stays."
   },
   "court": {

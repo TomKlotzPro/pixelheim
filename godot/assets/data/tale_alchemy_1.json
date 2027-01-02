@@ -1,0 +1,60 @@
+{
+  "about": "An alchemist's first seal (tale_smithing_1.json says how a lesson goes): bubbles for Pip, which drift over the square for good (BrewedLayer).",
+  "id": "alchemy_1",
+  "title": "They Burst",
+  "who": "alchemist_vex",
+  "when": [{"kind": "townTier", "tier": 2}],
+  "order": 71,
+  "trade": {"id": "alchemy", "step": 1},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "alchemist_vex",
+      "lines": [
+        "Pip has a complaint about bubbles. They burst. He's put it in writing. There's a drawing.",
+        "Make him some that don't. I won't say how. I'll stand over here and be surprised."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Which jars?",
+          "line": "Something that foams, something that holds, something that falls out of the sky. That's far too much. Forget I spoke.",
+          "to": "make"
+        },
+        {"id": "later", "label": "Another day", "line": "They'll burst without you, then.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "kid_pip",
+      "item": "everlasting_bubbles",
+      "count": 1,
+      "text": "Find Everlasting Bubbles in Vex's cauldron, and take them to Pip",
+      "made": "Take the bubbles to Pip",
+      "hint": "Something that foams, something that holds, something that falls. The bubbles take the colour of what they'd like.",
+      "lines": [
+        "(He blows. It wobbles away over the roofs. He waits for it to burst.)",
+        "(He waits.) It's still there. I can see it from HERE, and it's still there!"
+      ]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "alchemist_vex",
+      "text": "Go and see what Vex thinks",
+      "hint": "She'll have seen them go past the window.",
+      "lines": [
+        "Fourteen past my window since noon. One of them stopped and looked in.",
+        "You tasted the spoon, didn't you? Everybody does. Keep it. It's only my second best."
+      ]
+    }
+  ],
+  "after": {
+    "kid_pip": ["That one's called Gerald. He's the bossy one.", "Nell went at Gerald with a pin. He went round the pin."],
+    "mayor": ["The bubbles are not in the budget. They come to the meetings all the same."]
+  },
+  "kept": "Pip's bubbles don't burst. They have been over the square ever since, going about their business.",
+  "reward": {"xp": 60, "gold": 0}
+}

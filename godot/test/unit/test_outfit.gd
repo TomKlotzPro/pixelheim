@@ -62,7 +62,8 @@ func test_every_piece_is_drawn_and_no_two_helms_or_bodies_look_alike() -> void:
 		assert_true(HeroArt.layers({"offhand": id}).has("shield"), "%s is drawn" % id)
 	for slot: String in ["hands", "feet", "offhand"]:
 		for id: String in _worn_in(slot):
-			assert_true(Catalog.item(id).has("tint"), "%s has a colour" % id)
+			# What is woven of reeds keeps theirs.
+			assert_true(Catalog.item(id).has("tint") or Catalog.item(id).get("shape", "") == "reed", "%s has a colour" % id)
 			assert_ne(Figures.dressed("warrior", {slot: id})["sheet"], Figures.plain("warrior")["sheet"], "%s shows" % id)
 
 

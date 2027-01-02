@@ -169,6 +169,7 @@ static func _story() -> Dictionary:
 
 func _open() -> void:
 	layer = 9
+	unasked = true
 	# The letterbox has the whole canvas: the HUD steps aside until the scene
 	# ends, so no sign's plate or card stands half under a bar (PIX-368).
 	_put_hud_aside()
@@ -925,6 +926,7 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 	# Over the roofs (`fly`): Fafnyr going home.
 	if step.get("fly", false):
 		body.z_index = 50
+	_over(body, step)
 	body.add_child(sprite)
 	_animate(sprite, step)
 	if step.get("lantern", false):
@@ -969,13 +971,20 @@ func _stand(step: Dictionary, spec: Dictionary) -> void:
 
 ## Something laid in the place itself, its foot on `cell`: a `piece` of our
 ## own things, or of another `family` of them (WorldArt), sorted among its
-## houses and folk. Named, a later step of that name takes it away (`gone`).
+## houses and folk. Named, a later step of that name takes it away (`gone`),
+## or draws it along `from` one cell `to` another, over `seconds`.
 func _prop(step: Dictionary) -> void:
 	if not _placed:
 		return
 	var named := String(step.get("name", ""))
 	if step.get("gone", false):
 		(cast[named] as Node).queue_free()
+		return
+	if step.has("to"):
+		var laid := cast[named] as Node2D
+		var from := laid.position
+		var along := (_cell(step["to"]) - _cell(step["from"])) * World.TILE
+		_track(float(step["seconds"]), func(share: float) -> void: laid.position = from + along * share, laid, true, still)
 		return
 	var family := String(step.get("family", "things"))
 	var piece := WorldArt.sprite(family, step["piece"])
@@ -987,11 +996,20 @@ func _prop(step: Dictionary) -> void:
 	shines.offset = piece.offset
 	shines.material = Lights.unshaded()
 	piece.add_child(shines)
+	_over(piece, step)
 	piece.add_to_group(STAGED)
 	piece.add_to_group("decor")
 	world.actors.add_child(piece)
 	if named != "":
 		cast[named] = piece
+
+
+## In a house that stands whole (`over`: a burnt one with no doorway, Maren's):
+## one picture, sorted by its near wall, it hid whoever was in it, and its
+## smoke went over their faces.
+func _over(node: Node2D, step: Dictionary) -> void:
+	if step.get("over", false):
+		node.z_index = 7
 
 
 ## A dream's look over the real place (PIX-577): the corners fall into the

@@ -107,7 +107,7 @@
     {
       "id": "town_pairs",
       "mapId": "town",
-      "door": [57, 25],
+      "door": [111, 38],
       "name": "Fenn's house",
       "says": "Fenn's house. Everything in it is for sale, or half of it.",
       "size": [23, 12],

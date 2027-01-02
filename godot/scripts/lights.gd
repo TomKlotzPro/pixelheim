@@ -188,6 +188,11 @@ static func held(pack: InventoryState) -> bool:
 	return carried(pack.items) or "left_on" in pack.worn_quirks()
 
 
+## Whether the hero has one at all, were it put away at home.
+static func owned(pack: InventoryState, house: Dictionary) -> bool:
+	return held(pack) or carried(house["storage"])
+
+
 ## Whether a pack's `items` hold a lantern (PIX-530; Liane's too, PIX-535).
 static func carried(items: Dictionary) -> bool:
 	return LANTERNS.any(func(id: String) -> bool: return int(items.get(id, 0)) > 0)

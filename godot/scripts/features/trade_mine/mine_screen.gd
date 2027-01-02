@@ -112,6 +112,7 @@ func _open() -> void:
 	_rock_piece(0)
 	over = Over.new()
 	over.of = self
+	over.material = arms(0.45)
 	_put_on(over)
 	at = ledge(hand)
 	lamp = at
@@ -482,8 +483,13 @@ func _lays(delta: float) -> void:
 		close()
 
 
+## Whether E may end it: all it held is laid down.
+func laid() -> bool:
+	return doing == SHOWN and shown > 0.9 + int(row["count"][rock.grade()]) * LAYS_S
+
+
 func _enough() -> void:
-	if shown > 0.9 + int(row["count"][rock.grade()]) * LAYS_S:
+	if laid():
 		close()
 
 
@@ -614,7 +620,7 @@ func _keys_now() -> String:
 		STRIKING:
 			return "{key:interact}  hold, then let go      Esc  leave"
 		SHOWN:
-			return "{key:interact}  go on"
+			return "{key:interact}  go on" if laid() else ""
 	return ""
 
 

@@ -190,7 +190,7 @@ static func is_mending(item: Dictionary) -> bool:
 
 ## Whether `item` is drunk or eaten at all.
 static func is_taken(item: Dictionary) -> bool:
-	return item.has("restoreHp") or item.has("restoreMp") or item.has("cures") or item.has("opens")
+	return item.has("restoreHp") or item.has("restoreMp") or item.has("cures") or item.has("opens") or item.has("drunk")
 
 
 ## The potions carried that give `what` ("restoreHp", what the heal key
@@ -276,6 +276,8 @@ func put_quick(item_id: String, slot: int) -> bool:
 func needless(item: Dictionary, ailing: Array) -> String:
 	if item.has("opens"):
 		return NightGoods.refuses(item["opens"])
+	if item.has("drunk"):
+		return Text.t("One at a time. The last one is still at work.") if Brewing.under(item["drunk"], owner.hero, owner.world.steps) else ""
 	var hurt: bool = item.has("restoreHp") and owner.hero.hp < int(owner.hero.stats["maxHp"])
 	var spent: bool = item.has("restoreMp") and owner.hero.mp < int(owner.hero.stats["maxMp"])
 	if hurt or spent or item.get("cures", "") in ailing:
@@ -296,7 +298,8 @@ func carry_capacity() -> int:
 ## (Figures.dressed), with `trying` (slot -> item id) on instead: the counter's
 ## card (PIX-336).
 func hero_art(trying := {}) -> Dictionary:
-	return Figures.dressed(owner.hero.role_id, owner.pack.worn_items().merged(trying, true), owner.hero.look)
+	var beard := {"beard": "borrowed"} if Brewing.under("beard", owner.hero, owner.world.steps) else {}
+	return Figures.dressed(owner.hero.role_id, owner.pack.worn_items().merged(trying, true), owner.hero.look.merged(beard))
 
 
 ## And in the book (HeroDoll.wear).
@@ -380,6 +383,10 @@ func use_item(item_id: String, ailing: Array = []) -> Dictionary:
 	if item.has("opens"):
 		owner.pack_changed()
 		return {"used": true, "text": NightGoods.open(item["opens"]), "cures": ""}
+	if item.has("drunk"):
+		Brewing.drink(item["drunk"], owner.hero, owner.world.steps)
+		owner.pack_changed()
+		return {"used": true, "text": Text.doc("brewing")["tastes"][item["drunk"]], "cures": ""}
 	var parts: Array[String] = []
 	if item.has("restoreHp"):
 		var healed := mini(int(owner.hero.stats["maxHp"]), owner.hero.hp + mends(item)) - owner.hero.hp
@@ -435,6 +442,15 @@ func rest_at_inn(until := 0) -> String:
 	# Saved as they wake, rested too: the quill and "Saved" (PIX-302 step 4).
 	owner.save_now(owner.SLEPT)
 	return line
+
+
+## The night that was in a bottle (Brewing): wherever one is, whole by the morning. Its line.
+func sleep_it_off() -> String:
+	owner.make_whole()
+	owner.spoils.wake_the_wilds()
+	sleep_till()
+	owner.pack_changed()
+	return Text.t("It's morning. You slept standing up, and nobody heard you snore.")
 
 
 ## A moment on a waystation's bench by its ember lamp (PIX-322): whole

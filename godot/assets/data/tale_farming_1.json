@@ -1,0 +1,65 @@
+{
+  "id": "farming_1",
+  "title": "Perrine's Bread, Standing Up",
+  "who": "villager_bram",
+  "trade": {"id": "farming", "step": 1},
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 66,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "villager_bram",
+      "lines": [
+        "That's Perrine's bread you're looking at, over there. It's still standing up, that's all.",
+        "The scythe's on the fence. It does the work, and you agree with it. Mind who lives in there."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll take the scythe", "line": "Let it come back, let it go. You're not chopping. It isn't a quarrel.", "to": "mow"},
+        {"id": "later", "label": "Another day", "line": "It'll keep. It's wheat. Standing there is what it's good at.", "to": ""}
+      ]
+    },
+    {
+      "id": "mow",
+      "do": "own",
+      "text": "Cut the wheat by the river with Bram's scythe",
+      "hint": "The scythe leans on the fence by the field, across the bridge. It swings by itself. Press when it's all the way back.",
+      "at": {"mapId": "town", "cell": [76, 22]},
+      "choices": [{"id": "well", "label": "A tuft left standing", "line": "", "to": "judged"}, {"id": "ill", "label": "All of it", "line": "", "to": "roof"}]
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "villager_bram",
+      "needs": {"beat": "mow", "answer": "well"},
+      "text": "Tell Bram the wheat is down",
+      "hint": "He has been at the gate the whole time. He'll say he was passing.",
+      "lines": [
+        "You left the quail her tuft. That's one sheaf short. ...It's the right number, one short.",
+        "Perrine's hung one over her door. She says it's for luck. It's so that I'll see it from here."
+      ]
+    },
+    {
+      "id": "roof",
+      "do": "talk",
+      "with": "villager_bram",
+      "needs": {"beat": "mow", "answer": "ill"},
+      "text": "Tell Bram the wheat is down",
+      "hint": "He has heard already. There's a quail who tells everybody.",
+      "lines": [
+        "You went through the quail's roof. She's told me. She's told the duck. It'll be all over the river.",
+        "I've found them room under the cart. ...They're good swathes, mind. Next year you'll go round her."
+      ]
+    }
+  ],
+  "talk": {"mow": {"villager_bram": ["It's on the fence, across the bridge. If your back hurts, that's you working. Let the scythe do it."]}},
+  "after": {
+    "villager_bram": [
+      "I grow it, you cut it, she bakes it. Nobody ever thanks the rain.",
+      "It comes back by itself, wheat. You needn't worry about it. I do that."
+    ],
+    "perrine": ["That's your sheaf over the door. It sheds in the dough. People have started asking for it."]
+  },
+  "kept": "There's a sheaf over Perrine's door, and it sheds in the dough.",
+  "reward": {"xp": 150, "gold": 0, "item": ""}
+}

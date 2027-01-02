@@ -50,12 +50,22 @@ LINEN = ramp("fff6e0 e8dac6 bcabac 87798c")
 MOSS = ramp("b7a56c 7d7049 585144 38333c")
 EARTH = ramp("a98f78 75604f 514142 352b36")
 LEATHER = ramp("d79c60 96603c 684036 41282f")
-RED = ramp("ee6a46 c0392f 8a2636 521a30")
+# The cloth of their scarf and of their cloak: the red it is drawn in, and what it is dyed (the country's cloths, kit.py's
+# DYES), each in the four reds there are: the scarf's, the crown's mantle's, a knight's and the crown's guard's. Where the
+# lamp makes one tone of two reds' shades, they are dyed alike.
+CLOTHS = {
+    "red": [ramp("ee6a46 c0392f 8a2636 521a30"), ramp("e4603f b42f30 7e2236 4a1830"), ramp("dc6a6c a03040 722238 481830"), ramp("e8705a bc3640 84263a 501a30")],
+    "blue": [ramp("86b4de 4273b0 2d4c8a 1e2a5c"), ramp("7aa8d6 3a68a6 28447e 1a2452"), ramp("8fb2da 4a70a6 28447e 1a2452"), ramp("8ab4dc 4270ae 2d4c8a 1e2a5c")],
+    "green": [ramp("93b65c 4c8247 2c5d48 1b3a40"), ramp("86aa54 437640 275440 173438"), ramp("9ab468 547e4c 275440 173438"), ramp("94b460 4c7e48 2c5d48 1b3a40")],
+    "plum": [ramp("b88cc0 7a4c84 532c62 33193f"), ramp("ac80b6 6e4278 482656 2c1638"), ramp("b690ba 7c5484 482656 2c1638"), ramp("b88ebe 7a4e82 532c62 33193f")],
+}
+RED, VELVET, GULES, GUARD = (list(tones) for tones in CLOTHS["red"])
 BRASS = ramp("ffe6a0 d9a441 96663a 5a3a30")
 PAGE = ramp("fffaea f6e8c4 d8bd8c b99a6c")
 WOOD = ramp("d8a670 9c6c46 6e4838 452e30")
 IRON = ramp("eceaf0 b4b3c0 7f7d92 4c4862")
 SLATE = ramp("98a0b6 626a84 464a62 30304a")
+WOVEN, BOUND = ramp("e8de98 c9c270 a39c54 7b7643 555039"), ramp("dfac7b bd8356 97603f 6d3c40")
 TEAL = ramp("86c4c4 3f8389 2b5a66 1f3a48")
 COPPER = ramp("e0a070 a8623e 74402f 4a2a2a")
 GREEN = ramp("a2b878 66814e 47603e 2f4032")
@@ -1581,7 +1591,7 @@ OVER_ARM = [(107, 52), (98, 51), (89, 57), (80, 73), (73, 94), (66, 118), (57, 1
 def royal(gown):
     """The crown's mantle, by the village's weaver: red cloth to the heels, a gold hem, winter fur over the shoulders. Under it a
     blue tunic and a courier's trousers, or a gown to the ground; and on the hem, already, the road's mud."""
-    cloth, blue = ramp("e4603f b42f30 7e2236 4a1830"), ramp("7c96d0 3f5aa4 2c3f7e 1e2856")
+    cloth, blue = VELVET, ramp("7c96d0 3f5aa4 2c3f7e 1e2856")
 
     def trimmed(p, m, deep=4):
         """Gold along the foot of `m`."""
@@ -2093,6 +2103,21 @@ def buckler(p):
     p.put({q for q in stroke([(148, 83), (151.6, 87), (155.6, 82)])}, RED[3], b)
 
 
+def reed(p):
+    """Marsh reeds over and under on a hoop, lashed to it at four points: the hero's own, as
+    tools/hand/icons_shields.py has it in the pack."""
+    hoop, m = cel(p, oval(151, 85, 17, 19), BOUND, turn=2), oval(151, 85, 13.4, 15.4)
+    p.put(near(m), INK, hoop)
+    for x, y in m:
+        across = ((x - 137) // 5 + (y - 69) // 5) % 2
+        along, end = ((y - 69) % 5, (x - 137) % 5) if across else ((x - 137) % 5, (y - 69) % 5)
+        p.put({(x, y)}, WOVEN[min((0, 1, 1, 2, 4)[along] + (end == 4) + ((x - 6, y + 4) not in m), 4)])
+    for a in (45, 135, 225, 315):
+        lash = oval(151 + 15.4 * math.cos(math.radians(a)), 85 + 17.2 * math.sin(math.radians(a)), 2.4, 2.4) & hoop
+        p.put(near(lash) & hoop, INK)
+        p.put(lash, WOVEN[0 if a > 180 else 1])
+
+
 def round_shield(p):
     """Planks in an iron hoop, and a boss over the fist."""
     outer = oval(151, 86, 20, 21)
@@ -2238,7 +2263,7 @@ def door(p):
 
 WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand,
            "greatsword": greatsword, "spear": spear, "mace": mace, "rapier": rapier, "scythe": scythe, "crossbow": crossbow}
-SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "round": round_shield, "heater": heater, "tome": tome, "door": door, "mantle": mantle}
+SHIELDS = {"buckler": buckler, "reed": reed, "kite": kite, "tower": tower, "round": round_shield, "heater": heater, "tome": tome, "door": door, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
@@ -2293,7 +2318,7 @@ BODIES = {
     "Warrior-Scaled": (plate, JADE, ramp("f0c698 bf8656 865840 563634"), COPPER, touch_none, True),
     "Warrior-Gilded": (plate, ramp("fbf8f2 d2d0da 9c98ac 646079"), BRASS, NIGHT, touch_gilded),
     "Guard-Dawn": (plate, ENAMEL, BRASS, ramp("fdec94 f0c24a c88a34 885030"), touch_dawn),
-    "Guard-Crown": (plate, BRIGHT, BRASS, ramp("e8705a bc3640 84263a 501a30"), touch_crown),
+    "Guard-Crown": (plate, BRIGHT, BRASS, GUARD, touch_crown),
     "Warrior-Blackiron": (plate, BLACK, ramp("ffc87c d07838 8c4a2c 542a24"), ramp("b4583e 7c3228 522026 301620"), touch_ember, False, True),
     "Guard-Runic": (guard, ramp("cfd0e2 9092ae 626482 40405c"), VIOLET, badge_rune, ramp("efe6ff b79ae8 8464b8 543c7c")),
     "Guard-Warden": (guard, STEEL, TEAL, badge_lantern),
@@ -2303,8 +2328,64 @@ BODIES = {
     "Wild-Fen": (robe, ramp("6f8f5c 45664c 2c4a42 1b3036"), REED[1:] + REED[3:], REED, touch_fen, False, reeds),
     "Own-Mantle": (royal, False),
     "Own-Gown": (royal, True),
-    "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), ramp("dc6a6c a03040 722238 481830"), badge_crown),
+    "Guard-Knight": (guard, ramp("fcf9f4 d0cdd5 9b97a9 635f77"), GULES, badge_crown),
 }
+
+
+# One's own cloak (hero.json has the small one): the cloth, and on other sheets what is of the other cloth, its lining's edge and its
+# hem, and the emblem in thread. Over the shoulders too, but for who has plates there.
+THREAD = {
+    "letter": ["yYYYYYYYy", "YyYYYYYyY", "YYyYYYyYY", "YYYyYyYYY", "YYYYyYYYY", "YYYYYYYYY", "ddddddddd"],
+    "crown": ["..Y...Y..", "Y.YY.YY.Y", "YYYYYYYYY", "yYYYYYYYy", ".yyyyyyy.", ".........", ".ddddddd."],
+    "flame": ["....Y....", "...YY....", "...YYY...", "..YYYY.Y.", ".YYYyYYY.", ".YYyyyYY.", ".YYyyyYYd", "..YYyYYd.", "...dddd.."],
+    "tower": ["YY.YYY.yd", "YY.YYY.yd", "YYYYYYyyd", ".YYYYyyd.", ".YYddyyd.", ".YYddyyd.", ".YYYYyyd.", ".YYYYyyd.", "YYYYYyyyd"],
+    "feather": ["......YYy", "....YYYyy", "...YYYyyy", "..YYYyYy.", ".YYYyYYy.", ".YYyYYy..", ".YyYYy...", "..dyy....", ".d.......", "d........"],
+}
+
+
+def own_hem(m, deep=4):
+    return {q for q in m if (q[0], q[1] + deep) not in m and q[1] > 90}
+
+
+def own_cloak(p):
+    cloak(p, VELVET)
+
+
+def own_trim(p):
+    """What of it is of the other cloth: the hem, its light edge, and the far side, where one sees the lining."""
+    q = sheet()
+    cloak(q, VELVET)
+    whole = sheet()
+    tail(whole)
+    m = {xy for xy in q.px if xy not in whole.px}
+    hem = own_hem(m, 5)
+    p.put(hem, VELVET[1])
+    p.put({(x, y) for x, y in hem if (x, y - 1) not in hem}, VELVET[0])
+    p.put({(x, y) for x, y in hem if (x, y + 2) not in hem}, VELVET[2])
+
+
+def own_thread(p, name):
+    at = {(73 + i - j // 4, 112 + j): ch for j, row in enumerate(THREAD[name]) for i, ch in enumerate(row) if ch != "."}
+    p.put(near(set(at)), VELVET[3])
+    for spot, ch in at.items():
+        p.put({spot}, BRASS["Yyd".index(ch)])
+
+
+def own_layers():
+    out = {"cloak/own_wind": painted(own_cloak).image(), "cloak/own_trim_wind": bare(own_trim), "cloak/own_cape": painted(own_cape).image(),
+           "cloak/own_cape_arm": painted(own_cape, False).image()}
+    return {**out, **{"cloak/%s_wind" % name: bare(own_thread, name) for name in THREAD}}
+
+
+def plated():
+    """Whose shoulders one's own cloak leaves as they are."""
+    return [name for name, (make, *_) in BODIES.items() if make in (plate, guard)]
+
+
+def own_cape(p, far=True):
+    cape(p, VELVET, far)
+    if not far:
+        clasp(p, 109, 55)
 
 
 # The files.
@@ -2361,45 +2442,57 @@ def bare_skin():
 
 
 def dyes(art, cut=lambda art, other: (art, other)):
-    """What each tone of `art`'s heads and hands turns to in another skin or hair: {"skin": {"tan": {from: to}}, "hair": ...}.
+    """What each tone of `art`'s heads and hands turns to in another skin or hair, and of its bodies and its bag in another
+    cloth: {"skin": {"tan": {from: to}}, "hair": ..., "cloth": ...}.
     `cut`: what is made of a drawing, and of itself in other colours, before they are compared (first_art.py)."""
-    out = {"skin": {}, "hair": {}}
-    for kind, name in [("skin", n) for n in list(SKINS)[1:]] + [("hair", n) for n in list(HAIRS)[1:]]:
+    out = {"skin": {}, "hair": {}, "cloth": {}}
+    for kind, name in [("skin", n) for n in list(SKINS)[1:]] + [("hair", n) for n in list(HAIRS)[1:]] + [("cloth", n) for n in list(CLOTHS)[1:]]:
         put_on(**{kind: name})
-        out[kind][name] = paired([cut(art[layer], other) for layer, other in {**heads(), **bare_skin()}.items()])
+        out[kind][name] = paired([cut(art[layer], other) for layer, other in (clothes() if kind == "cloth" else {**heads(), **bare_skin()}).items()])
     put_on()
     return out
 
 
-def put_on(skin="skin", hair="chestnut"):
+def put_on(skin="skin", hair="chestnut", cloth="red"):
     global SKIN, NECK_SKIN, LIPS, LIDS, SHADE, HAIR
     SKIN, NECK_SKIN, LIPS, LIDS, SHADE = SKINS[skin]
     HAIR = HAIRS[hair]
+    for red, tones in zip((RED, VELVET, GULES, GUARD), CLOTHS[cloth]):
+        red[:] = tones
 
 
 def paired(pictures):
-    """The tones of the first of each pair that are others in the second. A tone must turn to one only."""
+    """The tones of the first of each pair that are others in the second. A tone must turn to one only, or to two no eye can
+    tell apart."""
     into = {}
     for a, b in pictures:
         for p, q in zip(a.getdata(), b.getdata()):
-            if p[3] and into.setdefault("%02x%02x%02x" % p[:3], "%02x%02x%02x" % q[:3]) != "%02x%02x%02x" % q[:3]:
-                sys.exit("%02x%02x%02x is both %s and %02x%02x%02x" % (*p[:3], into["%02x%02x%02x" % p[:3]], *q[:3]))
-    return {p: q for p, q in into.items() if p != q}
+            if p[3] and max(abs(i - j) for i, j in zip(into.setdefault(p[:3], q[:3]), q)) > 4:
+                sys.exit("%02x%02x%02x is both %02x%02x%02x and %02x%02x%02x" % (*p[:3], *into[p[:3]], *q[:3]))
+    return {"%02x%02x%02x" % p: "%02x%02x%02x" % q for p, q in into.items() if p != q}
+
+
+def clothes():
+    """What of them their own cloth shows on."""
+    out = {"satchel": painted(satchel).image()}
+    for name, (make, *look) in BODIES.items():
+        for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
+            out["body/" + name + end] = p.image()
+    return {**out, **own_layers()}
 
 
 def layers():
-    out = {**bare_skin(), **heads(), "satchel": painted(satchel).image(), "shield/none_held": held(letter).image(),
+    out = {**bare_skin(), **heads(), **clothes(), "shield/none_held": held(letter).image(),
            "shield/orb_held": held(orb).image(), "shield/orb_mark": bare(orb_mark),
            "shield/lamp_held": held(lamp).image(), "shield/lamp_mark": bare(lamp_mark),
            "shield/jar_held": held(jar).image(), "shield/jar_mark": bare(jar_mark), "hands/glove": held(lambda p: hands(p, METAL, True)).image(),
            "feet/plain": painted(feet, LEATHER).image(), "feet/boot": held(lambda p: feet(p, METAL, True)).image()}
-    for name, (make, *look) in BODIES.items():
-        for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
-            out["body/" + name + end] = p.image()
     for name, paint in WEAPONS.items():
         out["weapon/%s_metal" % name], out["weapon/%s_rest" % name] = split(held(paint, sparks if name == "wand" else None))
     for name, paint in SHIELDS.items():
-        out["shield/" + name], out["shield/%s_mark" % name] = split(held(paint))
+        dyed, kept = split(held(paint))
+        out.update({"shield/" + name: dyed} if dyed.getbbox() else {})  # the reeds keep their own colour
+        out["shield/%s_mark" % name] = kept
     return out
 
 
@@ -2408,19 +2501,25 @@ ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers fr
          "shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's "
          "tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. "
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
-         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. "
+         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends; {cloak}, {emblem} "
+         "and {cape}: one's own cloak, in its place, what is sewn on it, and its shoulders but for who has plates there ('plated'). "
          "A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone "
-         "of the heads, the bare hands and the blink turns to in another skin or hair. `stand`: the `order` and the `at` of the "
+         "of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the "
          "same clothes on an armour stand, nobody in them (tools/doll_stand.py).")
 ORDER = [
     {"layer": "body/{body}_wind"},
+    {"layer": "cloak/{cloak}_wind"},
+    {"layer": "cloak/{cloak}_trim_wind"},
+    {"layer": "cloak/{emblem}_wind"},
     {"layer": "body/{body}_back"},
     {"layer": "feet/{feet}", "tint": "feet", "lighten": 0.22},
     {"layer": "body/{body}"},
+    {"layer": "cloak/{cape}_cape"},
     {"layer": "satchel"},
     {"layer": "weapon/{weapon}_rest"},
     {"layer": "weapon/{weapon}_metal", "tint": "weapon", "lighten": 0.18},
     {"layer": "body/{body}_arm"},
+    {"layer": "cloak/{cape}_cape_arm"},
     {"layer": "shield/{shield}_held", "tint": "offhand", "lighten": 0.2},
     {"layer": "hands/{hands}", "tint": "hands", "lighten": 0.22},
     {"layer": "shield/{shield}", "tint": "offhand", "lighten": 0.2},
@@ -2473,7 +2572,7 @@ def main(folder):
             places[name] = list(corner[:2])
     on_stand.update(doll_stand.leant(at, art))
     with open(os.path.join(folder, "doll.json"), "w") as out:
-        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art), "stand": {"order": doll_stand.ORDER, "at": on_stand}}, out, indent=1)
+        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art), "plated": plated(), "stand": {"order": doll_stand.ORDER, "at": on_stand}}, out, indent=1)
 
 
 if __name__ == "__main__":

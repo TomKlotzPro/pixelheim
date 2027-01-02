@@ -147,11 +147,25 @@ func name_place(map: MapData, cell: Vector2i, quiet := false) -> void:
 ## read stays noted (« The Old Kings' Hoard » came three times on its floor,
 ## a fight after a fight, the last over the king's face).
 func give_way_to_a_fight() -> void:
-	if is_instance_valid(place_card) and not place_card.is_queued_for_deletion() and not _place_before.is_empty() and hud.world.foes != null and hud.world.foes.in_fight():
+	if hud.world.foes != null and hud.world.foes.in_fight():
+		give_way()
+
+
+## The card down, unnoted if nobody has had time to read it: also as somebody speaks
+## (the Far Isle's stood on over the letter in its post box).
+func give_way() -> void:
+	if is_instance_valid(place_card) and not place_card.is_queued_for_deletion() and not _place_before.is_empty():
 		if GameClock.seconds() - _place_at < CARD_READ_S:
 			place_was = _place_before[0]
 			place_shown = _place_before[1]
 		_drop_place_card()
+
+
+## Any other card (the day's, a victory's) is held as the world is while somebody speaks, and
+## stood over them: aside until they have spoken.
+func step_aside(aside: bool) -> void:
+	if card_up():
+		last_card.visible = not aside
 
 
 ## Forgets where the hero has been named and takes its card down at once

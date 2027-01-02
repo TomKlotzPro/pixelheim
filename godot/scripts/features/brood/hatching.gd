@@ -148,7 +148,7 @@ func ask() -> void:
 		Brood.hatch(GameState.settlement, called)
 		GameState.save_now()
 		Sound.play("quest_done")
-		world.messages.flash(String(Brood.words()["named"]) % called)
+		world.messages.flash(String(Brood.words()["answers"]) % called)
 		queue_free()
 		Basket.keep(world.view)
 	world.add_child(page)

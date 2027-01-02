@@ -294,17 +294,24 @@ static func birth() -> Dictionary:
 
 
 ## The colours it hangs, a cloth and what is on it, as the pictures end
-## (`standard_red_crown`): the village's own letter before the crown, the crown's
-## until the country has chosen.
+## (`standard_red_crown`): the village's own letter on its red before the crown,
+## the crown's until the country has chosen.
 static func flag(settlement: SettlementState) -> String:
-	return "%s_%s" % [country(settlement).get("cloth", "red"), country(settlement).get("device", "crown" if GameState.has_seen(Crowning.CROWNED) else LETTER)]
+	var device: String = country(settlement).get("device", "crown" if GameState.has_seen(Crowning.CROWNED) else LETTER)
+	return "%s_%s" % ["red" if device == LETTER else cloth(settlement), device]
+
+
+## The cloth whoever serves the hero wears: the country's once it has chosen,
+## till then the one the hero cut their own cloak from (Tailoring).
+static func cloth(settlement: SettlementState) -> String:
+	return country(settlement).get("cloth", GameState.hero.look.get("cloth", HeroArt.CLOTHS[0]))
 
 
 ## `piece` as `drawn` (a sheet's facts) has it with that flag's sign or in its
 ## cloth, itself where it has no such picture: the crown's red is what most of
 ## them come in.
 static func clothed(piece: String, drawn: Dictionary, settlement: SettlementState) -> String:
-	for worn: String in [flag(settlement).get_slice("_", 1), flag(settlement).get_slice("_", 0)]:
+	for worn: String in [flag(settlement).get_slice("_", 1), cloth(settlement)]:
 		if drawn.has("%s_%s" % [piece, worn]):
 			return "%s_%s" % [piece, worn]
 	return piece

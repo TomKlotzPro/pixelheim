@@ -92,6 +92,9 @@ Each is one line in a table and one function. In a feature's folder the files ha
 A flow gives the same report on any machine, alone or in a crowd, in a window or not. When it doesn't, the game has a bug.
 
 - Nothing the game decides may read what was drawn, nor the machine's time. The rule for clocks and dice is in `SKILL.md`.
+- `--tale id:beat` records no answer: write `id:beat=answer` where what follows asks for one.
+- `i18n.py --help` runs for real and rewrites the locale.
+- `play.py` takes harness flags as one word: `"--flags=--town-tier 2 --day 3"`.
 - Work cut over frames is counted in units in a harness run, never timed (`Slicer.counted`).
 - **Look-only flows run ten to a Godot.** A new static that holds a run's state has to be put back in `HarnessBoot._reboot`. A flow that fails only among others: run them with `FLOWS_BATCH=1` and compare.
 - **A run that leaks at quit fails.** A node that is made goes in the tree or is freed: decide to draw nothing before `Sprite2D.new()`, not after.

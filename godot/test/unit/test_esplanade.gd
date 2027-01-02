@@ -83,9 +83,13 @@ func test_the_middle_is_free_and_the_sides_are_a_pair() -> void:
 	for row: int in [18, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32]:
 		for x in range(Esplanade.AXIS - 2, Esplanade.AXIS + 3):
 			assert_does_not_have(taken, Vector2i(x, row), "the middle, free at %d,%d" % [x, row])
-	# But for the avenue's lamps, and the barrow where the second orange tree should be.
+	# But for the avenue's lamps, the barrow with no orange tree in it, and a bed: across
+	# from it is Fenn's own garden.
 	var odd := taken.keys().filter(func(cell: Vector2i) -> bool: return cell.x > 100 and not taken.has(Vector2i(2 * Esplanade.AXIS - cell.x, cell.y)))
-	assert_eq(odd.map(func(cell: Vector2i) -> String: return taken[cell]), ["barrow"], "one thing out of place")
+	var names := {}
+	for cell: Vector2i in odd:
+		names[taken[cell]] = true
+	assert_eq(names.keys(), ["barrow", "bed_1"], "two things with nothing across from them")
 
 
 func test_every_one_is_walked_round() -> void:

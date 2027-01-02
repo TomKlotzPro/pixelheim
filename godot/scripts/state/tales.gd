@@ -14,15 +14,30 @@ extends RefCounted
 const GameStateScript := preload("res://scripts/state/game_state.gd")
 ## Every tale, sorted. One whose file isn't there yet is simply not a tale.
 const IDS := [
+	"alchemy_1",
+	"alchemy_2",
+	"alchemy_3",
 	"back_pay",
 	"bakery",
 	"boat",
 	"cheese",
+	"cooking_1",
+	"cooking_2",
+	"cooking_3",
 	"dance",
 	"den",
 	"dinner",
 	"dog",
 	"duet",
+	"farming_1",
+	"farming_2",
+	"farming_3",
+	"fishing_1",
+	"fishing_2",
+	"fishing_3",
+	"foraging_1",
+	"foraging_2",
+	"foraging_3",
 	"geraniums",
 	"hessa",
 	"isle_gulls",
@@ -38,6 +53,9 @@ const IDS := [
 	"mining_3",
 	"pirates",
 	"play",
+	"sewing_1",
+	"sewing_2",
+	"sewing_3",
 	"smithing_1",
 	"smithing_2",
 	"smithing_3",
@@ -344,6 +362,9 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		now = LostLetters.lead(now, state)
 	var title: String = by_id(id)["title"]
 	var step: String = now.get("text", title)
+	# What was to be made first is made: only the way there is left.
+	if now.has("made") and _in_hand(now, state):
+		step = now["made"]
 	var out := {}
 	var wait := mornings(id, state)
 	if wait > 0 or now["do"] == "wait":
@@ -355,7 +376,7 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 		# Or to whoever its own feature has the hero look for (`seek`).
 		out = Bearing.at_person(title, step, now.get("with", kept(id, "seek", state, "")), state.progression, state.settlement)
 	else:
-		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now))
+		out = Bearing.at_place(title, step, now.get("at", {}).get("mapId", ""), cell(now, state))
 	# How far along it is, for a beat that counts (`progress`, as Bearing's).
 	return out.merged({"row": KEY + id, "teller": by_id(id)["who"], "hint": " ".join([now.get("hint", ""), _left(id, now, state)]).strip_edges()}).merged({"progress": now.get("progress", out["progress"])}, true)
 
@@ -378,9 +399,14 @@ static func leads(state: GameStateScript) -> Array[Dictionary]:
 	return out
 
 
-## The cell a beat is at, Bearing.NOWHERE for one that is at none.
-static func cell(beat: Dictionary) -> Vector2i:
-	var pair: Array = beat.get("at", {}).get("cell", [-1, -1])
+## The cell a beat is at, Bearing.NOWHERE for one that is at none; where it is instead
+## once a work stands on its ground (its `once`: {work: cell}).
+static func cell(beat: Dictionary, state: GameStateScript = null) -> Vector2i:
+	var at: Dictionary = beat.get("at", {})
+	var pair: Array = at.get("cell", [-1, -1])
+	for work: String in at.get("once", {}) if state != null else {}:
+		if work in state.settlement.projects:
+			pair = at["once"][work]
 	return Vector2i(int(pair[0]), int(pair[1]))
 
 

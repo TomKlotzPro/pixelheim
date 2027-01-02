@@ -1,0 +1,3 @@
+# The great fish's harness flag: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--great | <fish[:play|held|bot[:s|lost]]> | that great fish on the line (LineScreen), what it is fond of in the bag; bot plays it to its end, bot:9 its first nine seconds alone, bot:lost never gives and loses it, held has it held up; the report's great= | great | 663

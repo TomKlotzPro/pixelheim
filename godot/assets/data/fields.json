@@ -1,0 +1,37 @@
+{
+  "about": "The fields (Reaping, features/trade_fields/). `fields`: each `area` of wheat ([x, y, wide, high] on its map) the scythe takes, `scythe` the fence it leans on, `stooks` where its sheaves stand up afterwards, `pays` Bram's share by the grade; and, whenever it is gold again, `for` whom it is asked, in what words (`asks`) and `why`. `says`: what is read off the scythe by what the field is at, and what Bram says from the end of the row. `strip`, the bank below the south street sown for the third piece: the middle of each three cells one handful covers. `ewe`, for the second, the grass in front of the flock where one of them won't be shorn, `moved` by the river once the crown's gardens are laid there.",
+  "fields": [
+    {
+      "id": "brams_wheat",
+      "mapId": "town",
+      "area": [73, 24, 8, 6],
+      "scythe": [77, 23],
+      "stooks": [[74, 25], [77, 26], [79, 25], [75, 28], [78, 28]],
+      "pays": [12, 24, 40],
+      "for": "perrine",
+      "asks": "Cut the wheat by the river for Perrine",
+      "why": "She's on her last sack. She's counting it out loud, by the window."
+    }
+  ],
+  "strip": {"mapId": "town", "at": [[42, 35], [45, 35], [48, 35]], "tale": "farming_3"},
+  "ewe": {"mapId": "town", "pen": [51, 31.9, 4, 0.8], "moved": [60.6, 33, 3.2, 0.9], "tale": "farming_2"},
+  "says": {
+    "untaught": "Bram's scythe. It's older than the fence, and it knows the way round the field.",
+    "dark": "Not in the dark. There's a quail in there, and there are your feet.",
+    "stooks": "Cut, and standing up to dry. There's nothing to do here. It's a good feeling.",
+    "bare": "Bare. Bram's cart has been. The field is thinking.",
+    "green": "Green. It's coming along. It doesn't need anybody to look at it.",
+    "pace": "At your own pace. It's been standing there since April.",
+    "tickled": "Let it come all the way back first. You've only tickled it.",
+    "quail": "A quail. She'd like one tuft left standing. Wait, and it's hers.",
+    "stays": "One tuft left standing. It's let.",
+    "fled": "That was her roof. They'll be living under my cart, then.",
+    "home": "There. You can see home from here.",
+    "wool": "She looks at you as if you'd come about the wool.",
+    "offended": "She turns her back. It's a much smaller back.",
+    "tail": "From the tail to the ear, and no talking.",
+    "breath": "There's the ear. Let go. You're a tree.",
+    "kicked": "That was her opinion.",
+    "shorn": "(She looks at the fleece. She looks at you. She'll remember.)"
+  }
+}

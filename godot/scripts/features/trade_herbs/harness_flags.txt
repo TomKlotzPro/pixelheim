@@ -1,0 +1,4 @@
+--pressed | <ids>, nine, all | those plants with manners already in the herbarium; `nine`: all but the last one
+--garden | <days> | Hessa's garden of remedies sown so many days since
+--herb | <id>[:bot][:seconds] | beside that plant where it grows, for so long; `bot`: picked by itself in its own way, to its sheet | herb | 683
+--sheet | <id> | that sheet of the herbarium, open | sheet | 682
