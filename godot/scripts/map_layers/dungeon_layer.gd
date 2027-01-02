@@ -41,7 +41,7 @@ const WAY_OUT_PLATE := 4.0
 ## pixels: a way on was the darkest thing in the room.
 const STAIR_HUE := {
 	"sea": Color(0.45, 0.95, 0.85), "mine": Color(1.0, 0.72, 0.36), "crypt": Color(0.72, 0.9, 0.5),
-	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42), "noon": Color(1.0, 0.94, 0.72), "coin": Color(1.0, 0.84, 0.42),
+	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42), "noon": Color(1.0, 0.94, 0.72), "coin": Color(1.0, 0.84, 0.42), "wax": Color(1.0, 0.7, 0.42),
 }
 const STAIR_REACH := 56.0
 const STAIR_ENERGY := 0.5
@@ -279,8 +279,11 @@ static func light_lamps(view: MapView, root: Node2D, lamps: Array[Vector2i]) -> 
 
 
 ## From the amber a lamp's flame is drawn in to what `map_id`'s lamps burn
-## (Depths.lamps), no brighter than it is drawn.
+## (Depths.lamps), no brighter than it is drawn; a king's own are drawn as they
+## burn (the Kings' Vault's reigns).
 static func lamp_tone(map_id: String) -> Color:
+	if Depths.floor_of(map_id).has("reign"):
+		return Color.WHITE
 	var burns := Depths.lamps(map_id)
 	var tone := Vector3(burns.r / Lights.FIRE.r, burns.g / Lights.FIRE.g, burns.b / Lights.FIRE.b)
 	tone /= maxf(tone.y, 1.0)

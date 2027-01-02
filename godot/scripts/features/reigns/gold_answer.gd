@@ -37,9 +37,7 @@ func _init(view: MapView, art: String, piece: String, about: Dictionary) -> void
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(_hero):
-		for one in _view.actors.get_children():
-			if one is Player:
-				_hero = one
+		_hero = ReignsLayer.hero(_view)
 	if _hero != null:
 		light.energy = lerpf(GIVES.x, GIVES.y, smoothstep(HEARS.x, HEARS.y, _hero.position.distance_to(light.global_position)))
 	if _glints.is_empty() or GameState.settings.reduce_motion:

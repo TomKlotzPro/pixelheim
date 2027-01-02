@@ -3,3 +3,5 @@
 reign-noon | --map vault_1 --at 18,13 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=noon 9 log=.*not to scale\..* dressed=noon:.*hung\d+.* | dungeon lang
 # The one who counted: bare floor, and the door that wants four.
 reign-coin | --map vault_2 --at 32,11 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=coin 4 log=.*four he trusted\..* dressed=coin:.*hung\d+.* | dungeon lang
+# The one who was afraid to die: candles on the walls and on the floor, and the queen's window.
+reign-wax | --map vault_3 --at 33,10 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=wax 5 log=.*keeps candles lit there\..* dressed=wax:.*hung\d+.* | dungeon lang

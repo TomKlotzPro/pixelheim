@@ -9,16 +9,22 @@ extends MapLayer
 
 
 func build(view: MapView, slices: Slicer) -> void:
+	if not Depths.floor_of(view.data.id).has("reign"):
+		return
+	slices.add("reign_candles", func() -> void: Candles.light_all(view))
 	for sight: Dictionary in Depths.floor_of(view.data.id).get("sights", []):
 		slices.add("reign_sight", func() -> void: set_out(view, sight))
 
 
 ## `sight` set out: its foot at (`x`, `y`) in cells, `on` the "wall", the
-## "floor" or standing ("stand"); or a shaft of daylight (DayShaft).
+## "floor" or standing ("stand"); or a shaft of daylight (DayShaft); or words
+## alone.
 static func set_out(view: MapView, sight: Dictionary) -> void:
 	var at := Vector2(float(sight["x"]), float(sight["y"])) * MapView.TILE
 	if sight.has("shaft"):
 		DayShaft.fall(view, at, sight["shaft"])
+		return
+	if not sight.has("piece"):
 		return
 	var art := String(sight.get("art", DungeonArt.family(view.dressing["look"])))
 	var out := WorldArt.sprite(art, sight["piece"])
@@ -42,5 +48,17 @@ static func set_out(view: MapView, sight: Dictionary) -> void:
 		var lit := WorldArt.sprite(art, sight["piece"], true)
 		lit.material = Lights.unshaded()
 		out.add_child(lit)
+	if WorldArt.about(art, sight["piece"]).has("flames"):
+		out.add_child(Candles.new(view, Candles.of(art, sight["piece"])))
+	if sight.has("throws"):
+		out.add_child(WindowLight.new(art, sight["piece"]))
 	if sight.has("gives"):
 		out.add_child(GoldAnswer.new(view, art, sight["piece"], sight["gives"]))
+
+
+## Who plays on `view`, null until they are on it.
+static func hero(view: MapView) -> Player:
+	for one in view.actors.get_children():
+		if one is Player:
+			return one
+	return null

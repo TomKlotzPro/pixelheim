@@ -497,7 +497,32 @@
           "lift": 6,
           "forged": 2,
           "find": "vault_armour",
-          "light": [0.3, 0.27, 0.26],
+          "reign": "wax",
+          "light": [0.46, 0.4, 0.55],
+          "lamps": [1.0, 0.82, 0.46],
+          "unlit": [{"x": 15, "y": 11}, {"x": 23, "y": 11}, {"x": 30, "y": 7}, {"x": 35, "y": 7}],
+          "sights": [
+            {"x": 4, "y": 9, "note": "The king before that was afraid to die, and had candles lit against it, day and night. Somebody still lights them."},
+            {
+              "piece": "wax_fall",
+              "x": 19.5,
+              "y": 12,
+              "on": "wall",
+              "near": 4.5,
+              "note": "All the wax in the country came down here. For thirty years everybody else went to bed at dusk."
+            },
+            {
+              "piece": "rose",
+              "x": 34,
+              "y": 8,
+              "on": "wall",
+              "near": 4.5,
+              "throws": true,
+              "note": "She had asked for a window. There's only mountain behind it, so somebody keeps candles lit there."
+            },
+            {"piece": "hearse", "x": 47, "y": 4, "on": "wall"},
+            {"piece": "two", "x": 61.5, "y": 5, "on": "wall"}
+          ],
           "plan": {
             "seed": 2573,
             "packs": [

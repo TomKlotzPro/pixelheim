@@ -832,6 +832,472 @@ def coin_deep():
     return s
 
 
+# ---- the king before that: he loved one person, he was afraid to die, and he took the wax
+
+V, L, K = 'mourning', 'silver', 'ivory'
+
+
+def taper(c, x, y, tall, lights, wide=3, seed=0):
+    """A candle standing on row `y`: what it has run down itself, and where its flame is."""
+    c.rect(x, y - tall + 1, x + wide - 1, y, C(K, 3)); c.rect(x, y - tall + 1, x, y, C(K, 4)); c.rect(x + wide - 1, y - tall + 2, x + wide - 1, y, C(K, 1))
+    if wide > 3:
+        c.rect(x + wide - 2, y - tall + 2, x + wide - 2, y, C(K, 2))
+    k = (x * 7 + seed) % 3
+    c.rect(x - 1, y - tall + 2 + k, x - 1, min(y, y - tall + 4 + k * 2), C(K, 3)); c.dot(x + wide, y, C(K, 1)); c.dot(x - 1, y, C(K, 3))
+    lights.append([x + wide // 2, y - tall])
+
+
+def runs(c, x0, x1, y, seed, longest=7, least=1):
+    """Wax that has gone over an edge, for a few hundred years."""
+    g = rng(seed)
+    x = x0
+    while x <= x1:
+        w, n = int(g.choice((1, 2, 2, 3))), int(g.integers(least, longest + 1))
+        for i in range(min(w, x1 - x + 1)):
+            m = n - (1 if w > 1 and i in (0, w - 1) else 0)
+            c.rect(x + i, y, x + i, y + m, C(K, 4 if i == 0 else (3 if i < w - 1 or w == 1 else 2)))
+            c.dot(x + i, y + m, C(K, 2))
+        x += w
+    c.rect(x0, y, x1, y, C(K, 4))
+
+
+def wax_rock():
+    """A house for the dead, dug while he was alive: pointed stones above, and below a place for everybody he would like to have with him."""
+    b, g = Band(HIGH), rng(1201)
+    b.fill(b.yy >= 0, V, 2)
+    worn_ = b.whole(ring(HIGH, 7, 13, 1202))
+    for x in range(8, W + 8, 16):  # a row of blind windows
+        for ((px, _),) in b.each((x - 8, 0)):
+            px = int(px)
+            dx = b.xx - px
+            half = np.where(b.yy < 15, 6.4 * np.sqrt(np.clip((b.yy - 6.4) / 8.6, 0, 1)), 6.4)
+            arch = (np.abs(dx) < half) & (b.yy < 23) & (b.yy > 6)
+            b.fill((np.abs(dx) < half + 1.5) & (b.yy > 5) & (b.yy < 23) & ~arch, V, np.where(dx < 0, 4, 3))
+            b.fill(arch, V, 1); b.fill(arch & ~move(arch, 2, 2), V, 0)
+            b.rect(px, 13, px, 22, C(V, 3)); b.rect(px + 1, 14, px + 1, 22, C(V, 0))
+            b.fill((np.hypot(dx, b.yy - 11.5) < 2.6) & arch, V, 3); b.fill(np.hypot(dx, b.yy - 11.5) < 1.3, V, 0)
+            b.rect(px + 8, 6, px + 8, 22, C(V, 1))
+    for i, px in bays(b, 24):  # below, the beds: a wide low arch each
+        px = int(px)
+        dx = b.xx - px
+        half = np.where(b.yy < 38, 11 * np.sqrt(np.clip((b.yy - 31.4) / 6.6, 0, 1)), 11)
+        arch = (np.abs(dx) < half) & (b.yy > 31) & (b.yy < 48)
+        b.fill((np.abs(dx) < half + 1.6) & (b.yy > 30) & (b.yy < 48) & ~arch, V, np.where(dx + (b.yy - 38) < 0, 4, 3))
+        b.fill(arch, V, 0)
+        if i % 4 == 0:  # somebody, wound in linen
+            m = poly(b.h, b.w, [(px - 10, 47), (px - 10, 43), (px - 6, 41), (px - 2, 42), (px + 6, 42), (px + 10, 44), (px + 10, 47)])
+            b.fill(m, 'linen', 2); b.fill(m & ~move(m, 0, 1), 'linen', 4); b.fill(m & ((b.xx - px + b.yy) % 4 == 0), 'linen', 1)
+        elif i % 4 == 1:  # a stone shut on them, and a lily
+            m = (np.abs(dx) < 10) & (b.yy > 36) & (b.yy < 48) & arch
+            b.fill(m, V, 2); b.fill(m & ~move(m, 1, 1), V, 4); b.fill(m & ~move(m, -1, -1), V, 1)
+            b.map(px - 3, 38, ['..a..', '.aba.', 'a.b.a', '..b..', '.cb..', '..bc.', '..b..'], {'a': C(V, 5), 'b': C(V, 4), 'c': C(V, 3)})
+        elif i % 4 == 2:  # what was brought, once
+            b.map(px - 9, 39, ['..a.b....', '.aab.ab..', 'ab..c.bb.', '..c.c.c..', '...ccc...', '..yYYgg..', '..xyyg...', '..xyyg...', '...yg....'], {'a': C('petal', 1), 'b': C('petal', 0), 'c': C('soil', 2), 'Y': C(L, 3), 'y': C(L, 2), 'g': C(L, 1), 'x': C(L, 2)})
+            b.rect(px + 3, 44, px + 9, 47, C('soil', 2)); b.rect(px + 3, 44, px + 9, 44, C('soil', 4)); b.rect(px + 6, 45, px + 6, 46, C(L, 3))
+        b.rect(px - 12, 48, px + 11, 48, C(V, 5)); b.rect(px - 12, 49, px + 11, 49, C(V, 3)); b.rect(px - 12, 50, px + 11, 50, C(V, 1))
+    for x in range(8, W, 32):  # three thin shafts together
+        for ((px, _),) in b.each((x, 0)):
+            px = int(px)
+            for j, t in enumerate((1, 4, 3, 1, 5, 3, 1, 4, 2, 0)):
+                b.rect(px - 5 + j, 32, px - 5 + j, 50, C(V, t))
+            b.rect(px - 6, 30, px + 5, 31, C(V, 4)); b.rect(px - 5, 32, px + 4, 32, C(V, 2)); b.rect(px - 6, 49, px + 5, 50, C(V, 4)); b.rect(px - 4, 51, px + 5, 51, C(V, 1))
+    for y0 in (0, UP):
+        ledge(b, y0, (5, 4, 3, 1, 1, 0), V)
+        b.fill((b.yy == y0 + 2) & (worn_ > .44), L, np.where(worn_ > .62, 2, 1))
+    ledge(b, 51, (4, 3, 2, 2, 1), V)
+    for x0, x1, y, seed in ((15, 29, 24, 1203), (60, 70, 24, 1204), (92, 112, 24, 1205), (80, 97, 48, 1206), (18, 30, 48, 1207), (40, 47, 0, 1208), (100, 109, 0, 1209)):  # somebody has stood candles along here
+        for ((px, _),) in b.each((x0, 0)):
+            if 0 <= px and px + x1 - x0 < b.w:
+                runs(b, int(px), int(px) + x1 - x0, y, seed, 6)
+    out = {**walls(b, C('grave', 0)), **rim(coping(V, 4, 1210, trim=(L, 1))), **ends_of(V, (None, 4, 3, 1, 5, 4, 2, 1, 4, 2, 0), ((0, 5), (1, 4), (24, 5), (25, 4), (51, 4), (52, 3)))}
+
+    f = Band(24)
+    f.fill((f.yy >= 8) & (f.yy < 9), V, 0)
+    for x0, x1, high, low, k in ((16, 27, 1.2, 2.2, 1211), (92, 108, 1.4, 2.6, 1212)):  # and it has run down here
+        drift(f, x0, x1, high, low, K, (4, 3, 1), k)
+    out['foot'] = strip(f)
+
+    # its floor: one long stone each, and what was cut in them nearly walked away
+    b = Band(W)
+    b.fill(b.yy >= 0, V, 1)
+    levels = (0, 43, 85, 128)
+    for row, (y0, y1) in enumerate(zip(levels, levels[1:])):
+        for col in range(4):
+            x0 = col * 32 + (row % 2) * 16
+            stone(b, [(x0 + .8, y0 + .8), (x0 + 31.2, y0 + .8), (x0 + 31.2, y1 - .8), (x0 + .8, y1 - .8)], V, 2 + ((row + col) % 3 == 1), 1220 + row * 4 + col, calm=True, chip=.1)
+            for ((px, py),) in b.each((x0, y0)):
+                px, py = int(px), int(py)
+                t = 2 + ((row + col) % 3 == 1)
+                high = y1 - y0
+                for a, z, h in ((4, 27, 4), (4, 27, high - 5)):
+                    b.rect(px + a, py + h, px + z, py + h, C(V, t - 1))
+                for x in (4, 27):
+                    b.rect(px + x, py + 4, px + x, py + high - 5, C(V, t - 1))
+                n = (row * 5 + col * 3) % 5
+                if n == 0:
+                    b.map(px + 11, py + 11, ['....a....', '...aba...', '..a.b.a..', '..abbba..', '....b....', '....b.a..', '.a..bb...', '..bbb....', '....b....', '....b....', '....b....', '....b....'], {'a': C(V, t + 1), 'b': C(V, t - 1)})
+                elif n == 2:
+                    for r in (7, 5):
+                        for k in np.linspace(0, 6.28, 60):
+                            b.dot(px + 16 + np.cos(k) * r, py + 20 + np.sin(k) * r * .8, C(V, t - 1))
+    for q in ([(10, 20), (18, 28), (16, 38), (26, 42)], [(90, 60), (98, 66), (104, 78)], [(60, 100), (66, 108), (78, 110)]):
+        cleft(b, q, V, 3)
+    out.update(floors(b))
+    out.update(ways(V, (3, 2, 2), 1230))
+    return out
+
+
+def small_flame(frame):
+    c = Cel(7, 11)
+    rows = (['..a..', '..a..', '.bb..', '.bcb.', 'bcdcb', '.cdc.', '..d..'], ['.....', '..a..', '..bb.', '.bcb.', '.bdcb', '.cdc.', '..d..'], ['...a.', '..a..', '..bb.', '.bcb.', 'bcdcb', '.cdc.', '..d..'], ['.....', '..a..', '.bb..', '.bcb.', 'bcdb.', '.cdc.', '..d..'])[frame]
+    c.map(1, 2, rows, {'a': C('flame', 1), 'b': C('flame', 2), 'c': C('flame', 3), 'd': C('flame', 4)})
+    return framed(c)
+
+
+def wax_lamp(frame):
+    """Silver, and three on it where there had been one."""
+    c, yy, xx = canvas(18, 34)
+    c.map(1, 17, ['W..............W', 'WY............Yg', '.Yy....WY....yg.', '..YyyyyYYyyyyg..', '....gggYygggg...', '.......Yg.......', '......yYyg......', '.......Yg.......', '.......yg.......'], {'W': C(L, 4), 'Y': C(L, 3), 'y': C(L, 2), 'g': C(L, 1)})
+    had = []
+    for x, y, tall in ((1, 16, 5), (7, 18, 9), (14, 16, 4)):
+        taper(c, x, y, tall, had, 3)
+    c.outline()
+    for i, (x, y) in enumerate(had):
+        fire(c, x, y, (frame + i * 2) % 6, 5, 1.7)
+    return framed(c)
+
+
+def shelf(seed, n):
+    """Put there by hand, one by one, and lit again each time."""
+    c, g, had = Cel(18, 34), rng(seed), []
+    y = 25
+    c.rect(1, y, 16, y, C(V, 5)); c.rect(1, y + 1, 16, y + 2, C(V, 3)); c.rect(1, y + 3, 16, y + 3, C(V, 1)); c.rect(3, y + 4, 4, y + 6, C(V, 2)); c.rect(13, y + 4, 14, y + 6, C(V, 2))
+    x = 2
+    for i in range(n):
+        wide = int(g.choice((3, 3, 4)))
+        if x + wide > 16:
+            break
+        taper(c, x, y - 1, int(g.integers(3, 12)), had, wide, seed)
+        x += wide + int(g.integers(0, 2))
+    c.outline(C(V, 0))
+    runs(c, 2, 15, y, seed + 1, 8)
+    return framed(c), {'foot': [9, 33], 'cells': [0, 0], 'lies': 'face', 'flames': had}
+
+
+def cluster(spots):
+    """They have run into one another."""
+    c, yy, xx = canvas(34, 32)
+    had = []
+    m = ellipse(32, 34, 16, 28, 13.4, 3.4) | ellipse(32, 34, 13, 26, 8, 4) | ellipse(32, 34, 21, 27, 7, 3)
+    c.fill(m, K, 2); c.fill(m & ~move(m, 0, 2), K, 3); c.fill(m & ~move(m, 0, 1), K, 4); c.fill(m & ~move(m, 0, -1), K, 1)
+    for x, y, tall, wide in spots:
+        taper(c, x, y, tall, had, wide)
+    out, facts = stand(c)
+    ys, xs = np.nonzero(c.a)
+    return out, dict(facts, flames=[[x + 2 - int(xs.min()), y + 2 - int(ys.min())] for x, y in had])
+
+
+def tall_candle():
+    """Silver, as tall as she was."""
+    c, yy, xx = canvas(24, 52)
+    had = []
+    for i, t in enumerate((3, 4, 2, 1)):
+        c.rect(10 + i, 16, 10 + i, 46, C(L, t - 1 if t > 1 else 0))
+    for y, half in ((16, 6), (28, 3), (38, 3), (45, 4), (47, 6), (49, 8)):
+        c.rect(12 - half, y, 11 + half, y + 1, C(L, 2)); c.rect(12 - half, y, 11 + half - 2, y, C(L, 4)); c.rect(11, y + 1, 11 + half, y + 1, C(L, 1))
+    taper(c, 10, 15, 10, had, 4)
+    runs(c, 7, 16, 17, 1250, 7)
+    out, facts = stand(c)
+    ys, xs = np.nonzero(c.a)
+    return out, dict(facts, flames=[[x + 2 - int(xs.min()), y + 2 - int(ys.min())] for x, y in had])
+
+
+def rose():
+    """She had asked for a window. It is a good one; what is behind it is candles."""
+    c, yy, xx = sheet_of(118, 128)
+    cx, cy = 58.5, 56.5
+    d, a = np.hypot(xx - cx, yy - cy), np.degrees(np.arctan2(yy - cy, xx - cx)) % 360
+    lit_ = (-(xx - cx) * .6 - (yy - cy) * .8) / np.maximum(d, 1)
+    round_part(c, d, lit_, 0, 55.4, V, (4, 3, 2)); round_part(c, d, lit_, 53.8, 55.4, V, (5, 4, 2)); round_part(c, d, lit_, 47.4, 49, V, (1, 2, 4))
+    c.fill((d > 49) & (d < 55) & (a % 15 < 1.3), V, 1)
+    for q in range(12):  # a bead where the stones meet
+        w = np.radians(q * 30 + 15)
+        x, y = int(round(cx + 51.5 * np.cos(w))), int(round(cy + 51.5 * np.sin(w)))
+        c.rect(x, y, x + 1, y + 1, C(L, 3)); c.dot(x, y, C(L, 4))
+    pane = np.zeros(c.a.shape, bool)
+    near_ = np.hypot(xx - cx, (yy - 88) * .8)  # most of them are burning at the bottom
+    bright = np.where(near_ < 22, 2, np.where(near_ < 46, 1, 0))
+
+    def glass(m, ramp, low):
+        c.fill(m, ramp, np.minimum(low + bright, SIZE[RAMP[ramp]] - 1))
+        return m
+
+    pane |= glass(d < 47.4, 'midnight', 2)
+    lead = np.zeros(c.a.shape, bool)
+    for q in range(12):
+        w = np.radians(q * 30)
+        ux, uy = np.cos(w), np.sin(w)
+        along, off = (xx - cx) * ux + (yy - cy) * uy, -(xx - cx) * uy + (yy - cy) * ux
+        petal = (along > 13) & (along < 33) & (np.abs(off) < 6.2 * np.sin(np.clip((along - 9) / 25., 0, 1) * np.pi) ** .7)
+        lead |= grow(petal) & ~petal
+        glass(petal, ('wine', 'votive')[q % 2], 1)
+        glass(petal & (along > 17) & (along < 28) & (np.abs(off) < 2.2), ('tile', 'petal')[q % 2], 2)
+        r = np.hypot(xx - cx - 39.4 * ux, yy - cy - 39.4 * uy)
+        lead |= (r < 7.6) & (r >= 6.4)
+        glass(r < 6.4, ('amber', 'blue')[q % 2], 2 if q % 2 else 2)
+        glass(r < 2.8, ('flame', 'snow')[q % 2], 2)
+    lead |= (d < 13.6) & (d > 12.2) | (d > 46.2) & (d < 47.4)
+    glass(d < 12.2, 'blue', 1)
+    for q in range(6):
+        w = np.radians(q * 60 + 30)
+        r = np.hypot(xx - cx - 6.6 * np.cos(w), yy - cy - 6.6 * np.sin(w))
+        glass(r < 3.3, 'petal', 2)
+    glass(d < 3.4, 'flame', 2)
+    c.fill(lead, V, np.where(lit_ > 0, 4, 3)); c.fill(move(lead, 1, 1) & ~lead & (d < 46), V, 0)
+    pane &= ~lead & ~(move(lead, 1, 1) & (d < 46))
+    c.glow = np.where(pane, c.c, c.glow)
+    # the sill, and what stands along it now
+    for y, half, t in zip(range(114, 127), (44, 44, 44, 44, 41, 41, 41, 41, 41, 41, 46, 46, 46), (5, 4, 3, 1, 3, 3, 3, 2, 2, 1, 4, 3, 1)):
+        c.rect(58 - half, y, 58 + half, y, C(V, t))
+    for x in range(22, 96, 9):
+        c.rect(x, 119, x, 122, C(V, 1))
+    c.outline()
+    had = []
+    for x, tall, wide in ((20, 7, 4), (26, 11, 3), (31, 5, 4), (37, 8, 3), (43, 4, 4), (52, 6, 3), (58, 4, 4), (66, 9, 3), (71, 6, 4), (78, 12, 3), (83, 8, 4), (90, 5, 3)):
+        taper(c, x, 113, tall, had, wide, 3)
+    runs(c, 18, 48, 114, 1260, 9); runs(c, 56, 62, 114, 1261, 5); runs(c, 64, 97, 114, 1262, 9)
+    return framed(c), {'foot': [59, 127], 'flames': had, 'throws': [12, 10, 94, 94]}
+
+
+def pipes(c, x0, x1, top, low, seed):
+    """Wax come down off a ledge in folds, each as long as it had time for."""
+    g = rng(seed)
+    x = x0
+    while x < x1:
+        w = min(int(g.choice((3, 4, 5, 6))), x1 - x)
+        u = abs((x + w / 2. - x0) / float(x1 - x0) * 2 - 1)
+        end = int(low - (low - top) * .5 * u ** 2 - g.integers(0, 14))
+        for i in range(w):
+            round_ = (1 if i in (0, w - 1) else 0) + (w > 4 and i in (0, w - 1))
+            t = 4 if i == 0 else (1 if i == w - 1 and w > 3 else (2 if i >= w * .6 else 3))
+            c.rect(x + i, top + round_, x + i, end - round_ * 2, C(K, t))
+            c.rect(x + i, end - round_ * 2 - 3, x + i, end - round_ * 2, C(K, max(0, t - 1)))
+        if w > 3:  # the drop at its end never fell
+            c.rect(x + 1, end - 1, x + w - 2, end + 1, C(K, 3)); c.dot(x + 1, end - 1, C(K, 4))
+        if g.random() < .4:
+            y = int(g.uniform(top + 6, max(top + 7, end - 6)))
+            c.rect(x + 1, y, x + 1, y + 3, C(K, 4))
+        x += w
+    c.rect(x0 + 1, top, x1 - 2, top, C(K, 4))
+
+
+def wax_fall():
+    """Nobody has ever cleared it away. It has come down from ledge to ledge like water, and it is a good deal taller than he was."""
+    c, yy, xx = sheet_of(132, 140)
+    cx = 66
+    half = np.where(yy < 62, 58 * np.sqrt(np.clip((yy - 2) / 60., 0, 1)), 58)
+    arch = (np.abs(xx - cx) < half) & (yy > 2) & (yy < 136)
+    c.fill(arch, V, np.where(xx < cx, 4, 3)); c.fill(arch & ~move(arch, 1, 1), V, 5)
+    for y in range(66, 136, 14):
+        c.fill(arch & (yy == y), V, 2)
+    c.fill(arch & (yy < 62) & ((np.degrees(np.arctan2(66 - yy, xx - cx)) % 14) < 1), V, 2)
+    inner = move(arch, 0, 7) & move(arch, 7, 4) & move(arch, -7, 4)
+    c.fill(grow(inner) & ~inner, V, 1); c.fill(inner, V, 0); c.fill(inner & (np.hypot((xx - cx) / 42., (yy - 70) / 66.) < 1), V, 1)
+    for x in (32, 50, 82, 100):  # the ribs of what is behind it
+        c.fill(inner & (np.abs(xx - x - (yy - 70) * (x - cx) * .0016) < 1.3), V, 2)
+    had, g = [], rng(1270)
+    for x0, x1, top, low, seed in ((52, 92, 34, 88, 1), (88, 117, 60, 112, 2), (17, 56, 54, 110, 3), (46, 94, 84, 134, 4), (12, 48, 100, 138, 5), (90, 121, 106, 138, 6)):
+        m = (xx >= x0 - 2) & (xx < x1 + 2) & (yy > top - 2) & (yy < low)
+        c.fill(m & (c.c // 8 == RAMP[V]) & inner, V, 0)  # its own shade behind it
+        pipes(c, x0, x1, top, low, 1280 + seed)
+        c.rect(x0 - 1, top - 1, x1, top + 1, C(K, 3)); c.rect(x0, top - 2, x1 - 1, top - 2, C(K, 4)); c.rect(x0 + (x1 - x0) * 2 // 3, top, x1, top + 1, C(K, 2))
+        x = x0 + int(g.integers(0, 4))
+        while x < x1 - 4:
+            wide = int(g.choice((3, 4, 4, 5)))
+            if g.random() < .72 and not (seed == 1 and False):
+                taper(c, x, top - 2, int(g.integers(4, 15)), had, wide, seed)
+            x += wide + int(g.integers(1, 5))
+    foot = np.hypot((xx - cx) / 62., (yy - 135) / 5.) < 1
+    c.fill(foot & (yy < 139) & (c.c != C(K, 4)), K, 3); c.fill(foot & ~move(foot, 0, 1), K, 4); c.fill(foot & (yy > 136), K, 2)
+    c.outline()
+    return framed(c), {'foot': [66, 139], 'flames': had}
+
+
+def hearse():
+    """A harrow for candles: one for each year she had."""
+    c, yy, xx = sheet_of(84, 64)
+    had = []
+    solid(c, L, (2, (41, 16), (4, 48), (79, 48))); c.fill(poly(64, 84, [(41, 21), (12, 46), (71, 46)]), V, 1)
+    c.line(41, 15, 4, 47, C(L, 4)); c.line(42, 15, 80, 47, C(L, 3)); c.line(41, 20, 11, 46, C(L, 1)); c.line(42, 20, 72, 46, C(L, 1))
+    c.rect(3, 47, 80, 49, C(L, 2)); c.rect(3, 47, 80, 47, C(L, 4)); c.rect(3, 49, 80, 49, C(L, 0))
+    for x in range(17, 68, 8):  # its bars
+        y = 20 + int(abs(x + .5 - 41.5) * .88)
+        c.rect(x, y, x, 46, C(L, 3)); c.rect(x + 1, y + 1, x + 1, 46, C(L, 0))
+    for i, t in enumerate((3, 4, 2, 1)):
+        c.rect(40 + i, 50, 40 + i, 58, C(L, t))
+    for y, half, t in ((53, 4, 3), (57, 7, 4), (58, 7, 2), (59, 14, 4), (60, 14, 3), (61, 14, 1)):
+        c.rect(42 - half, y, 41 + half, y, C(L, t))
+    c.outline()
+    for i, x in enumerate((4, 9, 14, 19, 24, 29, 34)):
+        y = 47 - int((x - 4) * .86) - 1
+        taper(c, x - 1, y, (6, 8, 5, 9, 7, 6, 8)[i], had, 3, i); taper(c, 82 - x - 1, y, (8, 5, 7, 6, 9, 5, 7)[i], had, 3, i)
+    taper(c, 40, 15, 10, had, 4)
+    runs(c, 4, 36, 48, 1290, 8); runs(c, 48, 79, 48, 1292, 8)
+    return framed(c), {'foot': [42, 63], 'flames': had}
+
+
+TWO = """
+.....WYWYW..............................
+.....YYyYg..............aaaa............
+.....bbbbc.............abbbbbc..........
+....abbbbcc...........abbbbbbcc.........
+....abbbbcc...........abbbbbbccc........
+....abbbbcc...........abccccbccc........
+.....bbbcc............abcccccbccc.......
+......bbc.............abbcccbbccc.......
+...aabbbbccc.........aabbbbbbbcccc......
+..aabbbbbbcccc......aabbabbbbbbcccc.....
+.aabbbabbbbcccc.....abbbaabbbbcccccc....
+.abbbbabbbbcccc.....abbbbabbbcbbcccc....
+aabbbbabbbbbccccd..aabbbbabbbcbbbcccd...
+abbbbbabbbbbcdcccdaabbbbbabbbcbbbbccd...
+abbabbabbbbbcdccccaabbabbabbcbbbbbccdd..
+abbabbaabbbbcddcccbbbbabbabbcbbbbbcccd..
+abbaabbabbbbccddcWWWbbabbabbcbbbbbcccd..
+abbaabbabbbbccddd.Wc.babbabbcbbbbbcccd..
+aabaabbabbbbcccddd...babbaabcbbabbcccd..
+.ababbbabbbbcccddd...aabbaabcbbabbbccd..
+.ababbbaabbbcccddd...aabbbabcbbaabbcccd.
+.ababbbaabbbcccddd...aabbbabcbbaabbcccd.
+.ababbbbabbbbccddd...aabbbabccbbabbbccd.
+.ababbbbabbbbccddd..aaabbbabbcbbabbbccdd
+.ababbbbabbbbcccdd..aabbbbabbcbbabbbcccd
+aabaabbbabbbbcccdd..aabbbbabbcbbaabbcccd
+aabbabbbaabbbcccddd.aabbbbaabccbbabbcccd
+abbbabbbbabbbbccddd.aabbabbabbcbbabbbccd
+abbbabbbbabbbbcccddaaabbabbabbcbbabbbccdd
+abbbabbbbabbbbcccddaabbbabbabbcbbaabbcccd
+abbbaabbbaabbbcccddaabbbabbabbccbbabbcccd
+aabbbabbbbabbbccccdabbbbabbaabbcbbabbbccdd
+aabbbabbbbabbbccccdabbbbaabbabbcbbabbbcccd
+.bbbbbbbbbbbbbbcccdbbbbbbbbbbbbbbbbbbbbcccd
+"""
+
+
+def two():
+    """The pair of them, and he would not have it any other way: hand in hand. At their feet, where others have a dog, the dragon, asleep."""
+    c, yy, xx = sheet_of(140, 78)
+    cx = 69
+    half = np.where(yy < 30, 64 * np.sqrt(np.clip((yy - 1) / 29., 0, 1)), 64)
+    arch = (np.abs(xx - cx) < half) & (yy > 1) & (yy < 77)
+    c.fill(arch, V, np.where(xx < cx, 4, 3)); c.fill(arch & ~move(arch, 1, 1), V, 5); c.fill(arch & ((np.degrees(np.arctan2(40 - yy, xx - cx)) % 12) < 1), V, 2)
+    inner = move(arch, 0, 6) & move(arch, 7, 3) & move(arch, -7, 3) & (yy < 66)
+    c.fill(grow(inner) & ~inner, V, 1); c.fill(inner, V, 0); c.fill(inner & (np.hypot((xx - cx) / 36., (yy - 44) / 34.) < 1), V, 1)
+    for k in range(-5, 6):  # a shell over them
+        m = inner & (yy < 40) & (np.abs(np.degrees(np.arctan2(xx - cx, 46 - yy)) - k * 15) < 1.1) & (np.hypot(xx - cx, yy - 46) > 22)
+        c.fill(m, V, 2)
+    key = {'a': C(V, 5), 'b': C(V, 4), 'c': C(V, 3), 'd': C(V, 2), 'W': C(L, 4), 'Y': C(L, 3), 'y': C(L, 2), 'g': C(L, 1)}
+    who = Cel(140, 78)
+    who.map(48, 32, [r for r in TWO.strip('\n').split('\n')], key)
+    c.fill(grow(who.a) & ~who.a & inner, V, 0)
+    c.put(who, 0, 0)
+    for y, t in zip(range(66, 77), (5, 4, 3, 1, 3, 3, 2, 2, 4, 3, 1)):
+        c.rect(5, y, 133, y, C(V, t))
+    c.map(91, 54, ['.........a..............', '........aba....aabb.....', '.......abbb..aabbbbcc...', '......abbbbaabbbbbbbcc..', '..ab..abbbbabbbbbbbbbcc.', '.aabbabbbccabbbbbbbbbbcc', 'abbkbbbbcc.cbbbbbbbbbbcc', 'abbbbbyyc..cccbbbbbbccbc', '.ccccccgcaabbbcccbbcbbcc', '........abbbbbbbbccbbcc.', '........ccccccccccccccc.', '.........ddddddddddddd..'], {'a': C(V, 5), 'b': C(V, 4), 'c': C(V, 3), 'd': C(V, 2), 'k': C(V, 2), 'y': C(L, 4), 'g': C(L, 2)})
+    c.outline()
+    had = []
+    for x, tall, wide in ((11, 6, 4), (17, 11, 3), (22, 8, 4), (28, 4, 3), (33, 7, 4), (40, 5, 3), (119, 11, 3), (124, 7, 4)):
+        taper(c, x, 65, tall, had, wide, 4)
+    runs(c, 9, 45, 66, 1300, 9); runs(c, 117, 129, 66, 1301, 9)
+    return framed(c), {'foot': [70, 77], 'flames': had}
+
+
+def king_of_wax():
+    """One of those before him, in stone, with a hand held out. There is nothing in it."""
+    c, yy, xx = canvas(34, 56)
+    c.map(8, 2, ['....W.W.W.W......', '....YYYYYYg......', '....yYYYYgg......', '....abbbbcc......', '....abbbbcc......', '....abbbbcd......', '.....bbbcc.......', '...aabbbbccc.....', '..aabbabbbccc....', '.aabbbabbbbccc...', '.abbbbabbbbcccd..', 'aabbbbaabbbbccd..', 'abbabbbabbbbcccd.'], {'a': C(V, 5), 'b': C(V, 4), 'c': C(V, 3), 'd': C(V, 2), 'W': C(L, 4), 'Y': C(L, 3), 'y': C(L, 2), 'g': C(L, 1)})
+    for y in range(15, 46):  # his robe, in folds
+        w = 7.5 + (y - 15) * .1
+        for x in range(int(16 - w), int(17 + w)):
+            u = (x - 16) / w
+            fold = np.sin(u * 7.5 + y * .02)
+            c.dot(x, y, C(V, 5 if u < -.84 else 4 if fold > .3 and u < .5 else 2 if u > .72 or fold < -.72 else 3))
+    solid(c, V, (4, (12, 16), (4, 24), (5, 28), (14, 24)), (2, (5, 28), (14, 24), (14, 26), (6, 30)))  # the arm, and the hand
+    c.map(1, 23, ['..ab..', 'abbbb.', '.abbcc', '..ccd.'], {'a': C(V, 5), 'b': C(V, 4), 'c': C(V, 3), 'd': C(V, 2)})
+    for y, half, t in ((46, 11, 5), (47, 11, 4), (48, 11, 3), (49, 11, 3), (50, 11, 1), (51, 13, 4), (52, 13, 3), (53, 13, 1)):
+        c.rect(16 - half, y, 16 + half, y, C(V, t)); c.rect(16 + half // 2, y, 16 + half, y, C(V, max(0, t - 1)))
+    had = []
+    taper(c, 24, 45, 7, had, 3)
+    runs(c, 23, 27, 46, 1311, 4)
+    out, facts = stand(c)
+    ys, xs = np.nonzero(c.a)
+    return out, dict(facts, flames=[[x + 2 - int(xs.min()), y + 2 - int(ys.min())] for x, y in had])
+
+
+def spilt(seed, w, h):
+    c, yy, xx = canvas(18, 18)
+    n = noise(18, 18, 5, seed)
+    m = np.hypot((xx - 8.5) / w, (yy - 9) / h) + (n - .5) * .8 < .8
+    c.fill(m, K, 2); c.fill(m & ~move(m, 0, 1), K, 3); c.fill(m & ~move(m, 0, -1), K, 1)
+    return laid(c)
+
+
+def wax_things():
+    out = {**common(V, L, 'drift'), 'rose': rose(), 'wax_fall': wax_fall(), 'hearse': hearse(), 'two': two(), 'king': king_of_wax(), 'tall_candle': tall_candle(),
+           'candles_1': cluster(((4, 27, 9, 5), (10, 26, 15, 5), (16, 28, 11, 4), (21, 27, 6, 5), (27, 28, 8, 4))), 'candles_2': cluster(((5, 28, 6, 4), (10, 27, 10, 5), (17, 26, 17, 4), (22, 28, 8, 5))),
+           'candles_3': cluster(((6, 27, 12, 4), (12, 28, 5, 5), (18, 27, 8, 4), (23, 28, 13, 4))),
+           'spilt_1': spilt(1320, 6, 4), 'spilt_2': spilt(1321, 7, 3), 'flame': ([small_flame(k) for k in range(4)], {'foot': [3, 9], 'cells': [0, 0], 'lies': 'face'}),
+           **held(None, CAUGHT.urn, CAUGHT.bones, CAUGHT.crown, mould='grave', stone='grave', marble='grave', oldgold=L)}
+    out['lamp'] = ([wax_lamp(k) for k in range(6)], dict(LAMP, flame=[9, 8]))
+    out.update({'shelf_%d' % (k + 1): shelf(1330 + k * 7, n) for k, n in enumerate((6, 5, 6, 4))})
+    return out
+
+
+def wax_deep():
+    """All the places he had cut, row under row, for everybody who was to go with him. Most of them went home. In a few there is a light."""
+    s, g = Section('grave'), rng(1400)
+    soft_ = cloud(13, 17, 1401)
+    s.lay(s.yy >= 0, np.where(soft_ > .62, 2, 1)); s.lay(cloud(31, 41, 1402) > .74, 2)
+    k, down = beds(s, [bent(h, 1410 + i, (1, 3), (3, 1.6)) for i, h in enumerate(range(8, TALL, 32))])
+    s.lay(down < 1.2, 0); s.lay((down >= 1.2) & (down < 2.4), 3)
+    for row in range(TALL // 32):
+        x = float(g.uniform(0, 20))
+        n = 0
+        while x < WIDE - 22:
+            w = float(g.choice((25, 29, 34)))
+            y = 8 + row * 32 + 2.0 * np.sin((x + row * 90) / 60.)
+            kind = int(g.integers(0, 10))
+            top, low = y + 7, y + 25
+            if (row * 7 + n * 3) % 11 == 5:  # never begun
+                x += w + 12; n += 1
+                continue
+            hole = s.shape((x, low), (x, top + 5), (x + 4, top + 1), (x + w / 2, top - 1), (x + w - 4, top + 1), (x + w, top + 5), (x + w, low))
+            s.lay(swell(hole, 2) & ~hole, 2); s.lay(swell(hole) & ~hole, 3); s.lay(hole, 0)
+            s.lay(s.shape((x - 2, low + 1), (x + w + 2, low + 1), (x + w + 2, low + 3), (x - 2, low + 3)), 3); s.lay(s.shape((x - 2, low + 1), (x + w + 2, low + 1)), 4)
+            if kind < 3:  # shut
+                slab = s.shape((x + 2, low - 1), (x + 2, top + 6), (x + w - 2, top + 6), (x + w - 2, low - 1))
+                s.lay(slab & hole, 2); s.lay(slab & ~by(slab, 1, 1), 3); s.lay(slab & ~by(slab, -1, -1), 1)
+                s.lay(s.shape((x + w / 2 - 3, top + 11), (x + w / 2 + 3, top + 11)), 1)
+            elif kind < 6:  # somebody did come
+                m = s.shape((x + 3, low - 1), (x + 3, low - 4), (x + 8, low - 6), (x + w - 9, low - 5), (x + w - 3, low - 3), (x + w - 3, low - 1))
+                s.lay(m, 3); s.lay(m & ~by(m, 0, 1), 4)
+            elif kind == 6 or kind == 7 and row % 2:  # and somebody comes still
+                cx = int(x + w / 2)
+                glow_ = np.hypot(near(s.xx - cx, WIDE), near(s.yy - low + 8, TALL))
+                s.fill(hole & (glow_ < 12), 'mourning', 1); s.fill(hole & (glow_ < 8.5), 'mourning', 2); s.fill(hole & (glow_ < 5), 'umber', 2)
+                s.under[glow_ < 12] = .45
+                for dx, tall in ((-6, 3), (-1, 7), (4, 4)):
+                    stub_ = s.shape((cx + dx, low - 1), (cx + dx, low - tall), (cx + dx + 1, low - tall), (cx + dx + 1, low - 1))
+                    s.fill(stub_, K, 2); s.fill(s.shape((cx + dx, low - 1), (cx + dx, low - tall)), K, 3); s.under[stub_] = .3
+                    for dy, wide, t in ((1, 1, 3), (2, 1, 4), (3, 1, 3), (4, 0, 2)):
+                        f = s.shape((cx + dx, low - tall - dy), (cx + dx + wide, low - tall - dy))
+                        s.fill(f, 'flame', t); s.under[f] = .3
+            x += w + float(g.choice((9, 12, 16))); n += 1
+    s.tidy(1)
+    return s
+
+
 # A king's walls, his things, the rock behind them, and what his floor is strewn with.
 KINGS = {'noon': (noon_rock, noon_things, noon_deep, ('broken_1', 'broken_2', 'crack_1', 'crack_2', 'crack_3')),
-         'coin': (coin_rock, coin_things, coin_deep, ('crack_1', 'crack_2', 'crack_3', 'coins_2'))}
+         'coin': (coin_rock, coin_things, coin_deep, ('crack_1', 'crack_2', 'crack_3', 'coins_2')),
+         'wax': (wax_rock, wax_things, wax_deep, ('broken_1', 'crack_1', 'crack_2', 'crack_3'))}

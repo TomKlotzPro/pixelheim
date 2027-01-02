@@ -165,6 +165,8 @@ PAINTBOX = {
     'chalk':   ['2c2238', '4b4259', '6c6279', '8f8594', 'b9ada9', 'e4d7c0'],
     'malachite': ['0f2a2e', '1a4643', '256055', '3a7d63', '74b083', 'c3e6b0'],
     'serpent': ['10262b', '1b3f3d', '28574c', '417457', '79a470', 'c0d79c'],
+    'mourning': ['281a3c', '432c55', '63456f', '86658b', 'b08fa8', 'e2cbcb'],
+    'grave':   ['231636', '3d2848', '553a59', '75566f', '9f7f8c', 'd0b2ae'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there

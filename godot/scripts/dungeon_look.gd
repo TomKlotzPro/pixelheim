@@ -38,6 +38,7 @@ const STANDS := {
 	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"wax": {"barrel": ["candles_1", "candles_2", "candles_3"], "crate": ["tall_candle", "candles_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
@@ -62,6 +63,7 @@ const LITTER := {
 	"vault": [[0.05, true, ["dust_1", "dust_2"]]],
 	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
 	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
+	"wax": [[0.06, true, ["spilt_1", "spilt_2"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -84,6 +86,7 @@ const HANGS := {
 	"vault": [[4, 0, ["pilaster"]], [4, 3, ["banner"]]],
 	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
 	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
+	"wax": [[4, 3, ["shelf_1", "shelf_2", "shelf_3", "shelf_4"]]],
 }
 ## How many of a sea cave's open cells lie under water (a share of its
 ## value noise, over this), the noise's scale in cells, and how many

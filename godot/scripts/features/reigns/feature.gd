@@ -16,7 +16,7 @@ func layers() -> Dictionary[String, MapLayer]:
 func every_second(world: World) -> void:
 	var at := world.player.position / MapView.TILE
 	for sight: Dictionary in Depths.floor_of(world.map.id).get("sights", []):
-		var id := "said:%s:%s" % [world.map.id, sight.get("piece", "day")]
+		var id := "said:%s:%s" % [world.map.id, sight.get("piece", "here")]
 		if sight.has("note") and not GameState.has_seen(id) and at.distance_to(Vector2(float(sight["x"]), float(sight["y"]))) < float(sight.get("near", NEAR)):
 			GameState.mark_seen(id)
 			world.messages.log_here(String(sight["note"]))
