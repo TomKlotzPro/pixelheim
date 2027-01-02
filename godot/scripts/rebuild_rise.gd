@@ -25,7 +25,9 @@ extends Node2D
 ## The hero's own house grows the same way, out of the one it was
 ## (`grown_from`) in place of a ruin; and their castle out of the king's, at
 ## its own pace: the ruin, then everybody's works, then the walls going up from
-## the gate to both ends, and its flags last of all.
+## the gate to both ends, and its flags last of all. A business's wing
+## (`project_id` its room's map, Town.wing) goes up against the shop, which
+## stands as it was till both have landed.
 
 const TILE := MapView.TILE
 ## Where the harness and the look book find one.
@@ -145,7 +147,7 @@ func _take_over() -> void:
 	else:
 		_dissolves(left)
 	_rubble.assign(gone)
-	if castle() and not _footprint.is_empty():
+	if (castle() or wing()) and not _footprint.is_empty():
 		# It melts too, and doesn't sink: a hill's width of wall.
 		_stand_old()
 		for piece in gone:
@@ -173,6 +175,10 @@ static func seconds(of_castle := false) -> float:
 
 func castle() -> bool:
 	return grown_from == CASTLE_RUIN
+
+
+func wing() -> bool:
+	return Town.deeds().has(project_id)
 
 
 ## The stop has come: the ruin gives way and the building goes up (or,
@@ -246,18 +252,20 @@ func finish() -> void:
 ## decor (MapView's own drawing of the map without it), and the ruin's
 ## props standing in it.
 func _draw_past() -> void:
-	if grown_from != "":
+	if wing():
+		_stand_old()
+	elif grown_from != "":
 		_past = Node2D.new()
 		add_child(_past)
 		_stand_old()
 		return
-	var done := Town.done_projects(GameState.settlement)
+	var done := Town.raised(GameState.settlement)
 	done.erase(project_id)
 	var before := MapData.load_tiered("town", done, int(GameState.settlement.house.get("tier", 1)))
 	var past := MapView.new(before, null)
 	past.plan(before.spawn)
 	var windows: Array[Rect2i] = []
-	for rect in _footprint:
+	for rect in _ground():
 		windows.append(rect.grow(MARGIN))
 	_past = GroundLayer.draw_ground(past, windows)
 	add_child(_past)
@@ -279,10 +287,21 @@ func _draw_past() -> void:
 	_dissolves(past)
 
 
-## The house as it was, on its foot, to melt into the ground's own blocks.
+## The house as it was, on its foot, to melt into the ground's own blocks; a
+## shop, before its bigger self till that has landed.
 func _stand_old() -> void:
-	_old = _among_actors(HouseArt.foot_of(_footprint[0]))
 	var old := WorldArt.sprite(HouseArt.family_of(grown_from), grown_from)
+	if wing():
+		var shop := Town.rect_of(Town.deeds()[project_id]["house"])
+		_old = _among_actors(HouseArt.foot_of(shop))
+		_old.add_child(old)
+		for entry: Dictionary in _view.door_signs:
+			if shop.has_point(entry["door"]):
+				var board := ShopSign.build(entry["label"])
+				board.position = HouseArt.point(grown_from, Vector2.ZERO, HouseArt.about(grown_from)["sign"])
+				_old.add_child(board)
+		return
+	_old = _among_actors(HouseArt.foot_of(_footprint[0]))
 	old.material = _view.ground_tint.duplicate()
 	(old.material as ShaderMaterial).set_shader_parameter("strength", 0.0)
 	_past_materials.append(old.material)
@@ -329,6 +348,10 @@ func _lift_houses() -> void:
 		if stood == null:
 			continue
 		_hide(stood)
+		if wing():
+			# Nor does the chimney it brings smoke before it is there.
+			for thread: Sprite2D in stood.get_meta("smoke", []).slice((HouseArt.about(grown_from)["chimneys"] as Array).size()):
+				_hide(thread)
 		var root := _among_actors(stood.position)
 		root.visible = false
 		var timber := CASTLE_WORKS if castle() else HouseArt.sized("raised", rect, 0)
@@ -450,7 +473,7 @@ func _give_way() -> void:
 		_tweens.append(sink)
 		sink.tween_property(piece, "scale:y", 0.05, give).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var fx: WorldFx = world.fx
-	for rect in _footprint:
+	for rect in _ground():
 		_dust_cloud(rect)
 		for x in range(rect.position.x, rect.end.x, 2):
 			fx.dust(Vector2(x * TILE + TILE / 2.0, rect.end.y * TILE - 2), true)
@@ -481,7 +504,7 @@ func _raise(building: Dictionary) -> void:
 		_tweens.append(puff)
 		puff.tween_interval(RISE_FROM + RISE_SECONDS * i * COURSE / whole.size.y)
 		puff.tween_callback(func() -> void:
-			for side: float in [-1.0, 1.0]:
+			for side: float in [1.0] if wing() else [-1.0, 1.0]:
 				fx.dust(root.position + Vector2(side * (whole.size.x / 2.0 - 14.0), -i * COURSE), true))
 
 
@@ -615,6 +638,8 @@ func _spring_up() -> void:
 func _land() -> void:
 	if phase == "built":
 		return
+	if wing():
+		_old.hide()
 	for building: Dictionary in _buildings if not castle() else []:
 		var root: Node2D = building["root"]
 		root.scale = SQUASH
@@ -658,7 +683,12 @@ func _dust_cloud(rect: Rect2i) -> void:
 
 
 func _inside(cell: Vector2i) -> bool:
-	return _footprint.any(func(rect: Rect2i) -> bool: return rect.has_point(cell))
+	return _ground().any(func(rect: Rect2i) -> bool: return rect.has_point(cell))
+
+
+## Where the town changes: what goes up, of a shop no more than its wing.
+func _ground() -> Array[Rect2i]:
+	return [Town.wing(project_id)] as Array[Rect2i] if wing() else _footprint
 
 
 func _cells(rect: Rect2i) -> Array[Vector2i]:

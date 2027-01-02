@@ -90,7 +90,7 @@ const HERDS := {"town": HERD, "overworld": REACH}
 ## Wren's horse, at every age: beside Wren on the Reach until they move in
 ## (npcs.json), then by their post in the town.
 const WREN := "settler_wren"
-const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(35, 3, 2, 4)}
+const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(42, 8, 2, 2)}
 
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of

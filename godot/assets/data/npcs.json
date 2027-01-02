@@ -2205,8 +2205,8 @@
     {
       "id": "recruit_shield",
       "mapId": "town",
-      "x": 63,
-      "y": 28,
+      "x": 52,
+      "y": 35,
       "sprite": "recruit_shield",
       "name": "Bess",
       "wander": false,
@@ -2223,8 +2223,8 @@
     {
       "id": "recruit_bow",
       "mapId": "town",
-      "x": 61,
-      "y": 32,
+      "x": 57,
+      "y": 35,
       "sprite": "recruit_bow",
       "name": "Jem",
       "wander": false,
@@ -2342,7 +2342,7 @@
       "name": "Wren the Stablemaster",
       "sprite": "wren",
       "found": {"mapId": "overworld", "x": 54, "y": 37, "wander": true},
-      "home": {"x": 37, "y": 5, "wander": true},
+      "home": {"x": 42, "y": 5, "wander": true},
       "ask": {"kind": "deliver", "itemId": "wolf_pelt", "count": 2},
       "meetLines": [
         "Lost my stable to the fire. Been walking travellers' horses by the gate ever since.",

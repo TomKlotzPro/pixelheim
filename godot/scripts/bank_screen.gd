@@ -114,9 +114,9 @@ func _rows() -> Array[Dictionary]:
 		var cost := int(Town.bank("expansionCost"))
 		out.append({
 			"label": Text.t("Expand %s") % deed["name"], "note": Text.t("expanded") if done else "", "done": done, "cost": {"gold": cost},
-			"verb": Text.t("expand"), "icon": ItemIcons.texture("deed"), "words": Text.t("More room and more custom: %d%% more rent, every day from now on.") % roundi(float(Town.rent_terms("expansionBoost")) * 100),
+			"verb": Text.t("expand"), "icon": ItemIcons.texture("deed"), "words": Text.t("A wing on its east side, as solid as the rest: %d%% more rent, every day from now on.") % roundi(float(Town.rent_terms("expansionBoost")) * 100),
 			"enabled": not done and GameState.pack.gold >= cost,
 			"why": "Already expanded." if done else Text.sum(Text.t("An expansion costs %dg."), cost),
-			"action": func() -> String: return "The expansion is funded: that business pays richer rent now." if GameState.holdings.expand_property(map_id) else "",
+			"action": func() -> String: return "Paid for. Shut the book and watch it go up." if GameState.holdings.expand_property(map_id) else "",
 		})
 	return out

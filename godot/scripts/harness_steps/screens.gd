@@ -376,7 +376,10 @@ func _pause_menu() -> void:
 func _ledger(ledger: String) -> void:
 	GameState.pack.gold = 20000
 	GameState.gold_changed.emit(GameState.pack.gold)
-	world.add_child(load("res://scripts/%s.gd" % ledger).new())
+	if ledger == "bank_screen":
+		world.interaction.things.open_bank()
+	else:
+		world.add_child(load("res://scripts/%s.gd" % ledger).new())
 	await h.get_tree().create_timer(0.3).timeout
 
 

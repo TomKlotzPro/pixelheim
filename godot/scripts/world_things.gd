@@ -560,8 +560,16 @@ func _open_ledger(cell: Vector2i) -> void:
 	if _ledger_at(cell) == "hall":
 		world.add_child(preload("res://scripts/town_hall_screen.gd").new())
 	else:
-		world.add_child(preload("res://scripts/bank_screen.gd").new())
-		world.hud.hint("bank")
+		open_bank()
+
+
+## Mirelle's bank, from her table or a word with her: a wing paid for goes up as
+## it closes.
+func open_bank() -> void:
+	var bank := preload("res://scripts/bank_screen.gd").new()
+	bank.tree_exited.connect(world.stage.after_board)
+	world.add_child(bank)
+	world.hud.hint("bank")
 
 
 ## Whether a post box stands on `cell`: the square's, or a waystation's.

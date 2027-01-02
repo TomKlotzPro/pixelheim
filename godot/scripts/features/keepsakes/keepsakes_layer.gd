@@ -46,7 +46,7 @@ static func stands(view: MapView, id: String) -> Vector2:
 			return Vector2(Keepsakes.pot(Town.done_projects(GameState.settlement)) * TILE) + Vector2(TILE / 2.0, TILE)
 		Keepsakes.INGOT:
 			var forge := Remembers.forge_of(view)
-			return HouseArt.point("smith", forge.position, HEARTH) if forge != null else Vector2(BASKET * TILE) + Vector2(TILE / 2.0, TILE)
+			return HouseArt.point(Remembers.forge_piece(view), forge.position, HEARTH) if forge != null else Vector2(BASKET * TILE) + Vector2(TILE / 2.0, TILE)
 		Keepsakes.SHIELD:
 			var cells: Array = view.rampart["gates"][0]["cells"]
 			return HouseArt.foot_of(Rect2i(cells[0], Vector2i(cells.size(), 1)))
@@ -205,14 +205,14 @@ static func _fire(view: MapView) -> Node2D:
 		var door: Array = HouseArt.about("smith")["door"]
 		var plate := Node2D.new()
 		plate.name = "marks"
-		plate.position = HouseArt.point("smith", Vector2.ZERO, [(float(door[0]) + float(door[2])) / 2.0 + 1.0, float(door[1]) + 10.0])
+		plate.position = HouseArt.point(Remembers.forge_piece(view), Vector2.ZERO, [(float(door[0]) + float(door[2])) / 2.0 + 1.0, float(door[1]) + 10.0])
 		for lit: bool in [false, true]:
 			var one := WorldArt.sprite(FAMILY, "marks", lit)
 			if lit:
 				one.material = Lights.unshaded()
 			plate.add_child(one)
 		root.add_child(plate)
-		at = HouseArt.point("smith", Vector2.ZERO, HEARTH)
+		at = HouseArt.point(Remembers.forge_piece(view), Vector2.ZERO, HEARTH)
 	var light := Lights.make(at + Vector2(0, 14), BLUE_REACH, BLUE, Lights.FIRE_ENERGY, true)
 	light.name = "light"
 	root.add_child(light)
