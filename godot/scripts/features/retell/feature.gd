@@ -63,6 +63,9 @@ static func back(world: World, cut := "") -> bool:
 	var way := GameState.told
 	world.night.put_away()
 	world.arrival.drop_ahead()
+	# What that night had still to say (its thanks, its gold) goes with it.
+	world.messages.clear()
+	world.fx.drop_all()
 	Retell.close(GameState, cut == "")
 	var at := GameState.world.cell
 	var hero := world.player

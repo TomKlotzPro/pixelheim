@@ -660,7 +660,8 @@ func put_away() -> void:
 	dragon = null
 	muster = null
 	_show_clock(false)
-	world.camera_rig.follows = true
+	# From as near as ever: the hold stood back from him.
+	world.camera_rig.take_back()
 
 
 ## A hero who falls tonight wakes in the inn's doorway, whole, the beat
