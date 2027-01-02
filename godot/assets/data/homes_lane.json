@@ -305,6 +305,7 @@
         ["desk_bills", 13, 9],
         ["stool", 12, 9, -2]
       ],
+      "improved": {"tale:joinery_1:1": [["chair_tomas", 13, 6]]},
       "folk": [
         {"who": "settler_tomas", "hours": [19, 22.5], "x": 14, "y": 6, "face": "left", "lines": ["In my day a chair had four legs. That one's modern."]},
         {"who": "settler_tomas", "hours": [22.5, 6], "bed": [17, 4], "line": "Old Tomas is asleep. In his day they slept louder, he says."},
@@ -342,6 +343,7 @@
       "reads": {
         "stairs_nowhere": "A fine staircase. It goes up, stops, and thinks. The upstairs is planned for spring.",
         "chair_three": "Three legs and an opinion. So far it has thrown everybody but Tomas.",
+        "chair_tomas": "Three legs, and the floor is where they think it is. He's looked under it twice.",
         "cradle": "A cradle, and nobody has ordered it. The grandson says it's to practise corners.",
         "desk_bills": "A bill for sweeping, from himself to himself. Under it, a reminder. Under that, a firm one."
       }

@@ -10,22 +10,17 @@ extends GoodsPage
 ## whole stack. A/D switch tabs, W/S choose, I or Esc closes, and every row
 ## and place takes the mouse or a finger, which carry a piece onto the hero or
 ## off them (Carry). The world holds still.
-## The Craft tab is the guide to crafting (the web's craft tab): every recipe
-## with its bill of materials and its station, crafted here with E at the
-## forge, the cauldron or the home workbench, and away from them a first row
-## that says where to go (and travels to the town gate once it's known).
+## The last ribbon is the trades' own pages (TradesScreen), over the pack.
 
 const TABS := [
 	["all", "All"], ["weapons", "Weapons"], ["apparel", "Apparel"], ["potions", "Potions"],
-	["food", "Food"], ["misc", "Misc"], ["quest", "Quest"], ["craft", "Craft"],
+	["food", "Food"], ["misc", "Misc"], ["quest", "Quest"], ["trades", "Trades"],
 ]
 ## What each tab is drawn with (the first, the satchel).
 const TAB_ICONS := {
 	"weapons": "iron_sword", "apparel": "leather_armor", "potions": "potion_hp",
-	"food": "dried_meat", "misc": "ember_shard", "quest": "chancellors_letter", "craft": "keepsake_hammer",
+	"food": "dried_meat", "misc": "ember_shard", "quest": "chancellors_letter", "trades": "keepsake_hammer",
 }
-## Who keeps each trade's station, for the Craft tab.
-const STATIONS := {"smithing": "Hilda's forge", "alchemy": "Vex's cauldron"}
 ## The places round the hero, and what each is called.
 const PLACES := {
 	"head": "Head", "neck": "Neck", "body": "Body", "hands": "Hands", "feet": "Feet",
@@ -107,11 +102,7 @@ func _tell(text: String) -> void:
 		slip(on, "shared/label_on", mark["words"], mark["strip"], says, float(mark["words"]["box"][0]) + float(mark["words"]["box"][2]) / 2.0, UiStyle.LAMP)
 
 
-## The keys along the bottom, only those that act on the chosen row
-## (PIX-484: the Craft tab offered to equip, drop and sort its recipes): a
-## recipe is crafted where its row says E crafts it (at its station, with
-## what it takes: elsewhere E only says where), the guide travels home when
-## a gate is open, and only what the pack holds is used or dropped. The
+## The keys along the bottom, only those that act on the chosen row. The
 ## sort's key stands over the list it orders.
 func _set_footer() -> void:
 	if rows.is_empty():
@@ -120,9 +111,9 @@ func _set_footer() -> void:
 	var row := rows[selected]
 	var acts := ""
 	var verb := _verb(row)
-	if verb != "" and not (row["kind"] == "guide" and world == null):
+	if verb != "":
 		acts = "{key:interact}  " + verb + "      "
-	if not row["kind"] in ["guide", "recipe"] and not Catalog.item(row["item_id"]).get("quest", false):
+	if not Catalog.item(row["item_id"]).get("quest", false):
 		acts += "X  drop      "
 		if int(row.get("count", 1)) > 1:
 			acts += "Z  drop all      "
@@ -143,7 +134,7 @@ func _refresh() -> void:
 	for index in TABS.size():
 		var kind: String = TABS[index][0]
 		tabs.append({
-			"word": Text.t(TABS[index][1]), "kind": kind, "count": _tab_count(kind) if index > 0 else -1,
+			"word": Text.t(TABS[index][1]), "kind": "craft" if kind == "trades" else kind, "count": GameState.pack.listing(kind).size() if kind not in ["all", "trades"] else -1,
 			"icon": art("shared/satchel") if index == 0 else ItemIcons.texture(TAB_ICONS[kind]),
 		})
 	show_tabs(tabs)
@@ -428,20 +419,11 @@ func _hang(share: float, carried: int, most: int) -> void:
 
 # ---- the list --------------------------------------------------------------------------
 
-## Over the list: how it's sorted, its key beside it, and what the columns
-## hold; in the Craft tab, the hero's standing in the chosen recipe's trade.
+## Over the list: how it's sorted, its key beside it, and what the columns hold.
 func _order() -> void:
 	var on := sheet("order")
 	Layout.clear(on)
 	var mark: Dictionary = marks["order"]
-	var crafts: bool = TABS[tab][0] == "craft"
-	(book.get_node("sort") as Control).visible = not crafts
-	if crafts:
-		var job := "smithing"
-		if not rows.is_empty() and rows[selected]["kind"] == "recipe":
-			job = rows[selected]["entry"]["job"]["id"]
-		word(on, mark["words"], Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, job), UiStyle.FADED)
-		return
 	on.add_child(_cap("{key:sort}", Vector2(mark["key"][0], mark["key"][1])))
 	word(on, mark["words"], Text.t("Sorted by %s") % sort_name(GameState.settings.pack_sort), UiStyle.FADED)
 	if TABS[tab][0] == "quest":
@@ -452,79 +434,14 @@ func _order() -> void:
 
 ## Gear first, then stacks, each by category then name; the tab filters.
 func _rows() -> Array[Dictionary]:
-	var category: String = TABS[tab][0]
-	if category == "craft":
-		return _craft_rows()
-	return GameState.pack.listing(category, GameState.settings.pack_sort)
+	return GameState.pack.listing(TABS[tab][0], GameState.settings.pack_sort)
 
-
-## The Craft tab: where to craft, then every recipe by trade and level.
-func _craft_rows() -> Array[Dictionary]:
-	var out: Array[Dictionary] = [{"kind": "guide", "item_id": ""}]
-	var here := _jobs_here()
-	var entries := Economy.recipes_in_order(GameState.progression.story_seen)
-	# What can be made here first, then each trade by level and name.
-	for made_here: bool in [true, false]:
-		for entry: Dictionary in entries:
-			if (entry["job"]["id"] in here) == made_here:
-				out.append({"kind": "recipe", "item_id": entry["itemId"], "entry": entry})
-	return out
-
-
-## The trades that craft where the hero stands.
-func _jobs_here() -> Array[String]:
-	return Economy.jobs_here(GameState.world.map_id, GameState.settlement.house.get("workbench", false))
-
-
-## The town gate, when it's known and the hero is away from town, and in no
-## dungeon: where the guide row travels.
-func _town_gate() -> Dictionary:
-	if GameState.world.map_id.begins_with("town") or Waypoints.shut(GameState.world.map_id):
-		return {}
-	for waypoint: Dictionary in Interactables.waypoints():
-		if waypoint["id"] == "town_gate" and Interactables.waypoint_usable(waypoint, GameState.world.discovered, GameState.settlement.settlers):
-			return waypoint
-	return {}
-
-
-## The guide: at a station it says so; away from them it says where they are.
-func _guide_lines() -> Array[String]:
-	var here := _jobs_here()
-	if not here.is_empty():
-		var where: String = Text.t("your workbench") if RoomArt.at_home(GameState.world.map_id) else Text.mid(Text.t(STATIONS[here[0]]))
-		return [Text.t("At %s") % where, Text.t("E crafts any recipe below you have the makings for.")]
-	# Where each stands today: a stall on the square until its house is up.
-	var done := Town.done_projects(GameState.settlement)
-	var away := "%s. %s. %s" % [Economy.station_hint("smithing", done), Economy.station_hint("alchemy", done), Text.t("A bought house can fit a workbench.")]
-	if not _town_gate().is_empty():
-		return [Text.t("The stations are in town"), away + Text.t(" E travels to the gate.")]
-	return [Text.t("The stations are in town"), away]
 
 func _fill_row(row: Control, one: Dictionary, chosen: bool) -> void:
 	var m: Dictionary = marks["list"]
 	var kind := String(one["kind"])
 	var ink := tone(InventoryState.rank(one.get("piece", {})), UiStyle.LAMP if chosen else UiStyle.INK)
-	var picture := ItemIcons.texture(one["item_id"]) if kind != "guide" else ItemIcons.texture("keepsake_hammer")
-	if kind in ["guide", "recipe"]:
-		# Each material with how many are carried; the guide, the trades'
-		# standing, always in view (PIX-143).
-		var line := "%s   %s" % [Economy.job_line(GameState.hero.jobs, "smithing"), Economy.job_line(GameState.hero.jobs, "alchemy")]
-		if kind == "recipe":
-			var entry: Dictionary = one["entry"]
-			var can := Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs)
-			var needs: PackedStringArray = []
-			for need: String in entry["needs"]:
-				needs.append("%s %d/%d" % [Catalog.item_name(need), mini(Catalog.held(GameState.pack.items, need), entry["needs"][need]), entry["needs"][need]])
-			line = "   ".join(needs)
-			if not can:
-				picture = SkillsScreen.pencilled(picture, "far")
-				ink = UiStyle.LAMP if chosen else UiStyle.FADED
-			row.add_child(stamp("shared/can" if can else "shared/cannot", m["can"][0], m["can"][1]))
-		row.add_child(icon(picture, m["icon"][0], m["icon"][1]))
-		word(row, m["name_free"], _row_name(one), ink, true)
-		word(row, m["needs"], line, UiStyle.FADED)
-		return
-	row.add_child(icon(picture, m["icon"][0], m["icon"][1]))
+	row.add_child(icon(ItemIcons.texture(one["item_id"]), m["icon"][0], m["icon"][1]))
 	var item := Catalog.item(one["item_id"])
 	var line := row_line(one)
 	var mark := verdict_mark(one) if kind == "gear" else ""
@@ -560,22 +477,11 @@ func _drinks(row: Dictionary) -> bool:
 func _row_name(row: Dictionary) -> String:
 	if row["kind"] == "gear":
 		return InventoryState.gear_name(row["piece"])
-	if row["kind"] == "guide":
-		return _guide_lines()[0]
 	return Catalog.item_name(row["item_id"])
 
 
 static func _worth(row: Dictionary) -> int:
 	return Economy.gear_value(row["piece"]) if row["kind"] == "gear" else int(Catalog.item(row["item_id"])["value"])
-
-
-## What a tab holds: rows of the pack, or for Craft what can be made now.
-func _tab_count(category: String) -> int:
-	if category == "craft":
-		return Economy.recipes().filter(func(entry: Dictionary) -> bool:
-			return Economy.offered(entry, GameState.progression.story_seen) and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs)
-		).size()
-	return GameState.pack.listing(category).size()
 
 
 ## A sort's name for the "Sorted by" line: the SORTS are ids.
@@ -615,19 +521,12 @@ func _sort() -> void:
 ## does to it.
 func _card(row: Dictionary) -> Dictionary:
 	var out := {"name": _row_name(row), "verb": _verb(row), "words": _about(row), "kind": "craft"}
-	if row["kind"] == "guide":
-		out["icon"] = ItemIcons.large("keepsake_hammer")
-		return out
 	var item := Catalog.item(row["item_id"])
 	out["icon"] = ItemIcons.large(row["item_id"])
 	out["kind"] = item["category"]
 	# What a quest gives is neither weighed nor sold.
 	var kept: bool = item.get("quest", false)
 	out["worth"] = "" if kept else Text.thousands(_worth(row))
-	if row["kind"] == "recipe":
-		# The words say its trade and where; the line, what it gives.
-		out["line"] = stat_line(item, 0)
-		return out
 	var weighs := {"label": Text.t("Weight"), "now": str(int(item["weight"]))}
 	if row["kind"] != "gear":
 		out["line"] = row_line(row)
@@ -674,28 +573,8 @@ func show_card(says: Dictionary) -> void:
 	word(on, (m["button"] as Dictionary).merged({"box": box, "align": "left"}, true), Text.t("set key"), UiStyle.FADED, true)
 
 
-## The chosen row in full, under the list: what an item is, where a recipe
-## is made and what it makes, or the craft guide's whole advice.
+## The chosen row in full, under the list: what an item is.
 func _about(row: Dictionary) -> String:
-	match String(row["kind"]):
-		"guide":
-			return _guide_lines()[1]
-		"recipe":
-			var entry: Dictionary = row["entry"]
-			var job: String = entry["job"]["id"]
-			var about := Text.t("%s %d, at %s.") % [Economy.job_name(job), entry["job"]["level"], Text.mid(Text.t(STATIONS[job]))]
-			if int(GameState.hero.jobs[job]["level"]) < int(entry["job"]["level"]):
-				about += Text.t(" You are %s.") % Economy.job_line(GameState.hero.jobs, job)
-			# What's missing and where it comes from (PIX-143), else what it is.
-			var missing: Array[String] = []
-			for need: String in entry["needs"]:
-				if Catalog.held(GameState.pack.items, need) < entry["needs"][need]:
-					# The nearest lead true now (PIX-184), or at least its name.
-					var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
-					missing.append(lead if lead != "" else Catalog.item_name(need))
-			if missing.is_empty():
-				return about + " " + String(Catalog.item(row["item_id"]).get("description", ""))
-			return about + " " + Text.listed(missing) + "."
 	var item := Catalog.item(row["item_id"])
 	var said := String(item.get("description", ""))
 	if item.has("set"):
@@ -752,14 +631,8 @@ static func stat_line(item: Dictionary, bonus: int, affixes := {}) -> String:
 ## What E does to a row, in words: equip or take off gear, use a drinkable
 ## or edible; nothing when it does nothing.
 func _verb(row: Dictionary) -> String:
-	match String(row["kind"]):
-		"guide":
-			return Text.t("travel") if not _town_gate().is_empty() else ""
-		"recipe":
-			var entry: Dictionary = row["entry"]
-			return Text.t("craft it") if String(entry["job"]["id"]) in _jobs_here() and Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs) else ""
-		"gear":
-			return Text.t("take it off") if GameState.pack.is_equipped(row["piece"]["uid"]) else Text.t("put it on")
+	if row["kind"] == "gear":
+		return Text.t("take it off") if GameState.pack.is_equipped(row["piece"]["uid"]) else Text.t("put it on")
 	if row.get("item_id", "") == Garrison.doc()["item"]:
 		return Text.t("read it")
 	return Text.t("use") if _drinks(row) else ""
@@ -795,7 +668,13 @@ func _command(event: InputEvent) -> Callable:
 
 
 func _switch(index: int) -> void:
-	tab = wrapi(index, 0, TABS.size())
+	index = wrapi(index, 0, TABS.size())
+	if TABS[index][0] == "trades":
+		var notebook := TradesScreen.new()
+		notebook.beyond = func(way: int) -> void: _switch(index + way)
+		open_over(notebook)
+		return
+	tab = index
 	selected = 0
 	first = 0
 	status.text = ""
@@ -815,8 +694,6 @@ func _select(index: int) -> void:
 	_off = ""
 	selected = to
 	_show_choice()
-	if TABS[tab][0] == "craft":
-		_order()
 	draw_choice()
 
 
@@ -829,17 +706,6 @@ func _primary() -> void:
 	if rows.is_empty():
 		return
 	var row: Dictionary = rows[selected]
-	if row["kind"] == "guide":
-		var gate := _town_gate()
-		if not gate.is_empty() and world != null:
-			close()
-			world.departure.travel_to(gate)
-			world.messages.flash(Text.t("You travel to %s.") % gate["name"])
-		return
-	if row["kind"] == "recipe":
-		_craft(row["entry"])
-		_refresh()
-		return
 	if row["kind"] == "gear":
 		var piece: Dictionary = row["piece"]
 		if GameState.pack.is_equipped(piece["uid"]):
@@ -904,23 +770,6 @@ func _put_next() -> void:
 		_put((GameState.upkeep.quick_slot(rows[selected]["item_id"]) + 1) % Controls.QUICK.size())
 
 
-## A recipe crafted where the hero stands, or why it can't be.
-func _craft(entry: Dictionary) -> void:
-	var why := Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs, String(entry["job"]["id"]) in _jobs_here(), Town.done_projects(GameState.settlement))
-	if why != "":
-		_tell(why)
-		return
-	# Not with what a taken delivery needs, unless asked twice (PIX-206).
-	var ask := GameState.questing.ask_before_dip("craft:" + String(entry["id"]), entry["needs"])
-	if ask != "":
-		_tell(ask)
-		return
-	var made := GameState.trade.craft(entry["id"])
-	if made["made"]:
-		Sound.play("craft")
-		status.text = Text.t("You craft %s%s. %s") % [Catalog.item_name(entry["itemId"]), Text.t(" (two!)") if made["count"] > 1 else "", made["level_line"]]
-
-
 ## A drop can't be undone: it waits for the same key again (PIX-201: on
 ## another keyboard the key under a finger may not be the one it seems),
 ## unless all that goes is junk.
@@ -933,8 +782,6 @@ func _drop(whole_stack: bool) -> void:
 	if rows.is_empty():
 		return
 	var row: Dictionary = rows[selected]
-	if row["kind"] in ["guide", "recipe"]:
-		return
 	# What can't go says so on the first key, never after asking (PIX-348).
 	var kept := keeps(row, GameState.pack, GameState.progression)
 	if kept != "":

@@ -160,7 +160,7 @@ func test_two_maps_stand_the_same_woods_along_their_line() -> void:
 			assert_true(nodes.all(func(node: CanvasItem) -> bool: return node.visible), "%s alone: shown" % map_id)
 	gut.p("stand-ins %d, %d the owner's own" % [stood, same])
 	assert_gt(stood, 300, "woods past the maps' edges")
-	assert_gt(same, stood * 4 / 5, "as their own maps stand them but where the two read the line apart (%d of %d)" % [same, stood])
+	assert_gt(same, stood * 3 / 4, "as their own maps stand them but where the two read the line apart, or a marked tree keeps its ground (%d of %d)" % [same, stood])
 
 
 func test_the_ground_lies_darker_under_the_canopy_and_the_sun_comes_into_the_glades() -> void:

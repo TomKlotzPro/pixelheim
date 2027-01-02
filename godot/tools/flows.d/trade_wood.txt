@@ -1,0 +1,14 @@
+# Woodcutting's flows (scripts/features/trade_wood/): `--fell <tree>:<side>:bot`
+# plays the whole of it, notch, strokes and cry, and the report's `felled=` says
+# which tree, which way, on what, and how well. The rules are test_felling's.
+# A superb one, into the clear; the same with a blade that sticks; and with no
+# cry, when it goes its own way, and that is on Bertil's fence.
+fell-clear | --map deepwood --at 24,19 --fell deep_west_oak:e:bot | felled=deep_west_oak e clear superb | trade field +deepwood*
+fell-stuck | --map deepwood --at 24,19 --fell deep_west_oak:e:bot-good | felled=deep_west_oak e clear good | trade field +deepwood*
+fell-fence | --map deepwood --at 8,5 --fell deep_mast:s:bot-late | felled=deep_mast w fence poor | trade field +deepwood*
+# Over the water to the islet, and there by night, in the snow, and with Reduce motion.
+fell-bridge | --map deepwood --at 5,11 --fell deep_islet:e:bot | felled=deep_islet e stream superb | trade field +deepwood*
+fell-night | --map deepwood --at 24,19 --fell deep_west_oak:e:bot night | felled=deep_west_oak e clear superb | trade field night +deepwood*
+fell-still | --map deepwood --at 24,19 --fell deep_west_oak:e:bot still | felled=deep_west_oak e clear superb | trade field +deepwood*
+# A bridge felled days ago is walked over: from the shore to the sheep, and she goes home.
+fell-walked | --map deepwood --at 5,10 --fell deep_islet:e:superb:9 --walk r,r,r,r,r,r,r | map=deepwood cell=\(1[01], 10\) | trade field travel +deepwood*

@@ -80,7 +80,7 @@ func test_hilda_crafts_at_her_stall() -> void:
 	assert_true(state.trade.at_station("smithing"))
 	assert_false(state.trade.at_station("alchemy"), "Hilda doesn't brew")
 	state.pack.items["marsh_reed"] = 3
-	assert_true(state.trade.craft("craft_reed_buckler")["made"])
+	assert_true(state.trade.craft("craft_reed_buckler", Afternoons.GOOD)["made"])
 
 
 func test_rebuilding_the_hamlet_opens_the_doors() -> void:

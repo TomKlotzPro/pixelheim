@@ -53,12 +53,12 @@ const NUMBER := -1
 const TEXTS := [TYPE_STRING]
 const COUNTS := {"*": NUMBER}
 ## Pieces of gear, in the pack or at home.
-const PIECES := [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING}]
+const PIECES := [{"+uid": TYPE_STRING, "+itemId": TYPE_STRING, "bonus": NUMBER, "deep": NUMBER, "deepBonus": NUMBER, "quirk": TYPE_STRING, "made": {"+grade": NUMBER, "name": TYPE_STRING}}]
 const SHAPE := {
 	"hero": {
 		"name": TYPE_STRING, "roleId": TYPE_STRING, "look": {"*": TYPE_STRING}, "level": NUMBER, "xp": NUMBER, "xpToNext": NUMBER, "hp": NUMBER, "mp": NUMBER,
 		"stats": COUNTS, "statPoints": NUMBER, "skillPoints": NUMBER, "skillNodes": TEXTS, "skillDock": TEXTS, "beyond": COUNTS,
-		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
+		"forgot": TEXTS, "jobs": {"*": {"level": NUMBER, "xp": NUMBER, "best": COUNTS, "finds": TEXTS, "faces": COUNTS, "grip": TYPE_STRING, "bath": TYPE_STRING}}, "path": TEXTS, "spec": TYPE_STRING, "mastery": COUNTS,
 	},
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,
@@ -76,6 +76,7 @@ const SHAPE := {
 		"fishRecords": {"*": {"item": TYPE_STRING, "size": NUMBER}},
 		"grudges": [{"+spawn": TYPE_STRING, "+kind": TYPE_STRING, "+name": TYPE_STRING, "+gold": NUMBER}], "wayside": COUNTS, "deepest": NUMBER, "sledgeBest": NUMBER,
 		"legend": {"+fell": NUMBER, "+slain": TYPE_STRING, "+next": TYPE_STRING},
+		"timber": {"*": {"+way": TYPE_STRING, "+at": NUMBER, "grade": NUMBER, "ill": NUMBER, "planted": NUMBER, "over": TYPE_STRING}},
 	},
 	"post": {
 		"bag": TEXTS, "threads": COUNTS, "delivered": TEXTS, "taken": NUMBER, "stamps": COUNTS, "places": {"*": TYPE_STRING},
@@ -223,6 +224,7 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(world_out, "deepest", world.get("deepest"))
 	_put(world_out, "sledgeBest", world.get("sledgeBest"))
 	_put(world_out, "legend", world.get("legend"))
+	_put(world_out, "timber", world.get("timber"))
 
 	var doc := {
 		"pixelheim": VERSION,
@@ -373,6 +375,7 @@ static func from_file(raw: Variant) -> Dictionary:
 		_put(state["world"], "deepest", world.get("deepest"))
 		_put(state["world"], "sledgeBest", world.get("sledgeBest"))
 		_put(state["world"], "legend", world.get("legend"))
+		_put(state["world"], "timber", world.get("timber"))
 	# The Post (PIX-320): a file without the section has none yet.
 	_put(state, "post", doc.get("post") if doc.get("post") is Dictionary else null)
 	# A field of another type (a file edited by hand: the game's own writes

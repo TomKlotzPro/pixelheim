@@ -1,0 +1,37 @@
+{
+  "about": "A joiner's second seal (tale_joinery_1.json): the wall by the bakery, held up for nine years by two props (yards.gd).",
+  "id": "joinery_2",
+  "title": "The Wall One Doesn't Touch",
+  "who": "gudrun",
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 71,
+  "trade": {"id": "joinery", "step": 2},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "gudrun",
+      "lines": ["That wall. Nine years I've told people not to touch that wall. (She winds up her string.)", "Let's touch that wall."],
+      "choices": [
+        {"id": "yes", "label": "What does it want?", "line": "A beam. A straight one. It has never met one. You'll find the oak by the trestle.", "to": "make"},
+        {"id": "later", "label": "Another day", "line": "Another day. (She looks at the wall.) You heard. Another day.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "gudrun",
+      "item": "straight_beam",
+      "count": 1,
+      "text": "Make a straight beam at Gudrun's trestle, and bring it to her",
+      "hint": "Across the road, by the bakery: that wall.",
+      "lines": [
+        "(You lift, she holds, and there goes the morning.) (She lets the weight down. It hangs. She looks at it.) Straight.",
+        "I'd got used to it. I walk a bit to the left now, all the time. I'll have to have that seen to."
+      ]
+    }
+  ],
+  "after": {"gudrun": ["People lean on that wall now. Nine years I kept them off it, and now they lean."]},
+  "kept": "The wall by the bakery stands up by itself. Gudrun still walks a bit to the left of it.",
+  "reward": {"xp": 120, "gold": 0}
+}

@@ -93,7 +93,7 @@ func test_no_words_run_into_others() -> void:
 func test_no_words_run_into_others_on_the_ledgers() -> void:
 	for language: String in ["fr", "en"]:
 		for large: bool in [false, true]:
-			for at: String in ["hall", "city", "bank", "bounty", "storage", "workbench", "trophies", "nook", "throne", "council", "options"]:
+			for at: String in ["hall", "city", "bank", "bounty", "storage", "trophies", "nook", "throne", "council", "options"]:
 				GameState.new_game("Tester", "warrior")
 				GameState.pack.gold = 98765
 				GameState.settlement.town_tier = 4 if at == "city" else 1

@@ -257,6 +257,11 @@
           "line": "Your Majesty! Is that my button? It looks better up there than on my trousers. They're on a string now."
         },
         {
+          "id": "sheep_home_bram",
+          "when": [{"kind": "seen", "sceneId": "find:islet_sheep"}],
+          "line": "Forty-one. Counted twice, I kept dropping off. She walked in with dry feet and looked at me as if I was the late one."
+        },
+        {
           "id": "bram_wheel",
           "when": [{"kind": "chapterDone", "chapter": 1}],
           "until": {"kind": "seen", "sceneId": "bells_collar"},

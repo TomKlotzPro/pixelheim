@@ -255,7 +255,7 @@ func test_the_regions_waters_as_drawn() -> void:
 	# Mirefen's pools lie still; every inland cell has its depth.
 	var cases := {
 		"overworld": [Vector2i(30, 29), "clear west"], "town": [Vector2i(68, 10), "clear south"],
-		"deepwood": [Vector2i(10, 9), "deep still"], "mirefen": [Vector2i(20, 6), "mire still"],
+		"deepwood": [Vector2i(8, 9), "deep still"], "mirefen": [Vector2i(20, 6), "mire still"],
 	}
 	for map_id: String in cases:
 		var data := MapData.load_by_id(map_id)

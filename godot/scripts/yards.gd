@@ -172,6 +172,19 @@ const PIECES := [
 	{"art": "neighbour_towels", "line": 3, "cell": Vector2i(109, 8), "by": BATHS, "age": 4},
 	{"art": "neighbour_bathtub", "cell": Vector2i(108, 11), "smokes": "steam", "by": BATHS, "age": 4},
 	{"lamp": true, "cell": Vector2i(94, 38), "by": TALL_BLUE, "age": 4},
+	# What joinery does over there (features/trade_joinery): Gudrun's trestle, the wall one
+	# doesn't touch till somebody has, and the hall's door.
+	{"art": "trade_trestle", "cell": Vector2i(91, 19), "by": GUILDHALL, "age": 3},
+	{"art": "trade_props", "cell": Vector2i(84, 29), "shift": Vector2i(8, 0), "by": BAKERY, "age": 3, "till": "tale:joinery_2"},
+	{"art": "trade_beam", "cell": BAKERY, "shift": Vector2i(-7, 0), "wall": true, "by": BAKERY, "age": 3, "needs": "tale:joinery_2"},
+	{"art": "trade_door", "cell": GUILDHALL, "shift": Vector2i(0, -3), "wall": true, "by": GUILDHALL, "age": 3, "needs": "tale:joinery_3"},
+	# And what came out of the forge: Bram's plough, before his new share and after, the ten
+	# spears of the guard, and whose marks are on Hilda's lintel.
+	{"art": "trade_plough", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "till": "tale:smithing_1"},
+	{"art": "trade_plough_new", "cell": Vector2i(22, 30), "by": LANE_EAST, "age": 1, "needs": "tale:smithing_1"},
+	{"art": "trade_spears", "cell": Vector2i(61, 21), "age": 1, "needs": "tale:smithing_2"},
+	{"art": "trade_mark", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "till": "tale:smithing_3"},
+	{"art": "trade_marks", "cell": FORGE, "wall": true, "by": FORGE, "age": 1, "needs": "tale:smithing_3"},
 	# The one door nobody has ever seen open (OneSide): a goose's, in the hall's wall.
 	{"art": "oak_door", "cell": Vector2i(37, 19), "wall": true, "by": HALL, "age": 1},
 	# Old Tomas's last bucket, by where he sits of an evening.
@@ -421,7 +434,7 @@ static func plan(map: MapData, age: int, market := false, wishes: Array[String] 
 	var out: Array[Dictionary] = []
 	var built := wishes + (["pet_shop"] if map.tile_at(PETS).begins_with("door") else []) as Array
 	for entry: Dictionary in PIECES + PETS_YARD + QUARTER + hedges() + sets() + (MarketDay.pieces(age, built) if market else FESTIVAL if festival else ([] as Array[Dictionary])):
-		if entry.get("lent", false) and (market or festival) or entry.has("needs") and entry["needs"] not in wishes:
+		if entry.get("lent", false) and (market or festival) or entry.has("needs") and entry["needs"] not in wishes or entry.get("till", "") in wishes:
 			continue
 		# What stood there until that door did.
 		if entry.has("before") and map.tile_at(entry["before"]).begins_with("door"):

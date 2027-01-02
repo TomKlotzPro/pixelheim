@@ -1,0 +1,171 @@
+{
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step, and `says` what its teacher thinks at each: the notebook's (TradesScreen), with `finds` (what may be come upon: id, name, line, art [family, piece]) and, for a trade without recipes, `pieces` (id, name, art). `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen); a trade's own, where it has some, are rubbed on. `gesture`, the GestureScreen a trade's pieces are made with, `only_there` where it needs its own place (the fire, the trestle) and is never played at home; `spoilt`, what is said of a lesson's piece that came out badly; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
+  "trades": [
+    {
+      "id": "mining",
+      "name": "Mining",
+      "teacher": "mines_garrick",
+      "feeds": ["smithing"],
+      "tool": ["Garrick's second hammer", "A hammer of your own", "The hammer that found the heart"],
+      "open": true,
+      "says": [
+        "Ask it first. Then hit it. Most people do it the other way round.",
+        "You hear it before I do now. I don't say so. I'm saying so once.",
+        "There's nothing I can tell you about rock. Ask the rock."
+      ],
+      "finds": [
+        {"id": "fern", "name": "A fern, pressed flat", "line": "It was green when nobody was there to say so.", "art": ["mine_things", "small_fern"]},
+        {"id": "geode", "name": "A geode", "line": "Plain as a potato outside. You very nearly threw it on the heap.", "art": ["mine_things", "small_geode"]},
+        {"id": "button", "name": "A button", "line": "Somebody went home with one cuff open, three hundred years ago.", "art": ["mine_things", "small_button"]},
+        {"id": "lamp", "name": "A lamp from the year One", "line": "Out of oil. You shake it all the same, to be sure.", "art": ["mine_things", "small_lamp"]},
+        {"id": "shell", "name": "A shell of stone", "line": "Curled up tight. It isn't coming out.", "art": ["mine_things", "small_shell"]},
+        {"id": "beetle", "name": "A beetle in the ice", "line": "Mid-step, and quite sure of where it was going.", "art": ["mine_things", "small_beetle"]},
+        {"id": "spoon", "name": "A spoon, bent", "line": "The garrison's soup had a reputation.", "art": ["mine_things", "small_spoon"]},
+        {"id": "tear", "name": "A drop of black glass", "line": "Still warm on one side. You hold it by the other.", "art": ["mine_things", "small_tear"]}
+      ],
+      "pieces": [
+        {"id": "blackiron", "name": "Blackiron rock", "art": ["mine_things", "small_blackiron"]},
+        {"id": "old_steel", "name": "The old wall", "art": ["mine_things", "small_old_steel"]},
+        {"id": "ember", "name": "Warm rock", "art": ["mine_things", "small_ember"]},
+        {"id": "ice", "name": "Blue ice", "art": ["mine_things", "small_ice"]},
+        {"id": "sea", "name": "Sea rock", "art": ["mine_things", "small_sea"]},
+        {"id": "black_seam", "name": "The black seam", "art": ["mine_things", "small_black_seam"]}
+      ]
+    },
+    {
+      "id": "smithing",
+      "name": "Smithing",
+      "teacher": "smith",
+      "feeds": [],
+      "tool": ["A hammer that was Hilda's", "A hammer with your grip", "A hammer with your mark"],
+      "gesture": "res://scripts/features/hands/forge_screen.gd",
+      "irons": {
+        "beast_cleaver": "axehead",
+        "blackiron_axe": "axehead",
+        "long_watch": "spearhead",
+        "reed_buckler": "band",
+        "saltwood_buckler": "band",
+        "oilskin": "buckle",
+        "greenwood": "buckle",
+        "nightjar": "buckle",
+        "weapon": "blade",
+        "head": "helm",
+        "hands": "cuff",
+        "feet": "cuff",
+        "body": "plate",
+        "offhand": "boss",
+        "ploughshare": "ploughshare",
+        "ten_spearheads": "spearhead",
+        "plain_sword": "blade"
+      },
+      "only_there": true,
+      "spoilt": "Not for somebody else, not like that. Back in the fire.",
+      "says": [
+        "It'll do. I've written that down. Don't let it get about.",
+        "Ten the same, and you couldn't find the first. Neither could I. I looked.",
+        "Your mark's on the lintel, beside mine. Don't measure it."
+      ],
+      "open": true
+    },
+    {
+      "id": "woodcutting",
+      "name": "Woodcutting",
+      "teacher": "deep_bertil",
+      "feeds": ["joinery"],
+      "tool": ["Bertil's spare axe", "An axe with your name burnt in", "An axe Bertil asks to borrow"],
+      "open": true,
+      "from": ["foraging"],
+      "says": [
+        "You stand where it's to go. Then you don't stand there any more.",
+        "Look up before you look at the axe. The tree's told you already.",
+        "I've nothing left to teach you but sitting down. I'm still learning that."
+      ],
+      "pieces": [
+        {"id": "ash", "name": "Ash", "art": ["wood_things", "end_ash"]},
+        {"id": "oak", "name": "Oak", "art": ["wood_things", "end_oak"]},
+        {"id": "fir", "name": "Fir", "art": ["wood_things", "end_fir"]},
+        {"id": "yew", "name": "Yew", "art": ["wood_things", "end_yew"]},
+        {"id": "burnt", "name": "The burnt giant", "art": ["wood_things", "end_burnt"]}
+      ],
+      "finds": [
+        {
+          "id": "islet_sheep",
+          "name": "Bram's forty-first sheep",
+          "line": "She'd been on that island since the spring, and wasn't bored.",
+          "art": ["wood_things", "bell"]
+        },
+        {
+          "id": "second_ferry",
+          "name": "Pike's other ferry",
+          "line": "One coin in the fare box, in a twist of paper: \"For the way back.\"",
+          "art": ["wood_things", "farebox"]
+        }
+      ]
+    },
+    {
+      "id": "joinery",
+      "name": "Joinery",
+      "teacher": "gudrun",
+      "feeds": [],
+      "from": ["smithing"],
+      "tool": ["Gudrun's old plane", "A plane set to your hand", "A length of Gudrun's own string"],
+      "open": true,
+      "gesture": "res://scripts/features/trade_joinery/joinery_screen.gd",
+      "only_there": true,
+      "spoilt": "Not for somebody else, not like that. There's more wood.",
+      "baths": [
+        {"id": "keen", "name": "Linseed oil"},
+        {"id": "fleet", "name": "Beeswax"},
+        {"id": "leech", "name": "Madder"},
+        {"id": "packmule", "name": "Pine tar"},
+        {"id": "finisher", "name": "Lampblack"}
+      ],
+      "says": [
+        "It doesn't wobble. I've sat on chairs by people with certificates.",
+        "That wall's straight. I still walk a bit to the left of it.",
+        "Everybody puts their hand on your door and nobody notices it. That's the trade."
+      ]
+    },
+    {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
+    {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
+    {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
+    {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
+    {"id": "fishing", "name": "Fishing", "teacher": "mire_pike", "feeds": ["cooking"]},
+    {"id": "cooking", "name": "Cooking", "teacher": "innkeeper", "feeds": [], "from": ["alchemy"]}
+  ],
+  "suits": {
+    "blackiron_ore": "defense",
+    "old_steel": "strength",
+    "ember_shard": "intelligence",
+    "dragon_scale": "defense",
+    "deep_root": "dexterity",
+    "marsh_reed": "dexterity",
+    "wolf_pelt": "endurance",
+    "yeti_fur": "endurance",
+    "forest_herb": "endurance",
+    "grave_moss": "intelligence",
+    "sea_glass": "intelligence",
+    "frost_lily": "intelligence",
+    "pearl": "intelligence",
+    "imp_horn": "strength",
+    "ash_wood": "endurance",
+    "oak_wood": "defense",
+    "fir_wood": "intelligence",
+    "yew_wood": "dexterity"
+  },
+  "steps": ["Not taught yet", "Apprenticeship", "Fellowship", "Mastery"],
+  "grips": [
+    {"id": "strength", "name": "Ox hide"},
+    {"id": "intelligence", "name": "Silk cord"},
+    {"id": "dexterity", "name": "Snakeskin"},
+    {"id": "defense", "name": "Steel wire"},
+    {"id": "endurance", "name": "Plaited rope"}
+  ],
+  "baths": [
+    {"id": "keen", "name": "Well water"},
+    {"id": "fleet", "name": "Goose fat"},
+    {"id": "leech", "name": "Red wine"},
+    {"id": "packmule", "name": "Barley ale"},
+    {"id": "finisher", "name": "Midnight water"}
+  ]
+}

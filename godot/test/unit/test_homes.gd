@@ -162,9 +162,10 @@ func test_what_is_read_can_be_read() -> void:
 		var reads: Dictionary = Homes.of(id).get("reads", {})
 		var reached := _reached(id)
 		var laid: Array = RoomArt.plan(id, Homes.room(id).grid)["pieces"]
-		# And what stands there later (Mirelle's strongroom as it fills).
+		# And what stands there later (Mirelle's strongroom as it fills, what a tale leaves).
 		for step: String in Homes.of(id).get("improved", {}):
-			laid += RoomArt.plan(id, Homes.room(id).grid, {step.get_slice(":", 0): int(step.get_slice(":", 1))})["pieces"]
+			var cut := step.rfind(":")
+			laid += RoomArt.plan(id, Homes.room(id).grid, {step.left(cut): int(step.substr(cut + 1))})["pieces"]
 		for name: String in reads:
 			assert_lte(String(reads[name]).length(), LONGEST, "%s: %s" % [id, reads[name]])
 			var there := laid.filter(func(piece: Dictionary) -> bool: return piece["name"] == name)

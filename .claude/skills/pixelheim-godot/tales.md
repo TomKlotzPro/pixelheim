@@ -14,6 +14,7 @@ A few beats over a few days, each something else to do, and something in the vil
 - One is offered a morning: the lowest `order` whose `when` holds. "Not now" (`to: ""`) puts it behind the others until another day.
 - The ledger gets `tale:<id>:begun`, `tale:<id>:<answer>`, `tale:<id>`. Any `when` of kind `seen` waits on them; a crowd row and a piece of `Yards.PIECES` take one in `needs` or `till`. Both are laid as the map is next entered, not under the hero's eyes.
 - `when` must bring its own people and open its own roads: `test_tales` makes it so, and nothing else, then looks for both.
+- A tale with `trade` is a lesson (`trades.md`): it waits for no morning, only for its teacher to have nothing else due.
 - A `look` comes before what its cell does on other days. A `reach` is on foot, not riding in the air.
 - A piece for the yards that doesn't fit is left out without a word: `test_yards` lays every tale told, and names it.
 - A beat with night `hours`: followed, whoever it is with waits up; else they keep their own evening (`homes.md`).

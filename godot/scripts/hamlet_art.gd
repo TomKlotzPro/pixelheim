@@ -27,6 +27,7 @@ const WATERLINE := 6
 const AFLOAT_SINK := 1
 ## Our own things that stand on more than a cell: how many across.
 const WIDE := {
+	"trade_trestle": 2, "trade_plough": 2, "trade_plough_new": 2, "trade_spears": 3,
 	"well": 2, "trough": 2, "cart": 2, "handcart": 2, "bench_wide": 2, "table": 2, "notice_board": 2, "board_projects": 2, "board_wanted": 2,
 	"boat": 3, "boat_sail": 3, "boat_pots": 3, "nets": 3, "fish_rack": 2, "creels": 2, "spear_rack": 2, "supply_crates": 2,
 	"hen_house": 2, "woodpile": 2, "woodpile_snow": 2, "swing": 2, "dye_tubs": 2, "washing_1": 3, "washing": 3,
@@ -52,7 +53,7 @@ const CAMP := ["camp_fire", "bedroll", "camp_log", "cook_pot", "cook_spit", "coo
 
 ## The sheet one of our own things is on (WorldArt).
 static func family(name: String) -> String:
-	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter_yard" if name.begins_with("quarter_") else "roadside" if name.begins_with("roadside_") else "neighbours" if name.begins_with("neighbour_") else "year" if name.begins_with("year_") else "things"
+	return TentArt.FAMILY if name in CAMP else "pets_yard" if name.begins_with("pet_") else "quarter_yard" if name.begins_with("quarter_") else "roadside" if name.begins_with("roadside_") else "neighbours" if name.begins_with("neighbour_") else "year" if name.begins_with("year_") else "wood_things" if name.begins_with("trade_") else "things"
 
 
 ## Whether `name` is one of our own things.

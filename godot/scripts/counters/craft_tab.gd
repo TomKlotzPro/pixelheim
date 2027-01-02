@@ -17,6 +17,16 @@ func job() -> String:
 	return ""
 
 
+## An open trade is worked at its bench: over the counter, which Esc comes back to. Whether it is.
+func to_bench() -> bool:
+	if not Trades.is_open(job()):
+		return false
+	var bench := BenchScreen.new()
+	bench.trades = [job()]
+	counter.open_over(bench)
+	return true
+
+
 func verb() -> String:
 	return Text.t("craft it")
 

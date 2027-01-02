@@ -80,7 +80,8 @@ func test_every_beat_is_well_formed() -> void:
 	for tale in Tales.all():
 		var ids: Array = tale["beats"].map(func(beat: Dictionary) -> String: return beat["id"])
 		assert_eq(tale["beats"][0]["do"], "talk", "%s begins by a talk" % tale["id"])
-		assert_between(ids.size(), 3, 8, "%s: a few beats" % tale["id"])
+		# A lesson (Trades) is asked for, and shown.
+		assert_between(ids.size(), 2 if tale.has("trade") else 3, 8, "%s: a few beats" % tale["id"])
 		for beat: Dictionary in tale["beats"]:
 			var where := "%s:%s" % [tale["id"], beat["id"]]
 			assert_eq(ids.count(beat["id"]), 1, where + ", one of its name")
@@ -202,6 +203,10 @@ func test_its_people_are_there_and_its_places_are_walked_to() -> void:
 			if not maps.has(map_id):
 				var map := MapData.load_tiered("town", Town.projects_through(Town.MAX_TIER), Crowning.CASTLE) if map_id == "town" else MapData.load_by_id(map_id)
 				MapView.new(map, null).plan(map.spawn)
+				# Its gates are asked for just above.
+				for gate: Dictionary in Gates.on(map_id):
+					for at: Vector2i in Gates.cells_of(gate):
+						map.covered.erase(at)
 				maps[map_id] = {"map": map, "walked": Gates.walk(map, map.spawn, {})}
 			var walked: Dictionary = maps[map_id]["walked"]
 			# A thing looked at is stood beside; a place reached is stood in.
@@ -236,7 +241,8 @@ static func _make_so(when: Dictionary, hero: GameStateScript) -> void:
 		"hunted":
 			hero.progression.hunted.append(when["named"])
 		"road":
-			_make_so(Gates.by_id(when["gateId"])["opens"][-1]["when"], hero)
+			for need: Dictionary in Gates.by_id(when["gateId"])["opens"]:
+				_make_so(need["when"] if need.has("when") else MainQuest.step(need["step"])["when"], hero)
 
 
 # --- The rules --------------------------------------------------------------------
