@@ -370,6 +370,7 @@ func planning(arrival_at: Vector2i, slices: Slicer) -> void:
 		_layers[part].plan(self, slices)
 	for layer: MapLayer in _feature_layers.values():
 		layer.plan(self, slices)
+	slices.add("plan_patches", PatchesLayer.deal_again.bind(self))
 
 
 ## Draws the map at once: its ground, the blockers and door signs under the
