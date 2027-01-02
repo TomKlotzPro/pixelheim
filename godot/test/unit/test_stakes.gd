@@ -89,6 +89,19 @@ func test_a_fall_costs_a_tenth_of_the_gold_carried() -> void:
 	assert_eq(int(state.holdings.investments()["savings"]["principal"]), 300, "the bank keeps what's banked")
 
 
+## The sea cave's master, level 6, had a hero of level 4 down in eight seconds
+## and nothing said why.
+func test_a_fall_to_a_foe_well_above_says_so() -> void:
+	state.pack.gold = 100
+	state.hero.level = 4
+	watch_signals(state)
+	state.upkeep.wake_at_inn("", {}, false, 6)
+	assert_signal_emitted_with_parameters(state, "message", ["You wake beside Sela's tent, 10 gold lighter. That foe was level 6 and you are level 4: win some smaller fights first."])
+	state.hero.level = 5
+	state.upkeep.wake_at_inn("", {}, false, 6)
+	assert_string_ends_with(get_signal_parameters(state, "message")[0], "a fallen hero's to lose.", "one of their own size")
+
+
 func test_the_night_of_the_fire_costs_nothing() -> void:
 	state.progression.prologue = Prologue.SCAVENGER
 	state.pack.gold = 100

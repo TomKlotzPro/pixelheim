@@ -810,10 +810,8 @@ func ring_place(enemy: Node) -> Vector2:
 	return _places.get(enemy, Vector2.INF)
 
 
-## The foe that fells the hero now (PIX-622): the nearest one hunting them,
-## as {spawn, kind}; {} when that is no pack's (a boss, a named monster, a
-## mimic) or the week's legend (PIX-641), whose gold a fall still loses.
-func feller() -> Dictionary:
+## The nearest foe hunting the hero now: who fells them, when they fall.
+func _nearest_hunting() -> Enemy:
 	var nearest: Enemy = null
 	var hero: Vector2 = world.player.global_position
 	for enemy: Enemy in get_tree().get_nodes_in_group("mobs"):
@@ -821,6 +819,20 @@ func feller() -> Dictionary:
 			continue
 		if nearest == null or enemy.global_position.distance_squared_to(hero) < nearest.global_position.distance_squared_to(hero):
 			nearest = enemy
+	return nearest
+
+
+## The level of the foe that fells the hero now, 0 when none does.
+func feller_level() -> int:
+	var nearest := _nearest_hunting()
+	return 0 if nearest == null else Bestiary.level_of(nearest.fighter)
+
+
+## The foe that fells the hero now (PIX-622) as {spawn, kind}; {} when that is
+## no pack's (a boss, a named monster, a mimic) or the week's legend (PIX-641),
+## whose gold a fall still loses.
+func feller() -> Dictionary:
+	var nearest := _nearest_hunting()
 	# Nobody on a deep floor keeps a grudge (PIX-643): the floor is gone by
 	# morning, and the gold with it.
 	if nearest == null or nearest.spawn_id == "" or fights_like_boss(nearest) or Depths.below(world.map.id) > 0 or nearest.fighter.has("legend"):
