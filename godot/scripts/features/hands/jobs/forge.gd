@@ -7,8 +7,8 @@ extends HandJob
 var screen: ForgeScreen
 
 
-static func spot(map: MapData) -> Vector2i:
-	return ForgeMade.HAMMER if map.id == "town_smith" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return ForgeMade.HAMMER if map_id == "town_smith" else NOWHERE
 
 
 static func lies() -> Array:

@@ -23,20 +23,22 @@ const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
 ## lane between the two cottages and their gardens; the yard behind the
-## house by the inn; the meadow by the east lawn's garden; the field between
-## that garden and where one practises (PracticeGround), a column short of the
-## water (a cow is wider than its cell: on the bank's last column its tail
+## house by the inn; the meadow by the east lawn's garden; the field round
+## that garden, below where one practises (PracticeGround), a column short of
+## the water (a cow is wider than its cell: on the bank's last column its tail
 ## stood in the river).
 const MARENS_YARD := Rect2i(18, 4, 8, 2)
 const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(58, 26, 4, 4)
-## Where the sheep graze once the Royal Gardens have their meadow; with the
-## cows and to the bank instead if the crown's recruits shoot there (Yards.WORKS).
-const RIVERSIDE := Rect2i(62, 28, 4, 6)
-const TO_THE_BANK := Rect2i(58, 26, 8, 4)
+const RIVER_FIELD := Rect2i(58, 28, 7, 4)
+## Where the sheep graze once the Royal Gardens have their meadow: along the river,
+## below the south street's west end (further on they hid the lava's stones, LavaCourse).
+const SOUTH_BANK := Rect2i(3, 35, 11, 1)
+## The guardhouse and the crown's butt (Yards): with either there the cattle
+## have no field left but people to stand on, and are out in the orchard (REACH).
+const FIELD_TAKEN: Array[Vector2i] = [Vector2i(62, 31), Vector2i(61, 35)]
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
@@ -111,7 +113,9 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var pen: Rect2i = entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
-			area = _grazing(map, kept, TO_THE_BANK if kept.has(Yards.DUMMY) else RIVERSIDE)
+			area = _grazing(map, kept, SOUTH_BANK)
+		elif pen == RIVER_FIELD and FIELD_TAKEN.any(func(cell: Vector2i) -> bool: return kept.has(cell)):
+			continue
 		# Its first cell spread from its pen-mates': the first free one from
 		# a place of its own in the patch, with elbow room if there is any.
 		var kind: String = KINDS[entry["sheet"]]

@@ -8,8 +8,8 @@ const SACK := Vector2i(43, 22)
 var screen: SortingScreen
 
 
-static func spot(map: MapData) -> Vector2i:
-	return SACK if map.id == Post.box_map() else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return SACK if map_id == Post.box_map() else NOWHERE
 
 
 static func lies() -> Array:

@@ -7,3 +7,5 @@ hands-flock-ready | --map town --at 54,33 --town-tier 2 --day 3 --hour 18:00 --k
 hands-flock-in | --map town --at 55,32 --town-tier 2 --day 3 --hour 18:00 --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest
 hands-flock-city | --map town --at 55,32 --town-tier 4 --day 3 --hour 18:00 --tale dog:told --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest
 hands-flock-dog | --map town --at 55,32 --town-tier 1 --day 4 --hour 18:00 --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest
+# Meanwhile the Next line is the sheep's, and its arrow leads back to them.
+hands-flock-leads | --map town --at 55,32 --town-tier 2 --day 3 --hour 18:00 --hand flock:bot:9 --lang en | nextsays=Bram's sheep won't go in for him \([0-9]/7\) | town quest

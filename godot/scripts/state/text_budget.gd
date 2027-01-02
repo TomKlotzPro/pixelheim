@@ -156,6 +156,9 @@ static func room_under(over: Array[Rect2], rect: Rect2, margin: float, behind :=
 	for plate in over:
 		if (plate.position.y if behind else plate.end.y) < rect.end.y and plate.position.x < rect.end.x and rect.position.x < plate.end.x:
 			room = minf(room, floorf(rect.position.y - plate.end.y - margin))
+	# Down from under one, it may have come behind the next (the screen's top, then the Next line).
+	if behind and room < 0.0:
+		room += minf(0.0, room_under(over, Rect2(rect.position - Vector2(0.0, room), rect.size), margin, true))
 	return room
 
 

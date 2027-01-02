@@ -10,7 +10,7 @@ const NAMED := "hand_%s"
 func build(view: MapView, slices: Slicer) -> void:
 	slices.add("hands", func() -> void:
 		for row: Dictionary in Hands.jobs():
-			var at := spot(row["id"], view.data)
+			var at := spot(row["id"], view.data.id)
 			if at == HandJob.NOWHERE or not Hands.there(row["id"], GameState):
 				continue
 			var piece: Array = load(Hands.JOBS % row["id"]).lies()
@@ -24,5 +24,5 @@ func build(view: MapView, slices: Slicer) -> void:
 
 
 ## Where job `id` lies ready on `map`.
-static func spot(id: String, map: MapData) -> Vector2i:
-	return load(Hands.JOBS % id).spot(map) if Hands.job(id)["mapId"] == map.id and ResourceLoader.exists(Hands.JOBS % id) else HandJob.NOWHERE
+static func spot(id: String, map_id: String) -> Vector2i:
+	return load(Hands.JOBS % id).spot(map_id) if Hands.job(id)["mapId"] == map_id and ResourceLoader.exists(Hands.JOBS % id) else HandJob.NOWHERE

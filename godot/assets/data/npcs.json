@@ -337,6 +337,7 @@
         "country": "A whole country, and my wall's right in the middle of it. I've told the wall.",
         "court:taster:cheese": "Royal Cheese Taster. I had it written on a card. I showed the card to a cheese.",
         "guard:john": "Little John asked me where the gate goes. I said, \"Where it was.\" He's thinking about it.",
+        "royal:royal_gardens": "Roses, where my sheep were! They've the riverbank now. They look at the roses from there. I've had a word with them.",
         "royal:great_market": "I'm watching the cheese stall, as promised. There's less of it than this morning. I'm watching that too.",
         "court:taster:all": "The soup was fine. I told it so. It was a difficult morning.",
         "court:tax:cheese": "The whole treasury's on one table, by the castle's door. I walk past it. Slowly.",
@@ -858,7 +859,7 @@
       "id": "settler_mira",
       "mapId": "town",
       "x": 10,
-      "y": 19,
+      "y": 18,
       "sprite": "mira",
       "name": "Mira the Weaver",
       "once": [
@@ -2322,7 +2323,7 @@
       "id": "guard_john",
       "mapId": "town",
       "x": 38,
-      "y": 8,
+      "y": 5,
       "sprite": "guard_john",
       "name": "Little John",
       "once": [

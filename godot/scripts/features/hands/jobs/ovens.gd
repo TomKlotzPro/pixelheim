@@ -7,8 +7,8 @@ extends HandJob
 const TROUGH := Vector2i(90, 30)
 
 
-static func spot(map: MapData) -> Vector2i:
-	return TROUGH if map.id == "town" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return TROUGH if map_id == "town" else NOWHERE
 
 
 static func lies() -> Array:

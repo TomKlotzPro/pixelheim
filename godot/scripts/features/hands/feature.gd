@@ -5,6 +5,8 @@ extends Feature
 ## (HandJob). How it went is said, paid and thanked for.
 
 const NODE := "hand_job"
+## How high over the thing the arrow stands (HudArrow): an apron on its peg was one of a room's many.
+const OVER := 24.0
 
 ## The last one's grade and pay, for the report.
 var _went := ""
@@ -22,14 +24,14 @@ static func playing(world: World) -> HandJob:
 	return world.get_node_or_null(NODE) as HandJob
 
 
+## Each leads to the thing itself: whoever it belongs to, sent to, had not a word of it (Sela,
+## her apron on its peg across the room).
 func needs(state: Node) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for row: Dictionary in Hands.jobs():
 		if Hands.there(row["id"], state) and not Hands.lent(row["id"], state) and Post.reachable(row["who"], state.progression, state.settlement, state.world.discovered):
-			var need := {"id": "hand:" + row["id"], "kind": "hand", "who": row["who"], "says": row["says"], "pays": Hands.pays(row["id"], Afternoons.GOOD, state), "worth": Needs.worth("hand"), "taken": false}
-			if row.has("stands"):
-				need.merge({"mapId": row["mapId"], "cell": Vector2i(int(row["stands"]["x"]), int(row["stands"]["y"]))})
-			out.append(need)
+			out.append({"id": "hand:" + row["id"], "kind": "hand", "who": row["who"], "says": row["says"], "pays": Hands.pays(row["id"], Afternoons.GOOD, state), "worth": Needs.worth("hand"), "taken": false,
+				"mapId": row["mapId"], "cell": HandsThings.spot(row["id"], row["mapId"]), "over": OVER})
 	return out
 
 
@@ -50,7 +52,7 @@ func lead(world: World) -> Dictionary:
 ## The job whose thing lies on `cell` or under the hero's feet, "" for none.
 func _at(world: World, cell: Vector2i) -> String:
 	for row: Dictionary in Hands.jobs():
-		if HandsThings.spot(row["id"], world.map) in [cell, world.player_cell] and Hands.there(row["id"], GameState):
+		if HandsThings.spot(row["id"], world.map.id) in [cell, world.player_cell] and Hands.there(row["id"], GameState):
 			return row["id"]
 	return ""
 
@@ -61,7 +63,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 		var target := job.target() if not job.over else Rect2()
 		return target if target.has_area() else null
 	var id := _at(world, cell)
-	return Rect2(Vector2(HandsThings.spot(id, world.map)) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
+	return Rect2(Vector2(HandsThings.spot(id, world.map.id)) * MapView.TILE, Vector2(MapView.TILE, MapView.TILE)) if id != "" else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -101,7 +103,7 @@ func start(world: World, id: String, bot := false) -> HandJob:
 	job.name = NODE
 	job.world = world
 	job.row = Hands.job(id)
-	job.from = HandsThings.spot(id, world.map)
+	job.from = HandsThings.spot(id, world.map.id)
 	job.bot = bot
 	job.ended.connect(_ended.bind(world, job))
 	world.messages.flash(job.row["how"])
@@ -173,7 +175,7 @@ func field_hand(report: HarnessReport) -> String:
 		return _went
 	var ready: PackedStringArray = []
 	for row: Dictionary in Hands.jobs():
-		var at := HandsThings.spot(row["id"], report.world.map)
+		var at := HandsThings.spot(row["id"], report.world.map.id)
 		if at != HandJob.NOWHERE and Hands.there(row["id"], GameState):
 			ready.append("%s %s@%d,%d" % [row["id"], "lent" if Hands.lent(row["id"], GameState) else "waits", at.x, at.y])
 	return " ".join(ready)

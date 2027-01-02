@@ -33,7 +33,7 @@ const NOTE_GAP := 14.0
 ## The note's width with Large text on, which would run off the foot in the
 ## planks' own.
 const NOTE_LARGE := 700.0
-## The version, at the foot.
+## The new year's wish, at the foot.
 const FOOT_Y := 684.0
 const Options := preload("res://scripts/options_screen.gd")
 
@@ -255,15 +255,7 @@ func _card() -> void:
 	# A browser that won't keep saves says so before anyone plays (PIX-200).
 	elif not GameState.saves_kept():
 		_say("private", "This browser window won't keep your saves (a private window?). Your hero lasts only while it's open.")
-	# The version, which opens What's new too.
-	footer = written(UiStyle.label("v" + version, 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
-	if NewYear.now():
-		footer.text += "\n" + Text.t("Happy New Year")
-		footer.position.y -= footer.get_line_height()
-	footer.mouse_filter = Control.MOUSE_FILTER_STOP
-	footer.mouse_entered.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.GOLD))
-	footer.mouse_exited.connect(func() -> void: footer.add_theme_color_override("font_color", UiStyle.CREAM))
-	UiStyle.clicks(footer, _whats_new)
+	footer = written(UiStyle.label(Text.t("Happy New Year") if NewYear.now() else "", 13, UiStyle.CREAM, Vector2(MENU_AT.x, FOOT_Y)))
 	add_child(footer)
 
 
@@ -278,7 +270,7 @@ func _offer() -> void:
 	options.append({"label": "New Game", "action": _new_game})
 	options.append({"label": "Saves", "action": _saves})
 	options.append({"label": "Options", "action": _options})
-	options.append({"label": "What's new", "action": _whats_new})
+	options.append({"label": "%s   v%s" % [Text.t("What's new"), version], "action": _whats_new})
 	_draw_menu()
 
 
@@ -509,7 +501,7 @@ func _options() -> void:
 	open_over(screen, _bottom())
 
 
-## What stands at the title's foot (the version line, the slot's note),
+## What stands at the title's foot (the new year's wish, the slot's note),
 ## hidden while a screen over the menu has its own keys there; only what
 ## shows, as open_over shows it all again.
 func _bottom() -> Array:

@@ -5,8 +5,8 @@ extends HandJob
 ## is over (QuayPile).
 
 
-static func spot(map: MapData) -> Vector2i:
-	return QuayPile.CRANE if map.id == "saltmere" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return QuayPile.CRANE if map_id == "saltmere" else NOWHERE
 
 
 static func lies() -> Array:

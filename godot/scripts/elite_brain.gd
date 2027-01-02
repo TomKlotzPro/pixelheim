@@ -414,7 +414,9 @@ func _strike(shape: PackedVector2Array, move: Dictionary, jump: String) -> void:
 			_struck_at = GameClock.played()
 		# A drain heals the foe by what it took (PIX-624): nothing when a roll
 		# or a ward took the blow.
-		var took := Fought.hurt(world, who, enemy.fighter, float(move["power"]), enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
+		# With both hands full there is nothing up to take it (his gold carried back to the Hollow King).
+		var weight := float(move["power"]) * (float(move.get("laden", 1.0)) if who == world.player and world.player.carrying != null else 1.0)
+		var took := Fought.hurt(world, who, enemy.fighter, weight, enemy.global_position, move.get("inflicts", enemy.fighter.get("inflicts")))
 		# The opening is the hero's: only a blow they took closes it.
 		if took > 0 and who == world.player:
 			_hurt = _told

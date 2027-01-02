@@ -12,6 +12,8 @@ craft | --map town_alchemist shop --tab 2 | map=town_alchemist | rooms trade scr
 shop-buy | --map town_shop shop --keys e,e | map=town_shop open=shop_screen gold=496 | rooms trade screen
 shop-sell-stack | --map town_shop shop --tab 1 --keys s,s,s,s,e,d,d,e | map=town_shop open=shop_screen gold=566 | rooms trade screen
 shop-sell-junk | --map town_shop --wear iron_sword shop --tab 1 --keys e,e | map=town_shop open=shop_screen gold=521 | rooms trade screen
+# In the City every counter pays a fifth more, and the head of the column says why.
+shop-sell-city | --map town_alchemist --town-tier 4 shop --tab 1 overflow --lang fr large | map=town_alchemist open=shop_screen overflow=0 | rooms trade screen lang
 shop-buy-back | --map town_shop shop --tab 1 --keys s,s,s,s,z,e,a,e | map=town_shop open=shop_screen gold=500 | rooms trade screen
 # A cap bought at Hilda's stall goes on with the next E, and only the one after
 # would buy another: a newcomer paid for a hat and never wore it.

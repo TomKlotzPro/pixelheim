@@ -11,6 +11,8 @@ brew | --map town_alchemist brew | map=town_alchemist gold=100 | rooms trade que
 # still rubble (she was nowhere then, and her quest with her).
 brew-stall | --map town --town-tier 0 brew | map=town cell=\(33, 22\) gold=100 | town trade quest
 brew-ashes | --map town_alchemist --town-tier 0 --built vexs_brewery brew | map=town_alchemist gold=100 | rooms trade quest
+# Faced from between the two on the first morning, she is spoken to: E opened the works' board at the hero's back.
+vex-by-the-board | --map town --town-tier 0 --day 1 --hour 08:00 --at 34,21 --keys a,e --lang en | cell=\(34,.21\) open=dialogue_box | town quest story
 # A keeper behind the counter the day their building stands (PIX-283): Sela
 # in her inn rebuilt first, still the Ashes, and in the Hamlet.
 sela-ashes | --map town_inn --town-tier 0 --built the_inn talk | map=town_inn open=dialogue_box speaker=innkeeper | rooms quest

@@ -1255,10 +1255,10 @@ WHO['fenwick'] = dict(
 WHO['mabel'] = dict(
     build='woman', skin='tan', H=('soot', 3), A=('water', 3), C=('water', 3), X=('hair', 3), props={'pie': (R('..YyyYo.. .YykykyO. YyyyyyyOq rqrrrqrqQ .TtttttU. ..TtttU..'), (4, 5))},
     head=((-1, R('''Tt............
-                    uTt.......Hh..
-                    .uTtHh...HHhj.
-                    ..uTtj...Hhhj.
-                    ...hjHHHhhjj..
+                    uTHHh....HHh..
+                    .HH*hj..HHhhj.
+                    .HhhjTt.Hhhjj.
+                    ..jjjHHHhjjj..
                     ...HH**Hhhhj..
                     ..HH*HHhhhhhj.
                     ..HHhhffhhhhj.
@@ -1267,10 +1267,10 @@ WHO['mabel'] = dict(
                     ..hsfefffefsj.
                     ...hpfffffpj..
                     .....sfffs....''')),
-          (-1, R('''uTt...........
-                    .uTt.HHh......
-                    ..uTHHhhj.....
-                    ...uhhhjHh....
+          (-1, R('''Tt............
+                    uTHHhh........
+                    .HH*hhj.......
+                    .HhhhjTt......
                     ....HH**Hhhh..
                     ...HH*HHhhhhh.
                     ..HHHhhhhhhff.
@@ -1279,12 +1279,12 @@ WHO['mabel'] = dict(
                     ..jhhfFjssfeff
                     ...jjj.ssfffp.
                     ........ssff..''')),
-          (-1, R('''...........tT.
-                    ..........uTt.
-                    ..Hh.....HuT..
-                    .HHhj...HHhu..
-                    .Hhhj...Hhhj..
-                    ..hjHHHhhhj...
+          (-1, R('''............tT
+                    ..HHh....HHhTu
+                    .HHhhj..HH*hj.
+                    .Hhhjj.TuHhhj.
+                    ..jjjHHHhjjj..
+                    ...HHHHhhhj...
                     ...HH**Hhhhj..
                     ..HH*HHhhhhhj.
                     ..HHhhhhhhhhj.
@@ -2787,7 +2787,7 @@ WHO['crowd_draper'] = alike('serra', skin='fair', H=('timber', 3), A=('rust', 3)
 WHO['crowd_carrier'] = alike('tove', build='lass', skin='tan', H=('soot', 3), A=('plaster', 4), C=('blue', 3), X=('red', 2), bare=.5,
                              props={'pail': PAIL}, held={0: [('pail', 'r', 0)], 1: [('pail', 'r', 0)], 2: [('pail', 'r', 0)]}, turns=[(29, 27), (31, 30), (29, 33), (27, 30)])
 WHO['crowd_grey'] = alike('bram', build='stout', skin='brown', H=('stone', 4), A=('tile', 2), C=('khaki', 2), sit='mug', over={0: (-4, 0, R('...ff...')), 1: (-3, 0, R('....f..'))})
-WHO['crowd_shawl'] = alike('mabel', 'Ttu', build='robe', skin='pale', H=('tile', 3), A=('lilac', 1), C=('lilac', 1), X=('petal', 2), over=SHAWL)
+WHO['crowd_shawl'] = alike('brenna', build='robe', skin='pale', H=('tile', 3), A=('lilac', 1), C=('lilac', 1), X=('petal', 2), over=SHAWL)
 WHO['crowd_reader'] = alike('ivo', 'gY', build='man', skin='tan', H=('straw', 3), A=('blue', 2), C=('ash', 2), X=('timber', 3), sit='mug',
                             over={0: (-5, 0, R('X...ff.... Xx..ff.... .Xx....... ..Xx...... ...Xx.....')), 2: (-5, 0, R('.......xX. ......xX.. .....xX... ....xX.... ...xX.....'))})
 WHO['crowd_elder'] = alike('ferrol', build='bent', skin='tan', H=('plaster', 5), A=('pine', 3), C=('umber', 2), X=('tile', 2), over={0: (-4, 0, R('.XxffxZ. ..XxxZ.. ...XZ...')), 1: (-3, 0, R('..XxxZ. ...XxZ.'))})
