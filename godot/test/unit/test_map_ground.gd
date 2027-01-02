@@ -206,7 +206,7 @@ func test_a_set_piece_is_inked_once_and_whole() -> void:
 		var map := sheets[0]["map"] as MapData
 		var blocked := map.grid.keys().filter(func(cell: Vector2i) -> bool: return map.grid[cell] == "wreck")
 		var page := _chart(sheets)
-		var pieces := page.things.filter(func(thing: Array) -> bool: return thing[0] == "piece")
+		var pieces := page.things.filter(func(thing: Array) -> bool: return thing[0] == MapGround.SET_PIECES[map_id][0])
 		assert_eq(pieces.size(), 1, map_id)
 		for cell: Vector2i in blocked:
 			assert_true(Rect2(pieces[0][2]).has_point((Vector2(cell) + Vector2.ONE / 2.0) * page.px), "%s: %s under it" % [map_id, cell])

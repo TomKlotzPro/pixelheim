@@ -1171,6 +1171,89 @@ KWWWRRRRRRRRRWWwK
 """
 
 
+def chalk(size: tuple) -> tuple:
+    art = Image.new("RGBA", size, (0, 0, 0, 0))
+    return art, ImageDraw.Draw(art)
+
+
+def hulk() -> Image.Image:
+    """What's left of a boat, on her side: her bow whole, her ribs bare."""
+    art, pen = chalk((66, 30))
+    pen.ellipse([4, 24, 63, 29], fill=INKS["s"])
+    hull = [(1, 5), (9, 8), (22, 10), (38, 10), (41, 14), (37, 16), (42, 20), (38, 22), (40, 26), (14, 26), (7, 20)]
+    pen.polygon(hull, fill=INKS["t"], outline=INKS["K"])
+    for dy, tone in ((3, "T"), (7, "K"), (11, "K")):
+        pen.line([(4 + dy // 2, 6 + dy), (10 + dy // 3, 8 + dy), (22, 10 + dy), (36 - dy // 4, 10 + dy)], fill=INKS[tone])
+    pen.line([(3, 6), (9, 9), (22, 11), (37, 11)], fill=INKS["T"])
+    pen.line([(1, 5), (0, 1)], fill=INKS["K"], width=2)
+    pen.line([(14, 26), (64, 27)], fill=INKS["K"], width=2)
+    for x, tall in ((46, 15), (52, 12), (58, 8), (63, 4)):
+        rib = [(x - 2, 26), (x + 1, 26 - tall // 2), (x, 26 - tall)]
+        pen.line([(a + 1, b) for a, b in rib], fill=INKS["T"])
+        pen.line(rib, fill=INKS["K"])
+    return art
+
+
+def font() -> Image.Image:
+    """The Tidecaller's: a basin full to the lip, a candle each side."""
+    art, pen = chalk((58, 30))
+    pen.ellipse([10, 23, 51, 29], fill=INKS["s"])
+    pen.polygon([(20, 17), (37, 17), (35, 23), (40, 27), (17, 27), (22, 23)], fill=INKS["m"], outline=INKS["K"])
+    pen.line([(33, 18), (32, 23), (37, 26)], fill=INKS["d"])
+    pen.ellipse([11, 6, 46, 20], fill=INKS["l"], outline=INKS["K"])
+    pen.arc([12, 7, 45, 19], 120, 260, fill=INKS["h"])
+    pen.ellipse([15, 8, 42, 16], fill=INKS["S"], outline=INKS["K"])
+    pen.line([20, 11, 27, 11], fill=INKS["i"])
+    pen.line([30, 13, 36, 13], fill=INKS["i"])
+    for x, top in ((4, 14), (52, 12)):
+        pen.rectangle([x - 2, top, x + 1, 27], fill=INKS["h"], outline=INKS["K"])
+        pen.line([x, top + 1, x, 26], fill=INKS["w"])
+        pen.line([x - 1, top - 4, x - 1, top - 2], fill=INKS["O"])
+        pen.line([x, top - 3, x, top - 2], fill=INKS["Y"])
+        pen.point((x - 1, top - 1), fill=INKS["K"])
+    return art
+
+
+def ore() -> Image.Image:
+    """The heart of black ore on its bed of embers."""
+    art, pen = chalk((50, 47))
+    pen.ellipse([1, 37, 48, 46], fill=INKS["s"])
+    for rock, lit in (
+        ([(10, 40), (7, 26), (13, 12), (21, 3), (31, 5), (39, 17), (43, 30), (39, 40)], [(13, 13), (21, 4), (25, 14), (17, 25), (9, 27)]),
+        ([(3, 42), (4, 32), (11, 28), (17, 34), (17, 42)], [(5, 33), (11, 29), (12, 35), (6, 38)]),
+        ([(33, 42), (32, 34), (38, 28), (45, 32), (47, 42)], [(34, 34), (38, 29), (40, 35), (35, 38)]),
+    ):
+        pen.polygon(rock, fill=INKS["b"], outline=INKS["K"])
+        pen.polygon(lit, fill=INKS["B"])
+    pen.line([(25, 14), (32, 19), (34, 31)], fill=INKS["K"])
+    pen.line([(25, 14), (17, 25), (19, 36)], fill=INKS["K"])
+    pen.line([(21, 31), (24, 25), (27, 31), (29, 27)], fill=INKS["O"])
+    for x, y, tone in ((18, 42, "O"), (21, 41, "Y"), (24, 43, "O"), (27, 42, "Y"), (30, 43, "O"), (13, 44, "O"), (36, 44, "O"), (24, 38, "O"), (28, 39, "Y")):
+        pen.line([x, y, x + 1, y], fill=INKS[tone])
+    return art
+
+
+def table() -> Image.Image:
+    """The garrison's long table, laid, and the Captain's chair at its end."""
+    art, pen = chalk((222, 32))
+    pen.rectangle([4, 27, 206, 30], fill=INKS["s"])
+    pen.rectangle([2, 5, 204, 24], fill=INKS["T"], outline=INKS["K"])
+    pen.rectangle([2, 24, 204, 27], fill=INKS["t"], outline=INKS["K"])
+    for y, x0 in ((11, 3), (18, 3)):
+        pen.line([x0, y, 203, y], fill=INKS["t"])
+    for i, x in enumerate(range(14, 200, 21)):
+        pen.ellipse([x, 7, x + 7, 11], fill=INKS["h"], outline=INKS["K"])
+        pen.ellipse([x + 9, 18, x + 16, 22], fill=INKS["h"], outline=INKS["K"])
+        if i % 3 == 1:
+            pen.rectangle([x + 11, 8, x + 13, 13], fill=INKS["d"], outline=INKS["K"])
+    pen.rectangle([209, 7, 220, 29], fill=INKS["t"], outline=INKS["K"])
+    pen.rectangle([211, 9, 218, 19], fill=INKS["R"])
+    pen.line([210, 21, 219, 21], fill=INKS["K"])
+    for x in (209, 220):
+        pen.point((x, 6), fill=INKS["K"])
+    return art
+
+
 def compass(half: int) -> Image.Image:
     """The rose: eight points about a ring, each lit on one side, and N."""
     big = 4
@@ -1251,6 +1334,11 @@ ROWS = [
     ("flag", [flag(cloth) for cloth in CLOTHS]),
     ("arms", [arms(device) for device in DEVICES]),
     ("scroll", [scroll(part) for part in ("left", "middle", "right")]),
+    # The set pieces, as large as the cells they block on a page of 16 px a cell.
+    ("hulk", [hulk()]),
+    ("font", [font()]),
+    ("ore", [ore()]),
+    ("table", [table()]),
 ]
 
 

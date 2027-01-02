@@ -634,9 +634,10 @@ def tab(img, x0, x1, foot, tones, edge):
     part(img, m, tones, 1, edge)
     put(img, AND(m, poly([(x0, 4), (x1, 4), (x1, 6), (x0, 6)])), tones[2])
     ImageDraw.Draw(img).line([x0, 7, x1, 7], fill=tones[0])
-    for y in range(9, foot - 2, 2):
-        for xx in (x0 + 2, x1 - 2):
-            img.putpixel((xx, y), tones[0] if tones is RED else tones[2])
+    if tones is RED:  # beside a word in ink, the linen's stitches read as a colon
+        for y in range(9, foot - 2, 2):
+            for xx in (x0 + 2, x1 - 2):
+                img.putpixel((xx, y), tones[0])
 
 
 def frame(img, sky):
@@ -883,6 +884,76 @@ def piece(img, kind):
         stroke(img, [(46, 41), (46, 50)], LAMP)
         stroke(img, [(41, 45), (52, 45)], LAMP)
         dots(img, [(44, 39), (45, 40), (47, 40), (48, 39)], LAMP)
+
+
+def cover(img, kind):
+    """A piece of the post from its front, as large as the page leaves it: the
+    game writes its name and place on it, and stamps where it set out from."""
+    x0, y0, x1, y1 = 40, 40, 194, 118
+    draw = ImageDraw.Draw(img)
+    if kind == "parcel":
+        paper = [hx(c) for c in ("dcb680", "c69a5f", "9c7040", "6a4523")]
+        m = poly([(x0, y0 + 2), (x0 + 3, y0), (x1 - 2, y0), (x1, y0 + 3), (x1, y1 - 2), (x1 - 3, y1), (x0 + 2, y1), (x0, y1 - 3)])
+        put(img, shift(m, 3, 4), hx("a88656"))
+        pen(img, m, hx("4c2f17"))
+        cel(img, m, paper, 3)
+        wash(img, AND(m, over(noise(9, 31), 148)), paper[0], 0.5)
+        # Its paper folded in at the ends, and creased where it was folded before.
+        for a, b, mid in ((x0, y0, 1), (x0, y1, -1)):
+            stroke(img, [(a + 1, b), (a + 19, b + 19 * mid)], paper[2])
+            stroke(img, [(a + 1, b + mid), (a + 18, b + 19 * mid)], paper[0])
+        for a, b, mid in ((x1, y0, 1), (x1, y1, -1)):
+            stroke(img, [(a - 1, b), (a - 19, b + 19 * mid)], paper[2])
+        for y in (y0 + 24, y0 + 53):
+            stroke(img, [(x0 + 22, y), (x0 + 60, y + 1)], paper[2], 5, 9)
+        # The string, over and under, its knot and two loops.
+        cross_x, cross_y = x0 + 34, y0 + 39
+        for dx, tone in ((0, LAMP), (1, hx("8a2816"))):
+            draw.line([cross_x + dx, y0, cross_x + dx, y1], fill=tone)
+            draw.line([x0, cross_y + dx, x1, cross_y + dx], fill=tone)
+        for sx in (-1, 1):
+            loop_ = [(cross_x, cross_y), (cross_x + 6 * sx, cross_y - 9), (cross_x + 14 * sx, cross_y - 10), (cross_x + 12 * sx, cross_y - 3), (cross_x, cross_y)]
+            stroke(img, spline(loop_), hx("8a2816"))
+            stroke(img, [(px, py - 1) for px, py in spline(loop_)], LAMP)
+            stroke(img, spline([(cross_x, cross_y), (cross_x + 5 * sx, cross_y + 9), (cross_x + 8 * sx, cross_y + 15)]), LAMP)
+        part(img, disc(cross_x + 0.5, cross_y, 2.6), RED, 1, hx("561911"))
+        # The label it is addressed on.
+        tag = poly([(x0 + 56, y0 + 16), (x1 - 9, y0 + 14), (x1 - 8, y1 - 15), (x0 + 57, y1 - 13)])
+        put(img, shift(tag, 1, 2), paper[3])
+        pen(img, tag, hx("6a4523"))
+        cel(img, tag, PAGE, 1)
+    elif kind == "note":
+        m = poly([(x0 + 14, y0 + 2), (x1 - 30, y0), (x1 - 14, y0 + 16), (x1 - 15, y1 - 2), (x0 + 15, y1)])
+        put(img, shift(m, 3, 4), hx("b99a62"))
+        pen(img, m, hx("5e3b1d"))
+        cel(img, m, PAGE, 2)
+        # Folded in three, one corner turned down.
+        for y in (y0 + 27, y0 + 53):
+            draw.line([x0 + 15, y, x1 - 16, y], fill=PAGE[2])
+            draw.line([x0 + 15, y + 1, x1 - 16, y + 1], fill=hx("fffdf4"))
+        part(img, poly([(x1 - 30, y0), (x1 - 14, y0 + 16), (x1 - 29, y0 + 15)]), [hx("f3e2b8"), hx("dcc391"), hx("b99a62"), hx("8d6a3f")], 1, hx("8d6a3f"))
+        wash(img, AND(m, AND(disc(x0 + 26, y1 - 9, 15, 11), over(noise(5, 12), 120))), hx("e3c98e"), 0.8)
+    else:
+        m = poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+        put(img, shift(m, 3, 4), hx("b99a62"))
+        pen(img, m, hx("5e3b1d"))
+        cel(img, m, OLD, 3)
+        # The flap's fold shows through, its corners are worn with travelling.
+        stroke(img, [(x0 + 2, y0 + 2), (x0 + 62, y0 + 30), (x0 + 92, y0 + 30), (x1 - 2, y0 + 2)], OLD[2], 3, 7)
+        for cx_, cy_, r_ in ((x0, y1, 11), (x1, y1, 7), (x0, y0, 5)):
+            wash(img, AND(m, AND(disc(cx_, cy_, r_), over(noise(3, int(cx_ + cy_)), 96))), hx("cfa768"), 0.75)
+        # Its stamp: our squirrel's red, the coin of what it paid.
+        x, y, w, h = x1 - 27, y0 + 7, 19, 23
+        paid = poly([(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        px = paid.load()
+        for i in range(0, w + 1, 2):
+            px[x + i, y] = px[x + i, y + h] = 0
+        for i in range(0, h + 1, 2):
+            px[x, y + i] = px[x + w, y + i] = 0
+        put(img, shift(paid, 1, 1), hx("b8945a"))
+        put(img, paid, hx("fffdf2"))
+        draw.rectangle([x + 2, y + 2, x + w - 2, y + h - 2], fill=hx("c9553a"), outline=hx("a33a22"))
+        glyphs(img, HOUSE, x + 10, y + 12, hx("f7dfa8"))
 
 
 def big_mark(img, place, struck=True):
@@ -1257,6 +1328,7 @@ def journal(out):
     page.strip("journal/post_box", [lambda i: post_box(i, False), lambda i: post_box(i, True)], (60, 90))
     for kind in ("letter", "note", "parcel"):
         page.stamp("journal/post_" + kind, lambda i: piece(i, kind), (46, 45))
+        page.stamp("journal/cover_" + kind, lambda i: cover(i, kind), (40, 40))
     for place in POSTED:
         page.stamp("journal/album_" + place, lambda i: big_mark(i, place), (60, 60))
     for name, (rows, ink) in {**REIGN, **{place: POSTED[place] for place in ("saltmere", "blackiron", "mirefen", "greyhold", "frostgate")}}.items():

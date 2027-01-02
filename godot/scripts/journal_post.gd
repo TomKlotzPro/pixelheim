@@ -6,6 +6,12 @@ extends JournalPage
 ## read on the right as the letters are.
 
 const LEFT_ENDS := JournalScreen.LEFT_ENDS
+## A piece's cover (journal_art.py's `cover`): how wide it is, how far down the
+## page it may begin, and the line on each kind where its name is written
+## [x, y, how wide].
+const COVER_WIDE := 157.0
+const COVER_TOP := 128.0
+const ADDRESSED := {"letter": [20.0, 42.0, 114.0], "note": [22.0, 30.0, 110.0], "parcel": [60.0, 30.0, 82.0]}
 
 
 ## Once the Post is open.
@@ -133,6 +139,7 @@ func show_chosen() -> void:
 	about.add_child(under)
 	var x := JournalScreen.RIGHT_BEGINS
 	var wide := JournalScreen.RIGHT_ENDS - x
+	var foot := 0.0
 	for size: int in journal.sizes([20, 19, 18, 17, 16]):
 		Layout.clear(under)
 		var small: int = mini(size, journal.sizes([18])[0])
@@ -142,5 +149,22 @@ func show_chosen() -> void:
 			y = BookSheet.write(under, Text.t("As it was handed over:"), [x, y + 2, wide, 0], [small], UiStyle.LAMP, true)
 			for said: String in entry["said"]:
 				y = BookSheet.write(under, said, [x, y + 1, wide, 0], [size], UiStyle.INK, false, "left", 99)
+		foot = y
 		if y <= 210.0:
 			break
+	if not delivered and foot <= COVER_TOP - 2.0:
+		_cover(entry, Vector2(x + (wide - COVER_WIDE) / 2.0, minf(foot + 5.0, COVER_TOP)).round(), where)
+
+
+## The piece itself, as it lies in the satchel: whose it is in its writer's
+## hand, where it goes, and over a letter's stamp the mark of where it set out.
+func _cover(entry: Dictionary, at: Vector2, where: String) -> void:
+	var kind := String(entry["kind"])
+	journal.art.stamp(journal.about, "journal/cover_" + kind, [at.x, at.y])
+	var from := Post.place_for(Post.sender(entry), GameState.progression, GameState.settlement)
+	if kind == "letter" and ResourceLoader.exists(Book.DIR + "journal/album_%s.png" % from):
+		journal.art.stamp(journal.about, "journal/album_" + from, [at.x + 108, at.y + 20])
+	var on: Array = ADDRESSED[kind]
+	var whose := Text.t(String(Npcs.by_id(Post.addressee(entry), GameState.settlement.settlers).get("name", "")))
+	BookSheet.write(journal.about, whose, [at.x + on[0], at.y + on[1], on[2], 0], [26, 24, 22, 20, 18], UiStyle.INK, true, "center", 1)
+	BookSheet.write(journal.about, where, [at.x + on[0], at.y + on[1] + 11, on[2], 0], [20, 18, 16], UiStyle.INK, false, "center", 1)
