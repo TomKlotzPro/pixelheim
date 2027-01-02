@@ -8253,6 +8253,10 @@ msgid "Each skill on the skill bar now shows its cost, in red when you can't pay
 msgstr "Chaque compétence de la barre affiche désormais son coût, en rouge si vous ne pouvez pas le payer"
 
 #: assets/data/changelog.json
+msgid "Each soldier sent to his rest by his own name teaches you as much as a fight would have"
+msgstr "Chaque soldat envoyé au repos par son nom vous apprend autant qu'un combat l'aurait fait"
+
+#: assets/data/changelog.json
 msgid "Each village has its own look: Saltmere's whitewashed cottages with boats, nets, a fish stall and washing on the line, Greyhold's stone and vegetable beds, Blackiron's plank huts with ore heaps and lanterns"
 msgstr "Chaque village a son visage : les maisons blanchies de Saltmere avec barques, filets, étal de poisson et linge qui sèche, la pierre et les potagers de Greyhold, les cabanes en planches de Fernoir avec tas de minerai et lanternes"
 
@@ -8737,6 +8741,10 @@ msgid "Fall in a dungeon you entered from the world? The inn takes you in"
 msgstr "Vaincu dans un donjon atteint depuis le monde ? L'auberge vous recueille"
 
 #: assets/data/changelog.json
+msgid "Fall in the dark and you wake with the morning, not back in the same night. And a fall to somebody much stronger says so"
+msgstr "Une chute en pleine nuit vous réveille au matin, et plus dans la même nuit. Et quand quelqu'un de bien plus fort vous a fait tomber, on vous le dit"
+
+#: assets/data/changelog.json
 msgid "Fallen foes dissolve into embers or dust instead of fading away, and foes lean back before they bite, so you see it coming"
 msgstr "Les ennemis vaincus se dissolvent en braises ou en poussière au lieu de s'effacer, et ils prennent leur élan en arrière avant de mordre, pour qu'on les voie venir"
 
@@ -9101,6 +9109,10 @@ msgid "From the road, the village has its street lamps: small ones, lit one by o
 msgstr "Vu de la route, le village a ses réverbères : tout petits, et allumés un par un quand vient le soir"
 
 #: assets/data/changelog.json
+msgid "From the sea cave to Greyhold the way up is fairer: one champion to a pack at most, fewer guards at the foot of the cellars' first stair, and the sea cave's master hits a little less hard"
+msgstr "De la grotte marine à Greyhold, la pente est plus juste : un seul champion par bande, moins de gardes au pied du premier escalier des caves, et le maître de la grotte marine frappe un peu moins fort"
+
+#: assets/data/changelog.json
 msgid "From this version on, your saves will open in every one that follows"
 msgstr "À partir de cette version, vos sauvegardes s'ouvriront dans toutes les suivantes"
 
@@ -9351,6 +9363,10 @@ msgstr "Casques de chantier"
 #: assets/data/changelog.json
 msgid "Hard to Miss"
 msgstr "Bien en vue"
+
+#: assets/data/changelog.json
+msgid "He's Called Tomorrow"
+msgstr "Il s'appelle Demain"
 
 #: assets/data/changelog.json
 msgid "Head to Toe"
@@ -10763,6 +10779,10 @@ msgstr "Sous Windows, le premier lancement dans un navigateur est plus court, et
 #: assets/data/changelog.json
 msgid "On a clear night a star falls now and then: on the road you only catch it in the water, over the sea, a river or the mire's black pools, a line of light the ripples pull apart"
 msgstr "Par nuit claire, une étoile tombe de temps en temps : en chemin, on ne la surprend que dans l'eau, sur la mer, une rivière ou les mares noires des Marais de Fange, un trait de lumière que les rides défont"
+
+#: assets/data/changelog.json
+msgid "On a clear night at the Frostgate the northern lights come down on the snow, the roofs, the firs and you. The drivers have pitched their great tent, the wind has carved the snow, and the lake is black ice one looks down into. Somebody was in the hot spring before you, and would rather not talk"
+msgstr "Par nuit claire, à la Porte-Givre, les aurores descendent sur la neige, les toits, les sapins et vous. Les charretiers ont monté leur grande tente, le vent a sculpté la neige, et le lac est une glace noire où le regard descend. Quelqu'un était dans la source chaude avant vous, et préfère ne pas parler"
 
 #: assets/data/changelog.json
 msgid "On a clear night the moon comes down between the clouds: silver on the roads and the snow, deep blue under the trees, and a long soft shadow behind everything that stands"
@@ -12233,12 +12253,20 @@ msgid "Some still nights the Mirefen's fireflies light together: a wave of small
 msgstr "Certaines nuits calmes, les lucioles des Marais de Fange s'allument ensemble : une vague de petites lumières dorées court sur les roseaux et les mares noires, puis tout s'éteint un instant. Elles se cachent là où vous marchez et reviennent derrière vous."
 
 #: assets/data/changelog.json
+msgid "Somebody pressed every key at random for fourteen hours, in a thousand games, and the thirteen things that broke are mended. The worst: another hero, taken up from the saves while a door was opening, went through it in the first one's place"
+msgstr "Quelqu'un a appuyé sur toutes les touches au hasard pendant quatorze heures, en mille parties, et les treize choses qui ont cassé sont réparées. La pire : un autre héros, repris depuis les sauvegardes pendant qu'une porte s'ouvrait, la passait à la place du premier"
+
+#: assets/data/changelog.json
 msgid "Somebody's Boots"
 msgstr "Les bottes de quelqu'un"
 
 #: assets/data/changelog.json
 msgid "Something cooks over each fire: fish at the pirates', a haunch at the orcs'. As for the goblins' pot, better not to ask."
 msgstr "Quelque chose cuit sur chaque feu : du poisson chez les pirates, un gigot chez les orcs. Pour la marmite des gobelins, mieux vaut ne pas demander."
+
+#: assets/data/changelog.json
+msgid "Something flowers on the Ash. It is always the same flower, the first one after a fire"
+msgstr "Quelque chose fleurit dans la Cendre. C'est toujours la même fleur, la première après un incendie"
 
 #: assets/data/changelog.json
 msgid "Something to stop for where there was nothing: an old pump, a gate in the snow, a tree full of lanterns, a burnt mill, a spring, and underground too"
@@ -13513,6 +13541,10 @@ msgid "The cave at the mountain's base leads below, once the dragon falls"
 msgstr "La grotte au pied de la montagne mène en dessous, une fois le dragon tombé"
 
 #: assets/data/changelog.json
+msgid "The charts of the caves are drawn to the end: the wreck, the font, the heart of the ore, the long table where nobody dines any more"
+msgstr "Les cartes des grottes sont dessinées jusqu'au bout : l'épave, l'autel, le cœur du filon, la longue table où plus personne ne dîne"
+
+#: assets/data/changelog.json
 msgid "The chick is a hen, surely. Hortense is almost certain"
 msgstr "Le poussin est une poule, sûrement. Hortense en est presque certaine"
 
@@ -13915,6 +13947,10 @@ msgstr "La ligne Objectif du journal et sa liste de quêtes accomplies se lisent
 #: assets/data/changelog.json
 msgid "The journal's Next line now takes a single line, so the quest list shows about five quests instead of three, with a scroll bar when there are more"
 msgstr "La ligne « Objectif » du journal tient désormais sur une seule ligne : la liste montre environ cinq quêtes au lieu de trois, avec une barre de défilement quand il y en a davantage"
+
+#: assets/data/changelog.json
+msgid "The journal's post page shows the piece you carry, envelope, note or parcel, with its address and the postmark of where it set out"
+msgstr "La page Courrier du journal montre le pli que vous portez, enveloppe, billet ou colis, avec son adresse et le cachet de l'endroit d'où il est parti"
 
 #: assets/data/changelog.json
 msgid "The keepers keep working. They just work for you now."
@@ -14829,6 +14865,10 @@ msgid "Three chiptune tracks: the title theme, the overworld, and battle"
 msgstr "Trois morceaux chiptune : le thème de l'écran titre, la carte du monde et le combat"
 
 #: assets/data/changelog.json
+msgid "Three errands no longer send you down a road that is still shut, and the golden arrow leads to the works board too"
+msgstr "Trois services ne vous envoient plus vers une route encore fermée, et la flèche dorée mène aussi au tableau des chantiers"
+
+#: assets/data/changelog.json
 msgid "Three loads wait by the post box each morning, to be carried on your back and by the road: a cake, a clock, a cello, a hen that does not want to go"
 msgstr "Trois charges attendent chaque matin près de la boîte aux lettres, à porter sur le dos et par la route : un gâteau, une horloge, un violoncelle, une poule qui ne veut pas partir"
 
@@ -15393,6 +15433,10 @@ msgid "When you talk to somebody, you stand half a step back, and nobody is hidd
 msgstr "Quand vous parlez à quelqu'un, vous reculez d'un demi-pas, et plus personne n'est caché"
 
 #: assets/data/changelog.json
+msgid "When your life runs low, the potion beats with your heart, over the key that drinks it"
+msgstr "Quand la vie est basse, la potion bat avec votre cœur, sur la touche qui la boit"
+
+#: assets/data/changelog.json
 msgid "Where It Grows"
 msgstr "Là où ça pousse"
 
@@ -15615,6 +15659,10 @@ msgstr "Ça vaut le détour"
 #: assets/data/changelog.json
 msgid "Worthy of the Light"
 msgstr "À la hauteur de la lumière"
+
+#: assets/data/changelog.json
+msgid "Wren has somebody for you: an old post horse, grey, who looks at you like a letter with no stamp. He's called Tomorrow. Whistle and he comes, anywhere out of doors, and takes you down every road on the map. A blow throws you off. Mind your hat"
+msgstr "Wren a quelqu'un pour vous : un vieux cheval de poste, gris, qui vous regarde comme une lettre sans timbre. Il s'appelle Demain. Sifflez, il vient, partout dehors, et vous porte sur toutes les routes de la carte. Un coup reçu vous fait tomber. Et surveillez votre chapeau"
 
 #: assets/data/changelog.json
 msgid "Wren the Stablemaster walks horses by the gate - two wolf pelts for saddle leather and fast travel drops you straight at Pixelheim Square, no gate queue"
