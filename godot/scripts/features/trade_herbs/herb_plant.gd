@@ -30,7 +30,6 @@ const HOP_S := 0.24
 const CURIOUS_S := 1.3
 ## How long the river keeps hands cold, in seconds.
 const COLD_S := 45.0
-const GRUMBLES: Array[String] = ["Hands.", "I was ASLEEP.", "Hrmf."]
 
 ## Till when the hero's hands are cold, by GameClock.
 static var cold_till := -1.0
@@ -73,12 +72,12 @@ func _exit_tree() -> void:
 
 
 func cell() -> Vector2i:
-	return Vector2i(((position - Vector2(0, 2)) / MapView.TILE).floor())
+	return Vector2i(((position - Vector2(0, 2)) / MapView.TILE).floor()) if row["manner"] == "runs" else Herbs.cell_of(row)
 
 
 ## Whether E means it now.
 func at_hand() -> bool:
-	if _gone or _held or not visible or _hero == null or _off().length() > (AT_HAND + 8.0 if row["manner"] == "frost" else AT_HAND):
+	if _gone or _held or not visible or _hero == null or _off().length() > AT_HAND:
 		return false
 	match row["manner"]:
 		"away":
@@ -90,7 +89,7 @@ func at_hand() -> bool:
 
 func box() -> Rect2:
 	var size := Vector2(WorldArt.size(ART, row["id"]))
-	return Rect2(position - WorldArt.foot(ART, row["id"]) + Vector2(0, 4), size - Vector2(0, 4))
+	return Rect2(position - WorldArt.foot(ART, row["id"]) + Vector2(0, 4 - row.get("up", 0)), size - Vector2(0, 4))
 
 
 ## From it to the hero's feet.
@@ -110,7 +109,7 @@ func _physics_process(delta: float) -> void:
 	_shakes = maxf(0.0, _shakes - delta)
 	visible = Herbs.is_up(row, GameState.world.steps) or row["manner"] == "late"
 	if visible:
-		call("_goes_" + String(row["manner"]), delta)
+		_goes(delta)
 		if bot and at_hand():
 			_play_itself()
 		queue_redraw()
@@ -122,8 +121,21 @@ func _look() -> void:
 
 # --- Ten manners ------------------------------------------------------------------
 
+func _goes(delta: float) -> void:
+	match String(row["manner"]):
+		"hold": _goes_hold()
+		"away": _goes_away(delta)
+		"runs": _goes_runs(delta)
+		"asks": _goes_asks()
+		"breath": _goes_breath()
+		"late": _goes_late(delta)
+		"frost": _goes_frost()
+		"tide": _goes_tide()
+		"cold": _goes_cold()
+
+
 ## The nettle: it bites a hand that lets go.
-func _goes_hold(_delta: float) -> void:
+func _goes_hold() -> void:
 	if not _held:
 		return
 	if not (bot or Input.is_action_pressed("interact") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)):
@@ -192,7 +204,7 @@ func _hop_to(way: Vector2) -> void:
 
 
 ## The thistle of good family: it is asked, and thinks it over.
-func _goes_asks(_delta: float) -> void:
+func _goes_asks() -> void:
 	if _step == 1:
 		frame = int(_t * 1.1) % 2 if not _still else 0
 		_dots.text = ".".repeat(1 + int(_t * 1.4) % 3)
@@ -209,7 +221,7 @@ func _goes_asks(_delta: float) -> void:
 
 
 ## The grumbling root: it swells as it breathes in, and out it goes, with a word.
-func _goes_breath(_delta: float) -> void:
+func _goes_breath() -> void:
 	var was := frame
 	frame = _step + (1 if fmod(_t, BREATH_S) < BREATH_S / 2.0 else 0)
 	if was > frame and _off().length() < 110.0:
@@ -245,14 +257,15 @@ func _goes_late(delta: float) -> void:
 
 
 ## The fern on the pane: a quarter at a time, whole, and then their own breath is on it.
-func _goes_frost(_delta: float) -> void:
+func _goes_frost() -> void:
 	if _off().length() > MINDS:
 		_t = 0.0
-		frame = 0
+		frame = 1
 		return
 	var whole := DRAWS_S * 3.0
 	var at := fmod(_t, whole + STAYS_S + 1.2)
-	frame = mini(3, int(at / DRAWS_S)) if at < whole + STAYS_S else maxi(0, 3 - int((at - whole - STAYS_S) / 0.25))
+	var drawn := mini(3, int(at / DRAWS_S)) if at < whole + STAYS_S else maxi(0, 3 - int((at - whole - STAYS_S) / 0.25))
+	frame = (drawn + 1) % 4
 
 
 func _is_whole() -> bool:
@@ -261,7 +274,7 @@ func _is_whole() -> bool:
 
 
 ## The samphire: the sea's, but for the time between two waves.
-func _goes_tide(_delta: float) -> void:
+func _goes_tide() -> void:
 	var was := frame
 	var at := fmod(_t, TIDE_S)
 	var wet := TIDE_S - BARED_S
@@ -271,16 +284,12 @@ func _goes_tide(_delta: float) -> void:
 
 
 ## The moss of the burnt land: no hand but a cold one.
-func _goes_cold(_delta: float) -> void:
+func _goes_cold() -> void:
 	frame = int(_t * 5.0) % 3 if not _still else 1
 
 
 static func hands_cold() -> bool:
 	return GameClock.seconds() < cold_till
-
-
-func _goes_plain(_delta: float) -> void:
-	pass
 
 
 # --- E ------------------------------------------------------------------------------
@@ -309,7 +318,8 @@ func press() -> void:
 			return
 		"breath":
 			if not _breathes_out():
-				fx.say(Text.t(GRUMBLES[_step % GRUMBLES.size()]), position + Vector2(0, -30))
+				var says: Array = Text.doc("herbs")["grumbles"]
+				fx.say(Text.t(says[_step % says.size()]), position + Vector2(0, -30))
 				Sound.play("hum_low", true, 0.9)
 				_step = maxi(0, _step - 1)
 				_shakes = 0.4
@@ -374,7 +384,7 @@ func _pick() -> void:
 # --- Drawn -----------------------------------------------------------------------------
 
 func _draw() -> void:
-	var at := Vector2(0, -_high)
+	var at := Vector2(0, -_high - row.get("up", 0))
 	if _shakes > 0.0 and not _still:
 		at.x += signf(sin(_shakes * 70.0))
 	if _high > 0.5 and not _gone:

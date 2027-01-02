@@ -82,7 +82,7 @@ func step_brew() -> void:
 	var vex: Node = h.villager("alchemist_vex")
 	if vex != null and world.map.id == "town":
 		GameState.trade.stall_shop = Economy.station_shop("alchemy")
-	GameState.trade.craft("brew_potion_hp")
+	GameState.trade.craft("brew_potion_hp", Afternoons.GOOD)
 	GameState.trade.stall_shop = ""
 	if vex != null:
 		await _word_with(vex)
@@ -127,7 +127,7 @@ func step_newcomer() -> void:
 				did.append("herb")
 				await world.go(world.load_map("town"), world.load_map("town").spawn, Passage.CUT)
 				GameState.trade.stall_shop = Economy.station_shop("alchemy")
-				GameState.trade.craft("brew_potion_hp")
+				GameState.trade.craft("brew_potion_hp", Afternoons.GOOD)
 				GameState.trade.stall_shop = ""
 				await _word_with(h.villager("alchemist_vex"))
 	for quest_id: String in ["slime_trouble", "herbs_for_vex"]:

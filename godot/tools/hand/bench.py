@@ -196,6 +196,23 @@ def hers_joinery():
     return l.image()
 
 
+VIAL = 'e6d8f4 a88cd0 6c529c 46346e 2c2048'.split()
+
+
+def hers_alchemy():
+    """Vex's, on a rail she has singed: her sieve, what the cauldron left of a spoon, and a bottle that is better up there."""
+    l = Layer(92, 88); rail = box(2, 3, 88, 5); l.ink(rail, OAK[3], LINE); l.tone(rail, OAK, lambda x, y: 2.4 + (y > 5) * 1.1 + 2.2 * max(0, 1 - abs(x - 47) / 14), 1.2, (18, 2), 3); l.runs(rail, 5); l.put({q for q in edge(rail, 0, -1) if abs(q[0] - 47) > 12}, OAK[2])
+    for x in (18, 46, 74): l.put(box(x, 8, 2, 4), LINE); l.put(box(x, 8, 1, 3), STEEL[2])
+    shaft = box(17, 11, 4, 32); l.ink(shaft, OAK[2], LINE); l.put(edge(shaft, -1, 0), OAK[1]); l.put(edge(shaft, 1, 0), OAK[4])
+    hoop = oval(19, 56, 15, 15); mesh = oval(19, 56, 11.4, 11.4); l.ink(hoop, BRASS[2], LINE); l.put(edge(hoop, -1, 0) | edge(hoop, 0, -1), BRASS[0]); l.put(edge(hoop, 1, 0) | edge(hoop, 0, 1), BRASS[3]); l.put(grown(mesh, 1) - mesh, BRASS[4])
+    l.put(mesh, WALL[6]); l.put({q for q in mesh if (q[0] + q[1]) % 4 == 0 or (q[0] - q[1]) % 4 == 0}, BRASS[3]); l.put({q for q in mesh if (q[0] + q[1]) % 4 == 0 and q[0] + q[1] < 70}, BRASS[2])
+    stub = box(45, 11, 4, 29) | {(45, 40), (46, 40), (46, 41), (48, 40), (48, 41), (48, 42)}; l.ink(stub, OAK[2], LINE); l.put(edge(stub, -1, 0), OAK[1]); l.put(edge(stub, 1, 0), OAK[4]); l.tone({q for q in stub if q[1] > 31}, OAK, lambda x, y: 3.4 + (y - 31) / 3, .8, (3, 2), 7); l.put({(46, 39), (48, 41)}, EMBER[3])
+    l.put(box(74, 12, 1, 22), PAPER[1]); cork = box(71, 32, 7, 5); l.ink(cork, OAK[1], LINE); l.put(edge(cork, -1, 0), OAK[0]); l.put(edge(cork, 1, 0), OAK[2])
+    glass = box(71, 37, 7, 6) | poly((71, 42), (78, 42), (84, 52), (86, 62), (82, 69), (67, 69), (63, 62), (65, 52)); l.ink(glass, VIAL[2], LINE); l.tone(glass, VIAL, lambda x, y: 1.2 + (x - 64) / 9 + (y > 54) * .7, .5, (6, 4), 11); l.put({q for q in glass if q[1] == 53}, VIAL[0]); l.put(box(67, 52, 2, 9), VIAL[0]); l.put(edge(glass, 1, 0), VIAL[4])
+    tag = poly((70, 57), (81, 56), (82, 64), (71, 65)); l.ink(tag, PAPER[1], LINE); l.put(edge(tag, 0, -1), PAPER[0]); l.put(box(73, 59, 6, 1) | box(73, 62, 4, 1), PAPER[4])
+    return l.image()
+
+
 CLAY = 'd9b08a b4846a 8c5e54 644044 41283a'.split()
 
 
@@ -260,6 +277,7 @@ def light():
 
 def pieces():
     out = {'post': ([post()], (5, HIGH - 1)), 'nail': ([nail()], (2, 2)), 'shelf': ([shelf()], (48, 1)), 'hide': ([hide()], (41, 36)), 'slip': ([slip()], (0, 0)), 'ring': ([ring()], (18, 18)), 'ring_low': ([ring(31, 27)], (15, 13)), 'mark': ([mark()], (4, 4)), 'plate': ([plate()], (75, 10)), 'slate': ([slate()], (0, 0)), 'light': ([light()], (85, 65)), 'hers': ([hers()], (46, 0)), 'hers_joinery': ([hers_joinery()], (46, 0)), 'further_left': ([further(-1)], (4, 8)), 'further_right': ([further(1)], (4, 8))}
+    out['hers_alchemy'] = ([hers_alchemy()], (46, 0))
     for i, kind in enumerate(('strength', 'intelligence', 'dexterity', 'defense', 'endurance')): out['grip_' + kind] = ([grip(kind)], (14, 10))
     for kind in ('keen', 'fleet', 'leech', 'packmule', 'finisher'): out['bath_' + kind] = ([bath(kind)], (14, 12)); out['rub_' + kind] = ([rub(kind)], (14, 12))
     return out

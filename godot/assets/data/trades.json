@@ -195,7 +195,7 @@
           "line": "You had a great deal to say that day. Some of it was about corn.",
           "art": ["brew_things", "small_hen"]
         },
-        {"id": "hiccup_syrup", "name": "Hiccup Syrup", "line": "Nobody burst out laughing. You burst out.", "art": ["brew_things", "small_hiccups"]},
+        {"id": "hiccup_syrup", "name": "Hiccup Syrup", "line": "Somebody asked you the time. It floated away.", "art": ["brew_things", "small_hiccups"]},
         {"id": "borrowed_beard", "name": "A Borrowed Beard", "line": "It was gone in the morning. So was your comb.", "art": ["brew_things", "small_beard"]},
         {"id": "late_shadow", "name": "A Late Shadow", "line": "It caught you up in the end, out of breath.", "art": ["brew_things", "small_shadow"]},
         {

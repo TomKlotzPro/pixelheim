@@ -35,8 +35,7 @@ func every_second(world: World) -> void:
 	if world.view == null:
 		return
 	for plant: HerbPlant in plants(world):
-		if not plant.picked.is_connected(_picked):
-			plant.picked.connect(_picked.bind(world))
+		_minds(plant, world)
 	for id: String in WAITS:
 		if Tales.beat(id, GameState).get("id", "") == "pick" and Herbs.is_pressed(WAITS[id], GameState.hero):
 			Tales.go_on(id, GameState)
@@ -86,6 +85,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	var plant := _plant_at(world, cell)
 	if plant != null:
+		_minds(plant, world)
 		plant.press()
 		return true
 	if _cools(world, cell):
@@ -98,7 +98,13 @@ func interact(world: World, cell: Vector2i) -> bool:
 	if _sowing() and world.map.id == "town" and HerbsLayer.BED.has_point(cell):
 		_sow(world)
 		return true
-	return HandOrders.meets(world, Herbs.TRADE)
+	return HandOrders.meets(world, Herbs.TRADE, cell)
+
+
+## It is pressed once it is in the satchel.
+func _minds(plant: HerbPlant, world: World) -> void:
+	if not plant.picked.is_connected(_picked):
+		plant.picked.connect(_picked.bind(world))
 
 
 func _picked(id: String, world: World) -> void:
@@ -183,7 +189,7 @@ func step_herb(h: Harness) -> void:
 			continue
 		# Beside it, and their back turned to the one that wants that; before a pane.
 		var at_pane: bool = plant.row["manner"] == "frost"
-		h.world.player.position = plant.position + (Vector2(0, 20) if at_pane else Vector2(-20, -4))
+		h.world.player.position = plant.position + (Vector2(0, 11) if at_pane else Vector2(-20, -4))
 		h.world.player.reset_physics_interpolation()
 		h.world.player.face(Vector2.UP if at_pane else Vector2.LEFT if plant.row["manner"] == "away" else Vector2.RIGHT)
 		plant.bot = said.has("bot")
