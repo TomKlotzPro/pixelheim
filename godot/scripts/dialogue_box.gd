@@ -143,6 +143,8 @@ func _open() -> void:
 	tab.add_theme_stylebox_override("panel", UiStyle.tab(true, 8))
 	tab.position = Vector2(beside + 18 if beside > 0 else 24, -22)
 	tab.add_child(UiStyle.strong(npc["name"], 16, UiStyle.plank_ink(true)))
+	# What is read off a sill is said by nobody.
+	tab.visible = npc["name"] != ""
 	frame.add_child(tab)
 	panel.resized.connect(func() -> void: tab.position.y = panel.position.y - 22)
 	_show()

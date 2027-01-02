@@ -59,8 +59,8 @@ static func lift(id: String, to: int, hero: HeroState) -> void:
 
 ## A save's trades as they go now: one opened since is known as well as what it came
 ## out of (`from`), and one learnt by XP stands at its step, every recipe it could
-## make still its own.
-static func settle(hero: HeroState) -> void:
+## make still its own, and what it ever made (`crafted`) was made well.
+static func settle(hero: HeroState, crafted := {}) -> void:
 	var was := hero.jobs.duplicate(true)
 	for trade: Dictionary in all().filter(func(one: Dictionary) -> bool: return one.get("open", false)):
 		var id: String = trade["id"]
@@ -69,6 +69,9 @@ static func settle(hero: HeroState) -> void:
 			for other: String in trade.get("from", []):
 				hero.jobs[id]["level"] = maxi(int(hero.jobs[id]["level"]), int(was.get(other, {}).get("level", 1)))
 		lift(id, step(id, hero), hero)
+		for entry: Dictionary in Economy.recipes():
+			if entry["job"]["id"] == id and crafted.has(entry["itemId"]) and best(id, entry["id"], hero) == Afternoons.MISSED:
+				keep(id, entry["id"], Afternoons.GOOD, hero)
 
 
 ## What the hand gives a piece of `recipe`, no lot in it (InventoryState.create_gear):

@@ -468,7 +468,7 @@ func apply(state: Dictionary) -> void:
 	reveals.clear()
 	sky_told = {}
 	hero = HeroState.from_dict(state["hero"])
-	Trades.settle(hero)
+	Trades.settle(hero, state.get("crafted", {}))
 	if Skills.settle(hero) and slot_note == "":
 		slot_note = Text.t("Your skill tree has grown: every skill point is yours to spend again.")
 	pack = InventoryState.from_dict(state)

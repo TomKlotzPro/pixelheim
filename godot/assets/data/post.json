@@ -113,7 +113,7 @@
         },
         "grows": [
           {
-            "news": "Saltmere's lighthouse is mended, new stones on the point.",
+            "news": "They've started mending Saltmere's old lighthouse.",
             "line": "Brin says it's only a tower until it's lit. He says it every morning.",
             "pieces": [{"art": "barrel", "cell": [36, 23]}, {"art": "crate", "cell": [37, 23]}, {"art": "lighthouse_dark", "cell": [35, 29]}]
           },

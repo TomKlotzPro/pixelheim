@@ -267,6 +267,9 @@ func _past_a_pack(target: Vector2) -> bool:
 ## The walk from the hero to `to`, by the roads where they go there and round
 ## the foes a match for them: kept while the hero follows it.
 func way_to(to: Vector2i) -> Array[Vector2i]:
+	# Nothing is walked under sail.
+	if Boat.under_way():
+		return []
 	var map := hud.world.map
 	var here := hud.world.player_cell
 	var shut := map.covered.size() + map.shut.size()

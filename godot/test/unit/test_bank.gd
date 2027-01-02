@@ -62,6 +62,9 @@ func test_the_page_moves_the_sum_chosen() -> void:
 	assert_eq([bank.selected, bank.rows[1]["sum"]], [1, 400], "a hand on the line chooses the row and the sum")
 	_press(bank, &"interact")
 	assert_eq([GameState.pack.gold, GameState.holdings.banked()], [1600, 400])
+	GameState.pack.gold = 700000
+	GameState.holdings.bank_deposit(700000)
+	assert_string_contains(bank._info(), "700,400g deposited", "the page's words part their thousands as its rows do")
 
 
 ## She starts at her table; her walls are up once the hero has been out on the roads,
