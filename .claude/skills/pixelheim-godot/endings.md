@@ -27,8 +27,11 @@ Read before touching the Night of Bells, the crown's march, the quiet evening, F
 
 ## After the ending
 
+- **The collar** (`Finale`, `Leash`, `leash.json`, `features/collar/`). The morning after, it is in the hero's hands: thrown away for good, or kept on him by the old tower, where E takes it off any evening. Kept, the village says so by small things only. Ask `Finale.is_free`, in data `{"kind": "leashed", "not": true}`, before anything speaks of him free or has him fly.
 - Morvax asks one question by the fountain. The answer, `ending_home` or `ending_stay`, is the story's last word, and `Homecoming.place` where he stands after.
 - The last chapter, the first lamp (`features/first_lamp/`), opens on that answer.
+- **The hero's own post** (`CourierPost`, `courier_post.json`, `features/courier_post/`): a sack at their door, the day after that answer or after an old save comes back. A card goes by what this hero lived; its picture is a function in `tools/postcard/courier.py`.
+- **The night told another way** (`Retell`, `retell.json`, `features/retell/`). Maren asks for it at the shrine, of an evening. `GameState.tell` sets the hero's own game aside, whole: until `Retell.close` every save writes that one, and what is played is a copy that goes. Whatever pays, marks or announces at the end of a night asks `GameState.told` first; the ledger keeps `told:<way>` alone, for the picture in the journal (`JournalNights`, `tools/plates/told.py`).
 
 ## Seeing it
 
@@ -38,7 +41,10 @@ Read before touching the Night of Bells, the crown's march, the quiet evening, F
 | the army coming, an order, rivets off | `--coming <s>`, `--order nets:told`, `--rivets <n>`, `conduct` (played by itself) |
 | the march | `--march order`, `town`, `road`, `gate`, `ledge`, `letter`, `summit`, `rivets` or `won` |
 | the quiet evening | `--sit asked`, `lamps`, `last`, `given`, `climb`, `summit`, `rivets`, `flight` or `home`, with `--hands` |
+| the collar in hand, or on him | `--collar hand` or `kept` |
 | Morvax's question, the ending | `choice`, `ending` |
+| the sack at the door | `--sack home:sit:thrown`, the answer, the way and the collar |
+| the night told | `--retell asked`, `hold:3`, `march` or `sit:home`; `--leave-it <s>` breaks it off |
 | the first lamp | `--firstlamp far`, `carried` or `home` |
 
-Flows: `last_night.txt`, `march.txt`, `sit.txt`. Report fields `bells`, `muster`.
+Flows: `last_night.txt`, `march.txt`, `sit.txt`, `collar.txt`, `courier_post.txt`, `retell.txt`. Report fields `bells`, `muster`, `collar`, `sack`, `told`.

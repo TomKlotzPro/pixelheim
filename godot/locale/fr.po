@@ -26290,7 +26290,7 @@ msgstr "Portez un miroir chez Marta"
 
 #: assets/data/loads.json
 msgid "Carry hot pies over the sea to Black Agatha"
-msgstr "Portez des tourtes chaudes à Agathe la Noire, par la mer"
+msgstr "Portez des tourtes chaudes à Agatha la Noire, par la mer"
 
 #: assets/data/loads.json
 msgid "Carry one of Odile's geese to Maren"
