@@ -166,7 +166,8 @@ func _walk() -> void:
 			arms -= 1
 			_told_full = false
 			letters.append({"kind": "plain", "x": foot.x + 7.0, "up": up + 4.0, "from": up, "is": GOES})
-			world.fx.float_text(Text.t("The sea has one back"), foot - Vector2(0, 38), UiStyle.CREAM)
+			# On the water, clear of the count over their head.
+			world.fx.float_text(Text.t("The sea has one back"), foot + Vector2(0, 16), UiStyle.CREAM)
 			Sound.play("whiff", true, 0.8, -8.0)
 	if up > -4.0 and up < 70.0 and foot.distance_to(_last_print) > 8.0 and foot.x > FROM and foot.x < TO and over < 0.0:
 		_left_foot = not _left_foot

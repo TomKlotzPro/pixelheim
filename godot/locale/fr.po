@@ -23348,6 +23348,154 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
 
+#: assets/data/isle_far.json
+msgid "\"'Good morning', it said. I read it to the donkey. The donkey would like it read again.\""
+msgstr "« C'était écrit “bonjour”. Je l'ai lu à l'âne. L'âne voudrait qu'on le lui relise. »"
+
+#: assets/data/isle_far.json
+msgid "\"'Nearly home.' I told them so this morning, setting out. They fell for it.\""
+msgstr "« “Presque à la maison.” Je le leur ai dit ce matin, en partant. Ils ont marché. »"
+
+#: assets/data/isle_far.json
+msgid "\"'Somebody is always up.' I have painted it over my door. My knees can read, it turns out.\""
+msgstr "« “Il y a toujours quelqu'un de levé.” Je l'ai peint au-dessus de ma porte. Mes genoux savent lire, figurez-vous. »"
+
+#: assets/data/isle_far.json
+msgid "\"A bill for nothing! I paid it at once and hung it over the stove. It is the first post I ever had.\""
+msgstr "« Une facture de rien ! Je l'ai payée tout de suite, et accrochée au-dessus du poêle. C'est le premier courrier de ma vie. »"
+
+#: assets/data/isle_far.json
+msgid "\"Bill enclosed. It comes to nothing.\""
+msgstr "« Ci-joint une facture. Montant : rien. »"
+
+#: assets/data/isle_far.json
+msgid "\"Good morning, from one post to another.\""
+msgstr "« Bonjour, d'une poste à l'autre. »"
+
+#: assets/data/isle_far.json
+msgid "\"I am waving now.\""
+msgstr "« Je vous fais signe, là. »"
+
+#: assets/data/isle_far.json
+msgid "\"I don't listen to them.\""
+msgstr "« Je ne les écoute pas. »"
+
+#: assets/data/isle_far.json
+msgid "\"I have stopped listening to mine as well. They have started writing.\""
+msgstr "« Je n'écoute plus les miens non plus. Ils se sont mis à m'écrire. »"
+
+#: assets/data/isle_far.json
+msgid "\"I row out from the other side of the haze, I look in, I row home. If you are in the same trade, put something in. Anything. A bill would do.\""
+msgstr "« Je viens à la rame, de l'autre côté de la brume, je regarde, je rentre. Si vous êtes du métier, mettez quelque chose. N'importe quoi. Une facture, ça m'irait. »"
+
+#: assets/data/isle_far.json
+msgid "\"I set out before it is light. My knees say nobody is up. What do you tell yours?\""
+msgstr "« Je pars avant le jour. Mes genoux disent que personne n'est levé. Et aux vôtres, vous leur dites quoi ? »"
+
+#: assets/data/isle_far.json
+msgid "\"I think I have lost my way.\""
+msgstr "« Je crois que j'ai perdu mon chemin. »"
+
+#: assets/data/isle_far.json
+msgid "\"In the middle of the road! Ours take turns at the gate. There is a list.\""
+msgstr "« Au milieu de la route ! Les nôtres se relaient au portail. Il y a une liste. »"
+
+#: assets/data/isle_far.json
+msgid "\"Lost your way! I rowed round the isle four times, calling. Then I thought: well, you found the box.\""
+msgstr "« Perdu votre chemin ! J'ai fait quatre fois le tour de l'île en appelant. Et puis je me suis dit : la boîte, vous l'avez bien trouvée. »"
+
+#: assets/data/isle_far.json
+msgid "\"Nothing today. I only wanted there to be something in the box.\""
+msgstr "« Rien aujourd'hui. Je voulais juste qu'il y ait quelque chose dans la boîte. »"
+
+#: assets/data/isle_far.json
+msgid "\"One of them walks me home.\""
+msgstr "« Il y en a un qui me raccompagne. »"
+
+#: assets/data/isle_far.json
+msgid "\"One walked me home once. That was eleven years ago. It is asleep on your letter as I write.\""
+msgstr "« J'en ai eu un comme ça, un soir. C'était il y a onze ans. Il dort sur votre lettre pendant que j'écris. »"
+
+#: assets/data/isle_far.json
+msgid "\"Only the left boot.\""
+msgstr "« Seulement la botte gauche. »"
+
+#: assets/data/isle_far.json
+msgid "\"Rain. You?\""
+msgstr "« Il pleut. Et vous ? »"
+
+#: assets/data/isle_far.json
+msgid "\"Same time tomorrow.\""
+msgstr "« Demain, même heure. »"
+
+#: assets/data/isle_far.json
+msgid "\"Somebody is always up.\""
+msgstr "« Il y a toujours quelqu'un de levé. »"
+
+#: assets/data/isle_far.json
+msgid "\"Somebody posted a fish. If it was you: thank you. If it was the box, I am worried.\""
+msgstr "« Quelqu'un a posté un poisson. Si c'est vous : merci. Si c'est la boîte, je m'inquiète. »"
+
+#: assets/data/isle_far.json
+msgid "\"That we are nearly home.\""
+msgstr "« Qu'on est presque à la maison. »"
+
+#: assets/data/isle_far.json
+msgid "\"The donkey says good morning. It took all day. Do write back slowly.\""
+msgstr "« L'âne vous dit bonjour. Ça lui a pris la journée. Répondez lentement, s'il vous plaît. »"
+
+#: assets/data/isle_far.json
+msgid "\"The haze was thin yesterday. I saw a lighthouse, and a sail with a wax seal on it, and I waved with both arms. You were looking at the water. Quite right: there are rocks.\""
+msgstr "« Hier, la brume était mince. J'ai vu un phare, et une voile avec un cachet de cire, et j'ai fait de grands signes. Vous regardiez l'eau. Vous avez raison : il y a des rochers. »"
+
+#: assets/data/isle_far.json
+msgid "\"The left one! Mine too. I have warned the right.\""
+msgstr "« La gauche ! Chez moi aussi. J'ai prévenu la droite. »"
+
+#: assets/data/isle_far.json
+msgid "\"There is a stamp in here for your answer. It is only glass, it is what we use. Do your dogs bite?\""
+msgstr "« Je mets un timbre pour la réponse. Ce n'est que du verre, chez nous on fait avec. Ils mordent, vos chiens ? »"
+
+#: assets/data/isle_far.json
+msgid "\"They sleep in the middle of the road.\""
+msgstr "« Ils dorment au milieu de la route. »"
+
+#: assets/data/isle_far.json
+msgid "\"This stamp is not glass. I was keeping it for a letter worth sending. I did not know it would be this one.\""
+msgstr "« Ce timbre-là n'est pas en verre. Je le gardais pour une lettre qui en vaudrait la peine. Je ne savais pas que ce serait celle-ci. »"
+
+#: assets/data/isle_far.json
+msgid "\"To whoever opens this box. I empty it every day. In nine years there has never been anything in it. I try not to take it personally.\""
+msgstr "« À qui ouvrira cette boîte. Je la relève tous les jours. En neuf ans, il n'y a jamais rien eu dedans. J'essaie de ne pas le prendre pour moi. »"
+
+#: assets/data/isle_far.json
+msgid "\"You mind the rocks too.\""
+msgstr "« Attention aux rochers, vous aussi. »"
+
+#: assets/data/isle_far.json
+msgid "(Another stamp, a green one. You shut the box gently. It is a good box.)"
+msgstr "(Encore un timbre, un vert. Vous refermez la boîte tout doucement. C'est une bonne boîte.)"
+
+#: assets/data/isle_far.json
+msgid "(One letter, quite dry, in a hand you don't know.)"
+msgstr "(Une lettre, bien sèche, d'une écriture que vous ne connaissez pas.)"
+
+#: assets/data/isle_far.json
+msgid "(You keep the stamp. It is a piece of glass the sea has licked smooth.)"
+msgstr "(Vous gardez le timbre. C'est un bout de verre que la mer a longtemps sucé.)"
+
+#: assets/data/isle_far.json
+msgid "(You post it. The box gives a small clang. It has been practising that for nine years.)"
+msgstr "(Vous la postez. La boîte fait un petit clang. Neuf ans qu'elle s'entraînait.)"
+
+#: assets/data/isle_far.json
+msgid "(You wave at the haze for a good while. It is hard to say who started.)"
+msgstr "(Vous faites signe à la brume un bon moment. Difficile de dire qui a commencé.)"
+
+#: assets/data/isle_far.json
+msgid "Empty. \"Collected daily\", says the plate, and somebody means it."
+msgstr "Vide. « Levée tous les jours », dit la plaque, et ce ne sont pas des paroles en l'air."
+
 #: assets/data/isle_lanterns.json
 msgid "\"...Thank you. That was a good one.\""
 msgstr "« …Merci. C'était un bon. »"
@@ -51771,6 +51919,10 @@ msgstr "Trois coups : elle veut ravoir ses rues."
 #: scripts/features/isle_drowned/undertow_tide.gd
 msgid "Two strokes: it is over your boots."
 msgstr "Deux coups : elle passe vos bottes."
+
+#: scripts/features/isle_far/feature.gd
+msgid "The stamp is yours."
+msgstr "Le timbre est à vous."
 
 #: scripts/features/isle_gulls/feature.gd
 msgid "(%s, and %d of yours among them.)"

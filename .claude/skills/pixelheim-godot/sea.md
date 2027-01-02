@@ -12,6 +12,7 @@ Read before touching the Offing, the courier's boat, an isle or whoever lives on
 | `gulls`, Puffin Stacks | on a dark evening, catch the young ones the lamps mislead, and throw them off the cliff at dawn | `Pufflings`; `--gulls`; `isle_gulls` |
 | `smoke`, the glass island | blow glass, hang it at home, in the village or at the mast | `Glass`; `--blown`; `isle_smoke` |
 | `lanterns`, the night market | from eight to midnight, pay with stories | `NightMarket`; `--lanterns`; `isle_lanterns` |
+| `far`, the Far Isle | nobody: a post box, and the letters of whoever empties it from the other side of the haze | `FarBox`; `--far`; `isle_far` |
 | Patience, a turtle | scratch her, free her, ride her | `Turtle`, `IsleTurtle`; `--turtle`; `isle_turtle` |
 | `far` | nothing yet: the pattern for a new one | `test_offing` |
 
