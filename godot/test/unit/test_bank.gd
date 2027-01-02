@@ -3,6 +3,7 @@ extends GutTest
 ## place of her table, and its room, which fills as the savings do.
 
 const GameStateScript := preload("res://scripts/state/game_state.gd")
+const TownYards := preload("res://test/unit/test_yards.gd")
 
 var _kept := {}
 
@@ -120,6 +121,7 @@ func test_an_older_save_has_them_too() -> void:
 		var again: Node = autofree(GameStateScript.new())
 		back.holdings.unseen_wings(true)
 		again.apply(SaveCodec.reread(back.to_dict()))
+		assert_has(again.settlement.projects, Town.BANK)
 		assert_eq(again.holdings.unseen_wings(), [], "and never twice")
 
 
@@ -135,8 +137,8 @@ func _hers() -> Dictionary:
 	return Npcs.by_id("settler_mirelle", ["settler_mirelle"], Town.done_projects(GameState.settlement))
 
 
-## At every age: the door opens from the street, nothing of the garden is left where
-## the house or its step is, and all of it is there without the bank.
+## At every age, whatever the day and with all the crown has ordered: the door opens from
+## the street, nothing stands where the house or its step is, and the garden is there till then.
 func test_it_stands_at_every_age() -> void:
 	var house := Town.rect_of(Town.built(Town.BANK)["house"]["rect"])
 	var step := Yards.BANK + Vector2i.DOWN
@@ -145,13 +147,15 @@ func test_it_stands_at_every_age() -> void:
 		var map := MapData.load_tiered("town", Town.projects_through(age) + [Town.BANK], 1)
 		assert_eq(map.portals[Yards.BANK]["mapId"], Town.BANK, "age %d" % age)
 		assert_true([step, step + Vector2i.DOWN].all(map.is_walkable), "age %d: up to the door" % age)
-		var left := _pieces(map, age)
-		assert_false(left.any(func(cell: Vector2i) -> bool: return house.has_point(cell) or cell == step), "age %d: %s" % [age, left])
+		for day: Array in [[false, false], [true, false], [false, true]]:
+			var left := _pieces(map, age, day)
+			assert_false(left.any(func(cell: Vector2i) -> bool: return house.has_point(cell) or cell == step), "age %d, %s: %s" % [age, day, left])
 		assert_true(before.has(step), "age %d: a garden till then" % age)
 
 
-func _pieces(map: MapData, age: int) -> Array:
-	return Yards.plan(map, age).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+func _pieces(map: MapData, age: int, day := [false, false]) -> Array:
+	var ordered: Array[String] = TownYards.wishes_through(age) + ([Royal.GARDENS, Royal.YARD, Guard.HOUSE] as Array[String])
+	return Yards.plan(map, age, day[0], ordered, day[1]).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
 
 
 ## What the savings are is what stands behind the bars, and her pin is out with the caravan.
