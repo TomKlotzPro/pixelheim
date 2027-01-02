@@ -183,7 +183,9 @@ func step_leave_it(h: Harness) -> void:
 	await stop(h.world)
 
 
-func field_told(_report: HarnessReport) -> String:
+func field_told(report: HarnessReport) -> String:
+	if report.world == null:
+		return ""
 	var now := GameState.to_dict()
 	var changed := _before.keys().filter(func(key: String) -> bool: return now[key] != _before[key])
 	return "%s;%s;%s" % [GameState.told, ".".join(Finale.WAYS.filter(func(way: String) -> bool: return Retell.has(way, GameState.progression))), ".".join(changed)]

@@ -73,7 +73,7 @@ func _look_out() -> void:
 	var hill := HillScreen.new()
 	hill.world = world
 	world.add_child(hill)
-	get_tree().create_timer(HillScreen.OPEN_S).timeout.connect(queue_free)
+	create_tween().tween_callback(queue_free).set_delay(HillScreen.OPEN_S)
 
 
 func _hands_changed() -> void:
