@@ -72,7 +72,8 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.ground.add_child(FrostTrails.new())
 		var dog := WorldArt.sprite(FAMILY, "husky")
 		dog.name = DOG
-		stand_on(view, dog, HUSKY, Vector2(TILE, TILE - 3))
+		# Clear of the wood the post's sledges bring in their time (post.json).
+		stand_on(view, dog, HUSKY, Vector2(TILE - 5, TILE - 3))
 		view.set_meta(DOG, dog)
 		for cell in taken():
 			block(view, cell))
