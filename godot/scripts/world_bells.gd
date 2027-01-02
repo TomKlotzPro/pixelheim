@@ -25,6 +25,10 @@ extends Node
 ## embers left still standing (Fafnyr anew on the hold, its clock from the
 ## start).
 
+## How long the bell rings before anybody answers it.
+const HEARD_S := 1.6
+## How fast the sky goes after the rivets, in seconds of the dawn's a second.
+const TURNS := 10.0
 ## How far a lit lantern's light reaches, in pixels.
 const LANTERN_REACH := 64.0
 ## What a lantern is drawn in round its cell's middle (LampArt.five): E's cap
@@ -48,6 +52,10 @@ var embers_left: int:
 		GameState.progression.bells_embers = value
 		GameState.mark_dirty()
 var bucket := false
+## Everybody the hero brought together, set out with the night (null with nobody),
+## and the rivets they have helped him off with: whoever falls finds them off.
+var muster: Muster
+var rivets := 0
 ## Fafnyr on the square, the dawn clock, and where the sky stood as the
 ## hold began.
 var dragon: Node = null
@@ -96,6 +104,7 @@ func begin() -> void:
 	if world.map == null or world.map.id != "town" or running():
 		return
 	bucket = false
+	rivets = 0
 	acted.clear()
 	_said.clear()
 	# The beat, and nothing lit or doused yet (GameState's).
@@ -108,6 +117,11 @@ func begin() -> void:
 		Sound.play("alarm_bell", false)
 	world.camera_rig.shake(3.0, 0.6)
 	world.messages.flash(Bells.start_line(settlers, GameState.town_tier()))
+	# The bell is heard further than the gate.
+	if muster != null:
+		await get_tree().create_timer(HEARD_S, false).timeout
+		if is_instance_valid(muster) and world.stage.cards:
+			muster.scene(false)
 
 
 ## The night as it stands, set out on the town map: the lanterns, the lamps
@@ -117,6 +131,9 @@ func set_out() -> void:
 		return
 	_draw_lanterns()
 	_pitch_tent()
+	if is_instance_valid(muster):
+		muster.queue_free()
+	muster = Muster.gather(world)
 	# Fafnyr's frames are cut now, not in the one he lands in (30 ms).
 	var look := Figures.fighter(Bells.fafnyr())
 	Figures.frames(look)
@@ -257,6 +274,16 @@ func _douse(roof: int) -> void:
 	_embers_done()
 
 
+## The next roof that burns, -1 for none, and one put out by other hands (Muster).
+func burns() -> int:
+	return range(Bells.roofs().size()).filter(func(roof: int) -> bool: return roof not in doused).pop_front() if doused.size() < Bells.roofs().size() else -1
+
+
+func helped(roof: int) -> void:
+	if beat() == Bells.EMBERS and roof not in doused:
+		_douse(roof)
+
+
 ## Every roof out as the hero would put it out (the harness): a bucket
 ## filled at the well, then carried to the roof's door.
 func douse_all() -> void:
@@ -296,8 +323,11 @@ func _land() -> void:
 	world.fx.appear(enemy)
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(7.0, 0.9)
+	if muster != null:
+		muster.meets(enemy)
 	_show_landing()
 	enemy.notice()
+	Kin.answers(world)
 	# Once he is on the bar: the card stands clear of him.
 	world.hud.cards.title_card(String(spec["card"]), String(spec["cardLine"]))
 	hold_left = Bells.dawn_seconds()
@@ -324,7 +354,8 @@ const LANDED_S := 1.6
 ## theirs again.
 func _show_landing() -> void:
 	var rig := world.camera_rig
-	if rig.in_view(dragon.position, -WHOLE):
+	# The whole square is in the picture already where many hold it with them.
+	if not rig.follows or rig.in_view(dragon.position, -WHOLE):
 		return
 	rig.follows = false
 	var from := rig.camera.global_position
@@ -368,17 +399,22 @@ func _physics_process(delta: float) -> void:
 	_tend_tent()
 	if beat() != Bells.HOLD or not is_instance_valid(dragon) or dragon.dying:
 		return
-	if Bells.holding(world.player_cell):
+	var here := muster.on_square() if muster != null else Bells.holding(world.player_cell)
+	if muster != null:
+		# Theirs goes by the rivets of his collar, the sky after them.
+		hold_left = move_toward(hold_left, Bells.dawn_seconds() * muster.left(), TURNS * delta)
+	elif here:
 		hold_left -= delta
-	elif GameClock.played() - _away_at > 6.0:
+	if not here and GameClock.played() - _away_at > 6.0:
 		_away_at = GameClock.played()
 		world.messages.flash(String(Bells.fafnyr_spec()["away"]))
-	# The sky turns as the square is held.
-	GameState.world.steps = Bells.sky_at(night_steps, 1.0 - hold_left / Bells.dawn_seconds())
+	# The sky turns as the square is held; to the first grey and no further where many
+	# hold it, which they then sit down in.
+	GameState.world.steps = Bells.sky_at(night_steps, 1.0 - hold_left / Bells.dawn_seconds(), MusterScene.GREY.x if muster != null else 0.0)
 	GameState.settlement.bard_song = GameState.settlement.bard_song or acted.has("song")
 	for entry in _jobs():
 		var kind := String(entry["job"])
-		if not entry.has("every") or kind == "heal":
+		if not entry.has("every") or kind == "heal" or (muster != null and muster.busy()):
 			continue
 		_clocks[kind] = float(_clocks.get(kind, 0.0)) - delta
 		if float(_clocks[kind]) > 0.0:
@@ -398,7 +434,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	_show_clock(running() and beat() == Bells.HOLD and is_instance_valid(dragon) and not dragon.dying)
+	_show_clock(running() and beat() == Bells.HOLD and muster == null and is_instance_valid(dragon) and not dragon.dying)
 
 
 ## Iva heals the hero whole at her tent, whenever they reach it (at most
@@ -498,6 +534,7 @@ func _show_clock(on: bool) -> void:
 ## The dawn comes now (the harness): the clock run out.
 func daybreak() -> void:
 	if beat() == Bells.HOLD:
+		rivets = LastNight.RIVETS
 		hold_left = 0.0
 
 
@@ -547,6 +584,8 @@ func dragon_spent(enemy: Node) -> void:
 		return
 	_raise()
 	_frame_dawn(enemy)
+	if muster != null:
+		await muster.scene(true)
 	# The scenes play over the square itself: nothing of the HUD over it
 	# (every cutscene puts it aside, PIX-368).
 	var dawn := Cutscene.new()
@@ -611,6 +650,7 @@ func _day() -> void:
 	var said := GameState.questing.bells_day()
 	_dawning = false
 	dragon = null
+	muster = null
 	_show_clock(false)
 	world.camera_rig.follows = true
 	await world.hushed_build(true)
@@ -683,6 +723,8 @@ func _pitch_tent() -> void:
 
 ## The Next line tonight.
 func objective() -> String:
+	if beat() == Bells.HOLD and muster != null:
+		return muster.says()
 	return Bells.objective(beat(), lit.size(), embers_left, Bells.roofs().size() - doused.size(), hold_left)
 
 

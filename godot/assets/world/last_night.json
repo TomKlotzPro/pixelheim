@@ -1,0 +1,20 @@
+{
+  "banner_blackiron": {"at": [0, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "banner_frostgate": {"at": [136, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "banner_greyhold": {"at": [272, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "banner_mirefen": {"at": [408, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "banner_recruits": {"at": [544, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "banner_saltmere": {"at": [680, 0, 34, 62], "frames": 4, "foot": [16, 56]},
+  "bowl": {"at": [226, 62, 15, 10], "frames": 1, "foot": [7, 7]},
+  "heap_1": {"at": [144, 62, 26, 15], "frames": 1, "foot": [13, 11], "flat": true},
+  "heap_2": {"at": [170, 62, 36, 15], "frames": 1, "foot": [18, 11], "flat": true},
+  "heap_3": {"at": [206, 62, 20, 15], "frames": 1, "foot": [10, 11], "flat": true},
+  "net_open": {"at": [816, 0, 78, 52], "frames": 1, "foot": [39, 49]},
+  "net_thrown": {"at": [71, 62, 26, 26], "frames": 2, "foot": [13, 12]},
+  "rivet": {"at": [241, 62, 9, 9], "frames": 4, "foot": [4, 4]},
+  "sledge": {"at": [956, 0, 52, 34], "frames": 1, "foot": [24, 29]},
+  "sledge_empty": {"at": [0, 62, 52, 34], "frames": 1, "foot": [24, 29]},
+  "smoke_pot": {"at": [123, 62, 21, 22], "frames": 1, "foot": [10, 18]},
+  "tower_shield": {"at": [52, 62, 19, 31], "frames": 1, "foot": [9, 28]},
+  "winch": {"at": [894, 0, 62, 50], "frames": 1, "foot": [28, 43], "chain": [20, 24]}
+}
