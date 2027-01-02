@@ -73,7 +73,35 @@
       "name": "Woodcutting",
       "teacher": "deep_bertil",
       "feeds": ["joinery"],
-      "tool": ["Bertil's spare axe", "An axe with your name burnt in", "An axe Bertil asks to borrow"]
+      "tool": ["Bertil's spare axe", "An axe with your name burnt in", "An axe Bertil asks to borrow"],
+      "open": true,
+      "from": ["foraging"],
+      "says": [
+        "You stand where it's to go. Then you don't stand there any more.",
+        "Look up before you look at the axe. The tree's told you already.",
+        "I've nothing left to teach you but sitting down. I'm still learning that."
+      ],
+      "pieces": [
+        {"id": "ash", "name": "Ash", "art": ["wood_things", "end_ash"]},
+        {"id": "oak", "name": "Oak", "art": ["wood_things", "end_oak"]},
+        {"id": "fir", "name": "Fir", "art": ["wood_things", "end_fir"]},
+        {"id": "yew", "name": "Yew", "art": ["wood_things", "end_yew"]},
+        {"id": "burnt", "name": "The burnt giant", "art": ["wood_things", "end_burnt"]}
+      ],
+      "finds": [
+        {
+          "id": "islet_sheep",
+          "name": "Bram's forty-first sheep",
+          "line": "She'd been on that island since the spring, and wasn't bored.",
+          "art": ["wood_things", "bell"]
+        },
+        {
+          "id": "second_ferry",
+          "name": "Pike's other ferry",
+          "line": "One coin in the fare box, in a twist of paper: \"For the way back.\"",
+          "art": ["wood_things", "farebox"]
+        }
+      ]
     },
     {
       "id": "joinery",

@@ -1,0 +1,98 @@
+{
+  "about": "Woodcutting (Felling, features/trade_wood/): the trees with Bertil's ring of chalk, and only those. `kinds`: what each gives and how it is cut: `wood` its goods, `gives` how many by the grade (poor, good, superb), `strokes` to cut it through, `beat` the seconds from one stroke to the next, `long` the cells it covers once it lies. `trees`: where each stands, and what lies each way it may fall (`lies`, north, east, south, west): clear ground, a path, a stream it makes a bridge over, water it floats off on, somebody's fence, a hut, old stones. A way that isn't there it can't go: rock, a wall, other trees. `leans`: where it goes of itself when nobody cries in time. `piece`: the tale it is kept for and the word under its chalk, and where it must lie (`wants`) for it to be well done. `finds`: what a bridge leads to: where, how wide it stands, its picture, what is said (`line`) and what is in it (`gold`). `grove`: the wood the third piece plants on the burnt land. `stands`: what woodcutting leaves standing about, and after what (`after`, Tales' ledger); with a `line`, E reads it (%s, the hero's name).",
+  "kinds": {
+    "ash": {"wood": "ash_wood", "gives": [2, 3, 4], "strokes": 6, "beat": 0.6, "long": 5},
+    "oak": {"wood": "oak_wood", "gives": [2, 3, 4], "strokes": 8, "beat": 0.66, "long": 5},
+    "fir": {"wood": "fir_wood", "gives": [2, 4, 5], "strokes": 7, "beat": 0.62, "long": 6},
+    "yew": {"wood": "yew_wood", "gives": [1, 2, 3], "strokes": 9, "beat": 0.7, "long": 4},
+    "burnt": {"wood": "oak_wood", "gives": [1, 2, 3], "strokes": 10, "beat": 0.7, "long": 6}
+  },
+  "trees": [
+    {"id": "deep_lake_ash", "mapId": "deepwood", "x": 7, "y": 16, "kind": "ash", "lies": {"e": "clear", "s": "clear"}, "leans": "s"},
+    {"id": "deep_islet", "mapId": "deepwood", "x": 4, "y": 10, "kind": "fir", "lies": {"e": "stream", "n": "clear", "s": "clear"}, "leans": "s"},
+    {
+      "id": "deep_mast",
+      "mapId": "deepwood",
+      "x": 8,
+      "y": 4,
+      "kind": "fir",
+      "lies": {"s": "water", "w": "fence"},
+      "leans": "w",
+      "piece": {"tale": "woodcutting_2", "word": "Pike", "wants": ["water"]}
+    },
+    {"id": "deep_road_oak", "mapId": "deepwood", "x": 20, "y": 22, "kind": "oak", "lies": {"e": "clear", "s": "path"}, "leans": "s"},
+    {"id": "deep_west_oak", "mapId": "deepwood", "x": 23, "y": 18, "kind": "oak", "lies": {"e": "clear", "s": "clear"}, "leans": "e"},
+    {"id": "deep_east_fir", "mapId": "deepwood", "x": 38, "y": 18, "kind": "fir", "lies": {"s": "path", "w": "clear"}, "leans": "s"},
+    {"id": "deep_south_ash", "mapId": "deepwood", "x": 24, "y": 28, "kind": "ash", "lies": {"n": "path", "e": "clear"}, "leans": "n"},
+    {"id": "deep_south_yew", "mapId": "deepwood", "x": 39, "y": 28, "kind": "yew", "lies": {"n": "path", "w": "clear"}, "leans": "n"},
+    {"id": "deep_ruin_ash", "mapId": "deepwood", "x": 32, "y": 30, "kind": "ash", "lies": {"n": "clear", "e": "clear", "w": "clear"}, "leans": "n"},
+    {"id": "deep_ruin_yew", "mapId": "deepwood", "x": 25, "y": 33, "kind": "yew", "lies": {"n": "clear", "s": "clear"}, "leans": "s"},
+    {"id": "deep_glade_fir", "mapId": "deepwood", "x": 45, "y": 9, "kind": "fir", "lies": {"s": "clear", "w": "clear"}, "leans": "s"},
+    {"id": "deep_glade_oak", "mapId": "deepwood", "x": 45, "y": 15, "kind": "oak", "lies": {"n": "clear", "w": "clear"}, "leans": "n"},
+    {
+      "id": "tomas_ash",
+      "mapId": "town",
+      "x": 10,
+      "y": 14,
+      "kind": "ash",
+      "lies": {"s": "clear", "e": "fence", "n": "path"},
+      "leans": "e",
+      "piece": {"tale": "woodcutting_1", "word": "Tomas", "wants": ["clear", "path"]}
+    },
+    {"id": "fen_ash", "mapId": "mirefen", "x": 14, "y": 40, "kind": "ash", "lies": {"e": "stream", "w": "clear", "n": "clear"}, "leans": "w"},
+    {"id": "ash_giant", "mapId": "overworld", "x": 20, "y": 26, "kind": "burnt", "lies": {"s": "stream", "n": "path"}, "leans": "n"},
+    {"id": "reach_oak", "mapId": "overworld", "x": 39, "y": 37, "kind": "oak", "lies": {"e": "clear", "w": "clear"}, "leans": "e"},
+    {"id": "reach_marsh_ash", "mapId": "overworld", "x": 20, "y": 47, "kind": "ash", "lies": {"w": "path", "e": "clear", "s": "clear"}, "leans": "w"},
+    {"id": "reach_west_fir", "mapId": "overworld", "x": 22, "y": 39, "kind": "fir", "lies": {"e": "clear", "s": "clear", "n": "path"}, "leans": "n"},
+    {"id": "reach_east_oak", "mapId": "overworld", "x": 84, "y": 39, "kind": "oak", "lies": {"e": "clear", "w": "clear", "s": "clear"}, "leans": "s"}
+  ],
+  "finds": [
+    {
+      "id": "islet_sheep",
+      "mapId": "deepwood",
+      "x": 11,
+      "y": 9,
+      "wide": 1,
+      "name": "Bram's forty-first sheep",
+      "line": "She has been out here since the spring, and eaten everything but the ducks."
+    },
+    {
+      "id": "second_ferry",
+      "mapId": "mirefen",
+      "x": 19,
+      "y": 39,
+      "wide": 4,
+      "art": ["dungeon_sea", "wreck"],
+      "name": "Pike's other ferry",
+      "gold": 40,
+      "line": "In the fare box, one coin, in a twist of paper. \"For the way back.\""
+    }
+  ],
+  "grove": [
+    {"id": "grove_oak", "mapId": "overworld", "x": 39, "y": 23, "kind": "oak"},
+    {"id": "grove_ash", "mapId": "overworld", "x": 41, "y": 21, "kind": "ash"},
+    {"id": "grove_fir", "mapId": "overworld", "x": 44, "y": 22, "kind": "fir"},
+    {"id": "grove_yew", "mapId": "overworld", "x": 39, "y": 26, "kind": "yew"},
+    {"id": "grove_last", "mapId": "overworld", "x": 44, "y": 25, "kind": "oak"}
+  ],
+  "stands": [
+    {"id": "tomas_logs", "mapId": "town", "x": 36, "y": 10, "art": ["things", "woodpile"], "wide": 2, "after": "tale:woodcutting_1"},
+    {"id": "pike_mast", "mapId": "mirefen", "x": 23, "y": 29, "art": ["things", "boat_sail"], "wide": 0, "after": "tale:woodcutting_2"},
+    {
+      "id": "grove_sign",
+      "mapId": "overworld",
+      "x": 45,
+      "y": 27,
+      "art": ["things", "signpost"],
+      "wide": 1,
+      "after": "tale:woodcutting_3",
+      "line": "%s's Wood. Five trees. Please sit."
+    },
+    {"id": "grove_bench", "mapId": "overworld", "x": 41, "y": 24, "art": ["things", "bench_wide"], "wide": 2, "after": "tale:woodcutting_3"}
+  ],
+  "notes": [
+    "A note is pinned to it. \"Whose is this? My cart is not a goat.\" Bram's hand.",
+    "A note is pinned to it. \"Climbed over this with a goose. Neither of us enjoyed it.\"",
+    "A note is pinned to it. \"Nice tree. Wrong place.\""
+  ]
+}

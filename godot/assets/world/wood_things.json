@@ -1,0 +1,11 @@
+{
+  "bell": {"at": [38, 0, 25, 24], "frames": 1, "foot": [11, 21]},
+  "end_ash": {"at": [100, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_burnt": {"at": [113, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_fir": {"at": [126, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_oak": {"at": [139, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "end_yew": {"at": [152, 0, 13, 13], "frames": 1, "foot": [6, 11]},
+  "farebox": {"at": [63, 0, 28, 24], "frames": 1, "foot": [13, 20]},
+  "peg": {"at": [91, 0, 9, 15], "frames": 1, "foot": [4, 12]},
+  "tally": {"at": [0, 0, 38, 30], "frames": 1, "foot": [18, 27]}
+}

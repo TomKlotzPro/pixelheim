@@ -17,7 +17,7 @@ const FEET := Vector2(8, 24)
 const DUCKS := {
 	"overworld": Rect2(38, 29.5, 10, 1.2),
 	"town": Rect2(68, 26, 1.6, 8),
-	"deepwood": Rect2(8.4, 9.5, 5.2, 2.4),
+	"deepwood": Rect2(8.4, 11.7, 5.2, 1.6),
 }
 const PAIR := ["duck", "drake"]
 const FAMILY := ["duck", "duckling", "duckling", "duckling", "duckling", "drake"]

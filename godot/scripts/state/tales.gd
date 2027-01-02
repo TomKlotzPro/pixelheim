@@ -34,6 +34,9 @@ const IDS := [
 	"smithing_1",
 	"smithing_2",
 	"smithing_3",
+	"woodcutting_1",
+	"woodcutting_2",
+	"woodcutting_3",
 ]
 ## What the story ledger, and the journal's thread, call a tale.
 const KEY := "tale:"
@@ -154,7 +157,7 @@ static func offered(state: GameStateScript) -> String:
 static func lesson(npc_id: String, state: GameStateScript) -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
-	for tale: Dictionary in all():
+	for tale: Dictionary in all().filter(func(one: Dictionary) -> bool: return held in ["", one["id"]]):
 		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
 				and Trades.is_open(tale["trade"]["id"]) and int(tale["trade"]["step"]) == Trades.step(tale["trade"]["id"], state.hero) + 1 and _met(tale["id"], tale.get("when", []), state):
 			return tale["id"]
