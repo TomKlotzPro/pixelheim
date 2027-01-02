@@ -22,8 +22,13 @@ const BURROWS: Array[Vector2i] = [Vector2i(9, 8), Vector2i(19, 6), Vector2i(7, 1
 func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id == "town":
 		slices.add("isle_gulls_home", func() -> void: _plan_home(view))
-	if view.data.id != Offing.MAP:
-		return
+	if view.data.id == Offing.MAP:
+		slices.add("plan_isle_gulls", func() -> void: _plan(view))
+
+
+## On the slices as the others' plans are: done at once it came before the props', which
+## begins by clearing what is covered, and a boat sailed up the cliffs.
+static func _plan(view: MapView) -> void:
 	# Green under the lip of the cliffs, or the shore's sand shows there.
 	var low := lowest(view.data)
 	for x: int in low:

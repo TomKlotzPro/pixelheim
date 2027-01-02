@@ -254,8 +254,8 @@ func _strike() -> void:
 func toll(times: int, db := -3.0) -> void:
 	var rings := create_tween()
 	for i in times:
-		rings.tween_callback(Sound.play.bind("forge_strike", false, 0.42, db))
-		rings.tween_interval(1.1)
+		rings.tween_callback(Sound.play.bind("sunken_bell", false, 1.0, db))
+		rings.tween_interval(1.7)
 
 
 ## Her boat goes over the roofs while they are under, whoever stands further down the

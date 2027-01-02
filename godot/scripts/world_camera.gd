@@ -60,7 +60,7 @@ var _look_up := 0.0
 ## is the castle's, which it looks up at.
 var back := 0.0
 var _leans := 0.0
-## Something small goes on before the castle: the view stays down for it.
+## Something small goes on before the castle, or in the air: the view stays down for it.
 var close := false
 ## How far from the hero it stands while they fly (Ride): up to where they are
 ## drawn, and on the way they go.
@@ -273,7 +273,7 @@ func before_castle() -> bool:
 ## How far back it should stand: before the castle, and over the land from the
 ## air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or stands_off or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+	return float(before_castle() or stands_off or (world.player != null and world.player.aloft and not close and not GameState.settings.reduce_motion))
 
 
 func _stand_back(by: float) -> void:

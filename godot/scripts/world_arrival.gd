@@ -419,7 +419,7 @@ func _tell_news() -> void:
 ## stands between the Next line and the dock, which cover neither its windows
 ## nor the mark over whoever keeps it.
 func _bounds_of(map: MapData) -> Rect2:
-	return Rect2(Vector2(0, -World.TILE if RoomArt.is_room(map.id) else 0), Vector2(map.size * World.TILE))
+	return HazeLayer.seen(map, Rect2(Vector2(0, -World.TILE if RoomArt.is_room(map.id) else 0), Vector2(map.size * World.TILE)))
 
 
 ## The place wakes to the hero: its foes, what their back brings, its sounds,

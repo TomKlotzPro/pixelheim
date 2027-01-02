@@ -55,8 +55,8 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 ## `--boat at:86,4`: aboard her there, on the hero's map; `sail:r,r,d`: those keys, a
 ## second each (`dr:3` for three, `l:x70` till she is past that column and `d:y9` that row,
-## `full` before one lets the sail out, `rest` lets go); `land`: ashore by E. One after the
-## other: `at:86,4,sail:d:3,land`.
+## `full` before one lets the sail out, `rest` lets go); `dolphins`: they come to race her;
+## `land`: ashore by E. One after the other: `at:86,4,sail:d:3,land`.
 func step_boat(h: Harness) -> void:
 	var world := h.world
 	var said := h.flags.list("--boat")
@@ -72,6 +72,8 @@ func step_boat(h: Harness) -> void:
 			await _aboard(h, Offing.NOWHERE)
 		if leg == "full":
 			Boat.here.full_asked = true
+		elif leg == "dolphins":
+			Boat.here.dolphins.come()
 		elif leg == "land":
 			world.player.scripted_dir = Vector2.ZERO
 			Boat.here.land()
@@ -114,11 +116,11 @@ func _till(h: Harness, there: Callable) -> void:
 
 
 ## Where she is, what she does, the way she points (0 right, 4 down, of 16), her
-## speed and what the wind gives her: offing:86,12:sails:4:158:1.00.
+## speed and what the wind gives her, and who races her: offing:86,12:sails:4:158:1.00.
 func field_boat(report: HarnessReport) -> String:
 	if not is_instance_valid(Boat.here):
 		return ""
 	var boat := Boat.here
 	var cell := Packs.cell_of(boat.position)
-	return "%s:%d,%d:%s:%d:%d:%.2f" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands", "drifts"][boat.phase], boat.way,
-			roundi(boat.velocity.length()), Boat.pace(Vector2.from_angle(boat.heading)) / Boat.SPEED]
+	return "%s:%d,%d:%s:%d:%d:%.2f%s" % [report.world.map.id, cell.x, cell.y, ["moored", "boards", "sails", "lands", "drifts"][boat.phase], boat.way,
+			roundi(boat.velocity.length()), Boat.pace(Vector2.from_angle(boat.heading)) / Boat.SPEED, ":dolphins" if boat.dolphins.here() else ""]

@@ -11,6 +11,9 @@ global uniform float world_time;
 uniform vec4 lies;
 uniform vec4 open_sea;
 uniform vec4 way_in;
+// Where it draws back for the turtle: her middle and how far round her, across (half as
+// much again up and down).
+uniform vec3 parted = vec3(0.0, 0.0, -999.0);
 
 const vec3 TONES[4] = { vec3(0.66, 0.77, 0.83), vec3(0.76, 0.85, 0.88), vec3(0.86, 0.92, 0.92), vec3(0.95, 0.97, 0.94) };
 
@@ -38,6 +41,7 @@ void fragment() {
 	vec2 cell = lies.xy + UV * lies.zw;
 	vec2 art = floor(cell * 16.0);
 	float far = min(outside(art / 16.0, open_sea), outside(art / 16.0, way_in));
+	far = min(far, length((art / 16.0 - parted.xy) * vec2(1.0, 1.5)) - parted.z);
 	// The open sea, which no veil comes as far in over: nothing to work out.
 	if (far < -7.0) {
 		discard;

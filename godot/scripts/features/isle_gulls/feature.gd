@@ -8,6 +8,10 @@ extends Feature
 const SLATE_READ := "(%s, and %d of yours among them.)"
 
 
+func _init() -> void:
+	Tales.tells[Pufflings.TALE] = Pufflings.lead
+
+
 func flags_after() -> String:
 	return "--tale"
 

@@ -5,11 +5,11 @@ extends GutTest
 
 
 func before_each() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func after_each() -> void:
-	GameState.reset()
+	GameState.new_game("Tom", "warrior")
 
 
 func test_ten_a_night_each_in_a_place_of_its_own() -> void:
@@ -46,6 +46,13 @@ func test_everything_is_reached_on_foot() -> void:
 		assert_true(been.has(GullRockLayer.at(Vector2i(PuffinColony.slot(i) / MapView.TILE))), "the queue's %d" % i)
 
 
+## Planned as the game plans it, every layer in its turn: no boat sails up the cliffs.
+func test_the_cliffs_are_rock_to_a_boat() -> void:
+	var map := MapData.load_by_id(Offing.MAP)
+	MapView.new(map, null).plan(map.spawn)
+	assert_eq(GullRockLayer.rock(map).filter(func(cell: Vector2i) -> bool: return Offing.floats(map, cell)), [])
+
+
 ## Asked for before daybreak, the night just over, it lasts until the next evening.
 func test_supper_ends_after_dark() -> void:
 	for at: float in [0.0, 700.0, 1335.0, 1430.0]:
@@ -72,6 +79,18 @@ func test_a_night_from_the_first_to_the_cliff() -> void:
 	assert_eq(Pufflings.count(GameState), Pufflings.COUNT + 9)
 	Pufflings.catch(0, GameState)
 	assert_false(Pufflings.fly(GameState), "only one ever stays")
+
+
+## The Next line counts with the hero, and then says where the box goes.
+func test_the_lead_counts_the_box() -> void:
+	var asks := {"text": "After dark"}
+	GameState.world.steps = Pufflings.after_supper(0.0)
+	assert_eq(Pufflings.lead(asks, GameState)["text"], "After dark")
+	for i in Pufflings.BOX:
+		Pufflings.catch(i, GameState)
+		if i == 2:
+			assert_string_contains(Pufflings.lead(asks, GameState)["text"], "3 of 10")
+	assert_string_contains(Pufflings.lead(asks, GameState)["text"], "flat stone")
 
 
 func test_a_box_left_till_morning_is_empty() -> void:

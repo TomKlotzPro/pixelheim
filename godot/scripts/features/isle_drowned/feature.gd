@@ -43,8 +43,8 @@ func _listen(world: World) -> void:
 	_heard = day
 	var rings := world.create_tween()
 	for _i in 2:
-		rings.tween_callback(Sound.play.bind("forge_strike", false, 0.42, -16.0))
-		rings.tween_interval(1.4)
+		rings.tween_callback(Sound.play.bind("sunken_bell", false, 1.0, -12.0))
+		rings.tween_interval(2.6)
 	world.messages.flash(Text.t("A bell, a long way out, and under something."))
 
 

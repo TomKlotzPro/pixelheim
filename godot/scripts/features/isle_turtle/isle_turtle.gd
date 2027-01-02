@@ -27,6 +27,8 @@ const FIN := 56.0
 ## A breath of hers, in seconds.
 const BREATH := 7.0
 const HOP_S := 0.45
+## How many strokes her bow wave is drawn in, a side.
+const CREST := 110
 ## How far from her brow one may stand, on her rim, to step onto it, and from another shore.
 const ON_BROW := 110.0
 const FROM_SHORE := 84.0
@@ -77,6 +79,8 @@ var _mark: Sprite2D
 var _smoke := Node2D.new()
 var _lit: Sprite2D
 var _reefs: Array[Node2D] = []
+## Where the haze last drew back for her.
+var _parted := Vector2.INF
 
 
 static func table() -> Dictionary:
@@ -334,6 +338,8 @@ func _pose(delta: float) -> void:
 	_lit.visible = Weather.lamps_lit(view.data, GameState.world.steps)
 	_sea.queue_redraw()
 	_smoke.queue_redraw()
+	if _parted != position and HazeLayer.part(view, position / 16.0):
+		_parted = position
 
 
 func _frame_of(piece: Sprite2D, name: String) -> void:
@@ -391,16 +397,22 @@ func _draw_sea() -> void:
 	var much := velocity.length() / SPEED
 	if much < 0.2 or GameState.settings.reduce_motion:
 		return
-	# Thrown off either side of her breast, highest where it leaves her.
+	# Thrown off either side of her breast, whole and highest where it leaves her, torn
+	# further on, with a little spray off its lip.
 	for side: float in [-1.0, 1.0]:
-		for k in 46:
-			var along := k / 46.0
-			var out := Vector2.from_angle(heading + side * (0.28 + along * 1.35)) * Turtle.HALF * (1.05 + 0.34 * along) + Vector2(0, SKIRT)
-			var chance := _chance(int(now * 9.0) + k * 7, int(side) + 3)
-			if chance < along * 0.75:
+		for k in CREST:
+			var along := k / float(CREST)
+			if _chance(int(now * 7.0) + k / 4, int(side) + 3) < (along - 0.4) * 1.5:
 				continue
-			var high := roundf((9.0 * (1.0 - along) + 2.0) * much * (0.5 + chance * 0.6))
-			_sea.draw_rect(Rect2((out - Vector2(1, high)).round(), Vector2(4.0, high + 2.0)), BoatWake.FOAM if k % 3 else BoatWake.LACE)
+			var rolls := 0.5 + 0.28 * sin(k * 0.21 - now * 5.0) + 0.22 * sin(k * 0.53 - now * 8.0)
+			var out := Vector2.from_angle(heading + side * (0.2 + along * 1.4)) * Turtle.HALF * (1.04 + 0.34 * along + 0.03 * rolls) + Vector2(0, SKIRT)
+			var high := roundf((12.0 * (1.0 - along) + 2.0) * much * (0.4 + 0.6 * rolls))
+			var at := (out - Vector2(1, high)).round()
+			if _chance(int(now * 7.0) + k, 21 + int(side)) > along:
+				_sea.draw_rect(Rect2(at, Vector2(3.0, high + 2.0)), BoatWake.LACE)
+			_sea.draw_rect(Rect2(at, Vector2(3.0, 1.0 + rolls)), BoatWake.FOAM)
+			if _chance(int(now * 9.0) + k, 11 + int(side)) < 0.07:
+				_sea.draw_rect(Rect2(at - Vector2(-side, 3.0 + 4.0 * _chance(k, 5)), Vector2(1, 1)), BoatWake.FOAM)
 
 
 func _lace(from: Vector2, to: Vector2, age: float, pick: int) -> void:
@@ -540,6 +552,7 @@ func _hold(held: bool, friends := false) -> void:
 	else:
 		hero.collision_layer = _layer
 		world.camera_rig.ahead = Vector2.ZERO
+		world.camera_rig.close = false
 	if friends:
 		for friend in world.friends():
 			friend.visible = not held
@@ -572,7 +585,9 @@ func wake() -> void:
 	flies.tween_property(anchor, "rotation", -5.0, 1.1)
 	flies.chain().tween_callback(anchor.queue_free)
 	lid = SHUT
+	# The view comes down to her eye, and stands there while it opens.
 	world.camera_rig.ahead = _to_eye()
+	world.camera_rig.close = true
 	for step: Array in [[1.1, "bucket_fill", SHUT], [2.6, "rumble", SHUT], [1.8, "", HALF], [1.6, "", OPEN]]:
 		await get_tree().create_timer(step[0], false).timeout
 		if not is_inside_tree() or phase != WAKES:
@@ -665,6 +680,9 @@ func _swim(delta: float) -> void:
 	_leave_wake()
 	var cell := Packs.cell_of(hero.position)
 	if cell != world.player_cell:
+		if not GameState.has_seen("isle:turtle:haze") and not Offing.open_sea().has_point(cell) and not Offing.way_in().has_point(cell):
+			GameState.mark_seen("isle:turtle:haze")
+			world.messages.flash(Text.t("The haze moves aside for her. She has never noticed it."))
 		world.hud.cards.name_place(world.map, cell)
 		Offing.charted(GameState.world.discovered.get_or_add(Offing.MAP, {}), cell)
 

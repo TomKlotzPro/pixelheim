@@ -1,3 +1,3 @@
 # The boat's harness flags: `flag | takes | does | step | order`, as the
 # core's (scripts/harness_flags.txt), at the end of its table.
---boat | <at:x,y,sail:r,dr:3,land> | the courier's boat is theirs; `at:x,y` puts them aboard her there, `sail:r,r,d` holds those keys a second each (`dr:3` three, `l:x70` till past that column and `d:y9` that row, `full` lets the sail out for what follows, `rest` lets go), from her mooring without `at`, `land` is E at a shore; one after the other; the report adds boat= | boat | 253
+--boat | <at:x,y,sail:r,dr:3,land> | the courier's boat is theirs; `at:x,y` puts them aboard her there, `sail:r,r,d` holds those keys a second each (`dr:3` three, `l:x70` till past that column and `d:y9` that row, `full` lets the sail out for what follows, `rest` lets go), from her mooring without `at`, `land` is E at a shore, `dolphins` brings them up beside her; one after the other; the report adds boat= | boat | 253

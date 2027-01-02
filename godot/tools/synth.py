@@ -4,7 +4,7 @@
 # game plays as they are (Godot compresses them on import):
 # - sfx/: the dodge, a named monster's roar, a bounty claimed, Teo's bell,
 #   a boss's way out opening where it fell (PIX-339), a crystal singing, a
-#   duck on the water;
+#   duck on the water, Undertow's bell under the sea;
 # - ambience/: one-shots for birds, crickets, town chatter and fire, a few
 #   variants each, the looping wind beds of the mountain's floors and the
 #   rain's (PIX-224), and thunder near, far and under a roof (PIX-491);
@@ -153,6 +153,20 @@ def bell():
     nominal = tone(length * 0.4, "triangle", hz("D6"), hz("D6"), 0.3, FX_RATE, attack=0.002)
     out = mix(int(length * FX_RATE), (0, strike, FX_RATE), (0, hum, FX_RATE), (0, prime, FX_RATE), (0, tierce, FX_RATE), (0, nominal, FX_RATE))
     return [s * (0.85 + 0.15 * math.cos(2 * math.pi * 3.2 * i / FX_RATE)) for i, s in enumerate(out)]
+
+
+def sunken_bell():
+    """Undertow's bell, from under the sea: a great low one in D, its lip two hums a hair apart so it swells and sinks as
+    it dies, no clapper heard, only the blow's weight, and the same stroke again off the bed of the bay."""
+    base = hz("D3")
+    parts = [(1.0, 0.55, 2.6), (1.0045, 0.4, 2.6), (1.995, 0.5, 1.5), (2.38, 0.3, 1.2), (2.99, 0.16, 0.8), (4.0, 0.12, 0.45), (5.33, 0.05, 0.2)]
+    length = 5.0
+    out = []
+    for i in range(int(length * FX_RATE)):
+        t = i / FX_RATE
+        out.append(min(1.0, t / 0.014) * min(1.0, (length - t) / 1.2) * sum(loud * math.exp(-t / fades) * math.sin(2 * math.pi * base * ratio * t) for ratio, loud, fades in parts))
+    blow = tone(0.16, "sine", 92, 61, 0.6, FX_RATE, attack=0.008)
+    return mix(len(out), (0, out, FX_RATE), (0, blow, FX_RATE), (0.42, [s * 0.26 for s in out], FX_RATE))
 
 
 def crystal():
@@ -405,6 +419,7 @@ def main():
     write(os.path.join(AUDIO, "sfx", "roar.wav"), roar(), FX_RATE, 2600)
     write(os.path.join(AUDIO, "sfx", "bounty.wav"), bounty(), FX_RATE, 2300)
     write(os.path.join(AUDIO, "sfx", "bell.wav"), bell(), FX_RATE, 2400)
+    write(os.path.join(AUDIO, "sfx", "sunkenBell.wav"), sunken_bell(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "stairRise.wav"), stair_rise(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "crystal.wav"), crystal(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "duck.wav"), duck(), FX_RATE, 1500)

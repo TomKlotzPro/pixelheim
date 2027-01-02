@@ -205,6 +205,13 @@ static func settle(corners: Array) -> Array:
 		if terrain in corners:
 			strongest = terrain
 			break
+	# The sea and its beach are laid over the ground (sea.gdshaderinc), so a green shore's
+	# own ground runs on under them: flooded, every bend of it kept a square of sand.
+	if strongest.begins_with("seawater"):
+		var land := "sand" if "sand" in corners else "grass"
+		var dry := corners.map(func(c: String) -> String: return land if c.begins_with("seawater") else c)
+		if _combos().has(",".join(dry)):
+			return dry
 	var settled := corners.map(func(c: String) -> String: return c if c == strongest else "grass")
 	if not _combos().has(",".join(settled)):
 		settled = [strongest, strongest, strongest, strongest]

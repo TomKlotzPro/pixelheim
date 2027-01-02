@@ -14,6 +14,8 @@ const ON_BENCH := Vector2(252, 126)
 const IN_FIRE := Vector2(104, 122)
 const HUNG := Vector2(236, 74)
 const BOX := Vector2(200, 200)
+## Her window, painted with its evening: the day's is laid over it.
+const WINDOW := Vector2(277, 29)
 const JARS := Vector2(138.5, 166)
 const JAR_STEP := 21.0
 const GATHERS := 1.5
@@ -60,6 +62,12 @@ func _open() -> void:
 	back.centered = false
 	back.scale = Vector2.ONE * ART_PX
 	add_child(back)
+	if not DayNight.is_night(GameState.world.steps):
+		var day := Sprite2D.new()
+		day.texture = preload("res://assets/world/isle_smoke_window.png")
+		day.centered = false
+		day.position = WINDOW
+		back.add_child(day)
 	var hearth := Node2D.new()
 	hearth.scale = Vector2.ONE * ART_PX
 	add_child(hearth)
