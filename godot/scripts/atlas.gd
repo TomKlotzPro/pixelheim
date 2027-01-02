@@ -285,7 +285,8 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 	if map.id == Offing.MAP:
 		for id: String in Offing.ISLES:
 			if Offing.is_charted(id, seen):
-				out.append({"text": Offing.name_of(id), "at": Vector2(Offing.box(id).get_center()) + Vector2(0.5, 0.5), "way": false, "within": Offing.box(id)})
+				# With a little of the open water either side: a word a line hid the isle.
+				out.append({"text": Offing.name_of(id), "at": Vector2(Offing.box(id).get_center()) + Vector2(0.5, 0.5), "way": false, "within": Offing.box(id).grow_individual(4, 0, 4, 0)})
 		var last: Dictionary = GameState.settlement.turtle
 		if last.has("sx"):
 			out.append({"text": Text.t("%s?") % Offing.name_of(Turtle.ID), "at": Vector2(int(last["sx"]), int(last["sy"])), "way": false})

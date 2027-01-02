@@ -14,12 +14,11 @@ Read before touching the Offing, the courier's boat, an isle or whoever lives on
 | `lanterns`, the night market | from eight to midnight, pay with stories | `NightMarket`; `--lanterns`; `isle_lanterns` |
 | `far`, the Far Isle | nobody: a post box, and the letters of whoever empties it from the other side of the haze | `FarBox`; `--far`; `isle_far` |
 | Patience, a turtle | scratch her, free her, ride her | `Turtle`, `IsleTurtle`; `--turtle`; `isle_turtle` |
-| `far` | nothing yet: the pattern for a new one | `test_offing` |
 
 ## The boat
 
 - `scripts/features/boat/`: `boat.gd` steers and draws, `wake.gd`, `haze_layer.gd`. The rules without a picture are `Offing`. `Boat.owned(state)` is the one condition for having her: her tale told, or any isle seen. `Boat.under_way()` says she is sailing.
-- Aboard, the hero is `aloft`, as on a mount: nothing touches them and the save stays at the last shore. `settlement.boat` keeps where she is moored (`{}`: Saltmere's jetty).
+- Aboard, the hero is `aloft`, as on a mount: nothing touches them and the save stays at the last shore. The view stands back: what is written over the sea is scaled by `camera_rig.grown()`. `settlement.boat` keeps where she is moored (`{}`: Saltmere's jetty).
 - What she wears (`Boat.dress`, once a second) is laid over her sheet by `Boat.lay_over`, one picture as large as hers for each thing: a dyed sail, a patch, the postmark, a figurehead. Moored, her sail is rolled up (`furled.png`); what changes it there has it down a while to be seen. Draw them all again with `boat.py`, never one alone.
 - Her tick runs sixty times a second in a browser: ask for a picture only when what it shows has changed.
 - What comes to lie on the water while one plays (the market's boats) then calls `Boat.here.make_way()`; what moves her by itself, the tide, goes through `drift`.

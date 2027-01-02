@@ -45,7 +45,8 @@ static func isle_at(cell: Vector2i) -> String:
 ## Its name for the plate and the chart.
 static func name_of(id: String) -> String:
 	if id == Turtle.ID:
-		return Text.t("Patience") if GameState.has_seen(Turtle.FRIEND) else Text.t("Anselm's Isle")
+		# Once he has said it, and not over his head on the way to be told.
+		return Text.t("Patience") if GameState.has_seen(Turtle.MAP_GIVEN) else Text.t("Anselm's Isle")
 	return Text.t(ISLES[id]["name"])
 
 
