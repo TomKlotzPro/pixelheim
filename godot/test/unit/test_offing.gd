@@ -165,6 +165,14 @@ func test_the_arrow_knows_the_way_out_and_home() -> void:
 	GameState.new_game("Tom", "warrior")
 
 
+## Her sheets are as wide as a year's (season.gdshaderinc), and moored she is drawn by the
+## shader that reads autumn off those: it is told that there is none.
+func test_she_lies_the_same_way_all_year() -> void:
+	assert_has([3 * WorldArt.SEASON_BAND, 4 * WorldArt.SEASON_BAND], float((load(Boat.DRAWN) as Texture2D).get_width()))
+	assert_true(Boat.moored_material().get_shader_parameter("yearless"))
+	assert_ne(Boat.moored_material(), MapLayer.see_through_material(), "and nobody else's is")
+
+
 ## The haze has whoever sails into it turned about, everywhere but at the bay's mouth.
 func test_the_haze_hands_her_back() -> void:
 	var size := ReachPlane.size_of(Offing.MAP)

@@ -202,7 +202,7 @@ func _fly(one: Dictionary, delta: float) -> void:
 			var from: Vector2 = one["from"]
 			# On along the water first, or up on the wind; then out.
 			var by_way := from + (Vector2(118, -58) if one["high"] else Vector2(104, 22))
-			var to: Vector2 = HERO + Vector2(0, -27) if one["back"] else one["far"]
+			var to: Vector2 = perch(_hero) if one["back"] else one["far"]
 			one["at"] = from.bezier_interpolate(by_way, by_way + Vector2(70, -50), to, by)
 			if not one["high"] and not one["wet"] and (one["at"] as Vector2).y > WATER - 8.0:
 				one["wet"] = true
@@ -216,6 +216,13 @@ func _fly(one: Dictionary, delta: float) -> void:
 				if one["back"]:
 					Sound.play("quest_done")
 					_say("stays")
+
+
+## Where the one who comes back sits down: on top of what the hero has on their head,
+## whatever it is, its feet under it. Lower, it sat on their face.
+static func perch(hero: Texture2D) -> Vector2:
+	var head := Rect2i(FigureArt.drawn("idle", 0) * HeroArt.CELL + HeroArt.CELL / 2 - 4, HeroArt.CELL, 8, HeroArt.CELL)
+	return HERO + Vector2(0, hero.get_image().get_region(head).get_used_rect().position.y - 41 - 3)
 
 
 func _splash(at: Vector2) -> void:

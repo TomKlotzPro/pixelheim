@@ -15,6 +15,8 @@ varying flat float season_at;
 #define RELIEF_RIM
 #include "res://shaders/relief.gdshaderinc"
 
+// As wide as a year's sheet, with no year in it (the courier's boat): read where it lies.
+uniform bool yearless = false;
 // A length of something that goes on behind it, away from us (a rampart up the
 // screen): where its picture ends is no edge, so it is neither rounded nor rimmed.
 uniform bool goes_on = false;
@@ -28,7 +30,7 @@ varying float foot;
 void vertex() {
 	canvas_pos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	foot = MODEL_MATRIX[3].y;
-	season_at = season_px(MODEL_MATRIX[3].xy, TEXTURE_PIXEL_SIZE);
+	season_at = yearless ? 0.0 : season_px(MODEL_MATRIX[3].xy, TEXTURE_PIXEL_SIZE);
 	UV.x += season_at * TEXTURE_PIXEL_SIZE.x;
 }
 

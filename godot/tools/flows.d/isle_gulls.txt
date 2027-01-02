@@ -7,8 +7,11 @@ gulls-later | --map offing --at 145,17 --day 3 --hour 11:00 --tale isle_gulls --
 gulls-supper | --map offing --at 145,17 --day 3 --hour 11:00 --tale isle_gulls:night --gulls supper --wait 1 | gulls=out.10:box.0:.* open=none | travel night
 # A night half done, the lamps lit.
 gulls-night | --map offing --at 141,18 --day 3 --hour 21:30 --tale isle_gulls:night --gulls lamps,some:4 | gulls=out.6:box.4:.* open=none | travel night
+# The crate is hers: the same night at the market, the hero's arms are free.
+gulls-crate | --map offing --at 141,18 --day 3 --hour 21:30 --tale isle_gulls:night --wait 1 | gulls=out.10:box.0:flown.0:back.0:crate | travel night
+gulls-market | --map offing --at 40,103 --day 3 --hour 21:30 --tale isle_gulls:night --wait 1 | gulls=out.10:box.0:flown.0:back.0 open=none | travel night
 # E at the stone with a full box: the morning on the cliff, one gone with the next E.
-gulls-dawn | --map offing --at 143,21 --day 3 --hour 23:30 --tale isle_gulls:night --gulls some:10 --walk d --keys e,wait,wait,wait,wait,e,wait | gulls=out.0:box.10:.*:cliff.1 | travel night
+gulls-dawn | --map offing --at 143,21 --day 3 --hour 23:30 --tale isle_gulls:night --gulls some:10 --walk d --keys e,wait,wait,wait,wait,e,wait | gulls=out.0:box.10:.*:cliff.1:crate | travel night
 # Esc lets the rest go together: morning, nine flown, one who stayed, and Signe to see.
 gulls-flown | --map offing --at 143,21 --day 3 --hour 23:30 --tale isle_gulls:night --gulls some:10,dawn --keys wait,esc,wait,wait,wait,wait --wait 2 | tale=isle_gulls:count.* gulls=out.0:box.0:flown.9:back.0:mate.* open=none | travel night story
 # She chalks it up, and it is told.

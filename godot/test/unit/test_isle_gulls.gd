@@ -53,6 +53,13 @@ func test_the_cliffs_are_rock_to_a_boat() -> void:
 	assert_eq(GullRockLayer.rock(map).filter(func(cell: Vector2i) -> bool: return Offing.floats(map, cell)), [])
 
 
+## On the hat or on the hair, and never on the face, where the last of them sat.
+func test_the_one_who_comes_back_sits_on_the_hero_s_head() -> void:
+	for head: String in ["", "iron_helm", "starweave_hat", "fenlight_hat"]:
+		var feet := PufflingDawn.perch(HeroArt.texture({} if head == "" else {"head": head})).y + 6.0
+		assert_between(feet, PufflingDawn.HERO.y - 41.0, PufflingDawn.HERO.y - 41.0 + HeroArt.CHIN - 8.0, "under '%s'" % head)
+
+
 ## She sails along the cliffs in front of their surf: it ran over the hero's head.
 func test_the_surf_lies_behind_her() -> void:
 	var map := MapData.load_by_id(Offing.MAP)
