@@ -145,3 +145,47 @@ vec4 ice_over(vec3 base, vec2 px, float reach, vec3 tone) {
 	}
 	return vec4(ice_glint(ice, px), 1.0);
 }
+
+// The open lake's own (region_tint): where the wind has swept it bare one looks
+// down into its dark water. What is swept lies well off the shore, in this much
+// of it; its great cracks are white there and go down, and the breath of
+// whatever is under it has frozen on its way up, some of it in so many squares.
+const vec2 DEEP_ICE = vec2(0.4, 0.56);
+const float DEEP_PLATE = 62.0;
+const vec2 DEEP_BREATH = vec2(19.0, 0.84);
+
+vec3 deep_ice(vec3 ice, vec2 px, float reach) {
+	float swept = 0.66 * value_noise(px / vec2(104.0, 62.0) + 2.6) + 0.34 * value_noise(px / vec2(34.0, 9.0) + 8.8) - 1.3 * (1.0 - smoothstep(0.5, 1.0, reach));
+	if (swept < DEEP_ICE.x) {
+		return ice;
+	}
+	float luma = dot(ice, vec3(0.299, 0.587, 0.114));
+	vec3 dark = swept < DEEP_ICE.x + 0.025 ? INK_ICE[2] : (swept < DEEP_ICE.y ? INK_ICE[1] : mix(INK_WATER[1], INK_ICE[1], 0.3));
+	vec2 bent = px + 13.0 * vec2(value_noise(px / 19.0 + 6.1), value_noise(px / 19.0 + 47.0)) + 4.0 * vec2(value_noise(px / 5.0), value_noise(px / 5.0 + 23.0));
+	float crack = ice_plate_edge(bent / DEEP_PLATE + 4.4) * DEEP_PLATE;
+	if (crack < 1.5 && value_noise(px / 26.0 + 31.0) > 0.34) {
+		return crack < 0.6 ? INK_ICE[4] : mix(dark, INK_ICE[3], 0.4);
+	}
+	vec2 square = floor(px / DEEP_BREATH.x);
+	float held = hash(square + 41.0);
+	if (held > DEEP_BREATH.y) {
+		vec2 off = px - 0.5 - square * DEEP_BREATH.x - 9.0;
+		for (float i = 0.0; i < 4.0; i++) {
+			float wide = 3.6 - i * 0.8;
+			float away = length((off - 7.0 * (vec2(hash(square + i), hash(square + i + 9.0)) - 0.5) * min(i, 1.6)) * vec2(1.0, 1.3));
+			if (away < wide) {
+				return mix(dark, INK_ICE[4], away > wide - 1.1 ? 0.55 : 0.25);
+			}
+		}
+	}
+	// What gleams on it gleams on it still.
+	return luma > 0.93 ? mix(dark, INK_ICE[4], 0.55) : dark;
+}
+
+// Whether what lies on the lake's ice (its snow, its cracks) keeps the sky out
+// of it there.
+bool ice_marked(vec3 ice, vec2 px, float reach) {
+	vec3 deep = deep_ice(ice, px, reach);
+	float through = dot(deep, vec3(0.299, 0.587, 0.114));
+	return through > 0.87 || (through < 0.5 && deep == ice);
+}

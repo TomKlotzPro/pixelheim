@@ -265,13 +265,66 @@ vec3 ash_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, float push) 
 // moon, by night) stands: short at noon, twice as long in the golden hours.
 const vec2 SNOW_SHADE = vec2(0.75, 1.75);
 
-// The snow at an art pixel (`out_px` and `way`: land_at's).
-vec3 snow_at(vec2 px, vec3 broad, vec4 fine, float out_px, vec2 way) {
+// The Frostgate's, which no summer takes: how much larger its great ridges are
+// than the others and how far they wander, in pixels, where one tone of it gives way to the next from the crests
+// down, what a low sun makes of its crests and of its hollows, and how often
+// its crust glitters under a high one (squares of so many pixels, one in so many).
+const float CARVED_WIDE = 0.4;
+const float CARVED_BENT = 90.0;
+const vec4 CARVED = vec4(0.5, 0.17, -0.2, -0.52);
+const vec3 SNOW_GOLD = vec3(1.0, 0.91, 0.74);
+const vec3 SNOW_DUSK = vec3(0.9, 0.93, 1.06);
+const vec2 CRUST_GLINT = vec2(6.0, 0.988);
+// The wind never lets it lie: threads of it run along the ground in the gusts that
+// bend the firs (wind_lean). How far apart they start, how few do, how fast they go
+// and how they lean, in pixels.
+const vec4 BLOWN = vec4(56.0, 0.982, 44.0, 0.3);
+
+bool blown_at(vec2 px) {
+	float row = floor(px.y) - floor(px.x * BLOWN.w);
+	float along = floor(px.x) - floor(world_time * BLOWN.z * (0.8 + 0.4 * ground_hash(vec2(row, 3.7))));
+	float at = mod(along, BLOWN.x);
+	return at < 22.0 && mod(at, 9.0) > 1.0 && ground_hash(vec2(floor(along / BLOWN.x), row)) > BLOWN.y && world_wind * sin(world_time * 0.55 - px.x * 0.011 - px.y * 0.004) > 0.2;
+}
+
+// The snow where the wind has all year to carve it: great ridges, the small ones
+// on them, the flats between already blue, and deep in their lee.
+vec3 carved_at(vec2 px, vec3 broad, vec4 fine, float low) {
+	float ridge = snow_crest((px + (broad.br - 0.5) * CARVED_BENT) * CARVED_WIDE + 100.0);
+	float lies = ridge * 0.85 + snow_crest(px) * 0.5 + (fine.g - 0.5) * 0.16 + (broad.r - 0.5) * 0.5;
+	float gold = smoothstep(1.0, SNOW_SHADE.y, low) * (1.0 - sun.w) * step(0.01, sun.z);
+	if (lies > CARVED.y) {
+		return land_ink(LAND_SNOW, lies > CARVED.x ? 5 : 4) * mix(vec3(1.0), SNOW_GOLD, gold * (lies > CARVED.x ? 1.0 : 0.5));
+	}
+	vec3 dusk = mix(vec3(1.0), SNOW_DUSK, gold);
+	if (blown_at(px)) {
+		return land_ink(LAND_SNOW, 5) * dusk;
+	}
+	if (lies < CARVED.z / low) {
+		return land_ink(LAND_SNOW, lies < CARVED.w / low ? 2 : 3) * dusk;
+	}
+	vec2 spot = floor(px / CRUST_GLINT.x);
+	float beat = floor(world_time * 0.9 + ground_hash(spot) * 17.0);
+	vec2 off = abs(px - 0.5 - spot * CRUST_GLINT.x - 2.0);
+	if (off.x + off.y < 1.5 && ground_hash(spot + beat * 7.31) > CRUST_GLINT.y + (1.0 - CRUST_GLINT.y) * gold) {
+		return land_ink(LAND_SNOW, 5) * (off.x + off.y < 0.5 ? 1.15 : 1.0);
+	}
+	vec4 block = land_block(px, 64.0);
+	float pick = ground_hash(block.xy + 0.5);
+	int code = land_mark(block, 64.0, vec2(floor(pick * 4.0), floor(fract(pick * 13.7) * 4.0)), pick, 2);
+	return code > 0 ? land_marked(code, LAND_SNOW, 4, LAND_MARKS) : mix(land_ink(LAND_SNOW, 3), land_ink(LAND_SNOW, 4), 0.5) * dusk;
+}
+
+// The snow at an art pixel (`out_px` and `way`: land_at's; `high`: the Frostgate's).
+vec3 snow_at(vec2 px, vec3 broad, vec4 fine, float out_px, vec2 way, bool high) {
 	// Its bank over a road, on either side, catches the light.
 	if (out_px < 1.2) {
 		return land_ink(LAND_SNOW, 5);
 	}
 	float low = clamp(length(sun.xy) * 1.6, SNOW_SHADE.x, SNOW_SHADE.y);
+	if (high) {
+		return carved_at(px, broad, fine, max(low, 1.0));
+	}
 	float lies = snow_crest(px) + (fine.g - 0.5) * 0.26 + (broad.r - 0.5) * 0.24;
 	if (lies < -0.2 / low) {
 		return land_ink(LAND_SNOW, lies < -0.54 / low ? 2 : 3);
@@ -345,7 +398,7 @@ vec3 land_at(vec2 px, int land, vec3 broad, vec4 fine, float out_px, vec2 way, i
 			}
 		}
 		// (The season's lies over a road's verge too: no lip at its edge.)
-		return snow_at(px, broad, fine, year == WINTER ? 99.0 : out_px, way);
+		return snow_at(px, broad, fine, year == WINTER ? 99.0 : out_px, way, year != WINTER);
 	}
 	if (land == LAND_ASH || land == LAND_MINE || land == LAND_CHAR || (land > LAND_WOOD && land < LAND_MARKS)) {
 		return ash_at(px, land, broad, fine, out_px, push);

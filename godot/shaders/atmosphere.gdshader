@@ -45,6 +45,9 @@ uniform float well_rain = 0.0;
 // How hard a storm drives it.
 uniform float gale = 0.0;
 uniform vec3 light = vec3(1.0);
+// How strong the Frostgate's northern lights are, and where its map lies.
+uniform float northern = 0.0;
+uniform vec2 northern_from = vec2(0.0);
 // The colour mood.
 uniform vec3 tint = vec3(1.0);
 uniform float saturation = 1.0;
@@ -100,6 +103,22 @@ const vec2 WELL_AIR = vec2(0.25, 0.5);
 const float DUST = 15.0;
 const float DUST_SHARE = 0.4;
 const vec2 DUST_DRIFT = vec2(2.6, -1.7);
+// The northern lights come down on all that is pale under them, on the roofs
+// and the firs as on the snow: where each curtain hangs (Curtains' APART, RISE
+// and TALL), how much higher its light goes than it does and how soon it is gone
+// under its hem, what it makes of a thing from the hem up, in how many tones,
+// and over which of the map's rows it goes, past its foot.
+const float HEMS = 142.0;
+const float HEMS_RISE = 0.16;
+const float HEMS_TALL = 86.0;
+const vec2 SHED_OVER = vec2(1.5, 0.42);
+const vec3 SHED[4] = vec3[4](vec3(0.76, 1.52, 0.84), vec3(0.76, 1.4, 1.0), vec3(0.96, 1.14, 1.16), vec3(1.42, 0.95, 1.24));
+const float SHED_TONES = 7.0;
+const vec2 SHED_GONE = vec2(700.0, 900.0);
+// What a lamp has lit keeps its own colour well before it is warm (how much
+// bluer than red a thing is), and what the curtains have lit already, theirs.
+const vec2 SHED_COLD = vec2(0.12, 0.4);
+const vec2 SHED_LIT = vec2(0.48, 0.7);
 // How strong a haze band must be to shift its row: most rows hold still.
 const float HAZE = 0.72;
 
@@ -147,6 +166,30 @@ float through_hole(vec2 px, float shaft, float rounds) {
 	return floor(much * WELL_TONES + rounds) / WELL_TONES;
 }
 
+// What the northern lights make of a pale thing at `px` of the plane.
+vec3 shed(vec2 px) {
+	vec2 at = px - northern_from;
+	float t = world_time + 40.0;
+	float first = floor((at.y + HEMS_RISE * at.x) / HEMS - 0.5);
+	float much = 0.0;
+	float height = 0.0;
+	for (float i = first; i < first + 2.5; i++) {
+		// The curtains' own slow bends (northern_lights.gdshader), its folds left out.
+		float hem = (i + 0.5) * HEMS - HEMS_RISE * at.x + 24.0 * sin(at.x * 0.0071 + i * 6.21 + t * 0.041) + 11.0 * sin(at.x * 0.026 + i * 5.1 - t * 0.3);
+		float up = (hem - at.y) / HEMS_TALL;
+		float here = 1.0 - (up < 0.0 ? -up / SHED_OVER.y : up / SHED_OVER.x);
+		if (here > much) {
+			much = here;
+			height = clamp(up / SHED_OVER.x, 0.0, 1.0) * 3.99;
+		}
+	}
+	// In rays, leaning with it, slow ones and quick ones.
+	float across = at.x + at.y * 0.2;
+	float rays = 0.6 * value_noise(vec2(across / 34.0, t * 0.11)) + 0.4 * value_noise(vec2(across / 9.0, 7.0 + t * 0.19));
+	much *= (0.55 + 0.9 * rays) * northern * (1.0 - smoothstep(SHED_GONE.x, SHED_GONE.y, at.y));
+	return mix(vec3(1.0), SHED[int(height)], floor(clamp(much, 0.0, 1.0) * SHED_TONES + 0.5) / SHED_TONES);
+}
+
 void fragment() {
 	// Screen UV per rect UV (the canvas may sit letterboxed in the window),
 	// and per pixel of the world.
@@ -161,10 +204,14 @@ void fragment() {
 		at.x += (band > HAZE ? 1.0 : (band < -HAZE ? -1.0 : 0.0)) * per_px.x;
 	}
 	vec3 c = to_display(texture(screen, at).rgb);
-	// The moon (`sun`'s w, LightRig.moon) comes through the clouds in patches.
-	if (sun.w > 0.0) {
-		float shade = cloud_shadow(clouds, px, NIGHT_WIDER) * sun.w * (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b)) * (1.0 - smoothstep(BRIGHT.x, BRIGHT.y, c.g));
-		c *= mix(vec3(1.0), NIGHT_SHADE, shade);
+	// The moon (`sun`'s w, LightRig.moon) comes through the clouds in patches,
+	// and where the sky is lit there are none.
+	if (sun.w > 0.0 || northern > 0.0) {
+		float cold = (1.0 - smoothstep(WARM.x, WARM.y, c.r - c.b)) * (1.0 - smoothstep(BRIGHT.x, BRIGHT.y, c.g));
+		c *= mix(vec3(1.0), NIGHT_SHADE, cloud_shadow(clouds, px, NIGHT_WIDER) * sun.w * cold * (1.0 - northern));
+		if (northern > 0.0) {
+			c *= mix(vec3(1.0), shed(px), smoothstep(SHED_COLD.x, SHED_COLD.y, (c.b - c.r) / max(c.b, 0.05)) * (1.0 - smoothstep(SHED_LIT.x, SHED_LIT.y, c.g)));
+		}
 	}
 	// Low fog rolling over the Mire, longer than it is tall.
 	if (mire > 0.0) {
