@@ -177,8 +177,10 @@ func field_standing() -> String:
 	if not flags.has("standing"):
 		return ""
 	var tours: Array = world.get_children().filter(func(node: Node) -> bool: return node is RevealScreen and not node.is_queued_for_deletion())
-	var said := "%d heard by %d: %s" % [Standing.told(GameState.progression.story_seen), tours[0].heard_by(), tours[0].caption.text] if not tours.is_empty() else "%d" % Standing.told(GameState.progression.story_seen)
-	return said
+	if not tours.is_empty():
+		return "%d heard by %d: %s" % [Standing.told(GameState.progression.story_seen), tours[0].heard_by(), tours[0].caption.text]
+	var leaving := world.get_tree().get_nodes_in_group("npcs").filter(func(villager: Npc) -> bool: return villager.leaving()).size()
+	return "%d%s" % [Standing.told(GameState.progression.story_seen), ", %d leaving" % leaving if leaving > 0 else ""]
 
 
 func field_wings() -> String:

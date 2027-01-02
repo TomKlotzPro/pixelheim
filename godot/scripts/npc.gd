@@ -388,6 +388,9 @@ func _process(delta: float) -> void:
 	if _mark_left <= 0.0:
 		_mark_left = MARK_SECONDS
 		_refresh_mark()
+	if gather_at != NOWHERE and _last_look > 0.0:
+		_last_look -= delta
+		return
 	if gather_at != NOWHERE:
 		# On their way somewhere too, but for one who has just been to them (ClerkRound
 		# `goes`); and one with something to ask as the hero comes up (Tilly lit her
@@ -546,6 +549,10 @@ static func mark_spot(size: Vector2, frames: SpriteFrames, anim: String, at: Vec
 func _walk_to_square() -> void:
 	if _heads_back and (cell == gather_at or not (_seen(position) or _seen(place_of(home if _back_to == NOWHERE else _back_to)))):
 		_heads_back = false
+		# One of a scene's own (RevealScreen._stand_in): in at their door.
+		if not is_in_group("npcs"):
+			queue_free()
+			return
 		gather_at = _back_to
 		if _back_to != NOWHERE:
 			place_at(_back_to)
@@ -575,14 +582,15 @@ func _seen(at: Vector2) -> bool:
 	return world.camera_rig.in_view(at, world.TILE)
 
 
-## Whoever was called further than one sees (RevealScreen) goes back to where
-## they were on foot, for as long as anybody sees them; as far as the old gate
-## if they stand somewhere no way leads to.
+## Whoever was called somewhere (RevealScreen) goes back to where they were on foot,
+## for as long as anybody sees them, after a last look at the hero so long; as far as
+## the old gate if they stand somewhere no way leads to.
 var _heads_back := false
 var _back_to := NOWHERE
+var _last_look := 0.0
 
 
-func head_back() -> void:
+func head_back(last_look := 0.0) -> void:
 	_back_to = gather_at
 	place_at(Packs.cell_of(position))
 	if gather_at == NOWHERE:
@@ -590,9 +598,18 @@ func head_back() -> void:
 	if cell != gather_at and world.folk.next_cell(cell, gather_at) == cell:
 		gather_at = Esplanade.GATE + Vector2i(0, -3)
 	_heads_back = true
+	_last_look = last_look
+	if last_look > 0.0:
+		look_to(Vector2i((world.player.position - position).sign()))
+		_look_left = last_look
 	# Whoever stays put all day (the crowd's) has no walk of their own.
 	set_process(true)
 	set_physics_process(true)
+
+
+## Whether they are on their way back from where they were called.
+func leaving() -> bool:
+	return _heads_back
 
 
 func _step_to(next: Vector2i) -> void:

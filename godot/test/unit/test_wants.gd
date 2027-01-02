@@ -205,7 +205,7 @@ func test_who_lacks_what_is_listed_once_the_hero_has_been_there() -> void:
 			Wants.hear(at["id"], row["itemId"], state)
 	var listed := func() -> Array:
 		return Needs.today(state).filter(func(need: Dictionary) -> bool: return need["kind"] == "want")
-	assert_eq(listed.call().map(func(need: Dictionary) -> String: return need["who"]), ["shopkeeper"], "nobody the hero could not walk to")
+	assert_eq(listed.call().map(func(need: Dictionary) -> String: return need["id"]), ["want:pixelheim"], "nobody the hero could not walk to")
 	state.world.discovered["saltmere"] = {"1,1": true}
 	assert_true(Needs.by_id("want:saltmere", state)["taken"], "with the cheese every hero sets out with")
 	state.pack.items.clear()
@@ -221,6 +221,22 @@ func test_who_lacks_what_is_listed_once_the_hero_has_been_there() -> void:
 	assert_between(listed.call().size(), 1, 3)
 	for need: Dictionary in listed.call():
 		assert_ne(Needs.lead(need["id"], state).get("map_id", ""), "", need["id"])
+
+
+## Sela's honey stood under Odo's face, and the arrow led to his counter with none to
+## sell there.
+func test_whoever_asks_is_named_and_the_way_is_to_where_it_is_had() -> void:
+	Seasons.held = "summer"
+	var state := _state()
+	state.progression.prologue = Prologue.DONE
+	state.world.discovered["mirefen"] = {"1,1": true}
+	Wants.hear("pixelheim", "trade_honey", state)
+	var need := Needs.by_id("want:pixelheim", state)
+	assert_eq(need["who"], "innkeeper")
+	var lead := Needs.lead("want:pixelheim", state)
+	assert_eq([lead["map_id"], lead["cell"], lead["step"]], ["mirefen", Vector2i(25, 26), "Mirefen Honey: Old Pike the Ferryman has some"], "the stand he sells it from")
+	state.pack.add_item("trade_honey")
+	assert_eq(Needs.lead("want:pixelheim", state)["who"], "shopkeeper", "some in hand: to the counter")
 
 
 func test_it_is_kept_and_an_old_save_has_heard_of_nothing() -> void:

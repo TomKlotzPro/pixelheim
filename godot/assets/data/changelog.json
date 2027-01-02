@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "version": "0.535.1",
+      "date": "2027-01-02",
+      "codename": "Reeds and Feathers",
+      "notes": [
+        "Three of the finest outfits are drawn again, on you, in your pack and on their stand: forged shoulders for the embers, a cape of reeds for the marsh, a mantle of feathers for the night bird",
+        "Follow a favour, and the arrow leads to the thing itself: the sheep still out, the apron on its peg, whoever sells what you were asked for",
+        "Where you practise by the river there is room to move, two lanterns to see by at night, and nobody left in your way",
+        "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot",
+        "The Hollow King makes you pay for the blows you don't see coming: what you were carrying rolls all the way back",
+        "The castle's cloths bear the village's letter until you wear the crown, and a City's counters say why they pay more",
+        "A quick tap is enough again to hop a lava stone, and E speaks to whoever you are facing"
+      ]
+    },
+    {
       "version": "0.535.0",
       "date": "2027-01-02",
       "codename": "One Thank-You at a Time",
