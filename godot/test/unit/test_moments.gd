@@ -82,7 +82,12 @@ func test_a_count_overtaken_is_never_said() -> void:
 	messages.log_lines([GameState.questing.progress_line(quest, 1)], true)
 	GameState.pack.items[quest["objective"]["itemId"]] = count
 	messages.log_lines([GameState.questing.progress_line(quest, count)], true)
-	assert_eq(messages._log.waiting.map(func(line: Dictionary) -> String: return line["text"]), [GameState.questing.progress_line(quest, count), "Beasts."])
+	var waiting := func() -> Array: return messages._log.waiting.map(func(line: Dictionary) -> String: return line["text"])
+	assert_eq(waiting.call(), [GameState.questing.progress_line(quest, count), "Beasts."])
+	# Spent at the works board it waited behind, they are ready for nobody.
+	GameState.pack.items[quest["objective"]["itemId"]] = 0
+	messages.update()
+	assert_eq(waiting.call(), ["Beasts."], "never « ready » with empty hands")
 	GameState.progression.quests.assign(had)
 	GameState.pack.items[quest["objective"]["itemId"]] = held
 
