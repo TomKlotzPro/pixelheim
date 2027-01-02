@@ -76,6 +76,19 @@ static func piece_on(onto: CanvasItem, art: String, what: String, frame: int, fo
 	onto.draw_texture(WorldArt.texture(art, what, frame), (foot - WorldArt.foot(art, what)).round(), tint)
 
 
+## Where a row that shows `places` of its `many` begins, and did at `first`: it goes along with the keys,
+## `ahead` of the hand, and stays still under a finger, which would have the neighbour the second time.
+static func row_from(first: int, under: int, many: int, places: int, ahead: int) -> int:
+	return clampi(clampi(first, under + ahead - places + 1, under - ahead), 0, maxi(0, many - places))
+
+
+## At an end of a row there is more of: a small mark, its point at `at`.
+static func more_on(onto: CanvasItem, at: Vector2, way: int) -> void:
+	for i in 3:
+		onto.draw_rect(Rect2(at + Vector2(-i * way, -i - 1), Vector2(1, i * 2 + 3)), Color("3a2230"))
+		onto.draw_rect(Rect2(at + Vector2(-i * way, -i), Vector2(1, i * 2 + 1)), Color("ffe08a"))
+
+
 # --- What each gesture says of itself -------------------------------------------
 
 ## The picture by itself, `delta` seconds on: what moves, what is waited for.

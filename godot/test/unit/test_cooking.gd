@@ -111,3 +111,14 @@ func test_somebody_heard_of_is_waiting_for_a_plate() -> void:
 	assert_eq(Cooking.hungry(state).get("id", ""), "mayor")
 	Trades.find(Cooking.ID, "mayor", state.hero)
 	assert_eq(Cooking.hungry(state), {}, "and is fed once")
+
+
+# A finger taps a thing to choose it and once more to put it in: the row can't move in between.
+func test_a_row_stays_still_under_a_finger() -> void:
+	for under in 8:
+		assert_eq(GestureScreen.row_from(0, under, 12, 8, 0), 0)
+	assert_eq(GestureScreen.row_from(0, 8, 12, 8, 0), 1, "past its end is the next along")
+	assert_eq(GestureScreen.row_from(0, 7, 12, 8, 1), 1, "the keys see one ahead")
+	assert_eq(GestureScreen.row_from(4, 0, 12, 8, 1), 0, "round to the first")
+	assert_eq(GestureScreen.row_from(0, 11, 12, 8, 1), 4, "and to the last")
+	assert_eq(GestureScreen.row_from(3, 4, 5, 8, 0), 0, "a short row is all there")
