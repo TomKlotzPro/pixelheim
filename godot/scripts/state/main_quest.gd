@@ -84,6 +84,9 @@ static func _holds(when: Dictionary, progression: ProgressionState, settlement: 
 			return when["settlerId"] in settlement.settlers
 		"settlers":
 			return settlement.settlers.size() >= int(when["count"])
+		"animal":
+			# One of Hortense's walks with the hero (Pets).
+			return Pets.beside(settlement) != ""
 		"project":
 			return when["projectId"] in Town.done_projects(settlement)
 		"seen":

@@ -63,8 +63,9 @@ func meet(beside: Dictionary) -> void:
 			open_stall(Economy.shop_at(String(Npcs.by_id(id, []).get("mapId", ""))), counter_word(npc))
 	elif GameState.trade.active_shop() != "" and not quest_word and id == Npcs.keeper_of(world.map.id).get("id", ""):
 		open_shop("", counter_word(npc))
-	elif npc.has("opens") and not quest_word:
-		# A keeper whose counter is a page of its own (Hortense's animals).
+	elif npc.has("opens") and not quest_word and Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats()).is_empty():
+		# A keeper whose counter is a page of its own (Hortense's animals),
+		# what she has to say once first.
 		world.screens.open_screen(npc["opens"])
 	elif id == "settler_mirelle" and GameState.holdings.is_settled("settler_mirelle") and not quest_word:
 		world.add_child(preload("res://scripts/bank_screen.gd").new())

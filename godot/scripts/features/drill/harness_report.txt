@@ -1,0 +1,2 @@
+# The meadow's report field, as the core's.
+drill | with --drill: the exercise, how it ended (on, held for a picture; done; left; refused), how many of its passes were done well, the animal's XP since, and how many it has done today

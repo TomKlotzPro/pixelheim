@@ -1165,6 +1165,14 @@
       "wander": false,
       "when": {"kind": "project", "projectId": "pet_shop"},
       "opens": "pets",
+      "once": [
+        {
+          "id": "hortense_meadow",
+          "when": [{"kind": "animal"}],
+          "line": "It's getting soft, that one. I've a meadow by the wall's south-west corner. A stick, a straw man, a mule. The mule bites.",
+          "alone": true
+        }
+      ],
       "lines": ["Careful of that one. And of that one. The one behind you is all right. No, the other one."]
     },
     {
@@ -1955,6 +1963,23 @@
         "A roof. Four walls. I'll see to the smell.",
         "The neighbours are skeletons. Quiet. They bury their own rubbish.",
         "I've told the wheel it can't get any worse. It's thinking about it."
+      ]
+    },
+    {
+      "id": "meadow_hortense",
+      "about": "Hortense by her cart again, patched, in the meadow where the hero's animal learns (Drill), by day, once her shop is built. The third line owns up to her being at the shop's door as well.",
+      "mapId": "overworld",
+      "x": 31,
+      "y": 56,
+      "sprite": "hortense",
+      "name": "Hortense",
+      "when": {"kind": "project", "projectId": "pet_shop"},
+      "hours": [6, 22],
+      "wander": false,
+      "lines": [
+        "Throw it far, not too far. Duck when the flour comes round. And never pull while the mule is pulling.",
+        "Three goes a day. After that it isn't learning, it's being polite.",
+        "Who minds the shop? There's a gap in the wall behind the kennels. You haven't heard it from me."
       ]
     },
     {
