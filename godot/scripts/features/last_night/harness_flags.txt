@@ -1,4 +1,5 @@
 # The last night with everybody (features/last_night): `flag | takes | does | step | order`, as scripts/harness_flags.txt.
---rivets | <n> | with --bells 3 and an army (--joined): so many of his collar's rivets are off already | rivets | 31
---order | <does> | with --bells 3 and an army: he tries what that order answers (army.json's `does`), the order is given and they hold him; `nets:told` leaves him about to, `nets:works` as it is carried out | order | 32
-conduct |  | with --bells 3 and an army: every order given and every rivet struck, to the dawn | conduct | 33
+--rivets | <n> | with --bells 3 and an army (--joined): so many of his collar's rivets are off already | rivets | 626
+--order | <does> | with --bells 3 and an army: he tries what that order answers (army.json's `does`), the order is given and they hold him; `nets:told` leaves him about to, `nets:works` as it is carried out | order | 627
+conduct |  | with --bells 3 and an army: every order given and every rivet struck, to the dawn | conduct | 628
+--coming | <s> | with --bells and an army (--joined): they answer the bell, the lights on the horizon then each arrival, so many seconds into it | coming | 629

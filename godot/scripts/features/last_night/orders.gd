@@ -8,7 +8,7 @@ extends RefCounted
 const TILE := MapView.TILE
 ## His wing and his mouth from his feet, as he stands.
 const WING := Vector2(-30, -58)
-const MOUTH := Vector2(52, -62)
+const MOUTH := {"down": Vector2(46, -58), "right": Vector2(50, -60), "left": Vector2(-50, -60), "up": Vector2(-20, -74)}
 ## The steps of the hall, where the old and the unarmed stand.
 const STEPS: Array[Vector2i] = [Vector2i(37, 20), Vector2i(40, 20), Vector2i(43, 20)]
 const WELL := Vector2i(34, 30)
@@ -47,7 +47,7 @@ static func tells(muster: Muster, does: String) -> Dictionary:
 	var roofs := Bells.roofs()
 	for i: int in ROOFS:
 		muster.burning.append(CampsLayer.burn(muster.world.view, roofs[i]))
-		muster.world.fx.skills.fly("fireball", him + MOUTH, null, Vector2(roofs[i].get_center() * TILE), 0.6)
+		muster.world.fx.skills.fly("fireball", him + MOUTH[muster.him.facing], null, Vector2(roofs[i].get_center() * TILE), 0.6)
 	return {"pose": "windup", "shapes": shapes, "sound": "dragon_breath"}
 
 
@@ -55,7 +55,7 @@ static func tells(muster: Muster, does: String) -> Dictionary:
 static func lands(muster: Muster, does: String) -> void:
 	match does:
 		"water":
-			_roofs_out(muster, 6.0)
+			roofs_out(muster, 6.0)
 		"nets":
 			muster.world.fx.dust(muster.him.global_position)
 		"wall":
@@ -101,11 +101,14 @@ static func works(muster: Muster, does: String) -> void:
 			_water(muster, who)
 
 
-## In so many seconds, if he is still there to be held.
+## In so many seconds, if he is still at the same move.
 static func _in(muster: Muster, seconds: float, then: Callable) -> void:
+	var turn := muster.turn
 	var wait := muster.create_tween()
 	wait.tween_interval(seconds)
-	wait.tween_callback(then)
+	wait.tween_callback(func() -> void:
+		if muster.turn == turn:
+			then.call())
 
 
 ## Thrown from the river side over a wing, which comes down with them.
@@ -154,7 +157,7 @@ static func _wall(muster: Muster, who: Array) -> void:
 ## His breath down the band he told; broken at `on`, it goes by on both sides.
 static func _flames(muster: Muster, on: Vector2) -> void:
 	var him := muster.him.global_position
-	var mouth := him + Vector2(0, -34)
+	var mouth: Vector2 = him + MOUTH[muster.him.facing]
 	var skills: SkillFx = muster.world.fx.skills
 	var toward := him.direction_to(muster.world.player.global_position)
 	for i in 8:
@@ -231,12 +234,14 @@ static func _water(muster: Muster, who: Array) -> void:
 		var roof := Vector2(roofs[ROOFS[i % ROOFS.size()]].get_center() * TILE) + Vector2(18 * (i % 3) - 18, 0)
 		_in(muster, 0.12 * i, func() -> void:
 			muster.toss("bucket", well + Vector2(-20, -16), roof, 0.6, 60.0, func() -> void: muster.world.fx.skills.play("splash", null, roof), "things"))
-	_in(muster, 0.9, _roofs_out.bind(muster, 0.8))
+	_in(muster, 0.9, roofs_out.bind(muster, 0.8))
 	_in(muster, 1.2, func() -> void: muster.pose("held"))
 
 
 ## The roofs he lit are out in so many seconds, whoever put them out.
-static func _roofs_out(muster: Muster, seconds: float) -> void:
+static func roofs_out(muster: Muster, seconds: float) -> void:
+	if muster.burning.is_empty():
+		return
 	for fire in muster.burning:
 		CampsLayer.douse(muster.world.view, fire, seconds)
 	muster.burning.clear()

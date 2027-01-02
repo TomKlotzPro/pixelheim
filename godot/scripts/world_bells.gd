@@ -25,6 +25,8 @@ extends Node
 ## embers left still standing (Fafnyr anew on the hold, its clock from the
 ## start).
 
+## How long the bell rings before anybody answers it.
+const HEARD_S := 1.6
 ## How fast the sky goes after the rivets, in seconds of the dawn's a second.
 const TURNS := 10.0
 ## How far a lit lantern's light reaches, in pixels.
@@ -115,6 +117,11 @@ func begin() -> void:
 		Sound.play("alarm_bell", false)
 	world.camera_rig.shake(3.0, 0.6)
 	world.messages.flash(Bells.start_line(settlers, GameState.town_tier()))
+	# The bell is heard further than the gate.
+	if muster != null and world.stage.cards:
+		await get_tree().create_timer(HEARD_S, false).timeout
+		if is_instance_valid(muster):
+			muster.scene(false)
 
 
 ## The night as it stands, set out on the town map: the lanterns, the lamps
@@ -563,6 +570,8 @@ func dragon_spent(enemy: Node) -> void:
 		return
 	_raise()
 	_frame_dawn(enemy)
+	if muster != null:
+		await muster.scene(true)
 	# The scenes play over the square itself: nothing of the HUD over it
 	# (every cutscene puts it aside, PIX-368).
 	var dawn := Cutscene.new()

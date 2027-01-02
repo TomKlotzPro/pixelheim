@@ -79,12 +79,18 @@ static func five_lit(root: Node2D, i: int, reach: float, tint: Color, energy: fl
 	flame.play()
 	flame.frame = i % flame.sprite_frames.get_frame_count("default")
 	root.add_child(flame)
-	var halo := Sprite2D.new()
-	halo.texture = Lights.soft()
-	halo.scale = Vector2.ONE * HALO * 2.0 / halo.texture.get_width()
-	halo.self_modulate = Color(LightsLayer.HALO_TINT, HALO_PEAK)
-	halo.material = Lights.glow()
-	halo.position = heart
-	root.add_child(halo)
+	halo(root, heart, reach, tint, energy)
+
+
+## A halo round a flame at `heart` of `root`, and its light reaching `reach` pixels
+## (0: none of its own).
+static func halo(root: Node2D, heart: Vector2, reach: float, tint := Lights.LAMP, energy := Lights.LAMP_ENERGY) -> void:
+	var round_it := Sprite2D.new()
+	round_it.texture = Lights.soft()
+	round_it.scale = Vector2.ONE * HALO * 2.0 / round_it.texture.get_width()
+	round_it.self_modulate = Color(LightsLayer.HALO_TINT, HALO_PEAK)
+	round_it.material = Lights.glow()
+	round_it.position = heart
+	root.add_child(round_it)
 	if reach > 0.0:
 		root.add_child(Lights.make(heart, reach, tint, energy, true))

@@ -16,6 +16,9 @@ const ART := "last_night"
 ## Him as they hold him, in frames of his own sheet's cell (tools/hand/last_night.py).
 const POSES := "last_night_fafnyr"
 const POSE_FPS := {"held": 5.0, "opens": 7.0, "sneezes": 3.0}
+## A banner is planted, and whoever leads its people has a word.
+signal spoken(group: Dictionary)
+
 ## How near a banner, and his collar, E is for them (px).
 const BY_BANNER := 34.0
 const BY_COLLAR := 40.0
@@ -40,10 +43,14 @@ var moves: Array = []
 var ready_now: Array = []
 var laid: Array[Node2D] = []
 var burning: Array[int] = []
+## One more with each move and each order: what an order has under way is for its own.
+var turn := 0
 var _left := 0.0
 var _since := 0.0
 var _marks: Array[Polygon2D] = []
 var _pose := ""
+## Those whose order has answered him: each keeps a line on his collar.
+var hands: Array = []
 var _ropes: MusterRopes
 var _glow: Tween
 
@@ -84,8 +91,15 @@ func _ready() -> void:
 			who.looks = Gait.dir_of(heart - who.home)
 			add_child(who)
 			people[id].append(who)
+		for boat: Node2D in things[id].filter(func(_thing: Node2D) -> bool: return group.has("lands")):
+			var lantern := WorldArt.sprite("river_lanterns", "drum")
+			lantern.position = Vector2(8, -12)
+			boat.add_child(lantern)
+			LampArt.halo(boat, Vector2(8, -18), 46.0)
 	_ropes = MusterRopes.new()
 	add_child(_ropes)
+	if world.night.beat() == Bells.DAWN:
+		sit_down()
 
 
 static func spot(at: Array) -> Vector2:
@@ -101,7 +115,7 @@ func stood(family: String, piece: String, at: Vector2) -> AnimatedSprite2D:
 	sprite.position = at
 	if not GameState.settings.reduce_motion:
 		sprite.play()
-		sprite.frame = randi() % sprite.sprite_frames.get_frame_count("default")
+		sprite.frame = get_child_count() % sprite.sprite_frames.get_frame_count("default")
 	add_child(sprite)
 	return sprite
 
@@ -124,6 +138,94 @@ func busy() -> bool:
 	return doing not in [WAITS, LOOSE]
 
 
+# --- They come, and they rest ----------------------------------------------------
+
+## Out of the picture, for a scene to bring them in (MusterScene).
+func stand_off() -> void:
+	for group in came:
+		for node: Node2D in [banners[group["id"]]] + things[group["id"]] + people[group["id"]]:
+			node.hide()
+
+
+## `group` comes in by its own way, and plants its banner: what it came with beside
+## it, or its people off it where it came by the river.
+func enter(group: Dictionary) -> void:
+	var id: String = group["id"]
+	var way: Array = group["way"].map(Muster.spot)
+	var lands: bool = group.has("lands")
+	var ride := 0.0
+	for thing: Node2D in things[id]:
+		var end := thing.position
+		thing.set_meta("end", end)
+		thing.position = end + way[0] - way[-1]
+		thing.show()
+		ride = maxf(ride, end.distance_to(thing.position) / Mustered.HURRY)
+		thing.create_tween().tween_property(thing, "position", end, end.distance_to(thing.position) / Mustered.HURRY)
+	for nth: int in people[id].size():
+		var who: Mustered = people[id][nth]
+		var path: Array[Vector2] = []
+		for stop: Vector2 in way.slice(1):
+			path.append(stop + (who.home - spot(group["at"])) * 0.6)
+		path.append(who.home)
+		var sets_out := func() -> void:
+			who.stand_at(Vector2(who.home.x, 36.0 * MapView.TILE) if lands else way[0] + (who.home - spot(group["at"])) * 0.7)
+			who.show()
+			who.go([who.home] as Array[Vector2] if lands else path, Mustered.PACE if lands else Mustered.PACE * 1.25, _planted.bind(group) if nth == 0 else Callable())
+		if lands:
+			var steps_off := create_tween()
+			steps_off.tween_interval(ride * 0.85 + 0.12 * nth)
+			steps_off.tween_callback(sets_out)
+		else:
+			sets_out.call()
+
+
+## Its foot on the stones, and a word from whoever leads them: fewer to somebody
+## people are afraid of.
+func _planted(group: Dictionary) -> void:
+	var banner := banners[group["id"]]
+	banner.show()
+	var rest := banner.position
+	banner.set_meta("end", rest)
+	if not GameState.settings.reduce_motion:
+		banner.position = rest - Vector2(0, 22)
+		banner.create_tween().tween_property(banner, "position", rest, 0.16).set_ease(Tween.EASE_IN)
+	Sound.play("strike", true, 0.8, -6.0)
+	world.fx.dust(rest)
+	spoken.emit(group)
+
+
+## Everybody at their place at once.
+func settle() -> void:
+	for group in came:
+		for node: Node2D in [banners[group["id"]]] + things[group["id"]]:
+			node.show()
+			if node.has_meta("end"):
+				node.position = node.get_meta("end")
+				node.reset_physics_interpolation()
+		for who: Mustered in people[group["id"]]:
+			who.show()
+			who.stand_at(who.home)
+
+
+## They let go of him, and sit down where they stand, all at once: it has been a long
+## night.
+func sit_down() -> void:
+	_ropes.tie(self, [])
+	clear_square()
+	for id in people:
+		for who: Mustered in people[id]:
+			who.sit()
+
+
+## The scene of one or the other over the square, and back once it is done.
+func scene(dawn: bool) -> void:
+	var shown := MusterScene.new()
+	shown.muster = self
+	shown.dawn = dawn
+	world.add_child(shown)
+	await shown.tree_exited
+
+
 # --- He comes down -----------------------------------------------------------
 
 func meets(dragon: Enemy) -> void:
@@ -133,6 +235,7 @@ func meets(dragon: Enemy) -> void:
 	# His ground is the square's middle: everybody stands round it.
 	him.hall = Rect2(Vector2(38, 26) * MapView.TILE, Vector2(4, 4) * MapView.TILE)
 	_teach(him.sprite.sprite_frames)
+	hands = came.slice(0, rivets()).map(func(group: Dictionary) -> String: return group["does"])
 	_loose(LastNight.number("first"))
 	world.messages.log_lines([String(LastNight.data()["first"])])
 
@@ -200,6 +303,7 @@ func _loose(seconds: float) -> void:
 	_since = 0.0
 	_marks.clear()
 	_shine([])
+	MusterOrders.roofs_out(self, 0.8)
 	moves = LastNight.asks(came)[mini(rivets(), LastNight.RIVETS - 1)].duplicate()
 	# The hero's blows wear him down to the next rivet and no further.
 	him.fighter["keeps"] = maxi(1, _fury(rivets() + 1))
@@ -225,6 +329,7 @@ func _let_go() -> void:
 
 
 func _tell(seconds: float) -> void:
+	turn += 1
 	doing = TELLS
 	_left = seconds
 	var does: String = moves[0]
@@ -272,15 +377,7 @@ func _shine(whose: Array) -> void:
 			light.queue_free()
 		Juice.sheens(banner, GLOW).call(1.0 if on else 0.0)
 		if on:
-			var light := Lights.make(Vector2(0, -34), 58.0, Lights.LAMP, Lights.LAMP_ENERGY, true)
-			banner.add_child(light)
-			var halo := Sprite2D.new()
-			halo.texture = Lights.soft()
-			halo.scale = Vector2.ONE * 72.0 / halo.texture.get_width()
-			halo.self_modulate = Color(GLOW, 0.3)
-			halo.material = Lights.glow()
-			halo.position = Vector2(0, -32)
-			banner.add_child(halo)
+			LampArt.halo(banner, Vector2(0, -32), 58.0)
 	if whose.is_empty() or GameState.settings.reduce_motion:
 		return
 	_glow = create_tween().set_loops()
@@ -355,6 +452,9 @@ func order(does: String) -> void:
 		Telegraph.cancel(mark)
 	_marks.clear()
 	_shine([])
+	if does not in hands:
+		hands.append(does)
+	turn += 1
 	doing = WORKS
 	_left = LastNight.number("works")
 	MusterOrders.works(self, does)
@@ -373,7 +473,7 @@ func _hold() -> void:
 	doing = HELD
 	_left = LastNight.number("held")
 	pose("held")
-	_ropes.tie(self, mini(rivets() + 1, came.size()))
+	_ropes.tie(self, hands)
 	Sound.play("rumble")
 	world.camera_rig.shake(3.0, 0.3)
 	world.messages.flash(String(LastNight.data()["reach"]))
@@ -386,7 +486,7 @@ func _strike() -> void:
 	var at := rivet_at(nth)
 	var hero := world.player
 	hero.turn(him.global_position - hero.global_position)
-	hero.play("give")
+	hero.drawing.hold_out()
 	Sound.play("forge_strike")
 	Sound.play("crystal", false, NOTES[nth], -4.0)
 	world.fx.skills.play("spark_burst", null, at)
@@ -406,9 +506,10 @@ func _strike() -> void:
 
 
 func _break_loose() -> void:
+	turn += 1
 	doing = BREAKS
 	_left = LastNight.number("breaks")
-	_ropes.tie(self, 0)
+	_ropes.tie(self, [])
 	pose("roar")
 	Sound.play("dragon_roar")
 	world.camera_rig.shake(6.0, 0.5)

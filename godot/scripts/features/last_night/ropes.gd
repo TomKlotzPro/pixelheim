@@ -10,27 +10,31 @@ const RIVET := [Color("e9eef6"), Color("39415a")]
 const NEXT := Color("ffe08a")
 
 var _muster: Muster
-var _tied := 0
+var _tied := []
 
 
-## The first `count` of those who came hold him, 0 for nobody.
-func tie(muster: Muster, count: int) -> void:
+## Those who hold him, by what their order `does`; nobody, once he is loose.
+func tie(muster: Muster, hands: Array) -> void:
 	_muster = muster
-	_tied = count
+	_tied = hands
 	queue_redraw()
-	if count > 0:
+	if not hands.is_empty():
 		# Before him, and before whoever stands behind his neck.
 		position = Vector2(0, muster.him.position.y + 1.0)
 		reset_physics_interpolation()
 
 
 func _draw() -> void:
-	if _tied == 0 or not is_instance_valid(_muster.him):
+	if _tied.is_empty() or not is_instance_valid(_muster.him):
 		return
 	var collar := _muster.rivet_at(2) - position
-	for group in _muster.came.slice(0, _tied):
-		var who: Mustered = _muster.people[group["id"]].front()
-		_line(who.home + Vector2(0, -11) - position, collar, CHAIN if group["does"] == "chains" else ROPE)
+	for does: String in _tied:
+		var id: String = _muster.group_that(does)["id"]
+		# The winch pulls its own; anybody else's is in their leader's hands.
+		if does == "chains":
+			_line(_muster.things[id][0].position + Vector2(-6, -20) - position, collar, CHAIN)
+		else:
+			_line(_muster.people[id][0].home + Vector2(0, -11) - position, collar, ROPE)
 	for i in range(_muster.rivets(), LastNight.RIVETS):
 		var at := (_muster.rivet_at(i) - position).round()
 		draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 3)), RIVET[1])

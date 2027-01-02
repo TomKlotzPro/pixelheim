@@ -38,10 +38,10 @@
       "at": [36, 32],
       "way": [[19, 33], [34, 33]],
       "people": [
-        {"sheet": "recruit_spear", "at": [35, 33]},
-        {"sheet": "recruit_shield", "at": [37, 33]},
+        {"sheet": "recruit_spear", "at": [37, 33]},
+        {"sheet": "recruit_shield", "at": [35, 34]},
         {"sheet": "recruit_bow", "at": [36, 34]},
-        {"sheet": "recruit_shield", "at": [34, 33]}
+        {"sheet": "recruit_shield", "at": [34, 34]}
       ],
       "things": [],
       "says": "We brought buckets. Nobody said which end to hold.",
@@ -77,13 +77,13 @@
     {
       "id": "blackiron",
       "banner": "banner_blackiron",
-      "at": [46, 22],
-      "way": [[63, 21], [47, 21]],
+      "at": [52, 22],
+      "way": [[64, 21], [53, 21]],
       "people": [
-        {"sheet": "garrick", "at": [45, 23]},
-        {"sheet": "pit_big", "at": [47, 21]},
-        {"sheet": "pit_fore", "at": [45, 21]},
-        {"sheet": "dagny", "at": [46, 20]}
+        {"sheet": "garrick", "at": [51, 23]},
+        {"sheet": "pit_big", "at": [53, 21]},
+        {"sheet": "pit_fore", "at": [52, 24]},
+        {"sheet": "dagny", "at": [52, 20]}
       ],
       "things": [{"family": "last_night", "piece": "winch", "at": [49.5, 20.6]}],
       "says": "It lifts ore. It'll lift him.",
@@ -98,8 +98,8 @@
       "banner": "banner_mirefen",
       "at": [34, 28],
       "way": [[19, 28]],
-      "people": [{"sheet": "pike", "at": [35, 29]}, {"sheet": "hennie", "at": [33, 28]}, {"sheet": "joss", "at": [35, 27]}, {"sheet": "wat", "at": [32, 28]}],
-      "things": [{"family": "last_night", "piece": "smoke_pot", "at": [36, 28.6]}, {"family": "last_night", "piece": "smoke_pot", "at": [33, 29]}],
+      "people": [{"sheet": "pike", "at": [35, 28]}, {"sheet": "hennie", "at": [33, 28]}, {"sheet": "joss", "at": [36, 29]}, {"sheet": "wat", "at": [33, 27]}],
+      "things": [{"family": "last_night", "piece": "smoke_pot", "at": [36, 27.8]}, {"family": "last_night", "piece": "smoke_pot", "at": [32, 28.5]}],
       "says": "It's only smoke. It smells worse than it is.",
       "feared": "Smoke, as asked.",
       "told": "He has picked you out, and paws the stones.",
@@ -110,11 +110,11 @@
     {
       "id": "greyhold",
       "banner": "banner_greyhold",
-      "at": [49, 28],
+      "at": [47, 28],
       "way": [[49, 13], [49, 27]],
       "people": [
         {"sheet": "mabel", "at": [48, 28]},
-        {"sheet": "guard", "at": [50, 28]},
+        {"sheet": "guard", "at": [50, 27]},
         {"sheet": "home_recruit", "at": [48, 27]},
         {"sheet": "guard", "at": [51, 27]}
       ],
