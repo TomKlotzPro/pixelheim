@@ -9,8 +9,13 @@ extends AfternoonPlay
 const MIDDLE := Vector2(1034, 404)
 ## Further than this from the middle they have walked off.
 const OFF := 6.0 * TILE
-## Where whoever teaches stands, and where they come from and go back to.
-const STANDS := Vector2(952, 437)
+## What is set out is solid only once the hero is this far off it: a candle that rose on their
+## toes held them there for good, between it, the stone they had pressed E on and the river.
+const CLEAR := 16.0
+## Where whoever teaches stands, beside the crown's recruit and not behind him, where their words
+## are from there, off the candles, and where they come from and go back to.
+const STANDS := Vector2(974, 426)
+const WORDS := Vector2(-24, -32)
 const COMES := Vector2(806, 437)
 ## Where the hero's animal waits meanwhile, by the road: a grown one stood before the candles.
 const PET_WAITS := Vector2i(61, 21)
@@ -89,7 +94,7 @@ func _process(delta: float) -> void:
 	_quiet -= delta
 	if _quiet > 0.0 or _queue.is_empty() or teacher == null or not teacher.there:
 		return
-	say(_queue.pop_front(), teacher.position + Vector2(0, -38))
+	say(_queue.pop_front(), teacher.position + WORDS)
 	_quiet = SAID_S
 
 
@@ -102,6 +107,9 @@ func slip() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	for node in _things:
+		if is_instance_valid(node) and node is StaticBody2D and hero().distance_to(node.position) > CLEAR:
+			(node as StaticBody2D).collision_layer = 1
 	if not over and hero().distance_to(MIDDLE) > OFF:
 		end(Afternoons.MISSED)
 
