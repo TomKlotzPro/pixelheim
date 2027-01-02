@@ -435,6 +435,9 @@ func _physics_process(delta: float) -> void:
 		FIGHTING:
 			_fight(delta)
 		CHEERING:
+			# A digger that was under the ground as it was won comes up to this.
+			for foe in standing():
+				drive_off(foe)
 			_carry()
 
 
