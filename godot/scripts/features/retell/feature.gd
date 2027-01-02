@@ -65,15 +65,14 @@ static func back(world: World, cut := "") -> bool:
 	world.arrival.drop_ahead()
 	Retell.close(GameState, cut == "")
 	var at := GameState.world.cell
-	var there := await world.go(world.load_map(GameState.world.map_id), at, Passage.CUT)
 	var hero := world.player
+	var as_they_stood := hero.face.bind(WorldState.FACINGS[GameState.world.facing])
+	var there := await world.go(world.load_map(GameState.world.map_id), at, Passage.CUT, as_they_stood)
 	hero.respawn(MapView.center(at))
+	as_they_stood.call()
 	world.last_player_position = hero.position
 	GameState.hp_changed.emit(GameState.hero.hp, int(GameState.hero.stats["maxHp"]))
-	var maren := Npcs.by_id(ASKER, [])
-	var hers := Vector2i(int(maren["x"]), int(maren["y"]))
-	hero.face(Vector2(hers - at))
-	_has_a_word(world, hers, {} if cut != "" else _who_says(way), Retell.doc()[cut] if cut != "" else Retell.of(way)["maren"])
+	_has_a_word(world, {} if cut != "" else _who_says(way), Retell.doc()[cut] if cut != "" else Retell.of(way)["maren"])
 	return there
 
 
@@ -86,11 +85,11 @@ static func _who_says(way: String) -> Dictionary:
 	return {}
 
 
-## `who` up beside Maren, in her cell `hers`, to say theirs; then her word on it.
-static func _has_a_word(world: World, hers: Vector2i, who: Dictionary, her_word: String) -> void:
+## `who` up beside Maren to say theirs; then her word on it.
+static func _has_a_word(world: World, who: Dictionary, her_word: String) -> void:
 	var visit := world.view
 	if not who.is_empty():
-		_comes(world, who, hers)
+		_comes(world, who)
 	await world.get_tree().create_timer(BREATH_S, false).timeout
 	while is_instance_valid(world) and Screen.holds() > 0:
 		await world.get_tree().process_frame
@@ -104,7 +103,9 @@ static func _has_a_word(world: World, hers: Vector2i, who: Dictionary, her_word:
 	_says(world, who, who["says"])
 
 
-static func _comes(world: World, who: Dictionary, hers: Vector2i) -> void:
+static func _comes(world: World, who: Dictionary) -> void:
+	var maren := Npcs.by_id(ASKER, [])
+	var hers := Vector2i(int(maren["x"]), int(maren["y"]))
 	for villager: Npc in world.get_tree().get_nodes_in_group("npcs"):
 		if villager.data["id"] == who["id"] and not villager.is_queued_for_deletion():
 			villager.queue_free()

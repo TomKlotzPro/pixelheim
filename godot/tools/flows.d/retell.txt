@@ -5,7 +5,7 @@ retell-by-day | --retell asked --town-tier 4 --seen crowned --hour 15:00 --keys 
 # From her first word to the last one said of it, each way: back where it was told, at the same hour.
 retell-hold | --retell hold:3 --level 17 --town-tier 4 --house-tier 4 --seen crowned,crown:king,guard:captain,guard:twins --built muster_yard --joined saltmere,blackiron,mirefen,greyhold,frostgate conduct --wait 75 | map=town save=town\(12, 7\) told=;hold;storySeen | story town night combat
 retell-march | --retell march --level 17 --town-tier 4 --march-to home --wait 3 | map=town save=town\(12, 7\) told=;hold.march;storySeen | story town night travel combat
-retell-sit | --retell sit:home --town-tier 4 --wait 75 | map=town save=town\(12, 7\) told=;hold.sit;storySeen | story town night
+retell-sit | --retell sit:flight --town-tier 4 --wait 110 | map=town save=town\(12, 7\) told=;hold.sit;storySeen | story town night
 # Broken off from the pause menu, or fallen in: the shrine again, and nothing of it left.
 retell-left | --retell hold:2 --town-tier 4 --leave-it 2 --wait 2 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night screen
 retell-fell | --retell hold:2 --town-tier 4 hurt die --wait 8 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night combat

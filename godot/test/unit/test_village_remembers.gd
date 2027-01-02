@@ -301,7 +301,8 @@ func test_whoever_is_out_has_a_bed_at_home() -> void:
 func test_no_evening_takes_a_shop_or_anyone_off_a_night_of_the_storys() -> void:
 	for npc: Dictionary in Npcs.townsfolk() + Npcs.recruits():
 		if npc.has("evening"):
-			assert_false(npc.has("stall") or npc.has("shop") or npc["id"] in ["elder", "mayor", Skills.FORGETTER, "settler_mirelle", "settler_iva", "settler_wren"], "%s keeps no counter" % npc["id"])
+			assert_false(npc.has("stall") or npc.has("shop") or npc["id"] in ["mayor", Skills.FORGETTER, "settler_mirelle", "settler_iva", "settler_wren"], "%s keeps no counter" % npc["id"])
+	assert_eq(Npcs.by_id("elder", [])["evening"]["when"], {"kind": "chosen"}, "Maren's wait for the story to be over (Retell)")
 	var state := _grown(Town.MAX_TIER, true)
 	state.progression.prologue = Prologue.FIRES
 	assert_eq(_out(state, NIGHT), {}, "the Night of Ash")
