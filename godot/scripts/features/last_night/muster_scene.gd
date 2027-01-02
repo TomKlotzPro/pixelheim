@@ -31,9 +31,9 @@ const SITS_S := 1.0
 const BOWLS_S := 2.0
 const DAWN_S := 7.5
 const MIDDLE := Vector2(40.5, 27.5)
-## The first light is greyer than the morning they have won: so much of a day before
-## it, to where the dawn's own scene takes it up.
-const GREY := Vector2(70.0, 45.0) / 1440.0 * DayNight.DAY_CYCLE_STEPS
+## The first light goes on from the grey he was held till (Night.FIRST_GREY): from so
+## long before the morning they have won to so long, in steps.
+const GREY := Vector2(60.0, 40.0) / 1440.0 * DayNight.DAY_CYCLE_STEPS
 ## Who brings the bowls, where from, and to whose leader.
 const BOWLS := [["sela", Vector2(44, 20)], ["ana", Vector2(37, 20)], ["bram", Vector2(50, 23)]]
 

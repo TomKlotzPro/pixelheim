@@ -1,7 +1,7 @@
 class_name MusterRopes
 extends Node2D
 ## areas: story night combat town
-## What holds Fafnyr (Muster): a line from each banner that has played its part to his
+## What holds Fafnyr (Muster): lines from each banner that has played its part to his
 ## collar, pulled tight, and the collar's rivets still to strike, the next of them lit.
 
 const ROPE := [Color("d9b779"), Color("8f6a3f")]
@@ -30,11 +30,12 @@ func _draw() -> void:
 	var collar := _muster.rivet_at(2) - position
 	for does: String in _tied:
 		var id: String = _muster.group_that(does)["id"]
-		# The winch pulls its own; anybody else's is in their leader's hands.
+		# The winch pulls its own; anybody else's are in their hands, at both ends of them.
 		if does == "chains":
 			_line(_muster.things[id][0].position + Vector2(-6, -20) - position, collar, CHAIN)
-		else:
-			_line(_muster.people[id][0].home + Vector2(0, -11) - position, collar, ROPE)
+			continue
+		for who: Mustered in [_muster.people[id].front(), _muster.people[id].back()]:
+			_line(who.position + Vector2(0, -11) - position, collar, ROPE)
 	for i in range(_muster.rivets(), LastNight.RIVETS):
 		var at := (_muster.rivet_at(i) - position).round()
 		draw_rect(Rect2(at - Vector2.ONE, Vector2(3, 3)), RIVET[1])

@@ -4,10 +4,11 @@ last-night-hill | --map town --town-tier 3 --bells 1 --joined saltmere,frostgate
 last-night-come | --map town --town-tier 4 --house-tier 4 --bells 1 --joined saltmere,blackiron,mirefen,greyhold,frostgate --seen guard:captain,guard:twins,crowned,crown:king --built muster_yard --coming 30 | bells=lanterns muster=guard.recruits.saltmere.blackiron.mirefen.greyhold.frostgate;.waits;.* | story town night screen
 # E passes each part of it on, and nobody is left on the road.
 last-night-skip | --map town --bells 1 --joined mirefen,greyhold --coming 0.5 --keys e,wait,e --wait 0.3 | muster=mirefen.greyhold;.waits;.* | story town night screen
-# He shows what he means to do, and two banners glow at most; the right one has him held, his collar in reach of E; the wrong one only wastes its turn.
+# He shows what he means to do, and two banners glow at most; the right one has him held, his collar in reach of E; the wrong one only wastes its turn, and nobody answering lets him be.
 last-night-told | --map town --bells 3 --joined saltmere,blackiron --rivets 1 --order chains:told --wait 0.5 | bells=hold muster=saltmere.blackiron;.tells;.rivets.1;.glow.chains.nets;.called.;.wasted.0 | story town night combat
 last-night-held | --map town --bells 3 --joined saltmere,blackiron --at 42,29 --order nets --wait 0.3 --keys e --wait 0.3 | bells=hold muster=saltmere.blackiron;.breaks;.rivets.1;.* bossbar=[78][0-9]% | story town night combat
 last-night-banner | --map town --bells 3 --joined saltmere,blackiron --at 41,32 --order nets:told --keys s,e --wait 0.3 | bells=hold muster=saltmere.blackiron;.works;.rivets.0;.glow.;.called.nets;.wasted.0 | story town night combat
+last-night-wasted | --map town --bells 3 --joined saltmere,blackiron --at 41,31 --rivets 1 --order chains:told --keys s,e --wait 0.3 | bells=hold muster=saltmere.blackiron;.tells;.rivets.1;.glow.chains;.called.nets;.wasted.1 | story town night combat
 last-night-missed | --map town --bells 3 --joined frostgate --at 36,27 --order snow:told --wait 7 | bells=hold muster=frostgate;.loose;.rivets.0;.* | story town night combat
 # All of them, to the first light: everybody sits down, then the dawn's own scene.
 last-night-conducted | --map town --town-tier 4 --house-tier 4 --bells 3 --joined saltmere,blackiron,mirefen,greyhold,frostgate --seen guard:captain,guard:twins,guard:nan,crowned,crown:king --built muster_yard conduct --wait 5 | bells=dawn muster=.*;.rests;.rivets.5;.* | story town night combat screen

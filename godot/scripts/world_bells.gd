@@ -29,6 +29,9 @@ extends Node
 const HEARD_S := 1.6
 ## How fast the sky goes after the rivets, in seconds of the dawn's a second.
 const TURNS := 10.0
+## How far it goes toward the morning while they are at it: the first grey, which
+## they sit down in (MusterScene).
+const FIRST_GREY := 0.78
 ## How far a lit lantern's light reaches, in pixels.
 const LANTERN_REACH := 64.0
 ## What a lantern is drawn in round its cell's middle (LampArt.five): E's cap
@@ -389,16 +392,17 @@ func _physics_process(delta: float) -> void:
 	_tend_tent()
 	if beat() != Bells.HOLD or not is_instance_valid(dragon) or dragon.dying:
 		return
+	var here := muster.on_square() if muster != null else Bells.holding(world.player_cell)
 	if muster != null:
 		# Theirs goes by the rivets of his collar, the sky after them.
 		hold_left = move_toward(hold_left, Bells.dawn_seconds() * muster.left(), TURNS * delta)
-	elif Bells.holding(world.player_cell):
+	elif here:
 		hold_left -= delta
-	elif GameClock.played() - _away_at > 6.0:
+	if not here and GameClock.played() - _away_at > 6.0:
 		_away_at = GameClock.played()
 		world.messages.flash(String(Bells.fafnyr_spec()["away"]))
 	# The sky turns as the square is held.
-	GameState.world.steps = Bells.sky_at(night_steps, 1.0 - hold_left / Bells.dawn_seconds())
+	GameState.world.steps = Bells.sky_at(night_steps, (1.0 - hold_left / Bells.dawn_seconds()) * (FIRST_GREY if muster != null else 1.0))
 	GameState.settlement.bard_song = GameState.settlement.bard_song or acted.has("song")
 	for entry in _jobs():
 		var kind := String(entry["job"])

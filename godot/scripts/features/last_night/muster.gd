@@ -20,8 +20,8 @@ const POSE_FPS := {"held": 5.0, "opens": 7.0, "sneezes": 3.0}
 signal spoken(group: Dictionary)
 
 ## How near a banner, and his collar, E is for them (px).
-const BY_BANNER := 34.0
-const BY_COLLAR := 40.0
+const BY_BANNER := 44.0
+const BY_COLLAR := 48.0
 const BANNER_FOOT := Vector2(0, 4)
 ## While the hero is on it (cells) the view stands on the whole square, its middle
 ## clear of the boss's bar and of the dock, and keeps still: everybody is in it. So
@@ -251,7 +251,6 @@ func meets(dragon: Enemy) -> void:
 	hands = came.slice(0, rivets()).map(func(group: Dictionary) -> String: return group["does"])
 	_loose(LastNight.number("first"))
 	_stage()
-	world.messages.log_lines([String(LastNight.data()["first"])])
 
 
 func _fury(off: int) -> int:
@@ -291,6 +290,8 @@ func _stage() -> void:
 
 
 func _exit_tree() -> void:
+	if world.night.muster == self:
+		world.night.muster = null
 	if _staged and not world.camera_rig.follows and world.camera_rig.is_inside_tree():
 		world.camera_rig.take_back()
 
@@ -333,8 +334,13 @@ func _physics_process(delta: float) -> void:
 				_loose(LastNight.number("loose"))
 
 
+## Whether the hero is among them.
+func on_square() -> bool:
+	return STAGE.has_point(world.player_cell)
+
+
 func _can_tell() -> bool:
-	return not him.ailments.is_stunned() and (him.brain as BossBrain).pending == 0 and him.state in [EnemyState.CHASE, EnemyState.IDLE, EnemyState.HOMEWARD, EnemyState.CAST]
+	return on_square() and not him.ailments.is_stunned() and (him.brain as BossBrain).pending == 0 and him.state in [EnemyState.CHASE, EnemyState.IDLE, EnemyState.HOMEWARD, EnemyState.CAST]
 
 
 func _loose(seconds: float) -> void:
@@ -354,6 +360,9 @@ func _loose(seconds: float) -> void:
 ## Stood where he is, in the pose of it: his own legs and temper wait (`_let_go`).
 func _stay() -> void:
 	if him.state != EnemyState.CAST:
+		# On his way home once the hero fell, or there: he is at it again.
+		if him.state != EnemyState.CHASE:
+			him.enter(EnemyState.CHASE)
 		him.begin_cast()
 	him.set_physics_process(false)
 	him.velocity = Vector2.ZERO
@@ -385,6 +394,9 @@ func _tell(seconds: float) -> void:
 		Telegraph.over(mark, him)
 		_marks.append(mark)
 	world.messages.log_fight(group_that(does)["told"])
+	# How it goes, once: as the first banner glows.
+	if turn == 1:
+		_flash("first", TELLS)
 
 
 ## What he meant to do, done: it strikes whoever still stands in it.
@@ -501,6 +513,11 @@ func order(does: String) -> void:
 	world.messages.log_fight(group["works"])
 
 
+## `line` of last_night.json up while he is at `during`.
+func _flash(line: String, during: int) -> void:
+	world.messages.flash(String(LastNight.data()[line]), func() -> bool: return doing == during)
+
+
 ## The pose an order brings him to.
 func pose(named: String) -> void:
 	_pose = named
@@ -516,7 +533,7 @@ func _hold() -> void:
 	_ropes.tie(self, hands)
 	Sound.play("rumble")
 	world.camera_rig.shake(3.0, 0.3)
-	world.messages.flash(String(LastNight.data()["reach"]))
+	_flash("reach", HELD)
 
 
 ## A rivet off: struck, it flies ringing one of the Five's notes, and a fifth of his
@@ -538,11 +555,14 @@ func _strike() -> void:
 	toss("rivet", at, falls, 0.7, 34.0, func() -> void:
 		Sound.play("crystal", false, NOTES[nth] * 2.0, -14.0)
 		stood(ART, "rivet", falls).pause())
+	var last := nth + 1 == LastNight.RIVETS
+	if last:
+		world.messages.clear()
 	world.messages.log_fight(Text.t("Fafnyr: \"%s\"") % LastNight.data()["rivets"][nth])
-	if nth + 1 < LastNight.RIVETS:
+	if not last:
 		_break_loose()
 		return
-	# The last one: nobody has to pull any more.
+	# Nobody has to pull any more.
 	_left = INF
 	_ropes.tie(self, [])
 	_everybody(func(who: Mustered) -> void: who.go_home())
@@ -598,7 +618,14 @@ func toss(piece: String, from: Vector2, to: Vector2, seconds: float, high: float
 ## The Next line while they hold him.
 func says() -> String:
 	var said := LastNight.data()
-	return "%s %s" % [said["held" if doing == HELD else "tells" if doing == TELLS else "loose"], String(said["got"]) % [rivets(), LastNight.RIVETS]]
+	var now := "loose"
+	if rivets() == LastNight.RIVETS:
+		now = "done"
+	elif doing == HELD or (doing == WORKS and moves.size() == 1):
+		now = "held"
+	elif doing in [TELLS, WORKS]:
+		now = "tells"
+	return "%s %s" % [said[now], String(said["got"]) % [rivets(), LastNight.RIVETS]]
 
 
 ## The view stands back to have everybody in it.
