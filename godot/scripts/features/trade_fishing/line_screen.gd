@@ -68,6 +68,8 @@ var knows := false
 ## What there is in the bag to put on a hook, and the one under the hand.
 var things: Array[String] = []
 var under := 0
+## What whoever stands by has brought for it: first in the box whatever the bag holds, and never used up.
+var brought := ""
 ## The first of the things the box has room to show.
 var first := 0
 ## Whether E, or a finger, is down, and where the finger is.
@@ -142,7 +144,8 @@ func _open() -> void:
 	_lay(SIZE, Rect2(104, 4, 219, 36))
 	words = Text.doc("great_fish")["says"]
 	line = Angling.new(row, 7 if bot else int(GameState.world.steps))
-	things = baits(GameState.pack.items)
+	brought = row["fond"][0] if his.has("box") else ""
+	things = baits(GameState.pack.items, brought)
 	var water := Sprite2D.new()
 	water.centered = false
 	water.texture = load("res://assets/world/great_water_%s.png" % row["id"])
@@ -160,7 +163,7 @@ func _open() -> void:
 
 
 ## What the bag `items` has that could go on a hook: whatever is eaten first, then whatever is small.
-static func baits(items: Dictionary) -> Array[String]:
+static func baits(items: Dictionary, lent := "") -> Array[String]:
 	var fond := {}
 	for one: Dictionary in Angling.all():
 		for id: String in one["fond"]:
@@ -171,6 +174,9 @@ static func baits(items: Dictionary) -> Array[String]:
 			var item := Catalog.item(id)
 			if (item.get("category", "") == "food") == food and not item.get("quest", false) and (food or fond.has(id) or int(item.get("value", 0)) <= 12):
 				out.append(id)
+	if lent != "":
+		out.erase(lent)
+		out.push_front(lent)
 	return out
 
 
@@ -314,10 +320,12 @@ func _strike() -> void:
 
 
 func _spend() -> void:
+	if things[under] == brought:
+		return
 	GameState.pack.spend(things[under], 1)
 	GameState.pack_changed()
 	var was := things[under]
-	things = baits(GameState.pack.items)
+	things = baits(GameState.pack.items, brought)
 	under = maxi(0, things.find(was))
 	first = row_from(first, under, things.size(), PLACES, 0)
 
@@ -416,7 +424,7 @@ func _waits(delta: float) -> void:
 		Sound.play("bucket_fill", true, 1.5, -12.0)
 		_ring(at, 14.0)
 		_splash(at, 6)
-		teaches("bite", 1)
+		teaches("bite", 9)
 	if bot and since > bites_at + 0.25:
 		_strike()
 	elif since > bites_at + (BITES_S if knows else LEARNS_S):

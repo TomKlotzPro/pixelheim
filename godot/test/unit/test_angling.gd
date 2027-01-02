@@ -60,6 +60,15 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 
 
 ## One fish wanted at a time, by somebody one can walk to, and never the same again the same days.
+func test_whoever_stands_by_has_brought_something_for_it() -> void:
+	assert_eq(LineScreen.baits({}, "bread"), ["bread"] as Array[String], "an empty bag is no reason to go home")
+	assert_eq(LineScreen.baits({"apple": 1, "bread": 2}, "bread"), ["bread", "apple"] as Array[String], "theirs comes first, and once")
+	for tale: String in ["fishing_1", "fishing_3"]:
+		var words: Dictionary = Text.doc("great_fish")["by"][tale]
+		assert_string_contains(words["box"].to_lower(), "bread", "they say what they brought")
+		assert_eq(Angling.by_id(Angling.LESSONS[tale])["fond"][0], "bread", "and it's what it likes best")
+
+
 func test_somebody_would_like_a_fish_and_pays_for_it_once() -> void:
 	var state: GameStateScript = autofree(GameStateScript.new())
 	state.new_game("Robin", "warrior", false)
