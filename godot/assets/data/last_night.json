@@ -21,7 +21,7 @@
       "people": [
         {"sheet": "captain", "at": [34, 22], "hire": "greyhold_fenwick"},
         {"sheet": "guard_odd", "at": [32, 22], "hire": "guard_odd"},
-        {"sheet": "guard_even", "at": [33, 23], "hire": "guard_even"},
+        {"sheet": "guard_even", "at": [34, 23], "hire": "guard_even"},
         {"sheet": "guard_nan", "at": [31, 21], "hire": "guard_nan"},
         {"sheet": "guard_john", "at": [32, 20], "hire": "guard_john"},
         {"sheet": "guard_wick", "at": [34, 20], "hire": "guard_wick"}
