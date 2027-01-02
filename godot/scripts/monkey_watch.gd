@@ -16,7 +16,7 @@ const IN_A_SCENE := 1800
 const PRESSES := 30
 ## What a save may hold under nought: a place at sea, a day or an hour before the first, nobody's turn.
 const BELOW := ["x", "y", "at", "since", "taken"]
-const HOLES := "%[-+0-9.]*[sdf]\\b|\\{[a-z_]*:?[a-z_]*\\}|<null>|<Object|\\bnull\\b|\\bnan\\b|\\binf\\b|res://|\\[/?(b|i|color|url)\\b"
+const HOLES := "%[-+0-9.]*[sdf]\\b|\\{[a-z_]*:?[a-z_]*\\}|<null>|<Object|(?<!\\p{L})(null|nan|inf)(?!\\p{L})|res://|\\[/?(b|i|color|url)\\b"
 const ENGLISH := "(?<![\\p{L}'’])([Tt]he|[Aa]nd|[Yy]ou|[Yy]our|[Ww]ith|[Tt]his|[Tt]hat|[Tt]hey|[Ww]hat|of|isn't|don't|for|is)(?![\\p{L}'’])"
 ## What only a run without a screen is told.
 const UNSEEN := "Clipboard is not supported"
@@ -40,11 +40,10 @@ var _was := Vector2.INF
 var _ways := {}
 var _reads := 0
 var _read_times := 0
-var _fitted := {}
 var _numbered := RegEx.create_from_string("@\\d+|\\d+")
 var _holes := RegEx.create_from_string(HOLES)
 var _english := RegEx.create_from_string(ENGLISH)
-## Map -> what each calm look at it counted: [nodes, orphans, ms a frame].
+## Map, with those drawn beside it -> what each calm look at it counted: [nodes, objects, ms a frame].
 var _counts := {}
 var _calm := 0
 var _last_frame := 0
@@ -191,7 +190,7 @@ func _read(world: World, screen: Screen) -> void:
 		all = _words(world.hud.root)
 		all.append_array(_words(world.fx))
 	if screen != null and hand.flags.has("overflow"):
-		_fits(all, name_of(screen))
+		_fits(all, screen)
 	var french := TranslationServer.get_locale().begins_with("fr")
 	for words in all:
 		if _holes.search(words) != null:
@@ -201,16 +200,15 @@ func _read(world: World, screen: Screen) -> void:
 
 
 ## With `overflow`: every word of a page whole and on the canvas, looked at once
-## for each thing it says, when it has stopped moving.
-func _fits(all: PackedStringArray, where: String) -> void:
-	var says := hash(all)
+## it has said the same for a second and stopped moving.
+func _fits(all: PackedStringArray, screen: Screen) -> void:
+	var says := hash([all, screen.get_instance_id()])
 	_read_times = _read_times + 1 if says == _reads else 0
 	_reads = says
-	if _read_times < 3 or _fitted.has(says):
+	if _read_times != 3:
 		return
-	_fitted[says] = true
 	for line in Layout.overflows(hand.get_tree().root, Vector2(1280, 720)):
-		tell("doesn't fit", _numbered.sub(line.get_slice(" [P", 0), "", true), "%s %s" % [where, line])
+		tell("doesn't fit", _numbered.sub(line.get_slice(" [P", 0), "", true), "%s %s" % [name_of(screen), line])
 
 
 # ---- Numbers ----------------------------------------------------------------------
@@ -240,6 +238,10 @@ func begin() -> void:
 	_quiet = false
 	_known = found
 	found = {}
+	# Set down on a roof or in the rock by a picture's flags, they begin where the map does.
+	var world := hand.world()
+	if world != null and not world.map.is_walkable(Packs.cell_of(world.player.position)):
+		world.player.position = MapView.center(world.map.spawn)
 
 
 ## The hero saved, loaded and saved again says the same thing; a fallen one,
@@ -288,7 +290,10 @@ func _count(world: World) -> void:
 		return
 	var sorted := _frames.duplicate()
 	sorted.sort()
-	(_counts.get_or_add(world.map.id, []) as Array).append([hand.get_tree().get_node_count(), int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)), sorted[sorted.size() / 2]])
+	# Like with like: a map, and the ones next to it that stand drawn beside it just then.
+	var beside: Array = world.neighbours.drawn.keys()
+	beside.sort()
+	(_counts.get_or_add("+".join([world.map.id] + beside), []) as Array).append([hand.get_tree().get_node_count(), int(Performance.get_monitor(Performance.OBJECT_COUNT)), sorted[sorted.size() / 2]])
 
 
 ## What the run found, for the report's line, each map's first and last look at what it holds.
@@ -297,14 +302,24 @@ func sum_up() -> void:
 	numbers(GameState.to_dict(), "")
 	for map: String in _counts:
 		var looks: Array = _counts[map]
-		if looks.size() > 2:
-			print("MONKEY-COUNT %s %d looks, nodes %d to %d, orphans %d to %d, ms a frame %.2f to %.2f" % [map, looks.size(), looks[0][0], looks[-1][0], looks[0][1], looks[-1][1], looks[0][2], looks[-1][2]])
+		if looks.size() < 4:
+			continue
+		var early := _least(looks.slice(0, looks.size() / 2))
+		var late := _least(looks.slice(looks.size() / 2))
+		print("MONKEY-COUNT %s %d looks, nodes %d then %d, objects %d then %d, ms a frame %.2f then %.2f" % [map, looks.size(), early[0], late[0], early[1], late[1], early[2], late[2]])
+		if looks.size() >= 12 and (late[0] > early[0] * 1.25 or late[1] > early[1] * 1.25):
+			tell("it piles up", map, "nodes %d then %d, objects %d then %d" % [early[0], late[0], early[1], late[1]])
 	var orphans := _orphans()
 	if orphans.values().reduce(func(sum: int, one: int) -> int: return sum + one, 0) > 60:
 		tell("orphans", "nodes in no tree: %s" % ", ".join(orphans.keys()), str(orphans))
 	OS.remove_logger(ear)
 	Monkey.said = "%d found, %d presses, %d maps, %d screens" % [found.size(), hand.presses, maps.size(), screens.size()]
 	print("MONKEY-END %s, trail %d, %s%s, been to %s, opened %s" % [Monkey.said, hand.trail, GameState.world.map_id, GameState.world.cell, " ".join(maps.keys()), str(screens)])
+
+
+## The least counted of each, in some of the looks.
+func _least(looks: Array) -> Array:
+	return range(3).map(func(what: int) -> float: return looks.map(func(look: Array) -> float: return look[what]).min())
 
 
 ## What stands in no tree, by its kind; what goes with this frame aside.

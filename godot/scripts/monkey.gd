@@ -67,6 +67,8 @@ var _still := 0
 var _straight := 0
 var _ground: AStarGrid2D
 var _ground_of: MapData
+## Every third seed has a pad in hand.
+var _pad := false
 var _back_at := 0
 ## Whether that will be in the middle of a page: a talk, a scene, a choice.
 var _back_on_a_page := false
@@ -76,6 +78,7 @@ func _init(seeded: int, seconds: float, given: HarnessFlags) -> void:
 	name = "monkey"
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	dice.seed = seeded
+	_pad = seeded % 3 == 0
 	ends = roundi(seconds * Engine.physics_ticks_per_second)
 	flags = given
 	watch = MonkeyWatch.new(self)
@@ -319,10 +322,53 @@ func _come_back() -> void:
 		return
 	_note("comes back")
 	_way = []
+	if GameState.progression.prologue == Prologue.DONE and GameState.progression.bells == Bells.NONE and not GameState.staged():
+		for _day in dice.randi_range(0, 4):
+			_a_day_goes_by()
 	watch.save_and_load()
 	GameState.apply(SaveCodec.reread(GameState.to_dict()))
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+## A day nobody played, by what the game itself does with one: a night slept, coin
+## and XP come in, a quest asked for and handed in, the next thing built. So a run
+## sees the village and the story a long way on.
+func _a_day_goes_by() -> void:
+	GameState.pack.gold += 400
+	GameState.spoils.earn_xp(40 * int(GameState.hero.level))
+	GameState.upkeep.rest_at_inn()
+	var open := Quests.all().filter(func(quest: Dictionary) -> bool:
+		return quest["objective"]["kind"] not in ["deliverTo", "relics", "escort"] and not quest.has("timed") \
+			and not GameState.progression.quests.get(quest["id"], {}).get("done", false) and GameState.questing.quest_open(quest))
+	if not open.is_empty():
+		_hands_in(open[dice.randi() % open.size()])
+	for age: Dictionary in Town.ages():
+		for project: Dictionary in age["projects"]:
+			var needs: Dictionary = project["cost"]["items"]
+			if Town.project_blocker(project["id"], GameState.progression, GameState.settlement, 1 << 30, needs) == "" and dice.randf() < 0.3:
+				GameState.pack.gold += int(project["cost"]["gold"])
+				for item_id: String in needs:
+					GameState.pack.add_item(item_id, int(needs[item_id]))
+				GameState.holdings.fund_project(project["id"])
+
+
+func _hands_in(quest: Dictionary) -> void:
+	GameState.questing.resolve_quests(quest["giver"])
+	# They had another to give first.
+	if not GameState.progression.quests.has(quest["id"]):
+		return
+	var asked: Dictionary = quest["objective"]
+	GameState.progression.quests[quest["id"]]["progress"] = int(asked["count"])
+	if asked["kind"] == "deliver":
+		GameState.pack.add_item(asked["itemId"], int(asked["count"]))
+	elif asked["kind"] == "hunt" and asked["named"] not in GameState.progression.hunted:
+		GameState.progression.hunted.append(asked["named"])
+	if quest.has("choice"):
+		var options: Array = quest["choice"]["options"]
+		GameState.questing.choose(quest["id"], options[dice.randi() % options.size()]["id"])
+	else:
+		GameState.questing.resolve_quests(quest["giver"])
 
 
 # ---- The hand ---------------------------------------------------------------------
@@ -350,12 +396,22 @@ func _tap(key: String) -> void:
 			_land(_down[0], true)
 
 
-static func _key(key: String) -> InputEventKey:
+func _key(key: String) -> InputEvent:
 	var event := InputEventKey.new()
 	event.keycode = {"e": KEY_E, "esc": KEY_ESCAPE}.get(key, OS.find_keycode_from_string(key))
 	event.physical_keycode = event.keycode
 	if key.length() == 1:
 		event.unicode = key.unicode_at(0)
+	return _on_a_pad(event) if _pad else event
+
+
+## The button that does the same on a pad, or the trigger; the key itself where it has none.
+static func _on_a_pad(event: InputEventKey) -> InputEvent:
+	for action in InputMap.get_actions():
+		if event.is_action(action, true):
+			for other in InputMap.action_get_events(action):
+				if other is InputEventJoypadButton or other is InputEventJoypadMotion and (other as InputEventJoypadMotion).axis_value > 0.0:
+					return other
 	return event
 
 
@@ -368,7 +424,10 @@ func _lift() -> void:
 ## A press as the keyboard's or the mouse's own: what is typed in a field takes no other.
 func _land(event: InputEvent, down: bool) -> void:
 	var now := event.duplicate() as InputEvent
-	now.set("pressed", down)
+	if now is InputEventJoypadMotion:
+		(now as InputEventJoypadMotion).axis_value *= float(down)
+	else:
+		now.set("pressed", down)
 	Harness.land(get_viewport(), now, InputEvent.DEVICE_ID_KEYBOARD if now is InputEventKey else 0)
 
 
