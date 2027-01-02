@@ -153,6 +153,32 @@ func test_it_stands_at_every_age() -> void:
 		assert_true(before.has(step), "age %d: a garden till then" % age)
 
 
+## It is tall: nothing one must see, strike or speak to is where it would hide it, and the
+## last house's window throws no light on its front.
+func test_nothing_is_lost_behind_it() -> void:
+	GameState.new_game("Tom", "warrior")
+	var behind := Rect2i(58, 25, 3, 3)
+	var front := Rect2(Town.rect_of(Town.built(Town.BANK)["house"]["rect"]).position * MapView.TILE, Vector2.ZERO).grow_individual(0, WorldArt.foot("houses_bank", Town.BANK).y - 3 * MapView.TILE, 3 * MapView.TILE, 0)
+	for works: Array in [[], [Royal.GARDENS, Royal.YARD], [Royal.GARDENS, Royal.YARD, Guard.HOUSE]]:
+		for age in range(2, Town.MAX_TIER + 1):
+			var ordered: Array[String] = []
+			ordered.assign(works)
+			var town := TownYards._town(age, ordered, [Town.BANK])
+			var there: Array = town["planned"]["pieces"].map(func(piece: Dictionary) -> Vector2i: return piece["cell"])
+			for animal: Dictionary in FarmAnimals.plan_herd(town["map"], age, FarmAnimals.kept_on(town["map"], null, town["planned"]["pieces"])):
+				there.append_array(animal["area"])
+			assert_eq(there.filter(func(cell: Vector2i) -> bool: return behind.has_point(cell)), [], "age %d, %s" % [age, works])
+			GameState.settlement.town_tier = age
+			GameState.settlement.projects.assign(ordered)
+			GameState.progression.story_seen.assign(ordered)
+			for cell: Vector2i in PracticeGround.things():
+				var piece: String = PracticeGround.things()[cell]
+				var wide := WorldArt.size(PracticeGround.FAMILY, piece if piece != "" else "rest_straw").x
+				assert_false(front.grow_side(SIDE_RIGHT, 2).intersects(Rect2((cell.x + 0.5) * MapView.TILE - wide / 2.0, (cell.y + 1) * MapView.TILE - 30, wide, 28)), "%s at %s, age %d, %s" % [piece, cell, age, works])
+				assert_true(town["map"].is_walkable(cell) and cell not in town["planned"]["blocks"] or piece == "" and cell in there, "%s stands on its own ground, age %d, %s" % [cell, age, works])
+	assert_false(front.has_point(PracticePlay.STANDS), "whoever teaches there")
+
+
 func _pieces(map: MapData, age: int, day := [false, false]) -> Array:
 	var ordered: Array[String] = TownYards.wishes_through(age) + ([Royal.GARDENS, Royal.YARD, Guard.HOUSE] as Array[String])
 	return Yards.plan(map, age, day[0], ordered, day[1]).map(func(piece: Dictionary) -> Vector2i: return piece["cell"])

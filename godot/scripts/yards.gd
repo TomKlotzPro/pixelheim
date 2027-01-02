@@ -147,7 +147,7 @@ const PIECES := [
 	{"grows": "hay_bale", "cell": Vector2i(71, 10), "by": FARM, "age": 3},
 	{"art": "chopping_block", "cell": Vector2i(62, 22), "by": LAWN, "age": 3},
 	# A kite, where the wind left it: caught on the eave.
-	{"art": "kite", "cell": Vector2i(60, 25), "wall": true, "by": LAWN, "age": 3},
+	{"art": "kite", "cell": Vector2i(54, 25), "wall": true, "by": LAWN, "age": 3},
 	# The City: dressed for the whole Reach to see.
 	{"art": "kitchen_garden_4", "cell": Vector2i(17, 28), "flat": true, "by": MOSS, "age": 4},
 	{"art": "flowerbed_blue", "cell": Vector2i(18, 6), "shift": Vector2i(-4, 0), "by": MAREN, "age": 4},
@@ -340,7 +340,7 @@ const RULINGS := [
 ## commission paid for before there was a crown, the Five in bronze (PIX-180's
 ## was seen nowhere): between the well and the stalls, where the square opens
 ## on the street south.
-const DUMMY := Vector2i(61, 28)
+const DUMMY := Vector2i(62, 28)
 const WORKS := [
 	{"art": "five_in_bronze", "cell": Vector2i(39, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
 	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},

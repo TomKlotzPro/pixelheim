@@ -3,34 +3,56 @@ from houses_hubs import *
 
 STONE = 'moult'
 BARS = '''
-SSSSSSSSSSS
-SkkkkkkkkkD
-SkiGkiGkikD
-SkiGkiGkikD
-SkihkiGkikD
-SkiikiikikD
-SkiGkihkikD
-SkiGkiGkikD
-SkiGkiGkikD
-SkiikiikikD
-SkiGkiGkikD
-SkidkidkikD
-SkidkidkikD
-SkkkkkkkkkD
-SSSSSSSSSSS
-DDDDDDDDDDD'''.split()
-ROUND = '''
-...SSSSS...
-..SkkkkkD..
-.SkgGkgdkD.
-SkgGGkGgdkD
-SkGhGkGGgkD
-SkkkkkkkkkD
-SkgGGkGggkD
-SkdgGkGgdkD
-.SkdgkgdkD.
-..SkkkkkD..
-...DDDDD...'''.split()
+SSSSSSSSS
+SkkkkkkkD
+SiGkiGkiD
+SiGkiGkiD
+SihkiGkiD
+SiikiikiD
+SiGkihkiD
+SiGkiGkiD
+SiGkiGkiD
+SiikiikiD
+SiGkiGkiD
+SidkidkiD
+SidkidkiD
+SkkkkkkkD
+SSSSSSSSS
+DDDDDDDDD'''.split()
+TALL = '''
+SSSSSSS
+SkkkkkD
+SkhGgkD
+SkGGgkD
+SkGggkD
+SkGgdkD
+SkkkkkD
+SkhGgkD
+SkGGgkD
+SkGggkD
+SkGgdkD
+SkkkkkD
+SkhGgkD
+SkGGgkD
+SkGggkD
+SkGgdkD
+SkgddkD
+SkkkkkD'''.split()
+SET = '''
+....SSSSSS....
+..SSkkkkkkSS..
+.SkkaaaaaakkS.
+.SkaaYYYYyakD.
+SkaaYYYYYyyakD
+SkaYYWzzYyyakD
+SkaYYWzzYyyakD
+SkaYYWzzYyyakD
+SkaYYWzzYyybkD
+SkaYYYYYyyybkD
+.SkayyyyyybkD.
+.SkkabbbbbkkD.
+..SDkkkkkkDD..
+....DDDDDD....'''.split()
 COIN = '''
 ....aaaaa....
 ..aanmmmmbb..
@@ -61,33 +83,48 @@ def dressed(c, m, seed, base=4, course=8, wide=15):
 
 
 def town_bank():
-    """Tall for its width, and every stone of it cut: a stepped gable to the street, one window that nobody gets an arm through, an oak door that
-    is mostly iron. What hangs by it says it all: a coin, and the seal on the paper that says whose."""
-    c, p = plot(3, 3, 27)
+    """Tall for its width, and every stone of it cut: corner stones from the foot to the shoulder, a floor of rooms over the counter, and a stepped
+    gable to the street with a coin set in it. Nobody gets an arm through the window below; the door is oak and mostly iron. What hangs by it says
+    the rest: a coin, and the seal on the paper that says whose."""
+    c, p = plot(3, 3, 53)
     yy, xx = grid_of(c)
     y, cx = p.y, p.door(1)
     dx = np.abs(xx - cx + .5)
-    # ---- the slates run back behind the gable
-    front, far, sun, lee = gable_front(c, cx, 18, 24, 12, .98)
-    for m, lit in ((sun, 4.4), (lee, 2.6)):
+    floor, steps = y - 43, [(y - 96, 5), (y - 88, 12), (y - 80, 19), (y - 72, 25)]
+    # ---- the slates run back behind the gable: what shows of them between its steps
+    front, far, sun, lee = gable_front(c, cx, y - 87, 23, 12, 1.14)
+    for m, lit in ((sun, 4.0), (lee, 2.4)):
         tiled(c, m, far, front - yy + 40, lit - far / 24 * .8, 801, 'slate', .6, SLATE)
-    c.rect(cx - 1, 6, cx, 7, C('slate', 5))
     # ---- the front, by steps up to its last stone
-    steps = [(14, 4), (20, 10), (26, 16), (32, 22), (38, 25)]
     face = np.zeros((c.h, c.w), bool)
     for top, half in steps:
         face |= (dx <= half) & (yy >= top)
     face &= yy <= y
-    dressed(c, face, 802)
+    dressed(c, face, 806)
+    # ---- the corner stones, a long one on a short one
+    for k, r in enumerate(range(y - 13, y - 71, -6)):
+        n = 7 - k % 2 * 3
+        for a, b, rim in ((cx - 25, cx - 26 + n, cx - 25 + n), (cx + 25 - n, cx + 24, cx + 24 - n)):
+            c.rect(a, r, b, r + 5, C(STONE, 5)); c.rect(a, r + 5, b, r + 5, C(STONE, 2)); c.rect(rim, r, rim, r + 5, C(STONE, 3))
     c.shade(face & (xx > cx + 17), -1)
-    cap = face & ~move(face, 0, 1)
-    c.fill(cap, STONE, 5); c.fill(move(cap, 0, 1) & face, STONE, np.where(xx < cx + 8, 5, 4)); c.fill(move(cap, 0, 2) & face, STONE, 2)
-    # a string course, and a foot to stand on
-    c.rect(cx - 25, 43, cx + 24, 44, C(STONE, 5)); c.rect(cx - 25, 45, cx + 24, 45, C(STONE, 2)); c.rect(cx + 14, 43, cx + 24, 44, C(STONE, 4))
+    # ---- a slab on each step, a hair wider than what carries it
+    within = 0
+    for top, half in steps:
+        for a, b in ((cx - half - 2, cx - within - 1), (cx + within, cx + half + 1)):
+            c.rect(a, top, b, top + 1, C(STONE, 5)); c.up(a, b, top); c.rect(a + (a < cx), top + 2, b - (b > cx), top + 2, C(STONE, 2))
+        c.rect(cx + max(within, 9), top + 1, cx + half + 1, top + 1, C(STONE, 4))
+        within = half
+    # a string course for the floor above to stand on, and a foot
+    c.rect(cx - 26, floor, cx + 25, floor + 1, C(STONE, 5)); c.up(cx - 26, cx + 25, floor); c.rect(cx - 25, floor + 2, cx + 24, floor + 2, C(STONE, 2)); c.rect(cx + 14, floor, cx + 25, floor + 1, C(STONE, 4))
     c.rect(cx - 26, y - 7, cx + 25, y, C(STONE, 3)); c.rect(cx - 26, y - 7, cx + 25, y - 7, C(STONE, 5)); c.rect(cx - 26, y - 2, cx + 25, y, C(STONE, 2))
     c.shade((yy > y - 8) & (yy <= y) & (xx > cx + 17) & (xx <= cx + 25), -1)
-    window(c, cx - 6, 24, ROUND, key=dict(DRESSED, S=C(STONE, 5), D=C(STONE, 2), k=C('iron', 0)))
-    window(c, cx - 24, y - 24, BARS, key=dict(DRESSED, S=C(STONE, 5), D=C(STONE, 2), i=C('iron', 3), k=C('iron', 0)))
+    cut = dict(DRESSED, S=C(STONE, 5), D=C(STONE, 2), k=C('iron', 0), i=C('iron', 3))
+    window(c, cx - 7, y - 86, SET, key=dict(cut, a=C('gold', 2), b=C('gold', 1), Y=C('gold', 4), W=C('gold', 5), y=C('gold', 3), z=C('gold', 2)))
+    for x in (cx - 15, cx + 8):
+        window(c, x, floor - len(TALL), TALL, key=cut)
+        for side in (x - 4, x + 7):
+            shutter(c, side, floor - len(TALL) + 1, len(TALL) - 1, 4, side < x, 'woad'); c.shade((xx >= side) & (xx < side + 4) & (yy > floor - len(TALL)) & (yy < floor), -1)
+    window(c, cx - 21, y - 24, BARS, key=cut)
     # ---- the door, two steps up
     d = guard_door(c, cx, y - 4, 'oak')
     x0, top, x1, foot = d
@@ -110,31 +147,33 @@ def town_bank():
 
 
 def raised_town_bank():
-    """As far as the masons have got: cut stone to the height of the door, poles and boards to go on from, the next blocks waiting."""
+    """As far as the masons have got: cut stone to the height of the door, two floors of poles and boards to go on from, the next blocks waiting."""
     from ruins import close, ladder, pale, standing
-    c, p = plot(3, 3, 27)
+    c, p = plot(3, 3, 53)
     yy, xx = grid_of(c)
     c.gaps, c.dim, c.flat = (), np.zeros((c.h, c.w), bool), np.zeros((c.h, c.w), bool)
     y, cx = p.y, p.door(1)
     for x in (cx - 20, cx + 17):                                              # the poles behind, and what they carry
-        pale(c, x, y - 62, x, y - 10, 3, True)
-    pale(c, cx - 26, y - 46, cx + 24, y - 46, 3, True)
+        pale(c, x, y - 94, x, y - 10, 3, True)
+    for r in (y - 79, y - 46):
+        pale(c, cx - 26, r, cx + 24, r, 3, True)
     up = np.where(xx < cx - 17, 34, np.where(xx < cx - 9, 26, np.where(xx < cx + 9, 0, np.where(xx < cx + 16, 26, 18))))
     wall = (xx >= cx - 25) & (xx <= cx + 24) & (yy <= y) & (yy > y - up)
     c.fill((np.abs(xx - cx + .5) < 10) & (yy > y - 26) & (yy <= y), 'earth', np.where(yy > y - 6, 2, 0))
-    dressed(c, wall, 802)
+    dressed(c, wall, 806)
     c.shade(wall & (xx > cx + 17), -1); c.fill(wall & ~move(wall, 0, 1), STONE, 5)
     c.rect(cx - 26, y - 7, cx - 10, y, C(STONE, 3)); c.rect(cx - 26, y - 7, cx - 10, y - 7, C(STONE, 5)); c.rect(cx + 9, y - 7, cx + 25, y, C(STONE, 3)); c.rect(cx + 9, y - 7, cx + 25, y - 7, C(STONE, 5))
     c.outline()
     def boards(one):
-        pale(one, cx - 27, y - 30, cx + 26, y - 30, 4)
+        for r in (y - 63, y - 30):
+            pale(one, cx - 27, r, cx + 26, r, 4)
         for x in (cx - 27, cx + 24):
-            pale(one, x, y - 58, x, y, 3)
+            pale(one, x, y - 90, x, y, 3)
     def blocks(one):
-        for a, b in ((cx - 24, y), (cx - 13, y), (cx - 19, y - 7)):
+        for a, b in ((cx - 24, y), (cx - 13, y), (cx - 19, y - 7), (cx + 4, y - 64)):
             one.rect(a, b - 6, a + 10, b, C(STONE, 4)); one.rect(a, b - 6, a + 10, b - 5, C(STONE, 5)); one.rect(a, b, a + 10, b, C(STONE, 1)); one.rect(a + 10, b - 5, a + 10, b, C(STONE, 2))
     standing(c, boards); standing(c, blocks)
-    ladder(c, cx + 10, y, y - 40)
+    ladder(c, cx - 11, y - 31, y - 73, -.16); ladder(c, cx + 10, y, y - 40)
     close(c, p)
     return c, p.facts()
 

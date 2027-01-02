@@ -24,17 +24,19 @@ const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep
 ## field, the road and the wall (the town map's, its gate on the road); the
 ## lane between the two cottages and their gardens; the yard behind the
 ## house by the inn; the meadow by the east lawn's garden; the field between
-## that garden (and Mirelle's bank) and the river, below where one practises
-## (PracticeGround) and a column short of the water (a cow is wider than its cell:
-## on the last column its tail stood in the river), till the guardhouse has it.
+## that garden (and Mirelle's bank) and the river, a row clear of the straw man
+## one practises on (Yards.DUMMY) and a column short of the water (a cow is wider
+## than its cell: on the last column its tail stood in the river), till the
+## guardhouse has it.
 const MARENS_YARD := Rect2i(18, 4, 8, 2)
 const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(62, 29, 3, 3)
-## Where the sheep graze once the Royal Gardens have their meadow: before the house above.
-const ABOVE_THE_GARDENS := Rect2i(50, 26, 9, 2)
+const RIVER_FIELD := Rect2i(62, 30, 3, 2)
+## Where the sheep graze once the Royal Gardens have their meadow: before the house
+## above, as far as the bank would hide them.
+const ABOVE_THE_GARDENS := Rect2i(50, 26, 7, 2)
 
 ## Each animal by hand: its sheet, its patch and the age it comes at.
 const HERD := [
