@@ -32,6 +32,8 @@ const HIGH := 2.4
 static var at := ""
 
 var trades: Array = Trades.all()
+## Over the pack, leafing past the first page or the last goes on to its next ribbon: told which way.
+var beyond: Callable
 ## What can be looked at on these pages: {at, ring, name, words, foot}, its middle and how far round it
 ## the pen goes.
 var rows: Array[Dictionary] = []
@@ -340,7 +342,12 @@ func _command(event: InputEvent) -> Callable:
 
 
 func _leaf(by: int) -> void:
-	_leaf_to(wrapi(trades.find_custom(func(one: Dictionary) -> bool: return one["id"] == at) + by, 0, trades.size()))
+	var to := trades.find_custom(func(one: Dictionary) -> bool: return one["id"] == at) + by
+	if beyond.is_valid() and to != clampi(to, 0, trades.size() - 1):
+		close()
+		beyond.call(by)
+		return
+	_leaf_to(wrapi(to, 0, trades.size()))
 
 
 func _leaf_to(index: int) -> void:

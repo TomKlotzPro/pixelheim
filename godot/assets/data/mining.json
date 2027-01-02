@@ -27,13 +27,13 @@
       "count": [2, 3, 5]
     },
     {"id": "ember", "name": "Warm rock", "mapId": "overworld", "rock": "ember", "at": [[30, 10], [40, 8], [53, 8]], "gives": "ember_shard", "count": [2, 4, 6]},
-    {"id": "ice", "name": "Blue ice", "mapId": "icecave", "rock": "ice", "at": [[28, 23], [5, 3], [10, 24]], "gives": "frost_lily", "count": [1, 2, 4]},
+    {"id": "ice", "name": "Blue ice", "mapId": "icecave", "rock": "ice", "at": [[28, 23], [5, 3], [12, 23]], "gives": "frost_lily", "count": [1, 2, 4]},
     {
       "id": "sea",
       "name": "Sea rock",
       "mapId": "seacave",
       "rock": "sea",
-      "at": [[25, 21], [11, 24], [40, 18]],
+      "at": [[25, 21], [11, 23], [40, 18]],
       "gives": "sea_glass",
       "also": "pearl",
       "count": [2, 4, 6]
@@ -64,8 +64,8 @@
       "name": "The heart of Blackiron",
       "mapId": "shafts",
       "rock": "black_seam",
-      "at": [[11, 26]],
-      "stands": [10, 27],
+      "at": [[10, 26]],
+      "stands": [9, 27],
       "gives": "blackiron_ore",
       "count": [0, 7, 10]
     }

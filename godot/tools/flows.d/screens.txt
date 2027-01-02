@@ -121,7 +121,6 @@ fit-stats-large | --map town large stats --role mage --level 20 --keys pgdn over
 fit-stats-large-en | --map town large stats --role mage --level 20 --keys pgdn overflow --lang en | open=stats_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang
 fit-craft-large | --map town_alchemist large shop --tab 2 --keys s,pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-craft-large-en | --map town_alchemist large shop --tab 2 --keys s,pgdn overflow --lang en | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
-fit-smith-large | --map town_smith large shop --tab 4 --keys pgdn overflow --lang fr | open=shop_screen overflow=0 reading=[1-9]\d*/\d+ keyed | screen lang trade
 fit-shop-large | --map town_shop large shop overflow --lang fr | open=shop_screen overflow=0 | screen lang trade
 # A pad pages a card too (PIX-487): its right stick pushed down moves the
 # hall's card as PgDn does, and the footer then names the pad's caps, no

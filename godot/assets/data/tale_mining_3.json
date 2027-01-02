@@ -25,14 +25,14 @@
       "do": "own",
       "text": "Find where the seam comes from, down the shaft: lower, and to the left",
       "hint": "Three generations have looked for it. Garrick is down there already, pretending he isn't.",
-      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
+      "at": {"mapId": "shafts", "cell": [11, 27], "within": 2}
     },
     {
       "id": "heart",
       "do": "own",
       "text": "Go and see where the light comes from",
       "hint": "There is a light behind the block. There is no reason for a light to be there.",
-      "at": {"mapId": "shafts", "cell": [12, 27], "within": 2}
+      "at": {"mapId": "shafts", "cell": [11, 27], "within": 2}
     },
     {
       "id": "tell",
@@ -44,7 +44,7 @@
         "(He sits down. Nobody here has ever seen him sit down.) So that's where it was.",
         "Put your name on the gallery. No, higher. People ought to have to look up."
       ],
-      "at": {"mapId": "shafts", "cell": [10, 27]}
+      "at": {"mapId": "shafts", "cell": [9, 27]}
     }
   ],
   "talk": {

@@ -670,7 +670,9 @@ func _command(event: InputEvent) -> Callable:
 func _switch(index: int) -> void:
 	index = wrapi(index, 0, TABS.size())
 	if TABS[index][0] == "trades":
-		open_over(TradesScreen.new())
+		var notebook := TradesScreen.new()
+		notebook.beyond = func(way: int) -> void: _switch(index + way)
+		open_over(notebook)
 		return
 	tab = index
 	selected = 0

@@ -20,4 +20,6 @@ trades-helm | --map town_smith --taken garrick_helm --bench smithing:6:blackiron
 trades-home | --map town_house home --mode workbench | open=bench_screen bench=.* | trade rooms
 # The notebook from the pack's last ribbon, over the pack, and a page further on.
 trades-book | --map town_smith inventory --tab trades --keys d | open=inventory_screen notebook=woodcutting.* | trade screen
+# Leafed back past its first page, one is at the pack again, on the ribbon before.
+trades-book-past | --map town_smith inventory --tab trades --keys a,a,wait | open=inventory_screen notebook= | trade screen
 trades-book-chalk | --map town_smith --notebook mining | open=trades_screen notebook=mining.0.0.nobody | trade screen

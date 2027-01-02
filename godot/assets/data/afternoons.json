@@ -126,9 +126,9 @@
     "court:eggs:yours": {
       "title": "The eggs are out there",
       "step": "Find the eggs in Ana's flowers",
-      "at": [10, 14],
+      "at": [11, 13],
       "do": "search",
-      "folk": [{"who": "villager_ana", "x": 10, "y": 13, "face": "down"}, {"who": "settler_tomas", "x": 9, "y": 14, "face": "right"}],
+      "folk": [{"who": "villager_ana", "x": 14, "y": 12, "face": "left"}, {"who": "settler_tomas", "x": 15, "y": 12, "face": "left"}],
       "lines": [
         "You said they're mine. Well, she's laid five, and she won't tell me where. Majesty, you've younger knees.",
         "(Behind her, loudly.) I'm only here to count."
@@ -151,7 +151,7 @@
     "court:eggs:gate": {
       "title": "A gate, and nobody through it",
       "step": "Bring the hen home by the new gate",
-      "at": [10, 14],
+      "at": [11, 13],
       "do": "hen",
       "folk": [{"who": "villager_ana", "x": 15, "y": 14, "face": "left"}, {"who": "settler_tomas", "x": 9, "y": 12, "face": "right"}],
       "lines": [
