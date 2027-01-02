@@ -155,16 +155,28 @@ static func offered(state: GameStateScript) -> String:
 
 
 ## The next piece whoever teaches a trade would have the hero make (a tale's `trade`:
-## {id, step}), "" for none: the one of the step after theirs, at any time, beside the
-## one tale of the day, and not asked twice of a day.
+## {id, step}), "" for none: the one that is `_due`, at any time, beside the one tale of
+## the day, and not asked twice of a day.
 static func lesson(npc_id: String, state: GameStateScript) -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
 	for tale: Dictionary in all().filter(func(one: Dictionary) -> bool: return held in ["", one["id"]]):
 		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
-				and Trades.is_open(tale["trade"]["id"]) and int(tale["trade"]["step"]) == Trades.step(tale["trade"]["id"], state.hero) + 1 and _met(tale["id"], tale.get("when", []), state):
+				and Trades.is_open(tale["trade"]["id"]) and _due(tale["trade"], state) and _met(tale["id"], tale.get("when", []), state):
 			return tale["id"]
 	return ""
+
+
+## Whether the piece that gives this step is the hero's next: the one of the step after
+## theirs. A trade a save of before knew as well as another (Trades' `from`) has all of
+## its own still to show, in their order: nobody ever asked for them.
+static func _due(gives: Dictionary, state: GameStateScript) -> bool:
+	var after := int(gives["step"]) - 1 - Trades.step(gives["id"], state.hero)
+	if not Trades.by_id(gives["id"]).has("from"):
+		return after == 0
+	return after <= 0 and all().all(func(tale: Dictionary) -> bool:
+		var other: Dictionary = tale.get("trade", {})
+		return other.get("id", "") != gives["id"] or int(other["step"]) >= int(gives["step"]) or told(tale["id"], state))
 
 
 ## Whoever a tale under way may have need of today: those its beat is with, its
@@ -214,6 +226,9 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		if state.progression.tracked == KEY + id:
 			state.progression.tracked = ""
 		var lifts: Dictionary = by_id(id).get("trade", {})
+		if not lifts.is_empty() and int(lifts["step"]) <= Trades.step(lifts["id"], state.hero):
+			# Theirs already, from a save of before: a story, and no seal.
+			lifts = {}
 		if not lifts.is_empty():
 			Trades.lift(lifts["id"], int(lifts["step"]), state.hero)
 			Trades.fresh = lifts

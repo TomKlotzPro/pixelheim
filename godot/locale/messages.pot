@@ -2653,11 +2653,23 @@ msgid "+10% gold: kills, quests, sales, tips"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A Chair for Old Tomas"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A Deepwood pike, and it knows it. It took your bait out of pity. Cooks like any fresh fish, which it would hate to hear."
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "A Door for the Hall"
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "A Ploughshare for Bram"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "A Straight Beam"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -3510,6 +3522,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Every step rings. Sneaking is for other people. Crafted, never sold."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Everybody will put a hand on it, and nobody will look. It doesn't make a sound about that either."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4386,6 +4402,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Oak Wood"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Oak, and straight. There isn't a second one in the village to compare it with."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5282,6 +5302,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Thornwood Bow"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Three legs, and not a wobble between them. He won't know what to say, and will say it."
 msgstr ""
 
 #: assets/data/catalog.json
@@ -19729,6 +19753,10 @@ msgid "Loaves, cheese and stew. I was up before the rooster, so mind your manner
 msgstr ""
 
 #: assets/data/economy.json
+msgid "Made at Gudrun's trestle, by the guildhall"
+msgstr ""
+
+#: assets/data/economy.json
 msgid "Maud"
 msgstr ""
 
@@ -22649,6 +22677,10 @@ msgid "Three legs and an opinion. So far it has thrown everybody but Tomas."
 msgstr ""
 
 #: assets/data/homes_lane.json
+msgid "Three legs, and the floor is where they think it is. He's looked under it twice."
+msgstr ""
+
+#: assets/data/homes_lane.json
 msgid "Woad comes out yellow, goes green, then blue. The air does it, and has never sent a bill."
 msgstr ""
 
@@ -23526,6 +23558,66 @@ msgstr ""
 
 #: assets/data/jewels.json
 msgid "Where a harbour buys its lamp oil."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "(She holds the shaving up to the light.) One piece."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "(She lets her weight down the string. It hangs.) Straight."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "(She looks at it from the left. Then from further left.)"
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "A straight one. Nobody believes me, but that's the hard one."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "Hm. I can still see my pencil on both sides."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "It'll stand. I'd sit on it. I'd sit slowly."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "Nearly is a word for weather."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "Now the saw. Lean it, and it goes. The line's the line."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "Once more. It's only just stopped being a tree."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "One breath, from end to end. Hold it. Ease off for the knots."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "That's the knot. It was there before you."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "That's the one. Three knocks. I'm listening to the third."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "The line's over there."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "Three tenons. One of them fits. Two of them nearly do."
+msgstr ""
+
+#: assets/data/joinery.json
+msgid "You breathed."
 msgstr ""
 
 #: assets/data/leaning.json
@@ -43720,6 +43812,158 @@ msgstr ""
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr ""
 
+#: assets/data/tale_joinery_1.json
+msgid "\"It doesn't wobble.\" That's the best he gives. He gave me \"it's a door\" once, for a door."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "(He sits. He gets up. He sits.) It doesn't wobble."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "(It is an accusation.)"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Go and tell Gudrun what he said"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "He isn't standing up in the meantime. That's rather what it's for."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "How tall does he sit?"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "I've turned it round, I've leaned on it, I've read on it. It's only a good chair. I'll find something."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Like that. (She holds out a length of string, knotted once.) The trestle's there. The ash is mine, this once."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Make a chair at Gudrun's trestle, and take it to Old Tomas"
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Make him one he can't say a word against. Three legs. I'm not a monster."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Old Tomas sat down, got up, and sat down again. It doesn't wobble."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "Old Tomas's chair has three legs and a reason. He won't hear a word against it."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "She'll want the exact words."
+msgstr ""
+
+#: assets/data/tale_joinery_1.json
+msgid "The trestle stands by the guildhall's door."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "(You lift, she holds, and there goes the morning.) (She lets the weight down. It hangs. She looks at it.) Straight."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "A beam. A straight one. It has never met one. You'll find the oak by the trestle."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Across the road, by the bakery: that wall."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Another day. (She looks at the wall.) You heard. Another day."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "I'd got used to it. I walk a bit to the left now, all the time. I'll have to have that seen to."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Let's touch that wall."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "Make a straight beam at Gudrun's trestle, and bring it to her"
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "People lean on that wall now. Nine years I kept them off it, and now they lean."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "That wall. Nine years I've told people not to touch that wall. (She winds up her string.)"
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "The Wall One Doesn't Touch"
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "The wall by the bakery stands up by itself. Gudrun still walks a bit to the left of it."
+msgstr ""
+
+#: assets/data/tale_joinery_2.json
+msgid "What does it want?"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "Every door I ever hung says something. Yours has the manners to keep it to itself."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "Everybody puts their hand on a door."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "I go through it some evenings when I've no business inside. Don't tell the guilds."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "It has one already"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "It has something in the way. Listen to it, when you go in. Then make me one you don't hear."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "It'll tell me when you're back. It tells me when anybody does anything."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "Make the hall a door at Gudrun's trestle, and bring it to her"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "She hangs it herself. She wouldn't sleep."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "The Door of the Hall"
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "The guildhall's door is yours. Everybody puts a hand on it, and nobody hears it."
+msgstr ""
+
+#: assets/data/tale_joinery_3.json
+msgid "The hall wants a door. Doors are the hardest. Nobody looks at a beam."
+msgstr ""
+
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
 msgstr ""
@@ -47449,6 +47693,10 @@ msgid "Barley ale"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Beeswax"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Bertil's spare axe"
 msgstr ""
 
@@ -47470,6 +47718,10 @@ msgstr ""
 
 #: assets/data/trades.json
 msgid "Curled up tight. It isn't coming out."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Everybody puts their hand on your door and nobody notices it. That's the trade."
 msgstr ""
 
 #: assets/data/trades.json
@@ -47509,6 +47761,10 @@ msgid "I've nothing left to teach you but sitting down. I'm still learning that.
 msgstr ""
 
 #: assets/data/trades.json
+msgid "It doesn't wobble. I've sat on chairs by people with certificates."
+msgstr ""
+
+#: assets/data/trades.json
 msgid "It was green when nobody was there to say so."
 msgstr ""
 
@@ -47521,7 +47777,19 @@ msgid "Joinery"
 msgstr ""
 
 #: assets/data/trades.json
+msgid "Lampblack"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Linseed oil"
+msgstr ""
+
+#: assets/data/trades.json
 msgid "Look up before you look at the axe. The tree's told you already."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Madder"
 msgstr ""
 
 #: assets/data/trades.json
@@ -47538,6 +47806,14 @@ msgstr ""
 
 #: assets/data/trades.json
 msgid "Mining"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Not for somebody else, not like that. Back in the fire."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Not for somebody else, not like that. There's more wood."
 msgstr ""
 
 #: assets/data/trades.json
@@ -47562,6 +47838,10 @@ msgstr ""
 
 #: assets/data/trades.json
 msgid "Pike's other ferry"
+msgstr ""
+
+#: assets/data/trades.json
+msgid "Pine tar"
 msgstr ""
 
 #: assets/data/trades.json
@@ -47614,6 +47894,10 @@ msgstr ""
 
 #: assets/data/trades.json
 msgid "Ten the same, and you couldn't find the first. Neither could I. I looked."
+msgstr ""
+
+#: assets/data/trades.json
+msgid "That wall's straight. I still walk a bit to the left of it."
 msgstr ""
 
 #: assets/data/trades.json
@@ -51044,6 +51328,30 @@ msgstr ""
 msgid "Washed ashore"
 msgstr ""
 
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "hold to push"
+msgstr ""
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "hold to saw"
+msgstr ""
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "knock"
+msgstr ""
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "lean it"
+msgstr ""
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "try it"
+msgstr ""
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "turn it"
+msgstr ""
+
 #: scripts/features/trade_mine/mine_screen.gd
 msgid "along the rock"
 msgstr ""
@@ -51134,10 +51442,6 @@ msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
 msgid "Make it well once where %s works. After that it can be made here."
-msgstr ""
-
-#: scripts/features/trades/bench_screen.gd
-msgid "Not for somebody else, not like that. Back in the fire."
 msgstr ""
 
 #: scripts/features/trades/bench_screen.gd
@@ -51990,6 +52294,10 @@ msgstr ""
 
 #: scripts/journal_postmarks.gd
 msgid "First stamped on day %d."
+msgstr ""
+
+#: scripts/journal_postmarks.gd
+msgid "Gudrun's trestle, Joinery %d"
 msgstr ""
 
 #: scripts/journal_postmarks.gd
@@ -53989,7 +54297,15 @@ msgid "caught fishing at %s"
 msgstr ""
 
 #: scripts/state/economy.gd
+msgid "dug in %s"
+msgstr ""
+
+#: scripts/state/economy.gd
 msgid "every time"
+msgstr ""
+
+#: scripts/state/economy.gd
+msgid "felled in %s"
 msgstr ""
 
 #: scripts/state/economy.gd

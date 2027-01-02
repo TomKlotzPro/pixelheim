@@ -2653,12 +2653,24 @@ msgid "+10% gold: kills, quests, sales, tips"
 msgstr "+10 % d'or : combats, quêtes, ventes, pourboires"
 
 #: assets/data/catalog.json
+msgid "A Chair for Old Tomas"
+msgstr "Une chaise pour le vieux Tomas"
+
+#: assets/data/catalog.json
 msgid "A Deepwood pike, and it knows it. It took your bait out of pity. Cooks like any fresh fish, which it would hate to hear."
 msgstr "Un brochet des Bois-Profonds, et il le sait. Il a mordu à votre appât par pitié. Se cuisine comme n'importe quel poisson frais, ce qu'il détesterait entendre."
 
 #: assets/data/catalog.json
+msgid "A Door for the Hall"
+msgstr "Une porte pour la maison des métiers"
+
+#: assets/data/catalog.json
 msgid "A Ploughshare for Bram"
 msgstr "Un soc pour Bram"
+
+#: assets/data/catalog.json
+msgid "A Straight Beam"
+msgstr "Une poutre droite"
 
 #: assets/data/catalog.json
 msgid "A Sword for Nobody in Particular"
@@ -3511,6 +3523,10 @@ msgstr "Chaque page du codex, remplie."
 #: assets/data/catalog.json
 msgid "Every step rings. Sneaking is for other people. Crafted, never sold."
 msgstr "Chaque pas résonne. La discrétion, c'est pour les autres. Fait main, jamais en vente."
+
+#: assets/data/catalog.json
+msgid "Everybody will put a hand on it, and nobody will look. It doesn't make a sound about that either."
+msgstr "Tout le monde y mettra la main, et personne ne la regardera. Elle n'en fait pas de bruit non plus."
 
 #: assets/data/catalog.json
 msgid "Everything they touch keeps dying"
@@ -4387,6 +4403,10 @@ msgstr "De temps en temps, elle demande encore le mot de passe. Personne ne le c
 #: assets/data/catalog.json
 msgid "Oak Wood"
 msgstr "Bois de chêne"
+
+#: assets/data/catalog.json
+msgid "Oak, and straight. There isn't a second one in the village to compare it with."
+msgstr "Du chêne, et droit. Il n'y en a pas deux au village pour comparer."
 
 #: assets/data/catalog.json
 msgid "Obsidian Blade"
@@ -5283,6 +5303,10 @@ msgstr "Chaussons de la troisième garde"
 #: assets/data/catalog.json
 msgid "Thornwood Bow"
 msgstr "Arc d'épineux"
+
+#: assets/data/catalog.json
+msgid "Three legs, and not a wobble between them. He won't know what to say, and will say it."
+msgstr "Trois pieds, et pas un qui boite. Il ne saura pas quoi dire, et il le dira."
 
 #: assets/data/catalog.json
 msgid "Thursday Billhook"
@@ -19729,6 +19753,10 @@ msgid "Loaves, cheese and stew. I was up before the rooster, so mind your manner
 msgstr "Pains, fromage et ragoût. J'étais debout avant le coq, alors soyez aimable."
 
 #: assets/data/economy.json
+msgid "Made at Gudrun's trestle, by the guildhall"
+msgstr "Se fait au tréteau de Gudrun, devant la maison des métiers"
+
+#: assets/data/economy.json
 msgid "Maud"
 msgstr "Maud"
 
@@ -22649,6 +22677,10 @@ msgid "Three legs and an opinion. So far it has thrown everybody but Tomas."
 msgstr "Trois pieds et des opinions. À ce jour, elle a jeté tout le monde par terre, sauf Tomas."
 
 #: assets/data/homes_lane.json
+msgid "Three legs, and the floor is where they think it is. He's looked under it twice."
+msgstr "Trois pieds, et le sol est bien là où ils le croient. Il a regardé dessous deux fois."
+
+#: assets/data/homes_lane.json
 msgid "Woad comes out yellow, goes green, then blue. The air does it, and has never sent a bill."
 msgstr "Le pastel sort du bain jaune, passe au vert, puis au bleu. C'est l'air qui fait tout, et il n'a jamais envoyé de facture."
 
@@ -23527,6 +23559,66 @@ msgstr "Ce que l'eau a rendu"
 #: assets/data/jewels.json
 msgid "Where a harbour buys its lamp oil."
 msgstr "Là où un port achète son huile de lampe."
+
+#: assets/data/joinery.json
+msgid "(She holds the shaving up to the light.) One piece."
+msgstr "(Elle lève le copeau vers la lumière.) D'un seul tenant."
+
+#: assets/data/joinery.json
+msgid "(She lets her weight down the string. It hangs.) Straight."
+msgstr "(Elle laisse descendre son plomb. Il pend.) Droit."
+
+#: assets/data/joinery.json
+msgid "(She looks at it from the left. Then from further left.)"
+msgstr "(Elle regarde par la gauche. Puis d'un peu plus à gauche.)"
+
+#: assets/data/joinery.json
+msgid "A straight one. Nobody believes me, but that's the hard one."
+msgstr "Une ligne droite. Personne ne me croit, mais c'est la plus dure."
+
+#: assets/data/joinery.json
+msgid "Hm. I can still see my pencil on both sides."
+msgstr "Hm. Je vois encore mon crayon des deux côtés."
+
+#: assets/data/joinery.json
+msgid "It'll stand. I'd sit on it. I'd sit slowly."
+msgstr "Ça tiendra. Je m'assiérais dessus. Doucement."
+
+#: assets/data/joinery.json
+msgid "Nearly is a word for weather."
+msgstr "Presque, c'est bon pour la météo."
+
+#: assets/data/joinery.json
+msgid "Now the saw. Lean it, and it goes. The line's the line."
+msgstr "La scie, maintenant. Penchez, elle suit. Le trait, c'est le trait."
+
+#: assets/data/joinery.json
+msgid "Once more. It's only just stopped being a tree."
+msgstr "Encore une fois. C'était un arbre il y a cinq minutes."
+
+#: assets/data/joinery.json
+msgid "One breath, from end to end. Hold it. Ease off for the knots."
+msgstr "Un seul souffle, d'un bout à l'autre. Tenez. Ralentissez aux nœuds."
+
+#: assets/data/joinery.json
+msgid "That's the knot. It was there before you."
+msgstr "Ça, c'est le nœud. Il était là avant vous."
+
+#: assets/data/joinery.json
+msgid "That's the one. Three knocks. I'm listening to the third."
+msgstr "C'est celui-là. Trois coups. Moi, j'écoute le troisième."
+
+#: assets/data/joinery.json
+msgid "The line's over there."
+msgstr "Le trait est par là."
+
+#: assets/data/joinery.json
+msgid "Three tenons. One of them fits. Two of them nearly do."
+msgstr "Trois tenons. Un qui va. Deux qui vont presque."
+
+#: assets/data/joinery.json
+msgid "You breathed."
+msgstr "Vous avez respiré."
 
 #: assets/data/leaning.json
 msgid "(He fell on a siege engine once. They buried the engine.)"
@@ -43720,6 +43812,158 @@ msgstr "Vous comprenez les marteaux. (Le gris s'en va par la cheminée.)"
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr "Tu ne demanderas pas à l'oie ? …Bon. (Elle se sent déjà mieux.)"
 
+#: assets/data/tale_joinery_1.json
+msgid "\"It doesn't wobble.\" That's the best he gives. He gave me \"it's a door\" once, for a door."
+msgstr "« Elle ne boite pas. » Il ne fait pas mieux. Une fois, pour une porte, j'ai eu « c'est une porte »."
+
+#: assets/data/tale_joinery_1.json
+msgid "(He sits. He gets up. He sits.) It doesn't wobble."
+msgstr "(Il s'assied. Il se lève. Il s'assied.) Elle ne boite pas."
+
+#: assets/data/tale_joinery_1.json
+msgid "(It is an accusation.)"
+msgstr "(C'est un reproche.)"
+
+#: assets/data/tale_joinery_1.json
+msgid "Go and tell Gudrun what he said"
+msgstr "Répéter à Gudrun ce qu'il a dit"
+
+#: assets/data/tale_joinery_1.json
+msgid "He isn't standing up in the meantime. That's rather what it's for."
+msgstr "Il ne reste pas debout en attendant. Une chaise, c'est un peu fait pour ça."
+
+#: assets/data/tale_joinery_1.json
+msgid "How tall does he sit?"
+msgstr "Il est grand, assis ?"
+
+#: assets/data/tale_joinery_1.json
+msgid "I've turned it round, I've leaned on it, I've read on it. It's only a good chair. I'll find something."
+msgstr "Je l'ai retournée, je m'y suis balancé, j'y ai lu. C'est juste une bonne chaise. Je trouverai bien quelque chose."
+
+#: assets/data/tale_joinery_1.json
+msgid "Like that. (She holds out a length of string, knotted once.) The trestle's there. The ash is mine, this once."
+msgstr "Comme ça. (Elle tend un bout de ficelle, un nœud dedans.) Le tréteau est là. Le frêne est pour moi, cette fois."
+
+#: assets/data/tale_joinery_1.json
+msgid "Make a chair at Gudrun's trestle, and take it to Old Tomas"
+msgstr "Faire une chaise au tréteau de Gudrun, et la porter au vieux Tomas"
+
+#: assets/data/tale_joinery_1.json
+msgid "Make him one he can't say a word against. Three legs. I'm not a monster."
+msgstr "Faites-lui-en une où il n'ait rien à redire. Trois pieds. Je ne suis pas un monstre."
+
+#: assets/data/tale_joinery_1.json
+msgid "Old Tomas sat down, got up, and sat down again. It doesn't wobble."
+msgstr "Le vieux Tomas s'est assis, s'est levé, s'est rassis. Elle ne boite pas."
+
+#: assets/data/tale_joinery_1.json
+msgid "Old Tomas's chair has three legs and a reason. He won't hear a word against it."
+msgstr "La chaise du vieux Tomas a trois pieds et une raison. Il ne veut pas entendre un mot contre elle."
+
+#: assets/data/tale_joinery_1.json
+msgid "She'll want the exact words."
+msgstr "Elle voudra les mots exacts."
+
+#: assets/data/tale_joinery_1.json
+msgid "The trestle stands by the guildhall's door."
+msgstr "Le tréteau est devant la porte de la maison des métiers."
+
+#: assets/data/tale_joinery_2.json
+msgid "(You lift, she holds, and there goes the morning.) (She lets the weight down. It hangs. She looks at it.) Straight."
+msgstr "(Vous portez, elle tient, et la matinée y passe.) (Elle laisse descendre le plomb. Il pend. Elle le regarde.) Droit."
+
+#: assets/data/tale_joinery_2.json
+msgid "A beam. A straight one. It has never met one. You'll find the oak by the trestle."
+msgstr "Une poutre. Droite. Il n'en a jamais rencontré. Le chêne est près du tréteau."
+
+#: assets/data/tale_joinery_2.json
+msgid "Across the road, by the bakery: that wall."
+msgstr "De l'autre côté de la route, à la boulangerie : ce mur-là."
+
+#: assets/data/tale_joinery_2.json
+msgid "Another day. (She looks at the wall.) You heard. Another day."
+msgstr "Un autre jour. (Elle regarde le mur.) Tu as entendu. Un autre jour."
+
+#: assets/data/tale_joinery_2.json
+msgid "I'd got used to it. I walk a bit to the left now, all the time. I'll have to have that seen to."
+msgstr "Je m'y étais faite. Je marche un peu à gauche, maintenant, tout le temps. Il va falloir soigner ça."
+
+#: assets/data/tale_joinery_2.json
+msgid "Let's touch that wall."
+msgstr "On va toucher ce mur."
+
+#: assets/data/tale_joinery_2.json
+msgid "Make a straight beam at Gudrun's trestle, and bring it to her"
+msgstr "Faire une poutre droite au tréteau de Gudrun, et la lui apporter"
+
+#: assets/data/tale_joinery_2.json
+msgid "People lean on that wall now. Nine years I kept them off it, and now they lean."
+msgstr "Les gens s'adossent à ce mur, maintenant. Neuf ans que je les en éloigne, et voilà, ils s'adossent."
+
+#: assets/data/tale_joinery_2.json
+msgid "That wall. Nine years I've told people not to touch that wall. (She winds up her string.)"
+msgstr "Ce mur. Neuf ans que je dis aux gens de ne pas toucher à ce mur. (Elle enroule sa ficelle.)"
+
+#: assets/data/tale_joinery_2.json
+msgid "The Wall One Doesn't Touch"
+msgstr "Le mur qu'on ne touche pas"
+
+#: assets/data/tale_joinery_2.json
+msgid "The wall by the bakery stands up by itself. Gudrun still walks a bit to the left of it."
+msgstr "Le mur de la boulangerie tient debout tout seul. Gudrun marche encore un peu à sa gauche."
+
+#: assets/data/tale_joinery_2.json
+msgid "What does it want?"
+msgstr "Qu'est-ce qu'il lui faut ?"
+
+#: assets/data/tale_joinery_3.json
+msgid "(She opens it. She shuts it. Not a sound.) Again. (She does it eleven times.)"
+msgstr "(Elle l'ouvre. Elle la ferme. Pas un bruit.) Encore. (Elle le fait onze fois.)"
+
+#: assets/data/tale_joinery_3.json
+msgid "Every door I ever hung says something. Yours has the manners to keep it to itself."
+msgstr "Toutes les portes que j'ai posées disent quelque chose. La vôtre a la politesse de le garder pour elle."
+
+#: assets/data/tale_joinery_3.json
+msgid "Everybody puts their hand on a door."
+msgstr "Une porte, tout le monde y met la main."
+
+#: assets/data/tale_joinery_3.json
+msgid "I go through it some evenings when I've no business inside. Don't tell the guilds."
+msgstr "Certains soirs, je la passe sans rien avoir à faire dedans. Ne le répétez pas aux métiers."
+
+#: assets/data/tale_joinery_3.json
+msgid "It has one already"
+msgstr "Il y en a déjà une"
+
+#: assets/data/tale_joinery_3.json
+msgid "It has something in the way. Listen to it, when you go in. Then make me one you don't hear."
+msgstr "Il y a quelque chose dans le passage. Écoutez-la, en entrant. Et faites-m'en une qu'on n'entend pas."
+
+#: assets/data/tale_joinery_3.json
+msgid "It'll tell me when you're back. It tells me when anybody does anything."
+msgstr "Elle me dira quand vous reviendrez. Elle me dit tout ce que font les gens."
+
+#: assets/data/tale_joinery_3.json
+msgid "Make the hall a door at Gudrun's trestle, and bring it to her"
+msgstr "Faire la porte au tréteau de Gudrun, et la lui apporter"
+
+#: assets/data/tale_joinery_3.json
+msgid "She hangs it herself. She wouldn't sleep."
+msgstr "Elle la pose elle-même. Sinon elle n'en dormirait pas."
+
+#: assets/data/tale_joinery_3.json
+msgid "The Door of the Hall"
+msgstr "La porte des métiers"
+
+#: assets/data/tale_joinery_3.json
+msgid "The guildhall's door is yours. Everybody puts a hand on it, and nobody hears it."
+msgstr "La porte de la maison des métiers est de vous. Tout le monde y met la main, et personne ne l'entend."
+
+#: assets/data/tale_joinery_3.json
+msgid "The hall wants a door. Doors are the hardest. Nobody looks at a beam."
+msgstr "Il faut une porte à la maison des métiers. Le plus dur, c'est les portes. Une poutre, personne ne la regarde."
+
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
 msgstr "(Elle vous tapote le bras.) Votre vent sent le poireau. Je sais. (Elle regarde la fenêtre.) Ne lui dites pas que je sais."
@@ -47449,6 +47693,10 @@ msgid "Barley ale"
 msgstr "Bière d'orge"
 
 #: assets/data/trades.json
+msgid "Beeswax"
+msgstr "Cire d'abeille"
+
+#: assets/data/trades.json
 msgid "Bertil's spare axe"
 msgstr "La hache de rechange de Bertil"
 
@@ -47471,6 +47719,10 @@ msgstr "Cuisine"
 #: assets/data/trades.json
 msgid "Curled up tight. It isn't coming out."
 msgstr "Enroulé bien serré. Il ne sortira pas."
+
+#: assets/data/trades.json
+msgid "Everybody puts their hand on your door and nobody notices it. That's the trade."
+msgstr "Tout le monde met la main sur votre porte, et personne ne la remarque. C'est ça, le métier."
 
 #: assets/data/trades.json
 msgid "Fellowship"
@@ -47509,6 +47761,10 @@ msgid "I've nothing left to teach you but sitting down. I'm still learning that.
 msgstr "Je n'ai plus rien à vous apprendre, sauf à s'asseoir. J'apprends encore."
 
 #: assets/data/trades.json
+msgid "It doesn't wobble. I've sat on chairs by people with certificates."
+msgstr "Elle ne boite pas. Je me suis assise sur des chaises de gens diplômés."
+
+#: assets/data/trades.json
 msgid "It was green when nobody was there to say so."
 msgstr "Elle était verte quand il n'y avait personne pour le dire."
 
@@ -47521,8 +47777,20 @@ msgid "Joinery"
 msgstr "Menuiserie"
 
 #: assets/data/trades.json
+msgid "Lampblack"
+msgstr "Noir de fumée"
+
+#: assets/data/trades.json
+msgid "Linseed oil"
+msgstr "Huile de lin"
+
+#: assets/data/trades.json
 msgid "Look up before you look at the axe. The tree's told you already."
 msgstr "Regardez en l'air avant de regarder la hache. L'arbre vous a déjà tout dit."
+
+#: assets/data/trades.json
+msgid "Madder"
+msgstr "Garance"
 
 #: assets/data/trades.json
 msgid "Mastery"
@@ -47539,6 +47807,14 @@ msgstr "Eau de minuit"
 #: assets/data/trades.json
 msgid "Mining"
 msgstr "Mine"
+
+#: assets/data/trades.json
+msgid "Not for somebody else, not like that. Back in the fire."
+msgstr "Pas pour quelqu'un d'autre, pas comme ça. Retour au feu."
+
+#: assets/data/trades.json
+msgid "Not for somebody else, not like that. There's more wood."
+msgstr "Pour quelqu'un d'autre, pas comme ça. Il reste du bois."
 
 #: assets/data/trades.json
 msgid "Not taught yet"
@@ -47563,6 +47839,10 @@ msgstr "Peau de bœuf"
 #: assets/data/trades.json
 msgid "Pike's other ferry"
 msgstr "L'autre bac de Pike"
+
+#: assets/data/trades.json
+msgid "Pine tar"
+msgstr "Goudron de pin"
 
 #: assets/data/trades.json
 msgid "Plain as a potato outside. You very nearly threw it on the heap."
@@ -47615,6 +47895,10 @@ msgstr "Encore tiède d'un côté. Vous la tenez par l'autre."
 #: assets/data/trades.json
 msgid "Ten the same, and you couldn't find the first. Neither could I. I looked."
 msgstr "Dix pareils, et vous n'avez pas retrouvé le premier. Moi non plus. J'ai cherché."
+
+#: assets/data/trades.json
+msgid "That wall's straight. I still walk a bit to the left of it."
+msgstr "Ce mur est droit. Je marche encore un peu à sa gauche."
 
 #: assets/data/trades.json
 msgid "The black seam"
@@ -51044,6 +51328,30 @@ msgstr "À sec"
 msgid "Washed ashore"
 msgstr "La mer vous rejette"
 
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "hold to push"
+msgstr "maintenir pour pousser"
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "hold to saw"
+msgstr "maintenir pour scier"
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "knock"
+msgstr "frapper"
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "lean it"
+msgstr "pencher"
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "try it"
+msgstr "essayer"
+
+#: scripts/features/trade_joinery/joinery_screen.gd
+msgid "turn it"
+msgstr "tourner"
+
 #: scripts/features/trade_mine/mine_screen.gd
 msgid "along the rock"
 msgstr "le long de la roche"
@@ -51135,10 +51443,6 @@ msgstr "De votre main"
 #: scripts/features/trades/bench_screen.gd
 msgid "Make it well once where %s works. After that it can be made here."
 msgstr "Réussissez-le une fois là où travaille %s. Ensuite, ça pourra se faire ici."
-
-#: scripts/features/trades/bench_screen.gd
-msgid "Not for somebody else, not like that. Back in the fire."
-msgstr "Pas pour quelqu'un d'autre, pas comme ça. Retour au feu."
 
 #: scripts/features/trades/bench_screen.gd
 msgid "On the house, this once."
@@ -51991,6 +52295,10 @@ msgstr "Fafnyr, aux bons soins de Hilda"
 #: scripts/journal_postmarks.gd
 msgid "First stamped on day %d."
 msgstr "Premier tampon le jour %d."
+
+#: scripts/journal_postmarks.gd
+msgid "Gudrun's trestle, Joinery %d"
+msgstr "tréteau de Gudrun, Menuiserie %d"
 
 #: scripts/journal_postmarks.gd
 msgid "Hilda's forge, Smithing %d"
@@ -53989,8 +54297,16 @@ msgid "caught fishing at %s"
 msgstr "à la pêche (%s)"
 
 #: scripts/state/economy.gd
+msgid "dug in %s"
+msgstr "à la pioche (%s)"
+
+#: scripts/state/economy.gd
 msgid "every time"
 msgstr "à chaque fois"
+
+#: scripts/state/economy.gd
+msgid "felled in %s"
+msgstr "à la hache (%s)"
 
 #: scripts/state/economy.gd
 msgid "from %s"

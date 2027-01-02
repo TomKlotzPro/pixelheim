@@ -106,6 +106,30 @@ func test_what_the_hand_made_and_found_is_in_the_save() -> void:
 	assert_eq(InventoryState.gear_name(back.pack.gear[-1]), "Pas Si Vite")
 
 
+## A save of before knew its bows as well as its swords, but the chair, the wall and the door are still
+## to be made, one after the other, and give no seal it has already; the forge asks for nothing again.
+func test_an_old_hand_is_still_shown_what_nobody_asked_of_them() -> void:
+	state.hero.jobs = {"smithing": {"level": 5, "xp": 3}}
+	Trades.settle(state.hero)
+	state.settlement.projects.assign(Town.projects_through(4))
+	state.settlement.town_tier = 4
+	state.progression.prologue = Prologue.DONE
+	state.world.steps = 3 * 1440.0
+	assert_eq(Trades.step("joinery", state.hero), Trades.COMPANION)
+	state.mark_seen("guard:captain")
+	assert_eq(Tales.lesson("smith", state), "smithing_3", "the forge's next, and none of those before it")
+	for id: String in ["joinery_1", "joinery_2", "joinery_3"]:
+		state.world.steps += 1440.0
+		assert_eq(Tales.lesson("gudrun", state), id)
+		Trades.fresh = {}
+		Tales.choose(id, "ask", "yes", state)
+		assert_eq(Tales.lesson("gudrun", state), "", "one at a time")
+		while not Tales.told(id, state):
+			Tales.go_on(id, state)
+		assert_eq(Trades.fresh, {} if id != "joinery_3" else {"id": "joinery", "step": Trades.MASTER}, id)
+	Trades.fresh = {}
+
+
 ## The steps are tales (Tales) whoever teaches the trade has at any time.
 func test_a_lesson_is_offered_beside_the_days_tale_and_ends_in_a_step() -> void:
 	Tales.forget()
