@@ -293,8 +293,9 @@ func _pinches() -> void:
 		return
 	dish["pinch"] = pinch["id"]
 	since = 0.0
-	Sound.play("item_use" if pinch["id"] != "none" else "ui_page", true, 1.3, -6.0)
-	if pinch["id"] != "none":
+	var falls_in: bool = pinch["note"] != ""
+	Sound.play("item_use" if falls_in else "ui_page", true, 1.3, -6.0)
+	if falls_in:
 		for i in 46:
 			falls.append({"at": Vector2(PAN.x + pan.x + randf_range(-30.0, 30.0), 92.0 - randf() * 34.0), "by": Vector2(randf_range(-6.0, 6.0), randf_range(40.0, 90.0)), "color": Color(SHOWERS[pinch["id"]])})
 	say(Cooking.tasted(dish), 2.4)

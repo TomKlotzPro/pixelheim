@@ -243,7 +243,7 @@
           "line": "(She sits down. Nobody in here has ever seen her sit down.)",
           "art": ["tasters", "small_sela"],
           "who": "innkeeper",
-          "said": "Me? I eat standing up. A cook who sits down gets asked for seconds."
+          "said": "Me? I eat standing up. There's a jar of lemons in honey behind the flour. You haven't seen it."
         },
         {
           "id": "elder",
@@ -251,7 +251,7 @@
           "line": "(She folds her napkin in four.) You may tell him that it needed no salt.",
           "art": ["tasters", "small_maren"],
           "who": "elder",
-          "said": "Taste it first. Then salt it. I know a man who does it the other way round. I still mind."
+          "said": "A leaf or two, and a good bit of cheese. No salt. I know a man who salts before he tastes. I still mind."
         },
         {
           "id": "mountain_morvax",
@@ -259,7 +259,7 @@
           "line": "(He reaches for the salt. He looks at the plate. He puts the salt back.)",
           "art": ["tasters", "small_morvax"],
           "who": "mountain_morvax",
-          "said": "I salt before I taste. It saves time. I've had a great deal of time to save."
+          "said": "I pepper, I salt, and then I taste. It saves time. I've had a great deal of time to save."
         },
         {
           "id": "mayor",
@@ -267,7 +267,7 @@
           "line": "I had a speech for this. (He looks down at the plate.) I've eaten it.",
           "art": ["tasters", "small_mayor"],
           "who": "mayor",
-          "said": "My doctor says nothing sweet. He said it very quietly. I may have misheard."
+          "said": "My doctor says no butter, and nothing sweet. He said it very quietly. I may have misheard."
         },
         {
           "id": "villager_bram",
@@ -291,7 +291,7 @@
           "line": "(Red to the ears.) THAT'S a fire. I could temper a hinge on that.",
           "art": ["tasters", "small_smith"],
           "who": "smith",
-          "said": "If I don't sweat, it's a drink."
+          "said": "If I don't sweat, it's a drink. If there's no meat in it, it's a hedge."
         },
         {
           "id": "settler_tomas",
@@ -307,7 +307,7 @@
           "line": "(He has stopped singing. All along the street, windows open.)",
           "art": ["tasters", "small_loras"],
           "who": "settler_loras",
-          "said": "One never eats before a song. I haven't stopped singing since Tuesday."
+          "said": "Honey for the low notes, a lemon for the high one. I've had nothing else since Tuesday."
         },
         {
           "id": "saltmere_ola",
@@ -323,7 +323,7 @@
           "line": "(He has stopped complaining. You wait a bit. No, he has really stopped.)",
           "art": ["tasters", "small_pike"],
           "who": "mire_pike",
-          "said": "Nobody's brought vinegar over since the bridge. I'm not complaining. I'm mentioning it."
+          "said": "Nobody's brought salt or vinegar over since the bridge. I'm not complaining. I'm mentioning it."
         },
         {
           "id": "mines_garrick",
@@ -331,7 +331,7 @@
           "line": "That's grass. That's rain, on grass. (He sits down on the rail.) ...I'd forgotten.",
           "art": ["tasters", "small_garrick"],
           "who": "mines_garrick",
-          "said": "Down there, it all tastes of iron. I'd give a day's ore for something that tastes of UP."
+          "said": "Down there, it all tastes of iron. I'd give a day's ore for something that tastes of UP. Grass. Bees."
         },
         {
           "id": "frost_gunnar",
@@ -339,7 +339,7 @@
           "line": "(Something falls out of his beard. It's ice. It had been there since autumn.)",
           "art": ["tasters", "small_gunnar"],
           "who": "frost_gunnar",
-          "said": "I'm never cold. (His beard creaks.)"
+          "said": "Honey and pepper, my mother said, and you're never cold. I'm never cold. (His beard creaks.)"
         }
       ]
     }
