@@ -511,14 +511,14 @@ func have_seen(ids: Array) -> void:
 
 
 ## What the improvements add to `kind` (PIX-179, PIX-628): each its step's
-## whole bonus (Town.improvement_step's `buff`).
+## whole bonus (Town.improvement_step's `buff`); and the last good meal, house or not.
 func home_buff(kind: String) -> float:
 	if not owns_house():
-		return 0.0
+		return Cooking.buff(kind, owner)
 	var total := 0.0
 	for id: String in improvements():
 		total += float(Town.improvement_step(id, improved(id)).get("buff", {}).get(kind, 0.0))
-	return total + Banquet.buff(kind, owner)
+	return total + Banquet.buff(kind, owner) + Cooking.buff(kind, owner)
 
 
 ## The weapons the hero owns, best first by damage, each kind once (the

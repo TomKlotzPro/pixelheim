@@ -309,15 +309,18 @@ func test_every_station_stands_in_its_room() -> void:
 ## right now."): the materials and how many, the trade level, or where.
 func test_a_refused_craft_says_what_it_lacks() -> void:
 	var stew := Economy.recipe("brew_stew")
-	var skilled := {"smithing": {"level": 1, "xp": 0}, "alchemy": {"level": 3, "xp": 0}}
-	var green := {"smithing": {"level": 1, "xp": 0}, "alchemy": {"level": 1, "xp": 0}}
+	var skilled := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 3, "xp": 0}}
+	var green := {"smithing": {"level": 1, "xp": 0}, "cooking": {"level": 1, "xp": 0}}
 	var stocked := {"fresh_fish": 1, "forest_herb": 2}
 	assert_eq(Economy.craft_refusal(stew, {"forest_herb": 1}, skilled), "Still missing: 1\u00a0×\u00a0Fresh Fish, 1\u00a0×\u00a0Forest Herb.")
-	assert_eq(Economy.craft_refusal(stew, stocked, green), "That takes Alchemy 3.")
-	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "That takes Alchemy 3. Still missing: 2\u00a0×\u00a0Forest Herb.")
+	assert_eq(Economy.craft_refusal(stew, stocked, green), "That takes Cooking 3.")
+	assert_eq(Economy.craft_refusal(stew, {"fresh_fish": 1}, green), "That takes Cooking 3. Still missing: 2\u00a0×\u00a0Forest Herb.")
 	assert_eq(Economy.craft_refusal(stew, stocked, skilled), "", "it can be made")
-	assert_eq(Economy.craft_refusal(stew, stocked, skilled, false, ["vexs_brewery"]), "Craft at Vex's cauldron\u00a0- the BREWS door in town.")
-	assert_eq(Economy.craft_refusal(stew, stocked, skilled, false, []), "Craft at Vex's stall on the square.", "in the Ashes")
+	var potion := Economy.recipe("brew_elixir")
+	var brewer := {"alchemy": {"level": 4, "xp": 0}}
+	var shelf := {"forest_herb": 1, "marsh_reed": 1, "ember_shard": 1}
+	assert_eq(Economy.craft_refusal(potion, shelf, brewer, false, ["vexs_brewery"]), "Craft at Vex's cauldron\u00a0- the BREWS door in town.")
+	assert_eq(Economy.craft_refusal(potion, shelf, brewer, false, []), "Craft at Vex's stall on the square.", "in the Ashes")
 
 
 # ---- PIX-180: late-game gold -----------------------------------------------------

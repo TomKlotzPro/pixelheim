@@ -1,0 +1,17 @@
+# Cooking (features/trade_cooking): its flows, as in tools/flows.txt. A pan over a fire, a plate in the hands, somebody's face; and Sela's three pieces.
+cook-ask | --map town_inn --at 8,4 --day 3 --hour 11:00 --town-tier 3 --tale cooking_1 --talk-to innkeeper --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=cooking_1:cook.* | trade story
+# Her first: made at her fire, carried across the village, and both eyes open.
+cook-pan | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:cook --pan hearth:bot | pan=superb.* dish=.*with.lemon tale=cooking_1:carry.* | trade town story
+cook-pan-still | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:cook --pan hearth:bot still | pan=superb.* tale=cooking_1:carry.* | trade town story
+cook-perrine | --map town --at 85,31 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish apple,forest_herb,forest_herb:lemon --face perrine | face=perrine.theirs tale=cooking_1:told.* | trade town story
+# Bread, for a baker: it goes back to the fire.
+cook-not-hers | --map town --at 85,31 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish bread,bread,bread:salt --face perrine | face=perrine.minds tale=cooking_1:cook.* | trade town story
+cook-wenna | --map town_inn --at 15,4 --town-tier 4 --day 3 --hour 11:00 --hunted tidecaller --tale cooking_2:carry --dish spiced_sausage,cheese_wheel,dried_meat:pepper --keys e,wait --wait 0.4 | open=face_screen face=saltmere_wenna.[lc].* tale=cooking_2:carry.* | trade town story
+# Seven round one table: it wants nothing in it, and a pinch of anything is somebody's opinion.
+cook-seven | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --tale cooking_3:carry --dish cheese_wheel,forest_herb,bread:none --face seven | face=villager_bram.theirs tale=cooking_3:told.* | trade town story
+cook-seven-salt | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --tale cooking_3:carry --dish cheese_wheel,forest_herb,bread:salt --keys e,wait --wait 0.4 | open=face_screen face=saltmere_ola.[lc].* | trade town story
+# Out of doors: a camp's fire, by E, and three things in it by E alone.
+cook-camp | --map overworld clear --at 83,45 --day 3 --hour 12:00 --tale cooking_1:told --goods forest_herb:2,fresh_fish:1 --walk u --keys e,wait,e,wait,e,wait,e,wait --wait 0.4 | open=pan_screen pan=cooks.3.* | trade
+cook-poor | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:told --pan hearth:bot:poor | pan=(poor)?(missed)?.* | trade
+# Nobody has shown the hero: her stew is hers.
+cook-untaught | --map town_inn --at 19,3 --day 3 --hour 11:00 --walk u --keys e,wait --wait 0.4 | open=none pan= | trade

@@ -402,6 +402,9 @@ func _house_interact(cell: Vector2i) -> void:
 	if _tile_in_hand(cell) == "bed":
 		_ask_when(cell)
 		return
+	if _tile_in_hand(cell) == "hearth" and Cooking.taught(GameState):
+		PanScreen.at_fire(world, false)
+		return
 	# The workbench is a big buy: it asks first.
 	var cost := Town.workbench_cost()
 	if _tile_in_hand(cell) == "shelf" and not GameState.settlement.house.get("workbench", false) \
@@ -502,11 +505,14 @@ func _sleep_at_inn(cell: Vector2i, until := 0) -> void:
 
 ## A station faced: a forge or an anvil is its trade's bench; the cauldron,
 ## whose trade isn't open yet, its keeper's counter on the Craft tab; the inn's
-## hearth, which cooks nothing a hero can, says where the stew is brewed.
+## hearth, a pan for whoever Sela has shown.
 func _station(cell: Vector2i) -> void:
 	var job := _station_at(cell)
 	if job == "hearth":
-		world.messages.flash(Text.t("Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."))
+		if Cooking.taught(GameState):
+			PanScreen.at_fire(world, false)
+		else:
+			world.messages.flash(Text.t("Sela's stew simmers over the fire. She'd show you how, if you asked her."))
 	elif Trades.is_open(job):
 		world.screens.open_bench([job])
 	else:

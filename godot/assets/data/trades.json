@@ -207,7 +207,142 @@
         }
       ]
     },
-    {"id": "cooking", "name": "Cooking", "teacher": "innkeeper", "feeds": [], "from": ["alchemy"]}
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "teacher": "innkeeper",
+      "feeds": [],
+      "from": ["alchemy"],
+      "tool": ["Sela's spoon", "A spoon, and a knife of your own", "A ladle that is the right length"],
+      "open": true,
+      "says": [
+        "You listen, and then you don't say a word about it.",
+        "You had the song wrong. You had the pepper right.",
+        "You've stopped putting the salt in for people. I'm still trying."
+      ],
+      "finds": [
+        {
+          "id": "perrine",
+          "name": "Perrine the Baker",
+          "line": "(One eye. Then the other. BOTH of them.) ...Is it always this bright out?",
+          "art": ["tasters", "small_perrine"],
+          "who": "perrine",
+          "said": "Bread. Bread. Bread... (Asleep.) ...and something that bites back, with leaves on."
+        },
+        {
+          "id": "saltmere_wenna",
+          "name": "Old Wenna",
+          "line": "Too much pepper. (She laughs. She has to put the spoon down.) ...Yes. That's how much.",
+          "art": ["tasters", "small_wenna"],
+          "who": "saltmere_wenna",
+          "said": "Tam measured his pepper by how long the song was. He knew some very long songs."
+        },
+        {
+          "id": "innkeeper",
+          "name": "Innkeeper Sela",
+          "line": "(She sits down. Nobody in here has ever seen her sit down.)",
+          "art": ["tasters", "small_sela"],
+          "who": "innkeeper",
+          "said": "Me? I eat standing up. A cook who sits down gets asked for seconds."
+        },
+        {
+          "id": "elder",
+          "name": "Elder Maren",
+          "line": "(She folds her napkin in four.) You may tell him that it needed no salt.",
+          "art": ["tasters", "small_maren"],
+          "who": "elder",
+          "said": "Taste it first. Then salt it. I know a man who does it the other way round. I still mind."
+        },
+        {
+          "id": "mountain_morvax",
+          "name": "Morvax",
+          "line": "(He reaches for the salt. He looks at the plate. He puts the salt back.)",
+          "art": ["tasters", "small_morvax"],
+          "who": "mountain_morvax",
+          "said": "I salt before I taste. It saves time. I've had a great deal of time to save."
+        },
+        {
+          "id": "mayor",
+          "name": "Mayor Aldric",
+          "line": "I had a speech for this. (He looks down at the plate.) I've eaten it.",
+          "art": ["tasters", "small_mayor"],
+          "who": "mayor",
+          "said": "My doctor says nothing sweet. He said it very quietly. I may have misheard."
+        },
+        {
+          "id": "villager_bram",
+          "name": "Bram",
+          "line": "(He isn't leaning on anything.) Nobody say a word. It'll pass.",
+          "art": ["tasters", "small_bram"],
+          "who": "villager_bram",
+          "said": "A good cheese wants nothing with it. Salt, maybe. And something to lean on."
+        },
+        {
+          "id": "kid_pip",
+          "name": "Pip",
+          "line": "Can I have it again? Not another one. The SAME one.",
+          "art": ["tasters", "small_child"],
+          "who": "kid_pip",
+          "said": "I'm not allowed honey before supper. What if it's before BEFORE supper?"
+        },
+        {
+          "id": "smith",
+          "name": "Smith Hilda",
+          "line": "(Red to the ears.) THAT'S a fire. I could temper a hinge on that.",
+          "art": ["tasters", "small_smith"],
+          "who": "smith",
+          "said": "If I don't sweat, it's a drink."
+        },
+        {
+          "id": "settler_tomas",
+          "name": "Old Tomas",
+          "line": "(He looks for what's wrong with it. He finishes it, to be sure.)",
+          "art": ["tasters", "small_tomas"],
+          "who": "settler_tomas",
+          "said": "Everything's sweet, these days. The bread's sweet. People are sweet. Nobody pickles."
+        },
+        {
+          "id": "settler_loras",
+          "name": "Loras the Bard",
+          "line": "(He has stopped singing. All along the street, windows open.)",
+          "art": ["tasters", "small_loras"],
+          "who": "settler_loras",
+          "said": "One never eats before a song. I haven't stopped singing since Tuesday."
+        },
+        {
+          "id": "saltmere_ola",
+          "name": "Ola the Fisher",
+          "line": "It's never been in the sea. Not ONCE. (She kisses the plate.)",
+          "art": ["tasters", "small_ola"],
+          "who": "saltmere_ola",
+          "said": "Thirty years of fish. Know what I dream of? Grass. Cheese. Things that never swam."
+        },
+        {
+          "id": "mire_pike",
+          "name": "Old Pike the Ferryman",
+          "line": "(He has stopped complaining. You wait a bit. No, he has really stopped.)",
+          "art": ["tasters", "small_pike"],
+          "who": "mire_pike",
+          "said": "Nobody's brought vinegar over since the bridge. I'm not complaining. I'm mentioning it."
+        },
+        {
+          "id": "mines_garrick",
+          "name": "Foreman Garrick",
+          "line": "That's grass. That's rain, on grass. (He sits down on the rail.) ...I'd forgotten.",
+          "art": ["tasters", "small_garrick"],
+          "who": "mines_garrick",
+          "said": "Down there, it all tastes of iron. I'd give a day's ore for something that tastes of UP."
+        },
+        {
+          "id": "frost_gunnar",
+          "name": "Gunnar",
+          "line": "(Something falls out of his beard. It's ice. It had been there since autumn.)",
+          "art": ["tasters", "small_gunnar"],
+          "who": "frost_gunnar",
+          "said": "I'm never cold. (His beard creaks.)"
+        }
+      ]
+    }
   ],
   "suits": {
     "blackiron_ore": "defense",
