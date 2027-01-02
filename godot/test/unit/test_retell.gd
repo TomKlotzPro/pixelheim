@@ -48,6 +48,7 @@ func _told_hero(grown: bool) -> Node:
 		town.takings = {"day": 2, "bag": 10}
 		state.progression.met = {"wolf": 4}
 		state.progression.felled = {"wolf": 9}
+		state.post.loads = {"today": {"": 3}}
 		state.world.grudges = [{"spawn": "a", "kind": "wolf", "name": "Old Tooth", "gold": 12}]
 		state.hero.level = 17
 	state.world.map_id = "town"

@@ -45,6 +45,7 @@ static func begin(world: World, way: String) -> void:
 			await world.go(world.load_map("town"), Town.square() + Vector2i(0, 4), Passage.DARK)
 			world.night.begin()
 		Finale.MARCH:
+			Ascent.order(GameState)
 			await March.go(world, Ascent.TOWN)
 		Finale.SIT:
 			await SitFeature.go(world, Sit.LAMPS)
@@ -138,6 +139,9 @@ func before_first_map(flags: HarnessFlags) -> void:
 		return
 	for id: String in [Letters.scene_id(), Letters.confession_id(), Bells.dawn_id(), Bells.collar_id(), Story.ending_scene(Homecoming.HOME)]:
 		GameState.mark_seen(id)
+	for entry: Dictionary in Npcs.by_id(ASKER, [])["once"]:
+		GameState.mark_seen(Npcs.said_id(entry["id"]))
+	GameState.progression.quests[Relics.quest_id()] = {"progress": Relics.all().size(), "done": true}
 	for letter: Dictionary in Letters.all() + [Letters.fifth_quest()]:
 		GameState.progression.quests[letter["id"]] = {"progress": 1, "done": true}
 	if not flags.has("--hour"):
@@ -147,10 +151,12 @@ func before_first_map(flags: HarnessFlags) -> void:
 	GameState.world.facing = "up"
 
 
-## Her question, the way answered by its number, her word on it read: by the keys.
+## Her question, the way answered by its number, her word on it read: by the keys. Then
+## the night moved on, for `hold:<beat>` and `sit:<part>`.
 func step_retell(h: Harness) -> void:
 	_before = SaveCodec.reread(GameState.to_dict())
-	var way := Retell.left(GameState.progression).find(h.flags.value("--retell"))
+	var asked := h.flags.value("--retell")
+	var way := Retell.left(GameState.progression).find(asked.get_slice(":", 0))
 	if way < 0:
 		return
 	for key: int in [KEY_E, KEY_1 + way, KEY_E]:
@@ -158,6 +164,13 @@ func step_retell(h: Harness) -> void:
 		await h.tap(key as Key)
 	while GameState.told == "" or h.world.crossing.passing:
 		await h.get_tree().process_frame
+	var on := asked.get_slice(":", 1) if ":" in asked else ""
+	if on in Sit.PARTS:
+		await SitFeature.go(h.world, on)
+	elif on != "":
+		h.world.player.health.invulnerable = not h.flags.has("hurt")
+		h.world.night.jump_to(int(on))
+		h.world.messages.clear()
 
 
 ## `--leave-it <s>`: broken off, so many seconds into it.

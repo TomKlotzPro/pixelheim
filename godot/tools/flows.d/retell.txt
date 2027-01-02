@@ -1,7 +1,11 @@
 # The last night told another way (features/retell, by Retell's rules): `--retell <way>` has a hero whose story is over answer Maren at the shrine, of an evening, by the keys. told= ends with what of their own game is no longer as it was: nothing, but the picture once it is told to its end.
-# She asks it once her own words are said; nobody hears of it by day.
-retell-asked | --retell asked --town-tier 4 --seen crowned,said:after_elder --keys e --wait 0.5 | map=town open=dialogue_box speaker=retell told=;hold; | story town night
-retell-by-day | --retell asked --town-tier 4 --seen crowned,said:after_elder --hour 15:00 --keys e --wait 0.5 | map=town open=dialogue_box speaker=elder told=;hold; | story town
+# She asks it of an evening; nobody hears of it by day.
+retell-asked | --retell asked --town-tier 4 --seen crowned --keys e --wait 0.5 | map=town open=dialogue_box speaker=retell told=;hold; | story town night
+retell-by-day | --retell asked --town-tier 4 --seen crowned --hour 15:00 --keys e --wait 0.5 | map=town open=dialogue_box speaker=elder told=;hold; | story town
 # From her first word to the last one said of it, each way: back where it was told, at the same hour.
-retell-hold | --retell hold --level 17 --town-tier 4 --house-tier 4 --seen crowned,crown:king,guard:captain,guard:twins,said:after_elder --built muster_yard --joined saltmere,blackiron,mirefen,greyhold,frostgate --bells-at 3 conduct --wait 20 | map=town told=;hold;storySeen | story town night combat
-retell-march | --retell march --level 17 --town-tier 4 --seen said:after_elder --march-to home --wait 3 | map=town told=;hold.march;storySeen | story town night travel combat
+retell-hold | --retell hold:3 --level 17 --town-tier 4 --house-tier 4 --seen crowned,crown:king,guard:captain,guard:twins --built muster_yard --joined saltmere,blackiron,mirefen,greyhold,frostgate conduct --wait 75 | map=town save=town\(12, 7\) told=;hold;storySeen | story town night combat
+retell-march | --retell march --level 17 --town-tier 4 --march-to home --wait 3 | map=town save=town\(12, 7\) told=;hold.march;storySeen | story town night travel combat
+retell-sit | --retell sit:home --town-tier 4 --wait 75 | map=town save=town\(12, 7\) told=;hold.sit;storySeen | story town night
+# Broken off from the pause menu, or fallen in: the shrine again, and nothing of it left.
+retell-left | --retell hold:2 --town-tier 4 --leave-it 2 --wait 2 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night screen
+retell-fell | --retell hold:2 --town-tier 4 hurt die --wait 8 | map=town save=town\(12, 7\) open=dialogue_box speaker=retell told=;hold; | story town night combat

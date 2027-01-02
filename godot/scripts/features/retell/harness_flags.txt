@@ -1,4 +1,4 @@
 # The told night's harness flags: `flag | takes | does | step | order`, as the core's
 # (scripts/harness_flags.txt).
---retell | <asked|hold|march|sit> | a hero whose story is over, of an evening (half past eight, or --hour): the last night told that way, from its first moment (`asked`: only the evening, Maren at the shrine with her question); conduct, --march-to and --hands play it on; the report adds told= | retell | 25
+--retell | <asked|hold|march|sit> | a hero whose story is over before Maren at the shrine, of an evening (half past eight, or --hour), and her question answered by the keys: the last night told that way, from its first moment (`hold:3`: moved on to its beat 3, as --bells does, nothing biting unless `hurt`; `sit:home`: to that part, as --sit; `asked`: nothing said yet); conduct, --march-to and --hands play it on; the report adds told= | retell | 25
 --leave-it | <s> | with --retell: the telling broken off, as from the pause menu, so many seconds into it | leave_it | 712
