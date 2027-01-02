@@ -318,7 +318,7 @@ func leads() -> Dictionary:
 
 func says() -> String:
 	if world.map.id == Ascent.TOWN:
-		return super() + "; avenue"
+		return "%s; avenue" % super()
 	return "%s; gate %s%s%s" % [super(), gate_is, ".windy" if wind > 0.3 else "", ".read" if Ascent.letter_read(GameState) else ""]
 
 
