@@ -1,5 +1,5 @@
 // The land, drawn by our own hand, for region_tint.gdshaderinc (`meadow_life`:
-// the ground, and the tops of the cliffs standing in it). Shade's tiles say
+// the ground, and the tops of the cliffs standing in it). The plan's tiles say
 // what lies where, a region's tone which country it is; every colour is
 // kit.py's, from the sheets tools/hand/ground.py makes (land_*.png). Calm
 // stretches of one tone, lighter and darker drifts across them whose edges
@@ -61,6 +61,8 @@ const int LAND_SPRING = 30;
 const int LAND_AUTUMN = 31;
 const int LAND_WINTERED = 32;
 const int LAND_LEAVES = 33;
+// The stone of a cliff the fire went over (cliffs.gdshaderinc).
+const int LAND_CRAG = 34;
 // Grass as dry as the south's, whatever its climate.
 const int LAND_DRY = -1;
 // Under this the drifts' noise is the darker tone, over that the lighter;

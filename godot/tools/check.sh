@@ -302,7 +302,7 @@ pick() {
 	file=${file#godot/}
 	case $file in
 		# Data the game reads as it is: nothing to import.
-		assets/*.json | assets/*.txt | assets/*.tsx) ;;
+		assets/*.json | assets/*.txt) ;;
 		assets/* | scripts/* | shaders/* | scenes/* | addons/* | test/* | project.godot) import="the diff touches what Godot imports" ;;
 	esac
 	[[ $file == tools/*.py || $file == export_presets.cfg ]] && python_tests=1
@@ -408,7 +408,7 @@ if [[ -z $import ]]; then
 	if [[ ! -d .godot/imported || ! -f $stamp ]]; then
 		import="check.sh hasn't imported here yet"
 	elif [[ -n $(find assets scripts shaders scenes addons test project.godot -newer "$stamp" -type f \
-		! -name "*.json" ! -name "*.txt" ! -name "*.tsx" 2>/dev/null | head -1) ]]; then
+		! -name "*.json" ! -name "*.txt" 2>/dev/null | head -1) ]]; then
 		import="files changed since its last import (a pull or a rebase)"
 	fi
 fi

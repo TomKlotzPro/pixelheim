@@ -1,0 +1,45 @@
+{
+  "about": "A smith's third seal (tale_smithing_1.json), once there is a captain of the guard.",
+  "id": "smithing_3",
+  "title": "A Sword for Somebody Who Won't Ask",
+  "who": "smith",
+  "when": [{"kind": "seen", "sceneId": "guard:captain"}],
+  "order": 3,
+  "trade": {"id": "smithing", "step": 3},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "smith",
+      "lines": [
+        "The captain's sword is finished. He knows it. He'll tell you the scabbard's stiff.",
+        "Don't say it's for him. Leave it where he'll trip over it."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I know a doorstep", "line": "Not a chair. He sits on things without looking. It's the armour.", "to": "leave"},
+        {"id": "later", "label": "Another day", "line": "He won't mention it either. That's rather the trouble.", "to": ""}
+      ]
+    },
+    {
+      "id": "leave",
+      "do": "give",
+      "with": "greyhold_fenwick",
+      "item": "plain_sword",
+      "count": 1,
+      "text": "Forge a plain sword at Hilda's anvil, and leave it in the captain's way",
+      "hint": "He'll trip over it. Don't say a word.",
+      "lines": ["(He trips. He picks it up. He draws it, and even the pigeons go quiet.) ...The scabbard was stiff."]
+    },
+    {
+      "id": "lintel",
+      "do": "talk",
+      "with": "smith",
+      "text": "Go and see Hilda, who has heard",
+      "hint": "She'll have heard it ring from the forge.",
+      "lines": ["Your mark goes on the lintel, beside mine. Beside. I measured."]
+    }
+  ],
+  "after": {"greyhold_fenwick": ["Somebody left a sword where I'd trip over it. I've asked everybody. Nobody here can lie, and nobody has told me."]},
+  "kept": "The captain tripped over a sword that wasn't for him. He has worn it every day since.",
+  "reward": {"xp": 200, "gold": 0}
+}

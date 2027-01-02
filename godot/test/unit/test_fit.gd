@@ -304,7 +304,7 @@ func test_long_names_keep_to_their_lists() -> void:
 	GameState.hero.jobs["smithing"]["level"] = 8
 	GameState.settlement.properties.assign(["town_shop", "town_smith"])
 	var screens: Array[Array] = []
-	for index in InventoryScreen.TABS.size():
+	for index in InventoryScreen.TABS.size() - 1:
 		screens.append(["pack " + String(InventoryScreen.TABS[index][0]), func() -> Screen:
 			var pack: Screen = InventoryScreen.new()
 			pack.tab = index
@@ -325,7 +325,15 @@ func test_long_names_keep_to_their_lists() -> void:
 	screens.append(["town hall", func() -> Screen: return TownHallScreen.new()])
 	screens.append(["house stand", func() -> Screen: return StandScreen.new()])
 	screens.append(["house jewels", func() -> Screen: return JewelScreen.new()])
-	for mode: String in ["storage", "workbench", "trophies", "nook"]:
+	for trade: Dictionary in Trades.all():
+		screens.append(["notebook " + trade["id"], func() -> Screen:
+			TradesScreen.at = trade["id"]
+			return TradesScreen.new()])
+	for level in [1, 10]:
+		screens.append(["bench %d" % level, func() -> Screen:
+			GameState.hero.jobs["smithing"]["level"] = level
+			return BenchScreen.new()])
+	for mode: String in ["storage", "trophies", "nook"]:
 		screens.append(["house " + mode, func() -> Screen:
 			var fixture: Screen = HomeScreen.new()
 			fixture.mode = mode

@@ -6,6 +6,9 @@ class_name Town
 ## functions over assets/data/town.json and npcs.json.
 
 const MAX_TIER := 4
+## Mirelle's bank once it has walls (town.json's `bank.house`), and the room behind its
+## door: nobody asks for it on the board, she puts it up herself (Holdings.raise_bank).
+const BANK := "town_bank"
 const TWO_32 := 4294967296
 
 
@@ -172,8 +175,10 @@ static func work(work_id: String) -> Dictionary:
 	return Catalog.one(works(), work_id)
 
 
-## A project of an age, or a work: whichever has this id.
+## A project of an age, a work or Mirelle's bank: whichever has this id.
 static func built(id: String) -> Dictionary:
+	if id == BANK:
+		return bank("house")
 	var found := project(id)
 	return found if not found.is_empty() else work(id)
 
@@ -552,7 +557,7 @@ static func town_patches(done: Array) -> Dictionary:
 				for cell: Array in candidate["tiles"]:
 					out[Vector2i(int(cell[0]), int(cell[1]))] = cell[2]
 	out.merge(age_houses(done), true)
-	for entry: Dictionary in works():
+	for entry: Dictionary in works() + [bank("house")]:
 		if entry.has("house") and entry["id"] in done:
 			out.merge(house_tiles(entry["house"]), true)
 	for map_id: String in deeds():

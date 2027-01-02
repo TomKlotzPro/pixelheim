@@ -1,0 +1,38 @@
+# gulls (scripts/state/offing.gd): the Puffin Stacks. A green top (row 4 to 14) whose south side falls straight into white water,
+# and a smaller one off its east end, over a rope bridge (B). The cliffs themselves are a picture (tools/hand/isle_gulls.py paints them
+# from this sketch: five rows of rock under the lowest grass of each column from 9 on), the water under them is nobody's
+# (features/isle_gulls covers it). In the west the grass comes down to the beach and the pier. _ is the open sea, as offing.txt has it.
+key _ - -
+key = sea -
+key ~ shore -
+key , sand coast
+key . grass coast
+key B bridge coast
+key H dock coast
+map
+__________________________________
+________==============____________
+______=====~~~==~~~====___________
+_____==~=~~~~~~~~~~~~~=___=======_
+____==~~~~..........~~=======~~===
+____=~~~.............~~====~~~~~==
+___=~~~...............~~==~~...~~~
+__==~~................~~~=~.....~~
+__=~~~................~~~~~.....~~
+_==~~.................BBBBB.....~~
+_=~~~.................~~~~~.....~=
+_=~~..................~=~~~~....~~
+_=~~.................~~~=~~~~..~~~
+_=~~...............~~~~~=~~~~~~~~~
+_=~......~~......~~~~~~~==~~~~~~~~
+_~~.....~~~~~~~~~~~~~~~~==~~~~~~~~
+_~~.....~~~~~~~~~~~~~~~~==~~~~~~~~
+_~,,,,,,~~~~~~~~~~~~~~~===~~~~~~~=
+_~,,,,,,~~~~~~~~~~~~~~======~~~~==
+_~~,,,,,,~~~~~~~~~~~~===__===~~===
+_=~~~HH~~~~~~~~~~~~~==_____======_
+_==~~HH~~~==~~~=====______________
+_==~~HH~~==========_______________
+__=~~~~~~=________________________
+__===~~~=_________________________
+__________________________________

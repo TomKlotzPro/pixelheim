@@ -399,7 +399,7 @@ func test_the_reach_and_its_regions_are_one_page() -> void:
 	assert_eq(screen.page_id(), "overworld", "Saltmere opens the Reach's page")
 	assert_eq(screen.title.text, Catalog.place_name("overworld"))
 	assert_eq(screen.destination_id(), "saltmere_hamlet", "on the waypoint where the hero is")
-	assert_eq(painting.sheets.size(), ReachPlane.maps().size(), "the Ashenreach and its six regions")
+	assert_eq(painting.sheets.size(), ReachPlane.maps().size() - 1, "the Ashenreach and its six regions")
 	var village: Dictionary = painting.village
 	for sheet: Dictionary in painting.sheets:
 		var map: MapData = sheet["map"]

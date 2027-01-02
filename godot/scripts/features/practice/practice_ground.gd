@@ -58,8 +58,12 @@ static func _stand(view: MapView, piece: String, foot: Vector2) -> void:
 	cast(view, foot, WorldArt.size(FAMILY, piece).x * 0.6, WorldArt.size(FAMILY, piece).y * 0.6)
 
 
-## What may be faced there now: {cell: its picture, "" for the crown's own}.
+## What may be faced there now: {cell: its picture, "" for the crown's own}. No straw
+## once the guardhouse stands on its ground (Yards).
 static func things() -> Dictionary:
-	if not Royal.stands(Royal.YARD, GameState.settlement):
-		return THINGS
-	return THINGS.merged({Yards.DUMMY: ""}, true)
+	var out := THINGS.duplicate()
+	if GameState.has_seen(Guard.HOUSE) and Yards.PIECES.any(func(piece: Dictionary) -> bool: return piece.get("needs", "") == Guard.HOUSE and int(piece["age"]) <= GameState.settlement.town_tier):
+		out.erase(Yards.DUMMY)
+	elif Royal.stands(Royal.YARD, GameState.settlement):
+		out[Yards.DUMMY] = ""
+	return out

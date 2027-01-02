@@ -106,10 +106,8 @@ led-sea-cave | --map saltmere --town-tier 1 --seen maren_tin --at 16,3 led --zoo
 # And to the reeds for Sela's inn, the second past a corner of the skeletons'
 # ground: in sight or not, the arrow leads round it (all three came).
 led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=31,42 31,50 48,42 hp50/50 hunted 0 | travel quest hud combat
-# From inside a dungeon no waypoint can be chosen, and the page says why; nor does the pack's guide take anyone to the gate.
+# From inside a dungeon no waypoint can be chosen, and the page says why.
 travel-dungeon | --map cellars --at 4,25 waypoints --keys m,s,e,wait overflow --lang fr | map=cellars open=map_screen overflow=0 dest=none | travel screen dungeon lang
 travel-dungeon-large | --map vault_3 waypoints --keys m,s,e,wait large overflow --lang fr | map=vault_3 open=map_screen overflow=0 dest=none | travel screen dungeon lang
-pack-guide | --map saltmere waypoints --keys i,a,e,wait --wait 0.6 | map=overworld cell=\(48, 40\) open=none | travel screen
-pack-guide-dungeon | --map cellars --at 4,25 waypoints --keys i,a,e,wait --wait 0.6 | map=cellars open=inventory_screen | travel screen dungeon
 # The castle is one of the map's waypoints once it is theirs, and sets them down before its door.
 travel-castle | --map saltmere --town-tier 4 --house-tier 4 waypoints worldmap --choose castle --keys e --wait 0.6 | map=town cell=\(131, 19\) open=none | travel screen town

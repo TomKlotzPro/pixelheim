@@ -40,6 +40,10 @@ func take_bag() -> String:
 	if not is_open():
 		return ""
 	var ids := in_box()
+	# Something for the hero, for once: thanks for a letter fifty years late.
+	var thanks := LostLetters.thanks(owner)
+	if thanks != "":
+		owner.noted.emit([thanks])
 	if ids.is_empty():
 		if owner.post.taken >= today():
 			return Text.t("The post box is empty. Fresh post comes in the morning.")

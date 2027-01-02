@@ -256,6 +256,9 @@ static func job_xp_to_next(level: int) -> int:
 ## Adds job xp and applies level-ups up to the cap; returns levels gained.
 ## Mutates `jobs` (the hero's job id -> {level, xp} record).
 static func grant_job_xp(jobs: Dictionary, job: String, xp: int) -> int:
+	# A trade that goes by the hand learns by pieces, never by doing (Trades).
+	if Trades.is_open(job):
+		return 0
 	var progress: Dictionary = jobs[job]
 	var cap := int(_data()["jobLevelCap"])
 	if progress["level"] >= cap:
@@ -280,7 +283,7 @@ const JOB_NAMES := {"smithing": "Smithing", "alchemy": "Alchemy", "foraging": "F
 
 
 static func job_name(job: String) -> String:
-	return Text.t(JOB_NAMES.get(job, job.capitalize()))
+	return Text.t(JOB_NAMES[job]) if JOB_NAMES.has(job) else String(Trades.by_id(job)["name"])
 
 
 ## A trade's standing for the Craft tab: "Smithing 2 (15/50 XP)".
@@ -305,7 +308,7 @@ const MAP_STAGE := {
 	"greyhold": 6, "cellars": 6, "frostgate": 7, "icecave": 7, "mountain_road": 8, "mirefen": 12, "vault_1": 14,
 }
 ## At the same stage, the surer lead first.
-const KIND_ORDER := ["shop", "forage", "chest", "fishing", "quest", "drop", "loot"]
+const KIND_ORDER := ["shop", "forage", "felled", "dug", "chest", "fishing", "quest", "drop", "loot"]
 
 static var _maps := {}
 
@@ -442,6 +445,21 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 	if not home.is_empty():
 		var nearest: float = home.map(func(region_id: String) -> float: return place_stage("", region_id)).min()
 		out.append(_lead("forage", Text.t("picked from patches and foraged after fights in %s") % _region_names(home), nearest))
+	# A tree of Bertil's marking, a face of rock: but not one a tale keeps for itself.
+	for way: String in ["felled", "dug"]:
+		var rows: Array = Felling.all() if way == "felled" else Mining.faces()
+		var maps := {}
+		for row: Dictionary in rows:
+			if (Felling.kind(row)["wood"] if way == "felled" else row["gives"]) == item_id and not row.has("piece") and not row.has("tale"):
+				var region_id: String = map_of(row["mapId"]).region_at(Vector2i(row["at"][0][0], row["at"][0][1]) if row.has("at") else Felling.cell_of(row))
+				var where := Lamps.said(region_id)
+				if where == "":
+					where = Text.mid(Catalog.place_name(row["mapId"]))
+				maps[where] = minf(maps.get(where, 99.0), place_stage(row["mapId"], region_id))
+		if not maps.is_empty():
+			var near := maps.keys()
+			near.sort_custom(func(a: String, b: String) -> bool: return maps[a] < maps[b])
+			out.append(_lead(way, (Text.t("felled in %s") if way == "felled" else Text.t("dug in %s")) % ", ".join(near.slice(0, 3)), maps[near[0]]))
 	for chest: Dictionary in Interactables._data()["chests"]:
 		if chest.get("loot", {}).get("itemId", "") == item_id:
 			# A planned floor's find is in its dungeon's region (the Kings'
@@ -577,15 +595,6 @@ static func station_shop(job: String) -> String:
 	return shop_at(_data()["jobStations"][job]["mapId"])
 
 
-## The trades a hero can craft where they stand (the pack's Craft tab).
-static func jobs_here(map_id: String, home_workbench: bool) -> Array[String]:
-	var jobs: Array[String] = []
-	for job: String in _data()["jobStations"]:
-		if at_job_station(job, map_id, home_workbench):
-			jobs.append(job)
-	return jobs
-
-
 ## The trade a faced tile works (PIX-234): the forges and anvils in Hilda's
 ## smithy, the cauldrons in Vex's workshop (each station's "tiles"), so E
 ## there opens the trade's recipes. "" for any other tile, and for the same
@@ -614,14 +623,14 @@ static func recipes() -> Array:
 
 
 ## Whether a recipe is offered yet: some wait for a moment of the story
-## (`when`, one of `seen`: Hilda cuts the crown's own for a crowned head).
+## (`when`, one of `seen`: Hilda cuts the crown's own for a crowned head), and a
+## `lesson`'s is made once and for all (`until`).
 static func offered(entry: Dictionary, seen: Array[String]) -> bool:
-	return not entry.has("when") or entry["when"] in seen
+	return (not entry.has("when") or entry["when"] in seen) and entry.get("until", "") not in seen
 
 
-## Every recipe offered by trade, then easiest first, then by name: the pack's
-## Craft tab, a counter's and the workbench's rows (PIX-630: the workbench's
-## ran in the data's order, Smithing 6, 2, 3, 6, Alchemy 4...).
+## Every recipe offered by trade, then easiest first, then by name: the hooks
+## behind a bench, the notebook's pieces and a counter's rows.
 static func recipes_in_order(seen: Array[String]) -> Array:
 	var entries := recipes().filter(func(entry: Dictionary) -> bool: return offered(entry, seen))
 	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:

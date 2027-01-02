@@ -27,8 +27,7 @@
 
 // What inland_water made of a pixel: nothing (no inland water near), the
 // bank (to be toned as the land is), the water (drawn, kept as it is), the
-// land under where Shade's water was (its sheet's pixel to read in the
-// colour's red and green, then toned as the bank is), or what floats or
+// land where the bank draws back from the water's cells, or what floats or
 // stands in the water (kept as it is; no moon or lamp comes apart on it).
 const int INLAND_NONE = 0;
 const int INLAND_BANK = 1;
@@ -36,9 +35,6 @@ const int INLAND_WATER = 2;
 const int INLAND_LAND = 3;
 const int INLAND_THING = 4;
 
-// How far past his water's cells Shade drew his water (about 4) and his
-// bank, which the land's own tile covers where the bank draws back.
-const float SHADE_BANK = 9.5;
 // How far the bank darkens the water under it, at the most.
 const float BANK_SHADE = 5.0;
 // The mask's blue (cells from the bank / 3) where the water starts to
@@ -55,8 +51,7 @@ const float BANK_SIDE = 3.0;
 // a second); how far apart the strokes lie, across and down.
 const float DRIFT_SPEED = 4.0;
 const float STREAK_SPEED = 9.0;
-// A bridge's piles stand every PILE_EVERY pixels, as Shade's legs under his
-// planks (875-877), the heap at each swelling to about PILE_R and sinking
+// A bridge's piles stand every PILE_EVERY pixels, the heap at each swelling to about PILE_R and sinking
 // to nothing, each its own size, beat, pace and quiet spells (all alike, a
 // row of mounds); a wake runs up to WAKE_LONG downstream (each pile's its
 // own length, dashes and quiet spells: all alike they read as a comb, and
@@ -92,26 +87,16 @@ vec3 water_ink(int tone, int ink) {
 	return INK_WATER[tone == TONE_DEEP && ink > 0 ? ink - 1 : ink];
 }
 
-// Shade's full tiles of the land a bank may stand on (PunyTerrain
-// .BANK_GROUNDS): his nine grasses, his dirt, his sand.
-const int GRASS_TILES[9] = int[9](0, 1, 2, 27, 28, 29, 54, 55, 56);
-const int DIRT_TILE = 38;
-const int SAND_TILE = 50;
-const float SHEET_COLUMNS = 27.0;
-
-// The land by the bank where it bends back over what Shade drew as water:
-// his own tile of that land's ground (marked on the land's cells by the
-// bank), at this pixel's place in the dual grid's tile, so it runs on from
-// the land round it; toned after as the land is. Where to read it on the
-// tile layer's sheet (`sheet_pixel` its texel's size), in its pixels: the
-// fragment reads it (a function can't be handed the TEXTURE built-in).
-// `fallback`: the ground where no land cell is that near (a meandering
-// river's bank drawn a cell in, river_swung). Where a region's toned dirt
-// and another ground reach the bank together (the Ash's border, PIX-437),
-// each pixel takes the ground of the land cell nearest where its tone is
-// read (`toned_at`, tone_read), so the two end on the tone's ragged edge: one
-// ground for the whole tile drew Shade's grass under the ash, a grey square.
-vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 toned_at) {
+// The land by the bank where it bends back from the water's cells: the code
+// of that land's ground on the plan, marked on the land's cells by the bank
+// (PunyTerrain.BANK_GROUNDS), so it runs on from the land round it; toned
+// after as the land is. `fallback`: the ground where no land cell is that near
+// (a meandering river's bank drawn a cell in, river_swung). Where a region's
+// toned dirt and another ground reach the bank together (the Ash's border,
+// PIX-437), each pixel takes the ground of the land cell nearest where its
+// tone is read (`toned_at`, tone_read), so the two end on the tone's ragged
+// edge: one ground for the whole tile drew grass under the ash, a grey square.
+vec3 bank_land(vec2 local_px, int fallback, vec2 toned_at) {
 	ivec2 corner = ivec2(floor((local_px - CELL * 0.5) / CELL));
 	int ground = fallback;
 	bool border = false;
@@ -133,25 +118,15 @@ vec2 bank_land(vec2 local_px, vec2 map_px, vec2 sheet_pixel, int fallback, vec2 
 	if (border) {
 		ground = nearest_ground;
 	}
-	// The ground layer lies half a tile up-left of the cells.
-	vec2 dual = floor((map_px + CELL * 0.5) / CELL);
-	int tile = ground == 1 ? DIRT_TILE : (ground == 2 ? SAND_TILE : GRASS_TILES[int(hash(dual + 0.17) * 8.99)]);
-	// The tile layer draws from Godot's padded copy of the sheet: each tile
-	// a pixel in from its slot's edges.
-	float slot = 1.0 / sheet_pixel.x / SHEET_COLUMNS;
-	vec2 origin = vec2(mod(float(tile), SHEET_COLUMNS), floor(float(tile) / SHEET_COLUMNS)) * slot + (slot - CELL) * 0.5;
-	vec2 in_tile = mod(floor(map_px) + CELL * 0.5, CELL);
-	return origin + in_tile + 0.5;
+	return ground == 1 ? PLAN_DIRT : (ground == 2 ? PLAN_SAND : PLAN_GRASS);
 }
 
 // Whether the land lies under the waters' own layer at `at` (plane pixels):
-// wherever Shade drew his water or its rim, which that layer covers or its
-// bank draws back from. `from` becomes where to read it (bank_land).
-bool land_under(vec2 at, vec2 sheet_pixel, inout vec2 from) {
-	vec2 px = floor(at) + 0.5;
-	vec2 local_px = px - map_origin - mask_origin;
-	vec4 plain = texture(water_map, local_px / map_pixels);
-	if (plain.a <= 0.0 || (plain.r - 0.5) * CELL < -SHADE_BANK) {
+// round every cell of theirs, which that layer covers or its bank draws back
+// from. `base` becomes that land's (bank_land).
+bool land_under(vec2 at, inout vec3 base) {
+	vec2 local_px = floor(at) + 0.5 - map_origin - mask_origin;
+	if (texture(water_map, local_px / map_pixels).a <= 0.0) {
 		return false;
 	}
 	ivec2 cell = ivec2(floor(local_px / CELL));
@@ -165,7 +140,7 @@ bool land_under(vec2 at, vec2 sheet_pixel, inout vec2 from) {
 		bool north = local_px.y - float(rows.x + 1) * CELL < float(rows.y) * CELL - local_px.y;
 		ground = int(round(mask_texel(ivec2(cell.x, north ? rows.x : rows.y)).a * 255.0)) % 16;
 	}
-	from = bank_land(local_px, px - map_origin, sheet_pixel, ground, tone_read(at));
+	base = bank_land(local_px, ground, tone_read(at));
 	return true;
 }
 
@@ -255,47 +230,55 @@ int mire_bubble(vec2 at) {
 	return 0;
 }
 
-// The bank's earth, 0 its dark foot to 3 in the sun; the marsh's is peat.
+// A bank on land the fire went over, or under the winter's snow, in that
+// land's inks: tones past the mask's own.
+const int TONE_BURNT = 6;
+const int TONE_SNOWED = 7;
+
+// The bank's earth, 0 its dark foot to 4 in the sun; the marsh's is peat.
 vec3 bank_earth(int tone, int ink) {
-	return tone == TONE_MIRE ? INK_FEN[ink] : INK_EARTH[ink];
+	return tone == TONE_MIRE ? INK_FEN[ink] : (tone == TONE_BURNT ? land_ink(LAND_CINDER, ink) : INK_EARTH[ink]);
 }
 
+// What grows along it, or lies on it.
+vec3 bank_turf(int tone, int ink) {
+	if (tone == TONE_SNOWED) {
+		return land_ink(LAND_SNOW, ink + 1);
+	}
+	return tone == TONE_MIRE ? INK_FEN[ink] : (tone == TONE_BURNT ? land_ink(LAND_ASH, ink) : INK_GRASS[ink]);
+}
+
+// Where crags.py's two drawings of a bank lie (CRAGS): the far one's rows, its
+// water BANK_FACE down it, and under the boulders', past their channel, the
+// near one's, its foot the first; how long that is.
+const int BANK_ROW = 52;
+const int BANK_ROWS = 9;
+const int VERGE_ROW = 24;
+const int VERGE_ROWS = 8;
+const float VERGE_LONG = 512.0;
+// Its codes: a tone of turf from 1, of earth, of stone, the water dark by it.
+const int BANK_EARTH = 5;
+const int BANK_STONE = 10;
+const int BANK_WET = 14;
+
 // The bank's face at the art pixel `px`, `row` pixels down it (0 at its
-// turf): grass hanging over it by blades and, here and there, in a long
-// tuft; its earth in two tones, darker at its foot; a line of wet stones.
-// `foot`: how far down the water lies. Alpha 0 past the face where no stone
-// stands in the water.
+// turf): grass hanging over it, its earth darker to its foot, stones in
+// families. `foot`: how far down the water lies. Alpha 0 past the face where
+// no stone stands in the water.
 vec4 bank_front(vec2 px, float row, float foot, int tone) {
-	float column = floor(px.x);
 	if (tone == TONE_ICE) {
 		// A shelf of ice, its lip snowed.
 		return row >= foot ? vec4(0.0) : vec4(INK_ICE[row < 1.0 ? 5 : (row > foot - 1.0 ? 2 : 3)], 1.0);
 	}
-	float slot = floor(px.x / 9.0);
-	float pick = hash(vec2(slot, 3.3));
-	if (pick > (tone == TONE_MIRE ? 0.8 : 0.36)) {
-		vec2 stone = vec2(1.6 + floor(hash(vec2(slot, 6.1)) * 3.0), 1.3 + floor(hash(vec2(slot, 8.2)) * 2.0));
-		vec2 off = vec2(px.x - slot * 9.0 - 4.5 - floor((hash(vec2(slot, 1.7)) - 0.5) * 3.0), row - foot + 0.4) / stone;
-		if (dot(off, off) < 1.0) {
-			float shade = off.y * 1.4 + off.x * 0.6;
-			return vec4(shade < -0.75 ? INK_STONE[4] : (shade < 0.1 ? INK_STONE[3] : (off.y > 0.55 ? INK_WATER[1] : INK_STONE[shade < 0.65 ? 2 : 1])), 1.0);
-		}
-	}
-	if (row >= foot) {
+	int down = int(row + BANK_FACE - foot);
+	int code = down < BANK_ROWS ? crag_along(px.x, BANK_ROW + down) : 0;
+	if (code == 0) {
 		return vec4(0.0);
 	}
-	float blade = floor(hash(vec2(floor(column / (1.0 + floor(hash(vec2(floor(column / 5.0), 4.1)) * 2.0))), 9.4)) * 3.4);
-	float tuft = floor(px.x / 21.0);
-	if (hash(vec2(tuft, 5.8)) > 0.5) {
-		float off = abs(column - tuft * 21.0 - 5.0 - floor(hash(vec2(tuft, 2.4)) * 11.0));
-		blade = max(blade, min(floor(foot + 0.5 - off * 0.9 + hash(vec2(column, 7.7)) * 1.6), foot + 1.0));
+	if (code == BANK_WET) {
+		return vec4(INK_WATER[1], 1.0);
 	}
-	if (row < max(blade, 1.0)) {
-		return vec4(INK_GRASS[row < 1.0 ? 4 : (row > blade - 1.0 ? 1 : (hash(vec2(column, 1.9)) > 0.5 ? 3 : 2))], 1.0);
-	}
-	bool clod = value_noise(vec2(px.x / 6.0, floor(px.y) / 2.5) + 41.0) > 0.55;
-	int earth = row > foot - 2.0 ? (clod ? 1 : 0) : (row < blade + 1.0 ? 1 : (clod ? 3 : 2));
-	return vec4(bank_earth(tone, earth), 1.0);
+	return vec4(code < BANK_EARTH ? bank_turf(tone, code) : (code < BANK_STONE ? bank_earth(tone, code - BANK_EARTH) : (tone == TONE_BURNT ? land_ink(LAND_CRAG, code - BANK_STONE + 1) : INK_STONE[code - BANK_STONE + 1])), 1.0);
 }
 
 // How much of a pile's foam is up, 0..1: its beat's sine, eased `ease`
@@ -312,9 +295,9 @@ const vec2 ICE_SHELF = vec2(1.5, 7.0);
 const vec2 LEAFLESS = vec2(0.86, 0.6);
 
 // Draws inland water and its bank over the ground's pixel at `at` (plane
-// pixels), `base` its colour as shown, `year` the season there; says what it
-// made of it.
-int inland_water(vec2 at, int year, inout vec3 base) {
+// pixels), `base` its colour as shown, `year` the season there, `over` what
+// lies on the land (TONE_BURNT, TONE_SNOWED, 0); says what it made of it.
+int inland_water(vec2 at, int year, int over, inout vec3 base) {
 	vec2 px = floor(at) + 0.5;
 	// Where the pixel lies in the mask (a texel a cell), as the sea's reads.
 	vec2 local_px = px - map_origin - mask_origin;
@@ -332,6 +315,7 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 	if (shallows) {
 		tone = TONE_MIRE;
 	}
+	int land = (over == TONE_BURNT && tone == TONE_CLEAR) || (over == TONE_SNOWED && tone != TONE_ICE) ? over : tone;
 	// Which way its bank faces, near one: how far into the water the pixel a
 	// face's height up lies, by the mask's own slope (the whole of
 	// bank_in_water asked again was 2 ms of a frame). Under the bank north of
@@ -357,16 +341,10 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 		// The turf's lip in the sun; the marsh's is duller, and the near bank
 		// has its blades alone.
 		if (in_water >= -1.0 && (turned > -0.35 || tone == TONE_ICE)) {
-			bool sunny = hash(floor(px / vec2(3.0, 2.0)) + 0.3) > 0.55;
-			base = tone == TONE_ICE ? INK_ICE[5] : (tone == TONE_MIRE ? INK_FEN[sunny ? 4 : 3] : INK_GRASS[sunny ? 4 : 3]);
+			base = tone == TONE_ICE ? INK_ICE[5] : bank_turf(land, value_noise(px / 9.0 + 0.3) > 0.4 ? 4 : 3);
 			return INLAND_BANK;
 		}
-		// The land's own ground where the bank draws back over Shade's water
-		// and his rim.
-		if ((texture(water_map, local_px / map_pixels).r - 0.5) * CELL >= -SHADE_BANK) {
-			return INLAND_LAND;
-		}
-		return INLAND_NONE;
+		return INLAND_LAND;
 	}
 	// How far down the bank's face the pixel lies, or past its foot in the
 	// water; and how far out from the waterline.
@@ -374,33 +352,22 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 	bool under = above < 0.0 || turned > 0.35;
 	float out_px = under ? row - foot : in_water;
 	if (under && by_bank) {
-		vec4 front = bank_front(px, row, foot, tone);
+		vec4 front = bank_front(px, row, foot, land);
 		if (front.a > 0.0) {
 			base = front.rgb;
 			return INLAND_BANK;
 		}
 	} else if (by_bank && tone != TONE_ICE) {
 		if (turned < -0.35) {
-			// The near bank: its blades stand before the water, tips lit.
-			float blade = floor(hash(vec2(floor(px.x), 3.9)) * 3.6);
-			float tuft = floor(px.x / 26.0);
-			float off = abs(floor(px.x) - tuft * 26.0 - 6.0 - floor(hash(vec2(tuft, 2.9)) * 14.0));
-			if (hash(vec2(tuft, 6.6)) > 0.55 && off < 4.0) {
-				blade = max(blade, floor(5.5 - off + hash(vec2(floor(px.x), 7.1)) * 2.0));
-			}
-			// How far up from the bank, where it runs aslant.
-			float over = in_water / -turned;
-			if (year == WINTER || texture(water_map, (local_px + vec2(0.0, over + 8.0)) / map_pixels).r > 0.5) {
-				blade = 0.0;
-			}
-			if (over < blade) {
-				int leaf = over > blade - 1.0 ? (hash(vec2(floor(px.x), 1.1)) > 0.65 ? 4 : 3) : 2;
-				base = tone == TONE_MIRE ? INK_FEN[leaf] : INK_GRASS[leaf];
-				return INLAND_BANK;
-			}
-			if (over < blade + 1.0) {
-				base = water_ink(tone, 1);
-				return INLAND_WATER;
+			// The near bank: its grass stands before the water, `up` from its
+			// foot where it runs aslant; none in winter, nor from a cell of water.
+			int up = int(in_water / -turned);
+			bool bare = year == WINTER || texture(water_map, (local_px + vec2(0.0, float(up) + 8.0)) / map_pixels).r > 0.5;
+			int along = int(mod(px.x, VERGE_LONG));
+			int code = bare ? (up == 0 ? BANK_WET : 0) : (up < VERGE_ROWS ? crag(along & 255, VERGE_ROW + up, 1 + (along >> 8)) : 0);
+			if (code > 0) {
+				base = code == BANK_WET ? water_ink(tone, 1) : bank_turf(land, code);
+				return code == BANK_WET ? INLAND_WATER : INLAND_BANK;
 			}
 		} else {
 			// A bank to the side: its earth, in the sun where it looks west.
@@ -412,7 +379,7 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 				if (beside < 0.0) {
 					float from = BANK_SIDE * in_water / max(in_water - beside, 0.01);
 					float over = floor(hash(vec2(floor(px.y / 2.0), lit ? 5.1 : 8.7)) * 2.9);
-					base = from < over ? (tone == TONE_MIRE ? INK_FEN[lit ? 4 : 2] : INK_GRASS[lit ? 3 : 2]) : bank_earth(tone, from < 2.0 ? (lit ? 2 : 1) : (lit ? 1 : 0));
+					base = from < over ? bank_turf(land, lit ? (tone == TONE_MIRE ? 4 : 3) : 2) : bank_earth(land, from < 2.0 ? (lit ? 2 : 1) : (lit ? 1 : 0));
 					return INLAND_BANK;
 				}
 			}
@@ -491,7 +458,7 @@ int inland_water(vec2 at, int year, inout vec3 base) {
 		}
 		float edge = toward.x < 0 ? into.x : (toward.x > 0 ? CELL - into.x : (toward.y < 0 ? into.y : CELL - into.y));
 		float along = toward.x != 0 ? into.y : into.x;
-		// Shade's legs every PILE_EVERY from the cell's edge: one on the edge
+		// Its legs every PILE_EVERY from the cell's edge: one on the edge
 		// is the cell beside's too, so it is never cut.
 		float off = along - round(along / PILE_EVERY) * PILE_EVERY;
 		// Each pile its own beat, the same from either cell it stands

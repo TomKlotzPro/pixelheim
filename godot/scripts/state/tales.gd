@@ -16,6 +16,7 @@ const GameStateScript := preload("res://scripts/state/game_state.gd")
 const IDS := [
 	"back_pay",
 	"bakery",
+	"boat",
 	"cheese",
 	"dance",
 	"den",
@@ -24,10 +25,25 @@ const IDS := [
 	"duet",
 	"geraniums",
 	"hessa",
+	"isle_gulls",
+	"isle_letters",
+	"joinery_1",
+	"joinery_2",
+	"joinery_3",
 	"lamp",
 	"last_bucket",
 	"leaning_house",
+	"mining_1",
+	"mining_2",
+	"mining_3",
+	"pirates",
 	"play",
+	"smithing_1",
+	"smithing_2",
+	"smithing_3",
+	"woodcutting_1",
+	"woodcutting_2",
+	"woodcutting_3",
 ]
 ## What the story ledger, and the journal's thread, call a tale.
 const KEY := "tale:"
@@ -128,18 +144,48 @@ static func kept(id: String, key: String, state: GameStateScript, default: Varia
 
 ## The one tale offered today, "" for none: of those not begun whose `when` holds,
 ## the first by `order`, the ones already put off behind the others. None on the
-## day one was begun or put off, nor on the story's two nights.
-static func offered(state: GameStateScript) -> String:
+## day one was begun or put off, nor on the story's two nights. Whoever lives out at
+## sea (`afar`) has no turn to wait for: once sailed to, and spoken `to`, they ask.
+static func offered(state: GameStateScript, to := "") -> String:
 	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
 		return ""
+	var waiting := all().filter(func(tale: Dictionary) -> bool:
+		return held in ["", tale["id"]] and not tale.has("trade") and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
+	for tale: Dictionary in waiting:
+		if tale.get("afar", false) and tale["who"] == to and int(_record(tale["id"], state).get("asked", -1)) < _today(state):
+			return tale["id"]
 	for tale: Dictionary in state.settlement.tales.values():
 		if int(tale.get("begun", tale.get("asked", -1))) >= _today(state):
 			return ""
-	var waiting := all().filter(func(tale: Dictionary) -> bool:
-		return held in ["", tale["id"]] and not begun(tale["id"], state) and _met(tale["id"], tale.get("when", []), state))
+	waiting = waiting.filter(func(tale: Dictionary) -> bool: return not tale.get("afar", false))
 	var turn := func(tale: Dictionary) -> Array: return [_record(tale["id"], state).get("asked", -1), tale["order"], tale["id"]]
 	waiting.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return turn.call(a) < turn.call(b))
 	return waiting[0]["id"] if not waiting.is_empty() else ""
+
+
+## The next piece whoever teaches a trade would have the hero make (a tale's `trade`:
+## {id, step}), "" for none: the one that is `_due`, at any time, beside the one tale of
+## the day, and not asked twice of a day.
+static func lesson(npc_id: String, state: GameStateScript) -> String:
+	if state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
+		return ""
+	for tale: Dictionary in all().filter(func(one: Dictionary) -> bool: return held in ["", one["id"]]):
+		if tale.has("trade") and tale["who"] == npc_id and not begun(tale["id"], state) and int(_record(tale["id"], state).get("asked", -1)) < _today(state) \
+				and Trades.is_open(tale["trade"]["id"]) and _due(tale["trade"], state) and _met(tale["id"], tale.get("when", []), state):
+			return tale["id"]
+	return ""
+
+
+## Whether the piece that gives this step is the hero's next: the one of the step after
+## theirs. A trade a save of before knew as well as another (Trades' `from`) has all of
+## its own still to show, in their order: nobody ever asked for them.
+static func _due(gives: Dictionary, state: GameStateScript) -> bool:
+	var after := int(gives["step"]) - 1 - Trades.step(gives["id"], state.hero)
+	if not Trades.by_id(gives["id"]).has("from"):
+		return after == 0
+	return after <= 0 and all().all(func(tale: Dictionary) -> bool:
+		var other: Dictionary = tale.get("trade", {})
+		return other.get("id", "") != gives["id"] or int(other["step"]) >= int(gives["step"]) or told(tale["id"], state))
 
 
 ## Whoever a tale under way may have need of today: those its beat is with, its
@@ -188,7 +234,14 @@ static func go_on(id: String, state: GameStateScript, to := "") -> void:
 		state.mark_seen(KEY + id)
 		if state.progression.tracked == KEY + id:
 			state.progression.tracked = ""
-		state.message.emit(state.questing.pay(by_id(id).get("reward", {}), Text.t("Story told: %s.") % by_id(id)["title"]))
+		var lifts: Dictionary = by_id(id).get("trade", {})
+		if not lifts.is_empty() and int(lifts["step"]) <= Trades.step(lifts["id"], state.hero):
+			# Theirs already, from a save of before: a story, and no seal.
+			lifts = {}
+		if not lifts.is_empty():
+			Trades.lift(lifts["id"], int(lifts["step"]), state.hero)
+			Trades.fresh = lifts
+		state.message.emit(state.questing.pay(by_id(id).get("reward", {}), Text.t("Story told: %s.") % by_id(id)["title"] if lifts.is_empty() else Trades.raised(lifts)))
 
 
 ## The `answer` given at beat `beat_id`: kept, and on to where it leads. One whose
@@ -239,8 +292,11 @@ static func keep(id: String, key: String, value: Variant, state: GameStateScript
 ## only offered), else "talk" (what they say of one meanwhile), else "after" (of one
 ## that is told: one of its lines a day, in turn).
 static func word(npc_id: String, state: GameStateScript) -> Dictionary:
-	var fresh := offered(state)
 	var own := all().filter(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty())
+	# A lesson can wait: what one has come to them about can't.
+	var fresh := lesson(npc_id, state) if own.is_empty() else ""
+	if fresh == "":
+		fresh = offered(state, npc_id)
 	if fresh != "" and by_id(fresh)["beats"][0]["with"] == npc_id and _open(fresh, by_id(fresh)["beats"][0], state):
 		own.append(by_id(fresh))
 	for tale: Dictionary in own:
@@ -272,7 +328,8 @@ static func mark_for(npc_id: String, state: GameStateScript) -> String:
 		return ""
 	var said := word(npc_id, state)
 	if said.get("fresh", false):
-		return "offer"
+		# A lesson put off once is no longer waved about: they still have it.
+		return "offer" if not by_id(said["tale"]).has("trade") or not _record(said["tale"], state).has("asked") else ""
 	return "ready" if all().any(func(tale: Dictionary) -> bool: return not _with_them(due(tale["id"], state), npc_id).is_empty()) else ""
 
 
@@ -283,6 +340,8 @@ static func lead(id: String, state: GameStateScript) -> Dictionary:
 	var now := beat(id, state)
 	if now.is_empty():
 		return {}
+	if id == LostLetters.TALE:
+		now = LostLetters.lead(now, state)
 	var title: String = by_id(id)["title"]
 	var step: String = now.get("text", title)
 	var out := {}
@@ -307,7 +366,7 @@ static func _left(id: String, beat: Dictionary, state: GameStateScript) -> Strin
 	if not beat.get("left", false):
 		return ""
 	var still: Array = by_id(id)["letters"].filter(func(one: Dictionary) -> bool: return one["id"] not in kept(id, "done", state, []))
-	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return "\"%s\"" % one["nick"]))
+	return Text.t("Still in the bag: %s.") % ", ".join(still.map(func(one: Dictionary) -> String: return Text.t("\"%s\"") % one["nick"]))
 
 
 ## Every tale under way, as the journal lists them: their leads.
@@ -339,6 +398,15 @@ static func looked_at(map_id: String, at: Vector2i, state: GameStateScript) -> S
 ## crowd's rows and the yards' pieces (`needs`, `till`).
 static func ledger(seen: Array[String]) -> Array[String]:
 	return seen.filter(func(entry: String) -> bool: return entry.begins_with(KEY))
+
+
+## The same for a room's own table (RoomArt's `improved`): what a tale leaves there stands in the
+## place of what stood there before it.
+static func laid(seen: Array[String]) -> Dictionary:
+	var out := {}
+	for entry in ledger(seen):
+		out[entry] = 1
+	return out
 
 
 # --- The rest ---------------------------------------------------------------------

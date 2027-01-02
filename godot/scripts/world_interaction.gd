@@ -106,9 +106,9 @@ func facing_cell() -> Vector2i:
 
 
 ## On a fishing spot, facing the water: E casts there, and pulls
-## the line once it's out (features/fishing/).
+## the line once it's out (features/fishing/). Who came down there for a word goes first.
 func fishing_here() -> bool:
-	if Gathering.fishing_spot_at(world.map.id, world.player_cell, facing_cell()).is_empty():
+	if Gathering.fishing_spot_at(world.map.id, world.player_cell, facing_cell()).is_empty() or BoatFolk.waits_by(world.player):
 		return false
 	return world.map.tile_at(facing_cell()) in PunyTerrain.WATERS
 

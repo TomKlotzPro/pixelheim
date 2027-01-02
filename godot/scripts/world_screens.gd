@@ -73,6 +73,16 @@ func open_inventory() -> void:
 	world.add_child(screen)
 
 
+## The bench of `trades`, `item` under the hand where it hangs there.
+func open_bench(trades: Array[String], item := "") -> BenchScreen:
+	var bench := BenchScreen.new()
+	bench.trades = trades
+	bench.at_home = RoomArt.at_home(world.map.id)
+	bench.first = item
+	world.add_child(bench)
+	return bench
+
+
 ## The saves screen.
 func open_saves() -> void:
 	world.add_child(preload("res://scripts/saves_screen.gd").new())

@@ -63,7 +63,8 @@ static func laid(all: bool) -> Array[Dictionary]:
 		out.append({"piece": pair[0], "x": float(pair[2]), "row": int(pair[3])})
 		if pair[1] != "":
 			out.append({"piece": pair[1], "x": 2.0 * AXIS + 1.0 - float(pair[2]) - _cells(pair[1]).x, "row": int(pair[3])})
-	return out
+	# The bowls ground by the pond has the bed's place, and the yew's (PortSlippersLayer.GREEN).
+	return out.filter(func(one: Dictionary) -> bool: return not (one["piece"] in ["bed_1", "yew_rounds"] and one["x"] > 143.0)) if GameState.has_seen("tale:pirates") else out
 
 
 ## The picture `piece` is drawn as: a pole flies the country's flag.

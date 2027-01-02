@@ -31,7 +31,7 @@ var beyond := {}
 ## What the shrine's keeper has made this hero forget (PIX-331: Skills'
 ## FORGOT_SKILLS, FORGOT_TRAINING): the first time of each is free.
 var forgot: Array[String] = []
-## job id -> {level, xp}
+## job id -> {level, xp, best, finds} (Trades)
 var jobs := {}
 ## Additive web fields: null means absent, and absent stays absent on save.
 var spec: Variant = null
@@ -52,6 +52,9 @@ static func fresh_jobs() -> Dictionary:
 	var out := {}
 	for job: String in JOBS:
 		out[job] = {"level": 1, "xp": 0}
+	for trade: Dictionary in Trades.all():
+		if trade.get("open", false):
+			out[trade["id"]] = {"level": 1, "xp": 0}
 	return out
 
 

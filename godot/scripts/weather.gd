@@ -118,6 +118,8 @@ const THUNDER_FAR_S := 4.5
 static func air_at(map: MapData, cell: Vector2i) -> String:
 	if map == null or not Lights.under_sky(map):
 		return ""
+	if map.id == Offing.MAP:
+		return "coast"
 	var region: String = map.regions.get(cell, "")
 	var air: String = AIRS.get(region, "")
 	if air != "" and (Lamps.clears(air, cell, Lamps.now(map.id)) or (region == Scatter.FEN_REGION and not _by_pools(map, cell))):

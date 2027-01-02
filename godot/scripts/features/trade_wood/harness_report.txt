@@ -1,0 +1,3 @@
+# Woodcutting's report field: `field | says`, as the core's; its function is
+# `field_felled(report)` in feature.gd.
+felled | the tree under the axe and how far (at 0 looked at, 3 cut, 5 leaning), or how the last one went: its id, the way, what lies there, the grade; else each marked tree of the map: stands, or down, the way its trunk lies and the young tree's size: deep_islet n stream superb

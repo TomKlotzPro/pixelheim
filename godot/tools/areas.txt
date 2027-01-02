@@ -8,7 +8,7 @@
 # every flow. Two branches adding lines keep both on a merge (merge=union in
 # .gitattributes); tools/test_areas.py refuses a glob named twice.
 all: project.godot scenes/* tools/flows.sh tools/flows.py assets/data/catalog.json
-none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/paid_art.sh tools/areas.txt tools/lookbook.sh tools/keyart.sh tools/opening/.gdignore assets/puny/LICENSE.txt assets/fonts/*.txt
+none: README.md .gitignore .gutconfig.json export_presets.cfg addons/* test/unit/* test/hooks/* tools/*.py tools/check.sh tools/paid_art.sh tools/areas.txt tools/lookbook.sh tools/keyart.sh tools/opening/.gdignore assets/fonts/*.txt
 all: scripts/harness_flags.txt scripts/harness_fields/*.txt scripts/features/*/*.txt
 none: scripts/lookbook_shots.jsonl scripts/features/*/*.jsonl
 town field: assets/audio/* assets/data/audio.json assets/data/hints.json
@@ -23,7 +23,7 @@ rooms +town_house*: assets/data/interiors.json
 rooms town +homes*: assets/data/homes_* assets/world/indoors_*
 rooms: assets/world/wings*
 town story quest: assets/data/tale_*
-travel field: assets/puny/world/*
+travel field: assets/world/ground*
 town field travel: assets/world/tents*
 town story rooms: assets/data/afternoons.json
 town field travel night +town-age* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/world/houses_*
@@ -58,6 +58,7 @@ rooms +observatory*: shaders/stair_frost.*
 travel field +deepwood* +blackiron* +mirefen* +saltmere* +mountain_road* +overworld*: shaders/road_shape.*
 travel field +saltmere*: shaders/sand_shape.*
 travel field night +saltmere*: shaders/whale.* assets/whale/*
+travel +offing* +saltmere*: assets/data/isle_* assets/world/isle_* assets/world/boat/*
 field night +mirefen*: shaders/fireflies.*
 field night +deepwood*: shaders/foxfire.*
 field night +overworld* +mountain_road*: shaders/ember_bed.*

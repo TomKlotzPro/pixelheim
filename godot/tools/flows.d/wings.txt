@@ -1,8 +1,8 @@
 # The shops grown (Holdings.expand_property, maps-src/town_*@2.txt): their flows, as in tools/flows.txt.
 # At Odo's a customer stands before the new counter and has a word.
 wing-shop | --map town_shop --expanded town_shop --town-tier 4 --at 22,7 --day 3 --hour 11:00 --keys w,e --lang en | map=town_shop open=none plate=Five lanterns\..* | rooms town trade
-# Hilda's second fire is a forge: E at it opens the craft, as at the first.
-wing-smith | --map town_smith --expanded town_smith --town-tier 4 --at 20,3 station --day 3 --hour 11:00 --lang en | map=town_smith open=shop_screen tab=Craft | rooms town trade
+# Hilda's second fire is a forge: E at it opens her bench, as at the first.
+wing-smith | --map town_smith --expanded town_smith --town-tier 4 --at 20,3 station --day 3 --hour 11:00 --lang en | map=town_smith open=bench_screen bench=.* | rooms town trade
 # In the light of Vex's panes, somebody who works under the hill.
 wing-alchemist | --map town_alchemist --expanded town_alchemist --town-tier 4 --at 20,4 --day 3 --hour 11:00 --keys d,e --lang en | map=town_alchemist open=none plate=I work where there are no windows\..* | rooms town trade
 # After hours the wing is there and nobody in it.

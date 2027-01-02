@@ -702,16 +702,30 @@ func _mirror_water(view: Array[Vector2]) -> void:
 			mirror.set_shader_parameter("map_pixels", Vector2(map.size * MapView.TILE))
 			mirror.set_shader_parameter("mirror_origin", world.plane_px() / MapView.TILE)
 	if reflections.visible:
-		if world.view != null and world.view.afloat != _afloat:
-			_afloat = world.view.afloat.duplicate()
+		var hulls := hulls_in(Rect2(view[0], view[1]), world.view.afloat) if world.view != null else PackedVector4Array()
+		if hulls != _afloat:
+			_afloat = hulls.duplicate()
 			var off := world.plane_px()
-			var hulls := PackedVector4Array()
-			for hull in _afloat:
-				hulls.append(hull + Vector4(off.x, off.y, off.x, 0.0))
+			for i in hulls.size():
+				hulls[i] += Vector4(off.x, off.y, off.x, 0.0)
 			mirror.set_shader_parameter("afloat", hulls)
 			mirror.set_shader_parameter("afloat_count", hulls.size())
 		mirror.set_shader_parameter("view_origin", view[0] + world.plane_px())
 		mirror.set_shader_parameter("view_size", view[1])
+
+
+## As many as reflections.gdshader's `afloat` holds: read past its end, it gave whatever
+## lay there, a mirror from the shore to the foot of the view.
+const HULLS := 24
+
+
+## Of what floats, what the water in `view` mirrors.
+static func hulls_in(view: Rect2, afloat: PackedVector4Array) -> PackedVector4Array:
+	var out := PackedVector4Array()
+	for hull in afloat:
+		if out.size() < HULLS and hull.z > view.position.x and hull.x < view.end.x and hull.y + hull.w > view.position.y and hull.y < view.end.y:
+			out.append(hull)
+	return out
 
 
 ## The cloud shadows lie on the world under the camera, by day under the

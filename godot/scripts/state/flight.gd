@@ -19,7 +19,7 @@ const NOWHERE := Vector2i(-1, -1)
 
 ## Whether one flies there at all: the village, or a map of the Reach.
 static func under_the_sky(map_id: String) -> bool:
-	return map_id == "town" or ReachPlane.holds(map_id)
+	return map_id == "town" or (ReachPlane.holds(map_id) and map_id != Offing.MAP)
 
 
 ## The ground of `map` a walk reaches from `from`, `gates` standing shut.
@@ -59,7 +59,7 @@ static func nearest(map: MapData, over: Dictionary, cell: Vector2i) -> Vector2i:
 
 
 ## What lies past `cell` of `map_id`, off its edge the way `way` goes: {map,
-## cell}, or {} for the sea and the wall of mountains. North of the village is
+## cell}, or {} for the sea, which is the boat's (Offing), and the wall of mountains. North of the village is
 ## the road before its walls, and so are its two ends.
 static func past(map_id: String, cell: Vector2i, way: Vector2i) -> Dictionary:
 	if map_id == "town":
@@ -78,7 +78,7 @@ static func past(map_id: String, cell: Vector2i, way: Vector2i) -> Dictionary:
 	for step in RIDGE + 1:
 		var there := ReachPlane.at(at + way * step)
 		if not there.is_empty() and there["map"] != map_id:
-			return there
+			return there if there["map"] != Offing.MAP else {}
 	return {}
 
 

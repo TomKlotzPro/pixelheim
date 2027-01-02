@@ -39,6 +39,9 @@ var sledge_best := 0.0
 ## The local legend's last fall (PIX-641, Legends): {fell (its week), slain,
 ## next (the one dealt for the week after)}. The rest is dealt from the week.
 var legend := {}
+## The marked trees felled (Felling), by the tree's id: {way, at, grade, planted,
+## over}. Saved only once there is one.
+var timber := {}
 ## Tiles walked: turns the day/night wheel. Fractional in play, whole in saves.
 var steps := 0.0
 ## Those about on the hero's map who have an evening (Evenings), by id:
@@ -159,6 +162,13 @@ static func from_dict(data: Dictionary) -> WorldState:
 	var fall: Dictionary = world_data.get("legend", {})
 	if not fall.is_empty():
 		world.legend = {"fell": int(fall["fell"]), "slain": String(fall["slain"]), "next": String(fall["next"])}
+	var felled: Dictionary = world_data.get("timber", {})
+	for tree_id: String in felled:
+		var was: Dictionary = (felled[tree_id] as Dictionary).duplicate()
+		for count: String in ["at", "grade", "planted"]:
+			if was.has(count):
+				was[count] = int(was[count])
+		world.timber[tree_id] = was
 	world.steps = data.get("worldSteps", 0)
 	return world
 
@@ -188,4 +198,6 @@ func write_into(state: Dictionary) -> void:
 		state["world"]["sledgeBest"] = sledge_best
 	if not legend.is_empty():
 		state["world"]["legend"] = legend.duplicate()
+	if not timber.is_empty():
+		state["world"]["timber"] = timber.duplicate(true)
 	state["worldSteps"] = int(steps)

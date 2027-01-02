@@ -30,20 +30,24 @@ func build(view: MapView, slices: Slicer) -> void:
 	if not view.room.is_empty() or not PunyTerrain.is_outdoor(view.data.grid):
 		return
 	slices.add("decor_ropes", func() -> void:
-		for one: Dictionary in strung(view.data.grid, view.gate_hides):
+		# Nobody strings a rope along a tree that fell there (Felling).
+		var gone := view.gate_hides.duplicate()
+		for cell in Felling.bridged(view.data, GameState.world.timber):
+			gone[cell] = true
+		for one: Dictionary in strung(view.data.grid, gone):
 			var rope := WorldArt.sprite(Rampart.FAMILY, one["piece"])
 			rope.position = one["foot"]
 			rope.offset.y -= one["up"]
 			rope.add_to_group("decor")
 			view.actors.add_child(rope)
-		var under := carried(view.look(), view.gate_hides)
+		var under := carried(view.look(), gone)
 		for cell: Vector2i in under:
 			var at := cell * TILE
 			view.day_glows.append(Jetty.flat(view, Jetty.shade_texture(SHADE, true, cell + Vector2i.LEFT not in under), at - Vector2i(0, SHADE_UP)))
 		for cell: Vector2i in under:
 			var deal := absi(hash(cell))
 			Jetty.post(view, PILES[deal % PILES.size()], cell * TILE + PILE_AT + Vector2i(deal / 7 % 5 - 2, 0))
-		var beside := flanked(view.look(), view.data.grid, view.gate_hides)
+		var beside := flanked(view.look(), view.data.grid, gone)
 		for one: Array in beside:
 			var cell: Vector2i = one[0]
 			if one[1] == 1:

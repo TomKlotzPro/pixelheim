@@ -62,7 +62,9 @@ func to(beside: Dictionary, arrival: Vector2i) -> void:
 		_let_go(node)
 	world.player_cell = arrival
 	world.crossing.scene_change = "seamless"
-	GameState.move_to(world.map, arrival, world.player.facing)
+	# At sea the save keeps the shore they left (Boat).
+	if not Boat.under_way():
+		GameState.move_to(world.map, arrival, world.player.facing)
 	if world.neighbours.saves_now():
 		# A moment later, not in the very frame the line is crossed in.
 		get_tree().create_timer(SAVE_AFTER_S, true).timeout.connect(GameState.save_now)

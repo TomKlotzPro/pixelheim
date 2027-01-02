@@ -586,6 +586,9 @@ static func _learn_doors() -> void:
 			if target.get("kind", "") == "map" and not doors.has(target["mapId"]):
 				doors[target["mapId"]] = cell
 		_doors[map_id] = doors
+	# One built since has no door yet on its street's own map (Mirelle's bank).
+	for home: String in Homes.all():
+		(_doors.get_or_add(Homes.outside(home), {}) as Dictionary).get_or_add(home, Homes.doorway(home).position)
 
 
 ## The Next line (PIX-239): the step, the place it's in when the

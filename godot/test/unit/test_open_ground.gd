@@ -43,15 +43,15 @@ func test_each_cell_asks_for_a_whole_tone_and_says_which() -> void:
 	assert_eq(PunyTerrain.tone_at(mask, Vector2i(1, 3)), "mire", "the Mirefen's grass is the mire's own ground")
 	assert_almost_eq(mask.get_pixelv(Vector2i(1, 3)).g, PunyTerrain.TINTS["marsh"].g, 0.01)
 	assert_almost_eq(mask.get_pixelv(Vector2i(2, 3)).r, PunyTerrain.TINTS["stone"].r, 0.01, "the pass's road is trodden stone")
-	assert_eq(PunyTerrain.tone_at(mask, Vector2i(3, 1)), "none", "a meadow is Shade's own green")
+	assert_eq(PunyTerrain.tone_at(mask, Vector2i(3, 1)), "none", "a meadow is its own green")
 	assert_eq(PunyTerrain.tone_at(mask, Vector2i(9, 9)), "none", "off the map")
 
 
 func test_the_ash_reaches_into_its_neighbours_dirt_alone() -> void:
-	# Shade's dirt runs a few pixels past an ash cell in tufts, into the grass
+	# The dirt runs a few pixels past an ash cell, into the grass
 	# and under a cliff's foot: those cells take the ash's tone over their
 	# dirt only. A road beside the ash keeps its own colour; a region toned
-	# from Shade's grass (snow, the mire) reaches into nothing.
+	# from the grass (snow, the mire) reaches into nothing.
 	var grid := _grid(["....=a", ".aa.=a", ".aaM..", "......", "m.....", "s....."])
 	var mask := _mask(grid, Vector2i(6, 6), {Vector2i(0, 5): "frost"})
 	for cell: Vector2i in [Vector2i(0, 0), Vector2i(3, 1), Vector2i(0, 3), Vector2i(3, 3)]:

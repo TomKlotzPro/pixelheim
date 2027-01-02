@@ -1,7 +1,7 @@
 extends GutTest
 ## Each settlement beyond Pixelheim its own (PIX-313) and Morvax's smithy
-## (PIX-312): its houses its own (test_house_art), its barrels and crates at the
-## Puny folk's scale, its set dressing placed where it says and never in
+## (PIX-312): its houses its own (test_house_art), its barrels and crates at its
+## folk's scale, its set dressing placed where it says and never in
 ## anyone's way - no villager's place, door, path or portal taken, no way
 ## closed.
 

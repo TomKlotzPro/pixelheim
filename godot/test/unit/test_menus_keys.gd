@@ -358,17 +358,6 @@ func test_craft_opens_on_what_a_quest_wants() -> void:
 	assert_eq((counter.counters["Craft"] as CraftTab).wanted(), "", "made: nothing is wanted")
 
 
-## In the Ashes the pack's Craft tab named the FORGE and BREWS doors, which
-## weren't up yet.
-func test_the_craft_guide_names_the_stations_that_stand() -> void:
-	var pack := _open(InventoryScreen.new()) as InventoryScreen
-	assert_string_contains(pack._guide_lines()[1], "Hilda's stall on the square")
-	assert_false("FORGE" in pack._guide_lines()[1])
-	for station: Dictionary in Economy._data()["jobStations"].values():
-		GameState.settlement.projects.append(station["project"])
-	assert_string_contains(pack._guide_lines()[1], "the FORGE door in town")
-
-
 ## Two tiny dots that took no press were all that told of more shelves.
 func test_a_press_on_the_dots_turns_the_shelves() -> void:
 	var counter := _counter("Buy", "town_smith")
@@ -518,89 +507,21 @@ func test_the_barrel_takes_a_stack_or_everything_at_once() -> void:
 ## of the house has its page.
 func test_every_fixture_has_a_page_beside_its_list() -> void:
 	GameState.settlement.house = {"owned": true, "storage": {}}
-	for mode: String in ["storage", "workbench", "trophies", "nook"]:
+	for mode: String in ["storage", "trophies", "nook"]:
 		var fixture := HomeScreen.new()
 		fixture.mode = mode
 		_open(fixture)
 		assert_ne(fixture.info.text, "", "the %s's page beside its list" % mode)
 
 
-## PIX-572: the workbench lists two ways to a Greater Healing Potion under
-## one label (brewed, steeped). Kept by its label alone, the choice jumped
-## from the lower row to the upper, and the next E crafted the other recipe.
-func test_the_workbenchs_choice_stays_on_the_second_row_of_a_label() -> void:
-	GameState.hero.jobs["alchemy"]["level"] = 5
-	GameState.pack.items["forest_herb"] = 5  # the first brew's herb to spare: no question
-	GameState.pack.items["ember_shard"] = 4
-	GameState.trade.stall_shop = Economy.station_shop("alchemy")
-	var bench := HomeScreen.new()
-	bench.mode = "workbench"
-	_open(bench)
-	var label := "Craft %s" % Catalog.item_name("greater_potion")
-	var at := bench.rows.rfind_custom(func(row: Dictionary) -> bool: return row["label"] == label)
-	assert_ne(at, bench.rows.find_custom(func(row: Dictionary) -> bool: return row["label"] == label), "two rows, one label")
-	bench._select(at)
-	bench._command(_action("interact")).call()
-	assert_eq(bench.selected, at, "the brewing row still chosen")
-	assert_eq(GameState.pack.items.get("forest_herb", 0), 3, "one brewed")
-	bench._command(_action("interact")).call()
-	assert_eq(GameState.pack.items.get("forest_herb", 0), 1, "and the next E brews again")
-
-
-## PIX-630: the workbench's card said « Smithing 1, Alchemy 1 » whatever the
-## row, a refusal « Missing materials or skill. », and its two Greater Health
-## Potions and two Elixirs stood in the data's order with nothing apart. Its
-## rows run by trade and level, a twin says what it is made from, the card
-## says what the chosen one needs and E what is missing, as at the counter.
-func test_the_workbench_says_what_each_recipe_needs() -> void:
-	GameState.pack.items.erase("potion_hp")
-	var bench := HomeScreen.new()
-	bench.mode = "workbench"
-	_open(bench)
-	var order: Array = bench.rows.map(func(row: Dictionary) -> Array: return [row["recipe"]["job"]["id"], int(row["recipe"]["job"]["level"])])
-	var sorted := order.duplicate()
-	sorted.sort()
-	assert_eq(order, sorted, "by trade, then level")
-	var steeped := bench.rows.find_custom(func(row: Dictionary) -> bool: return row["recipe"]["id"] == "steep_potion_hp")
-	assert_eq(bench.rows[steeped]["tag"], "from %s" % Catalog.item_name("potion_hp"), "a twin says what it is made from")
-	assert_eq(bench.rows.find_custom(func(row: Dictionary) -> bool: return row["recipe"]["id"] == "brew_greater" and row["tag"] == ""), -1, "both twins")
-	bench._select(steeped)
-	assert_string_contains(bench.info.text, "Needs:")
-	assert_string_contains(bench.info.text, Catalog.item_name("potion_hp") + " 0/2")
-	bench._command(_action("interact")).call()
-	assert_eq(bench.status.text, "Still missing: %s." % Text.count(2, Catalog.item_name("potion_hp")), "E says what is missing")
-	bench._select(steeped + 1)
-	assert_eq(bench.status.text, "", "and it goes with the row")
-
-
-func test_the_packs_craft_tab_offers_what_a_recipe_takes() -> void:
+func test_the_pack_says_what_its_keys_do_and_its_last_ribbon_is_the_trades() -> void:
 	var pack := InventoryScreen.new()
-	pack.tab = InventoryScreen.TABS.size() - 1
 	_open(pack)
-	assert_eq(String(InventoryScreen.TABS[pack.tab][0]), "craft")
-	for word: String in ["put it on", "drop", "drop all", "travel"]:
-		assert_does_not_have(_says(pack.footer), word, "the guide, in town: nothing for E, X or Z")
-	assert_does_not_have(_says(pack.sheet("order")), "R", "nor to sort")
-	pack._select(1)
-	var recipe := _says(pack.footer)
-	assert_eq(pack._verb(pack.rows[1]), "", "away from its station the row offers no E")
-	assert_does_not_have(recipe, "craft it", "nor does the footer: E only says where it's made")
-	assert_does_not_have(recipe, "put it on")
-	assert_does_not_have(recipe, "drop")
-	# At the house's workbench, with what the first recipe takes.
-	var map_id := GameState.world.map_id
-	GameState.world.map_id = "town_house"
-	GameState.settlement.house["workbench"] = true
-	pack._refresh()
-	var at: int = pack.rows.find_custom(func(row: Dictionary) -> bool:
-		return row["kind"] == "recipe" and int(row["entry"]["job"]["level"]) <= int(GameState.hero.jobs[row["entry"]["job"]["id"]]["level"]))
-	assert_gt(at, 0, "a recipe of a trade's first level")
-	GameState.pack.items.merge(pack.rows[at]["entry"]["needs"], true)
-	pack._select(at)
-	assert_ne(pack._verb(pack.rows[at]), "", "there the row says E crafts")
-	assert_has(_says(pack.footer), "craft it", "and so does the footer")
-	GameState.world.map_id = map_id
-	pack._switch(0)
+	pack._switch(InventoryScreen.TABS.size() - 1)
+	var over := pack.get_children().filter(func(node: Node) -> bool: return node is TradesScreen)
+	assert_eq(over.size(), 1, "the notebook, over the pack")
+	assert_eq(pack.tab, 0, "which stays where it was")
+	over[0].free()
 	GameState.pack.items["potion_hp"] = 3
 	pack._refresh()
 	pack._select(pack.rows.find_custom(func(row: Dictionary) -> bool: return row["item_id"] == "potion_hp"))

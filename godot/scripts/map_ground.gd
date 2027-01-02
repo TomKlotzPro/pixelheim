@@ -489,14 +489,18 @@ static func _tint(kind: String, region: String, dice: int) -> Color:
 
 
 ## A ship and a serpent where the water is wide enough for them, the page's
-## last such place first: open water under and all round each.
+## last such place first: open water under and all round each, and the maps' own,
+## not what fades into the paper past their edges.
 static func _sail(page: Chart, masks: PackedInt32Array, found: Array) -> void:
 	var wide := page.cells.x
+	var water := masks.duplicate()
+	for i in range(0, page.beyond.size(), 3):
+		water[page.beyond[i]] = 0
 	var used: Array[Rect2i] = []
 	for kind: String in ["ship", "serpent"]:
 		var shape: Array = STAMPS[kind]
 		var need := Vector2i(ceili((shape[1] + 6) / page.px), ceili((shape[2] + 6) / page.px))
-		var at := _open_water(page, masks, need, used)
+		var at := _open_water(page, water, need, used)
 		if at.x < 0:
 			continue
 		used.append(Rect2i(at, need))

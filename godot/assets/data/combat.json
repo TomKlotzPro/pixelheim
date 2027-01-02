@@ -6482,7 +6482,7 @@
         "roar": "Hollowmother drops to all fours - she'll run you down!",
         "move": {"move": "leap", "every": 5.0, "spent": 1.0, "tell": 0.8, "range": [2.0, 6.5], "radius": 1.7, "power": 1.89, "sound": "wendigo_attack"}
       },
-      "where": "the foot of the Kings' Vault's stair, one floor under the summit",
+      "where": "the foot of the Kings' Vault's stair, one floor under the top of the mountain",
       "notice": "",
       "seen": "Hollowmother unfolds, all limbs and hunger.",
       "fallen": "She was sitting on a silver cup with a fish on it.",
