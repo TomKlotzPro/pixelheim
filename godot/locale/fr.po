@@ -5957,6 +5957,10 @@ msgid "A footer names only the keys that do something; the counters' lists wrap 
 msgstr "Un pied de page ne nomme que les touches qui font quelque chose ; les listes des comptoirs bouclent et finissent sur des lignes entières"
 
 #: assets/data/changelog.json
+msgid "A game already begun loses nothing: every recipe you knew is still yours, the levels you had are steps already taken, and the joiner's trestle knows what you knew at the forge"
+msgstr "Une partie déjà commencée ne perd rien : toutes les recettes que vous saviez sont encore à vous, vos niveaux sont des étapes déjà franchies, et le tréteau de Gudrun sait ce que vous saviez à la forge"
+
+#: assets/data/changelog.json
 msgid "A ghost struck twice fades and comes back beside you; a crab with its claws up takes little from the front, so strike its side or back"
 msgstr "Un fantôme frappé deux fois s'efface et revient à vos côtés ; un crabe aux pinces levées encaisse de face, frappez-le de côté ou de dos"
 
@@ -6343,6 +6347,10 @@ msgstr "Un étourdissement qui touche un ennemi en train de préparer son attaqu
 #: assets/data/changelog.json
 msgid "A summoned wolf's, slime's or skeleton's bite no longer shields you from the boss's own bite right after it: Old Greymaw, the Tidecaller and the Bone Abbot hit as hard as they should with their pack out, and the pack itself still bites one at a time"
 msgstr "La morsure d'un loup, d'une gelée ou d'un squelette invoqué ne vous protège plus de celle du boss qui suit : Vieille-Gueule-Grise, l'Appelle-Marée et l'Abbé des Os frappent aussi fort qu'ils le doivent avec leur meute, et la meute, elle, mord toujours un à la fois"
+
+#: assets/data/changelog.json
+msgid "A superb piece may be given a name, and every piece remembers who made it"
+msgstr "Une pièce superbe peut porter un nom, et chaque pièce se souvient de qui l'a faite"
 
 #: assets/data/changelog.json
 msgid "A swing with nobody in front of you turns to the foe beside you; hold a direction to choose for yourself"
@@ -6839,6 +6847,10 @@ msgstr "Derrière vous, sur la première page et dans vos sauvegardes, un villag
 #: assets/data/changelog.json
 msgid "Below a quarter of your health, the health bar beats, and in a fight you hear your heart"
 msgstr "Sous le quart de vos points de vie, la barre de vie bat, et en combat vous entendez votre cœur"
+
+#: assets/data/changelog.json
+msgid "Bertil teaches you the tree: it falls where you said if you cried out in time, and on somebody's fence if you didn't. One laid over a stream is a bridge for good, and by each stump you may plant a young one"
+msgstr "Bertil vous apprend l'arbre : il tombe où vous l'avez dit si vous avez crié à temps, et sur la clôture de quelqu'un sinon. Couché sur un ruisseau, c'est un pont pour toujours, et près de chaque souche on peut en planter un jeune"
 
 #: assets/data/changelog.json
 msgid "Between two places the dark closes round you like a lantern being carried off, and opens again on the other side: no more brown screen"
@@ -7773,6 +7785,10 @@ msgid "Every cleared depth opens a hole into the dark beside the way up: keep go
 msgstr "Chaque profondeur nettoyée ouvre un trou vers les ténèbres à côté du chemin de sortie : continuez, ou remontez. La porte du Sous-Mont propose la première profondeur et celle qui suit la plus profonde que vous ayez atteinte"
 
 #: assets/data/changelog.json
+msgid "Every counter, anvil and workbench leads to the same bench. What you can make hangs on its wall, what you can't yet is drawn there in chalk; you pick the grip and the bath, and a piece made well once is made again as last time, with one key"
+msgstr "Chaque comptoir, chaque enclume, chaque établi mène au même endroit. Ce que vous savez faire pend au mur, le reste y est dessiné à la craie ; vous choisissez la poignée et le bain, et une pièce bien faite une fois se refait comme la dernière fois, d'une seule touche"
+
+#: assets/data/changelog.json
 msgid "Every foe now has its own voice when it bites, takes a blow and falls, and growls when it spots you; skills land with the sound of their element, bows and staffs have their own shot, and the dragon breathes fire you can hear"
 msgstr "Chaque ennemi a désormais sa propre voix quand il mord, encaisse un coup et tombe, et il grogne quand il vous repère ; les compétences frappent avec le son de leur élément, arcs et bâtons ont leur propre tir, et on entend le dragon cracher le feu"
 
@@ -8353,6 +8369,10 @@ msgid "Four seasons, a week each. The new one comes in place by place over its f
 msgstr "Quatre saisons, d'une semaine chacune. La nouvelle arrive par endroits, au long de son premier jour : les fleurs, l'herbe sèche de l'été, les bois rouges, puis la neige sur tous les toits et la glace le long des berges. La Porte-Givre garde son hiver"
 
 #: assets/data/changelog.json
+msgid "Four trades, three steps in each, and every step is a piece made for somebody: a share for Bram's plough, a chair to Old Tomas's measure, a beam for the wall nobody was allowed to touch. Once made they stay where they were put, and you can go and look"
+msgstr "Quatre métiers, trois étapes chacun, et chaque étape est une pièce faite pour quelqu'un : un soc pour la charrue de Bram, une chaise à la mesure du vieux Tomas, une poutre pour le mur que personne n'avait le droit de toucher. Une fois faites, elles restent où on les a mises, et l'on peut aller les voir"
+
+#: assets/data/changelog.json
 msgid "Foxfire"
 msgstr "Bois luisant"
 
@@ -8467,6 +8487,10 @@ msgstr "GRANDS TRAVAUX : à la table du conseil du château, la couronne peut 
 #: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
 msgstr "GREYHOLD : une nouvelle route part de la lisière est des Champs de Cendres vers le vieux fort d'Oskar sur sa colline - murailles éventrées, une cour de pierre, sa statue, et le donjon où des renégats en capes rouges ont pris leurs aises"
+
+#: assets/data/changelog.json
+msgid "Garrick teaches you the rock: ask it with the small hammer, follow the ring along the seam, then drive each wedge in from as high as its white bands say. When he shouts, step back. And now and then something has been asleep in there for a very long time"
+msgstr "Garrick vous apprend la roche : on l'interroge au petit marteau, on suit le son le long de la veine, puis on enfonce chaque coin d'aussi haut que le disent ses bandes blanches. Quand il crie, reculez. Et de temps en temps, quelque chose dormait là depuis très longtemps"
 
 #: assets/data/changelog.json
 msgid "Gear with a quirk: a whole set changes how you fight, an epic piece rolls a quirk of its own, and every named piece carries one"
@@ -8599,6 +8623,10 @@ msgstr "La croissance paie : au stade Village, loyer +1 or par propriété et
 #: assets/data/changelog.json
 msgid "Grudges and Tricks"
 msgstr "Rancunes et ruses"
+
+#: assets/data/changelog.json
+msgid "Gudrun has set up her trestle before the guildhall: the plane in one breath, the saw on the line, the tenon turned the right way. Bows, staffs and some of the bucklers are hers now, out of the ash, the oak, the fir and the yew you felled"
+msgstr "Gudrun a monté son tréteau devant la maison des métiers : le rabot d'un seul souffle, la scie sur le trait, le tenon tourné du bon côté. Les arcs, les bâtons et quelques targes viennent de chez elle, maintenant, dans le frêne, le chêne, le sapin et l'if que vous avez abattus"
 
 #: assets/data/changelog.json
 msgid "H, or a click of the pad's right stick, drinks the potion that suits your wounds without stopping the game, and the dock counts what is left; in a fight the next one waits a moment, from the pack too, and food takes the same time"
@@ -8923,6 +8951,10 @@ msgstr "Dans chaque classe, la moitié des compétences frappent plusieurs ennem
 #: assets/data/changelog.json
 msgid "In hero creation, the name field keeps taking letters after Enter on an empty name, and Esc goes back to the title"
 msgstr "Dans la création du héros, le champ du nom accepte toujours les lettres après Entrée sur un nom vide, et Échap revient au titre"
+
+#: assets/data/changelog.json
+msgid "In the Ashes Hilda has no walls yet, and her fire burns all the same between the fallen stones: the first piece can be made there"
+msgstr "Dans les Cendres, Hilda n'a pas encore de murs, et son feu brûle quand même entre les pierres tombées : la première pièce peut se faire là"
 
 #: assets/data/changelog.json
 msgid "In the Ashes, Hilda's and Vex's crafts are at their stalls on the square; Sela's slimes are in her stores, Wren lost her stable to the fire, and Ana warns of the packs, not the grass"
@@ -9439,6 +9471,10 @@ msgstr "MORVAX APPELLE LES MORTS : la liche s'entoure de mort et, en faiblissa
 #: assets/data/changelog.json
 msgid "MORVAX KNOWS YOU: the lich greets you by name, and his last words are for someone else"
 msgstr "MORVAX VOUS CONNAÎT : la liche vous salue par votre nom, et ses dernières paroles sont pour quelqu'un d'autre"
+
+#: assets/data/changelog.json
+msgid "Made by You"
+msgstr "De votre main"
 
 #: assets/data/changelog.json
 msgid "Mages choose their school: fire, storm, frost or the forest, which is new. Nobody offers ice to a mage of fire any more"
@@ -10131,6 +10167,10 @@ msgstr "Pendant la Nuit des Cloches, le puits et les toits en feu affichent dés
 #: assets/data/changelog.json
 msgid "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast"
 msgstr "Sur l'île qui fume, Vesna vous apprend le verre : le cueillir, le tourner, souffler, choisir sa couleur. Ce que vous faites s'accroche chez vous, au village ou en haut de votre mât"
+
+#: assets/data/changelog.json
+msgid "On the burnt land by the road, five pegs wait for five trees. They grow with the days, the ground mends round them, and one morning there are people sitting there"
+msgstr "Sur la terre brûlée, près de la route, cinq piquets attendent cinq arbres. Ils poussent avec les jours, le sol guérit autour, et un matin il y a des gens assis là"
 
 #: assets/data/changelog.json
 msgid "On the first night the fires eat what they stand on: flames come up through the roofs, and a roof you save keeps its holes"
@@ -13789,6 +13829,10 @@ msgid "The town's south street no longer runs into the river: a grass bank lies 
 msgstr "La rue sud de la ville ne plonge plus dans la rivière : une berge herbeuse les sépare désormais, avec des roseaux dans l'eau tout du long"
 
 #: assets/data/changelog.json
+msgid "The trades go by the hand now: no list, and nothing to count. At Hilda's anvil you draw the iron out at the right colour, strike where she taps and drown it at cherry; it takes a minute, and the piece is as good as your hand was"
+msgstr "Les métiers se font à la main, maintenant : pas de liste, et rien à compter. À l'enclume de Hilda, vous sortez le fer à la bonne couleur, vous frappez là où elle tape et vous le trempez au rouge cerise ; cela prend une minute, et la pièce vaut ce que valait votre main"
+
+#: assets/data/changelog.json
 msgid "The view from the courier's hill has the day's weather: a shower drifts over the valley in grey curtains, and when it goes by day a rainbow stands over the village while the ground dries"
 msgstr "La vue depuis la colline du courrier suit le temps qu'il fait : l'averse passe sur la vallée en rideaux gris, et quand elle s'en va en plein jour, un arc-en-ciel se lève sur le village le temps que le sol sèche"
 
@@ -14915,6 +14959,10 @@ msgstr "Votre lit vous demande quand vous réveiller : au matin, à midi, au s
 #: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
 msgstr "Vos coups comptent de nouveau sur un ennemi que votre chat a fait saigner"
+
+#: assets/data/changelog.json
+msgid "Your book has a page for each trade: whoever teaches it, the seals they pressed for you, what you made and what you came upon"
+msgstr "Votre livre a une page par métier : qui l'enseigne, les sceaux posés pour vous, ce que vous avez fait et ce que vous avez trouvé en chemin"
 
 #: assets/data/changelog.json
 msgid "Your dragon's fire burns the foes your troops are fighting"

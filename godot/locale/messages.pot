@@ -5957,6 +5957,10 @@ msgid "A footer names only the keys that do something; the counters' lists wrap 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A game already begun loses nothing: every recipe you knew is still yours, the levels you had are steps already taken, and the joiner's trestle knows what you knew at the forge"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A ghost struck twice fades and comes back beside you; a crab with its claws up takes little from the front, so strike its side or back"
 msgstr ""
 
@@ -6342,6 +6346,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A summoned wolf's, slime's or skeleton's bite no longer shields you from the boss's own bite right after it: Old Greymaw, the Tidecaller and the Bone Abbot hit as hard as they should with their pack out, and the pack itself still bites one at a time"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A superb piece may be given a name, and every piece remembers who made it"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6838,6 +6846,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Below a quarter of your health, the health bar beats, and in a fight you hear your heart"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Bertil teaches you the tree: it falls where you said if you cried out in time, and on somebody's fence if you didn't. One laid over a stream is a bridge for good, and by each stump you may plant a young one"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7773,6 +7785,10 @@ msgid "Every cleared depth opens a hole into the dark beside the way up: keep go
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Every counter, anvil and workbench leads to the same bench. What you can make hangs on its wall, what you can't yet is drawn there in chalk; you pick the grip and the bath, and a piece made well once is made again as last time, with one key"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Every foe now has its own voice when it bites, takes a blow and falls, and growls when it spots you; skills land with the sound of their element, bows and staffs have their own shot, and the dragon breathes fire you can hear"
 msgstr ""
 
@@ -8353,6 +8369,10 @@ msgid "Four seasons, a week each. The new one comes in place by place over its f
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Four trades, three steps in each, and every step is a piece made for somebody: a share for Bram's plough, a chair to Old Tomas's measure, a beam for the wall nobody was allowed to touch. Once made they stay where they were put, and you can go and look"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Foxfire"
 msgstr ""
 
@@ -8466,6 +8486,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "GREYHOLD: a new road leaves the east edge of the Ash Fields for Oskar's old fort on its hill - breached walls, a stone yard, his statue, and the keep where turncoats in red cloaks have made themselves at home"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Garrick teaches you the rock: ask it with the small hammer, follow the ring along the seam, then drive each wedge in from as high as its white bands say. When he shouts, step back. And now and then something has been asleep in there for a very long time"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8598,6 +8622,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Grudges and Tricks"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Gudrun has set up her trestle before the guildhall: the plane in one breath, the saw on the line, the tenon turned the right way. Bows, staffs and some of the bucklers are hers now, out of the ash, the oak, the fir and the yew you felled"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8922,6 +8950,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In hero creation, the name field keeps taking letters after Enter on an empty name, and Esc goes back to the title"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the Ashes Hilda has no walls yet, and her fire burns all the same between the fallen stones: the first piece can be made there"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9438,6 +9470,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "MORVAX KNOWS YOU: the lich greets you by name, and his last words are for someone else"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Made by You"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10130,6 +10166,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the burnt land by the road, five pegs wait for five trees. They grow with the days, the ground mends round them, and one morning there are people sitting there"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13789,6 +13829,10 @@ msgid "The town's south street no longer runs into the river: a grass bank lies 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The trades go by the hand now: no list, and nothing to count. At Hilda's anvil you draw the iron out at the right colour, strike where she taps and drown it at cherry; it takes a minute, and the piece is as good as your hand was"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The view from the courier's hill has the day's weather: a shower drifts over the valley in grey curtains, and when it goes by day a rainbow stands over the village while the ground dries"
 msgstr ""
 
@@ -14914,6 +14958,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your blows count again on a foe your cat has made bleed"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your book has a page for each trade: whoever teaches it, the seals they pressed for you, what you made and what you came upon"
 msgstr ""
 
 #: assets/data/changelog.json
