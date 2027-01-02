@@ -100,6 +100,9 @@ func test_a_fall_to_a_foe_well_above_says_so() -> void:
 	state.hero.level = 5
 	state.upkeep.wake_at_inn("", {}, false, 6)
 	assert_string_ends_with(get_signal_parameters(state, "message")[0], "a fallen hero's to lose.", "one of their own size")
+	state.upkeep.wake_at_inn("", {"spawn": "cellars_1", "kind": "hollow_guard"}, false, 9)
+	assert_string_ends_with(get_signal_parameters(state, "message")[0],
+			" gold lighter. %s the hollow guard has it, level 9 to your 5: win some smaller fights first." % state.spoils.grudge()["name"], "and who has the gold, if anyone")
 
 
 func test_the_night_of_the_fire_costs_nothing() -> void:
