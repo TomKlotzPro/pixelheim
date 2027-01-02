@@ -203,6 +203,10 @@ const PIECES := {
 	"4": {"in": ["flower_yellow_1", "flower_yellow_2"], "flat": true},
 }
 const WELL := "well_old"
+## The tree with a kite in it, what a save keeps once it is down, and the tree without.
+const KITE_TREE := "kite_tree"
+const KITE_DOWN := "kite_down"
+const KITE_OAK := "oak_small_2"
 const WALL := "#"
 const FLOOR := "_"
 const WATER := "~"
@@ -374,6 +378,15 @@ static func _cells(laid: Dictionary) -> Array:
 	return out
 
 
+## The small oak with a red kite in it, or as it is once the hero has the kite down
+## (features/kite).
+static func stand_kite_tree(view: MapView, foot: Vector2) -> void:
+	if GameState.has_seen(KITE_DOWN):
+		WoodsLayer.add_wood(view, KITE_OAK, foot)
+	else:
+		HouseArt.stand(view, KITE_TREE, foot).add_to_group(KITE_TREE)
+
+
 func build(view: MapView, slices: Slicer) -> void:
 	if not view.has_meta("landmarks"):
 		return
@@ -389,6 +402,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	var stand: Array = laid["stand"]
 	slices.add_each("decor_landmarks", ceili(stand.size() / float(STAND_A_SLICE)), func(i: int) -> void:
 		for one: Dictionary in stand.slice(i * STAND_A_SLICE, (i + 1) * STAND_A_SLICE):
+			if one["piece"] == KITE_TREE:
+				stand_kite_tree(view, one["foot"])
+				continue
 			if HouseArt.family_of(one["piece"]) != "":
 				HouseArt.stand(view, one["piece"], one["foot"])
 				continue

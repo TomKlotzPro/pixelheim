@@ -1,0 +1,8 @@
+# The red kite up the small oak by the Reach's road (scripts/features/kite/), a line
+# each as in tools/flows.txt. E at the tree's foot has it down, and then there is
+# nothing to press there; Nell has her word and the hero one more thanks; and she
+# flies it over the square in the afternoon, not in the morning nor in the rain.
+kite-down | --map overworld --at 29,46 --walk r --keys e --wait 1.5 | map=overworld kite=down | field
+kite-nell | --map town --town-tier 2 --seen kite_down --talk-to kid_nell --keys e,e,e --wait 1.5 | kite=back | town story
+kite-up | --map town --town-tier 2 --seen kite_down,said:kite_nell --at 42,31 --day 1 --hour 14:00 --wait 2 | kite=flying | town
+kite-morning | --map town --town-tier 2 --seen kite_down,said:kite_nell --at 42,31 --day 1 --hour 10:00 --wait 2 | kite=back | town

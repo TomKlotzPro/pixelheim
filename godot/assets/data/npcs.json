@@ -1164,6 +1164,11 @@
       "name": "Nell",
       "once": [
         {
+          "id": "kite_nell",
+          "when": [{"kind": "seen", "sceneId": "kite_down"}],
+          "line": "MY KITE! I checked every tree on that road, one by one. I ticked them all off. I never once looked up. ...Thank you. It's going back up there. On purpose, this time."
+        },
+        {
           "id": "after_nell",
           "when": [{"kind": "chosen"}],
           "line": "I checked. Five letters, five lanterns, one dragon. You didn't lose any. Pip lost his hat, and he only went to the well."

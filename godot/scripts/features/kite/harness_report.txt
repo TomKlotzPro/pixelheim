@@ -1,0 +1,4 @@
+# The kite's report field: `field | says`, as the core's
+# (scripts/harness_fields/), by name; its function is `field_kite(report)` in
+# feature.gd.
+kite | Nell's kite: down (out of its tree), back (she has it), flying (over the square now)
