@@ -1,18 +1,17 @@
 class_name HomeScreen
 extends LedgerScreen
 ## areas: rooms +town_house*
-## The house's fixtures, one screen per `mode` (HouseStorage, Trophies, Nook
-## and the pack's Craft in the web game): the storage barrel, the fitted
-## workbench (both trades), the trophy shelf and the manor's alchemy nook. An
-## armour stand has a page of its own (StandScreen).
+## The house's fixtures, one screen per `mode`: the storage barrel, the trophy
+## shelf and the manor's alchemy nook. An armour stand has a page of its own
+## (StandScreen), and the workbench is a bench (BenchScreen).
 
-## "storage" | "workbench" | "trophies" | "nook"
+## "storage" | "trophies" | "nook"
 var mode := "storage"
 
 
 ## The barrel's drawers, the pack's own tabs but for what never goes in one.
 static func drawers() -> Array:
-	return InventoryScreen.TABS.filter(func(one: Array) -> bool: return one[0] not in ["quest", "craft"])
+	return InventoryScreen.TABS.filter(func(one: Array) -> bool: return one[0] not in ["quest", "trades"])
 
 
 ## The category the open drawer holds, "" for the first, which has them all.
@@ -76,14 +75,13 @@ func _switch(index: int) -> void:
 
 func _title() -> String:
 	return {
-		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf", "nook": "Alchemy nook",
+		"storage": "Storage barrel", "trophies": "Trophy shelf", "nook": "Alchemy nook",
 	}[mode]
 
 
 func _intro() -> String:
 	return {
 		"storage": "",
-		"workbench": "Both trades, at home: forge and brew without walking to town.",
 		"trophies": "Shelve a trophy to show it off; take it back down any time.",
 		"nook": "Two of a brew distill into one better one.",
 	}[mode]
@@ -123,11 +121,6 @@ func _info() -> String:
 			if GameState.household.trophies().is_empty():
 				lines.append(Text.t("Nothing yet. Trophies come from the toughest foes."))
 			return "\n".join(lines)
-		"workbench":
-			# The chosen recipe in full; the two trades before one is chosen.
-			if not resting and selected < rows.size() and rows[selected].has("recipe"):
-				return Layout.hanging(info, _describe_recipe(rows[selected]["recipe"]))
-			return Text.t("Smithing %d, Alchemy %d") % [GameState.hero.jobs["smithing"]["level"], GameState.hero.jobs["alchemy"]["level"]]
 		"nook":
 			# A page beside the list, as every fixture has (PIX-639: the
 			# list stood alone, the left half empty): the brews in the pack.
@@ -165,31 +158,6 @@ func _rows() -> Array[Dictionary]:
 				out.append(_barrel_row(id, Text.t("take out"), Text.t("Take %s"), int(stored[id]), "Taken.", GameState.household.take_item))
 			for piece: Dictionary in drawer["hung"]:
 				out.append(_gear_row(piece, Text.t("take out"), Text.t("Take %s"), "Taken.", GameState.household.take_gear))
-		"workbench":
-			# By trade and level, a twin tagged with what it is made from,
-			# and a refusal saying what is missing, as at the counter (PIX-630).
-			var entries := Economy.recipes_in_order(GameState.progression.story_seen)
-			for entry: Dictionary in entries:
-				var recipe_id: String = entry["id"]
-				var row := _row_for(
-					entry["itemId"], Text.t("craft it"), Text.t("Craft %s") % Catalog.item_name(entry["itemId"]),
-					"%s %d" % [Economy.job_name(entry["job"]["id"]), entry["job"]["level"]],
-					Economy.can_craft(entry, pack.items, GameState.hero.jobs),
-					func() -> String:
-						# Not with what a taken delivery needs, unless asked twice (PIX-206).
-						var ask := GameState.questing.ask_before_dip("craft:" + recipe_id, entry["needs"])
-						if ask != "":
-							return ask
-						var result := GameState.trade.craft(recipe_id)
-						return CraftTab.made_line(result, entry) if result["made"] else "",
-					Economy.craft_refusal(entry, pack.items, GameState.hero.jobs),
-				)
-				row["recipe"] = entry
-				row["tag"] = Economy.twin_tag(entry, entries)
-				row["line"] = "%s   %s" % [row["note"], row["tag"]]
-				row["note"] = ""
-				row["cost"] = {"items": entry["needs"]}
-				out.append(row)
 		"trophies":
 			for id: String in Town.trophy_buffs():
 				if id in GameState.household.trophies():
@@ -334,54 +302,3 @@ func _row_for(item_id: String, verb: String, label: String, note: String, enable
 		"icon": ItemIcons.texture(item_id), "name": item.get("name", label), "kind": String(item.get("category", "misc")), "words": String(item.get("description", "")),
 		"label": label, "note": note, "enabled": enabled, "action": action, "why": why, "verb": verb,
 	}
-
-
-# ---- a recipe, in words ----------------------------------------------------------------
-
-## What a recipe makes, what it needs against what the pack holds, where a
-## missing one comes from, the trade level it takes and the hero's.
-static func _describe_recipe(entry: Dictionary) -> String:
-	var lines: Array[String] = [_describe(entry["itemId"]), "", Text.t("Needs:")]
-	for need: String in entry["needs"]:
-		var have := Catalog.held(GameState.pack.items, need)
-		# As the pack's Craft tab counts them, the count held to the name.
-		lines.append("  %s" % Catalog.item_name(need) + char(0xa0) + "%d/%d" % [have, entry["needs"][need]])
-		if have < int(entry["needs"][need]):
-			var sources := Economy.material_sources(need, GameState.town_tier(), GameState.trade.stock_stage())
-			if not sources.is_empty():
-				lines.append("    " + String(sources[0]["text"]))
-	var job: String = entry["job"]["id"]
-	lines.append(Text.t("%s level %d") % [Economy.job_name(job), entry["job"]["level"]])
-	lines.append(Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, job))
-	return "\n".join(lines)
-
-
-## A thing's name, its words and the numbers that matter, a line each.
-static func _describe(item_id: String) -> String:
-	var item := Catalog.item(item_id)
-	var lines: Array[String] = [String(item["name"]), String(item.get("description", ""))]
-	if item.has("damage"):
-		lines.append(Text.t("Damage %d") % int(item["damage"]))
-		# What it hits with: the stat a swing of it adds.
-		lines.append(Text.t("Scales with %s") % Text.t(Skills.ABBR.get(String(item.get("scaling", "strength")), "STR")))
-	if item.has("armor"):
-		lines.append(Text.t("Armour %d") % int(item["armor"]))
-	for stat: String in item.get("grants", {}):
-		lines.append("+%d %s" % [item["grants"][stat], Text.t(Skills.ABBR.get(stat, stat))])
-	# A set piece says its set and what wearing more of it gives.
-	if item.has("set"):
-		lines.append(Catalog.set_line(item["set"], int(GameState.pack.set_counts().get(item["set"], 0))))
-	# A City showpiece's rule of its own.
-	if item.has("perk"):
-		lines.append(String(item["perk"]))
-	# What it changes in play, in a line.
-	var quirk := InventoryState.quirk_line(item_id)
-	if quirk != "":
-		lines.append(quirk)
-	if item.has("restoreHp"):
-		lines.append(Text.t("Restores %d HP") % GameState.upkeep.hp_restore(item))
-	if item.has("restoreMp"):
-		# The hero's own bar's name.
-		lines.append(Text.t("Restores %d %s") % [item["restoreMp"], Skills.resource_label(GameState.hero.role_id)])
-	lines.append(Text.t("Weight %d") % item["weight"])
-	return "\n".join(lines)

@@ -1,0 +1,55 @@
+{
+  "about": "Mining's second piece: the block that holds a whole fall, down the shaft, and the cart that waits under it. How to read a tale: tale_last_bucket.json.",
+  "id": "mining_2",
+  "title": "The Cart under the Fall",
+  "who": "mines_garrick",
+  "trade": {"id": "mining", "step": 2},
+  "when": [{"kind": "road", "gateId": "bridge"}],
+  "order": 1,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mines_garrick",
+      "lines": [
+        "There's a cart under the fall, down the shaft. Full. The roof came down on it, and on nobody. (He always says that first.)",
+        "One block holds the lot. Take that one whole, and the rest will have the manners to wait."
+      ],
+      "choices": [
+        {"id": "yes", "label": "I'll take that one", "line": "I'll go down ahead. I know where the roof talks, and when to answer.", "to": "block"},
+        {"id": "later", "label": "Another day", "line": "It's waited fourteen years. It has stopped asking.", "to": ""}
+      ]
+    },
+    {
+      "id": "block",
+      "do": "own",
+      "text": "Take the one block that holds the fall, down the shaft",
+      "hint": "Garrick went down ahead, with his lamp. One block holds the lot.",
+      "at": {"mapId": "shafts", "cell": [28, 27], "within": 2}
+    },
+    {
+      "id": "cart",
+      "do": "talk",
+      "with": "mines_garrick",
+      "text": "See what Garrick makes of the cart",
+      "hint": "It is full, and it is exactly where it was.",
+      "lines": [
+        "(He walks round the cart.) My lunch is still in it. Fourteen years. ...Nobody opens that.",
+        "You'll want a hammer of your own by now. Mine's been telling you where I would hit."
+      ],
+      "at": {"mapId": "shafts", "cell": [25, 27]}
+    }
+  ],
+  "talk": {
+    "block": {
+      "mines_brann": ["He's gone down to look at the fall. He goes and looks at it every year. He's never taken anybody."],
+      "mines_snikt": ["Snikt not go near lunch. Snikt promise. (Nobody had said a word about lunch.)"]
+    }
+  },
+  "after": {
+    "mines_garrick": ["I buried it. With honours. It was cheese, once."],
+    "mines_brann": ["Fourteen years that cart was down as « late ». I've had to find another word."]
+  },
+  "kept": "A cart came up out of the fall, fourteen years late and quite full. Nobody opened the lunch.",
+  "reward": {"xp": 260, "gold": 0, "item": ""}
+}

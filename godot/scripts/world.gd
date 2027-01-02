@@ -314,6 +314,8 @@ func load_map(map_id: String) -> MapData:
 	var loaded := MapData.load_tiered(map_id, Town.raised(GameState.settlement), int(GameState.settlement.house.get("tier", 1)), GameState.settlement.settlers)
 	# Rock still over what the Seam Warden has yet to run through.
 	WardenRun.shut(loaded)
+	# What the hero felled across a stream.
+	Felling.lay(loaded, GameState.world.timber)
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
 	if Depths.open_shortcut(loaded, GameState.progression.hunted):

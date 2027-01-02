@@ -1,0 +1,29 @@
+# The trades (features/trades): the bench one works at, the lessons and the trades' pages of the book.
+# Hilda's anvil, an iron worked to its end, the piece held up and put on: a sword on the hip.
+trades-sword | --map town_smith --at 9,5 --level 14 --bench smithing:6:warden_longsword:bot --keys enter,wait,e,wait,esc --wait 0.5 | open=none hero=warrior:14:.*warden_longsword | rooms trade screen
+trades-still | --map town_smith --at 9,5 --level 14 --bench smithing:6:warden_longsword:bot --keys enter,wait,e,wait,esc --wait 0.5 still | open=none hero=warrior:14:.*warden_longsword | rooms trade screen
+# In the Ashes there is no smithy: the last ribbon of her stall is her bench all the same, and the fire is lit among the fallen stones.
+trades-stall | --map town --town-tier 0 --at 45,24 --day 1 --hour 11:00 --tale smithing_1:make --keys d,e,wait,a,wait | open=shop_screen bench=craft_ploughshare.can.* | trade town screen
+trades-ruin | --map town --town-tier 0 --at 45,24 --day 1 --hour 11:00 --tale smithing_1:make --bench smithing:1:ploughshare:bot | bench=held.ploughshare.* | trade town screen
+# The first lesson, from the asking to the anvil: the hand is on the ploughshare as the bench opens.
+trades-lesson | --map town_smith --tale smithing_1:make station | open=bench_screen bench=craft_ploughshare.can.* | trade screen story
+# A ploughshare in hand, shown to Hilda: judged, and the seal comes down in the book.
+trades-seal | --map town_smith --at 8,4 --tale smithing_1:make --bench smithing:1:ploughshare:good --keys e,wait,esc,wait,w,e,wait,e,e,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.1.*Apprenticeship | trade screen story
+# The second one's ten spears: shown, mixed up, and hung in a row by the forge from then on.
+trades-ten | --map town_smith --at 8,4 --tale smithing_2:make --bench smithing:3:ten_spearheads:good --keys e,wait,esc,wait,w,e,wait,e,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.2.*Fellowship | trade screen story
+# What the three leave about the village: the share on Bram's plough, the spears, the mark on the lintel.
+trades-seen | --map town --at 60,22 --town-tier 1 --seen tale:smithing_1,tale:smithing_2,tale:smithing_3 | traded=.*plough_new.*spears.*marks | trade town
+# The third lesson's sword, left in the captain's way at his post; then Hilda has heard, and the last seal is hers to put.
+trades-captain | --map town --town-tier 4 --house-tier 4 --at 128,21 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain --goods plain_sword:1 --tale smithing_3:leave --talk-to greyhold_fenwick --keys e,wait,e,wait,e,wait | tale=smithing_3:lintel.due open=none | trade story town
+trades-lintel | --map town_smith --at 8,4 --seen guard:captain --tale smithing_3:lintel --keys w,e,wait,e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=smithing.3.*Mastery | trade story screen
+# What a villager waits for, made at the bench: each of these quests is then to be handed in.
+trades-buckler | --map town_smith --taken hildas_buckler --bench smithing:1:reed_buckler:good | bench=held.reed_buckler.fine.for.smith | trade quest
+trades-oilskin | --map town_smith --taken brin_oilskin --bench smithing:3:oilskin_coat:good | bench=held.oilskin_coat.fine.for.saltmere_brin | trade quest
+trades-helm | --map town_smith --taken garrick_helm --bench smithing:6:blackiron_helm:good | bench=held.blackiron_helm.fine.for.mines_garrick | trade quest
+# At home, what was made well once is made again; the rest says where to make it first.
+trades-home | --map town_house home --mode workbench | open=bench_screen bench=.* | trade rooms
+# The notebook from the pack's last ribbon, over the pack, and a page further on.
+trades-book | --map town_smith inventory --tab trades --keys d | open=inventory_screen notebook=woodcutting.* | trade screen
+# Leafed back past its first page, one is at the pack again, on the ribbon before.
+trades-book-past | --map town_smith inventory --tab trades --keys a,a,wait | open=inventory_screen notebook= | trade screen
+trades-book-chalk | --map town_smith --notebook mining | open=trades_screen notebook=mining.0.0.nobody | trade screen

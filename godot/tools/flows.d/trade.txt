@@ -30,10 +30,10 @@ inn-bed-asks | --map overworld --at 59,33 --seen maren_tin die --keys a,e --lang
 inn-bed-not-tonight | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,s,s,s,s,s,e --lang en | map=town_inn open=none gold=20 | rooms trade
 inn-bed-esc | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,esc --lang en | map=town_inn open=none gold=20 | rooms trade
 inn-bed-sleeps | --map overworld --at 59,33 --seen maren_tin die --keys a,e,wait,s,e --lang en | gold=10 | rooms trade
-# E at a cauldron or a forge opens its counter on the craft tab (PIX-234).
+# E at a cauldron opens its counter on the craft tab (PIX-234), at a forge the bench.
 station | --map town_alchemist station | open=shop_screen tab=Craft | rooms trade screen
-forge | --map town_smith station | open=shop_screen tab=Craft | rooms trade screen
+forge | --map town_smith station | open=bench_screen bench=craft_.* | rooms trade screen
 # And at the smithy's lit coal bed, faced at its middle (PIX-402).
-coals | --map town_smith --at 11,3 station | open=shop_screen tab=Craft | rooms trade screen
+coals | --map town_smith --at 11,3 station | open=bench_screen | rooms trade screen
 # A market stall in the Ashes (PIX-129).
 stall | --map town --town-tier 0 --at 35,24 --keys a,e | open=shop_screen | town trade screen

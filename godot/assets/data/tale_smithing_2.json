@@ -1,0 +1,34 @@
+{
+  "about": "A smith's second seal (tale_smithing_1.json).",
+  "id": "smithing_2",
+  "title": "Ten, All Alike",
+  "who": "smith",
+  "when": [{"kind": "questDone", "questId": "hildas_ore"}],
+  "order": 2,
+  "trade": {"id": "smithing", "step": 2},
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "smith",
+      "lines": ["Ten spearheads for the guard. Anybody can make the first. The tenth is the one that tells me who made them."],
+      "choices": [
+        {"id": "yes", "label": "All ten?", "line": "All ten. Stop counting and you'll get there sooner.", "to": "make"},
+        {"id": "later", "label": "Another day", "line": "Then it'll be ten on another day.", "to": ""}
+      ]
+    },
+    {
+      "id": "make",
+      "do": "give",
+      "with": "smith",
+      "item": "ten_spearheads",
+      "count": 1,
+      "text": "Forge ten spearheads at Hilda's anvil, and show them to her",
+      "hint": "She'll mix them up. She always does.",
+      "lines": ["(She lays them in a row, shuts one eye, and mixes them up.) ...Which was the first? (You don't know either.) Good."]
+    }
+  ],
+  "after": {"smith": ["They hang in a row, your ten. I go past and I still look for the first."]},
+  "kept": "Ten spearheads, all alike. Nobody knows which was the first, and that includes you.",
+  "reward": {"xp": 120, "gold": 0}
+}

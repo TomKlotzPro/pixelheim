@@ -178,5 +178,10 @@ func _recipe_line(recipe_id: String) -> String:
 	for item_id: String in wants:
 		needs.append(Text.count(int(wants[item_id]), Catalog.item_name(item_id)))
 	var job: Dictionary = recipe["job"]
-	var station := Text.t("Vex's cauldron, Alchemy %d") if job["id"] == "alchemy" else Text.t("Hilda's forge, Smithing %d")
+	var station := Text.t("Hilda's forge, Smithing %d")
+	match job["id"]:
+		"alchemy":
+			station = Text.t("Vex's cauldron, Alchemy %d")
+		"joinery":
+			station = Text.t("Gudrun's trestle, Joinery %d")
 	return Text.t("Recipe: %s, from %s (%s)") % [Catalog.item_name(String(recipe["itemId"])), ", ".join(needs), station % int(job["level"])]

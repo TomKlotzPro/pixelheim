@@ -1,0 +1,40 @@
+{
+  "about": "A joiner's work (Joinery, features/trade_joinery). `pieces`, each thing made and how: the `line` the saw follows, where its `knots` are along the plank (0 to 1, a row a pass of the plane: the first bares what the second meets), the `joint` its tenon is cut to, and the `wood` of one that asks for none; any other goes by its slot (`other`). `lines`, heights in pixels down the plank's face at even steps along it: what is under the line falls away. `joints`, a tenon seen from above, each of them not its own mirror. `says`, Gudrun's words.",
+  "pieces": {
+    "tomas_chair": {"line": "crest", "knots": [[0.6], [0.28, 0.6]], "joint": "el", "wood": "ash"},
+    "straight_beam": {"line": "straight", "knots": [[0.34, 0.7], [0.34, 0.7]], "joint": "pea", "wood": "oak"},
+    "hall_door": {"line": "arch", "knots": [[0.24, 0.62], [0.24, 0.62, 0.86]], "joint": "ef", "wood": "oak"}
+  },
+  "other": {
+    "bow": {"line": "bow", "knots": [[0.5], [0.24, 0.5]], "joint": "el"},
+    "staff": {"line": "staff", "knots": [[0.36], [0.36, 0.78]], "joint": "ef"},
+    "wand": {"line": "staff", "knots": [[0.66], [0.3, 0.66]], "joint": "ef"},
+    "shield": {"line": "round", "knots": [[0.46], [0.46, 0.8]], "joint": "pea"}
+  },
+  "lines": {
+    "crest": [31, 30, 24, 15, 12, 15, 24, 30, 31],
+    "straight": [27, 27, 27, 27, 27, 27, 27, 27, 27],
+    "arch": [34, 27, 19, 14, 12, 14, 19, 27, 34],
+    "bow": [14, 24, 31, 29, 22, 29, 31, 24, 14],
+    "staff": [26, 23, 27, 31, 27, 22, 25, 30, 27],
+    "round": [13, 23, 30, 33, 34, 33, 30, 23, 13]
+  },
+  "joints": {"el": ["#..", "#..", "##."], "pea": ["##.", "##.", "#.."], "ef": [".##", "##.", ".#."]},
+  "says": {
+    "plane": "One breath, from end to end. Hold it. Ease off for the knots.",
+    "torn": "That's the knot. It was there before you.",
+    "stopped": "You breathed.",
+    "whole": "(She holds the shaving up to the light.) One piece.",
+    "again": "Once more. It's only just stopped being a tree.",
+    "saw": "Now the saw. Lean it, and it goes. The line's the line.",
+    "straight": "A straight one. Nobody believes me, but that's the hard one.",
+    "strays": "The line's over there.",
+    "kept": "Hm. I can still see my pencil on both sides.",
+    "joint": "Three tenons. One of them fits. Two of them nearly do.",
+    "nearly": "Nearly is a word for weather.",
+    "home": "That's the one. Three knocks. I'm listening to the third.",
+    "superb": "(She lets her weight down the string. It hangs.) Straight.",
+    "good": "It'll stand. I'd sit on it. I'd sit slowly.",
+    "poor": "(She looks at it from the left. Then from further left.)"
+  }
+}

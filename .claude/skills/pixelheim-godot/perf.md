@@ -53,7 +53,7 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 
 ## Work that runs every frame
 
-- **Look less often than you draw.** What E would take is asked every `LOOK_TICKS` ticks while the hero stands still: asked every tick, it was a quarter of the frame. A player can't see a tenth of a second.
+- **Look less often than you draw.** What E would take is asked every `LOOK_TICKS` ticks while the hero stands still: asked every tick, it was a quarter of the frame. A player can't see a tenth of a second. While they walk it is asked each tick, of every feature: `prompt_at` answers from a set worked out once (`Felling.about`).
 - **Keep what a frame asks after in a list of its own**, as `Quests.timed()` and `Quests.escorts()` do, and skip what can't matter: a lamp out by day, a foe at peace far off the screen (`Enemy.REST_MARGIN`).
 - **A list from the engine is built anew at each call** (`get_nodes_in_group`, a layer's `get_used_cells`). Ask once, before the loop, and keep it.
 - **Lay out a piece of the HUD only when what it shows has changed.** `companion_plate.gd` keeps what it last showed, `hud_dock.gd` a hash of what the skills on its keys come from.

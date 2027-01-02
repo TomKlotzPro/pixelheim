@@ -389,6 +389,38 @@
       "value": 10,
       "description": "A pebble of the mountain's anger. Warm forever. Found in the ash fields."
     },
+    "ash_wood": {
+      "name": "Ash Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 4,
+      "value": 14,
+      "description": "It bends and it comes back. Every good handle in the Reach was an ash once."
+    },
+    "oak_wood": {
+      "name": "Oak Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 5,
+      "value": 18,
+      "description": "Heavy, slow and certain. It holds a roof up and never mentions it."
+    },
+    "fir_wood": {
+      "name": "Fir Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 3,
+      "value": 12,
+      "description": "Straight as a rule, and it floats. It goes on smelling of the morning it was cut."
+    },
+    "yew_wood": {
+      "name": "Yew Wood",
+      "category": "misc",
+      "sprite": "reed",
+      "weight": 4,
+      "value": 30,
+      "description": "Red at the heart and pale at the edge. It remembers every shape it was ever bent to."
+    },
     "wolf_pelt": {"name": "Wolf Pelt", "category": "misc", "sprite": "pelt", "weight": 2, "value": 40, "description": "The tanner pays well for these."},
     "imp_horn": {
       "name": "Imp Horn",
@@ -3258,6 +3290,60 @@
       "set": "emberforged",
       "tint": [0.8, 0.3, 0.2],
       "shape": "door"
+    },
+    "tomas_chair": {
+      "name": "A Chair for Old Tomas",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Three legs, and not a wobble between them. He won't know what to say, and will say it."
+    },
+    "straight_beam": {
+      "name": "A Straight Beam",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Oak, and straight. There isn't a second one in the village to compare it with."
+    },
+    "hall_door": {
+      "name": "A Door for the Hall",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Everybody will put a hand on it, and nobody will look. It doesn't make a sound about that either."
+    },
+    "ploughshare": {
+      "name": "A Ploughshare for Bram",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "The last one was perfectly good. This one is better, and it's best not to say so."
+    },
+    "ten_spearheads": {
+      "name": "Ten Spearheads",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "All alike. One of them is the first. You've looked."
+    },
+    "plain_sword": {
+      "name": "A Sword for Nobody in Particular",
+      "category": "quest",
+      "sprite": "sword",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "It has nothing on it: no name, no stone. It's only very, very good."
     }
   },
   "roles": {
@@ -3366,6 +3452,7 @@
     "icecave_lake": "The Frozen Lake",
     "icecave_glass": "The Glass Hall",
     "glass_slope": "The Glass Mountain",
+    "mine_heart": "The Heart of Blackiron",
     "mountain_road": "The Mountain Road",
     "morvax_forge": "Morvax's Forge",
     "vault_1": "The Gilded Stair",

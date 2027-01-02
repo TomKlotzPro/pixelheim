@@ -30,7 +30,7 @@ class_name Atlas
 ## the mountain road up to Morvax's forge (PIX-253 step 8), behind its gate.
 const ORDER := [
 	"overworld", "town", "saltmere", "offing", "seacave", "seacave_galleries", "seacave_grotto", "mirefen",
-	"blackiron", "shafts", "shafts_gallery", "shafts_blackseam",
+	"blackiron", "shafts", "shafts_gallery", "shafts_blackseam", "mine_heart",
 	"frostgate", "icecave", "icecave_lake", "icecave_glass", "greyhold", "cellars", "cellars_crypt", "cellars_hall", "deepwood",
 	"mountain_road",
 ]

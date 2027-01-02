@@ -1,0 +1,141 @@
+class_name GestureScreen
+extends Screen
+## areas: screen town quest
+## One gesture of a trade, seen from close by: a picture drawn on its own pixels (`stage`),
+## the word of whoever stands there (`say`), the keys that serve at that moment (`_keys_now`),
+## the mouse or a finger on the picture itself (`_touched`), and the harness's hand (`bot`).
+## What it came to (`_grade`, in Afternoons' grades) is told once, as it closes: MISSED when
+## it was left with Esc, and then nothing of it is kept. ForgeScreen was the first of them.
+
+const PX := Book.PX
+## How long a word stays that is soon read.
+const SAID_S := 1.8
+
+## Told how it went, as it closes.
+var on_done: Callable
+## The harness plays it.
+var bot := false
+## At the bench (BenchScreen): the recipe this makes, and what was chosen for it (Trades.picks).
+var entry := {}
+var picks := {}
+## Reduce motion.
+var still := false
+## The picture, in its own pixels: what it is made of are its children.
+var stage: Control
+var word: Label
+var footer: Control
+var _word_left := 0.0
+var _keys := ""
+var _told := false
+
+
+## The picture's ground laid, `of` its own pixels; the word goes on `said`, in those too.
+func _lay(of: Vector2, said: Rect2) -> void:
+	layer = 6
+	still = GameState.settings.reduce_motion
+	_put_hud_aside()
+	_show_floats(false)
+	var behind := ColorRect.new()
+	behind.color = UiStyle.NIGHT
+	behind.position = -offset
+	behind.size = Touch.view_size(self)
+	add_child(behind)
+	stage = Control.new()
+	stage.scale = Vector2.ONE * PX
+	stage.size = of
+	stage.clip_contents = true
+	stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	stage.gui_input.connect(_clicked_on)
+	add_child(stage)
+	word = TitleScreen.written(UiStyle.label("", UiStyle.reading(24), UiStyle.CREAM))
+	word.position = said.position * PX
+	word.size = said.size * PX
+	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(word)
+
+
+## One more piece of the picture, over those before it.
+func _put_on(part: CanvasItem) -> void:
+	if part is Control:
+		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		part.size = stage.size
+	stage.add_child(part)
+
+
+## A word of theirs, by their side.
+func say(text: String, seconds := SAID_S) -> void:
+	word.text = text
+	_word_left = maxf(seconds, UiStyle.reading_seconds(text))
+
+
+## `what` of the sheet `art`, its `frame` drawn on `onto` with its foot on `foot`.
+static func piece_on(onto: CanvasItem, art: String, what: String, frame: int, foot: Vector2, tint := Color.WHITE) -> void:
+	onto.draw_texture(WorldArt.texture(art, what, frame), (foot - WorldArt.foot(art, what)).round(), tint)
+
+
+# --- What each gesture says of itself -------------------------------------------
+
+## The picture by itself, `delta` seconds on: what moves, what is waited for.
+func _going(_delta: float) -> void:
+	pass
+
+
+## The keys that serve now, as a footer says them.
+func _keys_now() -> String:
+	return "Esc  leave"
+
+
+## The mouse or a finger at `at`, in the picture's pixels.
+func _touched(_at: Vector2) -> void:
+	pass
+
+
+## What it came to, in Afternoons' grades; MISSED while it isn't done.
+func _grade() -> int:
+	return Afternoons.MISSED
+
+
+# --- The frame ------------------------------------------------------------------
+
+## A gesture falls as its key does.
+func _reads_at_once() -> bool:
+	return true
+
+
+func _clicked_on(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		_touched(click.position)
+
+
+func _process(delta: float) -> void:
+	if _told:
+		return
+	if _word_left > 0.0:
+		_word_left -= delta
+		if _word_left <= 0.0:
+			word.text = ""
+	_going(delta)
+	var says := _keys_now()
+	if says == _keys:
+		return
+	_keys = says
+	if footer != null:
+		footer.queue_free()
+	footer = UiStyle.plated_footer(says, Vector2(1264, 660)) if says != "" else null
+	if footer != null:
+		add_child(footer)
+
+
+func _hands_changed() -> void:
+	_keys = ""
+
+
+func close() -> void:
+	super()
+	if not _told:
+		_told = true
+		on_done.call(_grade())
