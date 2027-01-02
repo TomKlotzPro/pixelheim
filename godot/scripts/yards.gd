@@ -323,10 +323,10 @@ const RULINGS := [
 	{"art": "signpost", "cell": Vector2i(30, 14), "ruling": "desk:grass:sign"},
 	{"art": "scarecrow", "cell": Vector2i(30, 14), "ruling": "desk:grass:scarecrow"},
 	{"art": "gate_shut", "cell": Vector2i(30, 14), "ruling": "desk:grass:toll"},
-	# What a week of the hero's share bought (Share): by Tomas's corner, and on the green.
+	# What a week of the hero's share bought (Share): by Tomas's corner, before the bank and by the farm.
 	{"art": "well_small", "cell": Vector2i(34, 15), "ruling": "share:well"},
-	{"art": "bench_wide", "cell": Vector2i(64, 32), "ruling": "share:bench"},
-	{"art": "dovecote", "cell": Vector2i(66, 29), "ruling": "share:doves"},
+	{"art": "bench_wide", "cell": Vector2i(60, 32), "ruling": "share:bench"},
+	{"art": "dovecote", "cell": Vector2i(73, 10), "ruling": "share:doves"},
 	# What Nell makes of the hero, kept up every morning (OneSide).
 	{"art": "school_slate", "cell": Vector2i(39, 33), "paved": true, "ruling": "one_side:nell"},
 	{"art": "woodpile", "cell": Vector2i(46, 11), "paved": true, "ruling": "desk:rail:wood"},

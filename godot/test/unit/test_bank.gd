@@ -210,3 +210,19 @@ func _press(bank: BankScreen, action: StringName) -> void:
 	event.action = action
 	event.pressed = true
 	bank._unhandled_input(event)
+
+
+## What a week of the hero's share bought finds room at every age, beside the bank and all
+## the crown has ordered: the bench had none once the guardhouse stood by its door.
+func test_what_the_share_bought_is_seen() -> void:
+	for age: int in [2, 3, 4]:
+		var map := MapData.load_tiered("town", Town.projects_through(age) + [Town.BANK], 1)
+		var kept := Hamlet.kept_on(map, KeptGround.decks(map))
+		kept.merge(Yards.kept())
+		var ordered: Array[String] = TownYards.wishes_through(age)
+		ordered.append_array(Town.share()["bought"])
+		if age == 4:
+			ordered.append_array([Royal.GARDENS, Royal.YARD, Guard.HOUSE])
+		var stood: Array = Hamlet.plan(map, kept, Yards.plan(map, age, false, ordered))["pieces"].map(func(piece: Dictionary) -> String: return piece.get("ruling", ""))
+		for bought: String in Town.share()["bought"]:
+			assert_has(stood, bought, "age %d" % age)
