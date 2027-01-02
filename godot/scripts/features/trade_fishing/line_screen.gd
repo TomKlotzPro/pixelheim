@@ -22,7 +22,7 @@ const REEL := 0.2
 const HAND := 0.33
 ## The water one plays it in, in the picture's pixels: as far as it goes, as near, and across.
 const ROOM := {"": Rect2(84, 106, 262, 82), "mitten": Rect2(112, 140, 204, 48), "button": Rect2(128, 108, 226, 80), "lodger": Rect2(92, 108, 190, 80)}
-const BOX := Vector2(174, 219)
+const BOX := Vector2(170, 219)
 const PLACES := 9
 const PLACE := 23.0
 ## Seconds: it comes to have a look, it asks (twice), how long it has hold before it lets go again.
@@ -66,6 +66,8 @@ var knows := false
 ## What there is in the bag to put on a hook, and the one under the hand.
 var things: Array[String] = []
 var under := 0
+## The first of the things the box has room to show.
+var first := 0
 ## Whether E, or a finger, is down, and where the finger is.
 var held := false
 var pointed := false
@@ -80,6 +82,8 @@ var asked := 0
 var body: Array[Vector2] = []
 ## How near the top of the water it is, 1 with its back out.
 var up := 0.4
+## How much of it one sees: it comes up out of the deep and goes down into it, for the water's edge is stone, or ice.
+var seen := 0.0
 var spun := 0.0
 var drops: Array[Dictionary] = []
 var rings: Array[Dictionary] = []
@@ -92,7 +96,9 @@ var _reeled := 0.0
 var _said := {}
 var _slack := 0.0
 var _bot_waits := 0.6
-var _from := Vector2.ZERO
+## Where on its round it began, and which way it goes.
+var _round := 0.0
+var _way := 1.0
 
 
 ## Great fish `id` on the line, whoever asked for it standing by.
@@ -131,7 +137,7 @@ static func came_in(grade: int, screen: LineScreen) -> void:
 
 
 func _open() -> void:
-	_lay(SIZE, Rect2(104, 10, 219, 36))
+	_lay(SIZE, Rect2(104, 4, 219, 36))
 	words = Text.doc("great_fish")["says"]
 	line = Angling.new(row, 7 if bot else int(GameState.world.steps))
 	things = baits(GameState.pack.items)
@@ -143,9 +149,7 @@ func _open() -> void:
 	picture = Picture.new()
 	picture.of = self
 	_put_on(picture)
-	_from = Vector2(room().end.x + 60.0, room().position.y + 30.0)
 	body.resize(SPINE)
-	body.fill(_from)
 	if things.is_empty():
 		says("empty", 4.0)
 	else:
@@ -242,9 +246,10 @@ func _clicked_on(event: InputEvent) -> void:
 		return
 	match doing:
 		CHOOSES:
-			var nth := floori((click.position.x - BOX.x + PLACE * PLACES / 2.0) / PLACE) + _first()
+			# Past an end of the box is the next along.
+			var nth := first + clampi(floori((click.position.x - BOX.x + PLACE * PLACES / 2.0) / PLACE), -1, PLACES)
 			if absf(click.position.y - BOX.y) < 20.0 and nth >= 0 and nth < things.size() and nth != under:
-				_choose(nth - under)
+				_choose(nth - under, 0)
 			else:
 				_cast()
 		WAITS:
@@ -258,17 +263,13 @@ func _leant() -> float:
 	return clampf((pointer.x - 214.0) / 90.0, -1.0, 1.0) if pointed else Input.get_axis("move_left", "move_right")
 
 
-func _choose(by: int) -> void:
+func _choose(by: int, ahead := 1) -> void:
 	if things.is_empty():
 		return
 	under = posmod(under + by, things.size())
+	first = row_from(first, under, things.size(), PLACES, ahead)
 	Sound.play("ui_tick", true, 1.0, -10.0)
 	say(Catalog.item_name(things[under]), 1.2)
-
-
-## The first of the things the box has room to show.
-func _first() -> int:
-	return clampi(under - PLACES / 2, 0, maxi(0, things.size() - PLACES))
 
 
 func _cast() -> void:
@@ -278,8 +279,10 @@ func _cast() -> void:
 	asked = 0
 	bites_at = COMES_S + ASKS_S * (2 + randi() % 2)
 	Sound.play("fish_cast")
-	_from = Vector2(room().end.x + 40.0 if randf() < 0.5 else room().position.x - 40.0, room().position.y + 20.0)
-	body.fill(_from)
+	_round = randf() * TAU
+	_way = 1.0 if randf() < 0.5 else -1.0
+	body.fill(float_at())
+	seen = 0.0
 	teaches("wait", 1)
 
 
@@ -313,6 +316,7 @@ func _spend() -> void:
 	var was := things[under]
 	things = baits(GameState.pack.items)
 	under = maxi(0, things.find(was))
+	first = row_from(first, under, things.size(), PLACES, 0)
 
 
 ## Whether it can be let go yet: for Pike's last piece, not with his hook in it.
@@ -350,9 +354,12 @@ func _going(delta: float) -> void:
 func _step(delta: float) -> void:
 	since += delta
 	up = move_toward(up, 1.0 if doing == PLAYS and line.doing in [Angling.RESTS, Angling.SPENT] else 0.62 if doing == PLAYS else 0.42, delta * 1.4)
+	var comes := doing == WAITS and since > 1.0 and (asked == 0 or Angling.likes(row, things[under]))
+	seen = move_toward(seen, 1.0 if doing == PLAYS or comes else 0.0, delta * 1.5)
 	_bot_waits -= delta
 	match doing:
 		CHOOSES:
+			_leaves(delta)
 			lean = move_toward(lean, 0.0, delta * 3.0)
 			if bot and _bot_waits <= 0.0:
 				_bot_chooses()
@@ -361,6 +368,7 @@ func _step(delta: float) -> void:
 		PLAYS:
 			_plays(delta)
 		BROKEN:
+			_leaves(delta)
 			if since > 2.6:
 				close()
 		HOLDS:
@@ -377,11 +385,12 @@ func _step(delta: float) -> void:
 func _waits(delta: float) -> void:
 	var wants := Angling.likes(row, things[under])
 	var at := float_at()
-	if since > 1.0:
-		# In from the side, round the float, and under it.
-		var near := smoothstep(1.0, COMES_S, since)
-		var round_it := Vector2(cos(since * 1.5), sin(since * 1.5) * 0.45) * lerpf(70.0, 16.0, near)
-		_swims(_from.lerp(at + Vector2(0, 12) + round_it, near), delta)
+	if wants or asked == 0:
+		# Round the float, nearer and nearer, and under it.
+		var wide := (room().size * 0.28).lerp(Vector2(16, 7), smoothstep(1.0, COMES_S, since))
+		_swims(at + Vector2(0, 12) + Vector2.from_angle(_round + since * 1.5 * _way) * wide, delta)
+	else:
+		_leaves(delta)
 	if since < COMES_S:
 		return
 	if not wants:
@@ -389,9 +398,6 @@ func _waits(delta: float) -> void:
 			asked = 1
 			_ring(at, 7.0)
 			say(row["no"], 3.2)
-			_from = Vector2(room().end.x + 70.0, room().position.y + 10.0)
-		elif asked == 1:
-			_swims(body[0].lerp(_from, minf(1.0, delta * 1.6)), delta)
 		if since > COMES_S + 4.2:
 			_becomes(CHOOSES)
 			_bot_waits = 0.6
@@ -512,6 +518,12 @@ func fish_at() -> Vector2:
 	return Vector2(here.get_center().x + line.side * here.size.x * lerpf(0.5, 0.34, out), lerpf(here.end.y, here.position.y, out))
 
 
+## On the way it was going, and down.
+func _leaves(delta: float) -> void:
+	if seen > 0.0:
+		_swims(body[0] + (body[0] - body[2]).normalized() * 60.0 * delta, delta)
+
+
 ## Its nose goes there, and the rest of it after: a chain, flat on the water.
 func _swims(to: Vector2, delta: float) -> void:
 	var by := to - body[0]
@@ -570,7 +582,7 @@ func _keys_now() -> String:
 		CHOOSES:
 			return "{key:move_left}/{key:move_right}  choose      {key:interact}  cast      Esc  leave" if not things.is_empty() else "Esc  leave"
 		WAITS:
-			return "{key:interact}  strike      Esc  leave"
+			return "{key:interact}  pull      Esc  leave"
 		PLAYS:
 			return "{key:interact}  hold to wind      {key:move_left}/{key:move_right}  lean the rod"
 		HOLDS:
@@ -624,7 +636,7 @@ class Picture:
 			return
 		if of.doing == PLAYS and of.line.doing == Angling.LEAPS:
 			_leaps()
-		elif of.doing in [WAITS, PLAYS] or of.doing == BROKEN and of.since < 1.2 or of.doing == CHOOSES and of._from.x > 0.0 and of.since < 1.0:
+		elif of.seen > 0.0 and of.doing in [CHOOSES, WAITS, PLAYS, BROKEN]:
 			_swimmer()
 		_rings()
 		if of.doing == PLAYS:
@@ -654,9 +666,8 @@ class Picture:
 		var look: Array = LOOKS[of.row["id"]]
 		var long: float = look[0]
 		var thick: float = look[1]
-		var gone := 1.0 - clampf(of.since / 1.2, 0.0, 1.0) if of.doing == BROKEN else 1.0
-		var up := of.up * gone
-		_laid(thick * 0.5, 0.0, 1.0, Vector2(4, 7) * up, Color(Color(look[6]), 0.42 * gone))
+		var up := of.up * of.seen
+		_laid(thick * 0.5, 0.0, 1.0, Vector2(4, 7) * up, Color(Color(look[6]), 0.42 * of.seen))
 		_rows = {}
 		_lay_fins(thick, 1.0)
 		_lay(thick * 0.5 + 1.2, 0.0, 1.0, Vector2.ZERO)
@@ -749,13 +760,13 @@ class Picture:
 			var side := (_spine(0.4) - at).normalized().orthogonal()
 			var spot := at + side * thick * 0.95 * size * Vector2(1, FLAT)
 			for box: Array in [[3.4, "1c1228"], [2.4, "d6503f"]]:
-				draw_rect(Rect2((spot - Vector2.ONE * box[0] * size).round(), (Vector2.ONE * box[0] * 2.0 * size).round()), Color(Color(box[1]), maxf(0.6, up)))
+				draw_rect(Rect2((spot - Vector2.ONE * box[0] * size).round(), (Vector2.ONE * box[0] * 2.0 * size).round()), Color(Color(box[1]), maxf(0.6, of.up) * of.seen))
 		if id == "pilot":
 			for i in 9:
 				var lit := 1.0 if of.still or sin(GameClock.seconds() * 6.0 - i * 0.9) > -0.3 else 0.4
 				var at := _swum(0.1 + i * 0.085)
-				draw_rect(Rect2((at - Vector2(2, 2)).round(), Vector2(4, 4)), Color(color, 0.25 * lit))
-				_dot(at - Vector2(1, 1), Color(color, lit), 2.0, 2.0)
+				draw_rect(Rect2((at - Vector2(2, 2)).round(), Vector2(4, 4)), Color(color, 0.25 * lit * of.seen))
+				_dot(at - Vector2(1, 1), Color(color, lit * of.seen), 2.0, 2.0)
 
 
 	## What the longest have before them: a sword, or two whiskers.
@@ -975,11 +986,14 @@ class Picture:
 	## What the bag has for it, in Pike's old box.
 	func _box() -> void:
 		_put("box", 0, BOX)
-		var first := of._first()
+		if of.first > 0:
+			GestureScreen.more_on(self, BOX + Vector2(-106, -6), -1)
+		if of.first + PLACES < of.things.size():
+			GestureScreen.more_on(self, BOX + Vector2(106, -6), 1)
 		for nth in mini(PLACES, of.things.size()):
 			var corner := BOX + Vector2(-106 + 5 + nth * PLACE, -17 + 5)
-			var icon := ItemIcons.texture(of.things[first + nth])
-			if first + nth == of.under:
+			var icon := ItemIcons.texture(of.things[of.first + nth])
+			if of.first + nth == of.under:
 				draw_rect(Rect2(corner, Vector2(21, 21)), Color("b8742f"))
 				draw_rect(Rect2(corner, Vector2(21, 21)).grow(-1), Color("5a3a34"))
 			draw_texture(icon, (corner + (Vector2(21, 21) - icon.get_size()) / 2.0).round())

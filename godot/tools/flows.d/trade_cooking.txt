@@ -12,6 +12,10 @@ cook-seven | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --tale 
 cook-seven-salt | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --tale cooking_3:carry --dish cheese_wheel,forest_herb,bread:salt --keys e,wait --wait 0.4 | open=face_screen face=saltmere_ola.[lc].* | trade town story
 # Out of doors: a camp's fire, by E, and three things in it by E alone.
 cook-camp | --map overworld clear --at 83,45 --day 3 --hour 12:00 --tale cooking_1:told --goods forest_herb:2,fresh_fish:1 --walk u --keys e,wait,e,wait,e,wait,e,wait --wait 0.4 | open=pan_screen pan=cooks.3.* | trade
+# And one's own hearth, by E.
+cook-home | --map town_house --house-tier 2 --at 7,4 --day 3 --hour 12:00 --tale cooking_1:told --goods bread:1,apple:1,cheese_wheel:1 --walk u --keys e,wait --wait 0.4 | open=pan_screen pan=chooses.* | trade rooms
+# Eaten there, and the same again with one key.
+cook-again | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:told --goods forest_herb:6 --pan hearth:bot --walk u --keys e,wait,e,wait,e,wait --wait 0.5 | open=pan_screen pan=plated 0.*Fried.greens.with.lemon.* | trade
 cook-poor | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:told --pan hearth:bot:poor | pan=(poor)?(missed)?.* | trade
 # E beside whoever has a taste, and the plate is theirs.
 cook-waited | --map town_hall --at 10,5 --town-tier 4 --day 3 --hour 12:00 --tale cooking_1:told --dish cheese_wheel,bread,apple:honey --keys e,wait --wait 0.3 | open=face_screen face=mayor.[lc].* | trade town

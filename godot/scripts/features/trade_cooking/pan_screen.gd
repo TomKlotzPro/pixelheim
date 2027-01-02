@@ -39,6 +39,8 @@ var doing := CHOOSES
 var things: Array[String] = []
 var chosen: Array[String] = []
 var under := 0
+## The first of the things the board has room to show.
+var first := 0
 var dish := {}
 ## On the plate: carried to somebody, or eaten here.
 var carries := true
@@ -62,8 +64,9 @@ var _lost := 0
 static func play(world: World, out: bool, by_itself := false, as_well := Afternoons.SUPERB) -> PanScreen:
 	var screen := PanScreen.new()
 	screen.name = NODE
-	# Hers are made at her own fire.
-	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if world.map.id == "town_inn" else ""
+	# Hers are made at her own fire, and Tam's ladle hangs over no other.
+	screen.set_meta("hers", world.map.id == "town_inn")
+	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") else ""
 	screen.hers = Cooking.data()["by"].get(screen.lesson, {})
 	screen.knows = Trades.step(Cooking.ID, GameState.hero) > Trades.UNTAUGHT
 	screen.bot = by_itself
@@ -123,7 +126,10 @@ func _open() -> void:
 	picture = Picture.new()
 	picture.of = self
 	_put_on(picture)
-	says("board" if _enough() else "empty", 4.0)
+	if AGAIN in things:
+		say(_called(AGAIN), 4.0)
+	else:
+		says("board" if _enough() else "empty", 4.0)
 
 
 func _enough() -> bool:
@@ -180,7 +186,8 @@ func _clicked_on(event: InputEvent) -> void:
 		return
 	match doing:
 		CHOOSES:
-			_touch_place(floori((click.position.x - BOARD.x + PLACE * PLACES / 2.0) / PLACE) + _first(), things.size())
+			# Past an end of the board is the next along.
+			_touch_place(first + clampi(floori((click.position.x - BOARD.x + PLACE * PLACES / 2.0) / PLACE), -1, PLACES), things.size())
 		TASTES:
 			_touch_place(roundi((click.position.x - BOARD.x) / 50.0) + 2, Cooking.data()["pinches"].size())
 		PLATED:
@@ -196,18 +203,19 @@ func _touch_place(nth: int, many: int) -> void:
 	if absf(_pointer.y - BOARD.y) > 30.0 or nth < 0 or nth >= many:
 		return
 	if nth != under:
-		_choose(nth - under)
+		_choose(nth - under, 0)
 	else:
 		_acts()
 
 
-func _choose(by: int) -> void:
+func _choose(by: int, ahead := 1) -> void:
 	Sound.play("ui_tick", true, 1.0, -10.0)
 	match doing:
 		CHOOSES:
 			if things.is_empty():
 				return
 			under = posmod(under + by, things.size())
+			first = row_from(first, under, things.size(), PLACES, ahead)
 			say(_called(things[under]), 2.4)
 		TASTES:
 			var pinches: Array = Cooking.data()["pinches"]
@@ -225,10 +233,6 @@ func _called(id: String) -> String:
 		return Text.t(words["again"]) % Cooking.name_of(Cooking.again(GameState))
 	var notes: Array = Cooking.stuff(id)["notes"]
 	return Catalog.item_name(id) + ("" if notes.is_empty() else ": " + Cooking.listed(notes))
-
-
-func _first() -> int:
-	return clampi(under - PLACES / 2, 0, maxi(0, things.size() - PLACES))
 
 
 func _acts() -> void:
@@ -252,6 +256,8 @@ func _puts_in() -> void:
 		return
 	var id := things[under]
 	if id == AGAIN:
+		# Whatever was in the pan is back in the bag.
+		pan.bits.clear()
 		dish = Cooking.again(GameState).duplicate(true)
 		for thing: String in dish["things"]:
 			pan.add(Cooking.stuff(thing)["cut"])
@@ -263,8 +269,9 @@ func _puts_in() -> void:
 	word.text = ""
 	pan.add(Cooking.stuff(id)["cut"])
 	Sound.play("pickup", true, 1.0, -6.0)
-	things = things.filter(func(one: String) -> bool: return one != AGAIN and _left(one) > 0)
+	things = things.filter(func(one: String) -> bool: return one == AGAIN or _left(one) > 0)
 	under = clampi(under, 0, maxi(0, things.size() - 1))
+	first = row_from(first, under, things.size(), PLACES, 0)
 	if chosen.size() == MANY:
 		_becomes(COOKS)
 		pan.hot = true
@@ -364,7 +371,8 @@ func _step(delta: float) -> void:
 	since += delta
 	_bot_waits -= delta
 	if doing in [CHOOSES, COOKS]:
-		var came := pan.step(_to(), delta)
+		# Until the first toss it waits under what falls in: the hand is at the board.
+		var came := pan.step(_to() if pan.tosses > 0 else 0.0, delta)
 		if came == Pan.LANDED:
 			Sound.play("douse", true, 1.7, -20.0)
 			_steam(1)
@@ -485,7 +493,7 @@ class Picture:
 	func _draw() -> void:
 		var now := 0.0 if of.still else GameClock.seconds()
 		var off := Vector2(0, -12.0) if of.doing in [TASTES, PLATED] else Vector2.ZERO
-		if of.lesson != "cooking_2" and not of.get_meta("out"):
+		if of.get_meta("hers") and of.lesson != "cooking_2":
 			_put("ladle_hung", 0, HOOK)
 		_put("bed", int(now * 5.0) % 4, FIRE)
 		_put("flames", int(now * 11.0) % 8, FIRE + Vector2(0, -1))
@@ -541,15 +549,20 @@ class Picture:
 
 	func _board() -> void:
 		_put("board", 0, BOARD)
-		var first := of._first()
-		for nth in mini(PLACES, of.things.size() - first):
-			var id := of.things[first + nth]
+		# Over where the keys are told, in a language that takes more room.
+		if of.first > 0:
+			GestureScreen.more_on(self, BOARD + Vector2(-133, -6), -1)
+		if of.first + PLACES < of.things.size():
+			GestureScreen.more_on(self, BOARD + Vector2(133, -6), 1)
+		for nth in mini(PLACES, of.things.size() - of.first):
+			var id := of.things[of.first + nth]
 			var corner := BOARD + Vector2(-129.0 + nth * PLACE, -12)
-			if first + nth == of.under:
+			if of.first + nth == of.under:
 				draw_rect(Rect2(corner, Vector2(29, 24)), Color("f2c14e"))
 				draw_rect(Rect2(corner, Vector2(29, 24)).grow(-1), Color("7a4a38"))
 			if id == AGAIN:
-				_put("plate_small", 0, corner + Vector2(14, 13))
+				_put("plate_small", 0, corner + Vector2(14, 14))
+				_put("cut_%s_1" % Cooking.stuff(Cooking.again(GameState)["things"][0]).get("cut", "bread"), 0, corner + Vector2(14, 12))
 				continue
 			var icon := ItemIcons.texture(id)
 			draw_texture(icon, (corner + (Vector2(29, 24) - icon.get_size()) / 2.0).round())
