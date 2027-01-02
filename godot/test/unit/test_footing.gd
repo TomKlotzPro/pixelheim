@@ -42,6 +42,16 @@ func test_as_a_new_hero_finds_it() -> void:
 		_alone(id, "at first")
 
 
+## The floors laid out by their plan, and the rooms behind the village's doors.
+func test_under_the_ground_and_behind_the_doors() -> void:
+	for dungeon: String in Depths.dungeons():
+		for level: Dictionary in Depths.floors(dungeon):
+			if Depths.is_planned(level["mapId"]) and level["mapId"] not in LATER:
+				_alone(level["mapId"], "at first")
+	for id: String in Homes.all():
+		_alone(id, "at first")
+
+
 func test_in_the_village_at_every_age() -> void:
 	for age in Town.MAX_TIER + 1:
 		GameState.settlement.town_tier = age
