@@ -2,8 +2,12 @@
 # The bell heard from every place that joined: from the hill first, then each comes in by its own way.
 last-night-hill | --map town --town-tier 3 --bells 1 --joined saltmere,frostgate --coming 2 | bells=lanterns muster=saltmere.frostgate;.comes;.rivets.0;.* | story town night screen
 last-night-come | --map town --town-tier 4 --house-tier 4 --bells 1 --joined saltmere,blackiron,mirefen,greyhold,frostgate --seen guard:captain,guard:twins,crowned,crown:king --built muster_yard --coming 30 | bells=lanterns muster=guard.recruits.saltmere.blackiron.mirefen.greyhold.frostgate;.waits;.* | story town night screen
+# The night as a player meets it: home with the run home next, the bell rings by itself, and they answer.
+last-night-rings | --map town --delivered letter_morvax --seen maren_confession,chapter_7 --joined saltmere,frostgate chapter --wait 0.1 | map=town bells=lanterns muster=saltmere.frostgate;.comes;.* | story town night screen
 # E passes each part of it on, and nobody is left on the road.
 last-night-skip | --map town --bells 1 --joined mirefen,greyhold --coming 0.5 --keys e,wait,e --wait 0.3 | muster=mirefen.greyhold;.waits;.* | story town night screen
+# The embers, before him: whoever one comes near sees to it, and the recruits' buckets put out a roof.
+last-night-embers | --map town --town-tier 3 --house-tier 3 --bells 2 --joined saltmere --built muster_yard --wait 15 | bells=embers burning=2 muster=recruits.saltmere;.waits;.* | story town night combat
 # He shows what he means to do, and two banners glow at most; the right one has him held, his collar in reach of E; the wrong one only wastes its turn, and nobody answering lets him be.
 last-night-told | --map town --bells 3 --joined saltmere,blackiron --rivets 1 --order chains:told --wait 0.5 | bells=hold muster=saltmere.blackiron;.tells;.rivets.1;.glow.chains.nets;.called.;.wasted.0 | story town night combat
 last-night-held | --map town --bells 3 --joined saltmere,blackiron --at 42,29 --order nets --wait 0.3 --keys e --wait 0.3 | bells=hold muster=saltmere.blackiron;.breaks;.rivets.1;.* bossbar=[78][0-9]% | story town night combat

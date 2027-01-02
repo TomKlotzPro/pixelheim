@@ -226,17 +226,21 @@ static func _shields(muster: Muster, who: Array) -> void:
 
 ## Hand to hand from the well to the roofs.
 static func _water(muster: Muster, who: Array) -> void:
-	var well := MapView.center(WELL)
-	Sound.play("bucket_fill")
 	for i in who.size():
-		who[i].go([well + Vector2(-14 - 20 * i, -4)] as Array[Vector2], Mustered.HURRY * 1.5)
-	var roofs := Bells.roofs()
-	for i in 6:
-		var roof := Vector2(roofs[ROOFS[i % ROOFS.size()]].get_center() * TILE) + Vector2(18 * (i % 3) - 18, 0)
-		_in(muster, 0.12 * i, func() -> void:
-			muster.toss("bucket", well + Vector2(-20, -16), roof, 0.6, 60.0, func() -> void: muster.world.fx.skills.play("splash", null, roof), "things"))
+		who[i].go([MapView.center(WELL) + Vector2(-14 - 20 * i, -4)] as Array[Vector2], Mustered.HURRY * 1.5)
+	passes_buckets(muster, ROOFS.map(func(i: int) -> Rect2i: return Bells.roofs()[i]))
 	_in(muster, 0.9, roofs_out.bind(muster, 0.8))
 	_in(muster, 1.2, func() -> void: muster.pose("held"))
+
+
+## Six buckets from the well, on `roofs` by turns.
+static func passes_buckets(muster: Muster, roofs: Array) -> void:
+	var well := MapView.center(WELL)
+	Sound.play("bucket_fill")
+	for i in 6:
+		var roof := Vector2(roofs[i % roofs.size()].get_center() * TILE) + Vector2(18 * (i % 3) - 18, 0)
+		_in(muster, 0.12 * i, func() -> void:
+			muster.toss("bucket", well + Vector2(-20, -16), roof, 0.6, 60.0, func() -> void: muster.world.fx.skills.play("splash", null, roof), "things"))
 
 
 ## The roofs he lit are out in so many seconds, whoever put them out.

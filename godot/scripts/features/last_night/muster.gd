@@ -30,6 +30,13 @@ const STAGE := Rect2i(29, 17, 26, 19)
 const STAGE_HEART := Vector2(40.5, 28.0)
 const STAGE_S := 0.9
 const GLOW := Color("ffcf6a")
+## Before he comes: how often somebody sees to the ember nearest them, how near it is
+## then and what of its health that takes; and how often the recruits' buckets put a
+## roof out.
+const SHOOS_S := 1.6
+const SHOOS_NEAR := 5.0 * MapView.TILE
+const SHOOS := 0.2
+const BUCKETS_S := 13.0
 ## The Five's notes, one a rivet (JewelLight rings them too).
 const NOTES := JewelLight.NOTES
 
@@ -62,6 +69,7 @@ var shown: MusterScene
 var _ropes: MusterRopes
 var _glow: Tween
 var _staged := false
+var _buckets := BUCKETS_S
 var _moving: Tween
 
 
@@ -239,6 +247,41 @@ func scene(dawn: bool) -> void:
 	await shown.done
 
 
+# --- The embers, before him -----------------------------------------------------
+
+func _lend_a_hand(delta: float) -> void:
+	_left -= delta
+	if _left <= 0.0:
+		_left = SHOOS_S
+		_shoo()
+	_buckets -= delta
+	if _buckets <= 0.0 and not group_that("water").is_empty():
+		_buckets = BUCKETS_S
+		var roof := world.night.burns()
+		if roof >= 0:
+			MusterOrders.passes_buckets(self, [Bells.roofs()[roof]])
+			create_tween().tween_callback(world.night.helped.bind(roof)).set_delay(1.2)
+			world.messages.log_fight(group_that("water")["works"])
+
+
+## Whoever an ember has come nearest to pushes it off.
+func _shoo() -> void:
+	for foe: Node in get_tree().get_nodes_in_group("mobs"):
+		if not foe.has_meta("bells_wave") or foe.dying:
+			continue
+		var near := SHOOS_NEAR
+		var who: Mustered
+		for id in people:
+			for one: Mustered in people[id]:
+				if one.position.distance_to(foe.global_position) < near:
+					near = one.position.distance_to(foe.global_position)
+					who = one
+		if who != null:
+			who.work(foe.global_position, 0.6)
+			foe.wounds.chip(ceili(int(foe.fighter["maxHp"]) * SHOOS), Color.WHITE)
+			return
+
+
 # --- He comes down -----------------------------------------------------------
 
 func meets(dragon: Enemy) -> void:
@@ -297,6 +340,8 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if world.night.beat() == Bells.EMBERS:
+		_lend_a_hand(delta)
 	if not is_instance_valid(him) or him.dying or world.player.dead:
 		return
 	_stage()

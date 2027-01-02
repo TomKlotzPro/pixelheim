@@ -13,19 +13,19 @@ const LIES := {
 	"mirefen": Vector2(382, 178), "greyhold": Vector2(468, 124),
 }
 ## In what order they come in, so that two words in a row are never said side by side.
-const ORDER := ["guard", "saltmere", "greyhold", "mirefen", "frostgate", "blackiron", "recruits"]
+const ORDER := ["recruits", "guard", "greyhold", "saltmere", "mirefen", "blackiron", "frostgate"]
 ## The horizon: before its first light, from one to the next, how fast one leaps up,
 ## and how long they are all looked at.
 const DARK_S := 1.1
 const APART_S := 0.55
 const LEAPS_S := 0.5
 const LOOKED_S := 1.3
-## The square: from one arrival to the next, how long a word is read, and the last
-## look at them all.
-const NEXT_S := 1.5
+## The square: how long they take to come in, all together, how long a word is read,
+## and the last look at them all.
+const THEY_COME_S := 9.8
 const READ_S := 2.9
 const MELTS_S := 0.5
-const ALL_S := 1.0
+const ALL_S := 0.8
 ## The first light: before they sit, how long the bowls take to come, and its end.
 const SITS_S := 1.0
 const BOWLS_S := 2.0
@@ -156,11 +156,12 @@ func _they_come() -> void:
 		tour.tween_interval(READ_S * 2.0)
 	else:
 		muster.spoken.connect(_word)
+		var apart := minf(READ_S, THEY_COME_S / muster.came.size())
 		for id: String in ORDER:
 			var group := Catalog.one(muster.came, id)
 			if not group.is_empty():
 				tour.tween_callback(muster.enter.bind(group))
-				tour.tween_interval(NEXT_S)
+				tour.tween_interval(apart)
 		tour.tween_interval(READ_S + ALL_S + 1.2)
 	tour.tween_callback(close)
 
@@ -181,6 +182,10 @@ func _word(group: Dictionary) -> void:
 	var times := CameraRig.ZOOM / world.camera_rig.camera.zoom.x
 	said.scale *= times
 	said.position = (who.home + Player.OVER - Vector2(said.size.x / 2.0, said.size.y) * said.scale).round()
+	# One it would be written over has had its time.
+	for other in _words:
+		if is_instance_valid(other) and Rect2(other.position, other.size * other.scale).intersects(Rect2(said.position, said.size * said.scale)):
+			other.queue_free()
 	_words.append(said)
 	var fades := said.create_tween()
 	fades.tween_interval(READ_S)

@@ -121,9 +121,9 @@ func begin() -> void:
 	world.camera_rig.shake(3.0, 0.6)
 	world.messages.flash(Bells.start_line(settlers, GameState.town_tier()))
 	# The bell is heard further than the gate.
-	if muster != null and world.stage.cards:
+	if muster != null:
 		await get_tree().create_timer(HEARD_S, false).timeout
-		if is_instance_valid(muster):
+		if is_instance_valid(muster) and world.stage.cards:
 			muster.scene(false)
 
 
@@ -275,6 +275,16 @@ func _douse(roof: int) -> void:
 	var all := Bells.roofs().size()
 	world.messages.flash(String(fires["done"]) if doused.size() >= all else "%s (%d/%d)" % [fires["doused"], doused.size(), all])
 	_embers_done()
+
+
+## The next roof that burns, -1 for none, and one put out by other hands (Muster).
+func burns() -> int:
+	return range(Bells.roofs().size()).filter(func(roof: int) -> bool: return roof not in doused).pop_front() if doused.size() < Bells.roofs().size() else -1
+
+
+func helped(roof: int) -> void:
+	if beat() == Bells.EMBERS and roof not in doused:
+		_douse(roof)
 
 
 ## Every roof out as the hero would put it out (the harness): a bucket
