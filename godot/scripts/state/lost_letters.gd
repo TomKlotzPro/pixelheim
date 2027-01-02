@@ -125,14 +125,14 @@ const AGAIN := 25
 
 
 ## The beat as the journal and the Next line say it: the fronts of what is carried (the
-## first of them under the hero's eyes all the way), and never who they are for; else the
-## way back to her.
+## first of them under the hero's eyes all the way, the others in the journal), and never
+## who they are for; else the way back to her.
 static func lead(beat: Dictionary, state: GameStateScript) -> Dictionary:
 	var back := {"at": {"mapId": Offing.MAP, "cell": [100, 27]}}
 	match stands(state):
 		"carry":
 			var fronts := carried(state).map(func(each: Dictionary) -> String: return Text.t("\"%s.\"") % each["address"])
-			return beat.merged({"text": fronts[0], "hint": " ".join(fronts)}, true)
+			return beat.merged({"text": fronts[0], "hint": " ".join(fronts.slice(1)) if fronts.size() > 1 else beat["text"]}, true)
 		"tide":
 			return beat.merged(back).merged({"text": Text.t("Bring Constance six letters off her beach")}, true)
 		"tomorrow":

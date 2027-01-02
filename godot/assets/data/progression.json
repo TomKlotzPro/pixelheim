@@ -393,9 +393,9 @@
       "settles": "settler_mirelle",
       "name": "The First Deposit",
       "brief": "Mirelle will open a bank in Pixelheim - once its vault holds something worth guarding.",
-      "objective": {"kind": "deliver", "itemId": "gem", "count": 2, "label": "Gems for the vault"},
+      "objective": {"kind": "deliver", "itemId": "gem", "count": 2, "label": "Emeralds for the vault"},
       "reward": {"gold": 0, "xp": 45},
-      "accepted": "Two gems for the vault's first shelf. Dragons hoard them; so do the deep floors.",
+      "accepted": "Two flawless emeralds for the vault's first shelf. Dragons hoard them; so do the deep floors.",
       "completed": "A vault with something in it is a bank. Find my ledger by the hall - bring your idle gold."
     },
     {

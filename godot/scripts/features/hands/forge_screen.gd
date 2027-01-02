@@ -129,8 +129,13 @@ func _act() -> void:
 		DROWNING:
 			_drown()
 		DROWNED:
-			if since > SHOWN[1]:
+			if judged():
 				close()
+
+
+## Whether E may end it: the iron is out of the steam and she has said what it is.
+func judged() -> bool:
+	return doing == DROWNED and since > SHOWN[1]
 
 
 func _reach(by: int) -> void:
@@ -348,7 +353,7 @@ func _plays_itself() -> void:
 
 func _keys_now() -> String:
 	if doing == DROWNED:
-		return "{key:interact}  go on"
+		return "{key:interact}  go on" if judged() else ""
 	if moving or doing == BREATH:
 		return super()
 	match doing:

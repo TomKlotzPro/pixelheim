@@ -24,6 +24,7 @@
       "item": "straight_beam",
       "count": 1,
       "text": "Make a straight beam at Gudrun's trestle, and bring it to her",
+      "made": "Bring Gudrun the beam",
       "hint": "Across the road, by the bakery: that wall.",
       "lines": [
         "(You lift, she holds, and there goes the morning.) (She lets the weight down. It hangs. She looks at it.) Straight.",
