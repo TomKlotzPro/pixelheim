@@ -49,6 +49,11 @@ func test_every_weapon_and_shield_of_the_catalogue_is_held() -> void:
 			var names := _names({"offhand": id})
 			assert_true(names.any(func(name: String) -> bool: return name.begins_with("shield/%s" % item["shape"])), "%s: a %s on the arm" % [id, item["shape"]])
 			assert_has(HeroDoll.doc()["leads"]["armour"], item["shape"], id)
+			# The same one in the world, on an armour stand and on a save's page.
+			assert_has(HeroArt.layers({"offhand": id}), "shield", "%s: a %s in the world" % [id, item["shape"]])
+			assert_has(FigureArt.table("hero/stands.json")["shield"], item["shape"], "%s: on a stand" % id)
+			for name: String in names:
+				assert_has(Book.doc()["small_hero"], name, "%s: on a save's page" % id)
 	assert_gt(held, 40, "the whole catalogue looked through")
 
 

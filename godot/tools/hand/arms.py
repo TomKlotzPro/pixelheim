@@ -387,12 +387,17 @@ S = {'l': C('stone', 5), 's': C('stone', 4), 'm': C('stone', 3), 'd': C('stone',
      'p': C('plaster', 5), 'P': C('plaster', 4), 'h': C('plaster', 2), 'H': C('plaster', 1), 'r': C('red', 2), 'x': C('red', 1), 'R': C('red', 3),  # the book's crest: a sealed letter, or its wax
      'k': C('jet', 0), 'y': (C('flame', 2), C('flame', 3)), 'Y': (C('flame', 3), C('flame', 4)), 'o': (C('flame', 1), C('flame', 1)),  # fire behind iron
      'g': C('gilt', 3), 'G': C('gilt', 4), 'n': C('gilt', 2), '1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3), '4': C('timber', 4),
+     'w': C('khaki', 4), 'W': C('khaki', 3), 'z': C('khaki', 1), 'e': C('umber', 4), 'f': C('umber', 3), 'E': C('umber', 1),  # reeds, and the hoop they are bound on
      'b': (C('blue', 3), C('blue', 4)), 'B': (C('blue', 4), C('plaster', 5)), 'q': (C('blue', 2), C('blue', 3))}
 SHIELDS = {
     'buckler': {
         'front': ['..lsss..', '.lsmmmd.', 'lsmmmmmd', 'ssmrxmmd', 'ssmxxmmd', 'smmmmmdd', '.smmmdd.', '..dddD..'],
         'side': ['.ls.', 'lsmd', 'lsmd', 'srxd', 'smxd', 'smmd', 'smdd', '.dd.'],
         'back': ['..1222..', '.123321.', '12333321', '1gggggg1', '12333321', '12333321', '.123321.', '..1111..']},
+    'reed': {  # the hero's own, woven: as icons_shields.py has it in the pack
+        'front': ['..effE..', '.ewwwWE.', 'eWWWwWzE', 'fzzzwWzE', 'fwWzwwwE', 'fwWzWWWE', '.EWzzzE.', '..EEEE..'],
+        'side': ['.ef.', 'ewzE', 'eWzE', 'fzwE', 'fwWE', 'fWzE', 'fzWE', '.EE.'],
+        'back': ['..Efff..', '.EWWzWf.', 'EzzzWzWf', 'E222222f', 'EWzWzzzf', 'EWzWWWWf', '.EzWzzE.', '..EEEE..']},
     'kite': {
         'front': ['lssssssd', 'lsmmmmmd', 'ssmmmmmd', 'ssppppmd', 'ssPrrPmd', 'ssPPPhmd', 'ssmmmmdd', '.smmmmd.', '.ssmmdd.', '..smmd..', '...dd...'],
         'side': ['lssd', 'lsmd', 'lsmd', 'sppd', 'sPrd', 'sPPd', 'ssmd', 'ssmd', '.smd', '.sdd', '..d.'],
@@ -432,6 +437,7 @@ HALF = {
     'round': ['..lssm..', '.l1431d.', 'l314312d', 'l431432d', 'l43lsm2d', 's43smd2d', 's33mdD2d', 's331432d', 'm313122d', '.m1321d.', '..mddD..'],
     'heater': ['lssssss', 'lRrrrrd', 'lRrrrxd', 'lrrrxxd', 'lGgggnd', 'lsmmmmd', 'lsmmmdd', 'ssmmmdd', 'ssmmmdd', '.smmmd.', '.ssmdd.', '..smd..', '..sdd..', '...d...'],
     'tome': ['..pp.pp.', 'mpPPhPPd', 'mPPPHPPd', 'mPhhHhhd', 'mPPPHPPd', 'mPhhHhPd', 'mPPPHPPd', 'mhHhHHhd', 'mmmdDddd', '.dd.r.d.', '....x...'],
+    'reed': ['..eff.', '.ewWzE', 'eWWwzE', 'fzzwzE', 'fwWzwE', 'fwzWWE', '.EWzE.', '..EEE.'],
     'buckler': ['..lss.', '.lsmmd', 'lsmmmd', 'ssmrxd', 'ssmxxd', 'smmmdd', '.smmd.', '..ddD.'],
     'kite': ['lssssd', 'lsmmmd', 'ssmmmd', 'sspppd', 'ssPrrd', 'ssPPhd', 'ssmmdd', '.smmmd', '.ssmdd', '..smd.', '...d..'],
     'tower': ['.lssss.', 'lssmmmd', 'lssssdd', 'ssmmmmd', 'ssmmmmd', 'ssspppd', 'sssPrPd', 'sssPPhd', 'smmmmdd', 'ssssddd', 'smmmddd', 'smmmddD', '.ddddD.'],
