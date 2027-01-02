@@ -43,14 +43,33 @@ def leafy(h, ramp, tone, dry):
     return draw
 
 
-def wing(h, k):
-    """Feathers over their right shoulder alone, laid as a folded wing's: small ones above, long barred ones to the hip."""
-    front = ['...aab.....', '..a+abbc...', '.a+abcabbc.', '.abca+abcb.', 'abca+abbcb.', 'bcabbcabcd.', 'cabbcabbcd.', 'abcabcabcd.', 'abcabcabc..', '+bcabcabc..', 'dbc+bcabd..', '.+cdbc+bd..', '.d..+d.d...', '....d......']
-    back = ['.....aabb...', '...a+abbbc..', '.a+abcabbbc.', '.abca+bcabbc', 'abca+abcabcd', 'bcabbcabbccd', '.abbcabbcabd', '.abcabcabcbd', '..abcabcabcd', '..abcabcabcd', '...abcabc+bd', '...+bcabcd+d', '....d+c+bd.d', '......d.+d..', '........d...']
-    return h.part('over', -2, {
-        'front': (12, front), 'back': (23, back),
-        'side': (15, ['....aabb......', '..aa+abbbc....', '.a+abca+abbc..', '.abca+abcabbc.', 'abca+abbcabbcd', 'bcabbcabbcabcd', 'cabbcabbcabbcd', 'abcabcabcabcd.', 'abcabcabcabc..', '+bcabcabcab...', 'dbc+bcabc+d...', '.+cdbc+bcd....', '.d..+cd+d.....', '....d..d......']),
-        'quarter': (12, [r[:4] + r[3:] for r in front]), 'away': (22, back)}, k, edge=True)
+def feathers(c, p, when):
+    """A night bird's mantle: three rows of them over each shoulder, each over the next, the longest pale at the tip."""
+    if when != 'over':
+        return
+    f, l, t = p['facing'], p['lean'], p['top']
+    behind = f in ('back', 'away')
+    spans, mid = {'front': (((15, 21), (26, 32)), 23.5), 'side': (((16, 27),), 25), 'quarter': (((15, 22), (28, 31)), 25),
+                  'back': (((15, 32),), 23.5), 'away': (((16, 32),), 23)}[f]
+    cape = Cel(48, 48)
+    for row, (down, long) in enumerate(((4, 9 if behind else 6), (2, 6 if behind else 5), (0, 4))):  # the lowest row first
+        for left, right in spans:
+            for x0 in range(left - (row + 1) % 3, right + 1, 3):
+                off = abs(x0 + 1 - mid) / 9
+                y0 = t - 1 + down + round(3 * off * off)
+                n = long + (1 if (x0 // 3 + row) % 2 else 0) + (round(2 * off) if f != 'side' else round((mid - x0) / 4))
+                for i in range(3):
+                    if not left <= x0 + i <= right:
+                        continue
+                    end = y0 + n - (i != 1)
+                    for y in range(y0, end):
+                        cape.dot(x0 + i + l, y, C('basalt', 2 + row - (i == 2) - (x0 > mid + 3) - (y >= end - 1 and row > 0)))
+                    if i == 1 and row == 0:
+                        for y in (end - 2, end - 1):
+                            cape.dot(x0 + 1 + l, y, C('ivory', 2 - (x0 > mid)))
+    m = cape.a
+    c.shade(grow(m) & ~m, -2)
+    c.c, c.glow = np.where(m, cape.c, c.c), np.where(m, -1, c.glow)
 
 
 def bark(h, k):
@@ -64,24 +83,28 @@ def bark(h, k):
 
 
 def reeds(c, p, when):
-    """A collar of them, standing round the neck like rays and out from under any brim; a bulrush here and there."""
+    """A cape of them, cut in the fen and tied at the neck: two rows falling over the shoulders, no two the same length."""
     if when != 'over':
         return
-    x0, y0 = {'side': 21, 'quarter': 22, 'away': 24}.get(p['facing'], 23) + p['lean'], p['top'] + 1
-    fan = Cel(48, 48)
-    fan.fill(ellipse(48, 48, x0 + .5, y0, 7, 2.2), 'khaki', 1)
-    for i, turn in enumerate(range(184, 360, 11)):
-        ahead = p['facing'] == 'side' and turn > 270
-        far = (8 if ahead or p['action'] in ('death', 'roll') else 13.5) - 2.2 * (i % 3 == 1)  # crushed when they fall
-        dx, dy = math.cos(math.radians(turn)), math.sin(math.radians(turn)) * .8
-        tone = 4 - (i % 2) * 2 - (turn > 270)
-        fan.line(round(x0 + .5 + dx * 3), round(y0 + dy * 3), round(x0 + .5 + dx * far), round(y0 + dy * far), C('khaki', tone))
-        if i % 3 == 2 and not ahead:
-            for r in (far - 1, far):
-                fan.dot(round(x0 + .5 + dx * r), round(y0 + dy * r), C('cocoa', 3))
-    m = fan.a
+    f = p['facing']
+    left, right, mid = {'side': (18, 29, 24), 'quarter': (17, 30, 25), 'away': (17, 31, 23)}.get(f, (16, 31, 23.5))
+    l, t = p['lean'], p['top']
+    cape = Cel(48, 48)
+    for row, (drop, wide) in enumerate(((7, 0), (3, 2))):  # the lower row first, the upper over it
+        for x in range(left + wide, right - wide + 1):
+            off = abs(x - mid) / ((right - left) / 2)
+            y0 = t - 1 + round(3.2 * off * off)
+            n = (x * 7 + row * 3) % 4
+            low = y0 + drop + (1, 0, 2, 1)[n] - round(1.4 * off)
+            turn = (x - mid) / (right - left)
+            tone = (3, 3, 4, 2)[n] - (turn > .2) - (turn > .42) + row - 1
+            for y in range(y0, low + 1):
+                cape.dot(x + l, y, C('khaki', tone - (y == low) - (y == y0 and row == 0)))
+    m = cape.a
     c.shade(grow(m) & ~m, -2)
-    c.c, c.glow = np.where(m, fan.c, c.c), np.where(m, -1, c.glow)
+    c.c, c.glow = np.where(m, cape.c, c.c), np.where(m, -1, c.glow)
+    if f in ('front', 'quarter'):  # the cord that ties it
+        c.map(round(mid) - 1 + l, t + 1, ['ccc', '.c.'], {'c': C('oak', 1)})
 
 
 def motes(h, clothes):
@@ -101,13 +124,13 @@ def motes(h, clothes):
 
 
 def shoulders(h, k):
-    """Two lames each, half as broad again as whoever is under them, and the forge still between the two."""
-    return h.part('over', -3, {
-        'front': (11, ['...aaa..............bbb...', '.aa++aab..........abbbbcc.', 'a++aaabbb........abbbbbccc', 'a+aaabbbbc......abbbbbcccd', 'aaabbbbbcc......bbbbbccccd', 'EeEeEeqeq........eqeqeqeqq', 'aa+abbbbc........bbbbbcccd', 'aaabbbbcc........bbbbccccd', '.aabbbbc..........bbbcccd.', '..cccccc..........cccccd..']),
-        'back': (11, ['...aaa..............bbb...', '.aa++aab..........abbbbcc.', 'a++aaabbb........abbbbbccc', 'a+aaabbbbc......abbbbbcccd', 'aaabbbbbcc......bbbbbccccd', 'EeEeEeqeq........eqeqeqeqq', 'aa+abbbbc........bbbbbcccd', 'aaabbbbcc........bbbbccccd', '.aabbbbc..........bbbcccd.', '..cccccc..........cccccd..']),
-        'side': (16, ['....aaaabb......', '..aa+++aabbbb...', '.a++aaaabbbbcc..', 'a+aaaabbbbbbccc.', 'aaaabbbbbbbcccd.', 'EeEeeEeeqeeqeqq.', '.aa+aabbbbbccd..', '.aaabbbbbbcccd..', '..cccccccccdd...']),
-        'quarter': (12, ['..................bb..', '...aaaabb........bbbc.', '.aa+++aabbb.....bbbbcc', 'a++aaaabbbbc....bbbccc', 'a+aaabbbbbcc....bbcccd', 'aaabbbbbbbccd...eqeqqq', 'EeEeEeeEeqeqq...bbcccd', '.aa+abbbbbcc.....bccd.', '.aaabbbbbccd..........', '..ccccccccd...........']),
-        'away': (14, ['..bb..................', '.abbb........aaabbb...', 'aabbbc.....aa++aabbbc.', 'aabbbc....a++aaabbbbcc', 'aabbcc....a+aaabbbbccc', 'EeEeqq....aaabbbbbcccd', 'aabbcc....EeEeEeeqeqqq', '.abbc......aa+abbbbcc.', '...........aaabbbbccd.', '............ccccccdd..'])}, k, edge=True)
+    """Forged lames over each other, the upper one drawn out to a point; the forge is still between them."""
+    return h.part('over', -2, {
+        'front': (12, ['a+...................bb', '.a+a...............bbb.', '.aa++aab.......abbbbcc.', '..aaaabbb.....abbbbcc..', '..EeEeEqq.....qeqeqqq..', '..aa+abbb.....abbbbcc..', '...aaabbc.....bbbbcc...', '...EeEeq.......qeqqq...', '....aabc.......bbcc....', '.....cc.........cd.....']),
+        'back': (12, ['a+...................bb', '.a+a...............bbb.', '.aa++aab.......abbbbcc.', '..aaaabbb.....abbbbcc..', '..EeEeEqq.....qeqeqqq..', '..aa+abbb.....abbbbcc..', '...aaabbc.....bbbbcc...', '...EeEeq.......qeqqq...', '....aabc.......bbcc....', '.....cc.........cd.....']),
+        'side': (16, ['a+............', '.a+aa.........', '.aa+++aabb....', '..aaaaabbbbc..', '..EeEeeEeqeqq.', '...a+aaabbbc..', '...aaabbbbcc..', '...EeEeeqeqq..', '....aabbbcc...', '......cccd....']),
+        'quarter': (13, ['a+.................', '.a+aa............b.', '.aa+++aab......bbb.', '..aaaabbbb....bbbc.', '..EeEeEeqq....eqqq.', '...a+abbbc....bbcc.', '...aaabbcc....bcc..', '...EeEeqq.....qqq..', '....aabcc......c...', '.....ccd...........']),
+        'away': (15, ['.................bb', '.a............bbbb.', '.aab......aaabbbbc.', '.aabb....aaa++bbcc.', '.EeEq....EeEeeqeqq.', '.aabc....aa+abbbc..', '..abc....aaabbbcc..', '..Eeq....EeEeeqqq..', '...c......aabbcc...', '............ccd....'])}, k, edge=True)
 
 
 def bodies(h):
@@ -125,7 +148,7 @@ def bodies(h):
                                 'side': (20, ['..w...wb', '...w.w.b', '....g..b', '...w.w.b', '..w...w.', '.......b', '........', '..ab...b', '..ab...b']),
                                 'back': (19, ['+.w....wb.', 'a..w..w.b.', 'a...ww..bc', 'a..w..w.bc', '..w....wb.', 'a.......bc', '..........', '+..ab...bc', 'a..ab...b.'])},
                    K('slate', 1, w=C('jet', 1), g=C('silver', 3))),
-            wing(h, K('basalt', 3)), *bag)),
+            feathers, *bag)),
         'emberforged_plate': (forged, h.wear(h.plates('tile', 2, C('tile', 4), C('tile', 0)), *bag, shoulders(h, K('tile', 2, **h.EMBER)),
             h.part('over', 2, {'front': (19, ['q........q', 'eE......Ee', '.eEE..EEe.', '...qeeq...']), 'side': (22, ['.....E', '....EE', '..eEe.', '..qq..']),
                                'quarter': (20, ['q......q', 'eE....Ee', '.eEEEEe.', '...qqq..']), 'back': (19, ['..........']), 'away': (20, ['..........'])}, h.EMBER))),

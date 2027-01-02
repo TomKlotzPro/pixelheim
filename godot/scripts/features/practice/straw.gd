@@ -167,6 +167,7 @@ class Turner extends StaticBody2D:
 		shape.shape = round_
 		shape.position = Vector2(0, -3)
 		add_child(shape)
+		collision_layer = 0  # until they are off it (PracticePlay)
 		Relief.dress(self)
 
 	func _process(delta: float) -> void:

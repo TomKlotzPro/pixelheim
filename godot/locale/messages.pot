@@ -6097,6 +6097,10 @@ msgid "A question's answers stack in a column so long French answers fit, and Ol
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A quick tap is enough again to hop a lava stone, and E speaks to whoever you are facing"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A raised guard gleams like polished steel, and a troll that is mending glows green round the edges. Both are worth noticing"
 msgstr ""
 
@@ -8182,6 +8186,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Foes' blows can't land on the rogue while it crosses, and with no room behind the foe it strikes from where it stands"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Follow a favour, and the arrow leads to the thing itself: the sheep still out, the apron on its peg, whoever sells what you were asked for"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10709,6 +10717,10 @@ msgid "Recruits leave the map they waited on and walk the town's streets like an
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Reeds and Feathers"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Reflections show on the water only, never on the marsh beside it"
 msgstr ""
 
@@ -12137,6 +12149,10 @@ msgid "The Hollow Captain no longer fights to the end: wear him down and read hi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The Hollow King makes you pay for the blows you don't see coming: what you were carrying rolls all the way back"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The Hollow King no longer falls to someone standing still: he guards himself, marks where he will strike and leaves an opening after"
 msgstr ""
 
@@ -12562,6 +12578,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The castle is one at last: towers, a chapel, a great stair, on its hill above the esplanade. A ruin stands there until you sign the deed. If it was yours already, it waits for you up there with all your things in it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The castle's cloths bear the village's letter until you wear the crown, and a City's counters say why they pay more"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13861,6 +13881,10 @@ msgid "Three new feats: Every Thread Tied, Postmaster of the Reach and The Reach
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Three of the finest outfits are drawn again, on you, in your pack and on their stand: forged shoulders for the embers, a cape of reeds for the marsh, a mantle of feathers for the night bird"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Three pockets for potions by your skills, filled from the pack: H, G and N"
 msgstr ""
 
@@ -14429,6 +14453,10 @@ msgid "Where two stones meet, the edge is rounded and notched, not a ruler line"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Where you practise by the river there is room to move, two lanterns to see by at night, and nobody left in your way"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Where your lamps have healed the land, nothing sleeps under it any more"
 msgstr ""
 
@@ -14438,6 +14466,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Who Has Work"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -26754,6 +26786,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Rope, tar and lamp oil. And fish. Mostly fish."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Roses, where my sheep were! They've the riverbank now. They look at the roses from there. I've had a word with them."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -45077,6 +45113,14 @@ msgid "I'd take that hem up, Majesty."
 msgstr ""
 
 #: assets/data/town.json
+msgid "I'll tell whoever missed it. At length."
+msgstr ""
+
+#: assets/data/town.json
+msgid "I'm not crying. It's the wind."
+msgstr ""
+
+#: assets/data/town.json
 msgid "I've a form for that bow."
 msgstr ""
 
@@ -45322,6 +45366,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Mossy roofs on the river's bend. Builders whistle now."
+msgstr ""
+
+#: assets/data/town.json
+msgid "My mother will want to hear all of this."
 msgstr ""
 
 #: assets/data/town.json
@@ -45638,6 +45686,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Red wool, gold thread, winter fur. And a loop for the satchel, because I know you. How long shall I cut it in front?"
+msgstr ""
+
+#: assets/data/town.json
+msgid "Right. Back to work, then."
 msgstr ""
 
 #: assets/data/town.json
@@ -49945,6 +49997,10 @@ msgid "Maren's wood, stacked by Fafnyr. Every log is round. The top one is still
 msgstr ""
 
 #: scripts/features/wants/feature.gd
+msgid "%s: %s has some"
+msgstr ""
+
+#: scripts/features/wants/feature.gd
 msgid "All rubbed out until morning."
 msgstr ""
 
@@ -50782,6 +50838,10 @@ msgstr ""
 
 #: scripts/journal_people.gd
 msgid "follow"
+msgstr ""
+
+#: scripts/journal_people.gd
+msgid "one more thanks on the Ladder"
 msgstr ""
 
 #: scripts/journal_people.gd
@@ -52130,6 +52190,10 @@ msgstr ""
 
 #: scripts/shop_screen.gd
 msgid "Pays"
+msgstr ""
+
+#: scripts/shop_screen.gd
+msgid "Pixelheim is a City: %d%% more"
 msgstr ""
 
 #: scripts/shop_screen.gd

@@ -197,6 +197,7 @@ class Candle extends StaticBody2D:
 		shape.shape = round_
 		shape.position = Vector2(0, -4)
 		add_child(shape)
+		collision_layer = 0  # until they are off it (PracticePlay)
 		_glow = Sprite2D.new()
 		_glow.texture = Candle.halo()
 		_glow.material = Lights.glow()

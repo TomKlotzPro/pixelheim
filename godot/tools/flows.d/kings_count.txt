@@ -10,7 +10,13 @@ settle-cleric | --map vault_5 --role cleric --level 20 fight hurt --foe hollow_k
 settle-paladin | --map vault_5 --role paladin --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
 settle-rogue | --map vault_5 --role rogue --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
 settle-necromancer | --map vault_5 --role necromancer --level 20 fight hurt --foe hollow_king --putback 0.15 | map=vault_5 open=dialogue_box count=5/5 put 5 lost 0 | dungeon combat
-settle-unread | --map vault_5 --role rogue --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-5]?\d\b)\d+.* | dungeon combat
+settle-unread-warrior | --map vault_5 --role warrior --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-mage | --map vault_5 --role mage --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-ranger | --map vault_5 --role ranger --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-cleric | --map vault_5 --role cleric --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-paladin | --map vault_5 --role paladin --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-rogue | --map vault_5 --role rogue --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
+settle-unread-necromancer | --map vault_5 --role necromancer --level 20 fight hurt --foe hollow_king --putback 0.15 --reads 0 --wait 1 | fought=\S+ -(?![1-3]?\d\b)\d+.* count=.* lost [1-9]\d* | dungeon combat
 # Heard out, he lies down: paid as a fall, his stairs open, he asleep on his
 # gold beside them, then and on every later visit; felled, none of it is left.
 settle-end | --map vault_5 --level 20 fight --foe hollow_king --putback 0.15 --keys e,e,e,e --wait 1.5 | map=vault_5 open=none count=asleep stood=1 shortcut=open lower=vault_deep.* | dungeon combat story

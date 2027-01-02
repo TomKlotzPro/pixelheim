@@ -45,8 +45,8 @@ var _leaving := 0.0
 var _closing := 0.0
 
 
-static func spot(map: MapData) -> Vector2i:
-	return HAT if map.id == "town" else NOWHERE
+static func spot(map_id: String) -> Vector2i:
+	return HAT if map_id == "town" else NOWHERE
 
 
 static func lies() -> Array:

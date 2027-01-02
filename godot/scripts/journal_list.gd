@@ -94,8 +94,8 @@ func _fill() -> void:
 		y += line["tall"]
 		next += 1
 	if first > 0:
-		# In Large the rows' words come up to the window's head: beside them.
-		journal.art.stamp(journal.listed, "shared/more_above", [window[0] + window[2] - 6, window[1] + 3] if journal.large else marks.get("more_up", [window[0] + window[2] / 2, window[1]]))
+		# Clear of a note's words, right at the window's head; in Large they fill it: beside them.
+		journal.art.stamp(journal.listed, "shared/more_above", [window[0] + window[2] - 6, window[1] + 3] if journal.large else marks.get("more_up", [window[0] + window[2] / 2, window[1] - 2]))
 	if next < lines.size():
 		var left := lines.slice(next).filter(func(line: Dictionary) -> bool: return line["index"] >= 0).size()
 		var said := Text.more(left) if left > 0 else Text.t("and what's done")

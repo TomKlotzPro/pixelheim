@@ -202,7 +202,9 @@ def glasshouse(c, p):
     # glass: sky on the slope, the dim green room through the front; then leaves, the near ones flat against it
     sheen = ((xx + yy) % 23 < 4) | ((xx + yy) % 23 == 6)
     c.fill(roof, 'water', np.where(sheen, 5, 4)); c.fill(front, 'water', np.where(sheen, 3, 1))
-    c.glow = np.where(pane, np.where(front, C('leaf', 3), C('leaf', 1)), c.glow)
+    # at night one lamp hangs in there, the near leaves dark against it
+    far = np.hypot(xx - 167, (yy - 114) * 1.1)
+    c.glow = np.where(pane, np.where(far < 5, C('flame', 5), np.where(far < 10, C('flame', 4), np.where(far < 15, C('flame', 3), np.where(far < 21, C('leaf', 4), np.where(front, C('leaf', 3), C('leaf', 1)))))), c.glow)
     was = c.glow.copy()
     leafy(c, [(162, 121, 6, 30), (171, 117, 6, 26), (181, 121, 6, 32), (186, 112, 4, 14), (160, 109, 4, 12), (175, 108, 4, 10)], 42, (2, 3, 4))
     leafy(c, [(163, 96, 5, 16), (178, 97, 5, 16), (171, 90, 3, 7)], 43, (3, 4))
