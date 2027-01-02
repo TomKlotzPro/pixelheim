@@ -23697,7 +23697,7 @@ msgid "Every step cools it. Straight there pays best."
 msgstr ""
 
 #: assets/data/loads.json
-msgid "For %s, %s. %d gold and a thanks."
+msgid "For %s, %s. %d gold and a thank-you."
 msgstr ""
 
 #: assets/data/loads.json

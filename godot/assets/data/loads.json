@@ -3,7 +3,7 @@
   "count": 3,
   "spots": [[48, 21], [50, 22], [52, 22]],
   "grows": 1.2,
-  "waits": "For %s, %s. %d gold and a thanks.",
+  "waits": "For %s, %s. %d gold and a thank-you.",
   "full": "Your back is taken. One at a time.",
   "road": "Not with this on your back. It goes by the road: that's what they pay for.",
   "lost": "It was heavier to leave than to carry. It's on your back again.",
