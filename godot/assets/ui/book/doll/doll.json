@@ -1,8 +1,17 @@
 {
- "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the same clothes on an armour stand, nobody in them (tools/doll_stand.py).",
+ "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends; {cloak}, {emblem} and {cape}: one's own cloak, in its place, what is sewn on it, and its shoulders but for who has plates there ('plated'). A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the same clothes on an armour stand, nobody in them (tools/doll_stand.py).",
  "order": [
   {
    "layer": "body/{body}_wind"
+  },
+  {
+   "layer": "cloak/{cloak}_wind"
+  },
+  {
+   "layer": "cloak/{cloak}_trim_wind"
+  },
+  {
+   "layer": "cloak/{emblem}_wind"
   },
   {
    "layer": "body/{body}_back"
@@ -14,6 +23,9 @@
   },
   {
    "layer": "body/{body}"
+  },
+  {
+   "layer": "cloak/{cape}_cape"
   },
   {
    "layer": "satchel"
@@ -28,6 +40,9 @@
   },
   {
    "layer": "body/{body}_arm"
+  },
+  {
+   "layer": "cloak/{cape}_cape_arm"
   },
   {
    "layer": "shield/{shield}_held",
@@ -848,6 +863,42 @@
    81,
    48
   ],
+  "cloak/own_wind": [
+   48,
+   30
+  ],
+  "cloak/own_trim_wind": [
+   49,
+   125
+  ],
+  "cloak/own_cape": [
+   98,
+   48
+  ],
+  "cloak/own_cape_arm": [
+   82,
+   48
+  ],
+  "cloak/letter_wind": [
+   71,
+   111
+  ],
+  "cloak/crown_wind": [
+   72,
+   111
+  ],
+  "cloak/flame_wind": [
+   72,
+   111
+  ],
+  "cloak/tower_wind": [
+   70,
+   111
+  ],
+  "cloak/feather_wind": [
+   70,
+   111
+  ],
   "shield/none_held": [
    146,
    59
@@ -1443,7 +1494,9 @@
     "d08466": "a4a499",
     "5c3a39": "4f4348",
     "b87e62": "948e85",
-    "553838": "4a3d42"
+    "553838": "4a3d42",
+    "be7e61": "948e85",
+    "563838": "4a3d42"
    },
    "green": {
     "f6a269": "c9c874",
@@ -1497,7 +1550,9 @@
     "d08466": "aaac6c",
     "5c3a39": "50463b",
     "b87e62": "939666",
-    "553838": "4a3f39"
+    "553838": "4a3f39",
+    "be7e61": "939666",
+    "563838": "4a3f39"
    },
    "plum": {
     "f6a269": "dcb2a6",
@@ -1551,10 +1606,22 @@
     "d08466": "be9688",
     "5c3a39": "563f43",
     "b87e62": "a48071",
-    "553838": "4f393c"
+    "553838": "4f393c",
+    "be7e61": "a48071",
+    "563838": "4f393c"
    }
   }
  },
+ "plated": [
+  "Warrior-Scaled",
+  "Warrior-Gilded",
+  "Guard-Dawn",
+  "Guard-Crown",
+  "Warrior-Blackiron",
+  "Guard-Runic",
+  "Guard-Warden",
+  "Guard-Knight"
+ ],
  "stand": {
   "order": [
    {

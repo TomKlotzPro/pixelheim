@@ -60,12 +60,28 @@ static func layers(worn: Dictionary) -> Dictionary:
 		"hand": ["hand", Color.WHITE],
 	}
 	var weapon := Catalog.item(worn.get("weapon", ""))
+	if cloaked(worn):
+		if not _capes().has(out["body"][0]):
+			out["cloak"] = ["cloak", Color.WHITE]
+		out["emblem"] = ["emblem_" + String(worn["emblem"]), Color.WHITE]
 	if ResourceLoader.exists("%sweapon_%s.png" % [FOLDER, weapon.get("sprite", "")]):
 		out["weapon"] = ["weapon_" + String(weapon["sprite"]), Figures.tint_of(weapon, Color.WHITE)]
 	var shield := Catalog.item(worn.get("offhand", ""))
 	if ResourceLoader.exists("%sshield_%s.png" % [FOLDER, shield.get("shape", "")]):
 		out["shield"] = ["shield_" + String(shield["shape"]), Figures.tint_of(shield, Color.WHITE)]
 	return out
+
+
+## Whether their own cloak shows (its look: `cloth`, and once it is sewn `hem`,
+## the cloth of its lining, and `emblem`): over anything but leaves, feathers
+## and the crown's mantle.
+static func cloaked(worn: Dictionary) -> bool:
+	return worn.has("hem") and worn.get("body", "") not in FigureArt.table("hero/hero.json")["over_enough"]
+
+
+## The sheets with a cloak in them, and what of their own goes where in it.
+static func _capes() -> Dictionary:
+	return FigureArt.table("hero/hero.json")["capes"]
 
 
 static func _drawn(kind: String, piece: String, otherwise: String) -> String:
@@ -77,7 +93,7 @@ static func _drawn(kind: String, piece: String, otherwise: String) -> String:
 static func key(worn: Dictionary) -> String:
 	var gloves := Figures.tint_of(Catalog.item(worn.get("hands", "")), Color.TRANSPARENT)
 	var boots := Figures.tint_of(Catalog.item(worn.get("feet", "")), Color.TRANSPARENT)
-	return "%s %s %s %s %s %s" % [layers(worn), gloves.to_html(), boots.to_html(), worn.get("hair", ""), worn.get("skin", ""), worn.get("cloth", "")]
+	return "%s %s %s %s %s %s %s" % [layers(worn), gloves.to_html(), boots.to_html(), worn.get("hair", ""), worn.get("skin", ""), worn.get("cloth", ""), worn.get("hem", "")]
 
 
 static func texture(worn: Dictionary) -> Texture2D:
@@ -148,7 +164,7 @@ static func on_stand(worn: Dictionary) -> Texture2D:
 		var gear := _gear_dyes(worn)
 		_hang(out, "weapon", weapon.get("sprite", ""), Figures.tint_of(weapon, Color.WHITE))
 		_hang(out, "pair", "feet" if worn.has("feet") else "", Color.WHITE, gear)
-		_hang(out, "body", worn.get("body", ""))
+		_hang(out, "body", worn.get("body", ""), Color.WHITE, _own_dyes(worn)["cloth"])
 		_hang(out, "pair", "hands" if worn.has("hands") else "", Color.WHITE, gear)
 		_hang(out, "head", worn.get("head", ""))
 		_hang(out, "shield", shield.get("shape", ""), Figures.tint_of(shield, Color.WHITE))
@@ -187,7 +203,7 @@ static func _dress(worn: Dictionary, glows := {}) -> Image:
 	var wanted := layers(worn)
 	var own := _own_dyes(worn)
 	var gear := _gear_dyes(worn).merged(own["skin"])
-	var over := {"body": gear.merged(own["cloth"]), "hand": gear, "head": own["hair"].merged(own["skin"])}
+	var over := {"body": gear.merged(own["cloth"]).merged(_cape_dyes(wanted["body"][0], worn)), "hand": gear, "head": own["hair"].merged(own["skin"]), "cloak": own["cloth"].merged(_cape_dyes("cloak", worn))}
 	var kept := {}
 	for layer: String in wanted:
 		var dyes: Dictionary = over.get(layer, {})
@@ -260,6 +276,20 @@ static func _own_dyes(worn: Dictionary) -> Dictionary:
 		out[part] = {}
 		for i in drawn.size() if own != drawn else 0:
 			out[part][Color(drawn[i]).to_rgba32() >> 8] = Color(own[i]).to_rgba32() >> 8
+	return out
+
+
+## What the cloak in `sheet` turns to: their own cloth, and the other one it is
+## lined and hemmed with.
+static func _cape_dyes(sheet: String, worn: Dictionary) -> Dictionary:
+	var out := {}
+	if not cloaked(worn):
+		return out
+	var cloths: Dictionary = FigureArt.table("hero/hero.json")["swap"]["cloth"]
+	var tones: Array = cloths[worn.get("cloth", CLOTHS[0])] + cloths[CLOTHS[0]] + cloths[worn["hem"]]
+	var said: Dictionary = _capes().get(sheet, {})
+	for tone: String in said:
+		out[Color(tone).to_rgba32() >> 8] = Color(tones[int(said[tone])]).to_rgba32() >> 8
 	return out
 
 

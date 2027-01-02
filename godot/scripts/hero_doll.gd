@@ -152,13 +152,15 @@ func _piece(layer: String, worn: Dictionary) -> TextureRect:
 ## (doll.json's, or another size's). Coloured once a session.
 static func own(art: Texture2D, layer: String, worn: Dictionary, dyes: Dictionary = doc()["dyes"]) -> Texture2D:
 	var theirs: Array[String] = ["hair", "skin"]
-	if layer.begins_with("body/") or layer == "satchel":
+	if layer == "cloak/own_trim_wind":
+		theirs = ["hem"]
+	elif layer.begins_with("body/") or layer.begins_with("cloak/") or layer.begins_with("stand/body/") or layer == "satchel":
 		theirs = ["cloth"]
 	elif not (layer.begins_with("head/") or layer in ["hands/bare", "blink"]):
 		return art
 	var swap := {}
 	for part in theirs:
-		var tones: Dictionary = dyes[part].get(worn.get(part, ""), {})
+		var tones: Dictionary = dyes["cloth" if part == "hem" else part].get(worn.get(part, ""), {})
 		for tone: String in tones:
 			swap[tone.hex_to_int()] = String(tones[tone]).hex_to_int()
 	if swap.is_empty():
@@ -174,9 +176,14 @@ static func own(art: Texture2D, layer: String, worn: Dictionary, dyes: Dictionar
 static func shapes(worn: Dictionary) -> Dictionary:
 	var head: String = HEADS.get(worn.get("head", ""), PLAIN)
 	var cut := "%s_%s" % [head, worn.get("cut", "")]
+	var body: String = BODIES.get(worn.get("body", ""), OWN.get(worn.get("role", ""), PLAIN))
+	var cloaked := HeroArt.cloaked(worn)
 	return {
 		"head": cut if doc()["at"].has("head/" + cut) else head,
-		"body": BODIES.get(worn.get("body", ""), OWN.get(worn.get("role", ""), PLAIN)),
+		"body": body,
+		"cloak": "own" if cloaked else "none",
+		"cape": "own" if cloaked and body not in doc()["plated"] else "none",
+		"emblem": worn["emblem"] if cloaked else "none",
 		"weapon": Catalog.item(worn.get("weapon", "")).get("sprite", "none"),
 		"shield": Catalog.item(worn.get("offhand", "")).get("shape", "none"),
 		"hands": "glove" if worn.get("hands", "") != "" else "bare",
@@ -192,6 +199,9 @@ static func layers(worn: Dictionary, hung := false) -> Array[Dictionary]:
 	var by := shapes(worn.merged({"cut": ""}, true) if hung else worn)
 	for entry: Dictionary in _said(hung)["order"]:
 		var name := String(entry["layer"]).format(by)
+		# Their own cloak is in the place of the one it came with, the scarf's ends in it.
+		if by["cloak"] == "own" and name == "body/%s_wind" % by["body"]:
+			continue
 		if _said(hung)["at"].has(name):
 			var tint := Color.WHITE
 			if entry.has("tint"):

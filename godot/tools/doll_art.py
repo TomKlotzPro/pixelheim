@@ -2316,6 +2316,62 @@ BODIES = {
 }
 
 
+# One's own cloak (hero.json has the small one): the cloth, and on other sheets what is of the other cloth, its lining's edge and its
+# hem, and the emblem in thread. Over the shoulders too, but for who has plates there.
+THREAD = {
+    "letter": ["yYYYYYYYy", "YyYYYYYyY", "YYyYYYyYY", "YYYyYyYYY", "YYYYyYYYY", "YYYYYYYYY", "ddddddddd"],
+    "crown": ["..Y...Y..", "Y.YY.YY.Y", "YYYYYYYYY", "yYYYYYYYy", ".yyyyyyy.", ".........", ".ddddddd."],
+    "flame": ["....Y....", "...YY....", "...YYY...", "..YYYY.Y.", ".YYYyYYY.", ".YYyyyYY.", ".YYyyyYYd", "..YYyYYd.", "...dddd.."],
+    "tower": ["YY.YYY.yd", "YY.YYY.yd", "YYYYYYyyd", ".YYYYyyd.", ".YYddyyd.", ".YYddyyd.", ".YYYYyyd.", ".YYYYyyd.", "YYYYYyyyd"],
+    "feather": ["......YYy", "....YYYyy", "...YYYyyy", "..YYYyYy.", ".YYYyYYy.", ".YYyYYy..", ".YyYYy...", "..dyy....", ".d.......", "d........"],
+}
+
+
+def own_hem(m, deep=4):
+    return {q for q in m if (q[0], q[1] + deep) not in m and q[1] > 90}
+
+
+def own_cloak(p):
+    cloak(p, VELVET)
+
+
+def own_trim(p):
+    """What of it is of the other cloth: the hem, its light edge, and the far side, where one sees the lining."""
+    q = sheet()
+    cloak(q, VELVET)
+    whole = sheet()
+    tail(whole)
+    m = {xy for xy in q.px if xy not in whole.px}
+    hem = own_hem(m, 5)
+    p.put(hem, VELVET[1])
+    p.put({(x, y) for x, y in hem if (x, y - 1) not in hem}, VELVET[0])
+    p.put({(x, y) for x, y in hem if (x, y + 2) not in hem}, VELVET[2])
+
+
+def own_thread(p, name):
+    at = {(73 + i - j // 4, 112 + j): ch for j, row in enumerate(THREAD[name]) for i, ch in enumerate(row) if ch != "."}
+    p.put(near(set(at)), VELVET[3])
+    for spot, ch in at.items():
+        p.put({spot}, BRASS["Yyd".index(ch)])
+
+
+def own_layers():
+    out = {"cloak/own_wind": painted(own_cloak).image(), "cloak/own_trim_wind": bare(own_trim), "cloak/own_cape": painted(own_cape).image(),
+           "cloak/own_cape_arm": painted(own_cape, False).image()}
+    return {**out, **{"cloak/%s_wind" % name: bare(own_thread, name) for name in THREAD}}
+
+
+def plated():
+    """Whose shoulders one's own cloak leaves as they are."""
+    return [name for name, (make, *_) in BODIES.items() if make in (plate, guard)]
+
+
+def own_cape(p, far=True):
+    cape(p, VELVET, far)
+    if not far:
+        clasp(p, 109, 55)
+
+
 # The files.
 def split(p):
     """What the item's colour dyes, and the rest."""
@@ -2406,7 +2462,7 @@ def clothes():
     for name, (make, *look) in BODIES.items():
         for end, p in zip(("_wind", "_back", "", "_arm"), make(*look)):
             out["body/" + name + end] = p.image()
-    return out
+    return {**out, **own_layers()}
 
 
 def layers():
@@ -2427,19 +2483,25 @@ ABOUT = ("The hero of the Stats page (tools/doll_art.py). `order`: the layers fr
          "shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's "
          "tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. "
          "`leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, "
-         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. "
+         "for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends; {cloak}, {emblem} "
+         "and {cape}: one's own cloak, in its place, what is sewn on it, and its shoulders but for who has plates there ('plated'). "
          "A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone "
          "of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the "
          "same clothes on an armour stand, nobody in them (tools/doll_stand.py).")
 ORDER = [
     {"layer": "body/{body}_wind"},
+    {"layer": "cloak/{cloak}_wind"},
+    {"layer": "cloak/{cloak}_trim_wind"},
+    {"layer": "cloak/{emblem}_wind"},
     {"layer": "body/{body}_back"},
     {"layer": "feet/{feet}", "tint": "feet", "lighten": 0.22},
     {"layer": "body/{body}"},
+    {"layer": "cloak/{cape}_cape"},
     {"layer": "satchel"},
     {"layer": "weapon/{weapon}_rest"},
     {"layer": "weapon/{weapon}_metal", "tint": "weapon", "lighten": 0.18},
     {"layer": "body/{body}_arm"},
+    {"layer": "cloak/{cape}_cape_arm"},
     {"layer": "shield/{shield}_held", "tint": "offhand", "lighten": 0.2},
     {"layer": "hands/{hands}", "tint": "hands", "lighten": 0.22},
     {"layer": "shield/{shield}", "tint": "offhand", "lighten": 0.2},
@@ -2492,7 +2554,7 @@ def main(folder):
             places[name] = list(corner[:2])
     on_stand.update(doll_stand.leant(at, art))
     with open(os.path.join(folder, "doll.json"), "w") as out:
-        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art), "stand": {"order": doll_stand.ORDER, "at": on_stand}}, out, indent=1)
+        json.dump({"about": ABOUT, "order": ORDER, "at": at, "leads": leads(art), "dyes": dyes(art), "plated": plated(), "stand": {"order": doll_stand.ORDER, "at": on_stand}}, out, indent=1)
 
 
 if __name__ == "__main__":

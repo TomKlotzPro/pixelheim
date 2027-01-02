@@ -206,11 +206,11 @@ def hero() -> None:
     DOC["hero"] = {}
     for name, corner in sorted(doc["at"].items()):
         kind = name.split("/")[0]
-        if kind not in ("head", "body", "blink"):
+        if kind not in ("head", "body", "blink", "cloak"):
             continue
         whole = sheet(ROUND + 2 * ROOM, ROUND + 2 * ROOM)
         whole.paste(Image.open(os.path.join(DOLL, name + ".png")).convert("RGBA"), (corner[0] + SEAT[0] + ROOM, corner[1] + SEAT[1] + ROOM))
-        if kind == "body" or name.endswith("_braid"):
+        if kind in ("body", "cloak") or name.endswith("_braid"):
             cut = none(*whole.size)
             cut.paste(window, (ROOM, ROOM))
             if kind == "head":

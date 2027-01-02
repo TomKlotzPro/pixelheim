@@ -47,7 +47,7 @@ static func dress(view: MapView) -> void:
 		if outfit.is_empty():
 			continue
 		var hung := Sprite2D.new()
-		hung.texture = HeroArt.on_stand(outfit)
+		hung.texture = HeroArt.on_stand(outfit.merged({"cloth": GameState.hero.look.get("cloth", "")}))
 		hung.centered = false
 		hung.position = all[index]["foot"]
 		hung.offset = corner() - WorldArt.foot("furniture", PIECE)

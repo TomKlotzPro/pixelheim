@@ -9,4 +9,7 @@ func flags_after() -> String:
 
 func before_first_map(flags: HarnessFlags) -> void:
 	if flags.has("--cloak"):
-		GameState.hero.look["cloth"] = flags.value("--cloak")
+		var asked := flags.value("--cloak").split(",")
+		GameState.hero.look.merge({"cloth": asked[0]}, true)
+		if asked.size() > 1:
+			GameState.hero.look.merge({"hem": asked[1], "emblem": asked[2]}, true)

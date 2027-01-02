@@ -12,6 +12,10 @@ from things_shapes import lay
 
 HERE = os.path.join(WORLD, 'hero')
 WORN = worn('tan', 'cocoa', 'chestnut', 'hair', 'jet', 'straw', 'silver', 'boot', 'stone')  # but what its palette swaps look for
+for n in NAMES:
+    for end, hair in (('_cloak', (0, 0, 1)), ('_hem', (1, 0, 0))):  # no eye tells them from the matter they are of
+        if n + end in RAMP:
+            WORN[RAMP[n + end] * 8:][:8] = WORN[RAMP[n] * 8:][:8] ^ np.array(hair, np.uint8)
 R = {'R': C('red', 3), 'r': C('red', 2), 'x': C('red', 1), 'o': C('red', 4)}
 W = {'w': C('plaster', 5), 'W': C('plaster', 4), 'v': C('plaster', 3)}
 L = {'1': C('timber', 1), '2': C('timber', 2), '3': C('timber', 3), '4': C('timber', 4), '5': C('timber', 5), 'g': C('flame', 2)}
@@ -176,9 +180,13 @@ def sip(facing, column):
     return c
 
 
-def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0):
+def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0, own=True):
     """It hangs from the shoulders, open before, and flies when they run; a `cape`, from under the plates, the bag and the scarf over it;
-    `short`, by that much off the ground."""
+    `short`, by that much off the ground. One's own may take its place (hero.json's `capes`), but for one that isn't cloth (`own`)."""
+    plain, hemmed = ramp, ramp
+    if own:
+        ramp, hemmed = plain + '_cloak', plain + '_hem'
+        lining = (lining[0] + '_hem', lining[1]) if lining else (hemmed, tone - 2)
     k = tones(ramp, tone)
 
     def draw(c, p, when):
@@ -228,7 +236,8 @@ def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0):
         c.fill(m, ramp, tone + (m & ~move(m, 2, 0)).astype(int) - (m & ~move(m, -2, 0)).astype(int))
         for (x0, y0), (x1, y1) in folds:
             c.line(x0, y0, x1, y1, C(ramp, tone - 1))
-        c.fill(m & ~move(m, 0, -1), ramp, tone - 1)
+        c.fill(m & ~move(m, 0, -1), hemmed, tone - 1)
+    draw.cut = (plain, tone, lining[0][:-4]) if own else None
     return draw
 
 
@@ -434,6 +443,7 @@ def wear(*parts):
     def draw(c, p, when):
         for d in parts:
             d(c, p, when)
+    draw.cut = next((d.cut for d in parts if getattr(d, 'cut', None)), None)
     return draw
 
 
@@ -2088,14 +2098,77 @@ def hung(p):
     return [{'front': 30, 'side': 30 + swing, 'back': 16, 'quarter': 30 + swing, 'away': 17 + swing}[p['facing']] + p['lean'], p['hip'] - 2 + late]
 
 
+OWN = ('red', 2)  # as one's own cloak is drawn
+# what hangs from their shoulders already, and is no cloth: one's own is not worn over it
+OVER_ENOUGH = ('royal_mantle', 'royal_gown', 'greenwood_cloak', 'nightjar_leathers', 'fenlight_robe', 'emberforged_plate')
+
+
+def own_cloak():
+    """The cloak they made themselves, for an outfit that has none: behind them as they face us, and over the rest of the time, but
+    for the arm before it, the bag and the scarf."""
+    cloth = cloak(*OWN, cape=True)
+    sleeve = look('timber', 2, sleeve=('timber', 2))
+
+    def draw(f, i):
+        p = rig.pose(f, i)
+        c = Cel(rig.CELL, rig.CELL)
+        facing = p['facing']
+        cloth(c, p, 'under' if facing in ('front', 'quarter') else 'hip')
+        if facing in ('back', 'away'):
+            collar(c, p, 'over')
+            satchel(c, p, 'hip')
+        c.softly()
+        if facing == 'side':
+            arm = Cel(rig.CELL, rig.CELL)
+            rig.arm(arm, p, 'm', sleeve, 'skin')
+            c.c = np.where(grow(arm.a), -1, c.c)
+        return rig.down(c, p)
+    return arms.layer(draw)
+
+
+# what one may have sewn on it (the country's devices, Realm), in thread, between the shoulders
+EMBLEMS = {
+    'letter': ['yYYYy', 'YyYyY', 'YYyYY', 'yyyyy'],
+    'crown': ['Y.Y.Y', 'YYYYY', 'yYyYy', 'yyyyy'],
+    'flame': ['..Y..', '.YY..', '.YYYy', 'YY.Yy', '.Yyy.'],
+    'tower': ['Y.Y.y', 'YYYyy', '.YYy.', '.YYy.', 'YYYyy'],
+    'feather': ['...YY', '..YYy', '.YYy.', '.yy..', 'y....'],
+}
+
+
+def emblem(name):
+    thread = {'Y': C('amber', 4), 'y': C('amber', 2)}
+
+    def draw(f, i):
+        p = rig.pose(f, i)
+        c = Cel(rig.CELL, rig.CELL)
+        if p['facing'] in ('back', 'away'):
+            c.map(21 + p['lean'] - (p['facing'] == 'away'), p['top'] + 5, EMBLEMS[name], thread)
+        return rig.down(c, p)
+    return arms.layer(draw)
+
+
+def worn_cloaks():
+    """What each sheet's cloak is drawn in, by its exact tones, and which tone of one's own cloth goes there (0 to 4), or of the
+    other one it is lined and hemmed with (10 to 14)."""
+    hx = lambda ramp, t: '#%02x%02x%02x' % tuple(WORN[C(ramp, t)])
+    out = {}
+    for name, cut in [('cloak', (*OWN, OWN[0]))] + [('body_' + n, getattr(extra, 'cut', None)) for n, (_, extra) in wardrobe().items()]:
+        if cut:
+            ramp, tone, lining = cut
+            out[name] = {hx(ramp + '_cloak', t): int(np.clip(t - tone + 2, 0, 4)) for t in range(SIZE[RAMP[ramp]])}
+            out[name].update({hx(n + '_hem', t): 13 if t and t >= tone - 1 and n == ramp else 10 + (n != ramp and t > 0) for n in dict.fromkeys((ramp, lining)) for t in range(SIZE[RAMP[n]])})
+    return out
+
+
 def facts():
     """hero.json: how the layers are put together, and what may be dyed."""
     hexes = lambda *names: {n: ['#' + h for h in PAINTBOX[n]] for n in names}
     # the red of their scarf and of their cloak, and the country's other cloths for it, as `worn` tones them
     cloths = {'red': [('red', t) for t in range(5)], **DYES}
-    order = {'front': ['body', 'head', 'hand', 'weapon', 'shield'], 'side': ['shield', 'body', 'head', 'hand', 'weapon'],
-             'back': ['shield', 'body', 'weapon', 'head', 'hand']}
-    order.update(quarter=order['side'], away=order['back'])
+    order = {'front': ['cloak', 'body', 'head', 'hand', 'weapon', 'shield'], 'side': ['shield', 'body', 'cloak', 'head', 'hand', 'weapon'],
+             'back': ['shield', 'body', 'cloak', 'emblem', 'weapon', 'head', 'hand'], 'quarter': ['shield', 'cloak', 'body', 'head', 'hand', 'weapon']}
+    order.update(away=order['back'])
     every = lambda f, told: [told(rig.pose(f, i)) if rig.drawn(f, i) else None for i in range(rig.COLUMNS)]
     out = {
         'cell': rig.CELL, 'ground': rig.GROUND, 'facings': list(rig.EIGHT), 'table': rig.TABLE,
@@ -2111,6 +2184,8 @@ def facts():
         'swap': {'skin': hexes('skin', 'tan', 'umber', 'cocoa'), 'hair': hexes('chestnut', 'hair', 'jet', 'straw', 'silver'),
                  'cloth': {n: ['#%02x%02x%02x' % tuple(WORN[C(*stuff)]) for stuff in tones] for n, tones in cloths.items()},
                  'gloves': hexes('skin'), 'boots': hexes('boot'), 'metal': hexes('stone')},
+        # one's own cloak: what a sheet's own one turns to (`worn_cloaks`), and the outfits it isn't worn over
+        'capes': worn_cloaks(), 'over_enough': list(OVER_ENOUGH),
         'bodies': ['body_' + n for n in wardrobe()],
         'heads': ['head_bare'] + ['head_' + n for n in HELMS],
         'hair': [''] + ['_' + n for n in HAIR if n != 'tousled'],
@@ -2127,6 +2202,9 @@ if __name__ == '__main__':
     head('bare')
     for name in HELMS:
         head(name, helm(name))
+    grid(os.path.join(HERE, 'cloak'), own_cloak(), WORN)
+    for name in EMBLEMS:
+        grid(os.path.join(HERE, 'emblem_' + name), emblem(name))
     grid(os.path.join(HERE, 'hand'), arms.layer(sip))
     arms.draw_all(HERE)
     grid(os.path.join(HERE, 'pail'), pail.strip())

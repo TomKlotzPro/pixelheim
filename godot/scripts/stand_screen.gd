@@ -122,7 +122,7 @@ func _dress() -> void:
 	var shows := ArmourStands.worn(outfit)
 	if shows != _shows or doll.get_child_count() == 0:
 		_shows = shows
-		doll.wear(shows)
+		doll.wear(shows.merged({"cloth": GameState.hero.look.get("cloth", "")}))
 
 
 ## The two slips under the stand, the chosen one lit, or a pen's ring round the

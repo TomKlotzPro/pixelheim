@@ -583,7 +583,7 @@ def small_hero(folder: str) -> dict:
     """Each layer of the doll halved where it lies; doll.json's order holds."""
     doll, places = json.load(open(os.path.join(folder, "doll.json"), encoding="utf-8")), {}
     flat = Image.new("RGBA", (214, 160), (0, 0, 0, 0))
-    plain = {"head": "Human-Worker-Red", "body": "Human-Worker-Red", "weapon": "none", "shield": "none", "hands": "bare", "feet": "plain"}
+    plain = {"head": "Human-Worker-Red", "body": "Human-Worker-Red", "weapon": "none", "shield": "none", "hands": "bare", "feet": "plain", "cloak": "none", "emblem": "none", "cape": "none"}
     whole = {}
     for name, at in doll["at"].items():
         art = Image.new("RGBA", (214, 160), (0, 0, 0, 0))
