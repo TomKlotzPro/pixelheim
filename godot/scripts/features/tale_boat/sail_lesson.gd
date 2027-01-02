@@ -6,7 +6,8 @@ extends RefCounted
 ## step is done. The one who watches, and what he says, are the tale's.
 
 const STEPS: Array[String] = ["with", "against", "full", "round", "home"]
-const HOLDS_S := 1.1
+## Long enough to feel it: a second more, and with the wind she is in the haze.
+const HOLDS_S := 0.8
 
 var step := 0
 var _held := 0.0

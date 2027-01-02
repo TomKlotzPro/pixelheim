@@ -6,6 +6,8 @@ tale-boat-begun | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat --t
 tale-boat-put-off | --map saltmere --at 33,20 --day 3 --hour 11:00 --tale boat --talk-to saltmere_brin --keys e,wait,down,down,wait,e,wait,e,wait | tale= open=none | travel story
 # Sat in: she drifts out, comes home, and Brin has seen it.
 tale-boat-sat-in | --map saltmere --at 32,31 --day 3 --hour 11:00 --tale boat:sit --boat rest:0.1 | tale=boat:sail.due boat=saltmere:36,31:moored:.* open=dialogue_box | travel story
+# By hand, from the jetty's end and looking at the water: E is hers, not the fish's.
+tale-boat-sat-in-by-e | --map saltmere --at 32,31 --day 3 --hour 11:00 --tale boat:sit --wait 1 --keys down,e,wait | boat=saltmere:3\d,3\d:[bd].* fishing= | travel story
 # Ola's three patches: each is an answer kept.
 tale-boat-patched | --map saltmere --at 30,20 --day 3 --hour 11:00 --tale boat:sail --talk-to saltmere_ola --keys e,wait,down,wait,e,wait,e,wait | tale=boat:mast.due | travel story
 # The mast, everybody hushed but Ola; nobody hushed; and ducking.

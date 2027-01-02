@@ -46,7 +46,8 @@ const DRIFTS_S := 6.0
 const DRIFTS_TO := Vector2(6, 46)
 const BOARDS_S := 0.45
 const LANDS_S := 0.6
-const REACH := 66.0
+## As far as the whole of the jetty's last cell: E fished there, two pixels too far off.
+const REACH := 73.0
 const DRAWN := "res://assets/world/boat/boat.png"
 const SAID := "boat/boat.json"
 ## The view stands off (Player.aloft) and looks on ahead by so much of a second.
@@ -410,6 +411,25 @@ func _sail(delta: float) -> void:
 		velocity = Vector2.ZERO
 	_bumped = maxf(0.0, _bumped - delta)
 	_move(velocity * delta)
+	_rang = maxf(0.0, _rang - delta)
+	var bell := bell_on(world.map.id)
+	if _rang <= 0.0 and velocity.length() > STILL and position.distance_to(bell) < BRUSHED:
+		_rang = 3.0
+		Sound.play("bell_ring", true, 0.9, -10.0)
+		world.fx.say(Text.t("Ding."), bell - Vector2(0, 46))
+
+
+## So near, she rocks the bell buoy and it rings; seconds till it may again.
+const BRUSHED := 24.0
+var _rang := 0.0
+
+
+## Where the bell buoy rides on `map_id`, INF where there is none.
+static func bell_on(map_id: String) -> Vector2:
+	for piece: Dictionary in Hamlet.DRESSING.get(map_id, []):
+		if piece.get("art", "") == "buoy":
+			return Packs.middle(piece["cell"]) + Vector2(MapView.TILE / 2.0, 0)
+	return Vector2.INF
 
 
 ## Where the keys, the pad or the thumbstick point; else, its button held, where the
@@ -502,13 +522,29 @@ func _clear(at: Vector2) -> bool:
 			return false
 		var cell := Packs.cell_of(at + point * HULL)
 		if Rect2i(Vector2i.ZERO, world.map.size).has_point(cell):
-			if not Offing.floats(world.map, cell):
+			if not Offing.floats(world.map, cell) or anchored(world.map.id).has(cell):
 				return false
 			continue
 		var there := Seam.across(world.map.id, cell)
 		if there.is_empty() or not Offing.floats(_beside(there["map"]), there["cell"]):
 			return false
 	return true
+
+
+static var _at_anchor := {}
+
+
+## The cells of what rides at anchor on `map_id` (Hamlet's `moored`): she goes round
+## the mail ship, or behind her, never through. The bell buoy only bobs out of her way:
+## it is the first thing east of the jetty, and the lesson begins that way.
+static func anchored(map_id: String) -> Dictionary:
+	if not _at_anchor.has(map_id):
+		_at_anchor[map_id] = {}
+		for piece: Dictionary in Hamlet.DRESSING.get(map_id, []):
+			if piece.get("moored", false) and piece["art"] != "buoy":
+				for cell in Hamlet.cells_of(piece):
+					_at_anchor[map_id][cell] = true
+	return _at_anchor[map_id]
 
 
 ## The water past the line, whole and to be sailed onto; an empty map until then.
@@ -670,7 +706,8 @@ func _pose() -> void:
 	move_child(_spray, 1 if sin(heading) < -0.2 else get_child_count() - 1)
 	_spray.queue_redraw()
 	_mirror(world.view)
-	var flown := phase == SAILS and not calm and not _glass.visible and Weather.rain_at(GameState.world.steps) <= 0.0
+	# They keep off whoever talks in her bow: white wings on white words.
+	var flown := phase == SAILS and not calm and passenger == null and not _glass.visible and Weather.rain_at(GameState.world.steps) <= 0.0
 	_gulls_in = move_toward(_gulls_in, float(flown), 0.01)
 	_gulls.queue_redraw()
 	if phase != MOORED:

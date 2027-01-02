@@ -252,10 +252,11 @@ func step_lesson(h: Harness) -> void:
 				# Flatter than a round: the shore is near behind the bell.
 				var off := (PikeAboard.in_bay(Boat.here) - BellRound.BELL) * Vector2(1.0, 1.6)
 				world.player.scripted_dir = ((off.orthogonal().normalized() - off.normalized() * clampf((off.length() - 64.0) / 30.0, -1.0, 1.0)) / Vector2(1.0, 1.6)).normalized()
-			"with", "full":
+			"with":
 				world.player.scripted_dir = Vector2.RIGHT
-			"against":
-				world.player.scripted_dir = Vector2.LEFT
+			"against", "full":
+				# By the south, where there is room: right about, a machine's last decimal chose the side.
+				world.player.scripted_dir = Vector2(-1.0, 0.25).normalized()
 			"round":
 				world.player.scripted_dir = Vector2.from_angle(Boat.here.heading + 1.2)
 			"home":

@@ -71,6 +71,7 @@ func _say(text: String) -> void:
 	if is_instance_valid(_said):
 		_said.queue_free()
 	_said = boat.world.fx.over(text, boat.position)
+	_said.z_index = Boat.Z_HAZE + 1
 	_since = 0.0
 	_under = boat.position.y - OVER < boat.world.camera_rig.view_rect().position.y + PLATES
 
@@ -90,4 +91,4 @@ func asks() -> String:
 		return MastScene.words()["lap"]
 	var text: String = step_words(lesson.now() if race == null else "home")["text"]
 	var key: String = {"full": "dodge", "home": "interact"}.get(lesson.now() if race == null else "home", "")
-	return text if key == "" else text % Controls.key_label(Controls.key_for(key, GameState.settings.bindings))
+	return text if key == "" else text % Controls.say("{key:%s}" % key)

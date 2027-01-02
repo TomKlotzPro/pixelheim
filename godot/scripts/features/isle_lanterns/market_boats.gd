@@ -66,7 +66,8 @@ var _was := -1.0
 func _ready() -> void:
 	y_sort_enabled = true
 	tide = float(NightMarket.open(GameState.world.steps))
-	set_process(true)
+	# Laid a part at a time, frames between them: nothing moves till the last is there.
+	set_process(false)
 
 
 ## Whether the sellers are at their boards.
@@ -112,7 +113,7 @@ func lay(part: int) -> void:
 			_bird.position = MarketLayer.px() + Vector2(MarketLayer.POSTS[0].x, MarketLayer.POSTS[0].y + 1)
 			_bird.play()
 			add_child(_bird)
-			_was = -1.0
+			set_process(true)
 
 
 var _dice := RandomNumberGenerator.new()

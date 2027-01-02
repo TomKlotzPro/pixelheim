@@ -26,10 +26,12 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 ## Hers to take out now; with somebody waiting for a lesson, a word with them first
 ## (features/tale_boat). What the hero has turned to goes before her, moored as she may be
 ## anywhere: whoever stands there (Mute Bastien, by his jetty), and what an isle has there
-## (the ground that itches, a crate a puffin may be in).
+## (the ground that itches, a crate a puffin may be in), and a line cast from the jetty's
+## end, but when that is where one was sent to sit in her.
 static func _gets_in(world: World, cell: Vector2i) -> bool:
 	return is_instance_valid(Boat.here) and Boat.here.in_reach() and TaleBoat.boards(GameState) \
 			and not Tales.at(TaleBoat.ID, "lesson", GameState) and world.folk.beside().get("cell") != cell \
+			and (not world.interaction.fishing_here() or Tales.at(TaleBoat.ID, "sit", GameState)) \
 			and not Features.all().any(func(isle: Feature) -> bool: return isle.folder.get_file().begins_with("isle_") \
 				and isle.prompt_at(world, cell) != null and isle.prompt_at(world, Things.NOWHERE) == null)
 
@@ -52,8 +54,9 @@ func before_first_map(flags: HarnessFlags) -> void:
 
 
 ## `--boat at:86,4`: aboard her there, on the hero's map; `sail:r,r,d`: those keys, a
-## second each (`dr:3` for three, `full` before one lets the sail out, `rest` lets go);
-## `land`: ashore by E. One after the other: `at:86,4,sail:d:3,land`.
+## second each (`dr:3` for three, `l:x70` till she is past that column and `d:y9` that row,
+## `full` before one lets the sail out, `rest` lets go); `land`: ashore by E. One after the
+## other: `at:86,4,sail:d:3,land`.
 func step_boat(h: Harness) -> void:
 	var world := h.world
 	var said := h.flags.list("--boat")
@@ -74,8 +77,14 @@ func step_boat(h: Harness) -> void:
 			Boat.here.land()
 			await _till(h, func() -> bool: return Boat.here.phase == Boat.MOORED)
 		else:
-			world.player.scripted_dir = (WAYS[leg.get_slice(":", 0)] as Vector2).normalized()
-			for _tick in int(60.0 * (float(leg.get_slice(":", 1)) if ":" in leg else 1.0)):
+			var to: Vector2 = WAYS[leg.get_slice(":", 0)]
+			var till := leg.get_slice(":", 1) if ":" in leg else "1"
+			world.player.scripted_dir = to.normalized()
+			if till[0] in ["x", "y"]:
+				var side := 0 if till[0] == "x" else 1
+				await _till(h, func() -> bool: return (Packs.cell_of(Boat.here.position)[side] - int(till.substr(1))) * to[side] >= 0.0)
+				continue
+			for _tick in int(60.0 * float(till)):
 				await h.get_tree().physics_frame
 	world.player.scripted_dir = Vector2.ZERO
 

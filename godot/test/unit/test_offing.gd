@@ -79,6 +79,21 @@ func test_every_isle_is_reached_from_the_bay() -> void:
 			assert_true(afloat.keys().any(func(cell: Vector2i) -> bool: return Offing.ashore(sea, cell) == landing), "%s: no boat puts one ashore at %s" % [id, landing])
 
 
+func test_the_bell_she_brushes_is_the_one_they_go_round() -> void:
+	assert_lt(Boat.bell_on("saltmere").distance_to(BellRound.BELL), float(MapView.TILE))
+	assert_eq(Boat.bell_on(Offing.MAP), Vector2.INF)
+
+
+## She sailed through the mail ship and the fishing boats.
+func test_what_rides_at_anchor_is_gone_round() -> void:
+	var moored: Array = Hamlet.DRESSING[Offing.BAY].filter(func(piece: Dictionary) -> bool: return piece.get("moored", false) and piece["art"] != "buoy")
+	assert_gt(moored.size(), 3)
+	for piece: Dictionary in moored:
+		assert_true(Boat.anchored(Offing.BAY).has(piece["cell"]), piece["art"])
+	assert_false(Boat.anchored(Offing.BAY).has(Offing.MOORED))
+	assert_eq(Boat.anchored(Offing.MAP), {})
+
+
 ## The lanes are each other's way back, and lead over the line.
 func test_the_lanes_meet() -> void:
 	var out := Offing.lanes(Offing.BAY)[0]

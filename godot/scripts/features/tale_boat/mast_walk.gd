@@ -21,7 +21,7 @@ const CALL_S := 0.7
 const TURN_S := 0.55
 const SAYS_S := 0.9
 ## The corners of his way, in pixels.
-const WAY: Array[Vector2] = [Vector2(648, 270), Vector2(400, 274), Vector2(400, 290), Vector2(516, 298), Vector2(520, 380), Vector2(520, 490)]
+const WAY: Array[Vector2] = [Vector2(620, 270), Vector2(400, 274), Vector2(400, 290), Vector2(516, 298), Vector2(520, 380), Vector2(520, 490)]
 
 var along := 0.0
 ## The way the mast points, in radians on the ground's plane.

@@ -7,10 +7,15 @@ extends Screen
 ## deed, and two paper lamps by their name say how far it paid. The market
 ## stays in sight behind, and a great one brings listeners.
 
-const CARD := Vector2(240, 262)
-const STEP := 190.0
-const HELD := Vector2(640, 398)
-const LIFT := 30.0
+## A card, and how many lie side by side, each whole; written large, fewer and wider.
+const CARD := Vector2(236, 276)
+const SHOWN := 5
+const CARD_BIG := Vector2(392, 306)
+const SHOWN_BIG := 3
+const GAP := 10.0
+## The middle of the hand's top edge, and how far the chosen one is held up out of it.
+const HELD := Vector2(640, 364)
+const LIFT := 26.0
 const WINDOW := Rect2(150, 36, 980, 176)
 const PX := 4
 
@@ -28,6 +33,9 @@ var _keys: PanelContainer
 var _after: Array[Dictionary] = []
 var _ware: Control
 var _glide := 0.0
+## The card at the hand's left end, on its way to where `_first` has it.
+var _slid := 0.0
+var _more: Array[TextureRect] = []
 
 
 static func before(in_world: World, seller: String) -> StoryCards:
@@ -71,6 +79,13 @@ func _open() -> void:
 	add_child(tab)
 	_hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hand)
+	for side: int in 2:
+		var arrow := UiStyle.arrow()
+		arrow.rotation = PI / 2.0 if side == 0 else -PI / 2.0
+		arrow.scale = Vector2.ONE * PX
+		arrow.z_index = 30
+		_hand.add_child(arrow)
+		_more.append(arrow)
 	_deal()
 	# Their hail the first time; what they ask for always.
 	var first := not GameState.has_seen("lanterns:met:" + who)
@@ -112,26 +127,36 @@ func _deal() -> void:
 		_hand.add_child(_rows[i])
 		UiStyle.clicks(_rows[i], _clicked_on.bind(i))
 	_glide = at
+	_slid = _first()
 	_lay()
 	_burn(NightMarket.paid(who, GameState) % NightMarket.COSTS)
 	_foot()
 
 
+static func shown() -> int:
+	return SHOWN_BIG if GameState.settings.large_text else SHOWN
+
+
+static func card_size() -> Vector2:
+	return CARD_BIG if GameState.settings.large_text else CARD
+
+
 func _card(deed: Dictionary) -> Panel:
+	var size := card_size()
 	var card := Panel.new()
-	card.size = CARD
+	card.size = size
 	card.add_theme_stylebox_override("panel", UiStyle.window(14))
 	card.add_child(_picture(_ware_art(deed["id"]) if deed.has("ware") else ItemIcons.texture(deed["icon"]),
-			Rect2(20, 24, CARD.x - 40, 64)))
+			Rect2(18, 20, size.x - 36, 64)))
 	var line := UiStyle.label(deed["card"], UiStyle.reading(18), UiStyle.INK)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	line.position = Vector2(20, 92)
+	line.position = Vector2(18, 88)
 	card.add_child(line)
 	# Once it knows it wraps: before, it is as wide as its whole line.
-	line.set_deferred("size", Vector2(CARD.x - 40, CARD.y - 110))
+	line.set_deferred("size", size - Vector2(36, 102))
 	return card
 
 
@@ -151,22 +176,36 @@ static func _ware_art(good: String) -> Texture2D:
 	return WorldArt.texture(MarketBoats.FAMILY, piece)
 
 
-## The hand as it is held: the one chosen up and in front, the others under it.
+## The card the hand begins with: the chosen one in its middle, but at either end.
+func _first() -> int:
+	return clampi(at - shown() / 2, 0, maxi(0, cards.size() - shown()))
+
+
+## The hand as it is held, every card of it whole: the one chosen up and bright, those
+## that don't fit gone past either end, where an arrow says there are more.
 func _lay() -> void:
+	var size := card_size()
+	var ends := (mini(cards.size(), shown()) - 1) / 2.0
 	for i in _rows.size():
-		var off := i - _glide
-		var near := clampf(1.0 - absf(off), 0.0, 1.0)
-		_rows[i].position = (HELD + Vector2(off * STEP + signf(off) * minf(absf(off), 1.0) * 34.0 - CARD.x / 2.0,
-				absf(off) * absf(off) * 5.0 - LIFT * near)).round()
-		_rows[i].z_index = 20 - roundi(absf(off) * 2.0)
-		_rows[i].modulate = Color.WHITE.lerp(Color(0.62, 0.58, 0.66), 1.0 - near)
-		_rows[i].visible = absf(off) < 4.5
+		var off := i - _slid - ends
+		var near := clampf(1.0 - absf(i - _glide), 0.0, 1.0)
+		_rows[i].position = (HELD + Vector2(off * (size.x + GAP) - size.x / 2.0, off * off * 3.0 - LIFT * near)).round()
+		_rows[i].modulate = Color(0.72, 0.68, 0.74).lerp(Color.WHITE, near)
+		_rows[i].modulate.a = clampf(1.0 - (absf(off) - ends) * 3.0, 0.0, 1.0)
+		_rows[i].visible = _rows[i].modulate.a > 0.0
+	for side in _more.size():
+		_more[side].visible = _first() > 0 if side == 0 else _first() + shown() < cards.size()
+		# Turned about its top left corner, on the edge of the last card.
+		_more[side].position = Vector2(31 if side == 0 else 1249, HELD.y + size.y / 2.0 + (-14 if side == 0 else 14))
 
 
 func _process(_delta: float) -> void:
-	if not is_equal_approx(_glide, at):
-		_glide = float(at) if GameState.settings.reduce_motion else move_toward(lerpf(_glide, at, 0.25), at, 0.01)
-		_lay()
+	if is_equal_approx(_glide, at) and is_equal_approx(_slid, _first()):
+		return
+	var still: bool = GameState.settings.reduce_motion
+	_glide = float(at) if still else move_toward(lerpf(_glide, at, 0.25), at, 0.01)
+	_slid = float(_first()) if still else move_toward(lerpf(_slid, _first(), 0.25), _first(), 0.01)
+	_lay()
 
 
 func _burn(lit: int) -> void:

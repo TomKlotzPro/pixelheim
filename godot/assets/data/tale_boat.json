@@ -149,7 +149,7 @@
       {
         "who": "home_harbour_kid",
         "sprite": "crowd_kid",
-        "at": [590, 250],
+        "at": [556, 250],
         "call": "Morning, Hob!",
         "answer": "Morning, Captain!",
         "hushed": "(She salutes. Silently.)",
@@ -191,7 +191,7 @@
         "at": [552, 314],
         "call": "Good morning. 9:14.",
         "answer": "Morning, Harbourmaster!",
-        "hushed": "(She writes it down instead.)",
+        "hushed": "(He writes it down instead.)",
         "hit": "Noted.",
         "rook": {"answer": "It's all paid for!"}
       },
@@ -248,10 +248,18 @@
   "after": {
     "saltmere_brin": [
       "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her.",
-      "She was here at breakfast. I didn't wave. I may have nodded."
+      "She was here at breakfast. I didn't wave. I may have nodded.",
+      "There are lights out south-west, eight till midnight. No papers at all. I went to object. I came home with a very small hat."
     ],
-    "saltmere_ola": ["I can tell that patch from the point. I shout at it. It's good manners."],
-    "saltmere_hob": ["People duck when they see me now. Even without the mast. It's nice to be noticed."],
+    "saltmere_ola": [
+      "I can tell that patch from the point. I shout at it. It's good manners.",
+      "Straight south there's a tower made of letters. I shout good night to it. Nobody's written back YET."
+    ],
+    "saltmere_hob": [
+      "People duck when they see me now. Even without the mast. It's nice to be noticed.",
+      "Out west they throw cannonballs at a pig. Not at it. NEAR it. They were very firm about that."
+    ],
+    "saltmere_rook": ["Out west there's an isle of retired pirates. They play bowls round a pig. They cheat. I felt at home."],
     "mire_pike": ["I go down and sit by it, evenings. I had a passenger. They only wanted to sit too. I charged them half."]
   },
   "kept": "She was sold four times and given away twice. She's yours now, and back at the jetty by breakfast.",
