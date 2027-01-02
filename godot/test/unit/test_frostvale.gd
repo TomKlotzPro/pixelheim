@@ -12,7 +12,22 @@ func test_it_stands_on_open_ground_and_closes_no_way() -> void:
 		assert_true(not map.portals.has(cell) and cell != map.spawn, "%s" % cell)
 		assert_false(Hamlet.is_way(map.id, map.tile_at(cell)), "%s is the road" % cell)
 		assert_does_not_have(theirs, cell)
-	assert_true(Ways.kept_open(map, Frostvale.taken()))
+	var still := _walked(map, Frostvale.taken())
+	for cell: Vector2i in _walked(map, []):
+		assert_true(still.has(cell) or cell in Frostvale.taken(), "%s is shut in" % cell)
+
+
+## Every cell one may walk to from the map's spawn, the `shut` ones shut.
+func _walked(map: MapData, shut: Array[Vector2i]) -> Dictionary:
+	var seen := {map.spawn: true}
+	var next: Array[Vector2i] = [map.spawn]
+	while not next.is_empty():
+		var cell: Vector2i = next.pop_back()
+		for way: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
+			if not seen.has(cell + way) and map.is_walkable(cell + way) and cell + way not in shut:
+				seen[cell + way] = true
+				next.append(cell + way)
+	return seen
 
 
 func test_nobody_s_tracks_go_through_what_stands() -> void:

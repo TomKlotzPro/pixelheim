@@ -27,7 +27,7 @@ func every_second(world: World) -> void:
 
 func field_frostvale(report: HarnessReport) -> String:
 	var signs := Frostvale.signs(report.world.view)
-	return "signs %.2f dog %s" % [signs.modulate.a if signs.visible else 0.0, "looks" if _looked else "sleeps"] if signs != null else ""
+	return "signs %.2f dog %s" % [signs[0].modulate.a if signs[0].visible else 0.0, "looks" if _looked else "sleeps"] if not signs.is_empty() else ""
 
 
 func prompt_at(world: World, cell: Vector2i) -> Variant:

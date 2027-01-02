@@ -6,6 +6,7 @@ from PIL import Image
 from kit import DAY
 from places_snow_road import *
 from places_ways import lump
+from places_sights import stones, tapered
 from tents import Fold, Tent, area, round_, slices, stroke, thread
 
 KW, KH, KG = 142, 122, 110     # the great tent's canvas, and its ground
@@ -259,6 +260,9 @@ def bather(c, x, y, i):
     c.map(x - 6, y - 22 - (i == 1), CLOTH, {'w': C('canvas', 5), 'W': C('snow', 5), 's': C('canvas', 3), 'r': C('wine', 3), 'R': C('wine', 2)})
 
 
+LAMP = (95, 45)                                                                                                    # its lantern's foot, on the stones
+
+
 def spring(i):
     """Where the cold stops. Nobody has found out what is under it, and the one who might know keeps his eyes shut."""
     w, h = WIDE_SPRING
@@ -298,6 +302,12 @@ def spring(i):
         if k % 3 != 1:
             capped(q, q.a.copy(), 3, k, .3)
         ink(q); c.put(q, 0, 0)
+    lay(c, lambda n: lamp(n, *LAMP))                                                                              # and a light to find one's towel by
+    c.glow = np.where(panes(xx, yy, *LAMP), c.c, c.glow)
+    for k, (x, y, long) in enumerate(((81, 39, 5), (79, 42, 8), (83, 45, 5))):                                      # what the water makes of it
+        y += (i + k) % 2
+        m = (yy == y) & (xx >= x) & (xx < x + long) & (c.glow >= 0)
+        c.glow[m] = C('gold', 4 - k % 2)
     c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1
     return c
 
@@ -383,6 +393,63 @@ def under():
     return c
 
 
+def sign(c, x, y):
+    """One of the gate's own (places_sights.frost_gate); by night the sky wakes it."""
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    d = np.abs(xx - x) + np.abs(yy - y)
+    c.fill((d < 4.4) & c.a, 'slate', 1); c.fill((d < 2.6) & c.a, 'slate', 4)
+    c.glow = np.where((d < 2.6) & c.a, C('water', 4), np.where((d < 3.6) & c.a, C('water', 2), c.glow))
+
+
+def ruin(side):
+    """What stood on either hand of the gate, when there was something for it to be a gate in."""
+    east = side == 'east'
+    c, yy, xx = canvas(112, 88)
+    g = 76
+
+    def post(n, cx, top, lean, seed, broken):
+        m = tapered(n, cx, 12, 15, top, g, lean) & (yy > top + np.interp(xx[0], *broken)[None, :])
+        stones(n, cx - 20, top, cx + 20, g, seed, [17, 15, 19, 16], 2, .35, (15, 26), m)
+        recode(n, S, 'slate')
+        n.shade(m & ~move(m, 2, 0), 1); n.shade(m & ~move(m, -4, 0), -1); n.shade(m & ~move(m, -2, 0), -1); n.shade(m & (yy > g - 6), -1)
+        n.shade(m & ~move(m, 0, 2), 1)
+        k = noise(n.h, n.w, 6, seed + 2)
+        n.fill(m & (k > .74) & (yy > top + 16), 'ice', np.where(k > .8, 4, 3))
+        return m
+
+    def length(n, pts, seed, signs_):
+        """A length of the lintel, where it came down."""
+        m = poly(n.h, n.w, pts)
+        stones(n, 0, pts[0][1] - 8, n.w, g, seed, [60], 2, .3, (60, 90), m)
+        recode(n, S, 'slate')
+        n.shade(m & ~move(m, 0, 2), 1); n.shade(m & ~move(m, 0, -5), -1); n.shade(m & ~move(m, 0, -2), -1); n.shade(m & ~move(m, 2, 0), 1)
+        for x, y in signs_:
+            sign(n, x, y)
+        capped(n, m, 5, seed, .2)
+
+    def put(n):
+        glow = n.glow.copy()
+        ink(n); c.put(n, 0, 0); c.glow = np.where(glow >= 0, glow, np.where(n.a, -1, c.glow))
+
+    a, b = Cel(c.w, c.h), Cel(c.w, c.h)
+    if east:
+        m = post(a, 30, 16, 3, 6, ([14, 22, 27, 33, 38, 46], [0, 3, 1, 12, 15, 26]))
+        sign(a, 30, 46); sign(a, 29, 58); capped(a, m, 5, 5, .2); put(a)
+        length(b, [(38, 50), (47, 46), (90, 60), (93, 66), (99, 68), (97, 79), (36, 66)], 12, [(50, 57), (63, 61), (76, 65), (89, 69)]); put(b)
+        for x0, x1, tall in ((8, 40, 9), (30, 58, 7), (52, 104, 9), (84, 108, 6)):
+            drift(c, x0, x1, g, tall)
+    else:
+        m = post(a, 78, 34, -4, 9, ([62, 70, 76, 84, 94], [16, 9, 2, 5, 0]))
+        sign(a, 78, 58); capped(a, m, 5, 8, .2); put(a)
+        length(b, [(28, 53), (35, 47), (58, 57), (61, 71), (54, 78), (26, 72)], 7, [(35, 57), (46, 61), (57, 66)]); put(b)
+        for x0, x1, tall in ((18, 46, 8), (38, 68, 7), (60, 102, 9)):
+            drift(c, x0, x1, g, tall)
+    c.glow = np.where(c.c // 8 == RAMP['snow'], -1, c.glow)
+    edge = g + 1 - np.round(5 * noise(1, c.w, 7, 3)[0]).astype(int)                                                  # where the drift ends, never ruled
+    c.c[yy >= edge[None, :]] = c.glow[yy >= edge[None, :]] = -1
+    return c
+
+
 BEATS = 12
 
 
@@ -398,6 +465,17 @@ def marks(f):
     return c
 
 
+def lamp(n, x, g):
+    """A storm lantern set down, its foot on the row `g`."""
+    n.rect(x - 3, g - 8, x + 3, g - 1, C('blackiron', 3)); n.rect(x - 2, g - 7, x + 2, g - 2, C('gold', 3)); n.rect(x - 1, g - 6, x + 1, g - 3, C('gold', 5)); n.dot(x, g - 4, C('canvas', 5))
+    n.rect(x - 4, g, x + 4, g, C('blackiron', 2)); n.rect(x - 3, g - 9, x + 3, g - 9, C('blackiron', 4)); n.rect(x - 1, g - 11, x + 1, g - 10, C('blackiron', 3))
+    n.dot(x - 2, g - 12, C('blackiron', 3)); n.dot(x + 2, g - 12, C('blackiron', 3)); n.rect(x - 1, g - 13, x + 1, g - 13, C('blackiron', 3))
+
+
+def panes(xx, yy, x, g):
+    return (np.abs(xx - x) < 3) & (yy >= g - 7) & (yy <= g - 2)
+
+
 def fisher():
     """Somebody's seat, somebody's line, and a light so that the fish know where to come."""
     c, yy, xx = canvas(54, 46)
@@ -408,12 +486,8 @@ def fisher():
             n.rect(10, y, 23, y, C('umber', 1))
         n.rect(11, g - 13, 22, g - 11, C('moult', 4)); n.rect(11, g - 13, 21, g - 13, C('moult', 5)); n.rect(13, g - 11, 23, g - 11, C('moult', 2))   # a fleece on it
     lay(c, box_)
-    def light(n):
-        n.rect(29, g - 8, 35, g - 1, C('blackiron', 3)); n.rect(30, g - 7, 34, g - 2, C('gold', 3)); n.rect(31, g - 6, 33, g - 3, C('gold', 5)); n.dot(32, g - 4, C('canvas', 5))
-        n.rect(28, g, 36, g, C('blackiron', 2)); n.rect(29, g - 9, 35, g - 9, C('blackiron', 4)); n.rect(31, g - 11, 33, g - 10, C('blackiron', 3))
-        n.dot(30, g - 12, C('blackiron', 3)); n.dot(34, g - 12, C('blackiron', 3)); n.rect(31, g - 13, 33, g - 13, C('blackiron', 3))
-    lay(c, light)
-    c.glow = np.where((xx >= 30) & (xx <= 34) & (yy >= g - 7) & (yy <= g - 2), c.c, -1)
+    lay(c, lambda n: lamp(n, 32, g))
+    c.glow = np.where(panes(xx, yy, 32, g), c.c, -1)
     lay(c, lambda n: rod(n, [(17, g - 12), (10, 20), (3, 11)], 1.0, 'oak', 4))
     for y in range(12, g - 3, 2):
         c.dot(3, y, C('canvas', 4))
@@ -424,8 +498,8 @@ def fisher():
 
 def pieces():
     flown = done([flags(i) for i in range(BLOWS)], 3, tie=[3, 51])
-    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58), 'hand': hand(), 'under': done([under()], 98),
-            'marks': done([marks(f) for f in range(BEATS)], 30, gate=[30, 94]), 'fisher': done([fisher()], 20, flame=[32, 35])}
+    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58, flame=[LAMP[0], LAMP[1] - 5]), 'hand': hand(), 'under': done([under()], 98),
+            'ruin_east': done([ruin('east')], 31), 'ruin_west': done([ruin('west')], 78), 'marks': done([marks(f) for f in range(BEATS)], 30, gate=[30, 94]), 'fisher': done([fisher()], 20, flame=[32, 35])}
 
 
 if __name__ == '__main__':
