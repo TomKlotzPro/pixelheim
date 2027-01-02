@@ -44822,7 +44822,7 @@ msgstr "Laissez-leur quelques jours. C'est la première fois qu'ils sont des arb
 
 #: assets/data/tale_woodcutting_3.json
 msgid "He has walked all the way from the Deepwood. He says it was on his way."
-msgstr "Il est venu à pied du Bois Profond. Il dit que c'était sur son chemin."
+msgstr "Il est venu à pied des Bois‑Profonds. Il dit que c'était sur son chemin."
 
 #: assets/data/tale_woodcutting_3.json
 msgid "I borrowed your axe. I didn't ask. It's the first time I haven't asked."
@@ -51118,11 +51118,11 @@ msgstr "%s : +%d %s, +%d si c'est superbe"
 
 #: scripts/features/trades/bench_screen.gd
 msgid "Does it have a name?"
-msgstr "A-t-elle un nom ?"
+msgstr "Lui donner un nom ?"
 
 #: scripts/features/trades/bench_screen.gd
 msgid "Forged by you"
-msgstr "Forgé de votre main"
+msgstr "De votre main"
 
 #: scripts/features/trades/bench_screen.gd
 msgid "It's made. It only wants showing now."
@@ -51130,7 +51130,7 @@ msgstr "C'est fait. Il n'y a plus qu'à le montrer."
 
 #: scripts/features/trades/bench_screen.gd
 msgid "Made by you"
-msgstr "Fait de votre main"
+msgstr "De votre main"
 
 #: scripts/features/trades/bench_screen.gd
 msgid "Make it well once where %s works. After that it can be made here."
@@ -55310,7 +55310,7 @@ msgstr "Une chose à la fois."
 
 #: scripts/trades_screen.gd
 msgid "Superbly made, once. Once is enough."
-msgstr "Fait superbement, une fois. Une fois suffit."
+msgstr "Une réussite superbe. Une fois suffit."
 
 #: scripts/trades_screen.gd
 msgid "Waiting for it."
