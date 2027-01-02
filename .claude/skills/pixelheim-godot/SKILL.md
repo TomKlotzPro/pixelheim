@@ -62,7 +62,7 @@ For any other script or tool, ask by what it does: `python3 godot/tools/layout.p
 - Never name a static function after one of GDScript's own (`floor`, `round`): inside its class a call reaches GDScript's, without a word.
 - Nodes are built in code, and `scenes/main.tscn` is the only scene. Signals go up, calls go down.
 - A rule is a static function of a pure class in `scripts/state/`. Its numbers are in `assets/data/`, its test in `test/unit/`.
-- Time play by `GameClock`, never by the machine's clock. What a fight waits on reads `GameClock.played()` and `create_timer(s, false)`, which stop while a screen is open.
+- Time play by `GameClock`, never by the machine's clock. What a fight waits on reads `GameClock.played()` (`since` too) and `create_timer(s, false)`: both stop under a screen.
 - Throw dice with the global `randf()` and `randi()`, or a seeded generator. A flow must say the same thing at every run.
 - Bind a tween to the node it moves (`node.create_tween()`). A looping one left on a freed node freezes the web build.
 - A door or a reload frees every foe at once. A lambda that may outlive its node keeps `get_instance_id()` and asks `instance_from_id()`: a freed capture is an error at each call.
