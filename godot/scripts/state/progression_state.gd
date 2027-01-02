@@ -91,6 +91,9 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 		progress.bells_lit.assign(night.get("lit", []))
 		progress.bells_doused.assign(night.get("doused", []))
 		progress.bells_embers = int(night.get("embers", 0))
+	# The evening in its place is the ledger's (Sit).
+	if Sit.on(progress):
+		progress.bells = Bells.SIT
 	return progress
 
 

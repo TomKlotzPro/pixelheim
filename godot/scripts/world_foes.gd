@@ -190,7 +190,7 @@ func end_turn(foe: Node, gap: float) -> void:
 ## sight (a map walked into across a line, PIX-269: it doesn't appear in
 ## view, and comes once the hero looks away).
 func spawn_lairs(unseen := false) -> void:
-	if Ascent.running(GameState.progression):
+	if Ascent.running(GameState.progression) or Sit.on(GameState.progression):
 		return
 	var out := []
 	for enemy in get_tree().get_nodes_in_group("mobs"):
@@ -236,6 +236,8 @@ var fought := ""
 ## when the map is new to the eye anyway. A cleared pack whose time is up
 ## comes back here too, at a home out of view, even on arriving (PIX-142).
 func keep_hours(arriving := false, at_most := -1) -> int:
+	if Sit.on(GameState.progression):
+		return 0
 	var made := 0
 	var minute := DayNight.minute_of(GameState.world.steps)
 	var night := DayNight.night_at(minute)

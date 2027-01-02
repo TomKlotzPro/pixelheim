@@ -60,7 +60,12 @@ func fill() -> void:
 	if Letters.fifth_kept(GameState.progression):
 		pages.append({"quest": Letters.fifth_quest(), "delivered": false, "note": Letters.fifth()["note"]})
 	var delivered := pages.filter(func(letter: Dictionary) -> bool: return letter["delivered"]).size()
-	journal.count_line(Text.t("Maren's letters - %d of %d delivered") % [delivered, pages.size()], tin.marks["count"])
+	var told := Text.t("Maren's letters - %d of %d delivered") % [delivered, pages.size()]
+	# Her five all in hand, what the roads still have for whoever reads everything (Sit).
+	var left := Sit.left(GameState.progression).size()
+	if left > 0 and left <= Sit.all() - Letters.all().size() - 1:
+		told += ". " + Text.t("Still to read, on the road: %d") % left
+	journal.count_line(told, tin.marks["count"])
 	for i in pages.size():
 		journal.press_on(journal.content, tin.marks["letters"][i]["touch"], journal.choose.bind(i))
 	# The first still to deliver, wherever it stands among them.

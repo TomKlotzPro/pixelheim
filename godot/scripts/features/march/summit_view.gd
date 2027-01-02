@@ -56,6 +56,9 @@ var beast: SummitBeast
 ## Each work's sprite, by its name above.
 var works := {}
 var seconds := 20.0
+## Whose lights are out, one after another: the village's, on its quiet evening
+## (SitSummit).
+var out: Array[String] = []
 var _ink := ShaderMaterial.new()
 var _far := Node2D.new()
 var _wisps: Sprite2D
@@ -211,6 +214,8 @@ func _draw_sun(on_it: Node2D) -> void:
 
 ## How much of a light shows now: they come on one by one, and a fire breathes.
 func _lit(light: Array, i: int) -> float:
+	if light[2] in out:
+		return 0.0
 	var turn := fposmod(i * 0.618, 1.0)
 	var on := clampf((dark() - 0.25 - turn * 0.5) * 6.0, 0.0, 1.0)
 	return on * (0.86 + 0.14 * sin(seconds * (1.3 + turn) + i * 2.4)) if light[2] != "beacon" else on * (0.72 + 0.28 * absf(cos(seconds * 0.8)))

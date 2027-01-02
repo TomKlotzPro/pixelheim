@@ -24,6 +24,9 @@ const DAWN := 4
 ## Not this night but another: the crown's march up the mountain (Ascent), which
 ## holds the clock, the folk and the doors as this one does, and none of its beats.
 const MARCH := 5
+## Not the night but the evening in its place, the bells left unrung (Sit): the
+## village as still as on the night, and nothing of the night's in it.
+const SIT := 6
 ## Each beat by name (the harness reports it).
 const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn", MARCH: "march"}
 
@@ -59,7 +62,7 @@ static func due(progression: ProgressionState, settlement: SettlementState) -> b
 ## A main quest step of the `bells` kind is met while the night runs past
 ## its beat, or once the night is over.
 static func step_met(when: Dictionary, progression: ProgressionState) -> bool:
-	return (progression.bells >= int(when["beat"]) and progression.bells != MARCH) or over(progression)
+	return (progression.bells >= int(when["beat"]) and progression.bells not in [MARCH, SIT]) or over(progression)
 
 
 static func beat_name(beat: int) -> String:

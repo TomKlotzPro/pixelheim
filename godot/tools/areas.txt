@@ -34,6 +34,7 @@ town travel field night +deepwood* +mirefen*: shaders/see_through.*
 combat town field dungeon rooms: shaders/growing.*
 travel story +summit*: assets/summit/* assets/world/summit.* shaders/summit_far.*
 story combat town travel +summit* +march*: assets/world/march.* assets/data/march.json
+night story +summit* +mountain_road*: assets/sit/*
 title: shaders/title_hours.* assets/title/* tools/title/.gdignore
 travel: assets/data/plane.json assets/map/* shaders/map_paper.*
 travel story +overworld*: assets/data/gates.json
