@@ -6,6 +6,7 @@
     python3 tools/monkey.py OUT --with "--lang fr large"       # those words added to each start
     python3 tools/monkey.py OUT --flows night --seconds 20     # from where each flow with that tag ends (all: every flow)
     python3 tools/monkey.py OUT --flows all --every 10         # every tenth of them, others with another seed
+    python3 tools/monkey.py OUT letter.save --seeds 1-9        # from a save: a file, such as a player's letter carries
     python3 tools/monkey.py --list
 
 A run is one Godot, unseen and unheard, in a home folder of its own (OUT/home), so no save of the player's is read or
@@ -125,6 +126,10 @@ def main():
         return 0
     out = os.path.abspath(given.out)
     os.makedirs(out, exist_ok=True)
+    for at, start in enumerate(given.starts):
+        if start not in STARTS and os.path.isfile(start):
+            given.starts[at] = os.path.basename(start).split(".")[0]
+            STARTS[given.starts[at]] = shlex.join(["--load", os.path.abspath(start)])
     unknown = [start for start in given.starts if start not in STARTS]
     if unknown:
         raise SystemExit("no start called %s (--list)" % ", ".join(unknown))

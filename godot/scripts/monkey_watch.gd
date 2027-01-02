@@ -98,10 +98,16 @@ func look() -> void:
 		numbers(GameState.to_dict(), "")
 	if hand.tick % 900 == 0:
 		save_and_load()
+	_lasts("no world and no page", world == null and screen == null, 1200, "since the last press")
 	if world == null:
 		_moved_at = hand.tick
 		return
 	maps[world.map.id] = true
+	_lasts("a way between places that never ends", world.crossing.passing and screen == null, 1200, world.map.id)
+	_lasts("nobody gets them up", world.player.dead and screen == null, 1200, world.map.id)
+	# A page opened from another is its child (Screen.open_over).
+	var side_by_side := world.get_children().filter(func(node: Node) -> bool: return node is Screen and not node.is_queued_for_deletion())
+	_lasts("two pages at once", side_by_side.size() > 1, 30, " and ".join(side_by_side.map(name_of)))
 	if screen != null or _between(world) or world.player.dead:
 		_moved_at = hand.tick
 		_ways = {}
@@ -150,6 +156,10 @@ func _where(world: World) -> void:
 	_lasts("stands where nobody can", not world.map.is_walkable(cell) and not world.map.portals.has(cell), 90, "%s %s" % [world.map.id, cell], "on %s" % [world.map.tile_at(cell)])
 	var hud := world.hud
 	_lasts("nothing of the HUD shows", not hud.root.visible or not hud.dock.visible or hud.dock.modulate.a < 0.5 or not world.fx.visible, 600, world.map.id)
+	if hand.tick % 60 == 0 and world.map.style != "cave" and PunyTerrain.is_outdoor(world.map.grid) and not Boat.under_way():
+		var goal := hud.arrow.goal()
+		var there := Packs.cell_of(goal) if goal != Vector2.INF else cell
+		_lasts("the arrow leads where no way goes", there.distance_to(cell) > 2.0 and hud.arrow.way_to(there).is_empty(), 5, "%s %s" % [world.map.id, there], "from %s, %s" % [cell, hud.next.bearing])
 	_lasts("nobody sees the hero", not hero.is_visible_in_tree() or hero.sprite.modulate.a < 0.1 or not hero.sprite.visible or not world.camera_rig.in_view(hero.position, MapView.TILE), 600, world.map.id)
 
 
