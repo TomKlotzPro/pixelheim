@@ -777,7 +777,8 @@ func rest() -> void:
 	if not clear(Vector2(at * 16)):
 		at = Vector2i((position / 16.0).floor())
 	Turtle.moor(at, posmod(roundi(heading / (TAU / 16.0)), 16), GameState)
-	GameState.settlement.turtle["day"] = Gathering.day_of(GameState.world.steps)
+	# And on the chart, where the hero sees her lie, no longer where they found her.
+	GameState.settlement.turtle.merge({"day": Gathering.day_of(GameState.world.steps), "sx": at.x, "sy": at.y}, true)
 	_hopping = true
 	velocity = Vector2.ZERO
 	settle()
