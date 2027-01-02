@@ -268,10 +268,11 @@ func before_castle() -> bool:
 	return not close and world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
 
 
-## How far back it should stand: before the castle, and over the land from the
-## air, but with motion reduced.
+## How far back it should stand: before the castle, over a square where many hold
+## one (Muster), and over the land from the air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
+	var many := world.night != null and is_instance_valid(world.night.muster) and world.night.muster.wide()
+	return float(before_castle() or many or (world.player != null and world.player.aloft and not GameState.settings.reduce_motion))
 
 
 func _stand_back(by: float) -> void:
