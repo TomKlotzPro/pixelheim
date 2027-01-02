@@ -88,6 +88,14 @@ func test_rent_fills_a_till_by_the_day() -> void:
 	assert_gt(int(state.holdings.till("town_shop")["earned"]), 300, "the Holdings count all it earned")
 
 
+## Whoever buys one is told at once what it pays and where the money waits.
+func test_every_keeper_says_what_their_business_pays() -> void:
+	for map_id: String in Town.deeds():
+		var said := String(Town.deeds()[map_id]["sold"]) % Town.daily_rent(map_id, false, 4)
+		assert_string_contains(said, " %d gold a day" % Town.daily_rent(map_id, false, 4))
+		assert_string_contains(said, "the shop", "%s: and where it is to be had" % map_id)
+
+
 func test_an_owner_pays_less_and_gets_the_days_pick() -> void:
 	state.world.map_id = "town_shop"
 	state.pack.gold = 100000

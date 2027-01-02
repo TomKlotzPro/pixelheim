@@ -382,9 +382,9 @@
   ],
   "projectBoard": {"x": 35, "y": 21},
   "properties": {
-    "town_shop": {"name": "Odo's Emporium", "cost": 2500},
-    "town_smith": {"name": "Hilda's Smithy", "cost": 4000},
-    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500}
+    "town_shop": {"name": "Odo's Emporium", "cost": 2500, "sold": "Yours! %d gold a day, kept in my till. Open the shop and I'll count it out. Twice!"},
+    "town_smith": {"name": "Hilda's Smithy", "cost": 4000, "sold": "Yours. %d gold a day, in the till. Open the shop, take it. I don't deliver."},
+    "town_alchemist": {"name": "Vex's Workshop", "cost": 3500, "sold": "Yours, child. %d gold a day, in the till, by the newts. Open the shop and reach in."}
   },
   "houseDeedCost": 1500,
   "houseTiers": [
@@ -1064,6 +1064,33 @@
       "On the label: \"If you find this at the goat's, it was yours.\""
     ]
   },
+  "takings": {
+    "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one; `nothing`: her first round, if no till had anything in it yet. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",
+    "from": ["bank", "town_smith", "town_shop", "town_alchemist"],
+    "hour": 12,
+    "lines": [
+      "%d. I counted it at every door.",
+      "%d, to the coin. Mind the strap. The strap's mine.",
+      "%d. Nobody tried anything. I was nearly sorry.",
+      "%d. I walked slowly. It balances better."
+    ],
+    "found": [
+      "%d. I hummed on the way. Don't write that down.",
+      "%d, to the last coin. I do like saying that.",
+      "%d. I only counted it twice.",
+      "%d. Perrine says good morning. She was asleep."
+    ],
+    "later": ["%d.", "%d. All there.", "%d. Good morning."],
+    "short": "%d. One short of a round number. I've looked everywhere.",
+    "found_short": "%d. One short of a round number. I find I can live with it.",
+    "nothing": "Nothing yet. I looked in every till twice.",
+    "labels": [
+      "On the label: \"Your tills: %d. You were out. I knocked eleven times.\"",
+      "On the label: \"%d, from your tills. I waited four minutes. Then it was five.\"",
+      "On the label: \"This morning's tills: %d. Please count it. I'd feel better.\""
+    ],
+    "both": "On the label: \"Your share and your tills, %d in all. I tied the string twice.\""
+  },
   "guard": {
     "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
     "each": 40,
@@ -1345,7 +1372,7 @@
     }
   },
   "works": {
-    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning. PIX-642: the townsfolk's small wishes, three an age once the town stands at it (`wish`, the age), each somebody's (`owner`, npcs.json's id) and gold alone; funded, it is built overnight and its piece (Yards.WISHES) stands from the next morning, the day it was funded kept in the town's `wishes`. Its `said` is its name mid-sentence, for the village's talk once it stands. A work with a `house` raises one on the village's ground (Hortense's shop), `seen` a scene that must have been: it isn't spoken of before.",
+    "about": "PIX-254: works out on the Reach's roads, on the board beside the age's projects once the story offers them (`needs`, a main quest step, with `line` said until then), and not part of any age: built, they open their `gate` (Gates), and while that gate stands open anyway (a hero already past it) they aren't offered. The river bridge burned on the Night of Ash; Old Wenna sends Brin's best rope with her answer. A waystation (PIX-322) names its post `route` instead (post.json's routes): offered once that route has carried enough post (`line` said until then), built it stands halfway along the route, its ember lamp lit. PIX-324: a work may come `after` another is built (the Mirefen Pass's lamp, once the Saltmere waystation stands); a lamp's work stands its lamp where post.json's routes put it (`lamp`), of its kind. The post house (PIX-325) asks `stations` waystations built first; built, it stands on the square behind the post box, and the box holds post.json's `house.bag` pieces a morning. PIX-642: the townsfolk's small wishes, three an age once the town stands at it (`wish`, the age), each somebody's (`owner`, npcs.json's id) and gold alone; funded, it is built overnight and its piece (Yards.WISHES) stands from the next morning, the day it was funded kept in the town's `wishes`. Its `said` is its name mid-sentence, for the village's talk once it stands. A work with a `house` raises one on the village's ground (Hortense's shop), `seen` a scene that must have been: it isn't spoken of before. Prudence's satchel (Takings) is offered once the hero owns a business in a town of the age `tills`.",
     "list": [
       {
         "id": "river_bridge",
@@ -1426,6 +1453,15 @@
           "yard": [21, 28, 29, 32],
           "about": "PETS: Hortense's shop, where the grove was, on the south street: its yard is the grass east of it (Yards.PETS_YARD)"
         }
+      },
+      {
+        "id": "clerk_round",
+        "tills": 4,
+        "name": "A satchel for Prudence",
+        "blurb": "\"Your tills fill up, and nobody goes. I'd go: every morning, every door, and then to you, to the coin.\"",
+        "cost": {"gold": 600, "items": {}},
+        "line": "You have no till for anybody to empty yet",
+        "built": "Prudence has her satchel. She tried the clasp eleven times, and wrote down eleven."
       },
       {
         "id": "wish_bram_fence",

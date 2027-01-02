@@ -169,14 +169,20 @@ func till(map_id: String) -> Dictionary:
 
 ## Empties a property's till into the purse; what it held.
 func collect_till(map_id: String) -> int:
+	var gold := empty_till(map_id)
+	if gold > 0:
+		owner.pack.gold += gold
+		owner.pack_changed()
+	return gold
+
+
+## The same for whoever came for it (Takings): only out of the till.
+func empty_till(map_id: String) -> int:
 	if map_id not in owner.settlement.properties:
 		return 0
 	var entry := till(map_id)
 	var gold := int(entry["gold"])
-	if gold > 0:
-		owner.pack.gold += gold
-		entry["gold"] = 0
-		owner.pack_changed()
+	entry["gold"] = 0
 	return gold
 
 
@@ -243,15 +249,21 @@ func fund_venture() -> bool:
 
 ## COLLECT_VENTURE once it's back: {won, payout} or {} if not ready.
 func collect_venture() -> Dictionary:
+	var outcome := settle_venture()
+	if not outcome.is_empty():
+		owner.pack.gold += int(outcome["payout"])
+		owner.pack_changed()
+	return outcome
+
+
+## The same for whoever came for it (Takings): only off Mirelle's table.
+func settle_venture() -> Dictionary:
 	var inv := investments()
 	var venture: Dictionary = inv.get("venture", {})
 	if venture.is_empty() or not Town.venture_ready(venture["at"], steps_now()):
 		return {}
-	var outcome := Town.venture_outcome(venture["stake"], venture["at"])
-	owner.pack.gold += outcome["payout"]
 	inv.erase("venture")
-	owner.pack_changed()
-	return outcome
+	return Town.venture_outcome(venture["stake"], venture["at"])
 
 
 func _savings_now(savings: Dictionary) -> int:

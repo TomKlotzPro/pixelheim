@@ -376,12 +376,6 @@ func _pause_menu() -> void:
 func _ledger(ledger: String) -> void:
 	GameState.pack.gold = 20000
 	GameState.gold_changed.emit(GameState.pack.gold)
-	# `--own town_shop,town_smith`: deeds held, four days of rent waiting (PIX-178).
-	if flags.has("--own"):
-		for map_id in flags.list("--own"):
-			GameState.settlement.properties.append(map_id)
-			GameState.holdings.investments()["tills"] = GameState.holdings.investments().get("tills", {})
-			GameState.holdings.investments()["tills"][map_id] = {"gold": 0, "earned": 900, "at": GameState.holdings.steps_now() - 480 * 4}
 	world.add_child(load("res://scripts/%s.gd" % ledger).new())
 	await h.get_tree().create_timer(0.3).timeout
 

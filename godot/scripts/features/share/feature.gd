@@ -2,7 +2,7 @@ extends Feature
 ## areas: town story
 ## The purse on the doormat, the hero's share of the village's (Share): it is there
 ## the morning after any day they were of use, and E, on the mat or before it,
-## takes it. `--share 2` has two days' worth there; the report's share=.
+## takes it, with what Prudence left there (Takings). `--share 2` has two days' worth there; the report's share=.
 
 ## What the last one held, for the report.
 var _took := 0
@@ -28,18 +28,19 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 func interact(world: World, cell: Vector2i) -> bool:
 	if not _by(world, cell):
 		return false
-	_took = Share.take(GameState)
+	var label := Takings.label(Share.waits(GameState), GameState)
+	_took = Share.take(GameState) + Takings.take(GameState)
 	PurseThings.lay(world.view)
 	Sound.play("coin_gain")
 	world.fx.show_gains({"gold": _took}, world.player.global_position + WorldFx.OVER_HERO)
-	world.messages.flash(Share.label(GameState))
+	world.messages.flash(label)
 	return true
 
 
 ## Whether `cell`, faced, or the one the hero stands on is the mat, and something
 ## lies on it.
 static func _by(world: World, cell: Vector2i) -> bool:
-	return world.map != null and world.map.id == "town" and Share.waits(GameState) > 0 and PurseThings.mat() in [cell, world.player_cell]
+	return world.map != null and world.map.id == "town" and PurseThings.waits() > 0 and PurseThings.mat() in [cell, world.player_cell]
 
 
 # --- The harness ------------------------------------------------------------------

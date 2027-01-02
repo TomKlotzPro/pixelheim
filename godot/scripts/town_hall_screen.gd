@@ -100,8 +100,8 @@ func _townsfolk() -> Array[String]:
 	return ["", Text.t("Townsfolk")] + out if not out.is_empty() else out
 
 
-## Holdings (PIX-178): each property, what it has earned, what waits in
-## its till and what a day brings.
+## Holdings (PIX-178): who empties their tills, and each property, what it has
+## earned, what waits in its till and what a day brings.
 func _holdings() -> Array[String]:
 	var out: Array[String] = []
 	for map_id: String in GameState.settlement.properties:
@@ -110,7 +110,9 @@ func _holdings() -> Array[String]:
 		out.append(Text.t("- %s: %dg earned, %dg in the till (%dg a day)") % [
 			Town.deeds()[map_id]["name"], entry["earned"], entry["gold"], Town.daily_rent(map_id, expanded, GameState.town_tier()),
 		])
-	return ["", Text.t("Holdings")] + out if not out.is_empty() else out
+	if out.is_empty():
+		return out
+	return ["", Text.t("Holdings"), Text.t("Prudence collects them every morning.") if Takings.on(GameState) else Text.t("Yours when you open the shop.")] + out
 
 
 ## The chosen work's stamp, what it is, and what it brings for good

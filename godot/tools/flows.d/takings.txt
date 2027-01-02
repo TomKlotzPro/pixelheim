@@ -1,0 +1,17 @@
+# The flows of what a business the hero owns brings in, and of who goes round for it (features/takings).
+# The deed bought, its keeper says what it pays a day and where it waits: nobody had told Tom.
+deed-sold | --map town_shop --town-tier 4 --day 9 --hour 11:00 --at 8,3 --purse 9500 --keys w,e,wait,s,wait,w,wait,e,wait --lang en | open=shop_screen gold=7000 status=Yours! 110 gold a day, kept in my till\..* | trade town screen
+# Their counter opened, the till is counted into the purse, once.
+deed-till | --map town_shop --town-tier 4 --day 9 --hour 11:00 --at 8,3 --purse 100 --own town_shop --keys w,e,wait,esc,wait,e,wait --lang en | open=shop_screen gold=540 | trade town screen
+# Prudence's satchel is on the board for whoever owns a business in the City, and paid for there; not a word of it without one.
+takings-row | --map town_hall hall --town-tier 4 --day 9 --hour 11:00 --own town_shop --keys s,wait,e,wait --lang en | open=town_hall_screen gold=19400 takings=.*brought.0 | town screen
+takings-none | --map town_hall hall --town-tier 4 --day 9 --hour 11:00 --keys s,wait,e,wait --lang en | open=town_hall_screen gold=12000 | town screen
+# Before the hero's eyes she goes in at Odo's with the satchel flat and comes out with it round, his till in it, and on to Hilda's.
+takings-door | --map town --at 27,12 --town-tier 4 --house-tier 2 --day 9 --hour 7:00 --own town_shop:1,town_smith:1 --takings 1 --wait 3 | takings=goes.town_smith.as.prudence_laden;.called.at.bank.town_shop;.bag.110;.mat.0;.brought.1 | town story
+# She waits for them to come out of their own door, and puts both tills in their hand, to the coin.
+takings-hand | --map town_house --at 8,8 --town-tier 4 --house-tier 2 --day 9 --hour 6:10 --purse 100 --own town_shop:1,town_smith:1 --takings 0 --walk d,d --wait 12 --lang en | gold=386 takings=.*bag.0;.mat.0;.brought.1:.286..I.counted.it.at.every.door. | town story
+# Paid for the day both tills were emptied: she comes all the same, once, to say there is nothing yet.
+takings-first | --map town_house --at 8,8 --town-tier 4 --house-tier 2 --day 9 --hour 6:10 --purse 100 --own town_shop:0,town_smith:0 --takings 0 --walk d,d --wait 12 --lang en | gold=100 takings=.*brought.0:.Nothing.yet..I.looked.in.every.till.twice. | town story
+# In Saltmere that morning: it is on their own doormat, and E takes it up, once.
+takings-away | --map saltmere --town-tier 4 --house-tier 2 --day 9 --hour 7:00 --purse 100 --own town_shop:1,town_smith:1 --takings 0 --wait 2 | gold=100 takings=at.home;.*bag.0;.mat.286;.brought.0 | town story
+takings-mat | --map town --at 15,26 --town-tier 4 --house-tier 2 --day 9 --hour 15:00 --purse 100 --takings 0:286 --share 2 --seen standing:1,standing:2,standing:3 --keys e --wait 0.4 | gold=506 takings=.*mat.0;.* share=.*waits.0;.took.406 | town story
