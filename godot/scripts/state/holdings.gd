@@ -199,6 +199,12 @@ func expand_property(map_id: String) -> bool:
 	return true
 
 
+## Whether the business `map_id` is the hero's and has had its wing built: from
+## the street (HouseArt) and behind its door (MapData.load_tiered).
+func grown(map_id: String) -> bool:
+	return map_id in Town.grown(owner.settlement)
+
+
 func steps_now() -> int:
 	return int(owner.world.steps)
 

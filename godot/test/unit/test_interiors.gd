@@ -8,6 +8,7 @@ extends GutTest
 const OURS := {
 	"town_inn": ["town_inn", 1], "town_shop": ["town_shop", 1], "town_smith": ["town_smith", 1],
 	"town_alchemist": ["town_alchemist", 1], "town_hall": ["town_hall", 1],
+	"town_shop@2": ["town_shop", 1], "town_smith@2": ["town_smith", 1], "town_alchemist@2": ["town_alchemist", 1],
 	"town_house": ["town_house", 1], "town_house@2": ["town_house", 2], "town_house@3": ["town_house", 3],
 	"town_house@4": ["town_house", 4],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
@@ -60,7 +61,8 @@ func before_all() -> void:
 
 
 func _map(key: String) -> MapData:
-	return MapData.load_tiered(ROOMS[key][0], [], int(ROOMS[key][1]))
+	var grown := [ROOMS[key][0]] if key.ends_with("@2") else []  # a shop with its wing; the house goes by its tier
+	return MapData.load_tiered(ROOMS[key][0], grown, int(ROOMS[key][1]))
 
 
 ## The fixtures E answers to in a room.

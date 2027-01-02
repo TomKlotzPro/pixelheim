@@ -201,6 +201,12 @@ static func before_first_map(flags: HarnessFlags) -> void:
 			if project_id not in done:
 				done.append(project_id)
 		GameState.settlement.projects.assign(done)
+	# `--expanded town_shop`: those businesses the hero's, their wing built.
+	for map_id: String in flags.list("--expanded"):
+		if map_id not in GameState.settlement.properties:
+			GameState.settlement.properties.append(map_id)
+		if not GameState.holdings.grown(map_id):
+			GameState.holdings.investments()["expansions"].append(map_id)
 	# The crown's realm (Realm): camps free, the company sent out on the first day
 	# (`goblins:today`: just now), places joined (`saltmere:owed` for a promise
 	# not yet kept).
