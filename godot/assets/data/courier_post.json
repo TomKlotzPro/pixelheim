@@ -1,12 +1,9 @@
 {
-  "about": "The one morning the post is for the courier (CourierPost; features/courier_post): a sack at their door, the day after Morvax had his answer. `cards`, each with its `art` (tools/postcard/courier.py), who signs it (`who`, by id: nobody writes twice; `signs`, the name on it), what they say, or what is `seen` on one that says nothing, and the `slot` it can take. It is written only by somebody who is there, when all it goes by is so: the `way` the night went, what became of the `collar` (thrown, kept, off, or free for a night from before anybody was asked), Morvax's `answer`, the `name` the hero has (Standing.rank), a `tale` told, a `place` that joined, a `beast` of theirs, and any `when` (MainQuest.holds). `order`: the slots as the sack is emptied. The ids are in saves: never rename one. A line is short enough for two rows of a hand.",
+  "about": "The one morning the post is for the courier (CourierPost; features/courier_post): a sack at their door, the day after Morvax had his answer. `cards`, each with its `art` (tools/postcard/courier.py), who signs it (`who`, by id: nobody writes twice; `signs`, the name on it), what they say, or what is `seen` on one that says nothing, and the `slot` it can take. It is written only by somebody who is there, when all it goes by is so: the `way` the night went, what became of the `collar` (thrown, kept, off, or free for a night from before anybody was asked), Morvax's `answer`, the `name` the hero has (Standing.rank), a `tale` told, a `place` that joined, a `beast` of theirs, and any `when` (MainQuest.holds). `order`: the slots as the sack is emptied. `lead`: the Next line while it waits; `title`, over the table and in the journal; `nobody`, for the card without a name. The ids are in saves: never rename one. A line is short enough for two rows of a hand.",
+  "lead": "For once, there's a sack at your own door",
+  "title": "For the courier",
+  "nobody": "Nobody signed it",
   "order": ["way", "lived", "answer", "lived", "name", "lived", "anyone", "lived", "collar", "last"],
-  "sack": {
-    "line": "For the first time in all these years, there's a sack at the courier's own door.",
-    "again": "(The sack is empty. You look again all the same.)"
-  },
-  "picture": "Pixelheim, this morning.",
-  "journal": {"head": "For the courier", "from": "The morning after"},
   "cards": [
     {
       "id": "way_hinges",
@@ -104,7 +101,6 @@
       "who": "fafnyr",
       "art": "fafnyr",
       "signs": "",
-      "says": "",
       "seen": "(There's nothing written on it. One corner has been burnt, very gently.)",
       "collar": ["thrown", "off", "free"]
     },

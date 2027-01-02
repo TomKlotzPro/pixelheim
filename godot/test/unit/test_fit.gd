@@ -133,6 +133,10 @@ func _make(kind: String, view: SubViewport) -> Screen:
 			var table := PostcardScreen.new()
 			table.picture = Image.create_empty(280, 172, false, Image.FORMAT_RGB8)
 			return table
+		"courier_post":
+			var sack := CourierPostScreen.new()
+			sack.cards.assign(CourierPost.data()["cards"])
+			return sack
 	return load("res://scripts/%s_screen.gd" % kind).new()
 
 
@@ -161,7 +165,7 @@ func test_the_saves_screen_fits_with_saves_it_cant_read() -> void:
 func test_every_screen_fits_every_view() -> void:
 	var kinds: Array[String] = [
 		"title", "create", "pause", "options", "journal", "inventory", "stats", "skills", "animal", "codex", "map", "shop",
-		"changelog", "bank", "town_hall", "council", "pets", "bounty", "home", "ring_toss", "postcard", "postcards",
+		"changelog", "bank", "town_hall", "council", "pets", "bounty", "home", "ring_toss", "postcard", "postcards", "courier_post",
 	]
 	var out := await _fits(kinds)
 	assert_eq(out.size(), 0, "\n".join(out))

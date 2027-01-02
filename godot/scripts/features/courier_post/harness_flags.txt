@@ -1,0 +1,3 @@
+# The courier's own post's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--sack | <home|stay[:march|sit][:thrown|leash|off]> | the story over since yesterday, with that answer to Morvax, that way the last night went (held without one) and that end of the old kings' collar: the sack of the courier's own post waits at their door, or at the inn's without a house (CourierPost); the report's sack=

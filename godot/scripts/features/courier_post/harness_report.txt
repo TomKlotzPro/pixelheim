@@ -1,0 +1,3 @@
+# The courier's own post's report field: `field | says`, as the core's
+# (scripts/harness_fields/), by name; its function is `field_sack(report)` in feature.gd.
+sack | the courier's own post: waits (the sack is at the door), the card on the table, how many there are and its id (card 3/9 home_bench), or read and how many the journal keeps
