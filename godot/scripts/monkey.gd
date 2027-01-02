@@ -368,6 +368,7 @@ func _hands_in(quest: Dictionary) -> void:
 		GameState.pack.add_item(asked["itemId"], int(asked["count"]))
 	elif asked["kind"] == "hunt" and asked["named"] not in GameState.progression.hunted:
 		GameState.progression.hunted.append(asked["named"])
+		GameState.holdings.come_home()
 	if quest.has("choice"):
 		var options: Array = quest["choice"]["options"]
 		GameState.questing.choose(quest["id"], options[dice.randi() % options.size()]["id"])
