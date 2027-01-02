@@ -4,6 +4,8 @@
     python3 tools/monkey.py OUT                                # every start, one seed, a minute of play each
     python3 tools/monkey.py OUT city king --seeds 1-5 --seconds 600
     python3 tools/monkey.py OUT --with "--lang fr large"       # those words added to each start
+    python3 tools/monkey.py OUT --flows night --seconds 20     # from where each flow with that tag ends (all: every flow)
+    python3 tools/monkey.py OUT --flows all --every 10         # every tenth of them, others with another seed
     python3 tools/monkey.py --list
 
 A run is one Godot, unseen and unheard, in a home folder of its own (OUT/home), so no save of the player's is read or
@@ -18,6 +20,8 @@ import shlex
 import subprocess
 import sys
 import time
+
+import flows
 
 GODOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # What every start has: a player's seasons, foes that bite, slots with room for another hero.
@@ -106,9 +110,16 @@ def main():
     ask.add_argument("--seeds", type=seeds, default=seeds("1"))
     ask.add_argument("--seconds", type=int, default=60)
     ask.add_argument("--with", dest="extra", default="")
+    ask.add_argument("--flows", default="")
+    ask.add_argument("--every", type=int, default=1)
     ask.add_argument("-j", type=int, default=3)
     ask.add_argument("--list", action="store_true")
     given = ask.parse_args()
+    if given.flows:
+        mine = [(name, args) for name, args, _, tags in flows.read_flows() if given.flows == "all" or given.flows in tags.split()]
+        mine = [flow for flow in mine if "--monkey" not in flow[1]][given.seeds[0] % given.every::given.every]
+        STARTS.clear()
+        STARTS.update(mine)
     if given.list or not given.out:
         print("\n".join("%-14s %s" % pair for pair in STARTS.items()))
         return 0

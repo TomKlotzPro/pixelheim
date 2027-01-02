@@ -173,7 +173,7 @@ func _least(where: String, keys: Dictionary) -> String:
 
 func _about() -> void:
 	var at := world()
-	if tick >= _back_at:
+	if tick >= _back_at and not at.crossing.passing:
 		_back_at = _next_leave()
 		_come_back()
 		return
