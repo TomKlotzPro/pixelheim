@@ -4,7 +4,7 @@
 # game plays as they are (Godot compresses them on import):
 # - sfx/: the dodge, a named monster's roar, a bounty claimed, Teo's bell,
 #   a boss's way out opening where it fell (PIX-339), a crystal singing, a
-#   duck on the water;
+#   duck on the water, Undertow's bell under the sea;
 # - ambience/: one-shots for birds, crickets, town chatter and fire, a few
 #   variants each, the looping wind beds of the mountain's floors and the
 #   rain's (PIX-224), and thunder near, far and under a roof (PIX-491);
@@ -155,6 +155,20 @@ def bell():
     return [s * (0.85 + 0.15 * math.cos(2 * math.pi * 3.2 * i / FX_RATE)) for i, s in enumerate(out)]
 
 
+def sunken_bell():
+    """Undertow's bell, from under the sea: a great low one in D, its lip two hums a hair apart so it swells and sinks as
+    it dies, no clapper heard, only the blow's weight, and the same stroke again off the bed of the bay."""
+    base = hz("D3")
+    parts = [(1.0, 0.55, 2.6), (1.0045, 0.4, 2.6), (1.995, 0.5, 1.5), (2.38, 0.3, 1.2), (2.99, 0.16, 0.8), (4.0, 0.12, 0.45), (5.33, 0.05, 0.2)]
+    length = 5.0
+    out = []
+    for i in range(int(length * FX_RATE)):
+        t = i / FX_RATE
+        out.append(min(1.0, t / 0.014) * min(1.0, (length - t) / 1.2) * sum(loud * math.exp(-t / fades) * math.sin(2 * math.pi * base * ratio * t) for ratio, loud, fades in parts))
+    blow = tone(0.16, "sine", 92, 61, 0.6, FX_RATE, attack=0.008)
+    return mix(len(out), (0, out, FX_RATE), (0, blow, FX_RATE), (0.42, [s * 0.26 for s in out], FX_RATE))
+
+
 def crystal():
     """A crystal passed close by (SingingCrystals), on C6: a glass's rim more than a bell's lip, two waves a hair apart, its high
     partials gone at once. Tuned up and down for its seven notes, F major's five, as the mine's own music."""
@@ -195,6 +209,18 @@ def shutter():
         leaf = tone(0.045, "noise", f * 4, f * 1.6, loud, FX_RATE, attack=0.002, release=0.9, rng=rng)
         parts += [(at, through(leaf, f, 500), FX_RATE), (at, tone(0.05, "triangle", f * 0.5, f * 0.3, 0.3 * loud, FX_RATE, attack=0.002), FX_RATE)]
     return mix(int(0.2 * FX_RATE), *parts)
+
+
+def sail():
+    """The boat's sail let fall from its yard (Boat): cloth running out in soft claps, closer and closer, the last of them
+    the wind in it. Its light is where the packs' cloth in the wind has its own, from 750 to 2600 Hz."""
+    rng = random.Random(19)
+    parts = []
+    for at, long, loud in [(0.0, 0.11, 0.3), (0.12, 0.1, 0.42), (0.21, 0.09, 0.55), (0.29, 0.34, 1.0)]:
+        clap = tone(long, "noise", 9000, 3200, loud, FX_RATE, attack=0.016, release=0.9, rng=rng)
+        parts += [(at, through(clap, 900, 800), FX_RATE), (at, [0.6 * s for s in through(clap, 1700, 1300)], FX_RATE)]
+    parts.append((0.29, tone(0.14, "triangle", 150, 90, 0.18, FX_RATE, attack=0.008), FX_RATE))
+    return mix(int(0.64 * FX_RATE), *parts)
 
 
 def stair_rise():
@@ -256,6 +282,22 @@ def chatter(seed):
             at += length + rng.uniform(0.02, 0.06)
         at += rng.uniform(0.15, 0.3)
     return mix(int((at + 0.05) * FX_RATE), *parts)
+
+
+def chimes(seed):
+    """The night market's glass, hung in its rigging: a breath of wind goes through it and three or four pieces ring, never the
+    same twice, on E minor's five notes (the theme's there), higher than any voice."""
+    rng = random.Random(500 + seed)
+    notes = ["E5", "G5", "A5", "B5", "D6", "E6", "G6"]
+    parts, at = [(1.0, 0.6, 0.55), (1.003, 0.3, 0.55), (2.756, 0.22, 0.16), (5.404, 0.07, 0.05)], 0.0
+    rung = []
+    for k in range(rng.randint(3, 4)):
+        base, loud = hz(notes.pop(rng.randrange(len(notes)))), rng.uniform(0.45, 1.0) * (0.85 ** k)
+        rung.append((at, [loud * min(1.0, i / (0.003 * FX_RATE)) * sum(much * math.exp(-i / FX_RATE / fades) * math.sin(2 * math.pi * base * ratio * i / FX_RATE) for ratio, much, fades in parts)
+                          for i in range(int(1.6 * FX_RATE))], FX_RATE))
+        at += rng.uniform(0.1, 0.34)
+    out = mix(int((at + 1.6) * FX_RATE), *rung)
+    return [s * min(1.0, (len(out) - i) / (0.2 * FX_RATE)) for i, s in enumerate(out)]
 
 
 def fire(seed):
@@ -405,11 +447,13 @@ def main():
     write(os.path.join(AUDIO, "sfx", "roar.wav"), roar(), FX_RATE, 2600)
     write(os.path.join(AUDIO, "sfx", "bounty.wav"), bounty(), FX_RATE, 2300)
     write(os.path.join(AUDIO, "sfx", "bell.wav"), bell(), FX_RATE, 2400)
+    write(os.path.join(AUDIO, "sfx", "sunkenBell.wav"), sunken_bell(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "stairRise.wav"), stair_rise(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "crystal.wav"), crystal(), FX_RATE, 2400)
     write(os.path.join(AUDIO, "sfx", "duck.wav"), duck(), FX_RATE, 1500)
     write(os.path.join(AUDIO, "sfx", "shutter.wav"), shutter(), FX_RATE, 1500)
-    makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "fire": (fire, 760)}
+    write(os.path.join(AUDIO, "sfx", "sail.wav"), sail(), FX_RATE, 1500)
+    makers = {"birds": (birds, 650), "crickets": (crickets, 420), "chatter": (chatter, 520), "chimes": (chimes, 520), "fire": (fire, 760)}
     for name, extra in doc["ambienceExtras"].items():
         make, peak = makers[name]
         for v in range(extra["variants"]):

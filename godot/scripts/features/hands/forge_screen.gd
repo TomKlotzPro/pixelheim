@@ -1,17 +1,20 @@
 class_name ForgeScreen
-extends Screen
+extends GestureScreen
 ## areas: screen town quest
 ## One iron at Hilda's forge, seen from close by (the hand lent there): out of the fire when its
 ## colour is right, struck where her small hammer taps while it is hot, drowned once it is down to
 ## cherry. Forging says what comes of it; the picture is tools/hand/hands_forge.py's, drawn piece
 ## by piece on its own pixels: what is behind the iron (Under), the iron itself in its heat's
 ## colours (hot_iron.gdshader), what is before it (Over). Left with Esc, nothing of it is kept.
+## It is the trade's own gesture too (`entry`, BenchScreen): the iron the hero's piece begins with,
+## drowned in the bath that was chosen for it.
 
 const ROOM := preload("res://assets/world/hands_forge_room.png")
+## What stands of it until it is built up again.
+const RUIN := preload("res://assets/world/hands_forge_ruin.png")
 const HEATS := preload("res://assets/world/hands_heats.png")
 const ART := "hands_forge"
 const IRONS := "hands_irons"
-const PX := Book.PX
 ## Where the iron's middle is: in the fire, on the anvil, over the water. In the picture's pixels.
 const IN_FIRE := Vector2(66, 117)
 const ON_ANVIL := Vector2(230, 167)
@@ -40,14 +43,9 @@ const SWING_S := 0.2
 const SHOWN := [1.3, 1.9, 3.3, 3.8, 4.5]
 ## A run of blows rings up this scale.
 const SCALE := [1.0, 1.125, 1.25, 1.5, 1.667]
-const SAID_S := 1.8
 
-## Told how it went (Afternoons' grades), MISSED when it was left.
-var on_done: Callable
 var piece := ""
 var row: Dictionary
-## The harness plays it.
-var bot := false
 var iron: Forging
 var doing := HEATING
 var moving := false
@@ -58,42 +56,24 @@ var tapped := 0.0
 var swung := 9.0
 var since := 0.0
 var winced := 9.0
-var still := false
 var shelf := {}
 var under: Under
 var over: Over
 var iron_shown: Sprite2D
 var glow: Sprite2D
-var word: Label
-var footer: Control
 var _landing := false
 var _again := false
 var _tag := 0
-var _word_left := 0.0
-var _keys := ""
-var _told := false
 
 
 func _open() -> void:
-	layer = 6
-	still = GameState.settings.reduce_motion
-	_put_hud_aside()
-	_show_floats(false)
+	_lay(ROOM.get_size(), Rect2(299, 125, 122, 40))
+	if not entry.is_empty():
+		piece = Forging.iron_of(entry["itemId"])
+		row = Hands.job("forge")
 	iron = Forging.new(WorldArt.about(IRONS, piece)["blows"])
 	for each in Forging.PIECES.slice(0, clampi(GameState.settlement.town_tier, 1, Town.MAX_TIER) + 1):
 		shelf[each] = Forging.kept(each, GameState.settlement.hands)
-	var behind := ColorRect.new()
-	behind.color = UiStyle.NIGHT
-	behind.position = -offset
-	behind.size = Touch.view_size(self)
-	add_child(behind)
-	var stage := Control.new()
-	stage.scale = Vector2.ONE * PX
-	stage.size = ROOM.get_size()
-	stage.clip_contents = true
-	stage.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	stage.gui_input.connect(_clicked_on)
-	add_child(stage)
 	under = Under.new()
 	under.of = self
 	iron_shown = Sprite2D.new()
@@ -107,27 +87,19 @@ func _open() -> void:
 	over = Over.new()
 	over.of = self
 	for part: CanvasItem in [under, glow, iron_shown, over]:
-		if part is Control:
-			part.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			part.size = stage.size
-		stage.add_child(part)
-	word = TitleScreen.written(UiStyle.label("", UiStyle.reading(24), UiStyle.CREAM))
-	word.position.x = 299 * PX
-	word.size = Vector2(122, 40) * PX
-	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	word.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	word.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	word.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(word)
+		_put_on(part)
 	say(row["how"], 4.0)
 	_show_iron()
 
 
+static func stands() -> bool:
+	return GameState.holdings.project_built("hildas_forge")
+
+
 ## A word of hers, by her side; over her slate while the iron is held before it.
 func say(text: String, seconds := SAID_S) -> void:
-	word.text = text
 	word.position.y = (18 if doing in [BREATH, DROWNING] else 125) * PX
-	_word_left = maxf(seconds, UiStyle.reading_seconds(text))
+	super(text, seconds)
 
 
 func _says(what: String) -> void:
@@ -144,11 +116,6 @@ func _command(event: InputEvent) -> Callable:
 			if event.is_action_pressed(way):
 				return _reach.bind(-1 if way == "move_left" else 1)
 	return Callable()
-
-
-## A blow falls as it is struck.
-func _reads_at_once() -> bool:
-	return true
 
 
 func _act() -> void:
@@ -171,13 +138,10 @@ func _reach(by: int) -> void:
 	Sound.play("ui_tick", true, 1.0, -12.0)
 
 
-## A finger or the mouse: on the place itself, or anywhere for the fire and the water.
-func _clicked_on(event: InputEvent) -> void:
-	var click := event as InputEventMouseButton
-	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
-		return
+## On the place itself, or anywhere for the fire and the water.
+func _touched(where: Vector2) -> void:
 	if doing == STRIKING and not moving:
-		place = clampi(roundi((click.position.x - ON_ANVIL.x) / PLACES[2]) + 1, 0, 2)
+		place = clampi(roundi((where.x - ON_ANVIL.x) / PLACES[2]) + 1, 0, 2)
 	_act()
 
 
@@ -233,6 +197,7 @@ func _land() -> void:
 			Sound.play("hit_blunt", true, 0.8, -3.0)
 			over.sparks(where, 3, 0.4)
 			winced = 0.0
+			_says("amiss")
 		Forging.TOO_COLD:
 			Sound.play("ui_deny", true, 1.0, -4.0)
 			Sound.play("hit_blocked", true, 1.0, -4.0)
@@ -276,31 +241,21 @@ func _drown() -> void:
 	wait.tween_callback(_says.bind("drowned" if worth == 1.0 else "cracked" if heat_then > Forging.CHERRY.y else "plop"))
 
 
-func close() -> void:
-	super()
-	if not _told:
-		_told = true
-		on_done.call(iron.grade() if doing == DROWNED else Afternoons.MISSED)
+func _grade() -> int:
+	return iron.grade() if doing == DROWNED else Afternoons.MISSED
 
 
 # --- The iron goes on by itself ---------------------------------------------------
 
-func _process(delta: float) -> void:
-	if _told:
-		return
+func _going(delta: float) -> void:
 	tapped += delta
 	winced += delta
 	_swinging(delta)
-	if _word_left > 0.0:
-		_word_left -= delta
-		if _word_left <= 0.0:
-			word.text = ""
 	if not moving:
-		_going(delta)
+		_heating(delta)
 	if bot and not moving:
 		_plays_itself()
 	_show_iron()
-	_say_keys()
 	under.queue_redraw()
 
 
@@ -314,7 +269,7 @@ func _swinging(delta: float) -> void:
 			_swing()
 
 
-func _going(delta: float) -> void:
+func _heating(delta: float) -> void:
 	match doing:
 		HEATING:
 			iron.warm(delta)
@@ -346,7 +301,11 @@ func _going(delta: float) -> void:
 				_drown()
 		DROWNED:
 			since += delta
-			if since >= SHOWN[3]:
+			if not entry.is_empty():
+				# It goes on to its grip, at the bench.
+				if since >= SHOWN[2]:
+					close()
+			elif since >= SHOWN[3]:
 				if shelf[piece] != iron.grade() or not over.hung:
 					over.hung = true
 					shelf[piece] = iron.grade()
@@ -387,27 +346,17 @@ func _plays_itself() -> void:
 		_act()
 
 
-func _say_keys() -> void:
-	var says := "Esc  leave"
+func _keys_now() -> String:
 	if doing == DROWNED:
-		says = "{key:interact}  go on"
-	elif doing == HEATING and not moving:
-		says = "{key:interact}  out of the fire      Esc  leave"
-	elif doing == STRIKING and not moving:
-		says = "{key:move_left}/{key:move_right}  where she taps      {key:interact}  strike"
-	elif doing == DROWNING and not moving:
-		says = "{key:interact}  into the water"
-	if says == _keys:
-		return
-	_keys = says
-	if footer != null:
-		footer.queue_free()
-	footer = UiStyle.plated_footer(says, Vector2(1264, 660))
-	add_child(footer)
-
-
-func _hands_changed() -> void:
-	_keys = ""
+		return "{key:interact}  go on"
+	if moving or doing == BREATH:
+		return super()
+	match doing:
+		STRIKING:
+			return "{key:move_left}/{key:move_right}  where she taps      {key:interact}  strike"
+		DROWNING:
+			return "{key:interact}  into the bath"
+	return "{key:interact}  out of the fire      Esc  leave"
 
 
 ## Her hammer arm: 0 at rest, then over each place, lifted and on the iron.
@@ -428,7 +377,7 @@ func her_part(onto: CanvasItem, what: String, frame: int) -> void:
 
 ## `what`'s frame drawn on `onto` with its foot on `foot`.
 static func put(onto: CanvasItem, what: String, frame: int, foot: Vector2, tint := Color.WHITE) -> void:
-	onto.draw_texture(WorldArt.texture(ART, what, frame), (foot - WorldArt.foot(ART, what)).round(), tint)
+	piece_on(onto, ART, what, frame, foot, tint)
 
 
 ## All that is behind the iron.
@@ -444,18 +393,23 @@ class Under:
 
 
 	func _draw() -> void:
-		draw_texture(ForgeScreen.ROOM, Vector2.ZERO)
+		draw_texture(ForgeScreen.ROOM if ForgeScreen.stands() else ForgeScreen.RUIN, Vector2.ZERO)
 		for i in of.shelf.size():
 			var name: String = Forging.PIECES[i]
 			var made: int = of.shelf[name]
 			if name == of.piece and of.doing == ForgeScreen.DROWNED and of.since < ForgeScreen.SHOWN[3]:
 				made = -1
+			# Chalk wants a wall behind it.
+			if made < 0 and not ForgeScreen.stands():
+				continue
 			ForgeScreen.put(self, name + ("_hung" if made >= 0 else "_want"), maxi(made, 0), ForgeScreen.NAILS + Vector2(i * ForgeScreen.NAIL_STEP, 0), Color.WHITE if made >= 0 else Color(1, 1, 1, 0.45))
 		ForgeScreen.put(self, of.piece + "_chalk", 0, ForgeScreen.SLATE)
 		ForgeScreen.put(self, "ring", 0, ForgeScreen.TAGS + Vector2(of.tag() * ForgeScreen.TAG_STEP, 0))
 		ForgeScreen.put(self, "fire", 0 if of.still else int(_t * 9.0) % 8, Vector2(4, 74))
 		_her()
 		ForgeScreen.put(self, "front", 0, ForgeScreen.FRONT)
+		if of.picks.get("quirk", "") not in ["", "keen"]:
+			ForgeScreen.put(self, "water_" + String(of.picks["quirk"]), 0, Vector2(320, 171))
 
 
 	func _her() -> void:
@@ -586,7 +540,7 @@ class Over:
 		if of.since < when[0] or of.since >= when[3]:
 			return
 		var grade := of.iron.grade()
-		if of.since < when[2]:
+		if of.since < when[2] or not of.entry.is_empty():
 			var far := 1.0 if of.still else ease(clampf((of.since - when[0]) / (when[1] - when[0]), 0.0, 1.0), 0.4)
 			ForgeScreen.put(self, of.piece, grade, ForgeScreen.OVER_WATER.lerp(ForgeScreen.SLATE, far))
 			# Its drawing over it: one sees whether it fits.

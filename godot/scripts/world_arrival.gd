@@ -261,7 +261,8 @@ func enter_map(next: MapData, arrival: Vector2i, how: int, staged: bool) -> void
 	var changing := world.view != null
 	var from := world.view.data.id if changing else ""
 	var leaving := Passage.does(how, Passage.FOES)
-	if changing and Passage.does(how, Passage.SOUND):
+	# The guildhall's, once it is the hero's own, hasn't a sound in it (tale_joinery_3).
+	if changing and Passage.does(how, Passage.SOUND) and not ("town_guildhall" in [from, next.id] and GameState.has_seen("tale:joinery_3")):
 		Sound.play("door")
 	# Through a door every map drawn beside the hero's goes at once; and
 	# drawn again, the hero's map has to be stitched to them anew.
@@ -419,7 +420,7 @@ func _tell_news() -> void:
 ## stands between the Next line and the dock, which cover neither its windows
 ## nor the mark over whoever keeps it.
 func _bounds_of(map: MapData) -> Rect2:
-	return Rect2(Vector2(0, -World.TILE if RoomArt.is_room(map.id) else 0), Vector2(map.size * World.TILE))
+	return HazeLayer.seen(map, Rect2(Vector2(0, -World.TILE if RoomArt.is_room(map.id) else 0), Vector2(map.size * World.TILE)))
 
 
 ## The place wakes to the hero: its foes, what their back brings, its sounds,

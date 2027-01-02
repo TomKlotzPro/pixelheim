@@ -1,0 +1,37 @@
+# smoke (scripts/state/offing.gd): the glass island. Black sand (ash) round a small volcano: the cone is a picture of
+# features/isle_smoke, standing on the rows 8 to 12 from column 10 to 24 (ash here, covered there), its mouth at 17,13. Steaming pools
+# west and east of it, the crooked tree in the south-east, a pier in the south, a shingle in the west, and round the cone's east
+# shoulder a cove nobody mentions. _ is the open sea, as offing.txt has it.
+key _ - -
+key = sea -
+key ~ shore -
+key s ash coast
+key ^ mountain -
+key H dock coast
+map
+__________________________________
+____________==========____________
+________=====~~~~~~~~=====________
+______===~~~~~~~~~~~~~~~====______
+_____==~~~~~sssssssss~~~~~===_____
+____==~~~sssssssssssssss~~~~==____
+___==~~~ssssssssssssssssss~~~==___
+___=~~~ssssssssssssssssssss~~~==__
+__==~~sssssssssssssssssssssss~~=__
+__=~~ssssssssssssssssssssssss~~==_
+__=~~sssssssssssssssssssssssss~~=_
+_==~~sssssssssssssssssssssssss~~=_
+_=~~ssssssssssssssssssssssssss~~=_
+_=~~ssssssssssssssssssssssssss~~=_
+_=~~ssssssssssssssssssssssssss~~=_
+_=~~sssssssssssssssssssssssss~~~=_
+_==~~ssssssssssssssssssssssss~~==_
+__=~~~sssssssssssssssssssssss~~=__
+__==~~~sssssssssssssssssssss~~==__
+___==~~~ssssssssssssssssss~~~==___
+____==~~~~sssssssssssssss~~~==____
+_____===~~~~~ssssssss~~~~~===_____
+_______====~~~~~HH~~~~~====_______
+__________===~~~HH~~====__________
+_____________====_====____________
+__________________________________

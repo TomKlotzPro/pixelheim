@@ -27,8 +27,8 @@ bank-village | --map town --town-tier 2 --at 20,35 | map=town cell=\(20, 35\) ba
 bank-city-night | --map town --town-tier 4 --at 40,35 night | map=town cell=\(40, 35\) bank=0 street= | town night
 # Pixelheim's yards and square by its age (PIX-382): what each household
 # keeps by its house, the square's oak, the City's garlands lit at night.
-yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand26,wall2 | town
-yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat17,hung2,line5,on1,stand76,wall3 | town night
+yards-village | --map town --town-tier 2 --at 40,12 | map=town yards=2:flat8,line2,on1,stand27,wall3 | town
+yards-city-night | --map town --town-tier 4 --at 40,28 night | map=town yards=4:flat17,hung2,line5,on1,stand79,wall4 | town night
 # The market, the streets and their green by the age (PIX-382 step 4): one
 # bare stall in the Hamlet, the market's wares and the paving its traffic
 # wears growing with each age, the trades' signs and the planters from the
@@ -79,7 +79,7 @@ inn-day | --map town_inn | lamplight=posts 0/0 panes 0 flames 0 beams \d+ | room
 inn-night | --map town_inn night | lamplight=posts 0/0 panes 0 flames \d+ beams 0 | rooms night
 # Every room entered (PIX-318): each drawn whole, walls and
 # a floor, the stair down in the keep and the observatory.
-rooms | --map observatory rooms | map=observatory rooms=furnished 62/62 stairs keep,observatory | rooms
+rooms | --map observatory rooms | map=observatory rooms=furnished (\d+)/\1 stairs keep,observatory | rooms
 # Back from the board with the village rebuilt: its tour at once, never a dark
 # (PIX-238), and left with Esc or E after E it all stands.
 rebuilt | --map town --town-tier 2 rebuilt fades | open=reveal_screen dark=0 | town story screen

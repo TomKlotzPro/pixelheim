@@ -2,7 +2,7 @@ class_name AshLand
 ## areas: travel field +blackiron* +overworld* +mountain_road*
 ## The Ash and Blackiron as burnt land (PIX-308, the audit's "flat and
 ## empty": the whole north of the Reach, all of Blackiron and the mountain
-## road's flats were Shade's dirt toned one grey-brown, their outcrops green
+## road's flats were dirt toned one grey-brown, their outcrops green
 ## grass mesas with green pines, and Blackiron a mining country with no
 ## mining in it). The ground's shader draws the ash (drifts of char and
 ## pale ash, cracks, embers: shaders/meadow.gdshaderinc); here, the

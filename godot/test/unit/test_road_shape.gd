@@ -68,6 +68,7 @@ func test_a_road_into_a_door_water_stone_or_the_map_beside_runs_on_whole() -> vo
 		var image := RoadShape.image_of(grid, _past("grass", [4, 5]), Vector2i(12, 12))
 		assert_eq(_texel(image, Vector2i(7, 4)).r, 1.0, "a road up to %s runs on" % end)
 		assert_eq([_rutted(image, Vector2i(7, 4)), _rutted(image, Vector2i(5, 4))], [false, true], "but its ruts stop short, never in a ring by %s" % end)
+		assert_eq(_texel(image, Vector2i(8, 4)).a > 0.5, end in ["water", "bridge", "mountain"], "its worn edge lies on over the land by water and under a rock's foot, never by %s" % end)
 	# Off the map's edge the plane's road runs on: no end at the line.
 	var off := RoadShape.image_of(_field(_rect(Vector2i(4, 4), Vector2i(11, 5))), func(cell: Vector2i) -> String:
 		return "path" if cell.x >= 12 and (cell.y == 4 or cell.y == 5) else "grass", Vector2i(12, 12))

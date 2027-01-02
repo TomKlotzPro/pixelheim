@@ -1,0 +1,3 @@
+# The Far Isle's report field: `field | says`, as the core's (scripts/harness_fields/),
+# which it joins after its head, by name; its function is `field_far(report)` in feature.gd.
+far | how many of the far courier's letters are answered, whether another lies in the box, and whether they are seen in the haze: 3.full, 4.empty.waves

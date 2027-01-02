@@ -166,7 +166,7 @@ func test_every_villager_stands_on_walkable_ground_with_a_sprite() -> void:
 	for npc in everyone:
 		var map := MapData.load_by_id(npc["mapId"])
 		assert_true(map.is_walkable(Vector2i(npc["x"], npc["y"])), "%s stands in a wall" % npc["id"])
-		assert_true(Figures.drawn(npc["sprite"]), "%s has no Puny sheet" % npc["sprite"])
+		assert_true(Figures.drawn(npc["sprite"]), "%s has no sheet" % npc["sprite"])
 		assert_gt(npc["lines"].size(), 0, "%s has nothing to say" % npc["id"])
 
 
@@ -226,6 +226,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 	var count := 0
 	# What somebody says once and others take up (the coin under the stage).
 	var told: Array = Npcs.townsfolk().reduce(func(all: Array, npc: Dictionary) -> Array: return all + npc.get("once", []).map(func(entry: Dictionary) -> String: return Npcs.said_id(entry["id"])), [])
+	# What was done on an isle of the Offing.
+	told.append("isle_pirates:slippers")
+	told.append_array(["smoke:made", "smoke:sparks"] + Glass.PLACES.map(func(place: String) -> String: return "smoke:" + place))
 	for npc: Dictionary in Npcs.townsfolk():
 		for entry: Dictionary in npc.get("linesWhen", []):
 			count += 1

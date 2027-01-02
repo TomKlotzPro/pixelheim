@@ -11,7 +11,7 @@ const STEPS := [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 ## The village at `age`, the hero's house at its largest: the school is open.
 func _town(age: int) -> MapData:
-	return MapData.load_tiered("town", Town.projects_through(age) + ["pet_shop"], 4)
+	return MapData.load_tiered("town", Town.projects_through(age) + ["pet_shop", Town.BANK], 4)
 
 
 func _known(id: String) -> Dictionary:
@@ -161,9 +161,14 @@ func test_what_is_read_can_be_read() -> void:
 	for id: String in Homes.all():
 		var reads: Dictionary = Homes.of(id).get("reads", {})
 		var reached := _reached(id)
+		var laid: Array = RoomArt.plan(id, Homes.room(id).grid)["pieces"]
+		# And what stands there later (Mirelle's strongroom as it fills, what a tale leaves).
+		for step: String in Homes.of(id).get("improved", {}):
+			var cut := step.rfind(":")
+			laid += RoomArt.plan(id, Homes.room(id).grid, {step.left(cut): int(step.substr(cut + 1))})["pieces"]
 		for name: String in reads:
 			assert_lte(String(reads[name]).length(), LONGEST, "%s: %s" % [id, reads[name]])
-			var there: Array = RoomArt.plan(id, Homes.room(id).grid)["pieces"].filter(func(piece: Dictionary) -> bool: return piece["name"] == name)
+			var there := laid.filter(func(piece: Dictionary) -> bool: return piece["name"] == name)
 			assert_false(there.is_empty(), "%s: a %s" % [id, name])
 			assert_true(there.any(func(piece: Dictionary) -> bool:
 				var cells := Homes.met(piece)

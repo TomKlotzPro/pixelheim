@@ -58,20 +58,20 @@ func test_hilda_makes_the_crowns_own_for_a_crowned_head_alone() -> void:
 	state.hero.jobs["smithing"]["level"] = 9
 	var entry := Economy.recipe("craft_crownsguard_helm")
 	state.pack.items.merge(entry["needs"])
-	assert_false(state.trade.craft(entry["id"])["made"])
+	assert_false(state.trade.craft(entry["id"], Afternoons.GOOD)["made"])
 	assert_does_not_have(Economy.recipes_in_order(state.progression.story_seen), entry)
 	state.mark_seen(Crowning.CROWNED)
 	assert_has(Economy.recipes_in_order(state.progression.story_seen), entry)
-	assert_true(state.trade.craft(entry["id"])["made"])
+	assert_true(state.trade.craft(entry["id"], Afternoons.GOOD)["made"])
 
 
 func test_a_trade_level_is_announced() -> void:
-	state.world.map_id = "town_smith"
-	state.hero.jobs["smithing"]["xp"] = Economy.job_xp_to_next(1) - 5
-	state.pack.items["marsh_reed"] = 3
-	var made: Dictionary = state.trade.craft("craft_reed_buckler")
-	assert_eq(made["level_line"], "Smithing reached 2!")
-	assert_eq(Economy.job_line(state.hero.jobs, "smithing"), "Smithing 2 (5/50 XP)")
+	state.world.map_id = "town_alchemist"
+	state.hero.jobs["alchemy"]["xp"] = Economy.job_xp_to_next(1) - 5
+	state.pack.items["marsh_reed"] = 2
+	var made: Dictionary = state.trade.craft("brew_potion_mp")
+	assert_eq(made["level_line"], "Alchemy reached 2!")
+	assert_eq(Economy.job_line(state.hero.jobs, "alchemy"), "Alchemy 2 (5/50 XP)")
 
 
 func test_a_missing_material_says_where_it_comes_from() -> void:

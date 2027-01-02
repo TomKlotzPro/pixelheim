@@ -1,0 +1,3 @@
+# The night market's harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--lanterns | <goods> | those things had from the night market before the first map, the last of each kind worn: head_heron, head_hound, head_moon, sail_lilac, sail_amber, moth_lantern, carpet, hat_straw, hat_cone, hat_top; moon_tea and jar in the pack, and with `open:` before either, opened as the map is drawn; the report adds lanterns= in the Offing

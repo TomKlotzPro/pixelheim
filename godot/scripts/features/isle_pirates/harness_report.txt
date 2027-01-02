@@ -1,0 +1,3 @@
+# Port Slippers' report field: `field | says`, as the core's (scripts/harness_fields/);
+# its function is `field_bowls(report)` in feature.gd.
+bowls | where there is a bowls ground: whom one plays today, the score of the game under way (ours/theirs, - for none), and how many of them the hero has beaten (pirate_hugh 2/4 cups 1)

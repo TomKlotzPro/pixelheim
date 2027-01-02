@@ -231,7 +231,7 @@ func _process(delta: float) -> void:
 	hud.update_edge()
 	hud.update_companion()
 	stage.tend_escort()
-	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft else 1.0))
+	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft or NightMarket.lingers(map.id, player_cell) else 1.0))
 	last_player_position = player.position
 	# The dark is the world's own now (PIX-221: the LightRig), not a veil
 	# over it; the veil is left for the dawn's own fades.
@@ -314,11 +314,14 @@ func load_map(map_id: String) -> MapData:
 	var loaded := MapData.load_tiered(map_id, Town.raised(GameState.settlement), int(GameState.settlement.house.get("tier", 1)), GameState.settlement.settlers)
 	# Rock still over what the Seam Warden has yet to run through.
 	WardenRun.shut(loaded)
+	# What the hero felled across a stream.
+	Felling.lay(loaded, GameState.world.timber)
 	# A region dungeon's shortcut stands open once its boss is down (PIX-255),
 	# and under the Hollow King the lower stair to today's deep (PIX-643).
 	if Depths.open_shortcut(loaded, GameState.progression.hunted):
 		Depths.open_way_out(loaded, Depths.way_out_cell(loaded, Hunts.lair(Hunts.named(Depths.shortcut_on(map_id)["boss"]))))
 	open_lower(loaded)
+	Turtle.lay(loaded, GameState)
 	return loaded
 
 

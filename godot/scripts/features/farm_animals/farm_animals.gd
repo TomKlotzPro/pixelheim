@@ -23,16 +23,16 @@ const KINDS := {"hen_white": "hen", "hen_brown": "hen", "chick": "chick", "sheep
 ## Their patches: Maren's back yard; inside the sty fenced between the east
 ## field, the road and the wall (the town map's, its gate on the road); the
 ## lane between the two cottages and their gardens; the yard behind the
-## house by the inn; the meadow by the east lawn's garden; the field round
-## that garden, below where one practises (PracticeGround), a column short of
-## the water (a cow is wider than its cell: on the bank's last column its tail
-## stood in the river).
+## house by the inn; the meadow by the east lawn's garden; the field between
+## Mirelle's bank and the river, below where one practises (PracticeGround), a row
+## clear of the straw man there (Yards.DUMMY) and a column short of the water (a cow
+## is wider than its cell: on the last column its tail stood in the river).
 const MARENS_YARD := Rect2i(18, 4, 8, 2)
 const STY := Rect2i(78, 18, 4, 2)
 const COTTAGES := Rect2i(9, 28, 6, 5)
 const UPPER_YARD := Rect2i(57, 4, 7, 2)
 const MEADOW := Rect2i(50, 28, 8, 5)
-const RIVER_FIELD := Rect2i(58, 28, 7, 4)
+const RIVER_FIELD := Rect2i(62, 30, 3, 3)
 ## Where the sheep graze once the Royal Gardens have their meadow: along the river,
 ## below the south street's west end (further on they hid the lava's stones, LavaCourse).
 const SOUTH_BANK := Rect2i(3, 35, 11, 1)

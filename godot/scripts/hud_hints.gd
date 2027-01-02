@@ -210,9 +210,11 @@ func hint_there(seen_id: String) -> bool:
 			# only once the lamps are lit (the evening's rose passes
 			# LANTERN_DARK half an hour before them, and it said "Dark out?" in
 			# daylight); and never on a story night (over the Night of Bells'
-			# « Light the five lanterns » it pointed another way, as on the Ash).
+			# « Light the five lanterns » it pointed another way, as on the Ash);
+			# nor at sea, a day's sail from Odo and over the isles' own nights, nor in
+			# the boat coming home, who has a lamp of her own.
 			var story := GameState.progression
-			return not Lights.held(GameState.pack) and hud.world.lights.dark > Lights.LANTERN_DARK and DayNight.is_night(GameState.world.steps) and Lights.under_sky(hud.world.map) \
+			return not Lights.held(GameState.pack) and hud.world.map.id != Offing.MAP and not Boat.under_way() and hud.world.lights.dark > Lights.LANTERN_DARK and DayNight.is_night(GameState.world.steps) and Lights.under_sky(hud.world.map) \
 				and story.prologue == Prologue.DONE and story.bells == Bells.NONE
 	return true
 

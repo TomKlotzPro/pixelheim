@@ -12,11 +12,11 @@ const OFF := 6.0 * TILE
 ## What is set out is solid only once the hero is this far off it: a candle that rose on their
 ## toes held them there for good, between it, the stone they had pressed E on and the river.
 const CLEAR := 16.0
-## Where whoever teaches stands, beside the crown's recruit and not behind him, where their words
+## Where whoever teaches stands, some grass between them and the wall of Mirelle's bank, where their words
 ## are from there, off the candles, and where they come from and go back to.
-const STANDS := Vector2(974, 426)
-const WORDS := Vector2(-24, -32)
-const COMES := Vector2(806, 437)
+const STANDS := Vector2(990, 428)
+const WORDS := Vector2(-40, -34)
+const COMES := Vector2(806, 428)
 ## Where the hero's animal waits meanwhile, by the road: a grown one stood before the candles.
 const PET_WAITS := Vector2i(61, 21)
 ## By night a lantern hangs on each end post of the ropes (from ROPES), and how far they shine:

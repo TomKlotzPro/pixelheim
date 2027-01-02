@@ -1,0 +1,3 @@
+# The isle that won't hold still: its harness flags, `flag | takes | does | step | order`, as the
+# core's (scripts/harness_flags.txt), at the end of its table.
+--turtle | <chain,wind> | how far the hero is with her: `itch`, `chain`, `wake`, `map` or `friend` (all done); `at:49,86` lies her there, `way:4` points her so (of 16); then on the map, in order: `scratch:7,3` scratches there from her middle, `wind` turns the capstan, `wakes:3` waits three seconds, `ride:r:3` has her carry them right for three, `rest` lies her down; the report adds turtle= | turtle | 257

@@ -5,7 +5,7 @@ yard-candles | --role mage --level 8 --map town --town-tier 2 --day 3 --hour 18:
 yard-candles-badly | --role mage --level 8 --map town --town-tier 1 --day 3 --at 64,29 --practice candles:badly --lang en | map=town practice=candles.[pg]oo[rd].\+\d+.in.\d+s,.1.today | town combat
 yard-candles-dog | --role mage --level 8 --map town --town-tier 2 --day 3 --hour 11:00 --at 64,29 --pet dog:4:fawn --practice candles:bot:9 --lang en | map=town practice=candles.played pet=dog:4:up:100%:[4-9]\.\d:.* | town combat
 yard-candle-seen | --role mage --level 8 --map town --town-tier 2 --day 3 --hour 11:00 --at 66,26 --keys s,e,wait,wait,wait,a,a,a,a,a,a,a,a,wait --wait 0.4 --lang en | map=town cell=\(6[345],.26\) practice=candles.played | town combat
-yard-enough | --role mage --level 8 --map town --town-tier 1 --day 3 --at 61,29 --practice candles:done --keys w,e,wait --lang en | map=town practice=3.today plate=.*enough.* | town combat
+yard-enough | --role mage --level 8 --map town --town-tier 1 --day 3 --at 62,29 --practice candles:done --keys w,e,wait --lang en | map=town practice=3.today plate=.*enough.* | town combat
 yard-straw | --role warrior --level 8 --map town --town-tier 3 --day 3 --hour 11:00 --at 64,29 --practice straw:bot --lang en | map=town practice=straw.superb.\+\d+.in.\d+s,.1.today floats=.*XP | town combat
 # By night, by the lanterns on the ropes' posts.
 yard-straw-night | --role warrior --level 8 --map town --town-tier 3 --day 3 --hour 22:30 --at 64,29 --practice straw:bot --lang en | map=town practice=straw.\w+.\+\d+.in.\d+s,.1.today floats=.*XP | town combat night

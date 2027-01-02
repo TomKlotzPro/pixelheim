@@ -3,5 +3,5 @@
 # engine's own bodies, and all but one stand on the cart at least. Its pile stands there till the day is
 # over. Left with Esc it can be begun again and nothing is paid.
 hands-quay-ready | --map saltmere --at 35,26 --town-tier 2 --day 3 --hour 11:00 --keys w,e,wait --wait 0.5 | hand=quay.waits@35,25 speaker=hand | rooms
-hands-quay-unloaded | --map saltmere --at 35,26 --town-tier 2 --day 3 --hour 11:00 --hand quay:bot | hand=quay.superb.\+65 gold=95 speaker=hand | rooms screen
+hands-quay-unloaded | --map saltmere --at 35,26 --town-tier 2 --day 3 --hour 11:00 --hand quay:bot | hand=quay.superb.\+80 gold=110 speaker=hand | rooms screen
 hands-quay-left | --map saltmere --at 35,26 --town-tier 2 --day 3 --hour 11:00 --hand quay:play --keys wait,wait,wait,wait,e,wait,esc --wait 1 | hand=quay.waits@35,25 gold=30 open=none | rooms screen

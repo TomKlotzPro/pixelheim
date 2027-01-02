@@ -7,7 +7,7 @@ from bare import bare
 from kit import *
 from masonry import SUNNY
 
-OUTDOORS = ('houses_town', 'houses_grown', 'houses_homes', 'houses_quarter', 'houses_hero', 'houses_hubs', 'houses_castle', 'houses_sites', 'houses_pets', 'things', 'places', 'royal', 'steads', 'tents',
+OUTDOORS = ('houses_town', 'houses_grown', 'houses_homes', 'houses_quarter', 'houses_hero', 'houses_hubs', 'houses_castle', 'houses_sites', 'houses_pets', 'houses_bank', 'things', 'places', 'royal', 'steads', 'tents',
             'headframe', 'hill', 'neighbours', 'quarter_yard', 'pets_yard', 'signs', 'story')
 SNOW = RAMP['snow']
 # Left as they are: what hangs in the wind or lies flat, what burns, what is picked up.

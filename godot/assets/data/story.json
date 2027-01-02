@@ -376,11 +376,7 @@
       {"kind": "caption", "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.", "hold": 5.8, "t": 6.25},
       {"kind": "stage", "stage": "picture", "picture": "8", "t": 8.0, "on": "second"},
       {"kind": "caption", "text": "The mountain is quiet, the tavern isn't, and the cheese has never tasted better.", "hold": 5.8, "t": 12.05},
-      {
-        "kind": "credits",
-        "lines": ["PIXELHEIM", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz"],
-        "t": 17.9
-      },
+      {"kind": "credits", "lines": ["PIXELHEIM", "A game by Tom Klotz", "Sounds and music by Leohpaz"], "t": 17.9},
       {"kind": "credits", "lines": ["Starring"], "cast": 0, "t": 22.1},
       {"kind": "credits", "lines": ["Starring"], "cast": 1, "t": 26.75, "on": "theme"},
       {"kind": "credits", "lines": ["and Infinite Cheese Wheels as themselves"], "cast": 1, "t": 32.0, "on": "soft"},
@@ -408,12 +404,7 @@
       {"kind": "caption", "text": "{hero} came to Pixelheim with a letter that said no help was coming, and stayed.", "hold": 5.05, "t": 5.55},
       {"kind": "stage", "stage": "picture", "picture": "8", "only": "stay", "from": 3.0, "t": 9.69, "on": "build"},
       {"kind": "caption", "text": "That night there were five lanterns on the square, and one more up on the mountain.", "hold": 5.15, "t": 10.6},
-      {
-        "kind": "credits",
-        "lines": ["PIXELHEIM", "A game by Tom Klotz", "Ground tiles by Shade (merchant-shade.itch.io)", "Sounds and music by Leohpaz"],
-        "t": 15.75,
-        "on": "full"
-      },
+      {"kind": "credits", "lines": ["PIXELHEIM", "A game by Tom Klotz", "Sounds and music by Leohpaz"], "t": 15.75, "on": "full"},
       {"kind": "credits", "lines": ["Starring"], "cast": 0, "t": 20.4},
       {"kind": "credits", "lines": ["Starring"], "cast": 1, "t": 26.0},
       {"kind": "credits", "lines": ["and Infinite Cheese Wheels as themselves"], "cast": 1, "t": 30.56, "on": "bells"},

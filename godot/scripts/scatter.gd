@@ -68,8 +68,8 @@ const DETAIL := {
 	# Mirefen's pools along the mire's too (PIX-401). In stands (STAND).
 	"bank": [45, ["reeds"]],
 	# A beach's first cell by the grass, the woods or a road, and the grass's
-	# last by the beach (PIX-543: `dune`): Shade's sand meets them on the
-	# cells' own straight lines, so marram grows along both sides of the
+	# last by the beach (PIX-543: `dune`): the sand's cells meet them on their
+	# own straight lines, so marram grows along both sides of the
 	# line, each tuft against it (detail_variant), the grass's own out over
 	# the sand, and it reads as a dune's ragged foot.
 	"dune": [75, ["tuft", "tuft", "tuft", "tuft_small", "tuft_small"]],
@@ -113,6 +113,8 @@ const DUNES := ["grass", "flowers", "forest", "path"]
 ## covers the rock and nothing stands over it.
 const RIM := 32
 const BEHIND_RIM := 14
+## The most rocks of a reef, in the five cells by five round each of them.
+const REEF := 5
 
 
 ## The foot of the solid decor `piece`: a stump's own base, else FOOT.
@@ -154,11 +156,20 @@ static func _rim_share(grid: Dictionary, cell: Vector2i) -> int:
 	var behind := false
 	for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 		if grid.get(cell + step, "mountain") != "mountain":
-			return RIM
+			return 0 if _on_a_reef(grid, cell) else RIM
 		for second: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 			if second != -step and grid.get(cell + step + second, "mountain") != "mountain":
 				behind = true
 	return BEHIND_RIM if behind else 0
+
+
+## A few rocks in the sea are narrower than what would stand on them: a pine there, and
+## bushes in flower, grew out of the waves.
+static func _on_a_reef(grid: Dictionary, cell: Vector2i) -> bool:
+	var dry := 0
+	for i in 25:
+		dry += int(not PunyTerrain.is_wet(grid.get(cell + Vector2i(i % 5 - 2, i / 5 - 2), "")))
+	return dry <= REEF
 
 
 ## The small detail a cell grows ("" for none): one of DETAIL's kinds for

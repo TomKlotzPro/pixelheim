@@ -354,7 +354,8 @@ func _lift_houses() -> void:
 				_hide(thread)
 		var root := _among_actors(stood.position)
 		root.visible = false
-		var timber := CASTLE_WORKS if castle() else HouseArt.sized("raised", rect, 0)
+		var own := "raised_" + project_id
+		var timber := CASTLE_WORKS if castle() else own if HouseArt.family_of(own) != "" else HouseArt.sized("raised", rect, 0)
 		var frame: Sprite2D = null
 		if timber != "":
 			frame = WorldArt.sprite(HouseArt.family_of(timber), timber)

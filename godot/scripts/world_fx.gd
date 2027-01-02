@@ -190,7 +190,7 @@ const LINE_APART := 3.0
 ## `text`, said over a head by somebody the hero passes, its top at `at` as
 ## float_text's: a long one on several lines, the last of them there, and all of
 ## it on the screen, whoever stands at its edge.
-func say(text: String, at: Vector2) -> void:
+func say(text: String, at: Vector2) -> Label:
 	var words := Standing.addressed(text)
 	var label := _floating(words if "\n" in words else BanquetScene.in_lines(words), UiStyle.CREAM)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -206,6 +206,7 @@ func say(text: String, at: Vector2) -> void:
 	label.set_meta("most", SAID_LIFT)
 	_stand(label)
 	_rise(label, label.create_tween().set_parallel(), SAID_RISES, clampf(words.length() / BanquetScene.LETTERS, SAID_S, SAID_MOST_S))
+	return label
 
 
 ## `text` over a head whose top is `at`, there till whoever asked takes it away

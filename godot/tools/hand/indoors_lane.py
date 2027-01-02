@@ -1286,6 +1286,25 @@ def chair_three():
     return stand(c, 1, 1)
 
 
+def chair_tomas():
+    """Three legs, and not a wobble between them: the hero's (tale_joinery_1). The heart is the same one."""
+    c, yy, xx, cx, y1 = piece(1, 1, 13, 1)
+    def chair(n):
+        for x in (4, 14):                                                     # the two at the back
+            n.rect(x, 19, x + 1, y1 - 3, C('pale', 3)); n.rect(x + 1, 19, x + 1, y1 - 3, C('pale', 1))
+        n.rect(9, 19, 11, y1, C('pale', 4)); n.rect(9, 19, 9, y1, C('pale', 5)); n.rect(11, 19, 11, y1, C('pale', 2))      # and the one at the front
+        n.rect(5, 23, 14, 24, C('pale', 3)); n.rect(5, 24, 14, 24, C('pale', 1)); n.rect(9, 22, 11, 25, C('pale', 4))
+        for x in (4, 14):
+            n.rect(x, 1, x + 1, 12, C('pale', 5)); n.rect(x + 1, 2, x + 1, 12, C('pale', 3))
+        for y, t in ((2, 5), (3, 4), (4, 4), (5, 4), (6, 2), (9, 4), (10, 2)):
+            n.rect(6, y, 13, y, C('pale', t))
+        for y, t in ((12, 3), (13, 4), (14, 4), (15, 4), (16, 5), (17, 3), (18, 2)):
+            n.rect(2 + (y < 14), y, 17 - (y < 14), y, C('pale', t))
+        n.map(8, 3, ['k.k', 'kkk', '.k.'], {'k': C('cocoa', 1)})
+    lay(c, chair, line=('cocoa', 0))
+    return stand(c, 1, 1)
+
+
 def cradle():
     """The best joints in the house, and nobody has ordered it. The quilt is new."""
     c, yy, xx, cx, y1 = piece(2, 1, 12)
@@ -1431,7 +1450,7 @@ def pole_lamps():
 
 def tomases():
     benches, desks = [bench_joiner(i) for i in range(4)], [desk_bills(i) for i in range(4)]
-    return {'stairs_nowhere': stairs_nowhere(), 'bench_joiner': stand([c for c, _ in benches], 4, 1, flame=benches[0][1], reach=88), 'board_tools': hang(board_tools(), 4), 'window_hearts': window_hearts(), 'doors_leaning': doors_leaning(), 'chair_three': chair_three(), 'cradle': cradle(),
+    return {'stairs_nowhere': stairs_nowhere(), 'bench_joiner': stand([c for c, _ in benches], 4, 1, flame=benches[0][1], reach=88), 'board_tools': hang(board_tools(), 4), 'window_hearts': window_hearts(), 'doors_leaning': doors_leaning(), 'chair_three': chair_three(), 'chair_tomas': chair_tomas(), 'cradle': cradle(),
             'stove_belly': stand([stove_belly(i) for i in range(4)], 1, 1, flame=[12, 33], burns='hearth'), 'bed_logs': bed_logs(), 'covers_logs': covers_logs(), 'shavings': shavings(), 'bed_shavings': bed_shavings(), 'covers_shavings': covers_shavings(),
             'desk_bills': stand([c for c, _ in desks], 2, 1, flame=desks[0][1]), 'pole_lamps': pole_lamps()}
 

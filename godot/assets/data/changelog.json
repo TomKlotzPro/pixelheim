@@ -1,6 +1,56 @@
 {
   "releases": [
     {
+      "version": "0.537.0",
+      "date": "2027-01-02",
+      "codename": "Made by You",
+      "notes": [
+        "The trades go by the hand now: no list, and nothing to count. At Hilda's anvil you draw the iron out at the right colour, strike where she taps and drown it at cherry; it takes a minute, and the piece is as good as your hand was",
+        "Every counter, anvil and workbench leads to the same bench. What you can make hangs on its wall, what you can't yet is drawn there in chalk; you pick the grip and the bath, and a piece made well once is made again as last time, with one key",
+        "A superb piece may be given a name, and every piece remembers who made it",
+        "Garrick teaches you the rock: ask it with the small hammer, follow the ring along the seam, then drive each wedge in from as high as its white bands say. When he shouts, step back. And now and then something has been asleep in there for a very long time",
+        "Bertil teaches you the tree: it falls where you said if you cried out in time, and on somebody's fence if you didn't. One laid over a stream is a bridge for good, and by each stump you may plant a young one",
+        "Gudrun has set up her trestle before the guildhall: the plane in one breath, the saw on the line, the tenon turned the right way. Bows, staffs and some of the bucklers are hers now, out of the ash, the oak, the fir and the yew you felled",
+        "Four trades, three steps in each, and every step is a piece made for somebody: a share for Bram's plough, a chair to Old Tomas's measure, a beam for the wall nobody was allowed to touch. Once made they stay where they were put, and you can go and look",
+        "On the burnt land by the road, five pegs wait for five trees. They grow with the days, the ground mends round them, and one morning there are people sitting there",
+        "Your book has a page for each trade: whoever teaches it, the seals they pressed for you, what you made and what you came upon",
+        "In the Ashes Hilda has no walls yet, and her fire burns all the same between the fallen stones: the first piece can be made there",
+        "A game already begun loses nothing: every recipe you knew is still yours, the levels you had are steps already taken, and the joiner's trestle knows what you knew at the forge"
+      ]
+    },
+    {
+      "version": "0.536.0",
+      "date": "2027-01-02",
+      "codename": "Eight Isles, No Address",
+      "notes": [
+        "You can have a boat of your own. Once the Tidecaller is beaten, ask Brin the harbourmaster at Saltmere about the one that has been sold four times and is back by breakfast: no mast, no sail, one oar, and the rest is yours to find",
+        "She sails with the keys you walk with, and with the wind: have it at your back and she flies. Run her in to any shore and step out; her sail is rolled up while you are gone. Your animal takes the bow, and nobody was asked",
+        "South of the bay lies the Offing: open water as far as the haze, eight isles that go on your chart as you find them, dolphins who race whoever keeps going, and reefs, which don't",
+        "On the Isle of Lost Letters the sea gives back the post it took. Pick it up between two waves, have Constance weigh it, and carry it, fifty years late, to people who had stopped waiting",
+        "Six pirates have retired to Port Slippers. They play bowls, the jack is a pig who is asleep, and they are one short",
+        "Undertow is a village at the bottom of the sea, and twice a day the sea goes out of it. Walk its streets, shut its windows, and be gone when the bell rings",
+        "Of an evening the young puffins of the Stacks leave home and walk towards the wrong light. Signe has a box that holds ten. At dawn you throw them off the cliff, which is all they wanted",
+        "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast",
+        "From eight to midnight the boats of the night market tie up together at the Isle of Lanterns. Money is no use there: you pay with a story, and every one of them is something you did",
+        "Anselm has mapped this sea eleven hundred times, and his own isle is never where he put it. He has suspected the sea, his ruler and his wife. Borrow his oar, and scratch where the goats are looking",
+        "Nobody lives on the Far Isle, but it has a post box, and somebody rows out of the haze every day to empty it. In nine years there has never been anything in it",
+        "The sea has its weather, its swell and its nights, a lamp at the mast and a buoy that rings when you brush it. Close the game out there and you wake on the last shore, with the boat beside it"
+      ]
+    },
+    {
+      "version": "0.535.2",
+      "date": "2027-01-02",
+      "codename": "Cut Stone",
+      "notes": [
+        "Mirelle has walls at last: a stone house by the river, and behind its door a strongroom whose chests fill with what you put in",
+        "Put in or take out the sum you like: slide the coin along its line, and the page says what stays in your purse",
+        "The ground under your feet is drawn by our own hand, to the last tile: cliffs cut in steps, banks of earth and stone, and the snow that lies over them in winter",
+        "A lent hand is better paid in the Hamlet and the Village: a superb job brings in fifty gold, then eighty",
+        "Maren says it herself from your first name on: her letter has waited fifty years, and can wait until you've had supper",
+        "What the village buys with the share you leave it is always in sight: a bench before the bank, a house for the doves by the farm"
+      ]
+    },
+    {
       "version": "0.535.1",
       "date": "2027-01-02",
       "codename": "Reeds and Feathers",

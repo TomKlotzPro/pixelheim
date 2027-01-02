@@ -406,12 +406,14 @@ func _house_interact(cell: Vector2i) -> void:
 	var cost := Town.workbench_cost()
 	if _tile_in_hand(cell) == "shelf" and not GameState.settlement.house.get("workbench", false) \
 			and GameState.pack.gold >= cost and not _asked_twice("workbench"):
-		world.messages.flash(Controls.say(Text.t("A workbench for this shelf: %d gold. It counts as a trade level more when you craft at home. Press {key:interact} again to buy it.") % cost))
+		world.messages.flash(Controls.say(Text.t("A workbench for this shelf: %d gold. What you made well once, you can make again here. Press {key:interact} again to buy it.") % cost))
 		return
 	var result := GameState.household.house_interact(cell, _tile_in_hand(cell))
 	if result.has("text"):
 		world.messages.flash(result["text"])
-	if result.has("panel"):
+	if result.get("panel", "") == "workbench":
+		world.screens.open_bench(BenchScreen.at_home_trades())
+	elif result.has("panel"):
 		var screen := preload("res://scripts/home_screen.gd").new()
 		screen.mode = result["panel"]
 		world.add_child(screen)
@@ -498,13 +500,15 @@ func _sleep_at_inn(cell: Vector2i, until := 0) -> void:
 	world.crossing.sleep_through(GameState.upkeep.rest_at_inn.bind(until), cell, world.stage.dream, until)
 
 
-## A station faced (E at them was silent, and nothing in the room
-## said crafting is at the counter): a forge, an anvil or a cauldron opens
-## its keeper's counter on the Craft tab, that trade's recipes; the inn's
+## A station faced: a forge or an anvil is its trade's bench; the cauldron,
+## whose trade isn't open yet, its keeper's counter on the Craft tab; the inn's
 ## hearth, which cooks nothing a hero can, says where the stew is brewed.
 func _station(cell: Vector2i) -> void:
-	if _station_at(cell) == "hearth":
+	var job := _station_at(cell)
+	if job == "hearth":
 		world.messages.flash(Text.t("Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."))
+	elif Trades.is_open(job):
+		world.screens.open_bench([job])
 	else:
 		interaction.talks.open_shop("Craft")
 
@@ -542,17 +546,23 @@ func _open_projects(_cell: Vector2i) -> void:
 
 ## The ledgers lying open on a desk, by what E opens there: the
 ## village's on its table in the hall ("hall"), and Mirelle's on her
-## counting table by it once she's settled ("bank"); their cells.
+## counting table by it once she's settled, then on her counter ("bank");
+## their cells.
 func _ledgers() -> Dictionary:
 	if world.map.id == "town_hall":
 		return {"hall": RoomArt.placed(world.map.id + world.map.variant, "desk")}
-	if world.map.id == "town" and GameState.holdings.is_settled("settler_mirelle"):
+	if world.map.id == Town.BANK:
+		return {"bank": RoomArt.placed(Town.BANK, "counter_bank")}
+	if world.map.id == "town" and GameState.holdings.bank_at_table():
 		return {"bank": Town.bank_desk()}
 	return {}
 
 
-## Which ledger E meets facing `cell`, "" for none.
+## Which ledger E meets facing `cell`, "" for none: over the counter from Mirelle it is
+## her they speak to, and she opens it herself when she has no other word for them (Talks.meet).
 func _ledger_at(cell: Vector2i) -> String:
+	if _served_over(cell):
+		return ""
 	var ledgers := _ledgers()
 	for kind: String in ledgers:
 		if (ledgers[kind] as Rect2i).has_point(cell):
@@ -568,11 +578,11 @@ func _open_ledger(cell: Vector2i) -> void:
 		open_bank()
 
 
-## Mirelle's bank, from her table or a word with her: a wing paid for goes up as
+## Mirelle's bank, from her table, her counter or a word with her: a wing paid for goes up as
 ## it closes.
 func open_bank() -> void:
 	var bank := preload("res://scripts/bank_screen.gd").new()
-	bank.tree_exited.connect(world.stage.after_board)
+	bank.tree_exited.connect(world.stage.after_bank.bind(BankScreen.laid(world.map.id)))
 	world.add_child(bank)
 	world.hud.hint("bank")
 

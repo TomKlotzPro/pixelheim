@@ -71,4 +71,8 @@ const vec3 INK_SAND[6] = vec3[6](
 	vec3(0.906, 0.780, 0.561),
 	vec3(0.953, 0.863, 0.667),
 	vec3(0.992, 0.945, 0.812));
+// What the ground's plan (assets/world/ground.png) tells each ground by.
+const vec3 PLAN_GRASS = vec3(0.518, 0.725, 0.294);
+const vec3 PLAN_DIRT = vec3(0.788, 0.627, 0.341);
+const vec3 PLAN_SAND = vec3(0.906, 0.780, 0.561);
 #endif

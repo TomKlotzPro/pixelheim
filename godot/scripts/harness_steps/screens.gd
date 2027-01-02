@@ -143,7 +143,7 @@ func step_inventory() -> void:
 	if flags.has("heavy"):
 		_overload()
 	world.screens.open_inventory()
-	# `--tab <name>` opens another tab by its key (craft, potions...): by name,
+	# `--tab <name>` opens another tab by its key (trades, potions...): by name,
 	# so a tab removed later fails the flow instead of wrapping it to All.
 	if flags.has("--tab"):
 		var index := InventoryScreen.TABS.map(func(tab: Array) -> Variant: return tab[0]).find(flags.value("--tab"))
@@ -243,10 +243,13 @@ func step_home() -> void:
 		world.add_child(page)
 		await h.get_tree().create_timer(0.3).timeout
 		return
+	GameState.pack.items.merge({"potion_hp": 4, "gem": 1, "letter_hale": 1})
 	# The workbench fitted, as the shelf's E does: without it a craft is refused (trade.at_station).
 	if mode == "workbench":
 		GameState.settlement.house["workbench"] = true
-	GameState.pack.items.merge({"potion_hp": 4, "gem": 1, "letter_hale": 1})
+		world.screens.open_bench(BenchScreen.at_home_trades())
+		await h.get_tree().create_timer(0.3).timeout
+		return
 	var screen := preload("res://scripts/home_screen.gd").new()
 	screen.mode = mode
 	world.add_child(screen)

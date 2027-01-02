@@ -1,0 +1,8 @@
+# The Far Isle's box (features/isle_far): its flows, as in tools/flows.txt.
+# The first letter read, one line of three written back, and nothing more today.
+far-answered | --map offing --at 103,113 --day 3 --hour 11:00 --walk u --keys e,wait,e,wait,e,wait,down,wait,e,wait,e,wait,e,wait | open=none far=1.empty | travel
+# The last, the stamp that isn't glass, and who sent it, in the haze.
+far-last | --map offing --at 103,113 --day 4 --hour 11:00 --far 3 --walk u --keys e,wait,e,wait,e,wait,e,wait,e,wait,e,wait,down,wait,e,wait,e,wait,e,wait,e,wait | open=none far=4.empty.waves | travel
+# And the days after; at dawn one meets them.
+far-after | --map offing --at 103,113 --day 12 --hour 11:00 --far 4 --walk u --keys e,wait,e,wait | open=none far=4.empty | travel
+far-dawn | --map offing --at 104,114 --day 12 --hour 06:00 --far 4 --wait 3 | open=none far=4.full.waves | travel

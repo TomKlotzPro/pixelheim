@@ -1,7 +1,7 @@
 extends GutTest
 ## Bridges cross the water (PIX-235, PIX-236). The web drew a bridge as one
 ## sprite whatever lay round it, so its maps laid spans along a river, out to
-## an island and over a road; Shade's planks run the way PunyTerrain reads
+## an island and over a road; the planks run the way PunyTerrain reads
 ## the span, over the river drawn beneath them. On every map, the village at
 ## every age: a bridge's planks run from walkable land to walkable land, with
 ## water off both its sides and none of its planks on dry ground, and the
@@ -28,10 +28,15 @@ func _maps() -> Array[MapData]:
 	return out
 
 
-## Every cell the hero can walk to from the map's spawn.
+## Every cell the hero can walk to from the map's spawn, and on the Offing from where
+## the boat puts one ashore.
 func _reachable(map: MapData) -> Dictionary:
-	var seen := {map.spawn: true}
 	var queue: Array[Vector2i] = [map.spawn]
+	for isle: Dictionary in Offing.ISLES.values() if map.id == Offing.MAP else []:
+		queue.append(isle["landings"][0])
+	var seen := {}
+	for cell in queue:
+		seen[cell] = true
 	while not queue.is_empty():
 		var cell: Vector2i = queue.pop_back()
 		for step: Vector2i in SIDES:
@@ -103,6 +108,8 @@ func test_every_dock_runs_out_from_a_bank_the_hero_reaches() -> void:
 		for span: Array in _spans(map, "dock"):
 			docks += 1
 			var at: Vector2i = span[0]
+			if map.id == Offing.MAP and Offing.isle_at(at) == "lanterns":
+				continue  # the night market: rafts tied in a ring, out from no bank
 			var axis := PunyTerrain.span_axis(map.grid, at)
 			# A pier's head (PIX-521): the cells at its far end whose planks run
 			# across it, the stem's own end and one either side of it.

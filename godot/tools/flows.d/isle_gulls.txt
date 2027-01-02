@@ -1,0 +1,21 @@
+# The Puffin Stacks (features/isle_gulls): their flows, as in tools/flows.txt.
+# Signe asks, and yes puts the night in the journal.
+gulls-asked | --map offing --at 145,17 --day 3 --hour 11:00 --tale isle_gulls --talk-to signe --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=isle_gulls:night.* open=none | travel story
+# Put off, nothing is begun.
+gulls-later | --map offing --at 145,17 --day 3 --hour 11:00 --tale isle_gulls --talk-to signe --keys e,wait,e,wait,down,down,wait,e,wait,e,wait | tale= open=none | travel story
+# Asked again by day she gives the hero supper, and it is dark after it, with ten of them out.
+gulls-supper | --map offing --at 145,17 --day 3 --hour 11:00 --tale isle_gulls:night --gulls supper --wait 1 | gulls=out.10:box.0:.* open=none | travel night
+# A night half done, the lamps lit.
+gulls-night | --map offing --at 141,18 --day 3 --hour 21:30 --tale isle_gulls:night --gulls lamps,some:4 | gulls=out.6:box.4:.* open=none | travel night
+# E at the stone with a full box: the morning on the cliff, one gone with the next E.
+gulls-dawn | --map offing --at 143,21 --day 3 --hour 23:30 --tale isle_gulls:night --gulls some:10 --walk d --keys e,wait,wait,wait,wait,e,wait | gulls=out.0:box.10:.*:cliff.1 | travel night
+# Esc lets the rest go together: morning, nine flown, one who stayed, and Signe to see.
+gulls-flown | --map offing --at 143,21 --day 3 --hour 23:30 --tale isle_gulls:night --gulls some:10,dawn --keys wait,esc,wait,wait,wait,wait --wait 2 | tale=isle_gulls:count.* gulls=out.0:box.0:flown.9:back.0:mate.* open=none | travel night story
+# She chalks it up, and it is told.
+gulls-told | --map offing --at 145,17 --day 4 --hour 9:00 --tale isle_gulls:count --talk-to signe --keys e,wait,e,wait,e,wait | tale=isle_gulls:told open=none | travel story
+# Another night, once told: they are out again.
+gulls-again | --map offing --at 141,18 --day 9 --hour 21:30 --tale isle_gulls:told --gulls nights:1,mate,some:2 | gulls=out.8:box.2:flown.9:back.9:mate.* | travel night
+# The slate at home, and E reads it.
+gulls-slate | --map town --town-tier 3 --at 20,27 --day 30 --hour 11:00 --gulls nights:2 --keys e,wait | gulls=.*flown.18:back.18.* open=none | town travel
+# Stood at the end of the queue the hero is in it, and it moves up.
+gulls-queue | --map offing --at 147,19 --day 3 --hour 11:00 --tale isle_gulls --wait 2.5 | gulls=.*:queue.[45] open=none | travel
