@@ -6593,6 +6593,14 @@ msgid "A great wheel stands over Blackiron's mine. It hasn't turned for a long t
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A hand on Wren's horse, or on any of the farm's animals, leaves a heart over it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A herb or a reed asked for no longer grows under a bush, and the Relics of the Five, once followed, say where to go"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A hero already past a road finds it open"
 msgstr ""
 
@@ -6782,6 +6790,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A plant or a find hidden just behind you is picked up as you walk past"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A plate Perrine sends back is cooked again at her own oven, two steps away. By day, a camp's fire is cooked on in daylight"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7393,6 +7405,10 @@ msgid "Behind a tree, a wall or a troll, you are hidden for good: a thin line of
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Behind the forge there is a stair the old kings cut. It is barred until the story has been told to its end. After that, go up and see"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Behind the scenes: a new part of the game can now live in a single folder that plugs itself in, instead of touching seven shared files; the lamps are the first to move"
 msgstr ""
 
@@ -7490,6 +7506,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Blackiron is mining country: rock faces shored with timber, ore carts, winches, spoil heaps and rails laid between the workings"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Blackiron works by night. Its furnace is never let out: from the road one sees the iron run to the moulds, white, then red, then black, and the founder wheel his slag to the heap. The miners have hung their washing out, and have one apple tree, watered by rota"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9065,7 +9085,15 @@ msgid "From the day you are the mayor's right hand, the village gives you your p
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "From the hill and from the summit, the land lies in its season, white in winter, red in autumn. So does the story's last night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "From the next day the hall is whole again, lit at night, its feast laid"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From the road, before the gate, the village is seen as it is at that very minute: who is at the well, who has gone in"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9489,6 +9517,10 @@ msgid "INKED: every living thing's outline now seals its corners in near-black -
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "If you beat the three slimes before Sela asked for them, she counts them. So does anybody who asks for foes you have just sent packing"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Impact"
 msgstr ""
 
@@ -9634,6 +9666,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "In the sea cave, water you can wade is clear to its bed, and water that bars the way is dark and foams. In the mine, an arrow shows where a cart will go before you push it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "In the village and on the roads, some fifty things have been moved so that none stands on another, and a chest, a purse or a slate is always there to be seen"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10410,6 +10446,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Next Steps"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Night Shift"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13449,6 +13489,10 @@ msgid "The camps of the wild lands are lived in: one sits by the fire, one keeps
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The castle flies a flag of its own, its stained glass is dark at night, and the great hill turns white with the snow"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The castle has a room for them, behind the door in the west wall of the hall: a place of its own for each, by the fire, on a perch or on the best rug. E asks one along; the others rest and go on learning"
 msgstr ""
 
@@ -13638,6 +13682,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The first hour trips you less: the arrow stands over the well, E reaches whoever is corner to corner, and the first errands are said in fewer words"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The first morning in a house of your own, something smells of warm bread"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14146,6 +14194,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The pad's Back button opens the dock's menu with a line chosen: every screen, and skills four to six, so a pad player can spend points and reach everything"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The page for a new rank waits for the end of the fight, one Esc is enough to leave a cauldron or an anvil, and E shows the answers when none is chosen yet"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -15021,6 +15073,10 @@ msgid "Under the hood, the pacing model follows each villager's quests in the or
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Under the mountain, the Kings' Vault has a king to a floor, and each left it to his own taste. The first had himself carved, not to scale. The second trusted four people. The fourth died of a cold. Nobody has lit the fifth's lamps since"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Under the village's south-east tower, on a small knoll, a signpost and a cat mark the very spot the title's picture is seen from. Press E there: the valley has your hour and your village as it is now, and time goes by while you stay."
 msgstr ""
 
@@ -15330,6 +15386,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "When the point left to spend is for a seal, the Stats page opens on it"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "When you talk to somebody, you stand half a step back, and nobody is hidden any more"
 msgstr ""
 
 #: assets/data/changelog.json
