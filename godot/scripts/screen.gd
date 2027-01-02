@@ -88,6 +88,9 @@ func _ready() -> void:
 
 
 func _let_keys_in() -> void:
+	# Its world left under it, a tick before both are gone.
+	if not is_inside_tree():
+		return
 	var late := Engine.get_physics_frames() - _hears_at
 	if late >= 0 and not Input.is_anything_pressed() or late > HELD_MOST * Engine.physics_ticks_per_second:
 		_hears_at = 0
@@ -237,6 +240,9 @@ func close() -> void:
 ## units a frame there (PIX-616; until then the whole world was built in
 ## the reload's one long frame, over half a second of a still picture).
 func reload_world() -> void:
+	var world := get_tree().current_scene as World
+	if world != null and world.arrival != null:
+		world.arrival.over = true
 	await _cover_world()
 	get_tree().paused = false
 	get_tree().reload_current_scene()

@@ -573,6 +573,29 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		world.free()
 
 
+## Another hero taken up from Saves while a door still waited on its map: they
+## were sent on through it, and saved on its other side.
+func test_a_door_left_waiting_takes_nobody_through() -> void:
+	for how: int in [Passage.DOOR, Passage.DARK]:
+		var world := _world()
+		var place := _map("deepwood")
+		var ahead: HeldAhead = autofree(HeldAhead.new())
+		ahead.view = MapView.new(place, world.actors)
+		world.arrival._ahead = ahead
+		var was: Array = [GameState.world.map_id, GameState.world.cell]
+		var over: Array = []
+		var run := func() -> void: over.append(await world.go(place, THERE, how))
+		run.call()
+		await wait_seconds(0.4)
+		world.arrival.over = true
+		ahead.drawn = true
+		await wait_seconds(0.3)
+		assert_eq(over, [false], "%d: nobody came" % how)
+		assert_eq([GameState.world.map_id, GameState.world.cell], was, "%d: nor is anybody kept there" % how)
+		world.arrival._ahead = null
+		world.free()
+
+
 ## A treat given on the animal's page left the Menu's « +1 » standing, and a
 ## click on it found nothing (Tom): what waits is counted again as a page is left.
 func test_what_waits_is_counted_again_as_a_page_is_left() -> void:

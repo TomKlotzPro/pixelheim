@@ -14,6 +14,10 @@ var ahead_frames := 0
 ## The map a door leads to, being drawn ahead (MapAhead), until it is shown
 ## (_draw_map) or the world goes elsewhere.
 var _ahead: MapAhead
+## The world is being left for good (Screen.reload_world): nobody arrives in it
+## any more. The game may have another hero in hand by now, and a door the last
+## one had opened brought them through it, and saved them there.
+var over := false
 ## The drawing of the place left, hidden, for a frame of an arrival under
 ## cover.
 var _left: MapView
@@ -362,6 +366,8 @@ func _held_frame(how: int) -> void:
 	if how != Passage.GATE:
 		world.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().process_frame
+	if over or not is_inside_tree():
+		await tree_entered  # It never is again: what is left of the arrival goes with the world.
 
 
 ## Walked through the village's gate onto `next`: the hero, who walks with

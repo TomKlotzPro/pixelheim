@@ -86,6 +86,8 @@ func go(place: MapData, arrival: Vector2i, how: int, turning := Callable()) -> b
 			how = Passage.DOOR
 	var there := [false]
 	var arrive := func() -> void:
+		if world.arrival.over or not is_inside_tree():
+			return
 		if turning.is_valid():
 			turning.call()
 		world.map = place
