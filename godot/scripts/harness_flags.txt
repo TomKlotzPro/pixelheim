@@ -52,6 +52,7 @@ told |  | with title: its painting at dawn, as a hero whose story is over sees i
 fades |  | doors dissolve and the screen fades through the dark (harness runs cut at once); the report adds change= (dissolve, dark or cut: PIX-269) and dark= (PIX-238)
 ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a player's is (PIX-616; harness runs draw it at once); the report adds ahead= (the frames it took)
 --dissolve-at | <s> | with fades: a door's dissolve held s seconds in (of its 0.25), for the shot (PIX-269)
+--iris-at | <0-1> | with fades: the circle of night between two places held this far shut as it opens, for the shot
 reentry |  | every outdoor map entered twice, first visit then back again: REENTRY lines with what each took (ms) and the memory kept, then BESIDE lines: each drawn beside the hero's map, its plan and build part by part (PIX-269) | reentry | 10
 --story | <id> | a story scene from assets/data/story.json over the world | story | 20
 credits |  | with --story: the scene begun at its credits' first page; the report adds credits= (PIX-253 step 10)
@@ -176,7 +177,7 @@ rollaway |  | with fight: after it the hero rolls twice away from the foe, as th
 ontell |  | with fight: once a foe's trick shows its mark (a loud one's arm, a reloading gunner's clock), the hero stands a row over that foe, on its mark (PIX-667) | ontell | 687
 flee |  | run for the map's first way out mid-fight (PIX-232) | flee | 690
 chapter |  | chapter cards on (harness runs skip them otherwise): the card of the chapter the story is at, as the world shows it once free, waited for until its page is whole; the report adds chapter= and rose= (PIX-253 step 2) | chapter | 700
-loading |  | the table a world started over is built under, raised and held: the storm lantern over the painting of the chapter the story is at, and its name | loading | 702
+loading |  | the table a world started over is built under, raised and held: the storm lantern over the painting of the chapter the story is at, and its name; with title, the one on the way there: the lantern alone in the dark | loading | 702
 waiting |  | the lantern of a long wait swinging over the world, where the HUD leaves the foot of the screen bare | waiting | 703
 --keys | <k,k> | real key presses, one at a time, at whatever the run opened (e, esc, space, enter, w, a, s, d, j to strike, 1 for the first skill...; h to drink a potion, a pad's back, pad_up, pad_down, pad_left, pad_right, pad_a, pad_b, pad_x, pad_r3, and pad_pgup, pad_pgdn for its right stick, PIX-487; wait: half a second with no key, PIX-486) | keys | 710
 --drag | <x,y/x,y> | the mouse pressed at the first of those points of the canvas, moved to the others and let go at the last (one point is a click; `hold` for the last: kept in the hand, for a picture) | drag | 712

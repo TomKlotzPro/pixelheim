@@ -344,7 +344,7 @@ func _gone(who: String) -> bool:
 	return not is_instance_valid(_cast[who]) or _cast[who].is_queued_for_deletion()
 
 
-## The darks a fade runs on (Crossing._fade_rect) still up over `world`.
+## The darks a fade runs on (Iris) still up over `world`.
 func _darks(world: ModeWorld) -> int:
 	return world.hud.root.get_children().filter(func(node: Node) -> bool:
 		return node.has_meta("fade") and not node.is_queued_for_deletion()).size()

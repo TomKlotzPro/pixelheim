@@ -27,7 +27,7 @@ For anything drawn large (a portrait, a plate, a loading picture) the reference 
 - No ruled line where a thing meets the ground, no box round it, no pattern repeating side by side, nothing doubled or mirrored.
 - A house's last stones sit uneven and weeds lean on them (`masonry.rooted`), but never before its step.
 - A dark skin gets the same eyes, lips and teeth as every other: never a caricature.
-- A villager's mouth is closed and quiet. `tools/hand/folk.py` makes the glad one (with the hero, at a festival) and the grave one (the Night of Ash) from it, and `sit` in `folk_looks.py` adds the seated frames.
+- A person's face is quiet: tall dark eyes, no mouth, no brow but an old one's, a breath of cheek, hair in few large locks. How it is typed: the top of `tools/hand/folk.py`, which makes the glad, grave and sleeping faces from it.
 
 ## The scale, all to one
 

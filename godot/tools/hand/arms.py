@@ -182,7 +182,7 @@ def held(kind, h, angle, lead, sheathed=False):
     while True:
         c = Cel(rig.CELL, rig.CELL)
         draw(c, h, way(angle), lead, long, sheathed)
-        c.outline()
+        c.softly()
         if inside(c):
             return c
         long -= 1
@@ -332,13 +332,13 @@ def weapon(kind, facing, column):
         if kind == 'crossbow':
             c = Cel(rig.CELL, rig.CELL)
             lay_stock(c, [(12, y), (30, y)], [(26, y - 5), (29, y - 3), (30, y), (29, y + 1)])
-            c.outline()
+            c.softly()
             return c
     elif swung(kind, act):
         if kind in SHOT:
             c = Cel(rig.CELL, rig.CELL)
             (bow if kind == 'bow' else crossbow)(c, p)
-            c.outline()
+            c.softly()
         else:
             angle = SLANT.get((facing, act, frame), p['angle']) if kind in ('greatsword', 'spear') else p['angle']
             c = held(kind, p['hand'], angle, lead if kind != 'scythe' else inward(facing, angle))
@@ -354,7 +354,7 @@ def weapon(kind, facing, column):
     elif kind == 'crossbow':
         c = Cel(rig.CELL, rig.CELL)
         slung_crossbow(c, p)
-        c.outline()
+        c.softly()
         return rig.turned(c, p)
     else:
         pts = slung(p)
@@ -362,7 +362,7 @@ def weapon(kind, facing, column):
     c.line(*pts[0], *pts[-1], C('plaster', 4))
     m = rig.limb(pts, 2)
     c.fill(m, 'timber', 3 + (m & ~move(m, 1, 0)).astype(int))
-    c.outline()
+    c.softly()
     return rig.turned(c, p)
 
 
@@ -483,7 +483,7 @@ def shield(shape, facing, column):
     if p['action'] in ('roll', 'reach'):  # crouched, it stands on the ground
         y = min(y, rig.GROUND - 2 - h + h // 2)
     c.map(x - w // 2, max(2, y + 1 - h // 2), rows, S)
-    c.outline()
+    c.softly()
     return c
 
 

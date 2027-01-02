@@ -6,37 +6,39 @@ HOMES = {}
 # A brown cap, a grey beard, a coat the colour of the weather: he came here not to be noticed. The feather was a present.
 HOMES['home_frost_hermit'] = dict(
     nightcap=(5, 'glacier'),
-    build='bent', skin='tan', H=('ash', 5), A=('slate', 3), C=('umber', 2), X=('hide', 3), drop=4, sit='talk',
+    build='bent', skin='tan', H=('ash', 5), A=('slate', 3), C=('umber', 2), X=('hide', 3), drop=5, sit='talk',
     head=(R('''........R....
                ....XXxxR....
                ...XXxxxrz...
                ..XXxxxxrzz..
                ..XxxxxxxzZ..
                ..zXzxzxzxZ..
+               ..Hfffffffj..
                ..Hf^fff^fj..
-               ..HfefffefJ..
-               .HHpfFffpjjJ.
-               .HHHhhhHhhjJ.
-               .HhhhmmhhhjJ.
+               ..hfefffefj..
+               .HHpffFffpjJ.
+               .HHHHsffHhjJ.
+               .HhHhhhhhhjJ.
                .HHhhhhhhhjJ.
                ..HhhHhhjjJ..
                ...HhhhhjJ...
                ....HhjjJ....'''),
-          R('''...R.........
-               ...RXXxx.....
-               ..XrXxxxz....
-               .XXrxxxxxz...
-               .XxxxxxxxzZ..
-               .zXzxzxzxzZ..
-               ..HhjffF^ff..
-               ..HhjsffefF..
-               ..HhhjpfffF..
-               ..HhhhHHhhh..
-               ...hhhhhmmh..
-               ...HhhhhhhhH.
-               ....hHhhhhhj.
-               .....hhhhhj..
-               ......hhjj...'''),
+          R('''...R........
+               ...RXXxx....
+               ..XrXxxxz...
+               .XXrxxxxxz..
+               .XxxxxxxxzZ.
+               .zXzxzxzxzZ.
+               ..Hhhhhhfff.
+               ..Hhhhjff^f.
+               ..hhfFssfeff
+               ..Hhhj.sffp.
+               ..HhhHHhsff.
+               ...hhHHhhhh.
+               ...HhhhhhhhH
+               ....hHhhhhhj
+               .....hhhhhj.
+               ......hhjj..'''),
           R('''....R........
                ....RXxx.....
                ...XrXxxxz...
@@ -45,10 +47,11 @@ HOMES['home_frost_hermit'] = dict(
                ..zXzxzxzxZ..
                ..HHhhhhhjJ..
                ..HhhHhhjhJ..
-               ..HhhhhjhjJ..
+               ..HhhjhhjhJ..
                ..hHhhjhhjJ..
-               ...hhhhhjJ...
+               ...hhjhhjJ...
                ....hhjjJ....
+               .............
                .............
                .............
                .............''')))

@@ -90,6 +90,7 @@ func _person(cell: Vector2i) -> void:
 	body.add_child(shape)
 	body.position = MapView.center(cell)
 	body.body = shape
+	body.add_to_group("npcs")
 	add_child_autofree(body)
 
 
@@ -171,9 +172,28 @@ func test_a_person_walked_into_a_moment_is_passed() -> void:
 	for side: int in [-1, 1]:
 		_thing(PERSON + Vector2i(-1, side))
 	assert_eq(await _step(PERSON + Vector2i.LEFT, Vector2(1, 0), Vector2.RIGHT), Vector2.ZERO, "no room to")
+	_hero.moves._round(Vector2.RIGHT, 1.0)
 	assert_eq(_hero.moves._brushing().size(), 1, "past them")
 	_hero.position.x -= 40.0
 	assert_eq(_hero.moves._brushing(), [], "and solid again once clear of them")
+
+
+## A way two cells wide with people standing all across it, two rows of them, and a
+## lamp post among them: the hero who keeps walking comes out the other side.
+func test_a_crowd_lets_the_hero_through() -> void:
+	_solid(Rect2(Vector2(PERSON.x - 1, 0) * 16.0, Vector2(16, 200)))
+	_solid(Rect2(Vector2(PERSON.x + 2, 0) * 16.0, Vector2(16, 200)))
+	for cell: Vector2i in [PERSON, PERSON + Vector2i(1, -1), PERSON + Vector2i(0, -2), PERSON + Vector2i(1, -2)]:
+		_person(cell)
+	_thing(PERSON + Vector2i(1, 0))
+	var moves := StubMoves.new(_hero)
+	for at: float in [-8.0, 0.0, 7.0, 12.0]:
+		_hero.position = MapView.center(PERSON + Vector2i(0, 2)) + Vector2(at if at > -3.0 else 0.0, 0)
+		await wait_physics_frames(2)
+		(_hero as StubHero).held = Vector2.UP
+		for i in 150:
+			moves.walk(1.0 / 60.0)
+		assert_lt(_hero.position.y, MapView.center(PERSON + Vector2i(0, -2)).y, "%s px off the way's middle: past them all in two seconds and a half" % at)
 
 
 ## The walk itself round a thing, tick by tick: no jump, and let go of the keys on

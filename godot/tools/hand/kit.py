@@ -176,6 +176,7 @@ def C(ramp, tone):
 
 
 INK = C('ink', 0)
+EYE, IRIS = C('jet', 0), C('ink', 1)  # a person's eye, a pixel over the other: dark, then softer; `softly` leaves it as it is
 
 
 def shift(code, by):
@@ -333,6 +334,20 @@ class Cel:
     def outline(self, code=INK):
         """The plum line round what stands (one pixel outside the shape)."""
         self.c = np.where(grow(self.a) & ~self.a, code, self.c)
+
+    def softly(self):
+        """The line round a person, then every dark line of theirs in the colour of what it holds: the deepest tone of the matter
+        beside it, one lighter where the light comes from (up, left) if that matter is bright there. An EYE stays as dark as it is."""
+        self.outline()
+        ink, air = self.c == INK, ~self.a
+        best, most = np.full(self.c.shape, -1), np.zeros(self.c.shape)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+            o = move(self.c, dx, dy, -1)
+            light = DAY[np.clip(o, 0, None)].sum(axis=2) / 765.
+            v = np.where(ink & (o >= 0) & (o != INK) & (o != EYE), (.5 if dx and dy else 1) + light * .2, -1)
+            best, most = np.where(v > most, o, best), np.maximum(v, most)
+        lit = (move(air, 1, 0) | move(air, 0, 1) | move(air, 1, 1)) & ~(move(air, -1, 0) | move(air, 0, -1))
+        self.c = np.where(ink & (best >= 0), best // 8 * 8 + (lit & (best % 8 >= 3)), self.c)
 
     def image(self, colours=None):
         out = np.zeros((self.h, self.w, 4), np.uint8)

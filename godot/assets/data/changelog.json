@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.534.2",
+      "date": "2027-01-02",
+      "codename": "Quiet Eyes",
+      "notes": [
+        "Everyone in Pixelheim has a new face, and you first: calm eyes, hair in fine locks, softer lines, and a smile when they are glad to see you",
+        "Between two places the dark closes round you like a lantern being carried off, and opens again on the other side: no more brown screen",
+        "What there is only one of in the world can no longer be sold, broken down or dropped by mistake",
+        "Nobody bars your way in a crowd any more: keep walking, and you slip past",
+        "On the lava stones you can hop aslant, and your animal waits for you on the bank",
+        "Two greetings took you for the mayor, who was standing right there: they know better now"
+      ]
+    },
+    {
       "version": "0.534.1",
       "date": "2027-01-02",
       "codename": "Everything in Its Place",

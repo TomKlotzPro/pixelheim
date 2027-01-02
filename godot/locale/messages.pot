@@ -6669,6 +6669,10 @@ msgid "Below a quarter of your health, the health bar beats, and in a fight you 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Between two places the dark closes round you like a lantern being carried off, and opens again on the other side: no more brown screen"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Beyond the Ring"
 msgstr ""
 
@@ -7766,6 +7770,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Everyone has grown up: you, the villagers, the pirates and the skeletons. Each has a build of their own, and the doors fit them"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Everyone in Pixelheim has a new face, and you first: calm eyes, hair in fine locks, softer lines, and a smile when they are glad to see you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9601,6 +9609,10 @@ msgid "Nobody Home"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nobody bars your way in a crowd any more: keep walking, and you slip past"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr ""
 
@@ -9894,6 +9906,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the first night, the burning houses light the square in soft pools: no more lit and dark areas ending in straight lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the lava stones you can hop aslant, and your animal waits for you on the bank"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10482,6 +10498,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Quick wins stack: a pack's kills rise as one float that counts up, not a pile of lines"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Quiet Eyes"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13893,6 +13913,10 @@ msgid "Twin recipes say what they're made from, hero creation names its stats, a
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Two greetings took you for the mayor, who was standing right there: they know better now"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Two more great works at the council table: a muster yard and the royal gardens"
 msgstr ""
 
@@ -14166,6 +14190,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "What there is only one of in the world can no longer be sold, broken down or dropped by mistake"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -42101,10 +42129,6 @@ msgid "Red wool, gold thread, winter fur. And a loop for the satchel, because I 
 msgstr ""
 
 #: assets/data/town.json
-msgid "Regards to the mayor."
-msgstr ""
-
-#: assets/data/town.json
 msgid "Roses in your colours, a basin, a bench under an arch. Once a day it rests you like a night at the inn."
 msgstr ""
 
@@ -42126,6 +42150,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "Salt herring. It keeps till spring. So does the smell."
+msgstr ""
+
+#: assets/data/town.json
+msgid "Say hello to Aldric for me!"
 msgstr ""
 
 #: assets/data/town.json
@@ -44857,10 +44885,6 @@ msgid "Break %s down for good? Do it again to go ahead."
 msgstr ""
 
 #: scripts/counters/salvage_tab.gd
-msgid "Hilda lowers the hammer. \"%s? There's only the one. Tell me again.\""
-msgstr ""
-
-#: scripts/counters/salvage_tab.gd
 msgid "Nothing to break down. Worn gear stays on your back."
 msgstr ""
 
@@ -44930,10 +44954,6 @@ msgstr ""
 
 #: scripts/counters/sell_tab.gd
 msgid "Sold the junk for %dg."
-msgstr ""
-
-#: scripts/counters/sell_tab.gd
-msgid "There's only one %s. Do it again to sell it."
 msgstr ""
 
 #: scripts/counters/sell_tab.gd
