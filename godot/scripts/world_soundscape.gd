@@ -153,15 +153,17 @@ func _soundscape() -> Array[String]:
 		# The packs' crowd bed is the square's talk where they're installed.
 		if world.map.id == "town" and not hushed and not DayNight.is_night(GameState.world.steps) and Sound.takes_of("amb_town").is_empty():
 			out.append("chatter")
-	if Sound.place == "market" and Sound.takes_of("amb_town").is_empty():
-		out.append("chatter")
+	if Sound.place == "market":
+		out.append("chimes")
+		if Sound.takes_of("amb_town").is_empty():
+			out.append("chatter")
 	if burning or world.map.id in ["town_smith", "town_bakery"] or _near_camp_fire():
 		out.append("fire")
 	return out
 
 
 ## The place heard at `cell` of map `map_id`: the night market on the water is one of its own
-## (a murmur and a bard's tune) for as long as it is tied up.
+## (a murmur, glass chimes in its key and the mystical theme) for as long as it is tied up.
 static func heard(map_id: String, cell: Vector2i) -> String:
 	return NightMarket.ISLE if NightMarket.lingers(map_id, cell) else map_id
 

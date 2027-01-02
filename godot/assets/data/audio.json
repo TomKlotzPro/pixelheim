@@ -224,6 +224,7 @@
     "hum_low": {"family": "world", "takes": ["blip/hum_low"]},
     "duck": {"family": "world", "takes": ["sfx/duck"]},
     "shutter": {"family": "ui", "takes": ["sfx/shutter"]},
+    "sail": {"family": "world", "takes": ["sfx/sail"]},
     "bucket_fill": {"family": "world", "takes": ["sfx/drop"]},
     "fish_cast": {"family": "world", "takes": ["sfx/drop"]},
     "fish_bite": {"family": "world", "takes": ["sfx/drop"]},
@@ -473,6 +474,7 @@
     "birds": {"chance": 0.16, "variants": 4},
     "crickets": {"chance": 0.35, "variants": 4},
     "chatter": {"chance": 0.12, "variants": 4},
+    "chimes": {"chance": 0.13, "variants": 4},
     "fire": {"chance": 0.65, "variants": 4}
   },
   "near": {
@@ -584,6 +586,7 @@
     "sfx/crystal": 0,
     "sfx/duck": 0,
     "sfx/shutter": 0,
+    "sfx/sail": 0,
     "music/title": -1,
     "music/town": 1,
     "music/world": -0.5,
@@ -621,6 +624,7 @@
     "ambience/birds": 0,
     "ambience/crickets": 0,
     "ambience/chatter": 0,
+    "ambience/chimes": 0,
     "ambience/fire": 0
   },
   "seasons": {

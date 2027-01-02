@@ -6,16 +6,20 @@ extends Node2D
 ## in the dye's colour) and who looks ahead from her bow.
 
 const CLOTH := "res://assets/world/boat/boat_cloth.png"
+const ROLL := "res://assets/world/boat/furled_cloth.png"
 const DYES := {"sail_lilac": Color(0.64, 0.5, 0.86), "sail_amber": Color(1.0, 0.72, 0.3)}
 ## Her stem's head: how far ahead of her middle and how high over the water.
 const STEM := 31.0
 const HIGH := 13.0
 
-## The dye's own sheet over her sail, under her patch and her postmark (Boat.lay_over).
+## The dye's own sheet over her sail, under her patch and her postmark (Boat.lay_over),
+## and over it rolled up.
 var cloths: Array[Sprite2D] = []
+var rolls: Array[Sprite2D] = []
+## The dye it has, "" for none.
+var sail := ""
 var _head := Sprite2D.new()
 var _shines := Sprite2D.new()
-var _sail := ""
 var _figure := ""
 
 
@@ -29,11 +33,10 @@ func _ready() -> void:
 
 ## The sail and the figure chosen last.
 func wear() -> void:
-	var sail := NightMarket.worn("sail", GameState)
-	if sail != _sail:
-		_sail = sail
-		for cloth in cloths:
-			cloth.texture = load(CLOTH) if sail != "" else null
+	if sail != NightMarket.worn("sail", GameState):
+		sail = NightMarket.worn("sail", GameState)
+		for cloth in cloths + rolls:
+			cloth.texture = null if sail == "" else load(CLOTH if cloth in cloths else ROLL)
 			cloth.modulate = DYES.get(sail, Color.WHITE)
 	var figure := NightMarket.worn("head", GameState)
 	if figure != _figure:

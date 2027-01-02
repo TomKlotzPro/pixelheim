@@ -1,3 +1,4 @@
 # The boat's report field: `field | says`, as the core's
 # (scripts/harness_fields/); its function is `field_boat(report)` in feature.gd.
 boat | the courier's boat: her map and cell, what she does (moored, boards, sails, lands), the way she points (of 16, 0 right and 4 down), her speed and the wind's share of it: offing:86,12:sails:4:158:1.00
+sail | her sail, once she has one: rolled (under its yard, at her moorings), falls, down

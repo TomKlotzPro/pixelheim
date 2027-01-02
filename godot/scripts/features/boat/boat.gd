@@ -49,6 +49,11 @@ const LANDS_S := 0.6
 ## As far as the whole of the jetty's last cell: E fished there, two pixels too far off.
 const REACH := 73.0
 const DRAWN := "res://assets/world/boat/boat.png"
+## At her moorings, her sail rolled under its yard, and the pictures of its fall.
+const FURLED := "res://assets/world/boat/furled.png"
+const FALLS_S := 0.4
+## How long it is let down for, moored, when something of it has changed.
+const SHOWN_S := 4.0
 const SAID := "boat/boat.json"
 ## The view stands off (Player.aloft) and looks on ahead by so much of a second.
 const LOOKS_AHEAD := 0.42
@@ -108,6 +113,12 @@ var home_alone := false
 ## Under mast and sail; and what is laid over that sail (`dress`), by its picture's name.
 var _rigged := true
 var _sewn: Array[String] = []
+## How much of her sail is down, and how long yet it is, moored, to be looked at.
+var sail_down := 0.0
+var _shown := 0.0
+## Whether she is drawn from FURLED now, and both sheets, each with what shines of it.
+var _rolled := false
+var _sheets: Array[Texture2D] = []
 ## The drawing of the map she is mirrored on, and her line of its `afloat`.
 var _mirrored: MapView
 var _line := -1
@@ -244,15 +255,17 @@ func _ready() -> void:
 	for part: Sprite2D in [_shade, _hull, _before, _before_bow, _glass, _rider[0], _rider[1]]:
 		part.region_enabled = true
 		part.centered = false
-	for part: Sprite2D in [_shade, _hull, _before, _before_bow]:
-		part.texture = load(DRAWN)
-	_glass.texture = load(DRAWN.replace(".png", "_lit.png"))
+	for sheet: String in [DRAWN, FURLED]:
+		_sheets.append_array([load(sheet), load(sheet.replace(".png", "_lit.png"))])
+	_draw_from(false)
 	_glass.material = Lights.unshaded()
 	for part: CanvasItem in [_hull, _before, _before_bow, _rider[0], _rider[1]]:
 		part.material = Npc.rim_material()
 	_swell.add_child(_dress)
 	_dress.cloths = lay_over(null)
+	_dress.rolls = lay_over(null, true)
 	dress()
+	_shown = 0.0
 	_shade.modulate.a = 0.3
 	way = _way_of(heading)
 	_pose()
@@ -263,6 +276,7 @@ func _ready() -> void:
 ## chosen for it where it isn't her own picture's, Constance's postmark (LostLetters) and
 ## the hero's own glass.
 func dress() -> void:
+	var had := [_rigged, _sewn.size(), _dress.sail]
 	_rigged = TaleBoat.rigged(GameState)
 	_dress.wear()
 	for piece: String in ["patch_" + TaleBoat.patch(GameState), "late"]:
@@ -270,12 +284,14 @@ func dress() -> void:
 			continue
 		_sewn.append(piece)
 		lay_over(load(DRAWN.replace("boat.png", piece + ".png")))
+	if had != [_rigged, _sewn.size(), _dress.sail]:
+		_shown = SHOWN_S
 	_hang_glass()
 
 
-## A sheet drawn as hers is, over each part that has any of her sail; it goes with them
-## (`_pose`).
-func lay_over(sheet: Texture2D) -> Array[Sprite2D]:
+## A sheet drawn as hers is (as FURLED is, `rolled`), over each part that has any of her
+## sail; it goes with them (`_pose`).
+func lay_over(sheet: Texture2D, rolled := false) -> Array[Sprite2D]:
 	var out: Array[Sprite2D] = []
 	for part: Sprite2D in [_hull, _before, _before_bow]:
 		var laid := Sprite2D.new()
@@ -283,6 +299,7 @@ func lay_over(sheet: Texture2D) -> Array[Sprite2D]:
 		laid.region_enabled = true
 		laid.centered = false
 		laid.use_parent_material = true
+		laid.set_meta("rolled", rolled)
 		part.add_child(laid)
 		out.append(laid)
 	return out
@@ -359,6 +376,8 @@ func _physics_process(delta: float) -> void:
 			if _since >= BOARDS_S:
 				_begin(SAILS if _rigged else DRIFTS)
 				_moored = position
+				if _rigged:
+					Sound.play("sail")
 		DRIFTS:
 			_drift()
 		SAILS:
@@ -370,6 +389,8 @@ func _physics_process(delta: float) -> void:
 				_step_out()
 	if phase != MOORED:
 		_go_with()
+	_shown = maxf(0.0, _shown - delta)
+	sail_down = move_toward(sail_down, float(phase == SAILS or _shown > 0.0), 1.0 if GameState.settings.reduce_motion else delta / FALLS_S)
 	_pose()
 
 
@@ -677,21 +698,27 @@ func _pose() -> void:
 	var said := FigureArt.table(SAID)
 	var cell := Vector2(said["cell"][0], said["cell"][1])
 	var foot := Vector2(said["foot"][0], said["foot"][1])
-	var sail := 0 if phase != SAILS or velocity.length() < 40.0 else 2 if full else 1
+	var rolled := _rigged and sail_down < 1.0
+	if rolled != _rolled:
+		_draw_from(rolled)
+	var sail := 0 if phase != SAILS or rolled or velocity.length() < 40.0 else 2 if full else 1
 	var time := GameClock.played()
 	if not _rigged:
 		sail = BARE
-	var bob := 0 if calm else int(time * 2.4) % int(said["bobs"])
-	var i := (sail * int(said["bobs"]) + bob) * int(said["ways"]) + way
+	var bobs := int(said["bobs"])
+	# The pictures of its fall have no ride of their own.
+	var bob := 0 if calm or rolled and sail_down > 0.0 else int(time * 2.4) % bobs
+	var i := (sail * bobs + bob) * int(said["ways"]) + way
+	var shown := (bob if sail_down <= 0.0 else bobs + int(sail_down * 3.0)) * int(said["ways"]) + way if rolled else i
 	var columns := int(said["columns"])
-	var lines := int(said["lines"])
+	var lines := int(said["furled" if rolled else "lines"])
 	for layer in 5:
 		var part: Sprite2D = [_hull, _before, _before_bow, _shade, _glass][layer]
 		var row: int = [0, 1, 2, 3, 0][layer]
-		part.region_rect = Rect2(Vector2(i % columns, i / columns + row * lines) * cell, cell)
+		part.region_rect = Rect2(Vector2(shown % columns, shown / columns + row * lines) * cell, cell)
 		part.offset = -foot
 		for laid: Sprite2D in part.get_children():
-			laid.visible = _rigged
+			laid.visible = _rigged and laid.get_meta("rolled") == rolled
 			laid.region_rect = part.region_rect
 			laid.offset = part.offset
 	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
@@ -717,6 +744,14 @@ func _pose() -> void:
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+## Her pictures out of FURLED or out of DRAWN.
+func _draw_from(rolled: bool) -> void:
+	_rolled = rolled
+	for part: Sprite2D in [_shade, _hull, _before, _before_bow]:
+		part.texture = _sheets[2 * int(rolled)]
+	_glass.texture = _sheets[2 * int(rolled) + 1]
 
 
 ## The hero's own glass where her lantern is, and its colour what she sails by.

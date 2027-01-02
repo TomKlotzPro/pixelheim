@@ -4,7 +4,8 @@ pictures each of her ride on the swell; and bare, as she is before her story (Ta
 
 A picture has four sheets of rows: all of her; what passes before whoever sits at her tiller; what passes before whoever lies in her bow; and the
 shade she throws on the water. Her sail's patch is one of three (PATCHES), hers the blue, and Constance may have stamped it: patch_<id>.png and late.png
-have what each changes of the first three, and boat_cloth.png the pale of her sail alone, for a dye. `python boat.py` writes them all in
+have what each changes of the first three, and boat_cloth.png the pale of her sail alone, for a dye. furled.png is her at her moorings, the sail
+rolled under its yard, and let fall from it by the third (FALLS); furled_cloth.png its pale. `python boat.py` writes them all in
 assets/world/boat, with boat.png, _lit.png (her lantern) and boat.json;
 `python boat.py OUT.png [way ...]`: some of them, large."""
 import json
@@ -18,6 +19,7 @@ from kit import *
 N, H, FOOT = 128, 112, (62, 80)  # a picture, and where the middle of her waterline is on it
 ABOVE = .68  # how far from above one sees her
 WAYS, BOBS, SAILS = 16, 3, ('slack', 'draws', 'full', 'bare')
+FALLS = (0., .26, .52, .78)  # how much of her sail is down: rolled up, and the three pictures of its fall
 PATCHES = ('blue', 'yellow', 'check')
 STERN, BOW = -28., 32.
 MAST = (7., 0.)
@@ -194,13 +196,13 @@ def ball(m, at, size, ramp, tone, group):
     m.lay(p * size + at, C(ramp, 0) + np.clip(tone - 1 + (v > .1) + (v > .7), 0, 5), group)
 
 
-def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
-    """Mast, yard, sail and pennant, on the wind."""
+def rigging(m, way, yaw, set_, flutter, patch='blue', late=False, down=1.):
+    """Mast, yard, sail and pennant, on the wind; `down` of the sail let fall, the rest of it in a roll."""
     of = np.radians(LIES_TO[way] + {'slack': -8, 'draws': 0, 'full': 6}[set_] * np.sign(np.sin(yaw) + .001)) - yaw
     aft = np.array([np.cos(of), 0, np.sin(of)])
     m.rod((MAST[0], 1, 0), (MAST[0], TOP, 0), 3, 'timber', 4, 10)
     foot, head, low, high = 17., TOP - 13., 34., 25.
-    u, v = np.meshgrid(np.linspace(0, 1, 230), np.linspace(0, 1, 260))
+    u, v = np.meshgrid(np.linspace(0, 1, 230), np.linspace(1 - down, 1, 260))
     chord = low + (high - low) * v
     # its belly goes with the wind, square to the way it lies
     across = np.array([-np.sin(of), 0, np.cos(of)])
@@ -211,6 +213,8 @@ def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
     ripple = (2. if set_ == 'slack' else .25) * np.sin(u * 7 - flutter + v * 3) * u
     p = np.array([MAST[0], 0, 0]) + aft * (chord * u - 2.)[..., None] + across * turn * (belly + ripple)[..., None]
     p[..., 1] = foot + (head - foot) * v + 9.5 * u * v - 3. * np.sin(np.pi * u) * (1 - v) * (.4 if set_ == 'slack' else 1)  # its yard climbs aft
+    if down < 1:
+        rolled(m, p[0], across, down)
     light = m.lit(p) + .25 * (v - .5)
     dark, mid, bright = np.quantile(light, (.20, .42, .90))
     tone = 2 + (light > dark) + (light > mid) + (light > bright)
@@ -219,8 +223,8 @@ def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
     seam = np.abs(np.mod(u * 4., 1) - .5) < .02
     code = np.where(seam, code - 1, code)
     code = np.where((v > .12) & (v < .14) & (np.mod(u * 11, 1) < .4), C('plaster', 2), code)  # where it is reefed
-    # a patch of an older sail, sewn on by somebody in a hurry
-    sewn = (u > .66) & (u < .90) & (v > .17) & (v < .32)
+    # a patch of an older sail, sewn on by somebody in a hurry; whose it is isn't told before the sail is down
+    sewn = (down == 1) & (u > .66) & (u < .90) & (v > .17) & (v < .32)
     hem = sewn & ((u < .695) | (u > .87) | (v < .19) | (v > .30))
     lit = 1 + (light > mid) + (light > bright)
     check = np.mod(np.floor((u - .66) * 8.4) + np.floor((v - .17) * 13.4), 2) > 0
@@ -239,12 +243,14 @@ def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
         du, dv = (u - .33) * chord, (v - .24) * (head - foot)
         far = np.hypot(du, dv)
         code = np.where(((far < 6.8) & (far > 5.2)) | ((far < 3.6) & (np.abs(dv - du * .25) < 1.1)), C('woad', 1), code)
-    m.lay(p, code, 11)
-    m.throws(p)
+    if down:
+        m.lay(p, code, 11)
+        m.throws(p)
     # yard and sheet
     peak, throat, clew = p[-1, -1], p[-1, 0], p[0, -1]
     m.rod(throat - (peak - throat) * .10, peak + (peak - throat) * .06, 2, 'timber', 3, 12, .4)
-    m.rod(clew, (STERN + 8, 8., 0), 1, 'plaster', 2, 21)
+    if down:
+        m.rod(clew, (STERN + 8, 8., 0), 1, 'plaster', 2, 21)
     m.rod((MAST[0], TOP - 4, 0), (BOW, rail(1.) + 1.5, 0), 1, 'plaster', 2, 21)
     # the red pennant at her masthead, always down the wind
     t, h = np.meshgrid(np.linspace(0, 1, 90), np.linspace(-1, 1, 30))
@@ -253,6 +259,21 @@ def rigging(m, way, yaw, set_, flutter, patch='blue', late=False):
     p[..., 1] += h * 3.8 * (1 - t) + 2.2 * np.sin(t * 6 - flutter) * t - {'slack': 8., 'draws': 1.6, 'full': 0.}[set_] * t * t
     m.lay(p, C('red', 2) + (np.sin(t * 6 - flutter + 1) > .2), 13)
     ball(m, (MAST[0], TOP + 1., 0), (1.9, 1.9, 1.9), 'amber', 4, 14)
+
+
+def rolled(m, hem, across, down):
+    """What isn't let fall, rolled along `hem` (the cloth's lowest row), thinner as it goes; lashed to the yard until it does."""
+    thick = 1.4 + 3. * (1 - down)
+    u, a = np.meshgrid(np.linspace(-.02, 1.02, len(hem)), np.linspace(0, 2 * np.pi, 60))
+    plump = thick * (1 - .35 * np.abs(2 * u - 1) ** 4)
+    p = hem[None] - np.array([0, 1, 0]) * (thick * .8) + (np.cos(a) * plump)[..., None] * across + (np.sin(a) * plump)[..., None] * np.array([0, 1, 0])
+    light = m.lit(p)
+    code = C('plaster', 1) + (light > .05) + (light > .4) + (light > .75)
+    code = np.where(np.abs(np.mod(u * 2.5 + a / (2 * np.pi), 1) - .5) < .05, C('plaster', 1), code)
+    if not down:
+        code = np.where(np.abs(np.mod(u * 4.4 + .3, 1) - .5) < .075, C('timber', 2) + (light > .3), code)
+    m.lay(p, code, 11)
+    m.throws(p)
 
 
 LAMP = ['.b.', 'bbb', 'bgb', 'bgb', 'bbb']
@@ -293,10 +314,32 @@ def boat(way, set_, bob, **sewn):
     return parts + [shade] + [m.pale(part) for part in parts], said
 
 
+def falls(f):
+    """A picture of the sail coming down, `f` of furled.png's rows: three of her ride with it rolled up, then its fall."""
+    return {'set_': 'slack', 'bob': f if f < BOBS else 0, 'down': FALLS[max(0, f - BOBS + 1)]}
+
+
+def lights(whole, lines, path):
+    """Saved; what shines of her, in all of her alone: nothing reads it in the parts below."""
+    save(whole, path)
+    with Image.open(path + '_lit.png') as lit:
+        lit = lit.crop((0, 0, whole.w, lines * H))
+    lit.save(path + '_lit.png')
+
+
 def main():
     out = [a for a in sys.argv[1:] if a.endswith('.png')]
     if out:
         ways = [int(a) for a in sys.argv[1:] if a.isdigit()] or list(range(WAYS))
+        if 'furled' in sys.argv:
+            sheet = Cel(N * 4, H * len(ways))
+            for j, way in enumerate(ways):
+                for i, f in enumerate((0, *range(BOBS, BOBS + len(FALLS) - 1))):
+                    sheet.put(boat(way, **falls(f))[0][0], i * N, j * H)
+            back = Image.new('RGBA', (sheet.w, sheet.h), (42, 122, 146, 255))
+            back.alpha_composite(sheet.image())
+            big(back, 2).save(out[0])
+            return
         sheet = Cel(N * 8, H * -(-len(ways) * 3 // 8))
         i = 0
         for way in ways:
@@ -330,10 +373,18 @@ def main():
         about['lies'].append(said['places'][1])
         about['lamps'].append(said['lamp'])
         about['near'].append(int(said['near'][0] > said['near'][1]))
-    save(whole, os.path.join(folder, 'boat'))
+    lights(whole, lines, os.path.join(folder, 'boat'))
     save(cloth, os.path.join(folder, 'boat_cloth'))
     for name, sheet in over.items():
         save(sheet, os.path.join(folder, name))
+    rows = BOBS + len(FALLS) - 1
+    lines = about['furled'] = -(-WAYS * rows // cols)
+    whole, cloth = Cel(N * cols, H * lines * 4), Cel(N * cols, H * lines * 3)
+    for i in range(WAYS * rows):
+        for layer, cel in enumerate(boat(i % WAYS, **falls(i // WAYS))[0]):
+            (whole if layer < 4 else cloth).put(cel, i % cols * N, (i // cols + layer % 4 * lines) * H)
+    lights(whole, lines, os.path.join(folder, 'furled'))
+    save(cloth, os.path.join(folder, 'furled_cloth'))
     with open(os.path.join(folder, 'boat.json'), 'w') as f:
         f.write('{\n' + ',\n'.join('  %s: %s' % (json.dumps(k), json.dumps(v)) for k, v in about.items()) + '\n}\n')
 

@@ -19,7 +19,7 @@ Read before touching the Offing, the courier's boat, an isle or whoever lives on
 
 - `scripts/features/boat/`: `boat.gd` steers and draws, `wake.gd`, `haze_layer.gd`. The rules without a picture are `Offing`. `Boat.owned(state)` is the one condition for having her: her tale told, or any isle seen. `Boat.under_way()` says she is sailing.
 - Aboard, the hero is `aloft`, as on a mount: nothing touches them and the save stays at the last shore. `settlement.boat` keeps where she is moored (`{}`: Saltmere's jetty).
-- What she wears (`Boat.dress`, once a second) is laid over her sheet by `Boat.lay_over`, one picture as large as hers for each thing: a dyed sail, a patch, the postmark, a figurehead. Draw them all again with `boat.py`, never one alone.
+- What she wears (`Boat.dress`, once a second) is laid over her sheet by `Boat.lay_over`, one picture as large as hers for each thing: a dyed sail, a patch, the postmark, a figurehead. Moored, her sail is rolled up (`furled.png`); what changes it there has it down a while to be seen. Draw them all again with `boat.py`, never one alone.
 - Her tick runs sixty times a second in a browser: ask for a picture only when what it shows has changed.
 - What comes to lie on the water while one plays (the market's boats) then calls `Boat.here.make_way()`; what moves her by itself, the tide, goes through `drift`.
 - Beside her, E is hers last: who or what the hero faces on an isle goes first (`_gets_in`). So an isle's `prompt_at` answers for the cell it is asked about.

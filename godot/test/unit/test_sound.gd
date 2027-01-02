@@ -41,7 +41,7 @@ func test_every_rendered_sound_is_shipped() -> void:
 			# A one-shot the packs fill is an event's, not a render (PIX-414).
 			for variant in int(doc["ambience"][place][index].get("variants", 0)):
 				assert_true(ResourceLoader.exists("res://assets/audio/ambience/%s_%d_%d.wav" % [place, index, variant]))
-	assert_eq(stingers.size(), 26, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water, a postcard's shutter and Undertow's bell, every one some moment's")
+	assert_eq(stingers.size(), 27, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water, a postcard's shutter, the boat's sail and Undertow's bell, every one some moment's")
 	assert_eq(doc["tracks"].size(), 21, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498), the Offing's")
 
 
