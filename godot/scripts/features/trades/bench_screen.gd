@@ -393,7 +393,10 @@ func _ask_name() -> void:
 	field.add_theme_color_override("font_placeholder_color", Color(UiStyle.INK, 0.72))
 	for color: String in ["font_color", "font_selected_color", "caret_color"]:
 		field.add_theme_color_override(color, UiStyle.INK)
-	field.text_submitted.connect(func(_text: String) -> void: _named())
+	field.text_submitted.connect(func(_text: String) -> void:
+		# The field is gone before it can keep its Enter, which put the piece on unasked.
+		get_viewport().set_input_as_handled()
+		_named())
 	words.add_child(field)
 	field.grab_focus()
 	picture.queue_redraw()
