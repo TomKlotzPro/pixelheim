@@ -6,7 +6,7 @@ var _watch: MonkeyWatch
 
 
 func before_each() -> void:
-	GameState.boot()
+	GameState.new_game()
 	_hand = autofree(Monkey.new(7, 1.0, HarnessFlags.new(PackedStringArray(["--monkey", "7:1"]))))
 	_watch = _hand.watch
 
