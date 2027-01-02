@@ -12,3 +12,6 @@ bank-night | --map town_bank --at 9,6 --town-tier 2 --settlers mirelle --built t
 bank-waits | --map town --at 59,32 --town-tier 2 --settlers mirelle --built town_bank --ready mirelle_ink --follow mirelle_ink --day 3 --hour 23:00 --then-walk u,u,u,u --wait 1.5 --lang en | map=town_bank household=home_bank_watch,settler_mirelle nextsays=Hand it in to Mirelle.* | homes rooms quest
 # Her table by the hall is gone.
 bank-no-table | --map town --settlers mirelle --built town_bank --at 47,15 --keys a,e,wait | map=town open=none | town trade
+# Over the counter from her, her own business first, then the bank; beside her, always the bank (bank-counter).
+bank-offer | --map town_bank --at 10,6 --town-tier 2 --settlers mirelle --built town_bank --delivered mirelle_vault --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | map=town_bank open=dialogue_box | homes rooms quest
+bank-her | --map town_bank --at 10,6 --town-tier 2 --settlers mirelle --built town_bank --delivered mirelle_vault,mirelle_ink,mirelle_caravan --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | map=town_bank open=bank_screen | homes rooms trade screen
