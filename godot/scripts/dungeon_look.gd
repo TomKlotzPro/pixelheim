@@ -39,6 +39,7 @@ const STANDS := {
 	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"coin": {"barrel": ["stacks_1", "sacks", "stacks_2"], "crate": ["sacks", "stacks_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 	"wax": {"barrel": ["candles_1", "candles_2", "candles_3"], "crate": ["tall_candle", "candles_2", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"blade": {"barrel": ["swords_1", "barrel", "swords_2", "shields"], "crate": ["shields", "swords_2", "armour_gone"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
@@ -64,6 +65,7 @@ const LITTER := {
 	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
 	"coin": [[0.09, true, ["coins_1", "coins_2"]]],
 	"wax": [[0.06, true, ["spilt_1", "spilt_2"]]],
+	"blade": [[0.03, true, ["pebbles"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -87,13 +89,19 @@ const HANGS := {
 	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
 	"coin": [[4, 1, ["abacus", "keys", "ledgers"]]],
 	"wax": [[4, 3, ["shelf_1", "shelf_2", "shelf_3", "shelf_4"]]],
+	"blade": [[4, 1, ["rack", "spout", "rack"]]],
 }
-## How many of a sea cave's open cells lie under water (a share of its
-## value noise, over this), the noise's scale in cells, and how many
-## faces have weed on them.
-const WATER_ABOVE := 0.63
+## Where water stands in the rooms, how many of their open cells lie under it (a
+## share of its value noise, over this): the sea cave's pools, and the floor of
+## the king who drowned everybody's swords; the noise's scale in cells, and how
+## many of a sea cave's faces have weed on them.
+const WATER_ABOVE := {"sea": 0.63, "blade": 0.36}
 const WATER_SCALE := 3.6
 const WEED_SHARE := 0.45
+## How many of his water's cells have swords in them: the pieces as wide as three
+## cells where the water is, and the single ones.
+const DROWNED_SHARE := Vector2(0.55, 0.4)
+const DROWNED := Vector2i(6, 4)
 ## How many of the ice cave's faces have icicles, and how many of the
 ## cellars' corners a web.
 const ICICLE_SHARE := 0.4
@@ -152,6 +160,9 @@ static func plan(map: MapData) -> Dictionary:
 			_ice(map, out)
 		_ when HANGS.has(look):
 			_vault(map, out)
+			if WATER_ABOVE.has(look):
+				_pool(map, clear, out)
+				_drown(out)
 	if look != "mine":
 		# Round the pools, straight over the ice and what the tide floods.
 		for cell: Vector2i in rail_line(map, clear.merged(out["water"]), CROSSED):
@@ -328,11 +339,11 @@ static func _hash01(cell: Vector2i, salt: int) -> float:
 	return float(absi(hash(Vector3i(cell.x, cell.y, salt))) % 10007) / 10007.0
 
 
-## The sea cave: pools where the sea seeps in (the noise), kept off the ways
-## in and out and the cells beside them, and weed at the walls' feet. A pool's
-## cell lies in a square of four: what the passages' cut leaves thinner is a
-## sliver or a point, a shard more than a pool (PIX-571).
-static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+## Pools where water seeps in (the noise), kept off the ways in and out and the
+## cells beside them. A pool's cell lies in a square of four: what the passages'
+## cut leaves thinner is a sliver or a point, a shard more than a pool (PIX-571).
+static func _pool(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+	var above: float = WATER_ABOVE[out["look"]]
 	var wet := {}
 	var kept := {}
 	for cell: Vector2i in clear:
@@ -343,13 +354,29 @@ static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
 			continue
 		var seep := noise(Vector2(cell) / WATER_SCALE, 31)
 		# pools() walks the room round the cell: asked of the wet cells only.
-		if seep > WATER_ABOVE and pools(map, cell):
-			var depth := clampf((seep - WATER_ABOVE) / (1.0 - WATER_ABOVE) * 2.0, 0.0, 1.0)
+		if seep > above and pools(map, cell):
+			var depth := clampf((seep - above) / (1.0 - above) * 2.0, 0.0, 1.0)
 			wet[cell] = lerpf(SHALLOWEST, 1.0, depth)
 	for cell: Vector2i in wet:
 		if _squared(wet, cell):
 			out["water"][cell] = wet[cell]
 			_count(out, "water")
+
+
+## Everybody's swords at the bottom of it, never one on the dry: a piece as
+## wide as three cells lies from its cell rightward and up.
+static func _drown(out: Dictionary) -> void:
+	var water: Dictionary = out["water"]
+	for cell: Vector2i in water:
+		var wide := range(9).all(func(i: int) -> bool: return water.has(cell + Vector2i(i % 3, -(i / 3))))
+		if _hash01(cell, 17) < (DROWNED_SHARE.x if wide else DROWNED_SHARE.y):
+			out["flats"][cell] = ("blades_%d" % (1 + absi(hash(cell)) % DROWNED.x)) if wide else ("blade_%d" % (1 + absi(hash(cell)) % DROWNED.y))
+			_count(out, "drowned")
+
+
+## The sea cave: its pools, and weed at the walls' feet.
+static func _sea(map: MapData, clear: Dictionary, out: Dictionary) -> void:
+	_pool(map, clear, out)
 	for run: Array in face_runs(map):
 		# A net hung to dry and never fetched, two cells wide.
 		var net: Vector2i = run[absi(hash(run[0])) % maxi(run.size() - 1, 1)]

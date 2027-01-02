@@ -8,6 +8,9 @@ extends MapLayer
 ## (`instead` of what was drawn there).
 
 
+const FPS := 12.0
+
+
 func build(view: MapView, slices: Slicer) -> void:
 	if not Depths.floor_of(view.data.id).has("reign"):
 		return
@@ -27,7 +30,7 @@ static func set_out(view: MapView, sight: Dictionary) -> void:
 	if not sight.has("piece"):
 		return
 	var art := String(sight.get("art", DungeonArt.family(view.dressing["look"])))
-	var out := WorldArt.sprite(art, sight["piece"])
+	var out := _drawn(art, sight["piece"])
 	out.position = at
 	match String(sight["on"]):
 		"stand":
@@ -50,10 +53,27 @@ static func set_out(view: MapView, sight: Dictionary) -> void:
 		out.add_child(lit)
 	if WorldArt.about(art, sight["piece"]).has("flames"):
 		out.add_child(Candles.new(view, Candles.of(art, sight["piece"])))
+	if sight.has("lit"):
+		var lamp: Dictionary = sight["lit"]
+		out.add_child(Lights.make(Vector2(float(lamp["x"]), float(lamp["y"])), float(lamp["r"]), Depths.lamps(view.data.id), float(lamp["e"]), true))
 	if sight.has("throws"):
 		out.add_child(WindowLight.new(art, sight["piece"]))
 	if sight.has("gives"):
 		out.add_child(GoldAnswer.new(view, art, sight["piece"], sight["gives"]))
+
+
+## `piece` by its foot, moving where it was drawn more than once (still with
+## Reduce motion).
+static func _drawn(art: String, piece: String) -> Node2D:
+	if int(WorldArt.about(art, piece)["frames"]) == 1:
+		return WorldArt.sprite(art, piece)
+	var out := AnimatedSprite2D.new()
+	out.sprite_frames = WorldArt.frames(art, piece, FPS)
+	out.centered = false
+	out.offset = -WorldArt.foot(art, piece)
+	if not GameState.settings.reduce_motion:
+		out.play()
+	return out
 
 
 ## Who plays on `view`, null until they are on it.

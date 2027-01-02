@@ -63,6 +63,9 @@ const vec3 DROWNED = vec3(0.62, 0.92, 0.9);
 // What of the water's own ink lies over their bed, by its tone: which, and how much.
 const int VEIL[4] = int[4](2, 2, 3, 4);
 const float VEILS[4] = float[4](0.4, 0.5, 0.36, 0.3);
+// How much of its bed's own hue the water takes from it: over red stone the sea
+// cave's own would run brown.
+uniform float takes_hue : hint_range(0.0, 1.0) = 0.0;
 
 // The foam along the banks of what bars the way, `edge` pixels out from them:
 // its ink, 0 where there is none. It drifts along them, thick and thin.
@@ -86,7 +89,8 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	}
 	vec2 w = floor(px);
 	int ink = water_tone(w - vec2(floor(world_time * 2.0), 0.0), above, deep ? 1.0 : 0.0);
-	vec3 water = deep ? (ink == 1 ? INK_FEN[0] : INK_WATER[ink - 2]) : mix(c * DROWNED, INK_WATER[VEIL[ink]], VEILS[ink]);
+	vec3 bed = mix(c, vec3(dot(c, vec3(0.45, 0.35, 0.2))), takes_hue) * DROWNED;
+	vec3 water = deep ? (ink == 1 ? INK_FEN[0] : INK_WATER[ink - 2]) : mix(bed, INK_WATER[VEIL[ink]], VEILS[ink]);
 	int stroke = above > 3.0 ? water_stroke(w - vec2(floor(world_time * 3.0), 0.0)) : 0;
 	if (stroke > 0) {
 		water = INK_WATER[(deep ? 0 : 2) + stroke];

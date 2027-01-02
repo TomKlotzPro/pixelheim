@@ -1,11 +1,12 @@
 class_name GoldAnswer
 extends Node2D
-## areas: dungeon +vault_2* +vault_5*
+## areas: dungeon +vault_2* +vault_4* +vault_5*
 ## Gold gives a light back: a great thing of it lights the floor before it, the
 ## more the nearer a hero comes with their lantern, and every so often a star
-## stands on one of its edges (its piece's `glints`).
+## stands on one of its edges (its piece's `glints`). Steel does too, colder.
 
 const COLOR := Color(1.0, 0.8, 0.38)
+const STEEL := Color(0.92, 0.88, 0.86)
 ## How far off a lantern it answers, in pixels: a little, and all it has.
 const HEARS := Vector2(190.0, 70.0)
 const GIVES := Vector2(0.5, 1.2)
@@ -29,7 +30,7 @@ func _init(view: MapView, art: String, piece: String, about: Dictionary) -> void
 	_glints = WorldArt.about(art, piece).get("glints", [])
 	_foot = WorldArt.foot(art, piece)
 	material = Lights.unshaded()
-	light = Lights.make(Vector2(0, float(about["y"])), float(about["r"]), COLOR, GIVES.x)
+	light = Lights.make(Vector2(0, float(about["y"])), float(about["r"]), STEEL if about.get("steel", false) else COLOR, GIVES.x)
 	light.remove_from_group("lights")
 	light.energy = GIVES.x
 	add_child(light)

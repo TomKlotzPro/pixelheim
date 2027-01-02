@@ -167,6 +167,8 @@ PAINTBOX = {
     'serpent': ['10262b', '1b3f3d', '28574c', '417457', '79a470', 'c0d79c'],
     'mourning': ['281a3c', '432c55', '63456f', '86658b', 'b08fa8', 'e2cbcb'],
     'grave':   ['231636', '3d2848', '553a59', '75566f', '9f7f8c', 'd0b2ae'],
+    'porphyry': ['24131f', '46242d', '6c3735', '95523f', 'bf7f58', 'ecc498'],
+    'undertow': ['0b1e29', '17333d', '254b50', '3c6c6a', '719b8d', 'bcd4b7'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there

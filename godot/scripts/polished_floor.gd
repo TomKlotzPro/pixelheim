@@ -5,11 +5,12 @@ extends IceMirror
 ## and all, their lamps, and whoever and whatever stands on it (as black ice
 ## does): the Kings' Vault's, polished for kings, but for its carpets; in the
 ## Greyhold Cellars the water that has come through their vaults and lies in the
-## floor's hollows; in the Sea Cave its pools, and the sea as it comes in.
+## floor's hollows; in the Sea Cave its pools, and the sea as it comes in; and on
+## the Vault's fourth floor the water its king had let in.
 
 ## How far out from its foot a wall shows, in pixels: in polished stone, in
 ## water.
-const HIGH := {"vault": 40, "coin": 46, "crypt": 64, "sea": 64}
+const HIGH := {"vault": 40, "coin": 46, "crypt": 64, "sea": 64, "blade": 64}
 ## How much shows of each strip of who stands there, from the foot on.
 const GLEAMS: Array[float] = [0.62, 0.54, 0.45, 0.36, 0.27, 0.18, 0.1, 0.05]
 const EDGE := DungeonArt.EDGE * MapView.TILE
@@ -41,9 +42,9 @@ func _init(of: MapView, rock: Texture2D, shine: Dictionary) -> void:
 static func worked(map: MapData, work: Dictionary) -> Dictionary:
 	var look: String = work["plan"]["look"]
 	var pools: Dictionary = work["plan"]["water"]
-	if not HIGH.has(look) or look == "sea" and pools.is_empty():
+	if not HIGH.has(look) or DungeonLook.WATER_ABOVE.has(look) and pools.is_empty():
 		return {}
-	var out := {"high": float(HIGH[look]), "feet": ImageTexture.create_from_image(_feet(work)), "pooled": look == "sea"}
+	var out := {"high": float(HIGH[look]), "feet": ImageTexture.create_from_image(_feet(work)), "pooled": DungeonLook.WATER_ABOVE.has(look)}
 	if look == "crypt":
 		out["seeps"] = true
 		out["hollows"] = ImageTexture.create_from_image(_hollows(map, (work["rock"] as Image).get_size()))
@@ -141,7 +142,7 @@ func _draw_flames() -> void:
 
 func shows(at: Vector2) -> bool:
 	var cell := Packs.cell_of(at)
-	if view.dressing["look"] == "sea":
+	if DungeonLook.WATER_ABOVE.has(view.dressing["look"]):
 		return range(3).any(func(down: int) -> bool: return _wet(cell + Vector2i(0, down)))
 	return Rect2i(Vector2i.ZERO, view.data.size).has_point(cell)
 
@@ -157,7 +158,7 @@ func _below(figure: Node2D) -> float:
 
 
 func _shown_of(i: int, _at: Vector2) -> float:
-	if view.dressing["look"] == "sea":
+	if DungeonLook.WATER_ABOVE.has(view.dressing["look"]):
 		return maxf(lerpf(0.85, 0.0, i * STRIP / HIGH["sea"]), 0.0)
 	return GLEAMS[i] if i < GLEAMS.size() else 0.0
 
