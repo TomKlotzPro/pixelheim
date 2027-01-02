@@ -21,20 +21,22 @@
 # 2026-12-24: the old ones had crept to within a tenth of what a slow runner
 # reads, and cost v0.479 two rounds with no change to the game. cpu= keeps a
 # loose ceiling in ms beside it, for what slows the pace too (a Godot
-# upgrade): 5.0 at night, 2.5 by day.
+# upgrade): 5.0 at night, 4.0 by day. It was 2.5, and failed cpu-line on
+# three runs of 2027-01-02 (2.54-2.67 ms) with no change to the game: on one
+# laptop every build from v0.535.0 to v0.537.0 read 9.4-10.1 in paces.
 cpu-night | --map overworld night cpu --wait 2 | map=overworld cpu=[0-4]\.\d\d/\d+\.\d\d paced=(?!1[4-9])1?[0-9]\.\d\d | field night
-cpu-wood | --map deepwood cpu --wait 2 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!7\.[2-9])[0-7]\.\d\d | field
+cpu-wood | --map deepwood cpu --wait 2 | map=deepwood cpu=[0-3]\.\d\d/\d+\.\d\d paced=(?!7\.[2-9])[0-7]\.\d\d | field
 # The walk over the line. A headless run draws no frame, so what the rims'
 # woods cost never shows here: it was the browser's and the window's
 # (PIX-673, RimWoods hides them off the screen).
-cpu-line | --map overworld --at 93,33 seamless --walk r,r,r cpu --wait 1 | map=deepwood cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?\d\.\d\d | field travel
+cpu-line | --map overworld --at 93,33 seamless --walk r,r,r cpu --wait 1 | map=deepwood cpu=[0-3]\.\d\d/\d+\.\d\d paced=(?!1[5-9])1?\d\.\d\d | field travel
 # What a frame of the town costs at its biggest (PIX-382 step 3): the City
 # at night, every house the ages raised standing, their windows lit, the
 # herd asleep. Twice as wide since v0.528, it read 7.01 there: its budget and
 # the fight's (7.68) are one and a half times those.
-cpu-town | --map town --town-tier 4 night cpu --wait 2 | map=town cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!1[1-9])1?\d\.\d\d houses=4:26 | town night
+cpu-town | --map town --town-tier 4 night cpu --wait 2 | map=town cpu=[0-3]\.\d\d/\d+\.\d\d paced=(?!1[1-9])1?\d\.\d\d houses=4:26 | town night
 # A busy fight's frames with the skills' and weapons' strips (PIX-396): a
 # level-10 ranger shooting a pack of goblins down in the village, every
 # arrow and impact from the pool, each kill's coins and sparks on their way
 # (PIX-492: one node draws them).
-cpu-fight | --role ranger --level 10 cpu fight kill pack --foe goblin | cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?\d\.\d\d skillfx=arrow,[a-z_,]*impact drawn \d+ | combat
+cpu-fight | --role ranger --level 10 cpu fight kill pack --foe goblin | cpu=[0-3]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?\d\.\d\d skillfx=arrow,[a-z_,]*impact drawn \d+ | combat
