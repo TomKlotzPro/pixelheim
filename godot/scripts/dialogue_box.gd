@@ -427,6 +427,7 @@ func _put_dock_aside() -> void:
 	_docked = true
 	_talks += 1
 	dock.modulate.a = 0.0
+	(get_parent() as World).hud.cards.give_way()
 
 
 func _exit_tree() -> void:

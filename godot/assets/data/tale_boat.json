@@ -133,6 +133,7 @@
       "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
     ],
     "steps": {
+      "out": {"text": "Out of the bay first: sail south", "said": "Still no other bank.\nI'll say when I see it."},
       "with": {"text": "Put the wind behind her: sail east", "said": "Wind behind you, and no pole.\nI've been doing it wrong."},
       "against": {"text": "Now into the wind: sail west", "said": "Wind ahead. She leans on it\nand goes anyway. Like my mule."},
       "full": {"text": "Let her run: hold %s as you sail", "said": "That's fast. ...\nDo that again when I've sat down."},

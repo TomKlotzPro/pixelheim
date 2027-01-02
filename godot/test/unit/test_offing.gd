@@ -65,6 +65,18 @@ func test_nobody_walks_on_the_sea() -> void:
 	assert_eq(Seam.roads_out(MapData.load_by_id(Offing.BAY)).filter(func(road: Dictionary) -> bool: return road["to"] == Offing.MAP), [])
 
 
+func test_what_is_to_be_done_on_an_isle_names_the_isle() -> void:
+	assert_eq(Bearing.at_place("", "", Offing.MAP, Offing.ISLES["far"]["landings"][0])["place"], Offing.name_of("far"))
+	assert_eq(Bearing.at_place("", "", Offing.MAP, SailLesson.OUT)["place"], Catalog.place_name(Offing.MAP))
+
+
+## The first lesson's run before the wind: no haze and no rock for as long as it takes.
+func test_there_is_water_to_learn_on() -> void:
+	for x in 30:
+		var cell := SailLesson.OUT + Vector2i(x, 0)
+		assert_true(Offing.floats(sea, cell) and Offing.back_in(cell) == Vector2.ZERO, "at %s" % cell)
+
+
 ## From the mooring out of the bay, over the line and to every landing, and from the
 ## landing over the whole isle's middle.
 func test_every_isle_is_reached_from_the_bay() -> void:

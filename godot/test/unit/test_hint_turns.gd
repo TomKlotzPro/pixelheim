@@ -1252,6 +1252,10 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 	hud.cards.name_place(town, Vector2i.ZERO)
 	assert_not_null(hud.cards.place_card, "the first step after it names the place again")
 	assert_eq(hud.cards._place_named, Catalog.place_name("town"))
+	hud.cards.give_way()
+	assert_null(hud.cards.place_card, "nor does it stand over somebody who speaks")
+	hud.cards.name_place(town, Vector2i.ZERO)
+	assert_not_null(hud.cards.place_card, "who is heard first")
 
 
 ## PIX-602: the forest's card stood over Old Greymaw's level and name, idle

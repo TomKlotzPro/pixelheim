@@ -1,13 +1,16 @@
 class_name SailLesson
 extends RefCounted
 ## areas: travel story
-## The first lesson, learnt by doing it: with the wind, against it, the sail let right
-## out, a whole turn about, and home. `tick` is given how she sails and says when a
-## step is done. The one who watches, and what he says, are the tale's.
+## The first lesson, learnt by doing it: out of the bay, with the wind, against it, the
+## sail let right out, a whole turn about, and home. `tick` is given how she sails and
+## says when a step is done. The one who watches, and what he says, are the tale's.
 
-const STEPS: Array[String] = ["with", "against", "full", "round", "home"]
-## Long enough to feel it: a second more, and with the wind she is in the haze.
+const STEPS: Array[String] = ["out", "with", "against", "full", "round", "home"]
+## Long enough to feel it.
 const HOLDS_S := 0.8
+## Where she is out, on the Offing: water to run on before the wind from there, where in
+## the bay the haze had her four seconds east of the jetty.
+const OUT := Vector2i(91, 8)
 
 var step := 0
 var _held := 0.0
@@ -19,12 +22,17 @@ func now() -> String:
 	return STEPS[step]
 
 
-## True as the step in hand is done. The wind is out of the west (Boat.pace).
-func tick(delta: float, heading: float, speed: float, let_out: bool) -> bool:
+## True as the step in hand is done; `out` once the bay is behind her. The wind is out of
+## the west (Boat.pace).
+func tick(delta: float, heading: float, speed: float, let_out: bool, out := true) -> bool:
 	var turned := angle_difference(_last, heading)
 	_last = heading
 	var held := false
 	match now():
+		"out":
+			if out:
+				_next()
+			return out
 		"with":
 			held = cos(heading) > 0.6 and speed > 120.0
 		"against":
