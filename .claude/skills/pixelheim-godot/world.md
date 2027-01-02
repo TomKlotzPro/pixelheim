@@ -2,7 +2,7 @@
 
 Read before touching a map, a data table, a way between places, a foe, loot, a shop, a quest, the night, the weather, a dungeon, the village's growth or the Post.
 
-How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes, letters and endings are `story.md`. What a frame or a door may cost is `perf.md`.
+How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes and letters are `story.md`, the last night `endings.md`. What a frame or a door may cost is `perf.md`.
 
 ## The tables
 

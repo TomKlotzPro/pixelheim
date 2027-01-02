@@ -1,6 +1,6 @@
-# The story: its words, its people, its scenes and its two nights
+# The story: its words, its people, its scenes and its first night
 
-Read before writing or changing a line, its French, a quest's words, a letter, a chapter, a scene, a villager or their day, or either night of the story.
+Read before writing or changing a line, its French, a quest's words, a letter, a chapter, a scene, a villager or their day, or the story's first night.
 
 A quest's row, the gates, the village's ages and the Post are in `world.md`, the boxes that say a line in `ui.md`.
 
@@ -140,16 +140,7 @@ Its rules are `Prologue`, its words `prologue` in `progression.json`.
 
 ## The Night of Bells
 
-Its rules are `Bells`, its words `bells` in `progression.json`, and `Night` plays it on the village's map.
-
-- It begins when the hero is in the village with chapter 7 next. Its beats are that chapter's steps: the lanterns, the embers and the roofs, the hold until dawn.
-- Each of its `jobs` is done only if its villager lives there by then. The night can be won with nobody home (`test_bells`).
-- Until dawn every way out is barred, and nothing is asked or handed in. A fall or a load takes up the beat again.
-
-## After the ending
-
-- Morvax asks one question by the fountain. The answer, `ending_home` or `ending_stay`, is the story's last word, and `Homecoming.place` where he stands after.
-- The last chapter, the first lamp (`features/first_lamp/`), opens on that answer.
+It, its two other ways, the dragon's collar and what comes after the ending are `endings.md`.
 
 ## Bram beside the hero
 
@@ -170,9 +161,6 @@ A harness run plays none of this unless asked (`verify.md` has the rest):
 |---|---|
 | a scene, or its credits | `--story <id>`, `credits` |
 | the Night of Ash, its dawn | `--prologue <n>`, `--dawn-beat <n>` |
-| the Night of Bells | `--bells <n>` |
-| Morvax's question, the ending | `choice`, `ending` |
-| the first lamp | `--firstlamp far`, `carried` or `home` |
 | Bram on the road | `--companion with` |
 | what somebody says | `--talk-to <id>`, after `--deed`, `--chose`, `--delivered` or `--taken` |
 | the dragon's traces | `remembers` |
