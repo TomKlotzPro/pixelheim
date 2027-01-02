@@ -26,17 +26,20 @@ const HOURS := {TOWN: 19 * 60 + 40, ROAD: 22 * 60, SUMMIT: 23 * 60 + 40}
 ## The ground the kings' gate (MarchRoad.GATE) has to itself on the road, the year
 ## round: nothing grows there and nobody camps there.
 const GATE_GROUND := Rect2i(21, 9, 10, 8)
+## And the foot of the kings' steps up to the top, behind the forge.
+const STEPS_GROUND := Rect2i(20, 2, 5, 5)
 
 
 static func words() -> Dictionary:
 	return Text.doc("march")
 
 
-## The cells of `map_id` the kings' gate keeps.
+## The cells of `map_id` the kings' gate and their steps keep.
 static func gate_cells(map_id: String) -> Array[Vector2i]:
 	var out: Array[Vector2i] = []
-	for i in GATE_GROUND.get_area() if map_id == ROAD else 0:
-		out.append(GATE_GROUND.position + Vector2i(i % GATE_GROUND.size.x, i / GATE_GROUND.size.x))
+	for ground: Rect2i in [GATE_GROUND, STEPS_GROUND] if map_id == ROAD else []:
+		for i in ground.get_area():
+			out.append(ground.position + Vector2i(i % ground.size.x, i / ground.size.x))
 	return out
 
 

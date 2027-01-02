@@ -174,6 +174,41 @@ def mine_mouth():
     return stand(c, 36, [3, 2], ('door', 27, 34, 45, g), soil=None, flame=[57, 39])
 
 
+def kings_steps():
+    """Behind the forge, up to where the old kings sat: broad steps, hollow in the middle, that turn behind a shoulder of rock. Their ring is cut beside the
+    first; what comes down from up there is warm, and the snow on the last ones knows it."""
+    c, yy, xx = canvas(72, 84)
+    g = 76
+    far = lump(c, [(24, 46), (23, 22), (30, 9), (40, 5), (46, 16), (47, 44)], (34, 26), 'keep', 1.7)                 # what is behind: the mountain, in its own shade
+    gap = poly(84, 72, [(38, 30), (41, 17), (47, 9), (55, 14), (54, 34), (40, 36)])                                  # and the turn they take
+    c.fill(gap, 'ink', 0)
+    c.glow = np.where(gap & (yy > 15), C('rust', 1), c.glow); c.glow = np.where(gap & (yy > 24), C('rust', 2), c.glow)                                   # of a night, a red breath over the last step
+    y = g
+    for i, (deep, half, mid) in enumerate(((8, 17, 34), (7, 16, 34), (7, 15, 35), (6, 14, 36), (6, 12, 37), (5, 11, 38), (5, 9, 40), (4, 8, 41), (4, 7, 43))):
+        y -= deep
+        for x in range(mid - half, mid + half + 1):
+            worn = round((2 if i < 5 else 1) * max(0, 1 - ((x - mid) / (half * .7)) ** 2))
+            for k in range(deep + 2):
+                t = (5 if k == 0 else 4) if k < deep * .55 else 2 if k < deep - 1 else 1
+                c.dot(x, y + worn + k, C('keep', max(0, t - (i > 5) - (x > mid + half * .6))))
+        if i in (1, 3, 6):                                    # a stone gone from its edge
+            c.rect(mid - half + 2, y, mid - half + 4 + i % 3, y + 2, C('keep', 1))
+        if i > 4:
+            for x in range(mid - half, mid + half - 3):
+                if (x * 7 + i) % 5:
+                    c.dot(x, y, C('snow', 5)); c.dot(x, y + 1, C('snow', 3))
+    a = lump(c, [(3, g), (4, 50), (9, 36), (15, 27), (24, 22), (29, 33), (25, 50), (17, 62), (17, g)], (14, 50), 'keep', 2.6, seed=1)
+    b = lump(c, [(51, g), (53, 56), (49, 42), (47, 24), (53, 14), (61, 20), (66, 38), (69, 56), (68, g)], (60, 46), 'keep', 2.1, seed=1)
+    d = lump(c, [(2, g), (4, 62), (10, 57), (17, 63), (20, g)], (10, 67), 'keep', 2.8, seed=1)
+    ring = np.hypot(xx - 14, yy - 46)
+    c.fill((ring > 3.2) & (ring < 5.2) & a & (np.abs(xx - yy + 30) > 1), 'oldgold', np.where(xx + yy < 60, 4, 2))
+    crust(c, far & (xx < 42), 27, 41, 4, 9, 'snow', (5, 4, 3, 3)); crust(c, a, 9, 28, 4, 3, 'snow', (5, 5, 4, 3)); crust(c, b, 48, 62, 5, 5, 'snow', (5, 5, 4, 3))
+    for x, seed in ((4, 2), (18, 5), (52, 7), (63, 3)):
+        tuft(c, x, g, seed, 'dry', n=4, t=3)
+    ink(c)
+    return stand(c, 34.5, [3, 2], ('door', 20, 50, 49, g), soil='slag')
+
+
 def cellar_door(opened=False):
     """A trapdoor in its stone frame: two leaves and a ring. Open, steps go down, and one smells apples."""
     c, yy, xx = canvas(44, 36)
@@ -247,6 +282,6 @@ def gate_barred(opened=False):
 
 
 def pieces():
-    out = {'cave_mouth': cave_mouth(), 'cave_sea': cave_sea(), 'cave_ice': cave_ice(), 'mine_mouth': mine_mouth(), 'cellar_door': cellar_door(), 'cellar_door_open': cellar_door(True),
+    out = {'cave_mouth': cave_mouth(), 'cave_sea': cave_sea(), 'cave_ice': cave_ice(), 'mine_mouth': mine_mouth(), 'kings_steps': kings_steps(), 'cellar_door': cellar_door(), 'cellar_door_open': cellar_door(True),
            'gate_barred': gate_barred(), 'gate_barred_open': gate_barred(True)}
     return out

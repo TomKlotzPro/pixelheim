@@ -106,3 +106,31 @@ func test_the_clock_only_goes_on() -> void:
 			assert_gte(next, steps, "%s begins no sooner than the part before it" % part)
 			steps = next
 		assert_lt(steps - evening, float(DayNight.DAY_CYCLE_STEPS) * 1.5, "one night, no more")
+
+
+## The kings' steps behind the forge, and who is at the top of them.
+func test_any_day_afterwards_the_top_is_anybodys() -> void:
+	var was := GameState.progression
+	GameState.progression = ProgressionState.new()
+	var told := GameState.progression.story_seen
+	var steps := {"map": Ascent.SUMMIT, "barred": Ascent.SUMMIT}
+	assert_true(Ways.barred(steps, GameState.progression, SettlementState.new()), "not before his night")
+	assert_ne(Ways.barred_line(steps), Relics.barred_line(), "and the steps have their own word for it")
+	assert_false(SitAgain.may())
+	told.append(Bells.collar_id())
+	assert_false(Ways.barred(steps, GameState.progression, SettlementState.new()))
+	assert_true(SitAgain.may())
+	assert_false(SitAgain.there(GameState.progression), "nobody there until Morvax has his answer")
+	told.append("ending_home")
+	assert_true(SitAgain.there(GameState.progression))
+	told.append(Finale.LEASH)
+	assert_false(SitAgain.there(GameState.progression), "held by the tower, he isn't up there")
+	GameState.progression.bells = Bells.SIT
+	assert_false(SitAgain.may(), "the night itself has the top to itself")
+	GameState.progression = was
+
+
+func test_he_flies_home_over_the_country() -> void:
+	var land := Rect2(Vector2.ZERO, Vector2(MapData.load_by_id("overworld").size))
+	for at in SitRide.SHORT:
+		assert_true(land.has_point(at), "%s is over the country" % at)

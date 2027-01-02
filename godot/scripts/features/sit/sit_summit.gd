@@ -148,6 +148,11 @@ func _sit() -> void:
 	await goes.finished
 	_sits()
 	busy = false
+	_seated()
+
+
+## They sit, and he comes.
+func _seated() -> void:
 	_turn += 1
 	_come(_turn)
 
@@ -367,6 +372,10 @@ func _mounts() -> void:
 	_beast.takes(hero)
 	await wait(0.5)
 	await _beast.flies_off(UP_AND_AWAY, 0.3 if still() else 1.9)
+	_fly()
+
+
+func _fly() -> void:
 	SitFeature.go(world, Sit.FLIGHT)
 
 

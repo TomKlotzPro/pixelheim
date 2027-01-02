@@ -48,7 +48,7 @@ func test_the_layers_are_there_at_their_size() -> void:
 ## see-through, which would show whatever hour lies under it.
 func test_every_colour_has_its_column() -> void:
 	var hours := _painted("hours")
-	assert_eq(hours.get_height(), TitlePicture.HOURS.size(), "a row an hour")
+	assert_eq(hours.get_height(), TitlePicture.HOURS.size() * 3, "a row an hour: the land as it is, in autumn, under snow")
 	var keys := {}
 	for x in hours.get_width():
 		keys[hours.get_pixel(x, 0)] = true

@@ -52,7 +52,7 @@
     "touch": "Tap the hand on open ground to set the load down, on it to take it up again."
   },
   "thanks": {
-    "text": "Thanks make your name, and the village grows with it: the journal ({key:journal}) keeps count.",
-    "touch": "Thanks make your name, and the village grows with it: the journal, in the Menu, keeps count."
+    "text": "Thanks make your name, and the journal ({key:journal}) keeps count.",
+    "touch": "Thanks make your name, and the journal, in the Menu, keeps count."
   }
 }

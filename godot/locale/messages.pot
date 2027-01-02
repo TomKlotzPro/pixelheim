@@ -3109,10 +3109,6 @@ msgid "The goblins' suggestion box. One suggestion, in big letters: \"LESS ROCKS
 msgstr ""
 
 #: assets/data/camp_stashes.json
-msgid "The hounds' hoard: one old boot, chewed with love. They will want it back."
-msgstr ""
-
-#: assets/data/camp_stashes.json
 msgid "The hounds' stash: a shepherd's crook, chewed into a much better shape."
 msgstr ""
 
@@ -23813,11 +23809,11 @@ msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too.
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Thanks make your name, and the village grows with it: the journal ({key:journal}) keeps count."
+msgid "Thanks make your name, and the journal ({key:journal}) keeps count."
 msgstr ""
 
 #: assets/data/hints.json
-msgid "Thanks make your name, and the village grows with it: the journal, in the Menu, keeps count."
+msgid "Thanks make your name, and the journal, in the Menu, keeps count."
 msgstr ""
 
 #: assets/data/hints.json
@@ -30066,6 +30062,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "He mended the rail. Then he sat down to look at it. That was Tuesday."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "He sleeps up there, most days. There's a stair behind the forge, the old kings cut it. I'm past stairs, courier. Sit by him a while, and tell him I waved."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -43629,6 +43629,10 @@ msgid "(He looks at you, and at the sky. Then he lowers a shoulder.)"
 msgstr ""
 
 #: assets/data/sit.json
+msgid "(He lowers a shoulder. It's on his way.)"
+msgstr ""
+
+#: assets/data/sit.json
 msgid "(He puts a whole wheel under your arm, and doesn't quite let go.) It's the good one. Tell him it's the good one."
 msgstr ""
 
@@ -43666,6 +43670,10 @@ msgstr ""
 
 #: assets/data/sit.json
 msgid "(Odo snuffs it with a coin, and looks at the coin.) The dark's on the house."
+msgstr ""
+
+#: assets/data/sit.json
+msgid "(One eye. Then the other. Then all the rest of him.)"
 msgstr ""
 
 #: assets/data/sit.json
@@ -64882,6 +64890,10 @@ msgstr ""
 
 #: scripts/ways.gd
 msgid "A big room, a cold hearth, nine empty slates. It's waiting for somebody with four legs."
+msgstr ""
+
+#: scripts/ways.gd
+msgid "Steps, cut by the old kings. The air that comes down them is warm, and it breathes. Not yet."
 msgstr ""
 
 #: scripts/world_bells.gd

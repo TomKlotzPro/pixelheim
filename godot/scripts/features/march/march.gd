@@ -78,7 +78,7 @@ static func take(of: World, target: Dictionary) -> void:
 		Ascent.TOWN when to == "overworld":
 			go(of, Ascent.ROAD)
 			return
-		Ascent.ROAD when to == "morvax_forge" and Ascent.letter_read(GameState):
+		Ascent.ROAD when to in ["morvax_forge", Ascent.SUMMIT] and Ascent.letter_read(GameState):
 			go(of, Ascent.SUMMIT)
 			return
 	of.departure.step_back()

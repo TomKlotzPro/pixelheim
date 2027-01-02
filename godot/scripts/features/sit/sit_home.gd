@@ -24,6 +24,16 @@ var _over := false
 
 
 func _ready() -> void:
+	_comes()
+	_in_slippers()
+	clapper()
+	words.strips(true)
+	words.skipped.connect(_day, CONNECT_ONE_SHOT)
+	_plays()
+
+
+## Him over the square with the hero on his back, and the view held there.
+func _comes() -> void:
 	busy = true
 	hold_hero(true)
 	quiet_hud(true)
@@ -36,11 +46,6 @@ func _ready() -> void:
 	world.view.actors.add_child(_beast)
 	_beast.turned = true
 	_beast.takes(world.player)
-	_in_slippers()
-	clapper()
-	words.strips(true)
-	words.skipped.connect(_day, CONNECT_ONE_SHOT)
-	_plays()
 
 
 ## The view held on the square, whatever puts it back on the hero as they are
@@ -58,7 +63,8 @@ func _in_slippers() -> void:
 			which += 1
 
 
-func _plays() -> void:
+## Down on the stones.
+func _lands() -> void:
 	_all_look(Vector2i.UP)
 	await _beast.comes_down(FROM, 0.5 if still() else COMES_S)
 	Sound.play("rumble", false, 0.8, -8.0)
@@ -66,6 +72,10 @@ func _plays() -> void:
 		world.camera_rig.shake(2.0, 0.3)
 		for side in [-1, 1]:
 			world.fx.dust(HIM + Vector2(side * 34, 4))
+
+
+func _plays() -> void:
+	await _lands()
 	_nearer()
 	await _beast.plays_out("settles_free", true, 0.13)
 	_beast.rests("watches_free", true, 0.34)

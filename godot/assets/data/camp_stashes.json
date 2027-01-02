@@ -78,7 +78,6 @@
     "road_2": {
       "loot": {"kind": "item", "itemId": "ember_shard", "qty": 3},
       "said": "A wyvern's nest, and an egg somebody painted a smile on. You leave it be."
-    },
-    "road_3": {"loot": {"kind": "item", "itemId": "old_boot", "qty": 1}, "said": "The hounds' hoard: one old boot, chewed with love. They will want it back."}
+    }
   }
 }

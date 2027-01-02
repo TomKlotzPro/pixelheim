@@ -19,6 +19,11 @@
           "line": "Five letters I never dared post, and you carried every one. There's nothing left in the tin but buttons. ...I still open it."
         },
         {
+          "id": "up_there_elder",
+          "when": [{"kind": "chosen"}, {"kind": "leashed", "not": true}],
+          "line": "He sleeps up there, most days. There's a stair behind the forge, the old kings cut it. I'm past stairs, courier. Sit by him a while, and tell him I waved."
+        },
+        {
           "id": "story_waits",
           "when": [{"kind": "seen", "sceneId": "maren_tin"}, {"kind": "project", "projectId": "the_inn"}],
           "until": {"kind": "delivered", "questId": "letter_aske"},
