@@ -81,9 +81,11 @@ morvax | --map morvax_forge --ready letter_morvax --talk-to mountain_morvax --ke
 # (The letters still out are the story's rows too, PIX-253 step 2; the
 # delivered ones are read on the Letters page.)
 follow | --map town journal --keys s,s,s,s,s,e,esc | open=none tracked=slime_trouble | quest screen
-# The story waits, out loud, once: in a Village with a letter still in the satchel Maren says it can
-# wait, and nothing after it; the next word with her has what comes next, once, then her small talk.
+# The story waits, out loud, once: from the first name on (the Hamlet, where the jobs and the loads
+# open: nothing said so before the Village), a letter still in the satchel, Maren says it can wait,
+# and nothing after it; the next word with her has what comes next, once, then her small talk.
 # To who follows something else she says no more of it.
-story-can-wait | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin --talk-to elder --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
+story-can-wait | --map town --town-tier 1 --day 3 --hour 11:00 --seen maren_tin --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
+story-asks-then-waits | --map town --town-tier 1 --day 3 --hour 11:00 --seen maren_tin --talk-to elder --keys e --lang en | open=dialogue_box speaker=elder said=.*It can wait for your supper.* | town story
 story-then-next | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --talk-to elder --lang en | open=dialogue_box speaker=elder said=Wenna's letter, then.* | town story
 story-not-followed | --map town --town-tier 2 --day 3 --hour 11:00 --seen maren_tin,said:story_waits --delivered slime_trouble,herbs_for_vex --taken maren_relics --follow slime_trouble --talk-to elder --lang en | open=dialogue_box speaker=elder said=(?!Wenna's letter).+ | town story
