@@ -94,6 +94,26 @@ func test_what_rides_at_anchor_is_gone_round() -> void:
 	assert_eq(Boat.anchored(Offing.MAP), {})
 
 
+## Wherever her hull fits in the bay and as far again over the line, the jetty's other side
+## and behind the mail ship among it, she gets there from her mooring and back: nothing
+## that rides at anchor shuts her in.
+func test_nothing_at_anchor_shuts_her_in() -> void:
+	var boat: Boat = autofree(Boat.new())
+	boat.world = autofree(World.new())
+	boat.world.map = MapData.load_by_id(Offing.BAY)
+	boat.world.neighbours = autofree(Neighbours.new())
+	boat.world.neighbours.drawn = {Offing.MAP: {"state": "ready", "data": sea}}
+	var from := Vector2i(boat._near(Packs.middle(Offing.MOORED)) / MapView.TILE * 4.0)
+	var fits := {}
+	for y in boat.world.map.size.y * 4 + 32:
+		for x in range(8, boat.world.map.size.x * 4 - 8):
+			if boat._clear(Vector2(x, y) * MapView.TILE / 4.0):
+				fits[Vector2i(x, y)] = true
+	var sails := _reached(from, func(at: Vector2i) -> bool: return fits.has(at))
+	assert_gt(sails.size(), 2000)
+	assert_eq(fits.keys().filter(func(at: Vector2i) -> bool: return not sails.has(at)).map(func(at: Vector2i) -> Vector2i: return at / 4), [])
+
+
 ## The lanes are each other's way back, and lead over the line.
 func test_the_lanes_meet() -> void:
 	var out := Offing.lanes(Offing.BAY)[0]
