@@ -99,6 +99,18 @@ def hob():
     for x, y in ((4, 52), (12, 48.6), (20.4, 52.4)): s.cel(oval(x, y, 2.8, 2.4), RUST, edge=(1, 1))
     return s
 
+def anselm():
+    """Eleven hundred maps, and the pencil he is looking for is behind his ear. The ink is on his nose."""
+    s = Sitter('fair', (28, 25), 3, jaw=-.6, chin=.6, cheek=-.6); H, S = ASH, s.S
+    s.on(H, [(-9, -6), (-15, -4), (-18, 2, 1), (-15.6, 4), (-17, 11, 1), (-12, 11), (-9, 14, 1), (-8, 4)], lines=[(3, 1, (-12, -2), (-14, 5), (-13.6, 9)), (2, 2, (-15, -1), (-15, 4))], cast=False)
+    s.bust(NAVY, 0, 2); s.neck(-1); s.cel([(15, 46, 1), (20, 53), (27, 59, 1), (33, 53), (38, 47, 1), (40, 52), (33, 60), (27, 65, 1), (19, 60), (12, 51)], LINEN, edge=(1, 1), lines=[(2, 1.4, (18, 52), (22, 57)), (2, 1.4, (35, 53), (32, 58))])
+    s.ear(); s.face(3); s.eyes('tired', '6a88a4'); s.nose(.8, 1, .2, .6); s.brows(H, ((-10.6, -4.2), (-6.4, -6.6), (-2, -5)), ((1.8, -5.2), (4.6, -6.8), (7.6, -4.2)), 2.8)
+    s.on(H, [(-11.6, 4), (-12, 10), (-8, 17), (-2, 21), (3, 20.6), (6.6, 15), (6.8, 10), (3, 9.4), (-2, 9.6), (-6, 12), (-9.6, 8)], [[(2, 14), (7, 12), (4, 20), (-1, 20)]], lines=[(3, 1, (-9, 12), (-5, 16.6), (-1, 19.4)), (2, 1.6, (-2, 14), (0, 19))], cast=False, ink=S[4]); s.mouth('wry', .5)
+    s.put({s.dot(2, 4.4), s.dot(3, 4.6), s.dot(2, 5.4)}, NAVY[1], s.f)
+    s.cel(brush(s.T([(-17.6, .6), (-13, -1.6), (-8.4, -3.8)]), 2.2, 2.2, 1.6), BRASS, edge=(1, 1)); s.put(set(stroke(s.T([(-8.4, -3.8), (-7.2, -4.4)]))), INK)
+    m = s.cel([(41, 36, 1), (61, 32, 1), (62.4, 53, 1), (43, 58, 1)], LINEN, lines=[(2, 1.4, (42, 41), (43.6, 56)), (2, 1.4, (52, 35), (53, 54))]); s.put(stroke([(46, 44), (49, 41), (54, 41), (57, 44), (55, 48), (49, 49), (46, 46)]), NAVY[1], m); s.put(stroke([(45, 48), (43.6, 49)]), NAVY[1], m); s.put(stroke([(56, 36), (58, 38)]) | stroke([(58, 36), (56, 38)]), RED[1], m)
+    s.cel([(64, 60), (57, 58), (47, 61, 1), (46, 67, 1), (64, 67, 1)], NAVY); s.hand('hold', 46, 55); return s
+
 def wenna():
     """It took three bowls, and then they both laughed until the stew went cold."""
     s = Sitter('fair', (28, 28), -6, jaw=.8, chin=-1, cheek=1); H, S = SNOW, s.S
@@ -120,4 +132,4 @@ def brenna():
     for x, y in ((24, 57), (29, 55), (34, 53.6), (39, 52.6), (27, 60), (32, 58.4), (37, 57), (31, 62.6), (36, 61)): s.put(stroke([(x, y), (x + 1.6, y + 1), (x + 1.4, y + 2.4)]), R[2], k)
     s.put(oval(53, 51.6, 2, 1.8), OCHRE[0]); s.put(oval(53.6, 51.6, 1.1, 1.1), PUPIL); s.put(stroke([(50, 49.6), (55, 49)]), R[3], k); s.put(stroke([(62, 53.6), (58, 56), (54, 58)]), R[3], k); s.cel([(33, 48.6), (38, 43, 1), (44, 42.6, 1), (45, 47)], R, edge=(1, 1)); s.hand('grip', 16, 53); return s
 
-CAST = {f.__name__: f for f in (iva, loras, brin, ola, smuggler, marta, hob, wenna, brenna)} | {'marta-2': lambda: marta(True)}
+CAST = {f.__name__: f for f in (iva, loras, brin, ola, smuggler, marta, hob, anselm, wenna, brenna)} | {'marta-2': lambda: marta(True)}

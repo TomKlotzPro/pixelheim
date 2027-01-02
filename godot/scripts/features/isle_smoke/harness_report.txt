@@ -1,0 +1,3 @@
+# The glass island's report field: `field | says`, as the core's
+# (scripts/harness_fields/); its function is `field_blown(report)` in feature.gd.
+blown | the glass the hero has blown: how many, the places it hangs at, the last one left on the crooked tree, and what the mountain does (coughs, rings, sparks): 2 at mast tree crooked rings

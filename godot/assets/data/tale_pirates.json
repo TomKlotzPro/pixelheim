@@ -1,0 +1,117 @@
+{
+  "about": "Port Slippers' treasure (features/isle_pirates), form in tale_last_bucket.json. `hear` and `pig` are the feature's own (BowlsGround): each of the five heard out chalks their piece of the map, then E on the pig.",
+  "id": "pirates",
+  "title": "Somewhere with Sand",
+  "who": "pirate_agatha",
+  "when": [{"kind": "seen", "sceneId": "bowls:played"}],
+  "order": 90,
+  "afar": true,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "pirate_agatha",
+      "lines": ["You throw like somebody who can keep a secret. I buried a treasure once. Ours. All of it.", "Where? Ah. Somewhere with sand."],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Let's find it",
+          "line": "There was a map. Each of them learnt a piece by heart. They've each forgotten a different one. Ask.",
+          "to": "hear"
+        },
+        {"id": "later", "label": "Another day", "line": "It's been down there thirty years. It's learnt patience. I haven't.", "to": ""}
+      ]
+    },
+    {
+      "id": "hear",
+      "do": "own",
+      "text": "Ask the other five pirates what they remember of the map",
+      "hint": "Each of them knows one piece, and will tell you how wrong the others are. It goes up on the slate."
+    },
+    {
+      "id": "pig",
+      "do": "own",
+      "text": "See what lies where the map says",
+      "hint": "North of the cannon, in the shade, under the moon, where nobody ever looks: under the pig."
+    },
+    {
+      "id": "choose",
+      "do": "talk",
+      "with": "pirate_agatha",
+      "text": "Tell Black Agatha where her treasure is",
+      "hint": "There is a cross under the pig, in the middle of the bowls ground. She may not be surprised.",
+      "lines": [
+        "Under the pig. Yes. We know, dear. We've known since the second summer. Why d'you think nobody moves the pig?",
+        "If we dig it up, where do we play? ...But you found it, and a finder gets a say. Well?"
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "label": "Leave it where it is",
+          "line": "(She looks at the sea for a while. It's the wind.) That's seven of us that know, then. Budge up, everyone.",
+          "to": "gift_leave"
+        },
+        {
+          "id": "dig",
+          "label": "Dig it up, then put the ground back",
+          "line": "HUGH! The soup spoons! (It takes an hour. The pig supervises.) Same ground. One bump. We'll say it was always there.",
+          "to": "gift_dig"
+        }
+      ]
+    },
+    {
+      "id": "gift_leave",
+      "do": "talk",
+      "with": "pirate_agatha",
+      "days": 1,
+      "needs": {"beat": "choose", "answer": "leave"},
+      "text": "See Black Agatha, who has something for you",
+      "hint": "Port Slippers, the morning after. Somebody has sewn the pig a cushion.",
+      "lines": [
+        "We had a vote. Six for, and the parrot said \"plumage\". Here: your own balls. Three-pounders. They'd like a quiet life.",
+        "Lay a ground at home, by your pond. Play badly. Come back and tell us who cheated."
+      ]
+    },
+    {
+      "id": "gift_dig",
+      "do": "talk",
+      "with": "pirate_agatha",
+      "days": 1,
+      "needs": {"beat": "choose", "answer": "dig"},
+      "text": "See Black Agatha, who has something for you",
+      "hint": "Port Slippers, the morning after. The chest stands open in the sun, and somebody has already sat in it.",
+      "lines": [
+        "D'you know what was in it, under the gold? Our old boots. Thirty years guarding BOOTS. Hugh cried. They still pinch.",
+        "Here: a set of balls. Three-pounders. Lay a ground at home, by your pond, and come back and tell us who cheated."
+      ]
+    }
+  ],
+  "talk": {
+    "hear": {
+      "pirate_agatha": ["I dug the hole. I can't be expected to know where it was as well."],
+      "pirate_bastien": ["The map? NORTH of the cannon. Hugh will say a tree. There was no tree. There was a whale. Let me start with the whale."],
+      "pirate_hugh": ["In the shade. Agatha said \"mind your head\" to a tree. Odile will say forty paces. She was on my shoulders."],
+      "pirate_odile": ["Forty paces from the water. Noll will tell you about the moon. The moon is not a unit."],
+      "pirate_noll": ["Under the moon... all three of them. The night of the battle. It was ONE moon, and Fingers had the bottle... zzz."],
+      "pirate_fingers": ["Flat ground. Dead flat. \"You could play bowls on that\", I said. Bastien said nothing. So I must have dreamt it."]
+    },
+    "pig": {
+      "pirate_agatha": ["Flat, shady, north of the cannon. Could be anywhere. Don't look at the pig."],
+      "pirate_hugh": ["Don't wake it. Please. It was up all night being looked at."],
+      "pirate_odile": ["I make it eleven places. Ten, if one doesn't count the pig. One doesn't."],
+      "pirate_fingers": ["Nobody looks under the pig. It's a rule. It's the only rule we've never broken."]
+    },
+    "choose": {"pirate_bastien": ["..."], "pirate_hugh": ["You looked. Oh dear. Well. I'll put the soup on."]}
+  },
+  "after": {
+    "pirate_agatha": [
+      "How's the ground at home? Who cheats? Somebody must. Otherwise it's only throwing.",
+      "Mind the pig. Mind the geraniums. That's the whole of the law here."
+    ],
+    "villager_bram": ["I've been practising. With cheeses. The village smells of it and I regret nothing."],
+    "settler_tomas": ["Bowls. You throw it, and then somebody else bends down. I've waited all my life for this game."],
+    "mayor": ["I've drafted rules for the bowls. Forty pages. Rule one: the mayor was nearest."]
+  },
+  "kept": "The treasure of Port Slippers was under the pig. Everybody knew. Somebody had to ask.",
+  "reward": {"xp": 220, "gold": 0, "item": ""}
+}

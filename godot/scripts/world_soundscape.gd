@@ -24,7 +24,7 @@ var soundscape_left := 0.0
 ## Open-air maps too high and cold for birdsong: wind instead (PIX-169).
 const WINDY_MAPS := ["frostgate"]
 ## Places no songbird sings in (PIX-413: Saltmere and Fernoir had them).
-const SONGLESS := ["coast", "ash", "frost"]
+const SONGLESS := ["coast", "ash", "frost", "market"]
 ## The place's own bed keeps quiet now, as the birds do (PIX-413).
 var hushed := false
 ## How hard it must rain before the rain is heard over the birds.
@@ -111,7 +111,7 @@ func refresh() -> void:
 	# A fallen boss's silence holds a moment before the place's music.
 	if now >= hushed_until and (Sound.track != "victory" or fight != ""):
 		# The hall has the inn's own, the feast's, on the evening of the four gifts and at a banquet.
-		var room := "town_inn" if FourGifts.on_in(world.map.id, GameState) or BanquetHall.on_in(world.map.id, GameState) else world.map.id
+		var room := "town_inn" if FourGifts.on_in(world.map.id, GameState) or BanquetHall.on_in(world.map.id, GameState) else heard(world.map.id, world.player_cell)
 		Sound.play_track(Sound.track_for(room, fight, GameState.progression.prologue != Prologue.DONE))
 	# The soundscape changes slowly: twice a second is plenty.
 	soundscape_left -= get_process_delta_time()
@@ -153,9 +153,19 @@ func _soundscape() -> Array[String]:
 		# The packs' crowd bed is the square's talk where they're installed.
 		if world.map.id == "town" and not hushed and not DayNight.is_night(GameState.world.steps) and Sound.takes_of("amb_town").is_empty():
 			out.append("chatter")
+	if Sound.place == "market":
+		out.append("chimes")
+		if Sound.takes_of("amb_town").is_empty():
+			out.append("chatter")
 	if burning or world.map.id in ["town_smith", "town_bakery"] or _near_camp_fire():
 		out.append("fire")
 	return out
+
+
+## The place heard at `cell` of map `map_id`: the night market on the water is one of its own
+## (a murmur, glass chimes in its key and the mystical theme) for as long as it is tied up.
+static func heard(map_id: String, cell: Vector2i) -> String:
+	return NightMarket.ISLE if NightMarket.lingers(map_id, cell) else map_id
 
 
 ## Who sings at this hour: birds by day, crickets by night; in spring the birds
@@ -212,7 +222,7 @@ func raining() -> bool:
 ## the hero's own, or the map past a line, its sounds made ready ahead
 ## (Sound.warm_place, PIX-615).
 func place_at(map: MapData, cell: Vector2i) -> String:
-	var place := Sound.ambience_for(map.id, map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(map), Sound.near_river(map, cell))
+	var place := Sound.ambience_for(heard(map.id, cell), map.region_at(cell), DayNight.is_night(GameState.world.steps), raining() or rain_on_roof(map), Sound.near_river(map, cell))
 	return "winter" if map == world.map and snowed_in() else Sound.in_season(place, season())
 
 

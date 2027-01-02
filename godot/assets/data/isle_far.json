@@ -1,0 +1,56 @@
+{
+  "letters": [
+    {
+      "lines": [
+        "(One letter, quite dry, in a hand you don't know.)",
+        "\"To whoever opens this box. I empty it every day. In nine years there has never been anything in it. I try not to take it personally.\"",
+        "\"I row out from the other side of the haze, I look in, I row home. If you are in the same trade, put something in. Anything. A bill would do.\""
+      ],
+      "writes": ["\"Good morning, from one post to another.\"", "\"Bill enclosed. It comes to nothing.\"", "\"I think I have lost my way.\""],
+      "posted": "(You post it. The box gives a small clang. It has been practising that for nine years.)"
+    },
+    {
+      "answers": [
+        "\"'Good morning', it said. I read it to the donkey. The donkey would like it read again.\"",
+        "\"A bill for nothing! I paid it at once and hung it over the stove. It is the first post I ever had.\"",
+        "\"Lost your way! I rowed round the isle four times, calling. Then I thought: well, you found the box.\""
+      ],
+      "lines": ["\"There is a stamp in here for your answer. It is only glass, it is what we use. Do your dogs bite?\""],
+      "writes": ["\"Only the left boot.\"", "\"They sleep in the middle of the road.\"", "\"One of them walks me home.\""],
+      "posted": "(You keep the stamp. It is a piece of glass the sea has licked smooth.)",
+      "stamp": "sea_glass"
+    },
+    {
+      "answers": [
+        "\"The left one! Mine too. I have warned the right.\"",
+        "\"In the middle of the road! Ours take turns at the gate. There is a list.\"",
+        "\"One walked me home once. That was eleven years ago. It is asleep on your letter as I write.\""
+      ],
+      "lines": ["\"I set out before it is light. My knees say nobody is up. What do you tell yours?\""],
+      "writes": ["\"Somebody is always up.\"", "\"That we are nearly home.\"", "\"I don't listen to them.\""],
+      "posted": "(Another stamp, a green one. You shut the box gently. It is a good box.)",
+      "stamp": "sea_glass"
+    },
+    {
+      "answers": [
+        "\"'Somebody is always up.' I have painted it over my door. My knees can read, it turns out.\"",
+        "\"'Nearly home.' I told them so this morning, setting out. They fell for it.\"",
+        "\"I have stopped listening to mine as well. They have started writing.\""
+      ],
+      "lines": [
+        "\"The haze was thin yesterday. I saw a lighthouse, and a sail with a wax seal on it, and I waved with both arms. You were looking at the water. Quite right: there are rocks.\"",
+        "\"This stamp is not glass. I was keeping it for a letter worth sending. I did not know it would be this one.\""
+      ],
+      "writes": ["\"I am waving now.\"", "\"You mind the rocks too.\"", "\"Same time tomorrow.\""],
+      "posted": "(You wave at the haze for a good while. It is hard to say who started.)",
+      "stamp": "pearl"
+    }
+  ],
+  "after": [
+    "\"Rain. You?\"",
+    "\"Somebody posted a fish. If it was you: thank you. If it was the box, I am worried.\"",
+    "\"Nothing today. I only wanted there to be something in the box.\"",
+    "\"The donkey says good morning. It took all day. Do write back slowly.\""
+  ],
+  "empty": "Empty. \"Collected daily\", says the plate, and somebody means it."
+}

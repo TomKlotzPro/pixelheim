@@ -55,6 +55,7 @@ rooms +observatory*: shaders/stair_frost.*
 travel field +deepwood* +blackiron* +mirefen* +saltmere* +mountain_road* +overworld*: shaders/road_shape.*
 travel field +saltmere*: shaders/sand_shape.*
 travel field night +saltmere*: shaders/whale.* assets/whale/*
+travel +offing* +saltmere*: assets/data/isle_* assets/world/isle_* assets/world/boat/*
 field night +mirefen*: shaders/fireflies.*
 field night +deepwood*: shaders/foxfire.*
 field night +overworld* +mountain_road*: shaders/ember_bed.*

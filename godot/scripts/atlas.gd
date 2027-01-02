@@ -29,7 +29,7 @@ class_name Atlas
 ## page, their caves and each cave's floor a page of their own; and last
 ## the mountain road up to Morvax's forge (PIX-253 step 8), behind its gate.
 const ORDER := [
-	"overworld", "town", "saltmere", "seacave", "seacave_galleries", "seacave_grotto", "mirefen",
+	"overworld", "town", "saltmere", "offing", "seacave", "seacave_galleries", "seacave_grotto", "mirefen",
 	"blackiron", "shafts", "shafts_gallery", "shafts_blackseam",
 	"frostgate", "icecave", "icecave_lake", "icecave_glass", "greyhold", "cellars", "cellars_crypt", "cellars_hall", "deepwood",
 	"mountain_road",
@@ -72,9 +72,10 @@ static func found(discovered: Dictionary, map_id: String) -> bool:
 
 
 ## The page `map_id` is drawn on: the Reach's for the Ashenreach and its
-## regions, else its own.
+## regions, else its own; the Offing has a chart to itself, it is as wide as they
+## are together.
 static func page_of(map_id: String) -> String:
-	return REACH if ReachPlane.holds(map_id) else map_id
+	return REACH if ReachPlane.holds(map_id) and map_id != Offing.MAP else map_id
 
 
 ## Where a room's door gives on ({"mapId", "x", "y"}), {} anywhere else: four
@@ -113,6 +114,8 @@ static func sheets(page: String, discovered: Dictionary, here: String) -> Array[
 		return [{"id": page, "at": Vector2i.ZERO}]
 	var ids: Array[String] = []
 	for map_id: String in ReachPlane.maps():
+		if page_of(map_id) != REACH:
+			continue
 		if map_id == REACH or map_id == here or found(discovered, map_id):
 			ids.append(map_id)
 	var frame := ReachPlane.rect_of(REACH)
@@ -279,6 +282,14 @@ static func labels(map: MapData, seen: Dictionary, drawn: Array = []) -> Array[D
 			continue
 		named[name] = true
 		out.append({"text": name, "at": Vector2(cell) + Vector2(0.5, 0.5), "way": true, "leads": to["mapId"]})
+	if map.id == Offing.MAP:
+		for id: String in Offing.ISLES:
+			if Offing.is_charted(id, seen):
+				# With a little of the open water either side: a word a line hid the isle.
+				out.append({"text": Offing.name_of(id), "at": Vector2(Offing.box(id).get_center()) + Vector2(0.5, 0.5), "way": false, "within": Offing.box(id).grow_individual(4, 0, 4, 0)})
+		var last: Dictionary = GameState.settlement.turtle
+		if last.has("sx"):
+			out.append({"text": Text.t("%s?") % Offing.name_of(Turtle.ID), "at": Vector2(int(last["sx"]), int(last["sy"])), "way": false})
 	if not names_regions(map):
 		return out
 	var sums := {}

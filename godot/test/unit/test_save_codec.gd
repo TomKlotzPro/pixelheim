@@ -136,6 +136,9 @@ func test_every_field_a_hero_can_have_finds_its_place_and_comes_back() -> void:
 	game.settlement.festival = {"until": 900, "age": 2, "won": false}
 	game.settlement.wishes = {"wish_bram_fence": 3}
 	game.settlement.banquet = {"menu": "supper", "day": 12, "held": 2, "last": {"menu": "spring", "day": 5}}
+	game.settlement.boat = {"x": 89, "y": 18, "way": 4}
+	game.settlement.turtle = {"x": 49, "y": 86, "way": 6, "day": 12, "sx": 37, "sy": 26, "itches": 3, "free": true}
+	game.settlement.glass = {"made": 2, "kept": [{"c": 1, "r": 12, "l": 30, "d": 0, "b": 14}], "at": {"mast": {"c": 0, "r": 20, "l": 34, "d": 10, "b": 2}}, "read": 3}
 	game.settlement.wants = {"day": 12, "heard:saltmere:trade_cheese": 11, "had:saltmere:trade_cheese": 2, "thanked:saltmere": 12}
 	game.settlement.share = {"day": 12, "thanks": 30, "waits": 2}
 	game.settlement.takings = {"day": 12, "bag": 110, "mat": 286, "brought": 4}
@@ -293,11 +296,14 @@ func test_a_fully_explored_heros_save_is_small() -> void:
 		var map := MapData.load_by_id(file.get_basename())
 		var seen: Dictionary = game.world.discovered.get_or_add(map.id, {})
 		for cell: Vector2i in map.grid:
-			seen[cell] = true
+			# Sailing clears no fog: only an isle is walked over.
+			if map.id != Offing.MAP or Offing.isle_at(cell) != "":
+				seen[cell] = true
 	var text := SaveCodec.serialize(SaveCodec.to_file(game.to_dict()))
-	# 291 KB in the first edition's format, the fog an "x,y" a cell.
-	assert_lt(text.length(), 16 * 1024, "%d bytes" % text.length())
-	assert_lt(game.save_code().length(), 16 * 1024)
+	# 291 KB in the first edition's format, the fog an "x,y" a cell; the Offing's
+	# eight isles are a kilobyte and a half of it.
+	assert_lt(text.length(), 18 * 1024, "%d bytes" % text.length())
+	assert_lt(game.save_code().length(), 18 * 1024)
 	var back := _game()
 	back.apply(SaveCodec.parse_any(text))
 	for id: String in game.world.discovered:

@@ -41,8 +41,8 @@ func test_every_rendered_sound_is_shipped() -> void:
 			# A one-shot the packs fill is an event's, not a render (PIX-414).
 			for variant in int(doc["ambience"][place][index].get("variants", 0)):
 				assert_true(ResourceLoader.exists("res://assets/audio/ambience/%s_%d_%d.wav" % [place, index, variant]))
-	assert_eq(stingers.size(), 25, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water and a postcard's shutter, every one some moment's")
-	assert_eq(doc["tracks"].size(), 20, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498)")
+	assert_eq(stingers.size(), 27, "the web's 17 SFX, then the dodge, the roar and the bounty (PIX-158), Teo's bell (PIX-253 step 9), a way out rising where a boss fell (PIX-339), a crystal singing, a duck on the water, a postcard's shutter, the boat's sail and Undertow's bell, every one some moment's")
+	assert_eq(doc["tracks"].size(), 21, "the web's 10, nine places with their own in the bundle (PIX-416), the Night of Ash's (PIX-498), the Offing's")
 
 
 ## The sound pass (PIX-158): every render tools/synth.py makes is shipped.
@@ -518,6 +518,13 @@ func test_the_weather_follows_the_place() -> void:
 	# PIX-413: the audit's places, and the Reach by the ground underfoot.
 	assert_eq(Sound.ambience_for("saltmere", "coast"), "coast", "the sea at Saltmere, no birdsong")
 	assert_eq(Sound.ambience_for("saltmere"), "coast", "off its region too")
+	# The night market murmurs while it is tied up; by day its posts are the sea's.
+	var ring := NightMarket.origin() + NightMarket.CRAB
+	GameState.world.steps = 12 * 60.0
+	assert_eq(Soundscape.heard("offing", ring), "offing")
+	GameState.world.steps = 15 * 60.0
+	assert_eq(Sound.ambience_for(Soundscape.heard("offing", ring), "", true), "market", "at nine in the evening")
+	assert_eq(Soundscape.heard("offing", Vector2i(86, 12)), "offing", "and only there")
 	assert_eq(Sound.ambience_for("blackiron", "mines"), "ash", "Fernoir's ash, no birdsong")
 	assert_eq(Sound.ambience_for("frostgate", "frost"), "frost", "no hearth at the Frostgate")
 	assert_eq(Sound.ambience_for("mountain_road", "road"), "ash", "nor on the mountain road")

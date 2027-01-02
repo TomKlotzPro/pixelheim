@@ -16,7 +16,11 @@ together, so change either and run the way that brings the other up to it. A ske
     map
     ^^..~~
 
-Every row as long as the first, every character with its key."""
+Every row as long as the first, every character with its key.
+
+A map may be put together from several: `isle letters 80 14` lays maps-src/isle_letters.txt over it, its top left cell there. An isle is a sketch
+of its own, with its own keys, its portals in its own cells and neither id nor spawn; a key whose tile is `-` leaves what lies under it. Changing
+one, run this with its name (isle_letters) or its map's: the map is written whole."""
 import json
 import os
 import sys
@@ -29,12 +33,29 @@ USUAL = {"grass": ".", "path": ":", "forest": "T", "mountain": "^", "water": "~"
          "deep_sea": "%", "shore": "~", "sand": ",", "ice": "*", "lamp": "L", "fence": "F", "door": "D", "door_shut": "d", "crops": '"', "bridge": "H", "rock": "o"}
 
 
+ISLE = "isle_"
+
+
 def names_of(folder, end):
-    return sorted(f[: -len(end)] for f in os.listdir(folder) if f.endswith(end) and f != "interactables.json")
+    """Every map's; an isle's sketch is a part of one."""
+    return sorted(f[: -len(end)] for f in os.listdir(folder) if f.endswith(end) and f != "interactables.json" and not f.startswith(ISLE))
 
 
-def parse(text, name):
-    """The map a sketch draws, as the game reads it."""
+def isles_of(text):
+    """The isles a sketch lays over its own: (name, x, y)."""
+    head = text.splitlines()[: text.splitlines().index("map")] if "map" in text.splitlines() else []
+    return [(w[1], int(w[2]), int(w[3])) for w in (line.split() for line in head) if w and w[0] == "isle"]
+
+
+def whole(name):
+    """The map a sketch is a part of: an isle's, or its own."""
+    if not name.startswith(ISLE):
+        return name
+    return next(m for m in names_of(SKETCHES, ".txt") if name[len(ISLE):] in [isle[0] for isle in isles_of(drawn(m))])
+
+
+def read(text, name):
+    """What a sketch says: its own lines, its ways, its rows of tiles and of regions."""
     doc, keys, rows, portals, lines = {}, {}, [], [], text.splitlines()
     start = lines.index("map")
     for line in lines[:start]:
@@ -54,6 +75,8 @@ def parse(text, name):
             portals.append({"x": int(word[1]), "y": int(word[2]), "to": to})
         elif word[0] == "key":
             keys[word[1]] = (word[2], None if word[3] == "-" else word[3])
+        elif word[0] == "isle":
+            continue
         else:
             raise SystemExit("%s: what is « %s »?" % (name, line))
     rows = [row.rstrip() for row in lines[start + 1:] if row.strip()]
@@ -63,12 +86,27 @@ def parse(text, name):
         for x, char in enumerate(row):
             if char not in keys:
                 raise SystemExit("%s: '%s' at %d,%d has no key" % (name, char, x, y))
-    out = {"id": doc["id"], "width": len(rows[0]), "height": len(rows)}
+    return doc, portals, [[keys[c][0] for c in row] for row in rows], [[keys[c][1] for c in row] for row in rows]
+
+
+def parse(text, name):
+    """The map a sketch draws, as the game reads it, its isles laid over it."""
+    doc, portals, tiles, regions = read(text, name)
+    for isle, x0, y0 in isles_of(text):
+        _, its, land, lands = read(drawn(ISLE + isle), ISLE + isle)
+        if y0 + len(land) > len(tiles) or x0 + len(land[0]) > len(tiles[0]):
+            raise SystemExit("%s: %s runs off it" % (name, ISLE + isle))
+        for y, row in enumerate(land):
+            for x, tile in enumerate(row):
+                if tile != "-":
+                    tiles[y0 + y][x0 + x], regions[y0 + y][x0 + x] = tile, lands[y][x]
+        portals += [dict(way, x=way["x"] + x0, y=way["y"] + y0) for way in its]
+    out = {"id": doc["id"], "width": len(tiles[0]), "height": len(tiles)}
     if "style" in doc:
         out["style"] = doc["style"]
-    out.update(spawn=doc["spawn"], portals=portals, tiles=[[keys[c][0] for c in row] for row in rows])
-    if any(keys[c][1] for row in rows for c in row):
-        out["regions"] = [[keys[c][1] for c in row] for row in rows]
+    out.update(spawn=doc["spawn"], portals=portals, tiles=tiles)
+    if any(region for row in regions for region in row):
+        out["regions"] = regions
     return out
 
 
@@ -135,7 +173,11 @@ def drawn(name):
 
 def main(words):
     reading = "--read" in words
-    for name in [w for w in words if w != "--read"] or names_of(MAPS if reading else SKETCHES, ".json" if reading else ".txt"):
+    names = [w for w in words if w != "--read"] or names_of(MAPS if reading else SKETCHES, ".json" if reading else ".txt")
+    for name in dict.fromkeys(whole(name) for name in names):
+        if reading and isles_of(drawn(name)):
+            print("kept maps-src/%s.txt: it is put together from its isles, change those" % name)
+            continue
         path, text = (os.path.join(SKETCHES, name + ".txt"), sketch(load(name), drawn(name))) if reading else (os.path.join(MAPS, name + ".json"), form(parse(drawn(name), name)))
         with open(path, "w", encoding="utf-8") as file:
             file.write(text)

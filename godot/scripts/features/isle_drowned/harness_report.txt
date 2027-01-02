@@ -1,0 +1,3 @@
+# Undertow's report field: `field | says`, as the core's (scripts/harness_fields/);
+# its function is `field_undertow(report)` in feature.gd.
+undertow | the village under the tide: its sea in or out and how high it stands, the windows shut at this tide, the sills read, how often the hero was carried off, the boats come back, and whether they sit on the belfry: out:0:shut.2:read.1:washed.0:boats.0:sat

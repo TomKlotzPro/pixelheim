@@ -401,7 +401,7 @@ func _rock_rows(from: int) -> void:
 				rock_image.set_pixel(x + _ring, y + _ring, Color.GREEN)
 				# Under a pier, as deep as west of it.
 				var off := x
-				while off > -_ring and _tiles[_index(Vector2i(off, y))] == "dock":
+				while off > -_ring and _tiles[_index(Vector2i(off, y))] in PunyTerrain.SPANS:
 					off -= 1
 				deep = PunyTerrain.SEAS.find(_terrain[_index(Vector2i(off, y))])
 				bed_image.set_pixel(x + _ring, y + _ring, Color(deep / float(PunyTerrain.SEAS.size() - 1), 0.0, 0.0))
@@ -423,7 +423,12 @@ func _sea_bed() -> void:
 	if not _salty:
 		bed_image = null
 		return
+	# The open sea has no shore to fall away from: a longer slope, or its banks lie
+	# on it cell by cell, cut out.
+	var ease := 4.0 if _data.id == Offing.MAP else 2.0
 	bed_image.resize(ceili(rock_image.get_width() / 2.0), ceili(rock_image.get_height() / 2.0), Image.INTERPOLATE_BILINEAR)
+	if ease > 2.0:
+		bed_image.resize(ceili(rock_image.get_width() / ease), ceili(rock_image.get_height() / ease), Image.INTERPOLATE_BILINEAR)
 	bed_image.resize(rock_image.get_width() * BED_FINE, rock_image.get_height() * BED_FINE, Image.INTERPOLATE_CUBIC)
 
 

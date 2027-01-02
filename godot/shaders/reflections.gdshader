@@ -39,10 +39,11 @@ const float PILE_REACH = 6.0;
 const float PILE_STRENGTH = 0.5;
 // A pier's own cell in the mask's alpha (PunyTerrain.SPAN_BIT, tone 0).
 const int PIER = 8;
-// What floats (MapView.afloat, in the plane's pixels): from x to z its
-// waterline lies on the row y, and the water holds it w pixels down. Near the
+// What floats in the view (MapView.afloat, in the plane's pixels): from x to z
+// its waterline lies on the row y, and the water holds it w pixels down. Near the
 // hull it is whole and dark; from HULL_BREAKS of the way down, strokes of it.
-uniform vec4 afloat[8];
+// LightRig.HULLS of them at the most.
+uniform vec4 afloat[24];
 uniform int afloat_count = 0;
 const float HULL_STRENGTH = 0.62;
 const float HULL_BREAKS = 0.25;

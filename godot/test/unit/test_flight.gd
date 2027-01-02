@@ -112,7 +112,8 @@ func test_out_of_the_village_one_is_before_its_walls() -> void:
 func test_no_line_is_crossed_twice_flying_straight_on() -> void:
 	var maps := {}
 	for map_id: String in ReachPlane.maps() + (["town"] as Array[String]):
-		maps[map_id] = MapData.load_by_id(map_id)
+		if Flight.under_the_sky(map_id):
+			maps[map_id] = MapData.load_by_id(map_id)
 	var pairs := {}
 	for map_id: String in maps:
 		var size: Vector2i = maps[map_id].size
