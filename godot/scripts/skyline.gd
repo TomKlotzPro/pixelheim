@@ -14,7 +14,8 @@ class_name Skyline
 ## plans at that hour of its story (KeptGround.skyline) - its ground and paving,
 ## its lamps, flower beds and yards, its houses, its ruins - moved, and the
 ## same layers draw it. A house the ring's side walls would cut is left out,
-## and something GROWS in its place. Left out too: the townsfolk.
+## and something GROWS in its place. The townsfolk in it are Folk's to stand there
+## (Folk.PAST), where it `shows` them.
 ##
 ## Pure: MapView draws what this plans; the block's cells stay what they were,
 ## so nothing is walked on and its doors are no doors.
@@ -142,6 +143,13 @@ static func plan(grid: Dictionary, town: MapView, age: int) -> Dictionary:
 			if shown.call(cell):
 				out[what][cell + TOWN_AT] = laid[what][cell]
 	return out
+
+
+## Whether somebody on `cell` of the overworld would be seen past the gate of a `village`
+## (plan): on its ground, by no house of it and under nothing that GROWS there.
+static func shows(village: Dictionary, cell: Vector2i) -> bool:
+	return village["ground"].has(cell) and not village["growth"].has(cell) \
+		and not (village["houses"] + village["frames"]).any(func(house: Dictionary) -> bool: return (house["rect"] as Rect2i).has_point(cell))
 
 
 ## The block the town stands in on `grid`: its roofs and the rampart round

@@ -313,6 +313,7 @@ func enter_map(next: MapData, arrival: Vector2i, how: int, staged: bool) -> void
 ## What goes with the place left; never the new one's, drawn ahead. With
 ## `leaving`, its foes too, and what was said and shown of it.
 func _leave(leaving: bool) -> void:
+	world.folk.leave()
 	var stale: Array = get_tree().get_nodes_in_group("decor").filter(func(node: Node) -> bool:
 		return _ahead == null or not _ahead.holds(node))
 	if leaving:

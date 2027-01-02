@@ -19,6 +19,10 @@ ahead-gate | --map town --at 40,4 --walk u,u fades ahead --wait 1.5 | map=overwo
 ahead-dark | --map saltmere --at 6,24 --walk u fades ahead --wait 0.8 | map=seacave change=dark dark=0 ahead=[1-9][0-9]* | travel
 ahead-up | --map seacave --at 4,26 --walk l fades ahead --wait 1.5 | map=saltmere change=dissolve dark=0 ahead=[1-9][0-9]* | travel
 ahead-still | --map town portal fades still ahead | map=town_hall change=cut dark=0 ahead=[1-9][0-9]* | travel rooms
+# The village's people seen from the road past its gate (Folk.PAST), at their hour, and where
+# they were as one walks out past them.
+past-the-gate | --map overworld --at 48,39 --town-tier 3 --settlers all --hour 20:30 | map=overworld past=settler_tomas | town travel
+past-the-gate-out | --map town --at 40,4 --town-tier 3 --settlers all --hour 12:00 --hunted hollow_captain --walk u,u fades ahead --wait 1.5 | map=overworld change=gate past=settler_tomas,greyhold_ulla | town travel
 # The gates (PIX-254): each region's way in shut, the hero stopped before
 # it and told what opens it; then open once the story has opened it (the
 # cliff road once Maren's letters are out, the bridge, Ulla's barricade

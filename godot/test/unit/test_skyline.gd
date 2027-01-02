@@ -178,3 +178,16 @@ func test_the_block_is_only_drawn() -> void:
 	assert_eq(grid, before, "the block's cells stay what they were: nobody walks in it")
 	assert_eq(town.data.grid, plots, "and so do the town's")
 	assert_true(Skyline.plan({}, town, 1)["block"] == Rect2i(), "no block, nothing drawn")
+
+
+## Who stands there is seen from the road (Folk.PAST): on the lawns and the avenue, never
+## through a roof nor in a tree, nor anybody further into the village.
+func test_whoever_stands_past_the_gate_is_shown() -> void:
+	var village := _village(Town.MAX_TIER)
+	assert_true(Skyline.shows(village, Vector2i(43, 4) + Skyline.TOWN_AT), "by the arch")
+	assert_true(Skyline.shows(village, Vector2i(40, 9) + Skyline.TOWN_AT), "on the avenue")
+	assert_false(Skyline.shows(village, Vector2i(40, 27) + Skyline.TOWN_AT), "not as far as the square")
+	for cell: Vector2i in village["growth"]:
+		assert_false(Skyline.shows(village, cell), "nobody in the tree at %s" % cell)
+	for house: Dictionary in village["houses"]:
+		assert_false(Skyline.shows(village, (house["rect"] as Rect2i).get_center()), "nor through a roof")
