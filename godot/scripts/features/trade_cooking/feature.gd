@@ -26,11 +26,17 @@ const EVENING := [1080, 1350]
 const INN := "town_inn"
 ## Wenna of an evening, on the bench, with her bowl.
 const SITS := {"x": 16, "y": 2, "seat": [262, 48], "face": "down"}
+## The mouth of Perrine's oven, in the bakery's front.
+const HER_OVEN := Vector2i(91, 29)
 ## What a piece leaves behind it: of what tale, where its foot is (in cells), and how far `up` off the floor (px).
 const LEFT := [
 	{"map": "town", "tale": "cooking_1", "what": "plate_done", "at": Vector2(88, 30)},
 	{"map": INN, "tale": "cooking_2", "what": "bowl_done", "at": Vector2(17.3, 3.5), "up": 9},
 ]
+
+
+func _init() -> void:
+	Tales.tells["cooking_1"] = Cooking.second_try
 
 
 func flags_after() -> String:
@@ -99,10 +105,14 @@ static func _camp_fire(world: World, cell: Vector2i) -> bool:
 	return world.view.camps.get(cell, {}).get("kind", "") == "fire" and Cooking.taught(GameState)
 
 
+static func _her_oven(world: World, cell: Vector2i) -> bool:
+	return world.map.id == "town" and cell == HER_OVEN and not Cooking.second_try(Tales.beat("cooking_1", GameState), GameState).is_empty()
+
+
 func prompt_at(world: World, cell: Vector2i) -> Variant:
 	if not _eaters(world).is_empty():
 		return null
-	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE) if _camp_fire(world, cell) else null
+	return Rect2(Vector2(cell * MapView.TILE), Vector2.ONE * MapView.TILE) if _camp_fire(world, cell) or _her_oven(world, cell) else null
 
 
 func interact(world: World, cell: Vector2i) -> bool:
@@ -112,6 +122,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 		return true
 	if _camp_fire(world, cell):
 		PanScreen.at_fire(world, true)
+		return true
+	if _her_oven(world, cell):
+		PanScreen.play(world, false)
 		return true
 	var beast := _beast(world)
 	if beast != "":

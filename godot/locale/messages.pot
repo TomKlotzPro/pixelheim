@@ -19737,7 +19737,27 @@ msgid "%s, just as it is"
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "(Asleep.) ...a lemon... like an apple..."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "(Asleep.) ...another ten minutes. (She has put it in the oven.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...not bread. Leaves. Two lots of leaves..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...that one's the cat's..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...the pan, the pan, the pan..."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...turn it when it sings..."
 msgstr ""
 
 #: assets/data/cooking.json
@@ -19909,6 +19929,10 @@ msgid "It's hot. It's hot down there, too. I came up here to get away from it."
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "It's lit. She won't mind. She's asleep."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "It's sweet. My bees would be flattered. I'm not my bees."
 msgstr ""
 
@@ -20062,6 +20086,10 @@ msgstr ""
 
 #: assets/data/cooking.json
 msgid "Three things. What have you got?"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "Try again, at Perrine's own oven"
 msgstr ""
 
 #: assets/data/cooking.json

@@ -1,5 +1,5 @@
 {
-  "about": "Cooking (Cooking, features/trade_cooking): three things in a pan, a pinch of something, and somebody's face. `notes` is what a mouthful says, and the good it does whoever eats it before a road (`goods`: `words` in three words, `by` its share by how well it was made, in Household.home_buff's kinds). `stuff`: what goes in a pan, as it is cut (`cut`, tools/hand/pan.py's CUTS) and its notes; what is food and isn't here is bread. A dish is called after the first thing in it (`dishes`) and its pinch (`with`). `eaters`: everybody's taste, which nobody is ever told in a table: every note of `likes` has to be there, none of `no`, and nothing cut of `never` (what they let slip of it is trades.json's, a find each); `love` is their own words when it is theirs (the notebook keeps those), `bad` when it is not. `beasts`: the one note each of the hero's animals is fond of, and how it says so. `seven`: the table of her last piece, a place each, and what each adds; `minds`, who would look at a pinch of what, or at a fish. `by`: what Sela says at the fire for each of her pieces.",
+  "about": "Cooking (Cooking, features/trade_cooking): three things in a pan, a pinch of something, and somebody's face. `notes` is what a mouthful says, and the good it does whoever eats it before a road (`goods`: `words` in three words, `by` its share by how well it was made, in Household.home_buff's kinds). `stuff`: what goes in a pan, as it is cut (`cut`, tools/hand/pan.py's CUTS) and its notes; what is food and isn't here is bread. A dish is called after the first thing in it (`dishes`) and its pinch (`with`). `eaters`: everybody's taste, which nobody is ever told in a table: every note of `likes` has to be there, none of `no`, and nothing cut of `never` (what they let slip of it is trades.json's, a find each); `love` is their own words when it is theirs (the notebook keeps those), `bad` when it is not. `beasts`: the one note each of the hero's animals is fond of, and how it says so. `seven`: the table of her last piece, a place each, and what each adds; `minds`, who would look at a pinch of what, or at a fish. `by`: what Sela says at the fire for each of her pieces. `again`: a plate of hers sent back is tried again at Perrine's own oven, in the bakery's front (laid over the beat, Cooking.second_try), and `by`'s `again` is what she says in her sleep meanwhile.",
   "notes": {"green": "the garden", "salt": "the sea", "rich": "Sunday lunch", "sweet": "the beehive", "hot": "the fire", "sharp": "a lemon looking at you"},
   "goods": {
     "green": {"buff": "speed", "by": [0.03, 0.05, 0.08], "words": "Light on foot"},
@@ -86,6 +86,13 @@
       "dropped": "That one was for the fire. It's always hungry, and it never pays.",
       "pinch": "Never mind what it's missing. What's SHE missing?"
     },
+    "again": {
+      "board": "(Asleep.) ...not bread. Leaves. Two lots of leaves...",
+      "start": "(Asleep.) ...turn it when it sings...",
+      "slide": "(Asleep.) ...the pan, the pan, the pan...",
+      "dropped": "(Asleep.) ...that one's the cat's...",
+      "pinch": "(Asleep.) ...a lemon... like an apple..."
+    },
     "cooking_2": {
       "board": "No recipe. I've told you. Something that sticks to your ribs, he'd say.",
       "start": "Use his ladle, for the turning. Mind your sleeve. It's a long one.",
@@ -100,6 +107,11 @@
       "dropped": "Six and a half plates.",
       "pinch": "Whatever you put in, somebody will look at it. ...They've all got hands, you know."
     }
+  },
+  "again": {
+    "text": "Try again, at Perrine's own oven",
+    "hint": "It's lit. She won't mind. She's asleep.",
+    "at": {"mapId": "town", "cell": [91, 30], "within": 1}
   },
   "eaters": [
     {

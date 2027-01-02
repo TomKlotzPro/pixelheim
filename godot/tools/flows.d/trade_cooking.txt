@@ -4,8 +4,9 @@ cook-ask | --map town_inn --at 8,4 --day 3 --hour 11:00 --town-tier 3 --tale coo
 cook-pan | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:cook --pan hearth:bot | pan=superb.* dish=.*with.lemon tale=cooking_1:carry.* | trade town story
 cook-pan-still | --map town_inn --at 19,3 --day 3 --hour 11:00 --tale cooking_1:cook --pan hearth:bot still | pan=superb.* tale=cooking_1:carry.* | trade town story
 cook-perrine | --map town --at 85,31 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish apple,forest_herb,forest_herb:lemon --face perrine | face=perrine.theirs tale=cooking_1:told.* | trade town story
-# Bread, for a baker: it goes back to the fire.
-cook-not-hers | --map town --at 85,31 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish bread,bread,bread:salt --face perrine | face=perrine.minds tale=cooking_1:cook.* | trade town story
+# Bread, for a baker: it goes back to the fire, and the nearest one is hers.
+cook-not-hers | --map town --at 85,31 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish bread,bread,bread:salt --face perrine --wait 1 --lang en | face=perrine.minds tale=cooking_1:cook.* nextsays=Try.again,.at.Perrine's.own.oven.* | trade town story
+cook-her-oven | --map town --at 91,30 --town-tier 4 --day 3 --hour 11:00 --tale cooking_1:carry --dish bread,bread,bread:salt --goods apple:1,forest_herb:2 --face perrine --walk u --keys e,wait --wait 0.4 --lang en | open=pan_screen face=perrine.minds pan=chooses.* | trade town story
 cook-wenna | --map town_inn --at 15,4 --town-tier 4 --day 3 --hour 11:00 --hunted tidecaller --tale cooking_2:carry --dish spiced_sausage,cheese_wheel,dried_meat:pepper --keys e,wait --wait 0.4 | open=face_screen face=saltmere_wenna.[lc].* tale=cooking_2:carry.* | trade town story
 # Seven round one table: it wants nothing in it, and a pinch of anything is somebody's opinion.
 cook-seven | --map town_inn --at 14,9 --town-tier 4 --day 3 --hour 19:00 --tale cooking_3:carry --dish cheese_wheel,forest_herb,bread:none --face seven | face=villager_bram.theirs tale=cooking_3:told.* | trade town story

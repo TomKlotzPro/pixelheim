@@ -19737,8 +19737,28 @@ msgid "%s, just as it is"
 msgstr "%s, nature"
 
 #: assets/data/cooking.json
+msgid "(Asleep.) ...a lemon... like an apple..."
+msgstr "(Endormie.) …un citron… comme une pomme…"
+
+#: assets/data/cooking.json
 msgid "(Asleep.) ...another ten minutes. (She has put it in the oven.)"
 msgstr "(Elle dort.) …encore dix minutes. (Elle l'a mis au four.)"
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...not bread. Leaves. Two lots of leaves..."
+msgstr "(Endormie.) …pas de pain. Des feuilles. Deux fois des feuilles…"
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...that one's the cat's..."
+msgstr "(Endormie.) …celui-là, c'est pour le chat…"
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...the pan, the pan, the pan..."
+msgstr "(Endormie.) …la poêle, la poêle, la poêle…"
+
+#: assets/data/cooking.json
+msgid "(Asleep.) ...turn it when it sings..."
+msgstr "(Endormie.) …ça chante, on retourne…"
 
 #: assets/data/cooking.json
 msgid "(Cheese. He has brought his own. It was in his sleeve.)"
@@ -19909,6 +19929,10 @@ msgid "It's hot. It's hot down there, too. I came up here to get away from it."
 msgstr "Ça chauffe. En bas aussi, ça chauffe. Je suis monté ici pour ne plus y penser."
 
 #: assets/data/cooking.json
+msgid "It's lit. She won't mind. She's asleep."
+msgstr "Il est allumé. Ça ne la dérangera pas : elle dort."
+
+#: assets/data/cooking.json
 msgid "It's sweet. My bees would be flattered. I'm not my bees."
 msgstr "C'est sucré. Mes abeilles seraient flattées. Je ne suis pas mes abeilles."
 
@@ -20063,6 +20087,10 @@ msgstr "Trois choses de votre sac. Elle est dans le pain jusqu'aux coudes toute 
 #: assets/data/cooking.json
 msgid "Three things. What have you got?"
 msgstr "Trois choses. Qu'est-ce que vous avez ?"
+
+#: assets/data/cooking.json
+msgid "Try again, at Perrine's own oven"
+msgstr "Réessayer, au four de Perrine"
 
 #: assets/data/cooking.json
 msgid "Under it! There's seven plates in that!"

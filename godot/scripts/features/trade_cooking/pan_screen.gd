@@ -66,8 +66,10 @@ static func play(world: World, out: bool, by_itself := false, as_well := Afterno
 	screen.name = NODE
 	# Hers are made at her own fire, and Tam's ladle hangs over no other.
 	screen.set_meta("hers", world.map.id == "town_inn")
-	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") else ""
-	screen.hers = Cooking.data()["by"].get(screen.lesson, {})
+	# But a plate sent back, in the street: that one's words are Perrine's, in her sleep.
+	var again := world.map.id == "town"
+	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") or again else ""
+	screen.hers = Cooking.data()["by"].get("again" if again else screen.lesson, {})
 	screen.knows = Trades.step(Cooking.ID, GameState.hero) > Trades.UNTAUGHT
 	screen.bot = by_itself
 	screen.bot_grade = as_well
