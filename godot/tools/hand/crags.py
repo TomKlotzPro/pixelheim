@@ -9,6 +9,11 @@ sides()  an edge that runs away from us, in the sun (west) or out of it (east), 
          the land by it, then DEEP px in;
 alone()  a cell of rock with none on both its sides: a boulder each, whole, BROW px of it over its cell;
 brow()   the edge at its back, seen from above: BACK px in.
+
+And the banks of the rivers, for shaders/inland_water.gdshaderinc, in codes of their own (TURF, EARTH, STONE, WET):
+
+bank()   the far one, seen from the front: its face under the turf's edge, FACE rows to the water, and the stones at its foot;
+verge()  the near one, seen from above: its grass standing up before the water, VERGE rows from its foot up.
 """
 import numpy as np
 from kit import move, poly, rng, tidy
@@ -19,6 +24,8 @@ LIP = 14  # a face's height; what stands over it breaks its line
 BESIDE, DEEP, TALL = 4, 16, 192
 BROW, BACK = 4, 8
 LEDGE, SHADE, GRASS = 7, 8, 9
+FACE, BANK, VERGE, AROUND = 6, 9, 8, 512
+TURF, EARTH, STONE, WET = 0, 5, 9, 14  # a tone of turf 1..4, of earth from 0, of stone 1..4, the water dark under it
 STONES = [ROCKS['1'], ROCKS['2'], ROCKS['3'], ROCKS['4'], STANDING['3'], BOULDER]
 # Beds of the living rock, as ROCKS are cut: its planes (tone, corners), each over the last, then its edges and its cracks.
 # They dip to the east, all of them, as beds do.
@@ -230,11 +237,87 @@ def brow(seed=8):
     return strip[:BACK]
 
 
+def runs(g, n, low, high, tall):
+    """A line that stays level for `low` to `high` px at a time, somewhere in `tall`, never where it was."""
+    line, x, last = np.zeros(n, int), 0, -1
+    while x < n:
+        last, far = int(g.choice([t for t in range(*tall) if t != last])), x + int(g.integers(low, high))
+        line[x:far] = last
+        x = far
+    return line
+
+
+def bank(seed=21):
+    g = rng(seed)
+    strip = np.zeros((BANK, LONG), int)
+    rows = np.arange(BANK)[:, None]
+    # Its earth: lit under the turf, in shade lower down, dark where the water wets it.
+    strip[:FACE] = EARTH + 3
+    strip[(rows >= runs(g, LONG, 5, 15, (2, 5))) & (rows < FACE)] = EARTH + 2
+    strip[(rows >= runs(g, LONG, 7, 19, (4, 6))) & (rows < FACE)] = EARTH + 1
+    # Stones in it, and at its foot in the water, in families.
+    x = 2
+    while x < LONG:
+        for _ in range(int(g.choice([1, 2, 2, 3]))):
+            w, h = int(g.integers(4, 10)), int(g.integers(3, 6))
+            foot = FACE + int(g.integers(-1, 2))
+            c = cut(STONES[int(g.integers(0, 6))], w, h)
+            c = np.where(c > 0, STONE + np.clip(c - 1, 1, 4), 0)
+            if foot >= FACE:
+                wet = strip[min(foot + 1, BANK - 1)]
+                wet[(x + np.arange(1, w + 1)) % LONG] = WET
+            lay(strip, c, x, foot)
+            x += w + int(g.integers(-1, 3))
+        x += int(g.integers(9, 40))
+    # The turf's edge, hanging over it by blades, and here and there down to the water.
+    hang = runs(g, LONG, 2, 6, (1, 3))
+    x = 4
+    while x < LONG:
+        r, d = int(g.integers(3, 9)), int(g.choice([3, 3, 4, 6]))
+        for i in range(-r, r + 1):
+            at = (x + i) % LONG
+            hang[at] = max(hang[at], round(d * (1 - (abs(i) / (r + .6)) ** 1.5)))
+        x += int(g.integers(13, 38))
+    for x in range(LONG):
+        for j in range(hang[x]):
+            strip[j, x] = TURF + (1 if j == hang[x] - 1 and j > 0 else 2)
+    return strip
+
+
+def verge(seed=22):
+    """(Row 0 its foot.)"""
+    g = rng(seed)
+    strip = np.zeros((VERGE, AROUND), int)
+    low = runs(g, AROUND, 5, 14, (0, 3))
+    for x in range(AROUND):
+        strip[:low[x], x] = TURF + 3
+        # The water is dark along it where it lies level.
+        strip[low[x], x] = WET
+    x = 5
+    while x < AROUND:
+        # Tufts in families: a tuft's blades come out of one foot, the middle ones the taller.
+        for _ in range(int(g.choice([1, 2, 3, 4]))):
+            blades, top = int(g.integers(3, 8)), g.uniform(.5, 1.1) * (VERGE - 1)
+            for k in sorted(range(blades), key=lambda k: -abs(k - blades / 2)):
+                off = k - (blades - 1) / 2
+                tall = int(np.clip(round(top * g.uniform(.75, 1) - abs(off) * .9), 2, VERGE - 1))
+                for j in range(tall):
+                    at = round(x + off * (.7 + .8 * (j / tall) ** 1.6)) % AROUND
+                    strip[j, at] = TURF + (4 if j == tall - 1 and off < 1 else 3 if off < -.6 and j > 1 else 2 if off < .8 else 1)
+            x += blades + int(g.integers(0, 5))
+        x += int(g.integers(14, 52))
+    return strip
+
+
 def sheet():
     """All of it in land_sheet's corner, 256 px a side, three channels."""
     out = np.zeros((256, 256, 3), int)
-    f, b = front(), brow()
+    f, b, r, v = front(), brow(), bank(), verge()
+    at = HIGH + 16 + BROW + BACK
     for channel in range(3):
+        out[at:at + BANK, :, channel] = r[:, channel * 256:channel * 256 + 256]
+        if channel > 0:
+            out[HIGH:HIGH + VERGE, :, channel] = v[:, channel * 256 - 256:channel * 256]
         out[:HIGH, :, channel] = f[:, channel * 256:channel * 256 + 256]
         out[HIGH + 16 + BROW:HIGH + 16 + BROW + BACK, :, channel] = b[:, channel * 256:channel * 256 + 256]
     out[HIGH:HIGH + 16 + BROW, :, 0] = alone()

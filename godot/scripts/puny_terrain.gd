@@ -588,15 +588,16 @@ static func tone_at(image: Image, cell: Vector2i) -> String:
 	return "mire" if alpha < (KIND_MIRE + KIND_TONE) / 2.0 else "tone"
 
 
-## Water takes the tone of the land beside it, two cells out (PIX-247), a
-## ring a call. Water is never toned itself (the shader keeps its colours),
-## but the soft edge reads round each pixel, and an untoned shore thinned
-## the land's tone to nothing along it.
+## Water, and a bridge over it, take the tone of the land beside them, two
+## cells out (PIX-247), a ring a call. They are never toned themselves (the
+## shader keeps their colours), but the soft edge reads round each pixel, and
+## an untoned shore thinned the land's tone to nothing along it (and left a
+## lawn in the marsh by the end of its boardwalk).
 static func tint_spill(image: Image, grid: Dictionary) -> void:
 	var size := Vector2i(image.get_width(), image.get_height())
 	var spilled := {}
 	for cell: Vector2i in grid:
-		if grid[cell] not in WATERS or image.get_pixelv(cell).a > 0.0:
+		if (grid[cell] not in WATERS and grid[cell] != "bridge") or image.get_pixelv(cell).a > 0.0:
 			continue
 		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN, Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
 			var next := cell + side

@@ -175,3 +175,6 @@ func test_the_tint_mask_marks_ash_and_mire() -> void:
 	assert_almost_eq(mask.get_pixel(0, 0).r, PunyTerrain.TINTS["ash"].r, 0.01)
 	assert_almost_eq(mask.get_pixel(1, 0).g, PunyTerrain.TINTS["marsh"].g, 0.01)
 	assert_eq(mask.get_pixel(2, 0).a, 0.0)
+	# Under a bridge as under water, or the end of a boardwalk stood on a lawn.
+	var walk := PunyTerrain.tint_map({Vector2i(0, 0): "marsh", Vector2i(1, 0): "bridge", Vector2i(2, 0): "water", Vector2i(3, 0): "grass"}, Vector2i(4, 1)).get_image()
+	assert_eq(range(4).map(func(x: int) -> String: return PunyTerrain.tone_at(walk, Vector2i(x, 0))), ["mire", "mire", "mire", "none"])

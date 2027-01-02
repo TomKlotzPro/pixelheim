@@ -420,8 +420,8 @@ vec3 earth_lit(vec3 earth) {
 	return earth * mix(vec3(1.0), light / tone, spared * clamp((earth.r - earth.b) * 3.3, 0.0, 1.0));
 }
 
-#include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/cliffs.gdshaderinc"
+#include "res://shaders/inland_water.gdshaderinc"
 #include "res://shaders/sea.gdshaderinc"
 
 // The moon's stroke over the water's pixel `px` (plane pixels): its colour,
@@ -540,8 +540,10 @@ void fragment() {
 	// a second call is all its code again in the shader, 0.5 ms a frame.)
 	bool gap = planks && distance(base.rgb, PLANK_GAP) < 0.03;
 	vec3 shown = base.rgb;
-	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, year, shown) : INLAND_NONE;
+	bool burnt = tone_kind(tint.a) == KIND_TONE && !tinted(tint.rgb, SNOW_TINT);
+	int inland = (water_life || gap) && rock == CLIFF_NONE ? inland_water(world_pos, year, burnt, shown) : INLAND_NONE;
 	base.rgb = shown;
+	burnt = burnt && inland == INLAND_BANK;
 	if (waters_over && rock == CLIFF_NONE && land_under(world_pos, base.rgb)) {
 		inland = INLAND_LAND;
 	}
@@ -662,7 +664,7 @@ void fragment() {
 		if ((dirt || land == LAND_STUBBLE) && !stone && kind != KIND_TONE) {
 			base.rgb = earth_lit(base.rgb);
 		}
-	} else if (!water && rock == CLIFF_NONE && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
+	} else if (!water && !burnt && rock == CLIFF_NONE && (kind == KIND_TONE || kind == KIND_MIRE || (kind == KIND_FRINGE && dirt))) {
 		float luma = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 		base.rgb = mix(base.rgb, luma * tint.rgb * 2.0, kind == KIND_MIRE && fen >= 0.0 ? strength * fen : strength);
 	}

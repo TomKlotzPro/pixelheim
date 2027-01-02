@@ -55,20 +55,26 @@ func test_the_shader_reads_the_sheets_as_they_are_drawn() -> void:
 	assert_string_contains(shader, "const int SOIL_LOOK = %d;" % (Streets.LOOKS.find("soil") + 1))
 
 
-## The rock that walls the maps (tools/hand/crags.py) lies in the sheet's
-## corner, where its shader reads it: no gap along its face.
-func test_the_rock_lies_where_its_shader_looks() -> void:
-	var shader := FileAccess.get_file_as_string("res://shaders/cliffs.gdshaderinc")
-	assert_string_contains(shader, "const ivec2 CRAGS = ivec2(512, 256);")
-	assert_string_contains(shader, "const int CRAG_FOOT = 18;")
+## The rock that walls the maps and the rivers' banks (tools/hand/crags.py) lie
+## in the sheet's corner, where their shaders read them: no gap along them.
+func test_the_rock_and_the_banks_lie_where_their_shaders_look() -> void:
+	var rock := FileAccess.get_file_as_string("res://shaders/cliffs.gdshaderinc")
+	assert_string_contains(rock, "const ivec2 CRAGS = ivec2(512, 256);")
+	assert_string_contains(rock, "const int CRAG_FOOT = 18;")
+	var water := FileAccess.get_file_as_string("res://shaders/inland_water.gdshaderinc")
+	assert_string_contains(water, "const int BANK_ROW = 52;")
+	assert_string_contains(water, "const int VERGE_ROW = 24;")
 	var sheet := (load(Meadow.SHEETS["land_sheet"]) as Texture2D).get_image()
 	if sheet.is_compressed():
 		sheet.decompress()
-	var bare := 0
+	var code := func(x: int, row: int, channel: int) -> int: return roundi(sheet.get_pixel(512 + x, 256 + row)[channel] * 255.0) / 16
+	var bare := [0, 0, 0]
 	for x in 768:
-		var code := roundi(sheet.get_pixel(512 + x % 256, 256 + 17)[x / 256] * 255.0) / 16
-		bare += int(code < 1 or code > 7)
-	assert_eq(bare, 0, "stone all along it, a pixel over its foot")
+		bare[0] += int(code.call(x % 256, 17, x / 256) not in range(1, 8))
+		bare[1] += int(code.call(x % 256, 52, x / 256) not in range(1, 14))
+	for x in 512:
+		bare[2] += int(code.call(x % 256, 24, 1 + x / 256) == 0)
+	assert_eq(bare, [0, 0, 0], "stone a pixel over the rock's foot, turf or earth under the far bank's edge, grass or its dark along the near one")
 
 
 ## The snow's crests lie in the shapes' alpha: never so low that Godot's

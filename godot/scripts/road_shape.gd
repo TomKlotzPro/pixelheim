@@ -13,8 +13,8 @@ extends RefCounted
 ## narrows to a worn tip where it ends in the open. Where the road meets open
 ## country ground (OPEN) the land is drawn to that field, and its ruts run
 ## along it (road_shape.gdshaderinc's road_at). Never
-## where it meets stone, a wall, water or rock: Greyhold's courtyard
-## (PIX-399), a cliff's foot and a bank keep their own. Only the drawing
+## where it meets stone, a wall or water: Greyhold's courtyard
+## (PIX-399) and a bank keep their own. Only the drawing
 ## changes: the grid, and so where the hero walks, doesn't. Worked out a few
 ## rows a slice (KeptGround), or at once (`image`); pure.
 
@@ -32,6 +32,9 @@ const DOWN := 1
 const RING := 6
 ## The ground a country road meets in the open, its shape drawn there.
 const OPEN := ["grass", "forest", "flowers", "crops", "ash", "marsh", "snow", "sand", "earth"]
+## Rock: its foot stands back in its cells here and there (cliffs.gdshaderinc),
+## and the road runs on up to it. (No road is lost against it, as in the open.)
+const ROCK := ["mountain", "cave"]
 ## Water beside a road, and the boards over it: where a bank draws back from
 ## its cell, or a board stops short of it, the road lies on over the land
 ## there. (The road's own cells keep their edge on them.) The mask's green
@@ -174,7 +177,7 @@ func read_rows(from: int, to: int) -> void:
 							_rutted[cell + Vector2i(dx, dy)] = true
 							if stops:
 								_ended[cell + Vector2i(dx, dy)] = true
-			elif tile in OPEN:
+			elif tile in OPEN or tile in ROCK:
 				_open[cell] = true
 			elif tile in WATERS:
 				_water[cell] = true

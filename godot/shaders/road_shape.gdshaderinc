@@ -88,7 +88,7 @@ float road_calm(vec2 p) {
 
 // How free the road is to leave its cells at map pixel `p`, read between the
 // four cells round it: all of it among cells where it meets open ground, none
-// against one where it doesn't (a cliff's foot, a wall), which keeps its own.
+// against one where it doesn't (a wall, a house), which keeps its own.
 float road_free(vec2 p) {
 	vec2 at = p / CELL - 0.5;
 	ivec2 base = ivec2(floor(at));
