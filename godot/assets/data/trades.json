@@ -127,7 +127,41 @@
       ]
     },
     {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
-    {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "teacher": "alchemist_vex",
+      "feeds": [],
+      "from": ["alchemy"],
+      "tool": ["Vex's second-best spoon", "A spoon with both its ends", "The long spoon"],
+      "gesture": "res://scripts/features/trade_alchemy/brew_screen.gd",
+      "only_there": true,
+      "spoilt": "Not for somebody else, not like that. The ditch. There's more where it came from.",
+      "open": true,
+      "says": [
+        "You haven't burnt anything down. I've had to move the bar.",
+        "You taste the spoon before you think now. It's the only way. I'd never recommend it.",
+        "I've nothing left to teach you. I've a ceiling you could look at."
+      ],
+      "finds": [
+        {
+          "id": "hens_voice",
+          "name": "A Hen's Voice",
+          "line": "You had a great deal to say that day. Some of it was about corn.",
+          "art": ["brew_things", "small_hen"]
+        },
+        {"id": "hiccup_syrup", "name": "Hiccup Syrup", "line": "Nobody burst out laughing. You burst out.", "art": ["brew_things", "small_hiccups"]},
+        {"id": "borrowed_beard", "name": "A Borrowed Beard", "line": "It was gone in the morning. So was your comb.", "art": ["brew_things", "small_beard"]},
+        {"id": "late_shadow", "name": "A Late Shadow", "line": "It caught you up in the end, out of breath.", "art": ["brew_things", "small_shadow"]},
+        {
+          "id": "hands_breadth",
+          "name": "A Hand's Breadth",
+          "line": "For a whole afternoon you didn't wear out one single stair.",
+          "art": ["brew_things", "small_float"]
+        },
+        {"id": "own_weather", "name": "A Weather of One's Own", "line": "Showers, clearing later. Mostly over you.", "art": ["brew_things", "small_weather"]}
+      ]
+    },
     {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
     {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
     {"id": "fishing", "name": "Fishing", "teacher": "mire_pike", "feeds": ["cooking"]},

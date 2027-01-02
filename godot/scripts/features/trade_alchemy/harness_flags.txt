@@ -1,0 +1,2 @@
+--cauldron | <brew>[:bot][:known][:seconds] | Vex's cauldron open; `bot`: a hand makes that brew to its end, or any the bubbles ask for; `known`: every brew is | cauldron | 668
+--drunk | <what>,... | what was drunk of her cauldron at work (hen, hiccups, beard, shadow, float, cloud, hare, owl): the report's oddly= | drunk | 171

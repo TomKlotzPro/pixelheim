@@ -91,7 +91,13 @@ func _open() -> void:
 
 
 func _hang() -> void:
-	hooks = BenchWall.hooks(Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool: return entry["job"]["id"] in trades), GameState.hero)
+	hooks = hangs(trades)
+
+
+## What hangs at the bench of `of`. A brew is there once it is found, and never before: that is the cauldron's (BrewScreen).
+static func hangs(of: Array[String]) -> Array[Dictionary]:
+	return BenchWall.hooks(Economy.recipes_in_order(GameState.progression.story_seen).filter(func(entry: Dictionary) -> bool:
+		return entry["job"]["id"] in of and (not Brewing.is_brew(entry) or Brewing.knows(entry["id"], GameState.hero))), GameState.hero)
 
 
 ## Where the hand is as one comes: what was come for, what somebody asked for, else where it was,
@@ -115,12 +121,9 @@ func wanted() -> String:
 	return ""
 
 
-## The trades one works at home: those of the forge, the trestle and the loom, and the brews as long
-## as they have no gesture.
+## The trades one works at home: those of the forge, the trestle and the loom, and the brews one knows.
 static func at_home_trades() -> Array[String]:
-	var out: Array[String] = ["smithing", "joinery", "sewing"]
-	if not Trades.is_open("alchemy"):
-		out.append("alchemy")
+	var out: Array[String] = ["smithing", "joinery", "sewing", "alchemy"]
 	return out.filter(func(job: String) -> bool: return Economy.recipes().any(func(entry: Dictionary) -> bool: return entry["job"]["id"] == job))
 
 

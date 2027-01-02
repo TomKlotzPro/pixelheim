@@ -1,5 +1,5 @@
 {
-  "about": "A brew at Vex's cauldron (Brewing, features/trade_alchemy): nobody is ever shown a recipe, the brew answers. `jars`, what may go in by the pinch, with the colour it gives the brew: those of Vex's own shelf are free (`shelf`), the others come out of the pack. `brews`, one a recipe of economy.json: the three pinches it is made `of`, which way the spoon goes (`stir`: left or right), how the `flame` is (low or high), its `colour`, what Vex says of it, `line`, and `before` for what a save of before could brew already. `says`, her other words.",
+  "about": "A brew at Vex's cauldron (Brewing, features/trade_alchemy): nobody is ever shown a recipe, the brew answers. `jars`, what may go in by the pinch, with the colour it gives the brew: those of Vex's own shelf are free (`shelf`), the others come out of the pack. `brews`, one a recipe of economy.json: the three pinches it is made `of`, which way the spoon goes (`stir`: left or right), how the `flame` is (low or high), its `colour`, what Vex says of it, `line`, and `before` for what a save of before could brew already. `says`, her other words. `tastes`, `people` and `clucks`: what one says of a mouthful of the ones that are drunk, and what whoever one passes says of it (OddBrews), `all` for anybody.",
   "jars": {
     "honey": {"name": "honey", "colour": "f0b040", "shelf": true},
     "rainwater": {"name": "rainwater", "colour": "7cb8dc", "shelf": true},
@@ -253,5 +253,57 @@
     "superb": "Not a drop on the floor. I checked the ceiling too.",
     "good": "It'll hold. Keep it the right way up.",
     "poor": "(She pushes it an arm's length away, with the spoon.)"
+  },
+  "tastes": {
+    "hare": "Your feet would like to go now. They don't mind where.",
+    "owl": "The corners of the dark come out to meet you.",
+    "night": "You shut one eye, then the other one.",
+    "hen": "Feathers and pepper. You open your mouth to say so, and it isn't you who says it.",
+    "hiccups": "Sweet. And nothing happens at all, so you were worr... Hic!",
+    "beard": "It tickles from the inside. Then from the outside.",
+    "shadow": "Burnt sugar. Behind you, something is in no hurry.",
+    "float": "Light, with a note of soap. The floor has gone down a little.",
+    "cloud": "It tastes of Thursday. It's raining, but only on you."
+  },
+  "clucks": ["Bok?", "Bok bok.", "Bwaaak!", "Bok bok BOK."],
+  "people": {
+    "hen": {
+      "all": ["Could you say that again? Slowly?", "There's a hen somewhere. ...There's a hen very near.", "I'll take that as a yes."],
+      "elder": "I had an aunt who did that. We never found out why.",
+      "mayor": "Is that a vote for, or a vote against?",
+      "kid_pip": "Do it again. Do it AGAIN.",
+      "shopkeeper": "I don't buy eggs after noon.",
+      "shrine_keeper": "I've forgotten the answer to that one."
+    },
+    "hiccups": {
+      "all": ["Hold your breath. Longer. ...Not that long.", "Boo! ...No? It works on Pip.", "Bless you. And the bubbles."],
+      "kid_nell": "That one's mine! I saw it first!",
+      "mayor": "We'll put it in the minutes as applause.",
+      "shrine_keeper": "Drink from the wrong side of the cup. It doesn't help, but it passes the time."
+    },
+    "beard": {
+      "all": ["Have you always had that?", "There's a crumb in it. Already.", "It makes you look wise. Don't say anything."],
+      "kid_nell": "Can I pull it? I've washed my hands. I've washed one.",
+      "kid_pip": "When I've got one I'll keep things in it.",
+      "mayor": "On no account let it stand for election.",
+      "elder": "I knew one like that. There was a spoon in it."
+    },
+    "shadow": {
+      "all": ["Your shadow's only just come round the corner.", "Somebody's following you. Oh. It's you.", "Is it meant to be doing that?"],
+      "kid_pip": "I waved at it. It waved back after you'd gone.",
+      "shrine_keeper": "Mine used to do that, on Mondays."
+    },
+    "float": {
+      "all": ["You're taller. No. Higher.", "Your boots will last for years like that.", "Mind the lintel."],
+      "kid_nell": "Can you reach the jam?",
+      "elder": "Wipe your feet all the same.",
+      "mayor": "Is there a tax on that? There will be."
+    },
+    "cloud": {
+      "all": ["It's quite dry over here.", "Is that one yours?", "Could you go and stand by my beans?"],
+      "kid_pip": "Jump! There's a puddle under you! It comes with you!",
+      "elder": "Not on my clean step, please.",
+      "shrine_keeper": "Somebody up there has very good aim."
+    }
   }
 }

@@ -18,9 +18,15 @@ func job() -> String:
 
 
 ## An open trade is worked at its bench: over the counter, which Esc comes back to. Whether it is.
+## Vex's stall has its cauldron on it; in the brewery that stands behind her, and the bench has what is known.
 func to_bench() -> bool:
 	if not Trades.is_open(job()):
 		return false
+	if job() == "alchemy" and (GameState.world.map_id != "town_alchemist" or BenchScreen.hangs(["alchemy"]).is_empty()):
+		var brew := BrewScreen.new()
+		brew.on_done = func(_grade: int) -> void: pass
+		counter.open_over(brew)
+		return true
 	var bench := BenchScreen.new()
 	bench.trades = [job()]
 	counter.open_over(bench)

@@ -56,6 +56,9 @@ static func layers(worn: Dictionary) -> Dictionary:
 		"head": [_drawn(_drawn("head_", worn.get("head", ""), "bare"), "_" + worn.get("cut", ""), ""), Color.WHITE],
 		"hand": ["hand", Color.WHITE],
 	}
+	# Borrowed, till the morning (Brewing).
+	if worn.has("beard"):
+		out["beard"] = ["beard", Color.WHITE]
 	var weapon := Catalog.item(worn.get("weapon", ""))
 	if ResourceLoader.exists("%sweapon_%s.png" % [FOLDER, weapon.get("sprite", "")]):
 		out["weapon"] = ["weapon_" + String(weapon["sprite"]), Figures.tint_of(weapon, Color.WHITE)]

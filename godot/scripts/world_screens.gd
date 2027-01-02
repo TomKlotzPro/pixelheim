@@ -73,6 +73,14 @@ func open_inventory() -> void:
 	world.add_child(screen)
 
 
+## Vex's cauldron, from close by.
+func open_brew() -> BrewScreen:
+	var brew := BrewScreen.new()
+	brew.on_done = func(_grade: int) -> void: pass
+	world.add_child(brew)
+	return brew
+
+
 ## The bench of `trades`, `item` under the hand where it hangs there.
 func open_bench(trades: Array[String], item := "") -> BenchScreen:
 	var bench := BenchScreen.new()

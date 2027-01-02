@@ -76,7 +76,7 @@ static func pieces_of(one: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var id: String = one["id"]
 	for entry: Dictionary in Economy.recipes_in_order(GameState.progression.story_seen):
-		if entry["job"]["id"] == id and BenchWall.knows(entry, GameState.hero):
+		if entry["job"]["id"] == id and BenchWall.knows(entry, GameState.hero) and (not Brewing.is_brew(entry) or Brewing.knows(entry["id"], GameState.hero)):
 			out.append({"name": Catalog.item_name(entry["itemId"]), "icon": ItemIcons.texture(entry["itemId"]), "needs": entry["needs"], "item": entry["itemId"],
 				"grade": Trades.best(id, entry["id"], GameState.hero) if Trades.is_open(id) else Afternoons.GOOD})
 	for piece: Dictionary in one.get("pieces", []):

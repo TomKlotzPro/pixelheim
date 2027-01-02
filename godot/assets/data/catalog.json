@@ -646,7 +646,7 @@
       "category": "quest",
       "sprite": "potion",
       "weight": 0,
-      "value": 0,
+      "value": 6,
       "quest": true,
       "description": "They go up. Nobody has said anything about down."
     },
@@ -655,7 +655,7 @@
       "category": "quest",
       "sprite": "potion",
       "weight": 0,
-      "value": 0,
+      "value": 18,
       "quest": true,
       "description": "Two drops. It says so twice on the label."
     },
@@ -664,7 +664,7 @@
       "category": "quest",
       "sprite": "potion",
       "weight": 0,
-      "value": 0,
+      "value": 24,
       "quest": true,
       "description": "It smells of the first warm day, with the cork in."
     },

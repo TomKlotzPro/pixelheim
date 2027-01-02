@@ -2091,7 +2091,7 @@ def hung(p):
 def facts():
     """hero.json: how the layers are put together, and what may be dyed."""
     hexes = lambda *names: {n: ['#' + h for h in PAINTBOX[n]] for n in names}
-    order = {'front': ['body', 'head', 'hand', 'weapon', 'shield'], 'side': ['shield', 'body', 'head', 'hand', 'weapon'],
+    order = {'front': ['body', 'head', 'beard', 'hand', 'weapon', 'shield'], 'side': ['shield', 'body', 'head', 'beard', 'hand', 'weapon'],
              'back': ['shield', 'body', 'weapon', 'head', 'hand']}
     order.update(quarter=order['side'], away=order['back'])
     every = lambda f, told: [told(rig.pose(f, i)) if rig.drawn(f, i) else None for i in range(rig.COLUMNS)]

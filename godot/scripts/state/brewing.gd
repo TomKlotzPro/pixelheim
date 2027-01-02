@@ -199,7 +199,7 @@ func grade() -> int:
 # --- Known ------------------------------------------------------------------------------
 
 static func is_brew(entry: Dictionary) -> bool:
-	return entry["job"]["id"] == "alchemy" and not Catalog.item(entry["itemId"]).has("slot")
+	return all().any(func(brew: Dictionary) -> bool: return brew["id"] == entry["id"])
 
 
 ## What one key makes again of what is known, {times its needs, bottles}: three bottles out of twice its
@@ -229,7 +229,14 @@ static func settle(hero: HeroState) -> void:
 
 # --- Drunk ------------------------------------------------------------------------------
 
+## A night was drunk, and the world plays it as the pack closes (features/trade_alchemy).
+static var dozes := false
+
+
 static func drink(what: String, hero: HeroState, steps: float) -> void:
+	if what == "night":
+		dozes = true
+		return
 	var till := DayNight.next_morning(steps) if what in TILL_MORNING else steps + FEW_HOURS
 	hero.jobs["alchemy"].get_or_add("drunk", {})[what] = till
 
