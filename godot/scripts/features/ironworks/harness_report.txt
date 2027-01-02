@@ -1,0 +1,3 @@
+# Blackiron's furnace: `field | says`, as the core's (scripts/harness_fields/),
+# which they join after its head, by name; its function is in feature.gd.
+casting | the iron of Blackiron's furnace on its floor: runs, cools or cold

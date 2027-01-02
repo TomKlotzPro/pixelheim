@@ -26,6 +26,8 @@ uniform float head = 10.0;
 uniform float seed = 0.0;
 uniform float swell = 1.0;
 uniform float soot = 0.0;
+// How much the fire it comes off lights its belly by night (a furnace's).
+uniform float under = 0.0;
 const int PUFFS = 13;
 // Steps a second; how long a puff takes to climb the plume (seconds).
 const float STEPS = 8.0;
@@ -47,6 +49,9 @@ const vec3 SOOT[3] = {vec3(0.655, 0.624, 0.682), vec3(0.467, 0.439, 0.498), vec3
 const vec3 AIR = vec3(0.62, 0.62, 0.74);
 const vec3 GOLD = vec3(1.0, 0.8, 0.52);
 const vec3 BY_MOON = vec3(0.88, 0.9, 0.92);
+// What a fire under it makes of its belly, its sides and its top.
+const vec3 FROM_BELOW = vec3(-0.25, 0.85, 0.46);
+const vec3 BELLY[3] = {vec3(1.0, 0.706, 0.33), vec3(0.87, 0.45, 0.25), vec3(0.56, 0.27, 0.3)};
 
 float hash(float n) {
 	return fract(sin(n * 127.1 + seed * 311.7) * 43758.5453);
@@ -64,6 +69,7 @@ void fragment() {
 	float nearest = 0.0;
 	float light = 0.0;
 	float climbed = 0.0;
+	float under_lit = 0.0;
 	for (int i = 0; i < PUFFS; i++) {
 		float clock = t / CLIMB + float(i) / float(PUFFS);
 		float life = fract(clock);
@@ -89,6 +95,7 @@ void fragment() {
 			nearest = front;
 			light = dot(vec3(off, up), LIT_FROM);
 			climbed = life;
+			under_lit = dot(vec3(off, up), FROM_BELOW);
 		}
 	}
 	int tone = light > LIT ? 0 : (light > SHADED ? 1 : 2);
@@ -101,4 +108,8 @@ void fragment() {
 	// Whoever stands there is before it: a tent's hid the hero's face.
 	bool there = nearest > 0.0 && seen_at(floor(canvas_pos - seen_from.xy)).a < 0.1;
 	COLOR = vec4(to_canvas(smoke), there ? 1.0 : 0.0);
+	// (Over the night's own dark, which is laid on it after this.)
+	vec3 fire = BELLY[under_lit > 0.72 ? 0 : (under_lit > 0.1 ? 1 : 2)];
+	float lit = under * world_tone.w * clamp(1.25 - 1.5 * climbed, 0.0, 1.0);
+	COLOR.rgb = mix(COLOR.rgb, to_canvas(fire) / max(to_canvas(world_tone.rgb), vec3(0.05)), lit);
 }

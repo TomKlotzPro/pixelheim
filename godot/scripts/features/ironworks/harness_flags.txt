@@ -1,0 +1,3 @@
+# Blackiron's furnace, its harness flag: `flag | takes | does`, as the core's
+# (scripts/harness_flags.txt).
+--tapped | <s> | on Blackiron: the furnace's iron let out s seconds ago; the report's casting= says how it stands
