@@ -81,6 +81,8 @@ static func set_out(state: GameStateScript) -> void:
 	var since: Array[String] = [Bells.dawn_id(), Bells.collar_id(), Story.ending_scene(Homecoming.HOME), Story.ending_scene(Homecoming.STAY)]
 	seen.assign(seen.filter(func(id: String) -> bool:
 		return id not in since and not SINCE.any(func(begins: String) -> bool: return id.begins_with(begins))))
+	# Whatever they are carrying to somebody waits for the morning.
+	state.post.loads.erase("out")
 	if lent in ["crown", "nobody"]:
 		state.mark_seen(Crowning.CROWNED)
 		Crowning.put_on(state, Town.crowning()["item"])

@@ -48,7 +48,7 @@ func _told_hero(grown: bool) -> Node:
 		town.takings = {"day": 2, "bag": 10}
 		state.progression.met = {"wolf": 4}
 		state.progression.felled = {"wolf": 9}
-		state.post.loads = {"today": {"": 3}}
+		state.post.loads = {"today": {"": 3}, "out": {"cake": {"hurt": 1, "since": 3}}}
 		state.world.grudges = [{"spawn": "a", "kind": "wolf", "name": "Old Tooth", "gold": 12}]
 		state.hero.level = 17
 	state.world.map_id = "town"
@@ -258,10 +258,12 @@ func test_she_asks_for_what_wasnt_lived_then_for_any_of_them() -> void:
 func test_what_a_way_wants_is_lent() -> void:
 	for way in Finale.WAYS:
 		var state := _state_at(20 * 60, Finale.HOLD if way != Finale.HOLD else Finale.SIT)
+		state.post.loads = {"out": {"cake": {"hurt": 0, "since": 1}}}
 		var said: String = Retell.of(way)[Retell.word(way, state)]
 		assert_ne(said, Retell.of(way)["sets"], way + ": she says what is lent")
 		state.tell(way)
 		assert_eq(Retell.word(way, state), "sets", way + ": nothing is wanting any more")
+		assert_eq(Loads.on_back(state.post), "", way + ": nobody goes to it with a cake on their back")
 		assert_false(Bells.over(state.progression), way + ": that night is still to come")
 		if way == Finale.MARCH:
 			assert_true(Ascent.may_order(state), "the order can be given")
