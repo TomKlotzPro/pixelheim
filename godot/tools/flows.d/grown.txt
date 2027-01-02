@@ -8,7 +8,7 @@ grown-vex | --map town --town-tier 4 --day 3 --hour 11:00 --expanded town_alchem
 # The three by night, each lit.
 grown-night | --map town --town-tier 3 --day 3 --hour 23:30 --expanded town_shop,town_smith,town_alchemist --at 62,20 | map=town wings=shop_grown.smith_grown.alchemist_grown | town night
 # Paid for at Mirelle's, two at once: they go up as the book shuts, a stop each.
-grown-paid | --map town --at 46,17 --town-tier 2 --day 3 --hour 11:00 bank --own town_shop,town_smith --keys s,s,s,s,s,s,s,e,wait,s,e,wait,esc --wait 2.6 overflow --lang fr | open=reveal_screen gold=18000 overflow=0 wings=shop_grown.smith_grown | town trade screen story
+grown-paid | --map town --at 46,17 --town-tier 2 --day 3 --hour 11:00 bank --own town_shop,town_smith --keys s,s,s,s,e,wait,s,e,wait,esc --wait 2.6 overflow --lang fr | open=reveal_screen gold=18000 overflow=0 wings=shop_grown.smith_grown | town trade screen story
 grown-rise | --map town --town-tier 3 --day 3 --hour 11:00 --at 46,16 --rise town_shop,town_alchemist --wait 1.6 overflow --lang en | open=reveal_screen overflow=0 rise=built wings=shop_grown.alchemist_grown | town story screen
 grown-rise-left | --map town --town-tier 3 --day 3 --hour 11:00 --at 46,16 --rise town_shop,town_alchemist --keys e,e --wait 0.8 | open=none wings=shop_grown.alchemist_grown | town story screen
 grown-rise-still | --map town --town-tier 2 --day 3 --hour 11:00 --at 46,16 --rise town_smith still --wait 0.8 | open=reveal_screen rise=built wings=smith_grown | town story screen

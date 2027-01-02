@@ -308,11 +308,14 @@ static func _look(sprite: String) -> String:
 ## A settler may make their home in a room of the town (PIX-255: Wenna at
 ## Sela's inn, `home.mapId`), and stand on the square by its keeper's stall
 ## while that building is still ash (`homeRuined`, with `done` the projects
-## built; null skips it).
+## built; null skips it); or move, once something of their own stands
+## (`homeBuilt`: Mirelle, from her table to her bank).
 static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Variant = null) -> Dictionary:
 	var spot: Dictionary = recruit["home"] if settled else recruit["found"]
 	if settled and done != null and recruit.has("homeRuined") and recruit["homeRuined"]["project"] not in done:
 		spot = recruit["homeRuined"]
+	if settled and done != null and recruit.has("homeBuilt") and recruit["homeBuilt"]["project"] in done:
+		spot = recruit["homeBuilt"]
 	return {
 		"id": recruit["id"],
 		"mapId": String(spot.get("mapId", "town")) if settled else spot["mapId"],

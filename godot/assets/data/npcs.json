@@ -2202,8 +2202,8 @@
     {
       "id": "recruit_spear",
       "mapId": "town",
-      "x": 59,
-      "y": 28,
+      "x": 52,
+      "y": 35,
       "sprite": "recruit_spear",
       "name": "Ned",
       "wander": false,
@@ -2229,7 +2229,7 @@
     {
       "id": "recruit_shield",
       "mapId": "town",
-      "x": 52,
+      "x": 48,
       "y": 35,
       "sprite": "recruit_shield",
       "name": "Bess",
@@ -2544,6 +2544,7 @@
       "sprite": "mirelle",
       "found": {"mapId": "overworld", "x": 52, "y": 36, "wander": false},
       "home": {"x": 46, "y": 14, "wander": false},
+      "homeBuilt": {"project": "town_bank", "mapId": "town_bank", "x": 10, "y": 4, "wander": false},
       "minTownTier": 2,
       "ask": {"kind": "deliver", "itemId": "gem", "count": 2},
       "meetLines": [

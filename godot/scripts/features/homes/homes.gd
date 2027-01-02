@@ -8,7 +8,7 @@ class_name Homes
 ## RoomsLayer draw it as any room, Folk stands who is home in it, and the
 ## feature beside this one answers E. Pure.
 
-const GROUPS := ["maren", "lane", "fields", "farm", "pets", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den", "one_side"]
+const GROUPS := ["maren", "lane", "fields", "farm", "pets", "bank", "avenue", "baths", "quarter", "saltmere", "blackiron", "greyhold", "frostgate", "wilds", "cellar", "den", "one_side"]
 ## A room's size and the column of its door when its row says nothing.
 const SIZE := [20, 12]
 const WAY := 8
@@ -122,11 +122,12 @@ static func has_bed(id: String, map_id: String) -> bool:
 
 ## Who is in the home `map_id` at `minute` of the day: those of `gone_in` (the
 ## folk of the map it stands on who are home for the night) it has a row for, and
-## its own nameless ones, each at their `hours`. In a room nobody speaks of the sky.
-static func folk(map_id: String, gone_in: Array, minute: int) -> Array:
+## its own nameless ones, each at their `hours`, or past them for those `waited` on.
+## In a room nobody speaks of the sky.
+static func folk(map_id: String, gone_in: Array, minute: int, waited: Array = []) -> Array:
 	var out: Array = []
 	for row: Dictionary in of(map_id).get("folk", []):
-		if row.has("hours") and not Crowd.about(row, minute):
+		if row.has("hours") and not Crowd.about(row, minute) and row.get("who", "") not in waited:
 			continue
 		var here := row.merged({"mapId": map_id, "wander": false})
 		if row.has("bed"):

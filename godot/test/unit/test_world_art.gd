@@ -46,7 +46,7 @@ func test_every_piece_is_whole_crisp_and_on_its_foot() -> void:
 ## the winter's a good part of it is another picture; a sheet of a year's width
 ## that has none in it would be read as if it had (season.gdshaderinc).
 func test_what_stands_outdoors_has_its_year() -> void:
-	for name: String in ["nature", "houses_town", "houses_grown", "houses_homes", "houses_quarter", "houses_hero", "houses_hubs", "houses_castle", "houses_sites", "houses_pets", "things", "places", "royal", "steads", "tents",
+	for name: String in ["nature", "houses_town", "houses_grown", "houses_homes", "houses_quarter", "houses_hero", "houses_hubs", "houses_castle", "houses_sites", "houses_pets", "houses_bank", "things", "places", "royal", "steads", "tents",
 			"headframe", "hill", "neighbours", "quarter_yard", "pets_yard", "signs", "story"]:
 		var sheet := _image(WorldArt.SHEET % name)
 		assert_has(YEARS, sheet.get_width(), name)
