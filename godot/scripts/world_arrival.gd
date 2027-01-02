@@ -14,6 +14,10 @@ var ahead_frames := 0
 ## The map a door leads to, being drawn ahead (MapAhead), until it is shown
 ## (_draw_map) or the world goes elsewhere.
 var _ahead: MapAhead
+## The world is being left for good (Screen.reload_world): nobody arrives in it
+## any more. The game may have another hero in hand by now, and a door the last
+## one had opened brought them through it, and saved them there.
+var over := false
 ## The drawing of the place left, hidden, for a frame of an arrival under
 ## cover.
 var _left: MapView
@@ -139,14 +143,14 @@ func finish_ahead() -> void:
 ## The hero's own map drawn again with what has just been built or has grown
 ## there (Stage.after_board): hidden, a little of each frame, then in the old
 ## one's place with nothing of it to see, for its tour to open in that same
-## frame. True once it is; false when the hero went elsewhere meanwhile: it is
-## told as they come back.
+## frame, once whatever page they opened meanwhile is shut. True once it is;
+## false when the hero went elsewhere meanwhile: it is told as they come back.
 func draw_grown() -> bool:
 	# Begun for the gate near by, or before this was built.
 	drop_ahead()
 	var place := world.map.id
 	var here := func() -> bool: return world.is_inside_tree() and world.map.id == place and not world.crossing.passing
-	while here.call() and not draw_again():
+	while here.call() and (Screen.holds() > 0 or not draw_again()):
 		if _ahead != null:
 			_ahead.budget = MapAhead.BUDGET_MS
 		await get_tree().process_frame
@@ -362,6 +366,8 @@ func _held_frame(how: int) -> void:
 	if how != Passage.GATE:
 		world.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().process_frame
+	if over or not is_inside_tree():
+		await tree_entered  # It never is again: what is left of the arrival goes with the world.
 
 
 ## Walked through the village's gate onto `next`: the hero, who walks with
@@ -408,10 +414,13 @@ func _tell(next: MapData, arrival: Vector2i, how: int, changing: bool, first_vis
 
 ## What was built since, and a hub grown since the hero was last there: each has
 ## its tour. Through the village's gate, once they have walked in: it holds the
-## world, and them under the arch with it.
+## world, and them under the arch with it. Nor over a page they opened on the
+## way: from the great map they flew off, and the tour stayed up where they landed.
 func _tell_news() -> void:
-	while world.crossing.passing:
+	while world.crossing.passing or Screen.holds() > 0:
 		await get_tree().process_frame
+		if not world.is_inside_tree():
+			return
 	world.stage.play_reveals()
 	world.stage.play_hub_tour()
 

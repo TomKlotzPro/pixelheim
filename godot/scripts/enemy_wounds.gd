@@ -489,7 +489,9 @@ func _drop() -> void:
 	if GameState.settings.reduce_motion:
 		return
 	var carried := knock * KNOCK_TIME / 2.0 * Juice.FELL if knock_left > 0.0 else Vector2.ZERO
-	if carried != Vector2.ZERO and foe.test_move(foe.global_transform, carried):
+	# Nor carried in a world held still for a line crossed: a skill's last blow
+	# may land there, and its bodies are in no space.
+	if carried != Vector2.ZERO and (not PhysicsServer2D.body_get_space(foe.get_rid()).is_valid() or foe.test_move(foe.global_transform, carried)):
 		carried = Vector2.ZERO
 	foe.sprite.scale = foe.rest_scale * Juice.DROP
 	foe.sprite.position = foe.rest_at + Vector2(0, foe.feet * (1.0 - Juice.DROP.y))

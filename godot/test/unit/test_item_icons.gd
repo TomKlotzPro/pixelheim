@@ -85,6 +85,7 @@ func test_each_icon_is_sketched_and_stood_by_itself() -> void:
 	var bow := ItemIcons.texture("thornwood_bow")
 	assert_ne(SkillsScreen.pencilled(hammer, "far").get_image().get_data(), SkillsScreen.pencilled(bow, "far").get_image().get_data(), "a sketch each")
 	assert_same(SkillsScreen.pencilled(hammer, "far"), SkillsScreen.pencilled(hammer, "far"), "drawn once")
+	assert_same(SkillsScreen.pencilled(PetsScreen.body_of("cat", 2, "black"), "far"), SkillsScreen.pencilled(PetsScreen.body_of("cat", 2, "black"), "far"), "an animal's too, cut anew each time")
 	for item: String in ["war_hammer", "elixir", "leather_cap", "bread"]:
 		var icon := ItemIcons.texture(item)
 		if icon != null:

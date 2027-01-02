@@ -59,6 +59,19 @@ func test_nobody_is_left_behind_in_the_water_of_the_map_just_left() -> void:
 	hero.free()
 
 
+func test_one_freed_as_it_comes_is_never_drawn() -> void:
+	var mirror: WaterMirror = WaterMirror.new(_mirrored("overworld"))
+	add_child_autofree(mirror)
+	var stone := Node2D.new()
+	add_child(stone)
+	mirror._show(stone, stone)
+	var shown: Node2D = mirror.shown[stone]
+	stone.free()
+	assert_false(shown.visible)
+	await get_tree().process_frame
+	assert_engine_error_count(0)
+
+
 ## A farm animal is its own picture and walks about: shown as the folk are,
 ## not as a stone (which took its shadow for it).
 func test_a_sheep_on_the_bank_shows() -> void:
@@ -81,6 +94,18 @@ func test_a_sheep_on_the_bank_shows() -> void:
 	mirror._physics_process(0.0)
 	assert_eq(mirror.moving, [sheep] as Array[Node2D])
 	assert_true((mirror.shown[sheep] as Node2D).visible, "in the water under it")
+	# One whose picture goes before it does: the map beside this one is taken down
+	# the deepest first, and an animal that grows gets another.
+	var bird := Fowl.new("sheep")
+	bird.position = sheep.position
+	add_child(bird)
+	mirror._physics_process(0.0)
+	assert_true(mirror.shown.has(bird))
+	bird.sprite.free()
+	assert_false(mirror.shown.has(bird), "gone with its picture")
+	mirror._physics_process(0.0)
+	assert_engine_error_count(0)
+	bird.free()
 	get_tree().current_scene = kept
 	world.free()
 

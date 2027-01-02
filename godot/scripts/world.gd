@@ -109,6 +109,9 @@ func _ready() -> void:
 			screens.back_to_options()
 	while ShaderWarm.warming:
 		await get_tree().process_frame
+		# Left already, for the world the title starts.
+		if not is_inside_tree():
+			return
 	WorldBoot.shown()
 	WorldBoot.drive(self, flags)
 
