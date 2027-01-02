@@ -984,6 +984,9 @@ func test_a_plate_not_laid_out_leaves_the_arrow_room() -> void:
 	world.messages.message_box.position.y = 682.0 - world.messages.message_box.size.y
 	assert_gte(hud.words_top(), 0.0, "on the screen")
 	assert_gte(hud.arrow.arrow_area().size.y, 0.0, "never negative")
+	# Measured before its wrapping words are, a log stands a hand from the top: nor is what lies in sight.
+	world.messages.message_box.position.y = 20.0
+	assert_gte(hud.arrow.arrow_area().grow(-HudArrow.SEEN).size.y, 0.0, "nor what is inside its edge")
 
 
 ## PIX-484: talking to Vex, « Press Q to open your journal. » stayed half
