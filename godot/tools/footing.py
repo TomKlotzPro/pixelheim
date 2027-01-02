@@ -61,7 +61,7 @@ def scenes():
     share = "--pebbles " + ",".join(town["share"]["bought"])
     own = "--own town_shop,town_smith,town_alchemist --expanded town_shop,town_smith,town_alchemist --post open"
     for nth in range(3):
-        out["town-4-crown-%d" % nth] = "--map town --town-tier 4 --house-tier 4 --settlers %s --built %s,%s,town_bank,post_house,pet_shop %s --seen standing:4,crowned,crown:king,%s,%s,%s --joined %s --chose %s %s %s" % (
+        out["town-4-crown-%d" % nth] = "--map town --town-tier 4 --house-tier 4 --settlers %s --built %s,%s,town_bank,post_house,pet_shop %s --seen standing:4,crowned,crown:king,maren_tam,maren_ingot,maren_oskar,maren_liane,%s,%s,%s --joined %s --chose %s %s %s" % (
             settlers, wishes, royal, own, guard, ruled[nth], told if nth else "one_side:nell", joined, chosen[nth % 2], share, "--country postmark:blue:tower" if nth == 2 else "")
     out["town-3-grown"] = "--map town --town-tier 3 --house-tier 3 --settlers %s --built %s,town_bank,post_house,pet_shop %s --chose %s --seen %s" % (settlers, wishes, own, chosen[1], guard)
     for kind, words in {"market": "--day 7", "festival": "festival", "dusk": "--hour 18:30", "night": "--hour 22:30"}.items():
@@ -179,7 +179,7 @@ def main():
     words = sys.argv[1:]
     again = "--read" in words
     words = [word for word in words if word != "--read"]
-    if not words:
+    if not words or words[0].startswith("-"):
         raise SystemExit(__doc__)
     folder = os.path.abspath(words[0])
     os.makedirs(folder, exist_ok=True)

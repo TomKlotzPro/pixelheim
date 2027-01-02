@@ -12,8 +12,12 @@ extends GutTest
 const LEANS := 0.25
 ## Less than this in depth, in pixels, and one stands behind the other.
 const DEEP := 3.0
-## What nobody sets down: what grows, and who walks.
-const ALIVE: Array[String] = ["nature/", "folk/", "beasts/", "foes/", "bosses/", "great/", "hero/", "pets/", "figure", "player"]
+## What nobody sets down: who walks, and what grows.
+const WALKS: Array[String] = ["folk/", "beasts/", "foes/", "bosses/", "great/", "hero/", "pets/", "figure", "player"]
+const GROWS := "nature/"
+## What one has to see to read it, open it or pick it up, and how much of it may be hidden.
+const TOLD := "/(chest|slate|stand$|notice|signpost|pouch|letter|find_|board)"
+const HALF := 0.5
 ## Lengths of one run, each drawn to meet the next, and what is hung along them.
 const RUN := "fence|hedge|garden|rope|rail|wall|red_wool"
 
@@ -21,6 +25,7 @@ const RUN := "fence|hedge|garden|rope|rail|wall|red_wool"
 const LATER: Array[String] = ["blackiron"]
 
 static var _run := RegEx.create_from_string(RUN)
+static var _told := RegEx.create_from_string(TOLD)
 
 
 func after_each() -> void:
@@ -105,7 +110,7 @@ func _alone(id: String, when: String) -> void:
 	root.free()
 	var houses := all.filter(func(thing: Dictionary) -> bool: return _piece(thing).begins_with("houses"))
 	var down := all.filter(func(thing: Dictionary) -> bool:
-		return (thing["foot"] as Rect2).has_area() and not ALIVE.any(func(kind: String) -> bool: return _piece(thing).begins_with(kind)) \
+		return (thing["foot"] as Rect2).has_area() and not (WALKS + [GROWS]).any(func(kind: String) -> bool: return _piece(thing).begins_with(kind)) \
 				and not houses.any(func(house: Dictionary) -> bool: return house != thing and _on_face(house, thing)))
 	down.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["foot"].position.x < b["foot"].position.x)
 	var on := PackedStringArray()
@@ -118,6 +123,11 @@ func _alone(id: String, when: String) -> void:
 			if share > LEANS and both.size.y >= DEEP and not _of_one(down[i], down[j]):
 				on.append("%s on %s at %s (%d%%)" % [down[i]["name"], down[j]["name"], Vector2i(both.get_center() / MapView.TILE), roundi(share * 100)])
 	assert_true(on.is_empty(), "%s %s: %s" % [id, when, "; ".join(on)])
+	var still := all.filter(func(thing: Dictionary) -> bool: return not WALKS.any(func(kind: String) -> bool: return _piece(thing).begins_with(kind)))
+	for thing in still:
+		if _told.search(_piece(thing)) != null:
+			var lost := Footing.hidden(thing, still)
+			assert_lt(lost[0], HALF, "%s %s: %s at %s lost behind %s" % [id, when, thing["name"], Vector2i((thing["box"] as Rect2).get_center() / MapView.TILE), lost[1]])
 
 
 ## Whether `one` was drawn to stand against `other`: pieces of one family (a
