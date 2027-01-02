@@ -2,6 +2,8 @@ extends GutTest
 ## Mirelle's bank: the sums chosen on its page (SumSlider), the house that takes the
 ## place of her table, and its room, which fills as the savings do.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
+
 var _kept := {}
 
 
@@ -85,6 +87,28 @@ func test_her_walls_go_up_while_the_hero_is_out() -> void:
 	assert_eq(GameState.holdings.unseen_wings(), [], "told once")
 	assert_eq(_hers()["mapId"], Town.BANK)
 	assert_eq(Town.built(Town.BANK)["name"], "Mirelle's bank")
+
+
+## Out on the roads, a game saved while she had only her table finds the walls up; in
+## the village, once its hero has been out.
+func test_an_older_save_has_them_too() -> void:
+	for where: String in ["town", "town_inn", "overworld", "greyhold"]:
+		var saved: Node = autofree(GameStateScript.new())
+		saved.new_game("Robin", "warrior")
+		saved.settlement.town_tier = 3
+		saved.settlement.settlers.append("settler_mirelle")
+		saved.world.map_id = where
+		var back: Node = autofree(GameStateScript.new())
+		back.apply(SaveCodec.reread(saved.to_dict()))
+		assert_eq(back.holdings.bank_at_table(), where.begins_with("town"), where)
+		back.move_to(MapData.load_by_id("town"), Vector2i(5, 5), Vector2.DOWN)
+		back.move_to(MapData.load_by_id("overworld"), Vector2i(5, 5), Vector2.DOWN)
+		assert_false(back.holdings.bank_at_table(), "%s, then out" % where)
+		assert_eq(back.holdings.unseen_wings(), [Town.BANK], "still to be seen")
+		var again: Node = autofree(GameStateScript.new())
+		back.holdings.unseen_wings(true)
+		again.apply(SaveCodec.reread(back.to_dict()))
+		assert_eq(again.holdings.unseen_wings(), [], "and never twice")
 
 
 func _go(map_id: String) -> void:

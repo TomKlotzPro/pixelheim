@@ -36,7 +36,10 @@ func folk_of(data: MapData) -> Array:
 	var folk: Array
 	if Homes.has(data.id):
 		var street := Homes.outside(data.id)
-		folk = Homes.folk(data.id, _living(street).filter(gone_in.bind(street)) + _living(data.id), DayNight.minute_of(GameState.world.steps))
+		var about := _living(street)
+		# Whoever keeps it, unless they are out in the street today (Mirelle, an afternoon by the fountain).
+		var keeps := _living(data.id).filter(func(npc: Dictionary) -> bool: return about.all(func(other: Dictionary) -> bool: return other["id"] != npc["id"]))
+		folk = Homes.folk(data.id, about.filter(gone_in.bind(street)) + keeps, DayNight.minute_of(GameState.world.steps))
 	else:
 		folk = _living(data.id)
 	for feature in Features.all():
