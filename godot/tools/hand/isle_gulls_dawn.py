@@ -190,7 +190,7 @@ def main():
     if len(sys.argv) > 1:
         look = Image.new('RGB', (W * 2, H * 2))
         for k in range(4):
-            one = Image.new('RGBA', (W, H)); one.paste(sky(k), (0, 0)); 
+            one = Image.new('RGBA', (W, H)); one.paste(sky(k), (0, 0));
             d = ImageDraw.Draw(one); r = 17; cy = LINE + 12 - k * 14; d.ellipse([SUN[0] - r, cy - r, SUN[0] + r, cy + r], fill=(255, 246, 200))
             one.paste(sea(k), (0, LINE))
             s = stack(min(1, k // 2)); one.alpha_composite(s, (366, LINE - 50)); one.alpha_composite(rock(min(1, k // 2)))

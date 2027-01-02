@@ -109,4 +109,3 @@ func _stand(view: MapView, piece: String, cell: Vector2i) -> void:
 		view.night_glows.append(shine)
 	if piece != "cone":
 		cast(view, foot(cell), WorldArt.size(ART, piece).x * (0.25 if piece.begins_with("pole") or piece == "tree" else 0.7), WorldArt.size(ART, piece).y * 0.8)
-
