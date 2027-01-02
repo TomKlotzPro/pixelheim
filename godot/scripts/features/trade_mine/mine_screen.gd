@@ -616,7 +616,7 @@ func _keys_now() -> String:
 		return "" if stepped or roof > TOLD_S else "{key:move_down}  step back"
 	match doing:
 		LISTENING:
-			return "{key:move_left}/{key:move_right}  along the rock      {key:interact}  ask it      Esc  leave"
+			return "{key:move_up}/{key:move_left}/{key:move_down}/{key:move_right}  along the rock      {key:interact}  ask it      Esc  leave"
 		STRIKING:
 			return "{key:interact}  hold, then let go      Esc  leave"
 		SHOWN:
