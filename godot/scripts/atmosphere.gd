@@ -194,6 +194,9 @@ func _shade() -> void:
 	shader.set_shader_parameter("frost", weights["frost"] * (1.0 - Blizzard.blows))
 	if Weather.heat(world.map, air, GameState.world.steps):
 		shader.set_shader_parameter("ash", 1.0)
+	# The northern lights, on all that stands in them.
+	shader.set_shader_parameter("northern", weights["frost"] * NorthernLights.now() if Lights.under_sky(world.map) else 0.0)
+	shader.set_shader_parameter("northern_from", Vector2(ReachPlane.ground_at(NorthernLights.MAP) * MapView.TILE))
 	shader.set_shader_parameter("rain", rain)
 	shader.set_shader_parameter("gale", lights.gale)
 	var shaft := world.lights.shaft

@@ -36,7 +36,7 @@ const vec2 DEEP = vec2(24.0, 9.0);
 const vec2 FOLD_RUNS = vec2(0.3, 0.47);
 // The map's pixels their light on the snow goes over, down to none a cell
 // from its foot: the line there is walked, and the land past it has none.
-const vec2 GONE = vec2(610.0, 760.0);
+const vec2 GONE = vec2(690.0, 760.0);
 // The sky in the ice moves with whoever looks, this much of the way.
 const float FAR = 0.5;
 
