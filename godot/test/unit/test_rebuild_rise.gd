@@ -122,9 +122,12 @@ func test_a_project_says_what_it_brings() -> void:
 func test_an_age_names_who_moved_in_with_it() -> void:
 	assert_has(Npcs.newcomers(2), "Mira the Weaver")
 	assert_has(Npcs.newcomers(3), "Old Tomas")
+	assert_does_not_have(Npcs.newcomers(1), "Hortense", "she is somebody's to find (Tracks)")
+	# Nothing else a person waits for (`when`) is met yet.
+	var no := func(_what: Variant) -> bool: return false
 	for tier in range(1, Town.MAX_TIER + 1):
-		var now := Npcs.on_map("town", tier, []).map(func(npc: Dictionary) -> String: return npc["name"])
-		var then := Npcs.on_map("town", tier - 1, []).map(func(npc: Dictionary) -> String: return npc["name"])
+		var now := Npcs.on_map("town", tier, [], null, true, false, no).map(func(npc: Dictionary) -> String: return npc["name"])
+		var then := Npcs.on_map("town", tier - 1, [], null, true, false, no).map(func(npc: Dictionary) -> String: return npc["name"])
 		var arrived: Array[String] = []
 		arrived.assign(now.filter(func(person: String) -> bool: return person not in then))
 		assert_eq(Npcs.newcomers(tier), arrived, "age %d: whoever stands in town now and didn't" % tier)
