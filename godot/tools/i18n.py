@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOCALE = os.path.join(ROOT, "locale")
 POT = os.path.join(LOCALE, "messages.pot")
-DATA = ["trades", "mining", "felling", "joinery", "tailoring", "catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening", "play_evening", "afternoons", "thanks", "army", "hands", "loads", "wants", "desk", "jewels", "pebbles", "mercy", "purses", "renown", "leaning", "one_side", "practice"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith(("homes_", "isle_", "tale_")))
+DATA = ["trades", "mining", "felling", "joinery", "tailoring", "fields", "catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening", "play_evening", "afternoons", "thanks", "army", "hands", "loads", "wants", "desk", "jewels", "pebbles", "mercy", "purses", "renown", "leaning", "one_side", "practice"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith(("homes_", "isle_", "tale_")))
 MAPS_DATA = ["interactables"]
 LANGUAGES = ["fr"]
 ## English's own catalogue: only the strings a line's rules change (`set_line`).

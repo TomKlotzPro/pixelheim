@@ -1,0 +1,53 @@
+{
+  "id": "farming_2",
+  "title": "The Ewe Who Won't",
+  "who": "villager_bram",
+  "trade": {"id": "farming", "step": 2},
+  "when": [{"kind": "townTier", "tier": 3}],
+  "order": 67,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "villager_bram",
+      "lines": [
+        "Mira wants white wool. I've one white ewe left with any on. She won't. I've asked. (They look at each other.)",
+        "She's outrun me, the dog, and a man who shears for a living. He does goats now."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Give me the shears",
+          "line": "Don't run. She can tell a person who's in a hurry. Walk when she's looking at something else.",
+          "to": "shear"
+        },
+        {"id": "later", "label": "Another day", "line": "She'll be there. So will her opinion.", "to": ""}
+      ]
+    },
+    {
+      "id": "shear",
+      "do": "own",
+      "text": "Shear the ewe who won't be shorn",
+      "hint": "She's in the meadow by the river, and there's twice as much of her as of the others. Walk only when she looks away.",
+      "at": {"mapId": "town", "cell": [54, 31]}
+    },
+    {
+      "id": "judged",
+      "do": "talk",
+      "with": "villager_bram",
+      "text": "Bring Bram the fleece",
+      "hint": "He watched from behind the well. He says he didn't.",
+      "lines": [
+        "(He holds it up.) In one piece. I've seen people cry in front of less wool than that.",
+        "Mira's spun it already, it's on a rail by her corner. She hasn't dyed it. She's only looking at it."
+      ]
+    }
+  ],
+  "talk": {"shear": {"villager_bram": ["In the meadow. The large one. When she looks at you, you're a tree."]}},
+  "after": {
+    "villager_bram": ["She's half the size and twice as offended. She's told the other five.", "I said good morning to her. She looked at where her wool was."],
+    "settler_mira": ["White. Everybody brings me red. I've had it out there three days and I can't bring myself to dye it."]
+  },
+  "kept": "Mira has white wool, and a ewe isn't speaking to Bram.",
+  "reward": {"xp": 300, "gold": 0, "item": ""}
+}

@@ -5,6 +5,7 @@ does (features/trade_joinery/, Yards): Gudrun's trestle, the props under the wal
 And the forge: Bram's plough before its new share and after, the guard's ten spears, whose marks are on the lintel."""
 import sys
 from things_village import *
+from field_things import ribboned, skeins
 
 ENDS = {'ash': ('khaki', 'straw', 3), 'oak': ('timber', 'timber', 4), 'fir': ('russet', 'straw', 3), 'yew': ('russet', 'ember', 3), 'burnt': ('cinder', 'cinder', 3)}
 
@@ -263,5 +264,5 @@ def marks(both):
 
 if __name__ == '__main__':
     pack('wood_things', {**{'end_' + kind: end(kind) for kind in ENDS}, 'peg': peg(), 'tally': tally(), 'bell': bell(), 'farebox': farebox(),
-                         'trade_trestle': trestle(), 'trade_props': props(), 'trade_beam': beam(), 'trade_door': hall_door(), 'trade_quilt': quilt(),
+                         'trade_trestle': trestle(), 'trade_props': props(), 'trade_beam': beam(), 'trade_door': hall_door(), 'trade_quilt': quilt(), 'trade_sheaf': ribboned(), 'trade_skeins': skeins(),
                          'trade_plough': plough(False), 'trade_plough_new': plough(True), 'trade_spears': spears(), 'trade_mark': marks(False), 'trade_marks': marks(True)}, sys.argv[1] if len(sys.argv) > 1 else WORLD)

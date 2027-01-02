@@ -79,6 +79,19 @@ static func cloaked(worn: Dictionary) -> bool:
 	return worn.has("hem") and worn.get("body", "") not in FigureArt.table("hero/hero.json")["over_enough"]
 
 
+## `worn`'s arm as one sees it from close by, its tones dark to light: five of the sleeve (their
+## own cloak's cloth, or what they have on), five of the hand, bare or gloved.
+static func arm(worn: Dictionary) -> PackedColorArray:
+	var said := FigureArt.table("hero/hero.json")
+	var out: Array = (said["swap"]["cloth"][worn.get("cloth", CLOTHS[0])] if cloaked(worn) else said["sleeves"][layers(worn)["body"][0]]) + said["swap"]["skin"].get(worn.get("skin", ""), said["swap"]["skin"]["skin"])
+	var glove := Catalog.item(worn.get("hands", ""))
+	if glove.has("tint"):
+		var dyed: Array = Figures.swap_of(SKIN, Figures.tint_of(glove, Color.WHITE)).values()
+		dyed.reverse()
+		out = out.slice(0, 5) + dyed.map(func(tone: int) -> Color: return Color.hex((tone << 8) | 0xff))
+	return PackedColorArray(out.map(func(tone: Variant) -> Color: return Color(tone)))
+
+
 ## The sheets with a cloak in them, and what of their own goes where in it.
 static func _capes() -> Dictionary:
 	return FigureArt.table("hero/hero.json")["capes"]

@@ -2187,6 +2187,8 @@ def facts():
         # one's own cloak: what a sheet's own one turns to (`worn_cloaks`), and the outfits it isn't worn over
         'capes': worn_cloaks(), 'over_enough': list(OVER_ENOUGH),
         'bodies': ['body_' + n for n in wardrobe()],
+        # what each one's sleeve is, dark to light, for a picture that has their arm in it from close by (reaping.py)
+        'sleeves': {'body_' + n: ['#' + PAINTBOX[ramp][max(0, min(SIZE[RAMP[ramp]] - 1, tone + k))] for k in range(-2, 3)] for n, (clothes, _) in wardrobe().items() for ramp, tone in [clothes.get('sleeve', clothes['top'])]},
         'heads': ['head_bare'] + ['head_' + n for n in HELMS],
         'hair': [''] + ['_' + n for n in HAIR if n != 'tousled'],
         'weapons': ['weapon_' + n for n in arms.BLOWS],

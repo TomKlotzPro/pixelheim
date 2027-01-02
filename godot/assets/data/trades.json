@@ -128,7 +128,45 @@
     },
     {"id": "foraging", "name": "Herbs", "teacher": "shrine_keeper", "feeds": ["alchemy"]},
     {"id": "alchemy", "name": "Alchemy", "teacher": "alchemist_vex", "feeds": []},
-    {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
+    {
+      "id": "farming",
+      "name": "Fields",
+      "teacher": "villager_bram",
+      "feeds": ["cooking", "sewing"],
+      "from": ["foraging"],
+      "tool": ["Bram's father's scythe", "A scythe set to your height", "A scythe, and Bram's good hat"],
+      "open": true,
+      "says": [
+        "You left the corner. My father left the corner.",
+        "You waited till she looked away. That's the trade. The rest is wool.",
+        "I've shown you all of it. The field does the rest, and takes the credit."
+      ],
+      "pieces": [
+        {"id": "wheat", "name": "Wheat", "art": ["wood_things", "trade_sheaf"]},
+        {"id": "wool", "name": "Wool", "art": ["field_things", "end_wool"]},
+        {"id": "flowers", "name": "Cornflowers", "art": ["field_things", "strip_2_1"]}
+      ],
+      "finds": [
+        {
+          "id": "quail",
+          "name": "The quail's tuft",
+          "line": "One tuft of the field, left standing. Six tenants. They pay in noise.",
+          "art": ["field_things", "quail"]
+        },
+        {
+          "id": "hare",
+          "name": "The hare's short cut",
+          "line": "Under the third rail. It's been there longer than the fence.",
+          "art": ["field_things", "hare_sit"]
+        },
+        {
+          "id": "burr",
+          "name": "What was in the fleece",
+          "line": "Three burrs, a button of Bram's, and a small snail who was asleep.",
+          "art": ["field_things", "find_fleece"]
+        }
+      ]
+    },
     {
       "id": "sewing",
       "name": "Sewing",
