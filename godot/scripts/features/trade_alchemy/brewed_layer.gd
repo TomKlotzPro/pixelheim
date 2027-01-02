@@ -38,6 +38,9 @@ func build(view: MapView, slices: Slicer) -> void:
 		return
 	slices.add("brewed", func() -> void:
 		_stand(view, HEDGE, "hedge_mayor" if hedge_grown() else "hedge_low")
+		var earth := WorldArt.sprite(ART, "earth")
+		earth.position = Vector2(TREE * TILE) + Vector2(8, 14)
+		view.ground.add_child(earth)
 		if tree_flowers():
 			var down := WorldArt.sprite(ART, "petals")
 			down.position = Vector2(TREE * TILE) + Vector2(4, 18)

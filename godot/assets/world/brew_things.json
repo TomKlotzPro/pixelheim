@@ -1,9 +1,10 @@
 {
-  "bubble": {"at": [464, 0, 19, 19], "frames": 2, "foot": [9, 9]},
+  "bubble": {"at": [502, 0, 19, 19], "frames": 2, "foot": [9, 9]},
   "cloud": {"at": [386, 0, 34, 20], "frames": 1, "foot": [17, 17]},
+  "earth": {"at": [420, 0, 38, 20], "frames": 1, "foot": [18, 9]},
   "hedge_low": {"at": [340, 0, 46, 22], "frames": 1, "foot": [22, 19]},
   "hedge_mayor": {"at": [0, 0, 62, 84], "frames": 1, "foot": [31, 80]},
-  "petals": {"at": [420, 0, 44, 20], "frames": 1, "foot": [22, 12]},
+  "petals": {"at": [458, 0, 44, 20], "frames": 1, "foot": [22, 12]},
   "small_beard": {"at": [160, 0, 30, 30], "frames": 1, "foot": [15, 28]},
   "small_float": {"at": [190, 0, 30, 30], "frames": 1, "foot": [15, 28]},
   "small_hen": {"at": [220, 0, 30, 30], "frames": 1, "foot": [15, 28]},
