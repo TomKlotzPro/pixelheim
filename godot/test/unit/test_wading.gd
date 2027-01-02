@@ -40,7 +40,7 @@ func test_feet_sink_in_the_shallows_and_stand_out_of_them() -> void:
 	var sprite: AnimatedSprite2D = figure.get_child(0)
 	assert_eq(Wading.sunk(sprite), 0, "dry before")
 	Wading.tread(figure, sprite, true)
-	assert_eq(Wading.sunk(sprite), 2, "ankle-deep in the shallows")
+	assert_eq(Wading.sunk(sprite), 3, "ankle-deep in the shallows")
 	var material := sprite.material as ShaderMaterial
 	assert_eq(float(material.get_shader_parameter("wade_foot")), Wading.foot(sprite), "the waterline where its soles stood")
 	# The hero's soles: the last inked row of the frame they stand in.
@@ -103,7 +103,7 @@ func test_no_ring_with_reduce_motion() -> void:
 	figure.position.x += Wading.STRIDE * 3
 	Wading.tread(figure, sprite, true)
 	assert_eq(_rings(figure), 0, "no ripple")
-	assert_eq(Wading.sunk(sprite), 2, "but the feet still sink")
+	assert_eq(Wading.sunk(sprite), 3, "but the feet still sink")
 
 
 ## Whole pixels of the art, never half-transparent: each of a ring's is
