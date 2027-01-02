@@ -49,7 +49,7 @@ Each flow ends on the areas it walks through, each script names those it touches
 `--screenshot` starts the game on a throwaway hero, sets it up from the flags, plays the steps, prints one report line and quits. It is not a player's game:
 
 - **Off unless asked for**: the fade of a door and the map drawn behind it (`fades`, `ahead`), the first-time hints (`hints`), chapter cards (`chapter`), a named foe's entrance (`meeting`), shadows (`shadows`), the Night of Ash (`--prologue`).
-- **The hero can't be hurt in `fight`** without `hurt`. The village is the Hamlet by day, unless `--town-tier`, `night` or `--hour` says otherwise.
+- **The hero can't be hurt in `fight`** without `hurt`. The village is the Hamlet by day, unless `--town-tier`, `night` or `--hour` says otherwise. Rain: the word `storm`, or `--day 1 --hour 15:00`. A share's gift shows the morning after: put another pebble after it.
 - **Steps run by the order number in the flags' table**, not in the order you typed them.
 - **After a talk, E does nothing for a moment.** `--keys e,wait,e` waits it out.
 - **It reads this machine's settings** (language, text size, reduced motion) and never writes them. A run judged on its words says `--lang en`. `FLOWS_EXTRA="--lang fr"` plays any flow in French.
