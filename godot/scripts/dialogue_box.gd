@@ -402,8 +402,9 @@ func _show() -> void:
 	else:
 		hints.add_child(UiStyle.hints(["{key:interact}", "next", "Esc", "leave"]))
 	more.visible = not last
-	# As tall as its page needs a few frames on.
-	get_tree().create_timer(0.05).timeout.connect(_make_room)
+	# As tall as its page needs by the next frame.
+	if not get_tree().process_frame.is_connected(_make_room):
+		get_tree().process_frame.connect(_make_room, CONNECT_ONE_SHOT)
 
 
 ## Who speaks, and what the hero looks at, seen over the window however tall its answers
@@ -445,6 +446,7 @@ func _put_dock_aside() -> void:
 	_talks += 1
 	dock.modulate.a = 0.0
 	(get_parent() as World).hud.cards.give_way()
+	(get_parent() as World).hud.cards.step_aside(true)
 
 
 func _exit_tree() -> void:
@@ -454,6 +456,7 @@ func _exit_tree() -> void:
 		var dock := _dock()
 		if _talks == 0 and dock != null:
 			dock.modulate.a = 1.0
+			(get_parent() as World).hud.cards.step_aside(false)
 			var rig: CameraRig = (get_parent() as World).camera_rig
 			if rig != null:
 				rig.take_room_back()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmjs6iq148wae"
-path="res://.godot/imported/hoop.png-57411093109058a87b2b56e0a91d5bd1.ctex"
+uid="uid://cdcgd8878k5jl"
+path="res://.godot/imported/hands_rings_day.png-bfd55fa5ffc7b72e610b9e70f2df3833.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/desk/hoop.png"
-dest_files=["res://.godot/imported/hoop.png-57411093109058a87b2b56e0a91d5bd1.ctex"]
+source_file="res://assets/world/hands_rings_day.png"
+dest_files=["res://.godot/imported/hands_rings_day.png-bfd55fa5ffc7b72e610b9e70f2df3833.ctex"]
 
 [params]
 

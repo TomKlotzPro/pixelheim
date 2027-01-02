@@ -238,7 +238,7 @@ func test_the_next_line_keeps_to_the_canvas() -> void:
 func test_the_ring_toss_reads_large() -> void:
 	var before: bool = GameState.settings.large_text
 	GameState.settings.large_text = true
-	var page := Rect2(200, 150, 880, 400).grow(-UiStyle.INSET)
+	var page := RingTossScreen.PAGE.grow(-UiStyle.INSET)
 	for language in LANGUAGES:
 		Text.apply(language)
 		var toss := RingTossScreen.new()

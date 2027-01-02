@@ -85,6 +85,37 @@ func test_the_ring_toss_pays_once_a_festival() -> void:
 	assert_eq(state.holdings.win_ring_toss(), "", "once")
 
 
+## Jory's stall: let go over the peg's foot a ring goes down it, beside it it doesn't, and E
+## while one is in the air throws nothing. The third thrown, E begins again.
+func test_a_ring_let_go_over_the_peg_lands_on_it() -> void:
+	var toss := RingTossScreen.new()
+	add_child_autofree(toss)
+	var thrown := 0
+	for off: float in [RingTossScreen.FOOT - 1.0, RingTossScreen.FOOT + 1.0, 0.0]:
+		await _until(func() -> bool: return toss.doing == RingTossScreen.SLIDING)
+		toss.set_process(false)
+		toss.at = 0.5
+		toss.peg_at = 0.5 + off / (RingTossScreen.RUN.y - RingTossScreen.RUN.x)
+		toss.throw()
+		toss.throw()
+		thrown += 1
+		await _until(func() -> bool: return toss.throws == thrown)
+		toss.set_process(true)
+	assert_eq(toss.hits, 2)
+	assert_eq(toss.lie.map(func(at: Vector2) -> bool: return at == RingTossScreen.NOWHERE), [true, false, true], "the one beside it lies on the boards")
+	await _until(func() -> bool: return toss.doing == RingTossScreen.OVER)
+	assert_ne(toss.status.text, "")
+	toss.throw()
+	assert_eq([toss.throws, toss.hits, toss.lie.size()], [0, 0, 0])
+
+
+## A screen holds the tree, and with it GUT's own wait_until.
+func _until(come: Callable) -> void:
+	var late := Time.get_ticks_msec() + 4000
+	while not come.call() and Time.get_ticks_msec() < late:
+		await get_tree().process_frame
+
+
 func test_the_festival_is_saved_only_while_there_is_one() -> void:
 	var town := SettlementState.new()
 	var bare := {}

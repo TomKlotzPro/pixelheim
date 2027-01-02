@@ -1269,6 +1269,11 @@ func test_a_fight_begun_under_a_places_card_takes_it_down_till_after() -> void:
 	assert_null(hud.cards.place_card, "nor does it stand over somebody who speaks")
 	hud.cards.name_place(town, Vector2i.ZERO)
 	assert_not_null(hud.cards.place_card, "who is heard first")
+	var dated := hud.cards.title_card("Summer, day 4", "")
+	hud.cards.step_aside(true)
+	assert_false(dated.visible, "nor the day's, held with the world for as long as they speak")
+	hud.cards.step_aside(false)
+	assert_true(dated.visible, "which is read after them")
 
 
 ## PIX-602: the forest's card stood over Old Greymaw's level and name, idle
