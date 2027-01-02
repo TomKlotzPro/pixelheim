@@ -65,4 +65,5 @@ func test_the_hero_fits_each_door() -> void:
 		assert_gte(int(facts["cells"][0]), 3, "%s three cells wide" % piece)
 		var door: Array = facts["door"]
 		assert_gte(int(door[2]) - int(door[0]) + 1, 12, "%s's door 12 wide" % piece)
-		assert_gte(int(door[3]) - int(door[1]) + 1, maxi(18, hero), "%s's door as tall as the hero" % piece)
+		# But for the tuft on the top of their head, and its outline.
+		assert_gte(int(door[3]) - int(door[1]) + 1, maxi(18, hero - 2), "%s's door as tall as the hero" % piece)

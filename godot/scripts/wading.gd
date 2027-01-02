@@ -15,7 +15,7 @@ extends RefCounted
 ## stood in them as on the floor), their line and rings in its foam.
 
 ## How far a wader's feet sink, for so many pixels of its height: the hero,
-## 25 tall in boots of 4, two rows of them, ankle-deep.
+## 31 tall, three rows of their boots, ankle-deep.
 const SINK := 1.0 / 12.0
 ## A ring every so many pixels waded, spreading over RIPPLE_SECONDS through
 ## RINGS' frames.
