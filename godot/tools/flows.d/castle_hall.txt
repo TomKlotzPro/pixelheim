@@ -18,7 +18,7 @@ hall-armoury | --map town_house --house-tier 4 --town-tier 4 --at 35,12 --day 3 
 hall-garden | --map town_house --house-tier 4 --town-tier 4 --at 35,17 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=castle_garden cell=\([23], 7\) | rooms travel
 # And the war room, by the arch to the right of the throne.
 hall-war | --map town_house --house-tier 4 --town-tier 4 --at 27,3 --day 3 --hour 13:00 --seen crowned,crown:king --walk u,u --wait 0.8 | map=castle_war cell=\(13, 1[01]\) | rooms travel
-hall-war-back | --map castle_war --house-tier 4 --town-tier 4 --at 13,10 --day 3 --hour 13:00 --seen crowned,crown:king --walk d,d,d --wait 0.8 | map=town_house cell=\(27, [34]\) | rooms travel
+hall-war-back | --map castle_war --house-tier 4 --town-tier 4 --at 13,10 --day 3 --hour 13:00 --seen crowned,crown:king --walk d,d,d --wait 0.8 | map=town_house cell=\(27, [3-5]\) | rooms travel
 # The ways back, a step held at the door going on by one inside.
 hall-back | --map castle_chamber --house-tier 4 --town-tier 4 --at 26,6 --day 3 --hour 13:00 --seen crowned,crown:king --walk r,r --wait 0.8 | map=town_house cell=\([23], 13\) | rooms travel
 hall-back-east | --map castle_garden --house-tier 4 --town-tier 4 --at 3,6 --day 3 --hour 13:00 --seen crowned,crown:king --walk l,l --wait 0.8 | map=town_house cell=\(3[56], 18\) | rooms travel

@@ -4,9 +4,9 @@ loads-word | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads ca
 # Taken, it is on their back and its place by the box empty; the arrow leads to whom it is for.
 loads-taken | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads cake,ladder,bust --keys w,e,1,wait --wait 0.4 --lang en | open=none loads=carried cake 77, waits ladder@51,22, waits bust@52,22 nextsays=Carry Sela's cake.* | town
 # From the box to whoever waits for it: Vex's box up to the Mayor in his hall, unopened; it stands there, paid and thanked for.
-loads-brought | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads bet,ladder,bust --keys w,e,1,wait --then-walk l,l,l,l,l,u,l,l,l,l,u,u,u,u,u,r,e,e --wait 0.6 --lang en | map=town_hall open=none loads=brought bet@\d+,\d+, paid bet \+55 gold=85 thanks=1.* | town travel rooms
+loads-brought | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads bet,ladder,bust --keys w,e,1,wait --then-walk l,l,l,l,l,l,u,u,u,l,l,u,u,u,u,r,e,e --wait 0.6 --lang en | map=town_hall open=none loads=brought bet@\d+,\d+, paid bet \+55 gold=85 thanks=1.* | town travel rooms
 # Left in the middle of their thanks: the purse is paid, and nothing is drawn over a world that has gone.
-loads-thanked | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads bet,ladder,bust --keys w,e,1,wait --then-walk l,l,l,l,l,u,l,l,l,l,u,u,u,u,u,r,e --wait 0.6 --lang en | map=town_hall open=dialogue_box loads=.*paid bet \+55 gold=85 | town travel rooms
+loads-thanked | --map town --town-tier 2 --day 3 --hour 11:00 --at 50,23 --loads bet,ladder,bust --keys w,e,1,wait --then-walk l,l,l,l,l,l,u,u,u,l,l,u,u,u,u,r,e --wait 0.6 --lang en | map=town_hall open=dialogue_box loads=.*paid bet \+55 gold=85 | town travel rooms
 # In another region, to Ola on her quay.
 loads-brought-far | --map saltmere --town-tier 2 --day 3 --hour 11:00 --at 31,19 --loads clock:carried --keys a,e,wait,e --wait 0.6 --lang en | open=none loads=brought clock@\d+,\d+, paid clock \+198 gold=228 thanks=1.* | town travel
 # What one does for people teaches too: its XP floats with what it paid and its thanks.

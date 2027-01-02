@@ -2547,7 +2547,7 @@
         "Nothing gets past us. A cat did. It was going our way."
       ],
       "deedLines": {"freed": "They ran at us. Then they ran the other way. We hadn't moved."},
-      "village": {"x": 47, "y": 44}
+      "village": {"x": 46, "y": 44}
     },
     {
       "id": "squad_brun",
@@ -2575,7 +2575,7 @@
       "minTownTier": 4,
       "lines": ["I'm the small one. You always need a small one, for the gap.", "Brun holds the sky up. I hold Brun up."],
       "deedLines": {"freed": "I bit one. It isn't in the drill. It will be."},
-      "village": {"x": 49, "y": 44}
+      "village": {"x": 50, "y": 44}
     },
     {
       "id": "recruit_spear",

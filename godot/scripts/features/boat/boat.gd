@@ -916,7 +916,8 @@ func _mirror(view: MapView) -> void:
 		return
 	var half := 12.0 + 18.0 * absf(cos(heading))
 	var foot := position.y + 4.0 + 13.0 * absf(sin(heading))
-	view.afloat[_line] = Vector4(roundf(position.x - half), roundf(foot), roundf(position.x + half), MapLayer.MIRRORED)
+	var held := Offing.mirrored(position / MapView.TILE) if view.data.id == Offing.MAP else 1.0
+	view.afloat[_line] = Vector4(roundf(position.x - half), roundf(foot), roundf(position.x + half), MapLayer.MIRRORED * held)
 
 
 ## `far` pixels ahead of her middle, on the water as it is seen from above it.

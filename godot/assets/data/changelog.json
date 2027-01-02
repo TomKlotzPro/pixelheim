@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.542.0",
+      "date": "2027-01-02",
+      "codename": "A Place for Everything",
+      "notes": [
+        "The village has been set to rights, and has a rule: nothing in the middle of a street, and nothing on top of anything else. The tree has left the road, the cabbages have left the sheep's pasture, and Tam's pot bubbles in peace by the river",
+        "A bridge crosses the river to a new meadow, with its apple tree, its hay ricks and a wood behind. There is room there, and nobody in a hurry",
+        "The council no longer meets in front of a door. It has a war room of its own, through the arch to the right of the throne: the map of the realm, the racks along the wall, and a banner for every place that has joined the crown",
+        "Once the Muster Yard is built, three squads more can be signed for at the council's table: the bridge's spears, the avenue's bows and the wall of shields. Nine soldiers, each with a name, a post and something to say. They stand behind you before the great camps, and on the last night",
+        "What is put away at home serves every bench, every pan and every cauldron in the land. The forty ingots can stay in the barrel",
+        "Your animal can be sent home whenever you like, from its own page, or asked to stay by the fire once you are there. One word from that same page brings it back",
+        "At sea, the haze no longer keeps anybody: the boat comes about by herself, and goes round a whole island if she has to. And if you leave Old Pike in the middle of his lesson, he rows her home, and is back on the jetty the next morning",
+        "When Prudence has been by with the takings, the game says so, and how much. It is on your doormat",
+        "Whoever comes to be heard comes in by the door and up the carpet, and no longer out of the ceiling. The child with the crown walks straight",
+        "At night, it is night in the windows, even after a nap",
+        "A pebble for Sela's jar is told once, and once only. How full the jar is can be read on your own page, and on the journal's Ladder",
+        "Before a boss, the pack you had at your heels turns back: his fight is between the two of you",
+        "The fire of the forge burns where it should, and « Too heavy » no longer sits on your animal's portrait"
+      ]
+    },
+    {
       "version": "0.541.0",
       "date": "2027-01-02",
       "codename": "He's Called Tomorrow",

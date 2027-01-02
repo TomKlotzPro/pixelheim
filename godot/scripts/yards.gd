@@ -112,6 +112,9 @@ const PIECES := [
 	# a bench by the water with the whole village in front of it.
 	{"grows": "apple_fruit", "cell": Vector2i(33, 42), "age": 0},
 	{"grows": "apple", "cell": Vector2i(17, 42), "age": 0},
+	# Flat stones at the south bridge's two ends, from the street to the planks and on.
+	{"art": "doorstep_0", "cell": Vector2i(53, 35), "shift": Vector2(8, 3), "flat": true, "paved": true, "age": 1},
+	{"art": "doorstep_1", "cell": Vector2i(53, 39), "shift": Vector2(8, 9), "flat": true, "paved": true, "age": 1},
 	{"grows": "hay_rick", "cell": Vector2i(24, 40), "age": 2},
 	{"art": "bench_wide", "cell": Vector2i(48, 40), "age": 1},
 	{"art": "oak_bench", "on": true, "cell": Vector2i(29, 25), "shift": Vector2i(8, 4), "age": 1},

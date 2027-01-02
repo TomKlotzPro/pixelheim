@@ -6301,6 +6301,10 @@ msgid "A PROPER BEGINNING: a new hero no longer just appears in town. You are a 
 msgstr "UN VRAI COMMENCEMENT : un nouveau héros n'apparaît plus simplement en ville. Vous êtes un messager qui porte une lettre à Maren l'Ancienne, et vous arrivez par la route la nuit où Pixelheim brûle"
 
 #: assets/data/changelog.json
+msgid "A Place for Everything"
+msgstr "Une place pour chaque chose"
+
+#: assets/data/changelog.json
 msgid "A Quiet Start"
 msgstr "Un début tranquille"
 
@@ -6395,6 +6399,10 @@ msgstr "Le rugissement d'un boss s'affiche dès que commence son second acte, et
 #: assets/data/changelog.json
 msgid "A brass spyglass stands by the bend on the mountain road: at night it shows the Reach below, every lit lamp glowing in its own colour with its healed land around it; by day there is only ash and roads to see"
 msgstr "Une longue-vue en laiton se dresse au tournant de la route de la montagne : la nuit, elle montre la Marche en contrebas, chaque lampe allumée brillant de sa couleur avec sa terre guérie autour ; de jour, on n'y voit que cendre et chemins"
+
+#: assets/data/changelog.json
+msgid "A bridge crosses the river to a new meadow, with its apple tree, its hay ricks and a wood behind. There is room there, and nobody in a hurry"
+msgstr "Un pont passe la rivière et mène à un nouveau pré, avec son pommier, ses meules de foin et un bois derrière. Il y a de la place, et personne n'y est en retard"
 
 #: assets/data/changelog.json
 msgid "A bridge's foam swells and fades instead of popping: a pile's froth draws back into it and a wake shrinks a pixel at a time"
@@ -6767,6 +6775,10 @@ msgstr "Une bande se répartit autour d'un héros coincé dans un endroit étroi
 #: assets/data/changelog.json
 msgid "A path is a permanent identity: an always-on passive theme and a SIGNATURE SKILL no tree can teach"
 msgstr "Une voie est une identité permanente : un thème passif toujours actif et une COMPÉTENCE SIGNATURE qu'aucun arbre ne peut enseigner"
+
+#: assets/data/changelog.json
+msgid "A pebble for Sela's jar is told once, and once only. How full the jar is can be read on your own page, and on the journal's Ladder"
+msgstr "Un caillou pour le bocal de Sela s'annonce une fois, et une seule. Où en est le bocal se lit sur votre page, et à l'Échelle du journal"
 
 #: assets/data/changelog.json
 msgid "A pet shop to build in the village: choose the animal, its colour while it is little, and its name"
@@ -7301,8 +7313,16 @@ msgid "At night your lantern and the three nearest lamps, torches or fires cast 
 msgstr "La nuit, votre lanterne et les trois lampes, torches ou feux les plus proches projettent des ombres douces au sol"
 
 #: assets/data/changelog.json
+msgid "At night, it is night in the windows, even after a nap"
+msgstr "La nuit, il fait nuit aux fenêtres, même après une sieste"
+
+#: assets/data/changelog.json
 msgid "At night, lanterns light the bridge's north end and the four forks past the town gate"
 msgstr "La nuit, des lanternes éclairent le bout nord du pont et les quatre embranchements au-delà de la porte du bourg"
+
+#: assets/data/changelog.json
+msgid "At sea, the haze no longer keeps anybody: the boat comes about by herself, and goes round a whole island if she has to. And if you leave Old Pike in the middle of his lesson, he rows her home, and is back on the jetty the next morning"
+msgstr "En mer, la brume ne retient plus personne : le bateau vire de bord tout seul, et fait le tour d'une île s'il le faut. Et si vous laissez le vieux Pike au milieu de sa leçon, il ramène le bateau à la rame, et se trouve de nouveau au ponton le lendemain matin"
 
 #: assets/data/changelog.json
 msgid "At the Bench"
@@ -7391,6 +7411,10 @@ msgstr "Vaincu dans les terres sauvages ? Vous vous réveillez à l'auberge, b
 #: assets/data/changelog.json
 msgid "Bed Rest"
 msgstr "Garder le lit"
+
+#: assets/data/changelog.json
+msgid "Before a boss, the pack you had at your heels turns back: his fight is between the two of you"
+msgstr "Devant un boss, la meute que vous aviez aux talons fait demi-tour : ce combat-là se règle à deux"
 
 #: assets/data/changelog.json
 msgid "Before the first night, choose your hero's hair, its colour and their skin: four cuts, five colours, four skins. It is truly you, from the map to the book's pages, under every hat"
@@ -10993,6 +11017,10 @@ msgid "Once he stands down, the north stair takes you back up to the cellars' do
 msgstr "Une fois qu'il a quitté son poste, l'escalier nord vous remonte jusqu'à la porte des caves"
 
 #: assets/data/changelog.json
+msgid "Once the Muster Yard is built, three squads more can be signed for at the council's table: the bridge's spears, the avenue's bows and the wall of shields. Nine soldiers, each with a name, a post and something to say. They stand behind you before the great camps, and on the last night"
+msgstr "Une fois la place d'armes construite, trois escouades de plus s'engagent à la table du conseil : les lances du pont, les arcs de l'avenue et le mur de boucliers. Neuf soldats, chacun avec un nom, un poste et quelque chose à dire. Ils se tiennent derrière vous devant les grands camps, et la dernière nuit"
+
+#: assets/data/changelog.json
 msgid "Once the Seam Warden falls, the ore cage takes you back up to the pithead"
 msgstr "Une fois le Gardien du Filon tombé, la cage à minerai vous remonte jusqu'au carreau de la mine"
 
@@ -13605,6 +13633,10 @@ msgid "The corner buttons speak pixel now: a proper gold speaker and gear instea
 msgstr "Les boutons du coin parlent pixel désormais : un vrai haut-parleur et un vrai engrenage dorés au lieu d'emoji"
 
 #: assets/data/changelog.json
+msgid "The council no longer meets in front of a door. It has a war room of its own, through the arch to the right of the throne: the map of the realm, the racks along the wall, and a banner for every place that has joined the crown"
+msgstr "Le conseil ne se tient plus devant une porte. Il a sa salle de guerre, par l'arche à droite du trône : la carte du royaume, les râteliers le long du mur, et une bannière pour chaque lieu rallié à la couronne"
+
+#: assets/data/changelog.json
 msgid "The council table lies under three ribbons, with a painting of its own where each of your guard leaves something"
 msgstr "La table du conseil se range sous trois rubans, avec un tableau à elle où chacun de vos gardes laisse quelque chose"
 
@@ -13695,6 +13727,10 @@ msgstr "Les combats ont un feu, une glace, une foudre et des ombres tout neufs�
 #: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
 msgstr "Les combats durent plus longtemps sans être plus meurtriers, et l'avis de chaque monstre recherché dit ce qu'il fait à mi-vie"
+
+#: assets/data/changelog.json
+msgid "The fire of the forge burns where it should, and « Too heavy » no longer sits on your animal's portrait"
+msgstr "Le feu de la forge brûle là où il faut, et « Trop lourd » ne s'assoit plus sur le portrait de votre animal"
 
 #: assets/data/changelog.json
 msgid "The first brew works at every stage: at Vex's stall while her house is ash, at her cauldron once it stands"
@@ -14629,6 +14665,10 @@ msgid "The village fountain sits square on its plaza again: the gravel now runs 
 msgstr "La fontaine du village repose de nouveau bien au milieu de sa place : le gravier passe sous elle dès le Village, et plus aucun bord gris ne dépasse en haut à gauche"
 
 #: assets/data/changelog.json
+msgid "The village has been set to rights, and has a rule: nothing in the middle of a street, and nothing on top of anything else. The tree has left the road, the cabbages have left the sheep's pasture, and Tam's pot bubbles in peace by the river"
+msgstr "Le village a été remis en ordre, et il a une règle : rien au milieu d'une rue, et rien sur autre chose. L'arbre a quitté la route, les choux ont quitté le pré des moutons, et la marmite de Tam glougloute en paix au bord de la rivière"
+
+#: assets/data/changelog.json
 msgid "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water"
 msgstr "Le village est deux fois plus grand. Passé la ferme, une porte ouvre sur un nouveau quartier de huit maisons, qui se bâtit avec le Bourg et la Cité, et au bout de son avenue une esplanade, avec ses statues, sa grande fontaine et son parc au bord de l'eau"
 
@@ -15325,6 +15365,10 @@ msgid "What grows on the ground moves from day to day: each morning a region gro
 msgstr "Ce qui pousse au sol change de place d'un jour à l'autre : chaque matin, une région fait pousser ses quelques points de récolte à de nouveaux endroits, sur la terre nue, loin des villages, des camps et des routes"
 
 #: assets/data/changelog.json
+msgid "What is put away at home serves every bench, every pan and every cauldron in the land. The forty ingots can stay in the barrel"
+msgstr "Ce qui est rangé à la maison sert à tous les établis, toutes les poêles et tous les chaudrons du pays. Les quarante lingots peuvent rester dans le tonneau"
+
+#: assets/data/changelog.json
 msgid "What somebody asked you for drops for sure until you have enough of it, and a shopkeeper asks before buying it from you"
 msgstr "Ce qu'on vous a demandé tombe à coup sûr jusqu'à ce que vous en ayez assez, et un marchand demande avant de vous le racheter"
 
@@ -15391,6 +15435,10 @@ msgstr "Tout ce que l'histoire ou une quête vous demande de cueillir, la ligne 
 #: assets/data/changelog.json
 msgid "When Blackiron's great wheel turns, it can be heard: a long groan of old wood, once a turn. The ore cart rumbles on its rails."
 msgstr "Quand la grande roue de Fernoir tourne, on l'entend : un long gémissement de vieux bois, une fois par tour. Le wagonnet gronde sur ses rails."
+
+#: assets/data/changelog.json
+msgid "When Prudence has been by with the takings, the game says so, and how much. It is on your doormat"
+msgstr "Quand Prudence est passée avec les recettes, le jeu le dit, et combien. C'est sur votre paillasson"
 
 #: assets/data/changelog.json
 msgid "When a boss falls far from its door, a way out opens right where it fell, lit and easy to spot, and the arrow points to it"
@@ -15503,6 +15551,10 @@ msgstr "Qui accepte de vous rejoindre part à pied vers le village, sous vos yeu
 #: assets/data/changelog.json
 msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
 msgstr "Ceux qui sont venus entendre votre nouveau nom repartent comme tout le monde : un dernier regard, un mot, et chacun rentre à pied"
+
+#: assets/data/changelog.json
+msgid "Whoever comes to be heard comes in by the door and up the carpet, and no longer out of the ceiling. The child with the crown walks straight"
+msgstr "Qui vient se faire entendre entre par la porte et remonte le tapis, et ne tombe plus du plafond. L'enfant à la couronne marche droit"
 
 #: assets/data/changelog.json
 msgid "Whoever is struck keeps their face: a blow lights them up instead of turning them into a white shape"
@@ -15767,6 +15819,10 @@ msgstr "Vous marchez dans huit directions, chacune avec son dessin"
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
 msgstr "Votre héros, vos règles"
+
+#: assets/data/changelog.json
+msgid "Your animal can be sent home whenever you like, from its own page, or asked to stay by the fire once you are there. One word from that same page brings it back"
+msgstr "Votre animal peut rentrer à la maison quand vous voulez, depuis sa page, ou rester près du feu si vous le lui proposez là‑bas. Un mot, sur cette même page, et il revient"
 
 #: assets/data/changelog.json
 msgid "Your animal has a page of its own: V, or its medallion beside yours. Its level, what is left before the next, its blow, its coat, its breath and its tricks are there, and its name can be changed"

@@ -18,7 +18,7 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 func interact(world: World, cell: Vector2i) -> bool:
 	if prompt_at(world, cell) == null:
-		if world.map.id != PetHome.ROOM or world.pet == null or not world.pet.in_reach() or not world.pet.faced():
+		if world.map.id != PetHome.ROOM or not world.interaction.for_pet():
 			return false
 		Lodger.may_stay(world)
 		return true

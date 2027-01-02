@@ -6301,6 +6301,10 @@ msgid "A PROPER BEGINNING: a new hero no longer just appears in town. You are a 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A Place for Everything"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A Quiet Start"
 msgstr ""
 
@@ -6394,6 +6398,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A brass spyglass stands by the bend on the mountain road: at night it shows the Reach below, every lit lamp glowing in its own colour with its healed land around it; by day there is only ash and roads to see"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A bridge crosses the river to a new meadow, with its apple tree, its hay ricks and a wood behind. There is room there, and nobody in a hurry"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -6766,6 +6774,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "A path is a permanent identity: an always-on passive theme and a SIGNATURE SKILL no tree can teach"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "A pebble for Sela's jar is told once, and once only. How full the jar is can be read on your own page, and on the journal's Ladder"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7301,7 +7313,15 @@ msgid "At night your lantern and the three nearest lamps, torches or fires cast 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "At night, it is night in the windows, even after a nap"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "At night, lanterns light the bridge's north end and the four forks past the town gate"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "At sea, the haze no longer keeps anybody: the boat comes about by herself, and goes round a whole island if she has to. And if you leave Old Pike in the middle of his lesson, he rows her home, and is back on the jetty the next morning"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7390,6 +7410,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Bed Rest"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Before a boss, the pack you had at your heels turns back: his fight is between the two of you"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10993,6 +11017,10 @@ msgid "Once he stands down, the north stair takes you back up to the cellars' do
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Once the Muster Yard is built, three squads more can be signed for at the council's table: the bridge's spears, the avenue's bows and the wall of shields. Nine soldiers, each with a name, a post and something to say. They stand behind you before the great camps, and on the last night"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Once the Seam Warden falls, the ore cage takes you back up to the pithead"
 msgstr ""
 
@@ -13605,6 +13633,10 @@ msgid "The corner buttons speak pixel now: a proper gold speaker and gear instea
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The council no longer meets in front of a door. It has a war room of its own, through the arch to the right of the throne: the map of the realm, the racks along the wall, and a banner for every place that has joined the crown"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The council table lies under three ribbons, with a painting of its own where each of your guard leaves something"
 msgstr ""
 
@@ -13694,6 +13726,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The fights last longer but are no deadlier, and each wanted monster's notice says what it does at half health"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The fire of the forge burns where it should, and « Too heavy » no longer sits on your animal's portrait"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -14629,6 +14665,10 @@ msgid "The village fountain sits square on its plaza again: the gravel now runs 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The village has been set to rights, and has a rule: nothing in the middle of a street, and nothing on top of anything else. The tree has left the road, the cabbages have left the sheep's pasture, and Tam's pot bubbles in peace by the river"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The village is twice as wide. Past the farm a gate opens on a new quarter of eight houses, which goes up with the Town and the City, and at the end of its avenue lies an esplanade with statues, a great fountain and a park by the water"
 msgstr ""
 
@@ -15325,6 +15365,10 @@ msgid "What grows on the ground moves from day to day: each morning a region gro
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "What is put away at home serves every bench, every pan and every cauldron in the land. The forty ingots can stay in the barrel"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "What somebody asked you for drops for sure until you have enough of it, and a shopkeeper asks before buying it from you"
 msgstr ""
 
@@ -15390,6 +15434,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "When Blackiron's great wheel turns, it can be heard: a long groan of old wood, once a turn. The ore cart rumbles on its rails."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "When Prudence has been by with the takings, the game says so, and how much. It is on your doormat"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -15502,6 +15550,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Whoever came to hear your new name leaves as people do: a last look, a word, and home on foot"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Whoever comes to be heard comes in by the door and up the carpet, and no longer out of the ceiling. The child with the crown walks straight"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -15766,6 +15818,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Your Hero, Your Rules"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Your animal can be sent home whenever you like, from its own page, or asked to stay by the fire once you are there. One word from that same page brings it back"
 msgstr ""
 
 #: assets/data/changelog.json

@@ -20,6 +20,8 @@ trades-lintel | --map town_smith --at 8,4 --seen guard:captain --tale smithing_3
 trades-buckler | --map town_smith --taken hildas_buckler --bench smithing:1:reed_buckler:good | bench=held.reed_buckler.fine.for.smith | trade quest
 # While a keeper waits for a piece and its makings are in the pack, the counter opens on the bench.
 trades-awaited | --map town_smith --at 8,3 --taken hildas_buckler --goods marsh_reed:3 --keys w,e,wait,wait | top=bench_screen bench=craft_reed_buckler.can.* | trade quest screen
+# And with the reeds in the barrel at home, not a one in the pack: a bench counts those too.
+trades-from-home | --map town_smith --at 8,3 --house-tier 1 --taken hildas_buckler --goods marsh_reed:3 home --mode storage --keys s,s,s,s,s,e,e,e,wait,esc,wait,w,e,wait,wait | top=bench_screen bench=craft_reed_buckler.can.* | trade quest screen
 trades-oilskin | --map town_bees --taken brin_oilskin --bench sewing:3:oilskin_coat:good | bench=held.oilskin_coat.fine.for.saltmere_brin | trade quest
 trades-helm | --map town_smith --taken garrick_helm --bench smithing:6:blackiron_helm:good | bench=held.blackiron_helm.fine.for.mines_garrick | trade quest
 # At home, what was made well once is made again; the rest says where to make it first.
