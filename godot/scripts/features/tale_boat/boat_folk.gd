@@ -5,6 +5,10 @@ extends Node2D
 ## they stand, walk where `walk_to` says, hop and say a word. Whoever they are is out
 ## of the street meanwhile (MastScene).
 
+const WAITS := "waits"
+## How near the hero has a word with who waits for one, in pixels.
+const REACH := 40.0
+
 var frames: SpriteFrames
 var figure := AnimatedSprite2D.new()
 var _gait: Gait
@@ -28,6 +32,28 @@ static func stands(on: Node2D, sprite: String, at: Vector2, face: String) -> Boa
 	on.add_child(out)
 	out.face(face)
 	return out
+
+
+## Here for a word: walked round as a villager is, and asked before the fish are
+## (Interaction.fishing_here).
+func waits() -> BoatFolk:
+	add_to_group(WAITS)
+	var box := Npc.body_of(-28.0 + FigureArt.GROUND)
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = box.size
+	shape.shape = rect
+	shape.position = box.get_center() - Vector2(0, FigureArt.GROUND)
+	var body := StaticBody2D.new()
+	body.add_child(shape)
+	add_child(body)
+	return self
+
+
+## Whether somebody here for a word is at `hero`'s elbow.
+static func waits_by(hero: Node2D) -> bool:
+	return hero.get_tree().get_nodes_in_group(WAITS).any(func(who: Node2D) -> bool:
+		return not who.is_queued_for_deletion() and who.position.distance_to(hero.position) < REACH)
 
 
 ## How high over their feet `sprite` is drawn.

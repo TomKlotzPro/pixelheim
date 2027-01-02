@@ -22,8 +22,10 @@ func every_second(world: World) -> void:
 		return
 	_see_the_mast(world)
 	var waits := TaleBoat.pike_is_down(GameState) and _aboard() == null
-	if waits and not is_instance_valid(_pike):
-		_pike = BoatFolk.stands(world.actors, "pike", SITS_AT if TaleBoat.owned(GameState) else PIKE_AT, "right")
+	var at := SITS_AT if TaleBoat.owned(GameState) else PIKE_AT
+	# Never where the hero stands.
+	if waits and not is_instance_valid(_pike) and world.player.position.distance_to(at) > 15.0:
+		_pike = BoatFolk.stands(world.actors, "pike", at, "right").waits()
 	elif not waits and is_instance_valid(_pike) and (_aboard() != null or not world.camera_rig.in_view(_pike.position, 24.0)):
 		_pike.queue_free()
 
@@ -50,7 +52,7 @@ static func _pike_away(world: World) -> void:
 # --- E ------------------------------------------------------------------------------
 
 func _by_pike(world: World) -> bool:
-	return is_instance_valid(_pike) and not _pike.is_queued_for_deletion() and world.player.position.distance_to(_pike.position) < 40.0
+	return is_instance_valid(_pike) and BoatFolk.waits_by(world.player)
 
 
 ## Beside her, and she isn't to be got into: her stern to read.
@@ -159,7 +161,7 @@ func _ashore(world: World) -> void:
 	if aboard.race != null:
 		_talk(world, TaleBoat.PIKE, [_counted(aboard)])
 	elif aboard.lesson.now() == "home":
-		_pike = BoatFolk.stands(world.actors, "pike", PIKE_AT, "right")
+		_pike = BoatFolk.stands(world.actors, "pike", PIKE_AT, "right").waits()
 		Tales.go_on(TaleBoat.ID, GameState)
 		GameState.save_now()
 		_talk(world, TaleBoat.PIKE, MastScene.words()["after_sail"])
