@@ -28,6 +28,7 @@ HAND = {
                      [-140, -128, 196, -140, -128, 196, 'flat'], [28, 54, 168, 28, 54, 168, 'round'], [58, 140, 110, 58, 140, 153, 'ridge'], [232, 288, 94, 232, 288, 94, 'round']],
     'lighthouse_dark': LIGHTHOUSE, 'lighthouse_mended': LIGHTHOUSE, 'lighthouse_lit': LIGHTHOUSE,
 }
+HAND['castle_crowned'] = HAND['castle_great']
 
 
 def tops(alpha, foot):
