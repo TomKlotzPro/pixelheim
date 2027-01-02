@@ -39,6 +39,7 @@ Read before touching the Offing, the courier's boat, an isle or whoever lives on
 
 - **A key of a data file named in `Text.NOT_WORDS`** (`drop`, `look`, `to`, `kind`) is never translated: its line stays in English without a word of warning.
 - **What floats says so with `MapLayer.float_on`.** The shader holds `LightRig.HULLS` of them: `hulls_in` gives it those in view.
+- Moored, her yard lies along her (`LAID` in `boat.py`). The market's boats stop her by `MarketBoats.against`.
 - **A light's colour and strength are its metas `tint` and `energy`.** `LightRig` writes over `color` and `energy` each frame. Green glass lies green on the water by `relief.gdshaderinc`, which reads red over green for gold.
 - **Two maps of sea meet on a line.** What a map gives up to its neighbour goes in `GroundLayer.set_corner`, the water's layer too.
 - **The market is a place of its own to the ear** (`Soundscape.heard`) while it is tied up, and a story told there is a card: a new isle or tale is one by itself (`NightMarket.lived`).

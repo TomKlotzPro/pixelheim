@@ -14,6 +14,7 @@ The year has four seasons of seven days (`Seasons`): day 1 is spring's first. A 
 
 - A feast gives way to the story's nights and to the realm's days (`Almanac.feast`).
 - Winter light is bright on white ground: look at a new thing at 11:00, at 19:30 and at 23:00 before it is done.
+- A sheet 3072 or 4096 px wide is read as a year's, unless its material says `yearless`.
 - Ice on the banks is a look alone: nobody walks on the river.
 
 Look: the word `year` makes a picture of each season at three hours of the same place. `--season winter:0.4` shows one coming in, `--calendar` lets the year go by as a player has it: first mornings on days 8, 15, 22 and 29, feasts on days 4, 11, 18 and 25. Report fields: `season`, `date`, `year`.

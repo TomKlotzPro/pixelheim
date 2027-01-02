@@ -21,6 +21,8 @@ Flags, flows and pictures are in `verify.md`, the words themselves and their Fre
 - Answer a key in `_command(event)`: return the call to make, or an empty `Callable()` to let it go on to closing (Esc, the menu key, the right button, `closing_actions`).
 - Never write `get_tree().paused`. Open screens hold the world and are counted; when the last one lets go the world runs at the next frame, so a test awaits a frame before it measures.
 - A box over a page is `open_over(box)`: it stands a layer up and Esc goes back one level.
+- A page nobody asked for sets `Screen.unasked`: a key pressed as it comes doesn't close it. A flow that meets one puts `wait,wait` before its key.
+- A talk has the view make room above it (`CameraRig.make_room`), and the cards step aside (`HudCards.give_way`).
 - `dim()` lays the courier's table and puts the HUD and the floating words away; `dim(0.6)` darkens the world round a small box. A screen that shows the world (a talk, a scene) never calls it.
 - What starts the world over (a language, a slot, a new hero) calls `reload_world()`: it hushes the music, covers the build and takes no second press.
 

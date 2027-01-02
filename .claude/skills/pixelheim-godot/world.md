@@ -20,6 +20,7 @@ How things are drawn is `art.md`, `land.md` and `hand.md`. Scenes and letters ar
 - Three things stop a walker, and `MapData.is_walkable` reads them all: the tile (`WorldTiles.TILE_INFO`), `covered` (something drawn stands there) and `shut` (something that opens and closes in play).
 - After changing `shut`, call `ground_changed()` for every foe and for the `Companion`. Otherwise they keep walking their old route.
 - Before a prop blocks a cell, ask `Ways.kept_open`. A camp once walled off the forge for good.
+- **A large thing set down on a wild map has its ground to itself**: give its cells to `CampsLayer.dressed`, or a camp pitches under it. A pack with a `nest` keeps no camp: its stash lies there.
 - An edge of rock, marsh or water steps in and out by a cell or two, never more than three cells in a ruled line where the player sees it. `test_map_files` holds the Reach's edges.
 - The outdoor maps lie on one plane, `plane.json`. Move a road out or resize a region, and its origin, its arrivals, the packs and the waypoint near it move too (`test_reach_plane`, `test_waypoints`).
 
