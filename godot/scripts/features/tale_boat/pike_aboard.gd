@@ -41,9 +41,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_since += delta
 	if is_instance_valid(_said):
-		_said.scale = Vector2.ONE * CameraRig.LABEL_SCALE * boat.world.camera_rig.grown()
-		var wide := _said.size * _said.scale
-		_said.position = (boat.position + Vector2(-wide.x / 2.0, UNDER if _under else -OVER - wide.y)).round()
+		_stand()
 		if _since > SAYS_S:
 			_said.queue_free()
 	if boat.bowed != "" and _since > LOOKS_S:
@@ -76,6 +74,15 @@ func _say(text: String) -> void:
 	_said.z_index = Boat.Z_HAZE + 1
 	_since = 0.0
 	_under = boat.position.y - OVER < boat.world.camera_rig.view_rect().position.y + PLATES
+	_stand()
+
+
+## His words where she is, and whole in the view at its edges.
+func _stand() -> void:
+	_said.scale = Vector2.ONE * CameraRig.LABEL_SCALE * boat.world.camera_rig.grown()
+	var wide := _said.size * _said.scale
+	var seen := boat.world.camera_rig.view_rect(-4.0)
+	_said.position = Vector2(clampf(boat.position.x - wide.x / 2.0, seen.position.x, seen.end.x - wide.x), boat.position.y + (UNDER if _under else -OVER - wide.y)).round()
 
 
 static func step_words(step: String) -> Dictionary:
