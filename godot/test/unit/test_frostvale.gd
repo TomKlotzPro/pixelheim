@@ -36,6 +36,22 @@ func test_the_camp_keeps_its_ground() -> void:
 			assert_does_not_have(Frostvale.taken(), cell)
 
 
+## Nor is the storm's way from a fire to the next any longer (Climb, test_climb).
+func test_the_climb_is_no_longer() -> void:
+	var map := MapData.load_by_id(Climb.MAP)
+	for cell in Climb.banked() + Climb.CAIRNS:
+		map.covered[cell] = true
+	var before := Climb.ground(map)
+	for cell in Frostvale.taken():
+		map.covered[cell] = true
+	var now := Climb.ground(map)
+	for i in Climb.CAIRNS.size() - 1:
+		var from := Climb.CAIRNS[i] + Vector2i.DOWN
+		var to := Climb.CAIRNS[i + 1] + Vector2i.DOWN
+		assert_gt(before.get_id_path(from, to).size(), 1)
+		assert_eq(now.get_id_path(from, to).size(), before.get_id_path(from, to).size(), "cairn %d" % (i + 1))
+
+
 ## Every cell one may walk to from the map's spawn, the `shut` ones shut.
 func _walked(map: MapData, shut: Array[Vector2i]) -> Dictionary:
 	var seen := {map.spawn: true}

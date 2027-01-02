@@ -47,6 +47,4 @@ static func _said(cell: Vector2i) -> String:
 		return Text.t("She pulled all of this up here. She isn't pulling anything today.")
 	if (Frostvale.STANDS[2] as Rect2i).has_point(cell):
 		return Text.t("They have seen you. They have decided that they haven't.")
-	if (Frostvale.STANDS[3] as Rect2i).has_point(cell):
-		return Text.t("Older than the gate, and nobody knows what the rest of it is doing. Every winter the drivers bring it a scarf.")
-	return Text.t("Nine drivers, one candle, and somebody who snores in two voices.")
+	return Text.t("Older than the gate, and nobody knows what the rest of it is doing. Every winter the drivers bring it a scarf.")

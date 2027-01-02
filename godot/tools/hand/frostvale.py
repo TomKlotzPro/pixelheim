@@ -390,9 +390,9 @@ def under():
     m[:2] = m[-2:] = m[:, :2] = m[:, -2:] = False
     side = off / wide
     c.fill(m, 'midnight', np.select([side < -.5, side < .3], [3, 2], 1))
-    for at in (.13, .5, .55):                                                                                       # cut round it, as its fingers are
+    for at in (.13, .57, .62):                                                                                       # cut round it, as its fingers are
         c.fill(m & (np.abs(t - at - .03 * (1 - side ** 2)) < .009), 'midnight', 0)
-    for at in (.26, .345, .43):                                                                                          # and the gate's own signs
+    for at in (.33, .41, .49):                                                                                           # and the gate's own signs
         sign(c, round(98 - 104 * at * .82), round(7 + 104 * at * .57))
     return c
 
@@ -439,8 +439,8 @@ def ruin(side):
     if east:
         m = post(a, 30, 16, 3, 6, ([14, 22, 27, 33, 38, 46], [0, 3, 1, 12, 15, 26]))
         sign(a, 30, 46); sign(a, 29, 58); capped(a, m, 5, 5, .2); put(a)
-        length(b, [(38, 50), (47, 46), (90, 60), (93, 66), (99, 68), (97, 79), (36, 66)], 12, [(50, 57), (63, 61), (76, 65), (89, 69)]); put(b)
-        for x0, x1, tall in ((8, 40, 9), (30, 58, 7), (52, 104, 9), (84, 108, 6)):
+        length(b, [(38, 50), (47, 46), (74, 56), (77, 62), (84, 64), (83, 79), (36, 66)], 12, [(50, 57), (62, 62), (74, 67)]); put(b)
+        for x0, x1, tall in ((8, 40, 9), (30, 58, 7), (48, 90, 9)):
             drift(c, x0, x1, g, tall)
     else:
         m = post(a, 78, 34, -4, 9, ([62, 70, 76, 84, 94], [16, 9, 2, 5, 0]))
@@ -482,20 +482,20 @@ def panes(xx, yy, x, g):
 
 def fisher():
     """Somebody's seat, somebody's line, and a light so that the fish know where to come."""
-    c, yy, xx = canvas(54, 46)
-    g = 40
+    c, yy, xx = canvas(70, 46)
+    g, x = 40, 26
     def box_(n):
-        n.rect(10, g - 10, 23, g - 1, C('umber', 3)); n.rect(10, g - 10, 23, g - 10, C('umber', 5)); n.rect(21, g - 9, 23, g - 1, C('umber', 2))
+        n.rect(x, g - 10, x + 13, g - 1, C('umber', 3)); n.rect(x, g - 10, x + 13, g - 10, C('umber', 5)); n.rect(x + 11, g - 9, x + 13, g - 1, C('umber', 2))
         for y in (g - 7, g - 4):
-            n.rect(10, y, 23, y, C('umber', 1))
-        n.rect(11, g - 13, 22, g - 11, C('moult', 4)); n.rect(11, g - 13, 21, g - 13, C('moult', 5)); n.rect(13, g - 11, 23, g - 11, C('moult', 2))   # a fleece on it
+            n.rect(x, y, x + 13, y, C('umber', 1))
+        n.rect(x + 1, g - 13, x + 12, g - 11, C('moult', 4)); n.rect(x + 1, g - 13, x + 11, g - 13, C('moult', 5)); n.rect(x + 3, g - 11, x + 13, g - 11, C('moult', 2))   # a fleece on it
     lay(c, box_)
-    lay(c, lambda n: lamp(n, 32, g))
-    c.glow = np.where(panes(xx, yy, 32, g), c.c, -1)
-    lay(c, lambda n: rod(n, [(17, g - 12), (10, 20), (3, 11)], 1.0, 'oak', 4))
-    for y in range(12, 22, 2):                                                                                      # down into the hole, which is behind it
+    lay(c, lambda n: lamp(n, x + 22, g))
+    c.glow = np.where(panes(xx, yy, x + 22, g), c.c, -1)
+    lay(c, lambda n: rod(n, [(x + 7, g - 12), (16, 18), (3, 12)], 1.0, 'oak', 4))
+    for y in range(13, 21, 2):                                                                                      # down into the hole, which is behind it
         c.dot(3, y, C('canvas', 4))
-    c.map(40, g - 4, ['.aab...c', 'abbbbacc', '.bbaa..c'], {'a': C('silver', 4), 'b': C('silver', 2), 'c': C('silver', 3)})    # the one that came
+    c.map(x + 30, g - 4, ['.aab...c', 'abbbbacc', '.bbaa..c'], {'a': C('silver', 4), 'b': C('silver', 2), 'c': C('silver', 3)})    # the one that came
     c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1
     return c
 
@@ -503,7 +503,7 @@ def fisher():
 def pieces():
     flown = done([flags(i) for i in range(BLOWS)], 3, tie=[3, 51])
     return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58, flame=[LAMP[0], LAMP[1] - 5]), 'hand': hand(), 'under': done([under()], 98),
-            'ruin_east': done([ruin('east')], 31), 'ruin_west': done([ruin('west')], 78), 'marks': done([marks(f) for f in range(BEATS)], 30, gate=[30, 94]), 'fisher': done([fisher()], 20, flame=[32, 35])}
+            'ruin_east': done([ruin('east')], 31), 'ruin_west': done([ruin('west')], 78), 'marks': done([marks(f) for f in range(BEATS)], 30, gate=[30, 94]), 'fisher': done([fisher()], 36, flame=[48, 35])}
 
 
 if __name__ == '__main__':
