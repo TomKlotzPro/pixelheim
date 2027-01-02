@@ -79,6 +79,8 @@ const GLOWS := {
 var told := false
 ## The painting's own time.
 var seconds := 0.0
+## The first of hours.png's rows for the season it shows: the title's own is summer's.
+var year := 0
 var places: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "title.json"))
 var layers: Dictionary[String, Sprite2D] = {}
 var courier: Sprite2D
@@ -219,8 +221,8 @@ func _process(delta: float) -> void:
 func pose() -> void:
 	var turn := between()
 	for ink: ShaderMaterial in [_ink, _grass]:
-		ink.set_shader_parameter("from_row", int(turn.x))
-		ink.set_shader_parameter("to_row", int(turn.y))
+		ink.set_shader_parameter("from_row", year + int(turn.x))
+		ink.set_shader_parameter("to_row", year + int(turn.y))
 		ink.set_shader_parameter("turned", turn.z)
 	_grass.set_shader_parameter("seconds", seconds)
 	_grass.set_shader_parameter("wind", LEAN * float(places["wind"]) * smoothstep(0.0, 4.0, seconds))

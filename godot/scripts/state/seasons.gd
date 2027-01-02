@@ -82,9 +82,14 @@ static func at(cell: Vector2i, looks: Vector4) -> String:
 	return NAMES[0] if (looks.x + looks.w) * 1.3 > slow else NAMES[1]
 
 
-## The look of the land in the game as it stands: the story's nights and the
+## The look of the land in the game as it stands: the night the village burns and the
 ## opening's village keep the one they were drawn in.
 static func now(state: GameStateScript) -> Vector4:
-	if state.staged() or state.progression.prologue != Prologue.DONE or state.progression.bells != Bells.NONE:
+	if state.staged() or state.progression.prologue != Prologue.DONE:
 		return Vector4(0.0, 1.0, 0.0, 0.0)
 	return look(scene_steps if scene_steps >= 0.0 else state.world.steps)
+
+
+## The same for the light and the hours: the last night has its own, whatever the month.
+static func sky(state: GameStateScript) -> Vector4:
+	return now(state) if state.progression.bells == Bells.NONE else Vector4(0.0, 1.0, 0.0, 0.0)

@@ -61,6 +61,25 @@ LEATHER = ramp('le', 'eeb068 b8763f 7f4c36', 'e0907a 9a5c50 663c48', '7a7f98 4d5
 PAPER = ramp('pa', 'fffbe8 e8d5b0 c23b36', 'ffe6d2 d3a8a4 b03040', 'ccdbe8 8fa3bf 80303f', 'fffdf2 ecdccb c8504c', 'ffffff e6dfcc c43a38')
 CAT = ramp('ca', 'ffd07a f59a3c cf6a2c 95432f fff2d6 9fc04a', 'ffb478 e27e42 b2543c 7a3444 f6d2c0 a9b850', 'b79a8c 8f6a62 6b4c55 46364d b3c0d0 cfe06a', 'ffd49a f2a462 cc7850 985648 fff4e2 a4bf6a', 'ffcf82 f29a42 cc6c32 914634 fffaf0 94bf4e')
 
+def worn(ramp, over, by):
+    """`ramp`'s colours with those of `over` laid on them, each so much (`by`): hour by hour."""
+    def mix(a, b, k): return ''.join('%02x' % round(p + (q - p) * k) for p, q in zip(rgb(a), rgb(b)))
+    return {name: tuple(mix(a, b, k) for a, b in zip(PAL[name], PAL[on])) for name, on, k in zip(ramp, over, by)}
+def year():
+    """The land's colours as they are, once it has turned, and under snow."""
+    dry, snow = [EARTH[i] for i in (0, 0, 1, 1, 2, 2, 2, 2, 2)], lambda *at: [SNOW[i] for i in at]
+    turned = {**worn(TREE, [ROOF[i] for i in (0, 1, 1, 2, 3, 4, 4)], (.6, .62, .58, .5, .4, .3, .2)), **worn(FIELD, dry, (.45, .5, .5, .45, .4, .3, .2)), **worn(HILL, dry, (.4, .5, .5, .45, .4, .32, .24, .16, .1)), **worn(FLOWER, dry, (.4, .5, .6, .6))}
+    white = {**worn(FIELD, snow(0, 0, 1, 1, 2, 3, 4), (.95, .95, .94, .92, .9, .88, .85)), **worn(MIST, snow(1, 2, 3), (.9, .9, .9)), **worn(FARH, snow(0, 1, 1, 2, 3), (.7, .65, .6, .5, .4)),
+             **worn(TREE, snow(0, 1, 2, 3, 4, 4, 4), (.96, .9, .74, .34, .16, .1, .05)), **worn(EARTH, snow(1, 2, 3), (.66, .6, .55)), **worn(ROOF[:2] + SLATE[:2], snow(0, 0, 0, 1), (.9, .9, .9, .9)),
+             **worn(HILL, snow(0, 0, 1, 2, 2, 3, 4, 4, 4), (.96, .95, .94, .92, .9, .88, .85, .6, .4)), **worn(FLOWER, snow(0, 1, 1, 2), (.9, .9, .9, .9))}
+    return PAL, {**PAL, **turned}, {**PAL, **white}
+def hours(names):
+    """hours.png: a column for each of `names`, and its rows the five hours of each of the year's looks (HillPicture.season_row)."""
+    looks = year(); im = Image.new('RGB', (len(names), len(looks) * len(HOURS)))
+    for x, k in enumerate(names):
+        for y, c in enumerate(c for look in looks for c in look[k]): im.putpixel((x, y), rgb(c))
+    return im
+
 # ---------------------------------------------------------------- shapes: sets of pixels
 def raster(pts, pad, draw, S=5):
     x0, y0 = math.floor(min(q[0] for q in pts) - pad) - 1, math.floor(min(q[1] for q in pts) - pad) - 1

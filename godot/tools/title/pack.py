@@ -54,8 +54,8 @@ def main():
     source = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     hours = Image.open(os.path.join(source, "hours.png")).convert("RGB")
     keys = [hours.getpixel((x, 0)) for x in range(hours.width)]
-    if hours.height != 5 or hours.width > MOST or len(set(keys)) != len(keys):
-        sys.exit("hours.png: five rows of %d colours at the most, each once in the first" % MOST)
+    if hours.height != 15 or hours.width > MOST or len(set(keys)) != len(keys):
+        sys.exit("hours.png: five rows a look of the year, of %d colours at the most, each once in the first" % MOST)
     columns = {key: x for x, key in enumerate(keys)}
     os.makedirs(TITLE, exist_ok=True)
     for name in LAYERS + SPARES + SHEETS:

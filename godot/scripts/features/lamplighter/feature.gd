@@ -16,7 +16,7 @@ func every_second(world: World) -> void:
 		return
 	var lamps := hers(world.view)
 	# Sooner in the season that darkens sooner.
-	var dusk := DayNight.is_dusk(DayNight.by_season(GameState.world.steps, Seasons.now(GameState)))
+	var dusk := DayNight.is_dusk(DayNight.by_season(GameState.world.steps, Seasons.sky(GameState)))
 	if not dusk or DayNight.is_night(GameState.world.steps):
 		for lamp in lamps:
 			lamp.erase("lit")
