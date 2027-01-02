@@ -235,7 +235,7 @@
       "reward": {"gold": 90, "xp": 25, "itemId": "ember_shard"},
       "accepted": "Garrick's lot at Blackiron dig the best iron in the Reach. Bring me three lumps of it and I'll show you what a forge is for.",
       "completed": "Feel the weight of that. I'll make something worth it - and take these embers, I've no use for fire I didn't light.",
-      "opensAfter": "relics_taken",
+      "opensAfter": "ladle",
       "orRank": 2
     },
     {

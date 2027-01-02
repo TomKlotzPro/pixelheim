@@ -17,7 +17,9 @@ const GRACE := 0.3
 const FIGHTING: Array[String] = ["attack", "dodge", "heal", "quick_2", "quick_3", "skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "move_up", "move_down", "move_left", "move_right"]
 ## Its frames play a little slower than in the fight.
 const SLOW := 0.6
-const CARD_FOOT := 560.0
+## At the foot of the screen, which the HUD has left: higher, it stood on a hero
+## come up to the foe from below.
+const CARD_FOOT := 696.0
 ## What a foe does with its body, not its sheet's frames (_perform).
 const BODILY := ["hop", "shake", "unfold", "turn", "fade", "glow"]
 

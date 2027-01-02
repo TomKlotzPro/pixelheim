@@ -22,13 +22,16 @@ func test_every_opening_names_a_real_step_or_quest() -> void:
 		assert_true(not MainQuest.step(after).is_empty() or not Quests.by_id(after).is_empty(), "%s opens after %s" % [quest["id"], after])
 
 
-func test_the_town_sends_the_hero_out_once_maren_has_asked() -> void:
+## Hilda thanked for the buckler, asked for iron from two chapters on and had a
+## ploughshare to make, in one breath: each waits for its chapter.
+func test_hilda_asks_for_black_iron_as_its_chapter_comes() -> void:
 	state.progression.quests["hildas_buckler"] = {"progress": 1, "done": true}
 	var quest := Quests.by_id("hildas_ore")
-	assert_false(state.questing.quest_open(quest), "the relics aren't asked for yet")
+	state.questing.resolve_quests("elder")
+	assert_false(state.questing.quest_open(quest), "Saltmere comes before Blackiron")
 	assert_eq(state.questing.resolve_quests("smith"), "", "Hilda has nothing to ask")
 	assert_false(Quests.awaits_word("smith", state.progression.quests, state.pack.items, state.questing.quest_open), "so she opens her counter")
-	state.questing.resolve_quests("elder")
+	state.progression.hunted.append("tidecaller")
 	assert_true(state.questing.quest_open(quest))
 	assert_true(Quests.awaits_word("smith", state.progression.quests, state.pack.items, state.questing.quest_open))
 	assert_string_contains(state.questing.resolve_quests("smith"), "Black Iron for the Forge")
