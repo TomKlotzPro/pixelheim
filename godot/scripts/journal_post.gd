@@ -41,6 +41,12 @@ func fill() -> void:
 			all.append(list.row(pages.size() - 1))
 	if pages.is_empty():
 		all.append(list.note(Text.t("Nothing to deliver just now.")))
+	var own := CourierPost.kept(GameState.progression)
+	if not own.is_empty():
+		all.append(list.head(CourierPost.data()["title"]))
+	for card in own:
+		pages.append({"entry": {"kind": "note", "addressed": CourierPost.signed(card), "card": card}, "delivered": true})
+		all.append(list.row(pages.size() - 1))
 	if not post.delivered.is_empty():
 		all.append(list.head(Text.t("Delivered: %d") % post.delivered.size()))
 	for at in range(post.delivered.size() - 1, -1, -1):
@@ -68,6 +74,23 @@ func _post_row(index: int, x: float, mid: float) -> float:
 	return journal.list.write_name(String(entry["addressed"]), x + marks["name"][0], mid, marks["name"][2])
 
 
+## A card the courier was sent: its picture, two of the screen's pixels to each of its
+## own, and what it says under it.
+func _show_own(card: Dictionary) -> void:
+	var cut := AtlasTexture.new()
+	cut.atlas = load(CourierCard.ART % card["art"])
+	cut.region = CourierCard.PICTURE
+	var front := TextureRect.new()
+	front.texture = cut
+	front.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	front.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	front.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	front.size = CourierCard.PICTURE.size * 2.0
+	front.position = Vector2((JournalScreen.RIGHT_BEGINS + JournalScreen.RIGHT_ENDS) * Book.PX / 2.0 - front.size.x / 2.0, 104)
+	journal.about.add_child(front)
+	CourierCard.words(journal.about, card, Rect2(front.position + Vector2(6, front.size.y + 18), Vector2(front.size.x - 12, 190)))
+
+
 ## The cork board over the courier's table, the cards they sent on it.
 func show_cards() -> void:
 	journal.open_over(PostcardsScreen.new())
@@ -80,6 +103,9 @@ func show_chosen() -> void:
 	var about := journal.about
 	Layout.clear(about)
 	var entry: Dictionary = journal.pages[journal.selected]["entry"]
+	if entry.has("card"):
+		_show_own(entry["card"])
+		return
 	var delivered: bool = journal.pages[journal.selected]["delivered"]
 	var mark: Dictionary = journal.art.marks["post"]
 	var title := String(Post.thread(Post.thread_of(String(entry["id"]))).get("title", ""))

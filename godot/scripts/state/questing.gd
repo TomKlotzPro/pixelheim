@@ -885,6 +885,7 @@ func bells_dawn() -> void:
 ## mid-scene). Returns what's said.
 func bells_day() -> Array[String]:
 	owner.progression.bells = Bells.NONE
+	owner.mark_seen(Finale.HAND)
 	owner.progression.bells_lit.clear()
 	owner.progression.bells_doused.clear()
 	owner.progression.bells_embers = 0

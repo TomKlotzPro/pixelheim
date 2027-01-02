@@ -1,0 +1,12 @@
+# The old kings' collar once it is off him (features/collar, by Leash's rules), a line
+# each as in flows.txt: `--collar hand` has the night over and the collar in the hero's
+# hands, `--collar kept` has him on his chain by the old tower.
+# Thrown away on the square the morning after: he sees to it that it stays away, and goes where he likes.
+collar-thrown | --collar hand --town-tier 2 --map town --at 40,30 --hour 07:00 --hands wait:4,esc:0.1,wait:1,s:0.1,wait:0.2,e:0.1,wait:3,esc:0.1,wait:3 | map=town collar=thrown | story town
+# Kept: it shuts on him, he goes on ahead, and lies down where the chain ends.
+collar-kept | --collar hand --town-tier 2 --map town --at 40,30 --hour 07:00 --hands wait:4,esc:0.1,wait:1,s:0.1,wait:0.2,s:0.1,wait:0.2,e:0.1,wait:3,esc:0.1,wait:6 | map=town collar=leashed.looks_far.talk:stops | story town
+# Left for another day, it stays in hand, and he goes up.
+collar-later | --collar hand --town-tier 2 --map town --at 40,30 --hour 07:00 --hands wait:4,esc:0.1,wait:1,esc:0.1,wait:9 | map=town collar=hand | story town
+# By day E only looks at him; of an evening it may come off, and he is free.
+collar-by-day | --collar kept --town-tier 2 --map town --at 114,20 --hour 11:00 --hands w:0.05,e:0.1,wait:1 | map=town collar=leashed.looks_far.talk:stops plate=.*He.* | story town
+collar-off | --collar kept --town-tier 2 --map town --at 114,20 --hour 18:40 --hands w:0.05,e:0.1,wait:1.4,s:0.1,wait:0.2,e:0.1,wait:3,esc:0.1,wait:4 | map=town collar=off | story town night

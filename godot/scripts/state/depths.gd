@@ -432,9 +432,9 @@ static func deep_word(map_id: String) -> String:
 
 
 ## What's said as the lower stair under `map_id` opens (PIX-643), "" where
-## there's none.
-static func lower_line(map_id: String) -> String:
-	return String(lower_of(map_id).get("opened", ""))
+## there's none; `alone`, with no dragon to say it.
+static func lower_line(map_id: String, alone := false) -> String:
+	return String(lower_of(map_id).get("openedAlone" if alone else "opened", ""))
 
 
 ## Whether a save still keeps what it holds of `map_id` (its fog, its find

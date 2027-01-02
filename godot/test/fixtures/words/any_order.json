@@ -4,6 +4,8 @@
     {"at": "^(changelog|combat|catalog|economy|hints|thanks)/", "never": true},
     {"at": "^(march|last_night|sit)/", "never": true},
     {"at": "^loads/loads/berthe_up/", "never": true},
+    {"at": "^leash/", "needs": [{"kind": "seen", "sceneId": "bells_collar"}]},
+    {"at": "^courier_post/", "needs": [{"kind": "chosen"}, {"kind": "seen", "sceneId": "bells_collar"}, {"kind": "questDone", "questId": "maren_relics"}]},
     {"at": "^progression/(mainQuest|prologue|bells|home|relics|letters|gifts|rankTitles|deeds)/", "never": true},
     {"at": "^progression/quests/(letter_|maren_relics|wenna_tidecaller|garrick_seam|ulla_captain|aske_rimefang)", "never": true},
     {"at": "^garrison/(unwritten|signs)", "never": true},

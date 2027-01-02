@@ -1,0 +1,11 @@
+# The courier's own post (features/courier_post, by CourierPost's rules), a line each as in
+# flows.txt: `--sack home:sit:thrown` has the story over since yesterday, with that answer to
+# Morvax, that way the last night went and that end of the old kings' collar.
+# The sack waits at their own door, and the Next line says so.
+sack-waits | --map town --at 15,26 --town-tier 2 --house-tier 1 --day 6 --hour 8:00 --sack home:sit:thrown --lang en | sack=waits nextsays=For.once,.there's.a.sack.* | story town
+# Emptied a card at a time, Maren's the last of them; then the village from its hill, and the morning goes on.
+sack-maren | --map town --at 15,26 --town-tier 2 --house-tier 1 --day 6 --hour 8:00 --sack home:sit:thrown --hands e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.6 | open=courier_post_screen sack=card.7/7.maren_.* | story town screen
+sack-read | --map town --at 15,26 --town-tier 2 --house-tier 1 --day 6 --hour 8:00 --sack home:sit:thrown --hands e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:0.4,e:0.1,wait:1.5,e:0.1,wait:1 | open=none sack=read.7 | story town screen
+# At the inn's for whoever never bought a house; left half read, every card is in the journal all the same.
+sack-inn | --map town --at 50,11 --town-tier 2 --day 6 --hour 8:00 --sack stay:hold:leash --hands e:0.1,wait:0.6,e:0.1,wait:0.6,esc:0.1,wait:0.5 | open=none sack=read.[6-9] | story town
+sack-journal | --map town --post read --town-tier 2 --day 6 --hour 8:00 --sack home:march:off --seen mail:way_bowls,mail:home_bench,mail:collar_blank,mail:maren_count,sack:empty journal --tab post --keys s,s,s,s,s,s,s overflow --lang en | open=journal_screen overflow=0 sack=read.4 | story quest screen

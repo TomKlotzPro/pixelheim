@@ -51,7 +51,7 @@ func _open() -> void:
 	picture.age = GameState.town_tier()
 	picture.beacon = HillPicture.lighthouse_lit(GameState.post)
 	picture.home = HillPicture.dragon_home(GameState.progression, GameState.settlement)
-	picture.free = Bells.over(GameState.progression)
+	picture.free = Finale.is_free(GameState.progression)
 	add_child(picture)
 	line = TitleScreen.written(UiStyle.label(Text.t("Stay a while. The letters will keep."), UiStyle.reading(20), UiStyle.CREAM, Vector2(0, LINE_Y)))
 	line.size.x = Touch.DESIGN.x

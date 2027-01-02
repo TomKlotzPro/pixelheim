@@ -55,7 +55,7 @@ func open_shortcut(fell := Depths.NOWHERE, boss: Node = null) -> void:
 	if lower != Depths.NOWHERE:
 		BlockersLayer.reopen(world.view, lower)
 		_opened(lower)
-		world.messages.log_fight(Depths.lower_line(map.id))
+		world.messages.log_fight(Depths.lower_line(map.id, Finale.leashed(GameState.progression)))
 	# One way up is told, not two: the stair that rises where it fell, else
 	# the door that opens (both at once, and the stair was taken for the cage).
 	if Depths.way_out_cell(map, fell, world.player_cell) != Depths.NOWHERE:
@@ -128,7 +128,7 @@ func arrive(map: MapData, first: bool) -> void:
 	var line := Depths.floor_line(map.id)
 	if line != "":
 		world.messages.log_here(line, true)
-	var word := Depths.deep_word(map.id) if first else ""
+	var word := Depths.deep_word(map.id) if first and not Finale.leashed(GameState.progression) else ""
 	if word != "":
 		world.messages.log_here(word, true)
 

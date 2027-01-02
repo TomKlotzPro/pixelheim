@@ -539,6 +539,16 @@
           "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
         },
         {
+          "id": "hinges_hilda",
+          "when": [{"kind": "seen", "sceneId": "collar:off"}],
+          "line": "That collar made two hinges. They're on the henhouse. (She nearly smiles.) They don't squeak."
+        },
+        {
+          "id": "splash_hilda",
+          "when": [{"kind": "seen", "sceneId": "collar:thrown"}],
+          "line": "Two good hinges, at the bottom of the sea. ...No. Leave them where they are."
+        },
+        {
           "id": "standing_1_smith",
           "when": [{"kind": "seen", "sceneId": "standing:1"}],
           "until": {"kind": "seen", "sceneId": "standing:2"},
