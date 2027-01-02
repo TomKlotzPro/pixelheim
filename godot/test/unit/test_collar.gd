@@ -55,12 +55,13 @@ func test_what_goes_by_his_freedom_goes_without_him() -> void:
 		"roofs": Remembers.roofs_due("town", Yards.MAREN, state.progression, MORNING),
 		"post": Post.dragon_open(state.progression, state.settlement),
 		"lamp": FirstLamp.due("town", Town.square(), state.progression, MORNING) == "asks",
-		"thanked": Thanks.done(state.progression, state.settlement, state.post)["dragon"] == ["fafnyr"],
 		"egg": Homecoming.dragon_done(state.progression),
 	}
 	assert_does_not_have(there.call().values(), false, str(there.call()))
+	var thanks := Thanks.count(state.progression, state.settlement, state.post)
 	state.mark_seen(Finale.LEASH)
 	assert_does_not_have(there.call().values(), true, str(there.call()))
+	assert_eq(Thanks.count(state.progression, state.settlement, state.post), thanks, "the night is thanked for all the same: no age closes on a hero for it")
 	state.mark_seen(Finale.OFF)
 	assert_does_not_have(there.call().values(), false, "all of it again")
 

@@ -1,0 +1,100 @@
+{
+  "about": "The old kings' collar once it is off Fafnyr (Leash, Finale; features/collar). `morning`: on the square, with it still warm in the hero's hands, a line for each way the night went (`comes`), then the question, and what comes of either answer; by the castle, or by the old tower (`no_castle`) for who hasn't built one. `village`: while he lies there on his chain, the one thing each has to say (`lines`, by id, else one of `others`), and who isn't about (`gone`: the children at their games, the busker, by their sheets or ids). `by_day`: what E by him says, one a day, and `evening`: taking it off him. Nobody says I told you so but Pip, and he never says anything at all.",
+  "morning": {
+    "comes": {
+      "hold": "(He went up at dawn, and now he's back. You're still holding the collar. It's still warm.)",
+      "march": "(You carried it all the way down the mountain, and it never got cold. He has followed you home.)",
+      "sit": "(It was in your satchel, in with the crumbs. It's still warm. He has come back down for a look at it.)"
+    },
+    "bows": "(He sees what you've got there, and lowers his neck. Nobody asked him to.)",
+    "asks": {
+      "name": "The old kings' collar",
+      "lines": ["There isn't a rivet left in it, and it would still close. Nobody on the square says a word."],
+      "choices": ["Throw it away. He goes where he likes.", "Keep it on him. He lies by the castle."],
+      "no_castle": "Keep it on him. He lies by the old tower."
+    },
+    "thrown": "(You throw it as far as you can. It isn't far.)",
+    "taken": "(He has it up off the stones as he goes, between two claws, like somebody else's sock.)",
+    "splash": "(A long while after, out past the lighthouse, something goes splash.)",
+    "hilda": "“That was good iron,” says Hilda. “I'd have made hinges.”",
+    "closes": "(It shuts by itself. It always did.)",
+    "goes": "(He gets up, and goes on ahead of you to the castle. He knows how it's done.)",
+    "goes_no_castle": "(He gets up, and goes on ahead of you to the old tower. He knows how it's done.)",
+    "hens": "(Nobody says anything. Somebody takes the hens in.)",
+    "lies": {
+      "line": "There was still a ring in the old tower's wall. Nobody had ever asked what it was for.",
+      "detail": "He lies down where the chain ends, and looks at the mountain."
+    }
+  },
+  "village": {
+    "gone": ["crowd_kid", "crowd_busker"],
+    "lines": {
+      "elder": "There's tea, if you want it. (She doesn't say courier.)",
+      "shrine_keeper": "It doesn't hum much, these days. I sweep all the same.",
+      "villager_ana": "Good morning. ...I was just going in.",
+      "villager_bram": "(He takes his hat off. You didn't know it came off.) Morning.",
+      "shopkeeper": "What will it be? (He gives you the right change, first time.)",
+      "smith": "(She has turned the anvil round. She works with her back to the tower now.) What do you need?",
+      "alchemist_vex": "Yes, my child? ...No. Nothing. I've a pot on.",
+      "innkeeper": "Your table's free. They're all free.",
+      "mayor": "I've put him in the ledger, under property. I had to rule a new column. (He shuts the ledger.)",
+      "settler_mira": "I've taken the banner in. It's only the damp.",
+      "settler_tomas": "We bowed like this in my day. (He shows you. It hurts his back.)",
+      "settler_serra": "(She nods, and finds something to look at in her basket.)",
+      "settler_fenn": "I take the cart round by the river now. It's longer. The mule likes it.",
+      "town_cat": "(The cat looks at you. It takes her a while.)",
+      "town_dog": "(The dog leans on your leg. Not with its whole weight.)",
+      "kid_pip": "We don't play up by the tower. (He looks at his shoes.) He doesn't mind us. That's the thing.",
+      "kid_nell": "Pip takes him a bun every day. I've counted. It's a lot of buns.",
+      "hortense": "The hens have all gone to live in Maren's yard. I didn't move them.",
+      "perrine": "(She curtsies. Both her eyes are open.)",
+      "odette": "The first loaf's for him. It was Perrine's idea. She left me a note.",
+      "auberon": "No performance tonight. It's my throat. ...It's everybody's throat.",
+      "gudrun": "(She hangs her string beside you, looks at it, and winds it up again.)",
+      "tilly": "I light the one by the tower first, now. That way he has it the longest.",
+      "osmund": "He was humming, that morning, coming down. (He listens.) Not now.",
+      "prudence": "(She writes something down, very small, and turns the page.)",
+      "mountain_morvax": "I took him his supper. He said thank you. He always did.",
+      "guard_odd": "(He presents arms. He doesn't say halt.)",
+      "guard_even": "(He's waiting for Odd to begin. Odd doesn't.)",
+      "guard_nan": "They told me to watch the tower. I'd sooner have the well.",
+      "guard_john": "(He salutes so hard that his helmet turns round. He leaves it like that.)",
+      "guard_wick": "Midnight. (He leaves it at that.)",
+      "recruit_spear": "I can't see a thing in this helmet. It isn't so bad.",
+      "recruit_shield": "(She stands very straight until you've gone by.)",
+      "recruit_bow": "No practice today. It's the noise. He looks round.",
+      "settler_iva": "Nobody's hurt. Sit down, if you like. Nobody's hurt.",
+      "settler_loras": "I've taken the last verse out. It goes round and round now. You'd be surprised how few people notice.",
+      "settler_wren": "The mare won't go by the tower. I've stopped asking her.",
+      "settler_mirelle": "Everything's in order. (She says it to her ledger.)",
+      "saltmere_wenna": "There's stew. It's only stew.",
+      "mines_pell": "The canary's gone quiet. It isn't the air. I've tried the air.",
+      "greyhold_ulla": "I kept a gate shut for thirty years. You get used to it. That's what's wrong with it.",
+      "greyhold_teo": "I ring it softly now. He can't go and sit further off.",
+      "frost_aske": "He watches me do the lamps, every one. I've started saying good night to him."
+    },
+    "others": [
+      "(They bow. It goes on a little longer than it used to.)",
+      "(They step aside to let you by. There was plenty of room.)",
+      "(The talk stops as you come up, and starts again behind you.)",
+      "Good day. (That's all of it.)"
+    ]
+  },
+  "by_day": [
+    "(He doesn't look round. He's looking at the mountain.)",
+    "(He moves over to make room for you, as far as the chain goes.)",
+    "(Somebody has brought him a bun. He has left half of it, in case somebody else wants it.)",
+    "(There's a cloud on the summit. He has been watching it since breakfast.)",
+    "(He knows you're there. One ear turned round. The rest of him didn't.)"
+  ],
+  "evening": {
+    "name": "Fafnyr",
+    "lines": ["(He turns his head when you stop. He looks at your hands.)"],
+    "choices": ["Take the collar off him.", "Not tonight."],
+    "not_yet": "(He turns back to the mountain. There's still a little light on it.)",
+    "opens": "(There was never a rivet put back in it. It was only shut. He knew.)",
+    "rises": "(He gets up. It takes him a moment to remember how tall he is.)",
+    "pip": "“I told you so,” says somebody small, behind the tower. “I told everybody so. I told the cat.”",
+    "hens": "(Down in the village, somebody lets the hens out.)"
+  }
+}

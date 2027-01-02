@@ -743,19 +743,20 @@ var greeting: bool:
 ## How long a nod takes, and a bow (Figures.BOW).
 const NOD_S := 0.5
 const BOW_S := 1.05
+const LOW_S := 1.9
 
 
 ## The hero goes by and has a name here (Regard): they turn to them on `side`,
-## nod, or bow (the crown's recruits salute), look a moment longer and turn
-## back, each half-way round first, as after a step. With motion reduced they
+## nod, or bow (the crown's recruits salute), or bow `low`, look a moment longer and
+## turn back, each half-way round first, as after a step. With motion reduced they
 ## only turn.
-func greet(side: Vector2, bows: bool) -> void:
+func greet(side: Vector2, bows: bool, low := false) -> void:
 	var to := Gait.dir_of(side)
 	_greets = create_tween()
 	_turn(_facing, to)
 	if not GameState.settings.reduce_motion:
-		_greets.tween_callback(func() -> void: sprite.play("salute_" + to if sprite.sprite_frames.has_animation("salute_" + to) else Figures.bow(sprite.sprite_frames, to) if bows else "grave_" + to))
-	_greets.tween_interval(BOW_S if bows else NOD_S)
+		_greets.tween_callback(func() -> void: sprite.play("salute_" + to if sprite.sprite_frames.has_animation("salute_" + to) else Figures.bow(sprite.sprite_frames, to, low) if bows else "grave_" + to))
+	_greets.tween_interval(LOW_S if low else BOW_S if bows else NOD_S)
 	_greets.tween_callback(_idle.bind(to))
 	_greets.tween_interval(LOOK_SECONDS)
 	_turn(to, rest_face)

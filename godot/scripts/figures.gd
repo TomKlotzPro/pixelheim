@@ -320,14 +320,15 @@ static func pick(sheet: SpriteFrames, anim: String, dir: String) -> String:
 ## a bow: how many pixels down they are and for how many tenths of a second.
 const HIP := 34
 const BOW := [[0, 1.0], [1, 1.0], [2, 5.0], [1, 1.5], [0, 2.0]]
+const BOW_LOW := [[0, 1.0], [1, 1.0], [2, 1.0], [3, 1.0], [4, 10.0], [3, 1.5], [2, 1.0], [1, 1.0], [0, 2.0]]
 
 
 ## A bow facing `dir`, made the once out of the head a person bows (folk.py's
 ## "grave"): all that is over the legs comes down on them, and from the side
-## leans forward, a pixel at a time. Its animation, "" for who has none (the
-## cat, the dog).
-static func bow(sheet: SpriteFrames, dir: String) -> String:
-	var anim := "bowed_" + dir  # "bow" is the archers' shot.
+## leans forward, a pixel at a time; further, and for longer, when it is a `deep`
+## one. Its animation, "" for who has none (the cat, the dog).
+static func bow(sheet: SpriteFrames, dir: String, deep := false) -> String:
+	var anim := ("bowed_low_" if deep else "bowed_") + dir  # "bow" is the archers' shot.
 	if sheet.has_animation(anim):
 		return anim
 	if not sheet.has_animation("grave_" + dir):
@@ -337,7 +338,7 @@ static func bow(sheet: SpriteFrames, dir: String) -> String:
 	var size := image.get_size()
 	var ahead := {"right": 1, "left": -1}.get(dir, 0) as int
 	var low: Array[Texture2D] = [stood]
-	for down in [1, 2]:
+	for down in [1, 2, 3, 4] if deep else [1, 2]:
 		var bent := Image.create_empty(size.x, size.y, false, image.get_format())
 		bent.blit_rect(image, Rect2i(0, HIP, size.x, size.y - HIP), Vector2i(0, HIP))
 		for row in HIP:
@@ -346,7 +347,7 @@ static func bow(sheet: SpriteFrames, dir: String) -> String:
 	sheet.add_animation(anim)
 	sheet.set_animation_loop(anim, false)
 	sheet.set_animation_speed(anim, 10.0)
-	for beat: Array in BOW:
+	for beat: Array in BOW_LOW if deep else BOW:
 		sheet.add_frame(anim, low[beat[0]], beat[1])
 	return anim
 
