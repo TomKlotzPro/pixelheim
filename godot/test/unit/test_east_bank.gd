@@ -79,6 +79,17 @@ func test_the_castle_stands_on_the_ruins_own_ground() -> void:
 	GameState.settlement.house = was
 
 
+## Whatever flag a country chooses, the castle has its cloths.
+func test_the_castle_hangs_every_flag() -> void:
+	var birth := Realm.birth()
+	for hung: Array in HouseArt.about("castle_crowned")["hangs"]:
+		for cloth: Dictionary in birth["cloths"]:
+			for device: Dictionary in birth["devices"]:
+				var flag := "%s_%s" % [cloth["id"], device["id"]]
+				assert_true(WorldArt.has("castle_flags", flag), flag)
+				assert_true(Rect2i(Vector2i.ZERO, WorldArt.size("castle_flags", flag)).encloses(Rect2i(int(hung[0]), int(hung[1]), int(hung[2]), int(hung[3]))), flag)
+
+
 ## Every cell one can walk to from `start`.
 func _reached(map: MapData, start: Vector2i) -> Dictionary:
 	var out := {start: true}

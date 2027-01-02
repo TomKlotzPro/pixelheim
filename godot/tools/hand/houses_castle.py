@@ -4,8 +4,9 @@ Up there with the courier went their red door, a wicket in the great gate now, t
 from homes import *
 from houses_hubs import corbels, crenels, LANCET, DRESSED, SLOT
 from places_matter import rope, slack
-from places_walls import JACKDAW, cone, planks as leaves, roses, stones, strap, voussoirs
+from places_walls import DEVICES, JACKDAW, cone, planks as leaves, roses, stones, strap, voussoirs
 from ruins import BOUGH, GREEN, HORSE, PAIL, WATER, WOOD, ladder, pale, planks as sawn, steps_of, tarp
+from things_crown import BORNE, GOLD as GILT
 from trees import birches
 
 SUNNY.setdefault('slate', 3.1)
@@ -133,41 +134,55 @@ WWWWWrWWWWw
 WWWWWWWWWWw
 wwwwwwwwwww'''.split()
 PAPER = {'W': C('plaster', 5), 'w': C('plaster', 3), 'v': C('plaster', 2), 'r': C('red', 4)}
-# What its red hangings wear: the village's letter, and the crown once somebody in there does (castle_crowned).
-ARMS = [LETTER, PAPER]
+# What its hangings wear, the long ones then the short: the village's letter until somebody in there wears a crown. And what
+# they are cut from, None for bare walls.
+ARMS, CLOTH = [LETTER, PAPER, LETTER, PAPER], ['red']
+
+
+def dye(t):
+    return C(*DYES[CLOTH[0]][t]) if CLOTH[0] in DYES else C('red', t)
+
+
+def arms(c, x, y, short=False):
+    """What a cloth bears, its middle at (x, y)."""
+    rows, key = ARMS[2 * short:][:2]
+    c.map(x - len(rows[0]) // 2, y - (len(rows) - 1) // 2, rows, dict(key, d=dye(0)))
 
 
 def colours(c, x, y, w, h):
-    """A long banner, hung from a rod: red folds, a gold hem, and ARMS. Returns its box, for the wind."""
+    """A long banner, hung from a rod: its folds, a gold hem, and ARMS. Returns its box, for the wind."""
     c.shade(box_of(c, x + 2, y, x + w + 1, y + h), -1)
-    for i in range(w):
-        t = (3, 3, 2, 2, 3, 2, 2, 1, 2, 1, 1, 1)[i * 12 // w]
-        tail = round(5 * (1 - abs(i - (w - 1) / 2) / (w / 2)))
-        c.rect(x + i, y, x + i, y + h - 1 - tail, C('red', t))
-        c.rect(x + i, y + h - 3 - tail, x + i, y + h - 2 - tail, C('amber', 4 - (i > w * .3) - (i > w * .7)))
-    c.rect(x, y + 3, x + w - 1, y + 3, C('amber', 3)); c.rect(x, y, x + w - 1, y, C('red', 0))
     c.rect(x - 2, y - 1, x + w + 1, y - 1, C('timber', 4)); c.rect(x - 2, y - 2, x + w + 1, y - 2, C('timber', 5))
     c.dot(x - 2, y - 1, C('amber', 4)); c.dot(x + w + 1, y - 1, C('amber', 3))
-    c.map(x + w // 2 - 5, y + h // 3 - 2, *ARMS)
+    for i in range(w if CLOTH[0] else 0):
+        t = (3, 3, 2, 2, 3, 2, 2, 1, 2, 1, 1, 1)[i * 12 // w]
+        tail = round(5 * (1 - abs(i - (w - 1) / 2) / (w / 2)))
+        c.rect(x + i, y, x + i, y + h - 1 - tail, dye(t))
+        c.rect(x + i, y + h - 3 - tail, x + i, y + h - 2 - tail, C('amber', 4 - (i > w * .3) - (i > w * .7)))
+    if CLOTH[0]:
+        c.rect(x, y + 3, x + w - 1, y + 3, C('amber', 3)); c.rect(x, y, x + w - 1, y, dye(0))
+        arms(c, x + w // 2, y + h // 3 + 1)
     return [x - 1, y, w + 2, h]
 
 
 def standard(c, x, y, foot):
     """The king's own, on the highest roof: `y` its pole's top. Returns its box, for the wind."""
     c.rect(x, y, x, foot, C('timber', 4)); c.rect(x + 1, y, x + 1, foot, C('timber', 2)); c.dot(x, y - 1, C('amber', 5)); c.dot(x + 1, y - 1, C('amber', 3))
-    for i in range(24):
+    for i in range(24 if CLOTH[0] else 0):
         dy = round(1.6 * np.sin(i / 4.2))
         t = (3, 3, 3, 2, 2, 2, 1, 1, 2, 2, 3, 3, 3, 2, 2, 1, 1, 1, 2, 2, 2, 3, 2, 1)[i]
         deep = 13 if i < 16 else 13 - (i - 15) if i % 2 else 13 - (i - 14)
-        c.rect(x + 2 + i, y + 1 + dy, x + 2 + i, y + dy + deep, C('red', t)); c.dot(x + 2 + i, y + 1 + dy, C('amber', 3)); c.dot(x + 2 + i, y + dy + deep, C('amber', 2))
-    c.map(x + 5, y + 4, *ARMS)
+        c.rect(x + 2 + i, y + 1 + dy, x + 2 + i, y + dy + deep, dye(t)); c.dot(x + 2 + i, y + 1 + dy, C('amber', 3)); c.dot(x + 2 + i, y + dy + deep, C('amber', 2))
+    if CLOTH[0]:
+        arms(c, x + 10, y + 7, True)
     return [x, y, 28, 17]
 
 
 def pennon(c, x, y, foot):
     """On a tower's point. Returns its box, for the wind."""
     c.rect(x, y, x, foot, C('timber', 4)); c.rect(x + 1, y, x + 1, foot, C('timber', 2)); c.dot(x, y - 1, C('amber', 4))
-    c.map(x + 2, y, ('aaabbbb.......', 'aaaabbbbaa....', 'gaaabbbbaaabb.', 'gaaabbbbaaabb.', 'aaaabbbbaa....', 'aaabbbb.......'), {'a': C('red', 3), 'b': C('red', 2), 'g': C('amber', 3)})
+    if CLOTH[0]:
+        c.map(x + 2, y, ('aaabbbb.......', 'aaaabbbbaa....', 'gaaabbbbaaabb.', 'gaaabbbbaaabb.', 'aaaabbbbaa....', 'aaabbbb.......'), {'a': dye(3), 'b': dye(2), 'g': C('amber', 3)})
     return [x, y, 17, 7]
 
 
@@ -616,11 +631,13 @@ def gatehouse(c, Y):
         one.map(x, up(95), ['ab.', 'aab', 'aab', '.a.', 'aab', 'aab', 'aab'], {'a': C('stone', 5), 'b': C('stone', 3)})
     lay(c, one, INK, (2, 5))
     w = 30
-    for i in range(w):                                        # red, gold at its edge, ARMS on it
+    c.glow[up(99):up(98) + 19, cx - w // 2:cx + w // 2] = -1
+    for i in range(w if CLOTH[0] else 0):                     # gold at its edge, ARMS on it
         x, t = cx - w // 2 + i, (3, 3, 2, 2, 2, 1, 2, 3, 3, 2, 2, 1, 1, 2, 2)[i % 15]
         low = up(98) + 17 + round(1.4 * np.sin(i / 2.4))
-        c.rect(x, up(99), x, low, C('red', t)); c.rect(x, low - 2, x, low - 1, C('amber', 3 + (t > 2))); c.rect(x, up(99), x, up(99), C('red', 4 if i < 20 else 3)); c.glow[up(99):low + 1, x] = -1
-    c.map(cx - 6, up(93), *ARMS)
+        c.rect(x, up(99), x, low, dye(t)); c.rect(x, low - 2, x, low - 1, C('amber', 3 + (t > 2))); c.rect(x, up(99), x, up(99), dye(4 if i < 20 else 3))
+    if CLOTH[0]:
+        arms(c, cx - 1, up(90), True)
     lamp = lantern(c, 280, up(46)); other = lantern(c, 336, up(46), left=True)
     return door_box, lamp, [other], sway
 
@@ -719,11 +736,33 @@ def castle_great():
 
 
 def castle_crowned():
-    """The same, with a crown on every cloth: whoever lives there wears one."""
-    ARMS[:] = CROWN, GOLD
-    whole = castle_great()
-    ARMS[:] = LETTER, PAPER
-    return whole
+    """The same, its cloths down: whoever wears the crown hangs their country's own there (castle_flags). `hangs`: where each is
+    in a flag's picture, then where on the castle."""
+    CLOTH[0] = None
+    c, facts = castle_great()
+    CLOTH[0] = 'red'
+    hangs, at = [], 1
+    for x, y, w, h in facts.pop('sway') + [[AXIS - 15, facts['foot'][1] - 99, 30, 20]]:
+        hangs.append([at, 1, w + 8, h + 8, x - 4, y - 4])      # its dark line with it
+        at += w + 10
+    return c, dict(facts, hangs=hangs)
+
+
+def castle_flags():
+    """Every flag there is (Realm.flag) as the castle wears it, cloth by cloth."""
+    bare, facts = castle_crowned()
+    out, hangs = {}, facts['hangs']
+    for cloth in ('red', *DYES):
+        for sign in BORNE:
+            ARMS[:] = (CROWN, GOLD, CROWN, GOLD) if sign == 'crown' else (BORNE[sign], GILT, DEVICES[sign].split(), {'Y': C('amber', 4), 'y': C('amber', 3), 'F': C('amber', 5)})
+            CLOTH[0] = cloth
+            whole, one = castle_great()[0], Cel(hangs[-1][0] + hangs[-1][2] + 1, max(h for _, _, _, h, *_ in hangs) + 2)
+            for x, y, w, h, over, down in hangs:
+                new = whole.c[down:down + h, over:over + w]
+                one.c[y:y + h, x:x + w] = np.where(new != bare.c[down:down + h, over:over + w], new, -1)
+            out[cloth + '_' + sign] = one, {'foot': [one.w // 2, one.h - 1]}
+    ARMS[:], CLOTH[0] = (LETTER, PAPER, LETTER, PAPER), 'red'
+    return out
 
 
 # ---- before it all: the ruin
@@ -1169,3 +1208,4 @@ CASTLES = [castle_great, castle_ruin, raised_castle, castle_crowned]
 
 if __name__ == '__main__':
     pack('houses_castle', {f.__name__: f() for f in CASTLES})
+    pack('castle_flags', castle_flags())

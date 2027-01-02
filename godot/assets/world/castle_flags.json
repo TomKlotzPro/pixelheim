@@ -1,0 +1,18 @@
+{
+  "blue_crown": {"at": [0, 0, 268, 60], "frames": 1, "foot": [134, 59]},
+  "blue_feather": {"at": [268, 0, 268, 60], "frames": 1, "foot": [134, 59]},
+  "blue_flame": {"at": [536, 0, 268, 60], "frames": 1, "foot": [134, 59]},
+  "blue_tower": {"at": [0, 60, 268, 60], "frames": 1, "foot": [134, 59]},
+  "green_crown": {"at": [268, 60, 268, 60], "frames": 1, "foot": [134, 59]},
+  "green_feather": {"at": [536, 60, 268, 60], "frames": 1, "foot": [134, 59]},
+  "green_flame": {"at": [0, 120, 268, 60], "frames": 1, "foot": [134, 59]},
+  "green_tower": {"at": [268, 120, 268, 60], "frames": 1, "foot": [134, 59]},
+  "plum_crown": {"at": [536, 120, 268, 60], "frames": 1, "foot": [134, 59]},
+  "plum_feather": {"at": [0, 180, 268, 60], "frames": 1, "foot": [134, 59]},
+  "plum_flame": {"at": [268, 180, 268, 60], "frames": 1, "foot": [134, 59]},
+  "plum_tower": {"at": [536, 180, 268, 60], "frames": 1, "foot": [134, 59]},
+  "red_crown": {"at": [0, 240, 268, 60], "frames": 1, "foot": [134, 59]},
+  "red_feather": {"at": [268, 240, 268, 60], "frames": 1, "foot": [134, 59]},
+  "red_flame": {"at": [536, 240, 268, 60], "frames": 1, "foot": [134, 59]},
+  "red_tower": {"at": [0, 300, 268, 60], "frames": 1, "foot": [134, 59]}
+}

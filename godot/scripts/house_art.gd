@@ -308,6 +308,11 @@ static func stand(view: MapView, piece: String, at: Vector2, empty := false) -> 
 		root.add_child(house)
 	for box: Array in facts.get("sway", []):
 		root.add_child(_part(family, piece, Rect2i(int(box[0]), int(box[1]), int(box[2]), int(box[3])), false, FLAG))
+	# The crowned castle's cloths are its country's own, each as it hangs there.
+	for hung: Array in facts.get("hangs", []):
+		var cloth := _part("castle_flags", Realm.flag(GameState.settlement), Rect2i(int(hung[0]), int(hung[1]), int(hung[2]), int(hung[3])), false, FLAG)
+		cloth.offset = Vector2(float(hung[4]), float(hung[5])) - WorldArt.foot(family, piece)
+		root.add_child(cloth)
 	view.actors.add_child(root)
 	if facts.has("water"):
 		# At anchor: no ground under it to lie in its shade.
