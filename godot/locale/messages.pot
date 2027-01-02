@@ -12405,7 +12405,7 @@ msgid "The bar at the bottom is new: the portrait framed with its rank in gold, 
 msgstr ""
 
 #: assets/data/changelog.json
-msgid "The barrel gives everything back in one go, as it takes it: « Take it all back », and your gear on a line of its own"
+msgid "The barrel has your pack's own tabs, and gives back as it takes: everything in one go, or one kind at a time"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13694,6 +13694,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The wyverns keep to the far end of the Ash Fields, the journal only points at floors once the mountain's gate is open, and a scattered pack tells you when another comes"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The « +1 » on the Menu is counted again as you leave a page, and a click on it takes you where something waits"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -46381,6 +46385,18 @@ msgid "Everything the barrel keeps but the gear."
 msgstr ""
 
 #: scripts/home_screen.gd
+msgid "Everything under this tab that you aren't wearing."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab, but what a quest is waiting for."
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "Everything under this tab."
+msgstr ""
+
+#: scripts/home_screen.gd
 msgid "In your pack:"
 msgstr ""
 
@@ -46453,10 +46469,6 @@ msgid "Stored."
 msgstr ""
 
 #: scripts/home_screen.gd
-msgid "Stored:\n"
-msgstr ""
-
-#: scripts/home_screen.gd
 msgid "Take %s"
 msgstr ""
 
@@ -46486,6 +46498,10 @@ msgstr ""
 
 #: scripts/home_screen.gd
 msgid "Workbench"
+msgstr ""
+
+#: scripts/home_screen.gd
+msgid "You carry"
 msgstr ""
 
 #: scripts/home_screen.gd
@@ -49786,10 +49802,6 @@ msgstr ""
 
 #: scripts/state/skills.gd
 msgid "Too hurt to pay %s's price."
-msgstr ""
-
-#: scripts/state/skills.gd
-msgid "You carry"
 msgstr ""
 
 #: scripts/state/skills.gd

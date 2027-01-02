@@ -142,7 +142,7 @@ fit-pack-heavy | --map town --level 12 inventory heavy overflow --lang fr | open
 fit-pack-heavy-en | --map town --level 12 inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 fit-pack-heavy-large | --map town --level 12 large inventory heavy overflow --lang fr | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
 fit-pack-heavy-large-en | --map town --level 12 large inventory heavy overflow --lang en | open=inventory_screen overflow=0 carry=\d+/\d+ over | screen lang
-pack-carry | --map town inventory | open=inventory_screen carry=25/90 | screen
+pack-carry | --map town inventory | open=inventory_screen carry=23/90 | screen
 # Each piece's row says how it stands against what's worn, in a word and by
 # arrows; the pack with the numbers of the one chosen under it fits.
 pack-verdicts | --map town --level 20 --wear arch_staff,steel_axe,iron_sword,tower_shield,leather_armor inventory --tab weapons | open=inventory_screen verdict=better 3 worse 2 | screen

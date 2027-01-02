@@ -80,6 +80,16 @@ class SpyCards extends HudCards:
 		named.append(quiet)
 
 
+class SpyDock extends HudDock:
+	var counted := 0
+
+	func bare() -> float:
+		return 0.0
+
+	func refresh() -> void:
+		counted += 1
+
+
 class SpyHud extends Hud:
 	var hinted: Array = []
 
@@ -294,6 +304,7 @@ func _world() -> ModeWorld:
 	world.player.ailments.effects.append({"kind": "poison"})
 	world.player_cell = HERE
 	world.hud = autofree(SpyHud.new())
+	world.hud.dock = autofree(SpyDock.new())
 	world.hud.root = CanvasLayer.new()
 	world.add_child(world.hud.root)
 	world.hud.boss_bar = autofree(SpyBar.new())
@@ -559,6 +570,18 @@ func test_a_door_waits_on_its_map_drawn_ahead() -> void:
 		assert_false(world.crossing.passing, "%d: and the change of place is over" % how)
 		world.arrival._ahead = null
 		world.free()
+
+
+## A treat given on the animal's page left the Menu's « +1 » standing, and a
+## click on it found nothing (Tom): what waits is counted again as a page is left.
+func test_what_waits_is_counted_again_as_a_page_is_left() -> void:
+	var world := _world()
+	world.hud.next.objective_box = autofree(PanelContainer.new())
+	world.notification(Node.NOTIFICATION_PAUSED)
+	assert_eq((world.hud.dock as SpyDock).counted, 0)
+	world.notification(Node.NOTIFICATION_UNPAUSED)
+	assert_eq((world.hud.dock as SpyDock).counted, 1)
+	world.free()
 
 
 ## Moved onto the other map's ground, not walked: the forty rows between the

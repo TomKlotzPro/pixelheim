@@ -10,6 +10,70 @@ extends LedgerScreen
 var mode := "storage"
 
 
+## The barrel's drawers, the pack's own tabs but for what never goes in one.
+static func drawers() -> Array:
+	return InventoryScreen.TABS.filter(func(one: Array) -> bool: return one[0] not in ["quest", "craft"])
+
+
+## The category the open drawer holds, "" for the first, which has them all.
+func _drawer() -> String:
+	return "" if tab == 0 else drawers()[tab][0]
+
+
+## The barrel's tabs stand where a counter's do, and its heading goes under
+## them, clear of the open one's tails.
+func _lay() -> void:
+	if mode == "storage":
+		marks["tabs"] = Book.doc("shop")["marks"]["tabs"]
+		marks["head"] = (marks["head"] as Dictionary).merged({"box": [marks["head"]["box"][0], 33, 184, 10], "lines": 1}, true)
+	super()
+
+
+func _refresh() -> void:
+	super()
+	if mode != "storage":
+		return
+	var shown: Array[Dictionary] = []
+	for one: Array in drawers():
+		var of: String = one[0] if one[0] != "all" else ""
+		shown.append({
+			"word": Text.t(one[1]), "kind": one[0], "count": -1 if of == "" else _in_drawer(of).values().reduce(func(sum: int, things: Array) -> int: return sum + things.size(), 0),
+			"icon": art("shared/satchel") if of == "" else ItemIcons.texture(InventoryScreen.TAB_ICONS[of]),
+		})
+	show_tabs(shown)
+	# What one puts a thing away for: the load left on one's back.
+	var head := sheet("head")
+	Layout.clear(head)
+	word(head, marks["head"], "%s %d / %d" % [Text.t("You carry"), GameState.pack.carried_weight(), Skills.carry_capacity(GameState.hero, GameState.pack)], UiStyle.FADED).name = "intro"
+
+
+## What goes under a drawer, on either side: the stacks in the pack and in the
+## barrel (their ids), the gear nobody wears and the gear the barrel keeps.
+func _in_drawer(of: String) -> Dictionary:
+	var house := GameState.household
+	# A quest's things weigh nothing, and are handed over from the pack.
+	var goes := func(id: String) -> bool: return Household.under(of, id) and not Catalog.item(id).get("quest", false)
+	return {
+		"mine": GameState.pack.items.keys().filter(goes), "kept": GameState.settlement.house["storage"].keys().filter(goes),
+		"spare": Household.gear_under(of, house.spare_gear()), "hung": Household.gear_under(of, house.stored_gear()),
+	}
+
+
+## Another drawer, on the first thing in it.
+func _switch(index: int) -> void:
+	if index == tab:
+		return
+	tab = index
+	_kept = ""
+	first = 0
+	selected = 0
+	resting = false
+	status.text = ""
+	Sound.play("ui_page")
+	_refresh()
+	draw_choice()
+
+
 func _title() -> String:
 	return {
 		"storage": "Storage barrel", "workbench": "Workbench", "trophies": "Trophy shelf", "nook": "Alchemy nook",
@@ -18,7 +82,7 @@ func _title() -> String:
 
 func _intro() -> String:
 	return {
-		"storage": "What the house keeps, safe and weightless.",
+		"storage": "",
 		"workbench": "Both trades, at home: forge and brew without walking to town.",
 		"trophies": "Shelve a trophy to show it off; take it back down any time.",
 		"nook": "Two of a brew distill into one better one.",
@@ -48,9 +112,10 @@ func _info() -> String:
 	match mode:
 		"storage":
 			var stored: Dictionary = house["storage"]
-			var kept := stored.keys().map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))
-			kept.append_array(GameState.household.stored_gear().map(InventoryState.gear_name))
-			return Text.t("Stored:\n") + ("\n".join(kept) if not kept.is_empty() else Text.t("Nothing yet."))
+			var drawer := _in_drawer(_drawer())
+			var kept: Array = (drawer["kept"] as Array).map(func(id: String) -> String: return Text.count(int(stored[id]), Catalog.item_name(id)))
+			kept.append_array((drawer["hung"] as Array).map(InventoryState.gear_name))
+			return Text.t("What the house keeps, safe and weightless.") + "\n" + ("\n".join(kept) if not kept.is_empty() else Text.t("Nothing yet."))
 		"trophies":
 			var lines: Array[String] = [Text.t("On the shelf:")]
 			for id: String in GameState.household.trophies():
@@ -83,24 +148,22 @@ func _rows() -> Array[Dictionary]:
 	match mode:
 		"storage":
 			var stored: Dictionary = GameState.settlement.house["storage"]
-			var spare := GameState.household.spare_gear()
-			if not pack.items.is_empty() or not stored.is_empty():
+			var drawer := _in_drawer(_drawer())
+			if not drawer["mine"].is_empty() or not drawer["kept"].is_empty():
 				out.append(_all_away())
-			if not spare.is_empty():
-				out.append(_all_gear(spare.size()))
-			if not stored.is_empty():
-				out.append(_all_back())
-			if not GameState.household.stored_gear().is_empty():
-				out.append(_gear_back(GameState.household.stored_gear()))
-			for id: String in pack.items:
-				# A quest's things weigh nothing, and are handed over from the pack.
-				if not Catalog.item(id).get("quest", false):
-					out.append(_barrel_row(id, Text.t("store"), Text.t("Store %s"), int(pack.items[id]), "Stored.", GameState.household.store_item))
-			for piece: Dictionary in spare:
+			if not drawer["spare"].is_empty():
+				out.append(_all_gear(drawer["spare"].size()))
+			if not drawer["kept"].is_empty():
+				out.append(_all_back(drawer["kept"]))
+			if not drawer["hung"].is_empty():
+				out.append(_gear_back(drawer["hung"]))
+			for id: String in drawer["mine"]:
+				out.append(_barrel_row(id, Text.t("store"), Text.t("Store %s"), int(pack.items[id]), "Stored.", GameState.household.store_item))
+			for piece: Dictionary in drawer["spare"]:
 				out.append(_gear_row(piece, Text.t("store"), Text.t("Store %s"), "Stored.", GameState.household.store_gear))
-			for id: String in stored:
+			for id: String in drawer["kept"]:
 				out.append(_barrel_row(id, Text.t("take out"), Text.t("Take %s"), int(stored[id]), "Taken.", GameState.household.take_item))
-			for piece: Dictionary in GameState.household.stored_gear():
+			for piece: Dictionary in drawer["hung"]:
 				out.append(_gear_row(piece, Text.t("take out"), Text.t("Take %s"), "Taken.", GameState.household.take_gear))
 		"workbench":
 			# By trade and level, a twin tagged with what it is made from,
@@ -146,51 +209,56 @@ func _rows() -> Array[Dictionary]:
 	return out
 
 
-## Everything the hero needn't carry, into the barrel in one go.
+## Everything the hero needn't carry, into the barrel in one go; under a drawer
+## of its own, all there is of that.
 func _all_away() -> Dictionary:
-	var going := GameState.household.to_put_away()
+	var of := _drawer() if tab > 0 else "misc"
+	var going := GameState.household.to_put_away(of)
 	var many := going.reduce(func(sum: int, id: String) -> int: return sum + int(GameState.pack.items[id]), 0) as int
 	return {
 		"icon": art("shared/satchel"), "label": Text.t("Put it all away"), "note": "×%d" % many if many > 0 else "", "verb": Text.t("put away"),
-		"words": Text.t("Everything but your potions, your food and what a quest is waiting for."),
+		"words": Text.t("Everything but your potions, your food and what a quest is waiting for.") if tab == 0 else Text.t("Everything under this tab, but what a quest is waiting for."),
 		"enabled": many > 0, "why": "Nothing left here that wants putting away.",
-		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(),
+		"action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_away(of),
 	}
 
 
 ## And the arms and armour nobody is wearing, on a line of their own: what a
 ## hero wanted for tonight never goes with the pelts.
 func _all_gear(many: int) -> Dictionary:
+	var of := _drawer()
 	return {
-		"icon": ItemIcons.texture("leather_armor"), "label": Text.t("All my spare gear"), "note": "×%d" % many, "verb": Text.t("put away"),
-		"words": Text.t("Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back."),
-		"enabled": true, "action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_gear_away(),
+		"icon": ItemIcons.texture("leather_armor" if of == "" else InventoryScreen.TAB_ICONS[of]), "label": Text.t("All my spare gear") if of == "" else Text.t("Put it all away"), "note": "×%d" % many, "verb": Text.t("put away"),
+		"words": Text.t("Every weapon and piece of armour you aren't wearing. It's all still yours, and none of it is on your back.") if of == "" else Text.t("Everything under this tab that you aren't wearing."),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d more in the barrel.") % GameState.household.put_gear_away(of),
 	}
 
 
 ## And the other way: every stack the barrel keeps, in one go, and every piece of
 ## gear. Their words say what the hero would then have on their back, since past
 ## what they can carry they walk slower.
-func _all_back() -> Dictionary:
+func _all_back(kept: Array) -> Dictionary:
+	var of := _drawer()
 	var stored: Dictionary = GameState.settlement.house["storage"]
 	var many := 0
 	var heavy := 0
-	for id: String in stored:
+	for id: String in kept:
 		many += int(stored[id])
 		heavy += int(stored[id]) * int(Catalog.item(id).get("weight", 0))
 	return {
 		"icon": art("shared/satchel"), "label": Text.t("Take it all back"), "note": "×%d" % many, "verb": Text.t("take out"),
-		"words": Text.t("Everything the barrel keeps but the gear.") + " " + _would_carry(heavy),
-		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_it_all(),
+		"words": (Text.t("Everything the barrel keeps but the gear.") if of == "" else Text.t("Everything under this tab.")) + " " + _would_carry(heavy),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_it_all(of),
 	}
 
 
 func _gear_back(kept: Array) -> Dictionary:
+	var of := _drawer()
 	var heavy := kept.reduce(func(sum: int, piece: Dictionary) -> int: return sum + int(Catalog.item(piece["itemId"]).get("weight", 0)), 0) as int
 	return {
-		"icon": ItemIcons.texture("leather_armor"), "label": Text.t("All the gear in the barrel"), "note": "×%d" % kept.size(), "verb": Text.t("take out"),
-		"words": Text.t("Every weapon and piece of armour the barrel keeps.") + " " + _would_carry(heavy),
-		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_all_gear(),
+		"icon": ItemIcons.texture("leather_armor" if of == "" else InventoryScreen.TAB_ICONS[of]), "label": Text.t("All the gear in the barrel") if of == "" else Text.t("Take it all back"), "note": "×%d" % kept.size(), "verb": Text.t("take out"),
+		"words": (Text.t("Every weapon and piece of armour the barrel keeps.") if of == "" else Text.t("Everything under this tab.")) + " " + _would_carry(heavy),
+		"enabled": true, "action": func() -> String: return Text.t("Done: %d back in the pack.") % GameState.household.take_all_gear(of),
 	}
 
 
@@ -223,6 +291,10 @@ func _barrel_row(id: String, verb: String, label: String, count: int, done: Stri
 func _command(event: InputEvent) -> Callable:
 	if event.is_action_pressed("drop_all") and _has_all():
 		return _do.bind("all")
+	if mode == "storage":
+		for by: int in [-1, 1]:
+			if event.is_action_pressed("move_left" if by < 0 else "move_right"):
+				return _switch.bind(wrapi(tab + by, 0, drawers().size()))
 	return super(event)
 
 
@@ -232,6 +304,8 @@ func _has_all() -> bool:
 
 func _footer() -> String:
 	var keys := super()
+	if mode == "storage":
+		keys = keys.replace("Esc  close", "{key:move_left}/{key:move_right}  tabs      Esc  close")
 	return keys.replace("Esc  close", "Z  all of it      Esc  close") if _has_all() else keys
 
 

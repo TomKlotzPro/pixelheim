@@ -101,6 +101,16 @@ func stored_gear() -> Array:
 	return owner.settlement.house.get("gear", [])
 
 
+## Whether `id` goes under the category `of` ("": any of them).
+static func under(of: String, id: String) -> bool:
+	return of == "" or Catalog.item(id)["category"] == of
+
+
+## The pieces of `gear` under the category `of`.
+static func gear_under(of: String, gear: Array) -> Array:
+	return gear.filter(func(piece: Dictionary) -> bool: return under(of, piece["itemId"]))
+
+
 ## Every piece the hero has at home, in the barrel, on the stands and in the
 ## jewel case.
 func all_gear() -> Array:
@@ -139,9 +149,10 @@ func take_gear(uid: String) -> bool:
 	return true
 
 
-## Every spare piece into the barrel at once: how many went.
-func put_gear_away() -> int:
-	return spare_gear().filter(func(piece: Dictionary) -> bool: return store_gear(piece["uid"])).size()
+## Every spare piece into the barrel at once, or those of one category: how many
+## went.
+func put_gear_away(of := "") -> int:
+	return gear_under(of, spare_gear()).filter(func(piece: Dictionary) -> bool: return store_gear(piece["uid"])).size()
 
 
 ## What a stand holds of an outfit: jewels stay on the hero.
@@ -356,37 +367,40 @@ func have_seen_row(id: String) -> void:
 
 ## What "Put it all away" takes out of the pack: materials and odd things.
 ## What one eats or drinks stays with the hero, and so do the lantern that
-## lights their way, the trade's goods and what a quest or the story waits for.
-func to_put_away() -> Array[String]:
+## lights their way, the trade's goods and what a quest or the story waits
+## for. Asked for one category alone, all of that one but those.
+func to_put_away(of := "misc") -> Array[String]:
 	var out: Array[String] = []
 	for item_id: String in owner.pack.items:
 		var costs := {item_id: int(owner.pack.items[item_id])}
-		if Catalog.item(item_id)["category"] == "misc" and item_id != Lights.HAND_LANTERN and not Wants.is_bulky(item_id) \
+		if under(of, item_id) and item_id != Lights.HAND_LANTERN and not Wants.is_bulky(item_id) \
 			and owner.questing.delivery_dip(costs).is_empty() and owner.questing.story_dip("barrel", costs).is_empty():
 			out.append(item_id)
 	return out
 
 
 ## All of it into the barrel at once: how many things went.
-func put_away() -> int:
+func put_away(of := "misc") -> int:
 	var moved := 0
-	for item_id in to_put_away():
+	for item_id in to_put_away(of):
 		var count := int(owner.pack.items[item_id])
 		moved += count if store_item(item_id, count) else 0
 	return moved
 
 
-## And back out of it: every stack it keeps, or every piece of gear. How many
-## things came.
-func take_it_all() -> int:
+## And back out of it: every stack it keeps, or every piece of gear, or those of
+## one category. How many things came.
+func take_it_all(of := "") -> int:
 	var storage: Dictionary = owner.settlement.house["storage"]
-	return storage.keys().reduce(func(sum: int, id: String) -> int:
+	var moved := 0
+	for id: String in storage.keys().filter(func(each: String) -> bool: return under(of, each)):
 		var count := int(storage[id])
-		return sum + (count if take_item(id, count) else 0), 0)
+		moved += count if take_item(id, count) else 0
+	return moved
 
 
-func take_all_gear() -> int:
-	return stored_gear().filter(func(piece: Dictionary) -> bool: return take_gear(piece["uid"])).size()
+func take_all_gear(of := "") -> int:
+	return gear_under(of, stored_gear()).filter(func(piece: Dictionary) -> bool: return take_gear(piece["uid"])).size()
 
 
 func trophies() -> Array:
