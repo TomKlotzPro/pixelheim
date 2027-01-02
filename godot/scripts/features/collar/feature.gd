@@ -79,6 +79,8 @@ static func over(world: World, kept: bool) -> void:
 	await world.hushed_build(true)
 	await world.go(world.load_map(Leash.TOWN), world.player_cell, Passage.CUT if kept else Passage.REDRAW)
 	if kept:
+		# The scene's stage goes with the old map, a frame later, and gives the HUD back.
+		await world.get_tree().process_frame
 		var tour := preload("res://scripts/reveal_screen.gd").new()
 		tour.world = world
 		tour.stops = [{"at": CollarLayer.FEET + Vector2(0, -36), "low": true}.merged(Leash.words()["morning"]["lies"])]
