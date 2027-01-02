@@ -551,3 +551,10 @@ func near(closer := 1.0) -> Vector2:
 ## Stood back (FAR), an art pixel a whole number of screen pixels there too.
 func far() -> Vector2:
 	return Vector2.ONE * maxf(1.0, floorf(FAR * stretch())) / stretch()
+
+
+## How much bigger the words over the world are written from where the view
+## stands, to be on the screen what they are at the play view: crushed by a
+## third, letters run together.
+func grown() -> float:
+	return near().x / camera.zoom.x

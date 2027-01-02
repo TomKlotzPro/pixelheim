@@ -177,3 +177,24 @@ func test_an_old_save_has_her_at_the_jetty() -> void:
 	said.write_into(state)
 	assert_false(state.has("boat"))
 	assert_eq(SettlementState.from_dict(state).boat, {})
+
+
+## Aboard the view stands back, and what the sign says is as big on the screen as ashore.
+func test_the_sign_is_read_from_aboard() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.player = preload("res://test/bare_hero.gd").new()
+	var rig := CameraRig.new()
+	world.camera_rig = rig
+	rig.world = world
+	rig.camera = autofree(Camera2D.new())
+	rig.set_physics_process(false)
+	world.add_child(rig)
+	var interaction := Interaction.new()
+	world.interaction = interaction
+	interaction.world = world
+	interaction.prompt.build_prompt()
+	world.player.aloft = true
+	for view: Vector2 in [rig.near(), rig.far()]:
+		rig.camera.zoom = view
+		interaction.prompt.update_prompt()
+		assert_almost_eq(interaction.prompt.prompt_label.scale * view, rig.near(), Vector2.ONE * 0.001, "the view at %s" % view)

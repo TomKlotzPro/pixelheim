@@ -10,9 +10,9 @@ const SAYS_S := 4.0
 const LOOKS_S := 3.5
 ## His words over her mast; under her where she is so high in the view that they would
 ## lie behind the HUD's plates.
-const OVER := 92.0
+const OVER := 74.0
 const UNDER := 34.0
-const PLATES := 44.0
+const PLATES := 56.0
 
 var boat: Boat
 var lesson := SailLesson.new()
@@ -41,7 +41,9 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_since += delta
 	if is_instance_valid(_said):
-		_said.position = (boat.position + Vector2(-_said.size.x / 2.0 * CameraRig.LABEL_SCALE, UNDER if _under else -OVER - _said.size.y * CameraRig.LABEL_SCALE)).round()
+		_said.scale = Vector2.ONE * CameraRig.LABEL_SCALE * boat.world.camera_rig.grown()
+		var wide := _said.size * _said.scale
+		_said.position = (boat.position + Vector2(-wide.x / 2.0, UNDER if _under else -OVER - wide.y)).round()
 		if _since > SAYS_S:
 			_said.queue_free()
 	if boat.bowed != "" and _since > LOOKS_S:
