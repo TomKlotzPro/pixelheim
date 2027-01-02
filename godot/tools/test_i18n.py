@@ -6,7 +6,9 @@ conflicted in messages.pot and fr.po with no string changed.
 
     python3 -m unittest discover -s godot/tools -p 'test_*.py'
 """
+import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -51,6 +53,34 @@ class ReferenceTest(unittest.TestCase):
                 self.assertEqual(i18n.pot(i18n.gather()), before)
             finally:
                 i18n.ROOT = saved
+
+
+class SentenceTest(unittest.TestCase):
+    """A key of text.gd's NOT_WORDS that holds a sentence, or a file with words
+    that DATA doesn't name, is English on the screen in every language, and
+    nothing says so. Notes of music aside, and the streets' names (for whoever
+    lays them)."""
+
+    def test_every_sentence_of_the_data_is_in_the_catalogue(self):
+        known, lost = i18n.gather(), []
+
+        def walk(value, file, keys):
+            if isinstance(value, dict):
+                for key, one in value.items():
+                    walk(one, file, keys + [key])
+            elif isinstance(value, list):
+                for one in value:
+                    walk(one, file, keys)
+            elif isinstance(value, str) and "about" not in keys and not value.startswith("!"):
+                if re.search("[a-z] [a-z]", value) and value not in known:
+                    lost.append("%s: %s: %s" % (file, "/".join(keys), value))
+
+        data = os.path.join(i18n.ROOT, "assets", "data")
+        for file in sorted(os.listdir(data)):
+            if file.endswith(".json") and file not in ("audio.json", "streets.json"):
+                with open(os.path.join(data, file), encoding="utf-8") as opened:
+                    walk(json.load(opened), file, [])
+        self.assertEqual(lost, [])
 
 
 class HandedTest(unittest.TestCase):

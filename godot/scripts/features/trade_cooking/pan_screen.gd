@@ -414,7 +414,7 @@ func _falls_in() -> void:
 			flares.append({"at": Vector2(PAN.x + bit.at.x, FIRE.y - 6.0), "age": 0.0})
 	_lost = pan.lost()
 	Sound.play("douse", true, 0.9, -8.0)
-	says("drop")
+	says("dropped")
 
 
 func _cooks(came: int) -> void:

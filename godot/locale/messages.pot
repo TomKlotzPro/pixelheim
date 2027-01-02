@@ -19773,6 +19773,10 @@ msgid "He never dropped a thing. He caught it on the song."
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "He'd have bowed to that one."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "Hits land harder"
 msgstr ""
 
@@ -19933,6 +19937,10 @@ msgid "Seven of them. Not fish, or Ola's off. After that, please yourself."
 msgstr ""
 
 #: assets/data/cooking.json
+msgid "Six and a half plates."
+msgstr ""
+
+#: assets/data/cooking.json
 msgid "Somebody has salted this. I shan't ask who. I know who taught them."
 msgstr ""
 
@@ -19954,6 +19962,14 @@ msgstr ""
 
 #: assets/data/cooking.json
 msgid "Thank you. (They look for something that isn't in it.)"
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "That one was for the fire."
+msgstr ""
+
+#: assets/data/cooking.json
+msgid "That one was for the fire. It's always hungry, and it never pays."
 msgstr ""
 
 #: assets/data/cooking.json
@@ -53070,6 +53086,10 @@ msgstr ""
 
 #: assets/data/town.json
 msgid "%s is waiting before the throne."
+msgstr ""
+
+#: assets/data/town.json
+msgid "%s. It answers to it already, when it feels like it."
 msgstr ""
 
 #: assets/data/town.json

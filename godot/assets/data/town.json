@@ -749,7 +749,7 @@
     ]
   },
   "egg": {
-    "about": "The dragon's egg brought to whoever has just been crowned (Brood): `hush`, the shouting stopped; `comes`, who brings it, Fafnyr once he is free, else two miners; `taken`, the hero with it; `kept`, what one finds looking at it by the hearth, a list for each night slept there, a line a day; `hatches`, its last morning; `asks` its name, `name` the one it gets from whoever has none, `named` once it has it; `shell`, what is left in the basket.",
+    "about": "The dragon's egg brought to whoever has just been crowned (Brood): `hush`, the shouting stopped; `comes`, who brings it, Fafnyr once he is free, else two miners; `taken`, the hero with it; `kept`, what one finds looking at it by the hearth, a list for each night slept there, a line a day; `hatches`, its last morning; `asks` its name, `name` the one it gets from whoever has none, `answers` once it has it; `shell`, what is left in the basket.",
     "hush": {
       "fafnyr": {"line": "Then the shouting stops.", "detail": "The hens saw it first."},
       "miners": {"line": "Then the shouting stops.", "detail": "Somebody is coming up the road, very, very slowly."}
@@ -779,7 +779,7 @@
     "asks": "It has picked you. What is it called?",
     "name": "Cinder",
     "answer": "That's its name",
-    "named": "%s. It answers to it already, when it feels like it.",
+    "answers": "%s. It answers to it already, when it feels like it.",
     "shell": "What's left of the shell. It still keeps your hands warm, so it stays."
   },
   "court": {

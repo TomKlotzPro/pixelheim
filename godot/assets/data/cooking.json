@@ -57,7 +57,7 @@
     "slide": "Get the pan under it!",
     "early": "Pale on that side still.",
     "late": "That's smoke. It's saying something too.",
-    "drop": "That one was for the fire.",
+    "dropped": "That one was for the fire.",
     "caught": "All of it, and nobody saw. Nobody ever sees.",
     "taste": "You can taste %s.",
     "plain": "It tastes of bread. It's very sure of itself.",
@@ -83,21 +83,21 @@
       "board": "Three things out of your bag. She's up to her elbows in bread all day. Not bread.",
       "start": "Listen to it. When it sings higher, toss it. Don't look at me, look at it.",
       "slide": "Follow it! With the PAN!",
-      "drop": "That one was for the fire. It's always hungry, and it never pays.",
+      "dropped": "That one was for the fire. It's always hungry, and it never pays.",
       "pinch": "Never mind what it's missing. What's SHE missing?"
     },
     "cooking_2": {
       "board": "No recipe. I've told you. Something that sticks to your ribs, he'd say.",
       "start": "Use his ladle, for the turning. Mind your sleeve. It's a long one.",
       "slide": "He never dropped a thing. He caught it on the song.",
-      "drop": "He'd have bowed to that one.",
+      "dropped": "He'd have bowed to that one.",
       "pinch": "He didn't measure. He sang till it was done. I'd say that's four verses of pepper."
     },
     "cooking_3": {
       "board": "Seven of them. Not fish, or Ola's off. After that, please yourself.",
       "start": "Gunnar wants it hot, and Pike wants it sour. Garrick would like it greener. Toss it.",
       "slide": "Under it! There's seven plates in that!",
-      "drop": "Six and a half plates.",
+      "dropped": "Six and a half plates.",
       "pinch": "Whatever you put in, somebody will look at it. ...They've all got hands, you know."
     }
   },

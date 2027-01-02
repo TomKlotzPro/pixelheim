@@ -19773,6 +19773,10 @@ msgid "He never dropped a thing. He caught it on the song."
 msgstr "Il n'a jamais rien laissé tomber. Il rattrapait au rythme de la chanson."
 
 #: assets/data/cooking.json
+msgid "He'd have bowed to that one."
+msgstr "Celui-là, il l'aurait salué."
+
+#: assets/data/cooking.json
 msgid "Hits land harder"
 msgstr "La main lourde"
 
@@ -19933,6 +19937,10 @@ msgid "Seven of them. Not fish, or Ola's off. After that, please yourself."
 msgstr "Ils sont sept. Pas de poisson, ou Ola s'en va. Pour le reste, à votre idée."
 
 #: assets/data/cooking.json
+msgid "Six and a half plates."
+msgstr "Six assiettes et demie."
+
+#: assets/data/cooking.json
 msgid "Somebody has salted this. I shan't ask who. I know who taught them."
 msgstr "Quelqu'un a salé ça. Je ne demande pas qui. Je sais qui lui a appris."
 
@@ -19955,6 +19963,14 @@ msgstr "Sucré. (Il n'a pas de mot plus dur.)"
 #: assets/data/cooking.json
 msgid "Thank you. (They look for something that isn't in it.)"
 msgstr "Merci. (On cherche dans l'assiette quelque chose qui n'y est pas.)"
+
+#: assets/data/cooking.json
+msgid "That one was for the fire."
+msgstr "Celui-là était pour le feu."
+
+#: assets/data/cooking.json
+msgid "That one was for the fire. It's always hungry, and it never pays."
+msgstr "Celui-là était pour le feu. Il a toujours faim, et il ne paie jamais."
 
 #: assets/data/cooking.json
 msgid "That's smoke. It's saying something too."
@@ -53071,6 +53087,10 @@ msgstr "%d. Perrine vous dit bonjour. Elle dormait."
 #: assets/data/town.json
 msgid "%s is waiting before the throne."
 msgstr "%s attend devant le trône."
+
+#: assets/data/town.json
+msgid "%s. It answers to it already, when it feels like it."
+msgstr "%s. Il y répond déjà, quand ça lui chante."
 
 #: assets/data/town.json
 msgid "(A hand on his heart, a hand on his purse.) By appointment to the cat. ...Can I put that on the door?"
