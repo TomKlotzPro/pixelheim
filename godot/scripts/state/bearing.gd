@@ -30,6 +30,10 @@ static func active(progression: ProgressionState, settlement: SettlementState, i
 		var quest := Quests.by_id(progression.tracked)
 		var entry: Dictionary = progression.quests.get(progression.tracked, {})
 		if not quest.is_empty() and not entry.is_empty() and not entry.get("done", false):
+			# Maren's relics are the story itself: followed, they lead where it goes next, not « 0/4 ».
+			var story := main(progression, settlement, items, discovered) if quest["id"] == Relics.quest_id() else {}
+			if not story.is_empty():
+				return story.merged({"main": false, "quest_id": quest["id"]}, true)
 			return Gates.detour(of_quest(quest, progression, settlement, items), progression, settlement, items, discovered)
 		# A villager's tale (Tales); while it waits for a morning, the story leads.
 		var told := progression.tracked.trim_prefix(Tales.KEY)
@@ -136,7 +140,7 @@ static func tells_story(lead: Dictionary) -> bool:
 ## The main story's lead behind `lead` (the active one): {} while the main
 ## story leads itself or is told, else its next step's.
 static func behind(lead: Dictionary, progression: ProgressionState, settlement: SettlementState, items: Dictionary, discovered: Dictionary = {}) -> Dictionary:
-	if lead.is_empty() or lead["main"]:
+	if lead.is_empty() or lead["main"] or lead.get("quest_id", "") == Relics.quest_id():
 		return {}
 	return main(progression, settlement, items, discovered)
 

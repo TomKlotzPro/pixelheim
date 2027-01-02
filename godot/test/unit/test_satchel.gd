@@ -174,6 +174,20 @@ func test_the_arrow_is_gold_only_while_it_leads_the_main_story() -> void:
 	assert_false(Bearing.tells_story({}), "nowhere to head for")
 
 
+## « Relics found (0/4) », without an arrow, was all one got for going back to the story by its last row.
+func test_the_relics_followed_lead_where_the_story_goes_next() -> void:
+	state.questing.finish_dialogue("elder")
+	state.progression.quests[Relics.quest_id()] = {"progress": 0, "done": false}
+	var story := _lead()
+	assert_true(Journal.follow(state.progression, Relics.quest_id()))
+	var lead := _lead()
+	for what: String in ["step", "place", "map_id", "cell", "who"]:
+		assert_eq(lead[what], story[what], what)
+	assert_eq(Journal.followed(state.progression, state.settlement, state.pack.items), Relics.quest_id(), "and keep the bow")
+	assert_true(Bearing.tells_story(lead))
+	assert_eq(Bearing.behind(lead, state.progression, state.settlement, state.pack.items), {}, "the one place, marked once")
+
+
 # ---- The hollow diamond -------------------------------------------------------------
 
 func test_the_main_story_waits_behind_a_side_quest() -> void:
