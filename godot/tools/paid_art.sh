@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # The paid packs, here and never in git (PIX-558). The game requires
 # Leohpaz's sounds and music, and the repository is public, so they live
-# git-ignored in the folder below, installed by scripts/fetch-private-art.sh.
+# git-ignored in the folder below, installed by scripts/fetch-private-art.sh;
+# older checkouts still hold the picture packs the game no longer draws (the
+# four under assets/puny), never in git either.
 # check.sh and flows.sh run this first:
 #
 # - it fails when anything under a paid folder is staged or tracked, when a
@@ -19,7 +21,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/../.."
 
-PAID=(godot/assets/audio/paid)
+NEEDED=(godot/assets/audio/paid)
+PAID=("${NEEDED[@]}" godot/assets/puny/{medieval,shade,gegx,animals})
 
 failed=0
 tracked=$(git ls-files -- "${PAID[@]}")
@@ -53,7 +56,7 @@ fi
 [[ ${1:-} == --check ]] && exit 0
 
 main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
-for path in "${PAID[@]}"; do
+for path in "${NEEDED[@]}"; do
 	[[ -e $path ]] && continue
 	if [[ $main != "$PWD" && -e $main/$path ]]; then
 		# A copy, not a link (PIX-558 review): a worktree's import rewrote the
