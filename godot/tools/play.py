@@ -50,6 +50,7 @@ import functools
 import http.server
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -544,7 +545,7 @@ def serve(options):
                 args=["--mute-audio", "--disable-frame-rate-limit", "--disable-gpu-vsync", "--enable-unsafe-swiftshader"])
             # Nothing played here leaves the laptop: the pause menu's « Write to us »
             # posts a real letter to a real box.
-            context.route(lambda url: not url.startswith("http://127.0.0.1:"), lambda route: route.abort())
+            context.route(re.compile(r"(http|ws)s?://(?!127\.0\.0\.1:)"), lambda route: route.abort())
             page = context.pages[0] if context.pages else context.new_page()
             session = Session(page, options.dir)
             # A plain launch boots a second; a harness run's first look is its
