@@ -569,6 +569,10 @@ static func _doors_of(map_id: String) -> Dictionary:
 	_learn_doors()
 	# The hero's own opens by a deed: no way of the map's.
 	_doors["town"][RoomArt.HOME] = GameState.household.door()
+	# Nor is the way to the isles: the boat where she lies, and once aboard the line the two waters share.
+	if map_id in [Offing.BAY, Offing.MAP]:
+		var lane := Offing.lanes(map_id)[0]
+		_doors[map_id][lane["to"]] = lane["way"]["at"] if Boat.under_way() else Offing.JETTY if map_id == Offing.BAY else Boat.lies(map_id)
 	return _doors.get(CASTLE if map_id == RoomArt.HOME and Crowning.lives_in_castle(GameState.settlement) else map_id, {})
 
 

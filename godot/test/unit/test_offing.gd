@@ -146,6 +146,25 @@ func test_where_she_lies() -> void:
 	GameState.new_game("Tom", "warrior")
 
 
+## No portal leads to sea, and the arrow knows the way all the same: to the boat where
+## she lies, and once aboard over the line; it told nobody at sea where home was.
+func test_the_arrow_knows_the_way_out_and_home() -> void:
+	GameState.new_game("Tom", "warrior")
+	GameState.progression.hunted.append("tidecaller")
+	assert_eq(Bearing.way_out("town", Offing.MAP), Bearing.way_out("town", Offing.BAY), "to the bay first")
+	assert_eq(Bearing.way_out(Offing.BAY, Offing.MAP), Offing.JETTY)
+	GameState.settlement.boat = {"x": 89, "y": 18, "way": 4}
+	assert_eq(Bearing.way_out(Offing.MAP, "town"), Vector2i(89, 18), "ashore on an isle, back to her")
+	var boat: Boat = autofree(Boat.new())
+	boat.phase = Boat.SAILS
+	var was := Boat.here
+	Boat.here = boat
+	assert_eq(Bearing.way_out(Offing.MAP, "town"), Offing.lanes(Offing.MAP)[0]["way"]["at"])
+	assert_eq(Bearing.way_out(Offing.BAY, Offing.MAP), Offing.lanes(Offing.BAY)[0]["way"]["at"])
+	Boat.here = was
+	GameState.new_game("Tom", "warrior")
+
+
 ## The haze has whoever sails into it turned about, everywhere but at the bay's mouth.
 func test_the_haze_hands_her_back() -> void:
 	var size := ReachPlane.size_of(Offing.MAP)
