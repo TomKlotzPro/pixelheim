@@ -33,6 +33,7 @@ func every_second(world: World) -> void:
 		if _of == GameState.settlement:
 			_came = true
 			world.fx.show_gains({"thanks": now - _had, "xp": GameState.spoils.thanked_xp}, world.player.global_position + WorldFx.OVER_HERO)
+			world.hud.hint("thanks")
 			for kind: String in done:
 				for whose: String in done[kind]:
 					if whose not in _done[kind]:

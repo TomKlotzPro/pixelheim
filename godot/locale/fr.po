@@ -23813,6 +23813,14 @@ msgid "Tap the hand to push a cart: it flattens whoever is on its rail. You too.
 msgstr "Touchez la main pour pousser un wagonnet : il renverse tout. Vous aussi."
 
 #: assets/data/hints.json
+msgid "Thanks make your name, and the village grows with it: the journal ({key:journal}) keeps count."
+msgstr "Les mercis font votre nom, et le village grandit avec : le journal ({key:journal}) les compte."
+
+#: assets/data/hints.json
+msgid "Thanks make your name, and the village grows with it: the journal, in the Menu, keeps count."
+msgstr "Les mercis font votre nom, et le village grandit avec : le journal, dans le Menu, les compte."
+
+#: assets/data/hints.json
 msgid "The sea comes and goes here: wait a little and the way opens."
 msgstr "Ici, la mer va et vient : attendez un peu, et le passage s'ouvre."
 
@@ -50721,8 +50729,8 @@ msgid "Ten Thousand and Six"
 msgstr "Dix mille six"
 
 #: assets/data/tale_isle_gulls.json
-msgid "Ten thousand and %d, this morning. I'd like that checked."
-msgstr "Dix mille et %d, ce matin. J'aimerais qu'on vérifie."
+msgid "Ten thousand, and %d more, this morning. I'd like that checked."
+msgstr "Dix mille, et encore %d, ce matin. J'aimerais qu'on vérifie."
 
 #: assets/data/tale_isle_gulls.json
 msgid "Ten went off the cliff with the sun. Every one of them fell first."

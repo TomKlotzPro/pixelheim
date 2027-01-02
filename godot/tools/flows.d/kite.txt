@@ -4,5 +4,7 @@
 # flies it over the square in the afternoon, not in the morning nor in the rain.
 kite-down | --map overworld --at 29,46 --walk r --keys e --wait 1.5 | map=overworld kite=down | field
 kite-nell | --map town --town-tier 2 --seen kite_down --talk-to kid_nell --keys e,e,e --wait 1.5 | kite=back | town story
+# The first thanks say what thanks are for.
+thanks-hint | --map town --town-tier 2 --seen kite_down --talk-to kid_nell hints --keys e,e,e --wait 4 | kite=back hint=thanks | town story
 kite-up | --map town --town-tier 2 --seen kite_down,said:kite_nell --at 42,31 --day 1 --hour 14:00 --wait 2 | kite=flying | town
 kite-morning | --map town --town-tier 2 --seen kite_down,said:kite_nell --at 42,31 --day 1 --hour 10:00 --wait 2 | kite=back | town
