@@ -164,7 +164,7 @@
       "of": "greyhold",
       "counter": "sutler",
       "keeper": "greyhold_mabel",
-      "slate": {"mapId": "greyhold", "cell": [13, 28], "x": 0},
+      "slate": {"mapId": "greyhold", "cell": [22, 28], "x": 0},
       "makes": [{"itemId": "trade_cider", "when": []}],
       "first": "Thirty years with armies, and nobody ever brought what was asked for. I need to sit down.",
       "enough": "That's the whole garrison served. Tomorrow they'll all need it again. Soldiers are like that.",
