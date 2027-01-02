@@ -29,7 +29,7 @@ homes-coast-grown | --map saltmere --routes saltmere:7 --at 33,17 night | map=sa
 hub-lighthouse | --map saltmere --routes saltmere:3 --at 34,27 | map=saltmere hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel field
 hub-lighthouse-night | --map saltmere --routes saltmere:7 --at 34,27 night | map=saltmere hub=saltmere:3:barrel\+crate\+lighthouse_lit\+fish_rack\+lamp_post\+lamp_post | travel field night
 hub-tour | --map saltmere --routes saltmere:7 hubtour --wait 1.6 | open=reveal_screen tour=.*Saltmere.* | travel story
-hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+barrel\+crate\+ore_heap\+stall_ore\+lamp_post | travel field
+hub-stall | --map blackiron --routes blackiron:7 --at 38,24 | map=blackiron hub=blackiron:3:ore_cart\+crate\+ore_heap\+stall_ore\+lamp_post | travel field
 hub-market | --map greyhold --routes greyhold:7 --at 18,29 | map=greyhold hub=greyhold:3:mabel\+stall_bread\+stall_greens | travel field
 hub-lodge | --map frostgate --routes frostgate:7 --at 37,40 night | map=frostgate hub=frostgate:3:woodpile_snow\+lodge_up\+sledge\+lamp_post | travel field night
 hub-delivered | --map saltmere --post club_ola --routes saltmere:2 --keys e,e --wait 0.6 | map=saltmere post=box:3,bag:1,sent:1 hub=saltmere:1:barrel\+crate\+lighthouse_dark | travel story quest
