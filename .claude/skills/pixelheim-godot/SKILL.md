@@ -114,10 +114,11 @@ Any change a player sees also needs:
 - `skills.md`: the hero's skills, their paths, how they look, how they are balanced.
 - `pets.md`: the hero's animals, their growth and tricks, Hortense's shop, the dragon's egg.
 - `story.md`: scenes, letters, the two story nights, the regions' chapters.
-- `tales.md`: the villagers' tales, their beats, where they show, how one is written.
-- `rise.md`: thanks, names and their powers, any order, what people need, money without fighting.
+- `tales.md`: the villagers' tales, their beats, how one is written.
+- `rise.md`: thanks, names and their powers, what people need, money without fighting.
 - `deeds.md`: kind or hard, the jar.
-- `chapters.md`: the main quest's set pieces: the Warden, the garrison, the climb, the sledge, the four gifts, the keepsakes.
+- `chapters.md`: the main quest's set pieces, from the Warden to the keepsakes.
+- `trades.md`: what the hero makes by hand, the bench, the notebook.
 - `year.md`: the four seasons, on what is drawn, what grows and what is held.
 - `homes.md`: the forty-two homes one can walk into, their rooms and who is in them.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.

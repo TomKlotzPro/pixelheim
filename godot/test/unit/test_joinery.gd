@@ -97,5 +97,11 @@ func test_what_it_comes_to() -> void:
 	work.tries = 3
 	work.faults.fill(1)
 	assert_eq(work.grade(), Afternoons.GOOD)
+	# A first one: a knot torn and a breath taken in each pass, the line missed a little all along, a wrong tenon.
+	work.tries = 2
+	work.faults.fill(2)
+	for x in work.cut.size():
+		work.cut[x] += 2.5
+	assert_eq(work.grade(), Afternoons.GOOD)
 	work.cut.fill(Joinery.WIDE - 2.0)
 	assert_eq(work.grade(), Afternoons.POOR)
