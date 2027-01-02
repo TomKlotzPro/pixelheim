@@ -33,6 +33,22 @@ func test_a_deed_is_kept_once_with_its_day_and_its_pebble_flies() -> void:
 
 ## Three either way for people to like or watch the hero, nine for them to love or fear
 ## them, and then only when it is six parts in ten of all there is.
+## However many came before it, and whatever still waits to be seen off (Tom: "I'm told of
+## it in a loop").
+func test_a_pebble_is_told_once() -> void:
+	var feature: Feature = autofree_feature()
+	for id: String in ["first", "second", "third", "fourth"]:
+		feature.listen()
+		GameState.pebble_laid.emit(id)
+		feature.listen()
+	assert_eq(feature._laid, ["first", "second", "third", "fourth"] as Array[String])
+	GameState.pebble_laid.disconnect(feature._lay)
+
+
+func autofree_feature() -> Feature:
+	return preload("res://scripts/features/pebbles/feature.gd").new()
+
+
 func test_the_five_sides() -> void:
 	var given := func(whites: int, blacks: int) -> int:
 		state.progression.pebbles = {}

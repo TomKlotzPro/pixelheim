@@ -86,6 +86,11 @@ func _stand() -> void:
 	_said.position = Vector2(clampf(boat.position.x - wide.x / 2.0, seen.position.x, seen.end.x - wide.x), boat.position.y + (UNDER if _under else -OVER - wide.y)).round()
 
 
+## Nobody gets off anywhere but at home.
+func refuses() -> void:
+	_say(MastScene.words()["halfway"])
+
+
 static func step_words(step: String) -> Dictionary:
 	return MastScene.words()["steps"][step]
 

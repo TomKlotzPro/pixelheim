@@ -730,9 +730,13 @@ func _let_go() -> void:
 	for one: Variant in _folk:
 		if is_instance_valid(one):
 			(one as Node2D).modulate.a = 1.0
+	# The day is in the windows only if they wake by day: after a nap till nightfall
+	# the village lay in full sun behind the glass of a dark bedroom (Tom).
+	var by_night := Weather.lamps_lit(world.map, GameState.world.steps)
 	for pane in _panes:
 		if is_instance_valid(pane):
 			pane.self_modulate.a = 1.0
+			pane.visible = not by_night
 	for node in _set:
 		if is_instance_valid(node):
 			node.queue_free()
@@ -750,7 +754,6 @@ func _let_go() -> void:
 	for i in 4:
 		rig.camera.set(["limit_left", "limit_top", "limit_right", "limit_bottom"][i], _limits[i])
 	rig.cut()
-	var by_night := Weather.lamps_lit(world.map, GameState.world.steps)
 	for glow in _view.night_glows if is_instance_valid(_view) else ([] as Array[Node2D]):
 		if is_instance_valid(glow):
 			glow.visible = by_night

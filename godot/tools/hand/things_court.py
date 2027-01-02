@@ -373,6 +373,7 @@ def anvil_bed():
     return done(c, cx)
 
 
+OVER_ROOTS = 24                                               # how far over the oak's foot the lowest of them ends
 FLASKS = (                                                    # how far down it hangs, its shape, its glass
     (3, ['.c.', '.n.', 'lnd', 'hnd', 'lnd', 'lnd', 'lnd'], 'moss', 2),
     (7, ['..c..', '..n..', '.lnn.', 'lhnnd', 'lnnnd', '.nnd.'], 'wine', 2),
@@ -382,29 +383,20 @@ FLASKS = (                                                    # how far down it 
     (8, ['.c.', 'lnd', 'hnd', 'lnd', 'nnd'], 'lilac', 1))
 
 
-def bottle_line():
-    """Vex's shelf, now that shelves are over: they don't fall any more, they ring."""
-    c, yy, xx = canvas(66, 46)
-    g, x0, x1 = 39, 7, 56
-    for x, t in ((x0, 4), (x1, 3)):
-        for i in range(3):
-            c.rect(x + i, 7, x + i, g, C(O, (t, t - 1, 1)[i]))
-        grain(c, box(c, x + 1, 12, x + 1, g), x, 3, True)
-        rod(c, [(x + 1 + (4 if x == x0 else -4), g), (x + 1, g - 9)], .8, O, 3)
-    rod(c, [(x0 - 3, 8), (30, 9), (x1 + 5, 7)], 1.2, O, 4)
-    for x in (x0 + 1, x1 + 1):
-        c.rect(x - 2, 6, x + 2, 6, C('umber', 3)); c.rect(x - 2, 9, x + 2, 9, C('umber', 2)); c.map(x - 2, 7, ['u...u', 'u...u'], {'u': C('umber', 2)})
-    ink(c)
-    x = x0 + 7
+def oak_bottles():
+    """Vex's shelf, now that shelves are over: hung in the old oak, under its darkest leaves. They don't fall any more, they ring."""
+    c, yy, xx = canvas(46, 34)
+    x = 4
     for drop, rows, glass, t in FLASKS:
         wide = len(rows[0])
-        c.rect(x + wide // 2, 10, x + wide // 2, 12 + drop, C(LINEN, 4))
+        c.rect(x + wide // 2, 2 + (drop + 1) % 3, x + wide // 2, 6 + drop, C(LINEN, 4))
         k = {'c': C('hide', 4), 'n': C(glass, t), 'l': C(glass, t + 1), 'h': C(glass, min(SIZE[RAMP[glass]] - 1, t + 3)), 'd': C(glass, t - 1)}
-        lay(c, lambda n: n.map(x, 13 + drop, rows, k))
-        c.rect(x + wide // 2 - 1, 12 + drop, x + wide // 2 + 1, 12 + drop, C(LINEN, 3))
+        lay(c, lambda n: n.map(x, 7 + drop, rows, k))
+        c.rect(x + wide // 2 - 1, 6 + drop, x + wide // 2 + 1, 6 + drop, C(LINEN, 3))
         x += wide + 4 - (drop % 2)
-    tuft(c, x0 + 5, g, 2); tuft(c, x1 - 3, g, 2)
-    return done(c, 31, sway=[[x0 + 4, 12, x1 - x0 - 6, 18]])
+    cel, about = done(c, 20, sway=[[3, 2, x - 6, 24]])
+    about['foot'][1] += OVER_ROOTS                            # they hang: the ground they are over is the oak's
+    return cel, dict(about, over=True)
 
 
 def mother_carpet():
@@ -516,5 +508,5 @@ def wish_chair():
 def pieces():
     return dict(goose_guard=done([goose_guard(f) for f in (0, 1, 2, 3, 0, 1, 2, 3, 4, 5, 6, 3)], 14), goose_sign=goose_sign(), bard_stool=bard_stool(), lute_bed=lute_bed(),
                 eggs=eggs(), gifts=gifts(), cheese_tax=cheese_tax(), wardrobe=wardrobe(), wardrobe_home=wardrobe_home(),
-                cat_debt=cat_debt(), cat_cushion=cat_cushion(), anvil_bed=anvil_bed(), bottle_line=bottle_line(),
+                cat_debt=cat_debt(), cat_cushion=cat_cushion(), anvil_bed=anvil_bed(), oak_bottles=oak_bottles(),
                 mother_carpet=mother_carpet(), tea_table=tea_table(), coins_drying=coins_drying(), wish_chair=wish_chair())

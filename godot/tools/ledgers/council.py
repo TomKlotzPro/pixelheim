@@ -1,7 +1,8 @@
 """The council table seen from its head, 188 x 134: the realm on its map, two candles, a paper to sign, a cheese somebody
 has started, and at the far end the one councillor who is never late. Whoever of the guard serves has left something of
 theirs there, each a picture of its own laid over it (CouncilScreen): the captain's gloves, two mugs that match, some
-knitting, the key of a gate that has no hinges, a lantern lit at noon. `python council.py`
+knitting, the key of a gate that has no hinges, a lantern lit at noon, a spear with a cork on its point, an arrow in the
+cheese, a wooden cow. `python council.py`
 paints them into the game, then `python facts.py`."""
 import os, sys
 from ink import *
@@ -16,7 +17,7 @@ RED = ['d8583c', 'b83a38', '8a2a38', '5a1c30']
 WINE = ['9c4a44', '6a2c3a', '4c2032']
 WAX = ['fffbe6', 'f4e2c0', 'd0ac90']
 LETTER = ['lllllllllll', 'dllllllllld', 'ldllllllldl', 'lldllllldll', 'llldlrldlll', 'llllrrrllll', 'lllllrlllll', 'ddddddddddd']
-GUARD = ('captain', 'twins', 'nan', 'john', 'wick')
+GUARD = ('captain', 'twins', 'nan', 'john', 'wick', 'spears', 'bows', 'shields')
 
 def at(x, z, up=0):
     """A place on the table: `x` across it, `z` away (1 its near edge), `up` over it."""
@@ -116,6 +117,16 @@ def things(p, who, table):
     if 'wick' in who:
         x, foot = 139, 92; p.step(oval(x, foot, 9, 3) & table, OAK, 1); glow(p, x, foot - 7, {q for q in p.px if q[1] < 124}, .8)
         r = oval(x + .5, foot - 17, 3, 3) - oval(x + .5, foot - 17, 1.8, 1.8); p.put(near(r), K); p.put(r, IRON[1]); p.ink(poly((x - 4, foot - 12), (x - 1, foot - 16), (x + 2, foot - 16), (x + 5, foot - 12)), IRON, K, 1); g = box(x - 3, foot - 11, x + 4, foot - 2); p.put(near(g), K); p.tone(g, ['fffbdc', 'ffe07c', 'ffb03c'], lambda a, b: math.hypot(a - x, b - foot + 6) / 2.4); p.put(box(x - 3, foot - 11, x - 2, foot - 2) | box(x + 3, foot - 11, x + 4, foot - 2), IRON[2]); p.ink(box(x - 4, foot - 2, x + 5, foot), IRON, K, 1)
+
+    if 'spears' in who:  # along the table's edge, the cork still on
+        sh = box(12, 120, 62, 122); p.step(shift(sh, 1, 2) & table, OAK, 1); hd = fill([(61, 119), (66, 117.4), (72, 121), (66, 123.6), (61, 122.6)]); tie = box(58, 119, 61, 123); ck = box(69, 119, 74, 123)
+        p.put(near(sh | hd | tie | ck) & (table | near(table)), K); p.put(sh, 'b87c4c'); p.put({q for q in sh if q[1] == 120}, 'e0ac70'); p.cel(hd, IRON, 1); p.cel(tie, RED, 1); p.cel(ck, ['f4d8a4', 'd8a868', 'a47444', '6c4830'], 1); p.put({(71, 121), (72, 120)}, '8a5c38')
+    if 'bows' in who:  # right in the middle of it: they never miss
+        sh = stroke([(33, 97), (29, 86), (24, 73)]); fl = poly((25, 78), (21, 77), (18, 68), (22, 70)) | poly((26, 78), (29, 74), (26, 65), (23, 69)); p.put(near(sh | fl), K); p.put(sh, 'e0b078'); p.cel(fl, ['ffffff', 'dfe4ec', 'a4b4a0', '6c8468'], 1)
+        p.put({(20, 72), (21, 73), (22, 74), (27, 70), (27, 71), (27, 72)}, '6f9a4c'); p.put({(32, 98), (33, 98), (34, 98), (31, 97), (35, 97)}, '8a5228')
+    if 'shields' in who:  # what they practised against
+        cow = ['.h..........', 'hwww........', 'wkwwbbwwbbwt', 'nnwwbbbwwbwt', '.wwwwbwwwwwt', '...wwwwbbww.', '...wwwwbwuw.', '...bw....bw.', '...dd....dd.']; x, y = 69, 55
+        p.step(box(70, 64, 84, 66) & table, OAK, 1); p.put(near({(x + i, y + j) for j, r in enumerate(cow) for i, ch in enumerate(r) if ch != '.'}), K); p.rows(x, y, cow, {'w': 'f4e6d0', 'b': '7c4c40', 'h': 'f0c060', 'n': 'e89c88', 't': 'c4a890', 'u': 'f0b0a0', 'd': '6a4a44', 'k': K})
 
 def view(who=()):
     p = Plate(WIDE, TALL); t = p.torn(83, 11); n = noise(15, 83); flat = lambda x, y: n(x * .4, y * 1.8); p.inks = {K}; fires = ((59, 45), (129, 47)); lit = lambda x, y: min(math.hypot((x - a) / 1.25, y - b) for a, b in fires)

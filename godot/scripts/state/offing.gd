@@ -70,6 +70,15 @@ static func back_in(cell: Vector2i, deep := 0) -> Vector2:
 	return Vector2(0 if cell.x >= sea.position.x and cell.x < sea.end.x else signi(middle.x - cell.x), 0 if cell.y >= sea.position.y and cell.y < sea.end.y else signi(middle.y - cell.y)).normalized()
 
 
+## How much of a boat at `at` (in cells) the water still mirrors, 1 to 0 as the haze takes
+## her: her sail stands in it first, and there'd be only the haze to mirror.
+static func mirrored(at: Vector2) -> float:
+	if Rect2(way_in()).has_point(at):
+		return 1.0
+	var clear := Rect2(open_sea()).grow_individual(-1, -2, -1, 0)
+	return clampf(1.0 - at.distance_to(at.clamp(clear.position, clear.end)) / 4.0, 0.0, 1.0)
+
+
 const EDGE := 5
 
 

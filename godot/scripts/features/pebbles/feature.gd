@@ -31,9 +31,20 @@ func placed(folk: Array, map_id: String) -> Array:
 	return folk.filter(func(who: Dictionary) -> bool: return who["id"] not in JarScene.WAIT) + JarScene.WAIT.keys().map(func(id: String) -> Dictionary: return NightGuard.there(Npcs.by_id(id, []), JarScene.WAIT[id]))
 
 
+## By name, never `_laid.append`: a list's own method is another one each time the list
+## has changed, so it was connected again with every pebble and said each of them twice,
+## then four times, then eight (Tom: "I'm told of it in a loop").
+func _lay(id: String) -> void:
+	_laid.append(id)
+
+
+func listen() -> void:
+	if not GameState.pebble_laid.is_connected(_lay):
+		GameState.pebble_laid.connect(_lay)
+
+
 func every_second(world: World) -> void:
-	if not GameState.pebble_laid.is_connected(_laid.append):
-		GameState.pebble_laid.connect(_laid.append)
+	listen()
 	HeroBird.keep(world)
 	Doorstep.lay(world.view)
 	if Screen.holds() > 0 or world.foes.in_fight() or world.player.dead:

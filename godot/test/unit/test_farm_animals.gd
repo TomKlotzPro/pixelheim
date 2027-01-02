@@ -60,18 +60,19 @@ func test_none_ever_stands_where_it_must_not() -> void:
 					assert_false(map.tile_at(cell + Vector2i.LEFT) == "water" or map.tile_at(cell + Vector2i.RIGHT) == "water", why + ": by the water")
 
 
-## What the crown builds by the river leaves them no field there: the sheep
-## have the south bank, each with room to lie, and the cattle are out on the
-## Reach. (Eight of them stood heaped over a recruit in a dozen cells.)
+## What the crown builds by the river leaves them no field there: the sheep and the
+## cattle go over the bridge, each with room to lie. (Eight of them stood heaped over
+## a recruit in a dozen cells.)
 func test_the_crowns_works_leave_no_heap_by_the_river() -> void:
 	for works: Array[String] in [[Guard.HOUSE] as Array[String], [Royal.YARD] as Array[String], [Royal.GARDENS, Royal.YARD, Guard.HOUSE] as Array[String]]:
 		var town := Towns._town(Town.MAX_TIER, works)
 		var kept := FarmAnimals.kept_on(town["map"], null, town["planned"]["pieces"])
 		var plan := FarmAnimals.plan_herd(town["map"], Town.MAX_TIER, kept)
-		assert_eq(_counts(plan), {"hen": 7, "chick": 6, "sheep": 5, "pig": 3}, "%s" % [works])
-		for sheep: Dictionary in plan.filter(func(animal: Dictionary) -> bool: return animal["kind"] == "sheep"):
-			assert_eq(FarmAnimals.SOUTH_BANK.has_point(sheep["cell"]), Royal.GARDENS in works, "%s" % sheep["cell"])
-			assert_false(FarmAnimals.elbowed("sheep", sheep["cell"], _cells_of(plan), sheep["cell"]), "%s lies over no other" % sheep["cell"])
+		assert_eq(_counts(plan), {"hen": 7, "chick": 6, "sheep": 5, "pig": 3, "cow": 2, "bull": 1}, "%s" % [works])
+		for animal: Dictionary in plan.filter(func(one: Dictionary) -> bool: return one["kind"] in ["sheep", "cow", "bull"]):
+			var sheep: bool = animal["kind"] == "sheep"
+			assert_eq((FarmAnimals.FAR_MEADOW if sheep else FarmAnimals.FAR_FIELD).has_point(animal["cell"]), (Royal.GARDENS if sheep else Guard.HOUSE) in works, "%s at %s" % [animal["kind"], animal["cell"]])
+			assert_false(FarmAnimals.elbowed(animal["kind"], animal["cell"], _cells_of(plan), animal["cell"]), "%s lies over no other" % animal["cell"])
 
 
 static func _cells_of(plan: Array[Dictionary]) -> Dictionary:

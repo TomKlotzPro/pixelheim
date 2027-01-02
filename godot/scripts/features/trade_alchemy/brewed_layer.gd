@@ -10,7 +10,8 @@ const HEDGE := Vector2i(44, 20)
 ## Where it is dug in again once the post house has its ground, and over the king's pond once the crown's garden has that.
 const HEDGE_LAWN := Vector2i(55, 31)
 const HEDGE_PARK := Vector2i(135, 40)
-const TREE := Vector2i(25, 11)
+## On the verge across from her door, not in the street: one walks there.
+const TREE := Vector2i(23, 13)
 
 
 static func hedge_at() -> Vector2i:
@@ -37,9 +38,7 @@ func plan(view: MapView, slices: Slicer) -> void:
 			for cell: Vector2i in [hedge_at(), TREE]:
 				view.bare[cell] = true
 				view.patches.erase(cell)
-				view.data.covered[cell] = true
-			# The crate of apples in the gap behind it showed through its boughs. On a copy: the plan is kept.
-			view.outdoor_props = view.outdoor_props.merged({"props": view.outdoor_props["props"].filter(func(prop: Dictionary) -> bool: return prop["cell"] != TREE + Vector2i.UP)}, true))
+				view.data.covered[cell] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:

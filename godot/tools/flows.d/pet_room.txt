@@ -6,6 +6,8 @@ petroom-door | --map town_house --house-tier 4 --town-tier 4 --at 3,6 --day 3 --
 # By night they sleep; E strokes one and it asks to come along; yes, and the other goes home.
 petroom-swap | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,1,wait,wait,wait,wait,wait,wait --wait 5 overflow --lang fr large | open=none overflow=0 pet=cat:0:up.* petroom=dog.sleep;.beside.cat | rooms town
 petroom-stays | --map pet_room --house-tier 4 --town-tier 4 --at 25,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e,wait,wait,wait,wait,esc,wait,wait --wait 1 | open=none petroom=cat.sleep;.beside.dog | rooms town
+# Their own, stroked there, may stay by the fire too: nobody beside them from then on.
+petroom-leave | --map pet_room --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 11:00 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:2:fawn:Biscuit --keys wait,wait,wait,e,wait,wait,wait,wait,wait,s,s,e,wait,wait --wait 1 --lang fr | open=none pet= petroom=.*dog.*beside.nobody | rooms town
 # Their names on the slates.
 petroom-slates | --map pet_room --house-tier 4 --town-tier 4 --at 6,2 --day 3 --hour 23:30 --seen crowned,crown:king --pet cat:0:grey:Nettle,dog:0:fawn:Biscuit --keys w,e --wait 0.4 --lang en | open=none petroom=cat.sleep;.beside.dog plate=.*Nettle,.Biscuit.* | rooms town
 # One on something, its line at the hero's feet: E finds it all the same, and it asks in French as in English.

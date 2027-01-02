@@ -31,7 +31,7 @@ func rows() -> Array[Dictionary]:
 			"key": uid,
 			"label": gear_label(instance), "tag": worn_tag(uid), "icon": instance["itemId"],
 			"cost": cost, "note": Text.t("+ gem"), "verb": verb(),
-			"enabled": GameState.pack.gold >= cost and int(GameState.pack.items.get(gem, 0)) > 0,
+			"enabled": GameState.pack.gold >= cost and int(GameState.household.stock().get(gem, 0)) > 0,
 			"action": func() -> void:
 				var line := GameState.trade.quench_gear(uid)
 				if line != "":

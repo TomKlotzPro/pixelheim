@@ -160,7 +160,7 @@ static func set_down(hero: HeroState) -> void:
 ## Out of the pan: what went in is spent, and a dish made well is kept for another time.
 static func made(dish: Dictionary, state: GameStateScript) -> void:
 	for id: String in dish["things"]:
-		state.pack.spend(id, 1)
+		state.household.use_up(id)
 	state.pack_changed()
 	if int(dish["grade"]) > Afternoons.POOR:
 		_kept(state.hero)["last"] = dish.duplicate(true)
@@ -178,7 +178,8 @@ static func keep(recipe: Dictionary, grade: int, state: GameStateScript) -> void
 ## The last one made well, {} when the bag hasn't what went in it.
 static func again(state: GameStateScript) -> Dictionary:
 	var last: Dictionary = state.hero.jobs.get(ID, {}).get("last", {})
-	if last.is_empty() or last["things"].any(func(id: String) -> bool: return int(state.pack.items.get(id, 0)) < last["things"].count(id)):
+	var stock := state.household.stock()
+	if last.is_empty() or last["things"].any(func(id: String) -> bool: return int(stock.get(id, 0)) < last["things"].count(id)):
 		return {}
 	return last
 

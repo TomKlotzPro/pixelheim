@@ -2,7 +2,7 @@ class_name KeepsakesLayer
 extends MapLayer
 ## areas: town field night travel +town-age* +town_smith* +overworld*
 ## What the four left behind, put up where it serves (Keepsakes): Tam's ladle
-## on the pot before the inn, the last ingot's blue fire at Hilda's, Oskar's
+## on the pot by the river, the last ingot's blue fire at Hilda's, Oskar's
 ## shield over the gate (from the Reach too), Liane's lantern on the shrine and
 ## its light over the roofs; and out in the country, what lies in that light
 ## tonight. Each piece is kept by name on the view (`piece`), for the walk that
@@ -17,9 +17,8 @@ const BLUE_REACH := 74.0
 ## her stall for a basket of it, while the forge is a ruin.
 const HEARTH := [145, 122]
 const BASKET := Vector2i(48, 23)
-## The pot's fire: its light by her tent, its glow on the ground by the inn.
+## How far the pot's fire lights the ground.
 const POT_REACH := 62.0
-const POT_GLOW := 46
 ## Liane's light: its glass, how far it goes over the roofs, and the pale way it
 ## leaves in the air.
 const STAR := Color(0.74, 0.89, 1.0)
@@ -111,8 +110,7 @@ static func refresh(view: MapView) -> void:
 		pot.get_node("cold").visible = not hot
 		pot.get_node("hot").visible = hot
 		(pot.get_meta("steam") as Node2D).visible = hot
-		if pot.has_node("light"):
-			pot.get_node("light").set_meta("unlit", not hot)
+		pot.get_node("light").set_meta("unlit", not hot)
 	var lantern := piece(view, Keepsakes.LANTERN)
 	if lantern != null:
 		var beam: Beacon = lantern.get_node("beam")
@@ -151,12 +149,7 @@ static func _root(view: MapView, at: Vector2) -> Node2D:
 
 
 static func _pot(view: MapView) -> Node2D:
-	var cell := Keepsakes.pot(Town.done_projects(GameState.settlement))
 	var root := _root(view, stands(view, Keepsakes.LADLE))
-	for tub: Node in view.actors.get_children():
-		# Put up on the ground as it stood: Sela's flowers make room.
-		if tub != root and tub is Node2D and not tub is CharacterBody2D and Rect2(Vector2(cell * TILE), Vector2(TILE, TILE + 1)).has_point((tub as Node2D).position):
-			tub.queue_free()
 	cast(view, root.position, 30.0, 34.0)
 	var cold := WorldArt.sprite(FAMILY, "pot_cold")
 	cold.name = "cold"
@@ -168,20 +161,12 @@ static func _pot(view: MapView) -> Node2D:
 	ladle.name = "ladle"
 	ladle.position = NAIL
 	root.add_child(ladle)
-	if cell == Keepsakes.BY_TENT:
-		var light := Lights.make(Vector2(0, -6), POT_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true)
-		light.name = "light"
-		root.add_child(light)
-	else:
-		# The avenue's lamps and the inn's are all its ground can take (Lights.PER_ITEM).
-		var glow := LightsLayer.halo_of(POT_GLOW, 0.4, Lights.FIRE)
-		glow.position = Vector2(0, -4)
-		glow.show_behind_parent = true
-		hot.add_child(glow)
-		view.night_glows.append(glow)
+	var light := Lights.make(Vector2(0, -6), POT_REACH, Lights.FIRE, Lights.FIRE_ENERGY, true)
+	light.name = "light"
+	root.add_child(light)
 	var steams: Array = WorldArt.about(FAMILY, "pot")["steams"]
 	root.set_meta("steam", SettlementsLayer.add_smoke_thread(view, root.position + Vector2(steams[0], steams[1]) - WorldArt.foot(FAMILY, "pot"), "steam"))
-	block(view, cell)
+	block(view, Keepsakes.pot(Town.done_projects(GameState.settlement)))
 	return root
 
 
@@ -201,7 +186,9 @@ static func _fire(view: MapView) -> Node2D:
 		root = Node2D.new()
 		root.add_to_group("decor")
 		forge.add_child(root)
-		root.add_child(_moving("forge_blue", 9.0))
+		at = HouseArt.point(Remembers.forge_piece(view), Vector2.ZERO, HEARTH)
+		# Painted over the forge as it first stood: with its wing up, its foot is further on.
+		root.add_child(_moving("forge_blue", 9.0, at - HouseArt.point("smith", Vector2.ZERO, HEARTH)))
 		var door: Array = HouseArt.about("smith")["door"]
 		var plate := Node2D.new()
 		plate.name = "marks"
@@ -212,7 +199,6 @@ static func _fire(view: MapView) -> Node2D:
 				one.material = Lights.unshaded()
 			plate.add_child(one)
 		root.add_child(plate)
-		at = HouseArt.point(Remembers.forge_piece(view), Vector2.ZERO, HEARTH)
 	var light := Lights.make(at + Vector2(0, 14), BLUE_REACH, BLUE, Lights.FIRE_ENERGY, true)
 	light.name = "light"
 	root.add_child(light)

@@ -112,3 +112,5 @@ Touch `PerfProbe`'s `Pace` and every budget has to be measured again.
 - What a page is drawn with is made ready one thing a frame from the title on (`BookAhead`): a new folder of the book goes in its list; somebody's picture on a page is `Figures.still`, never `Figures.frames` (a whole sheet cut is 9 ms). The great map, the codex and the pack still open in one frame of 40 to 50 ms, the rest in 15 to 30.
 - A first visit to a map has one frame of 35 to 50 ms, under its fade.
 - Saves, a sound pack landing, the lamps lighting at dusk and garbage collection have each been suspected and measured: they are not the hitch you are looking for.
+
+The browser's memory (`heapMB` in `play.py look`; it never shrinks), 2027-01-02: 412 MB at the title, 591 in the City, 688 after fifteen minutes of `--monkey` everywhere. Doors, maps and pages taken eighty times over leave nothing behind: what grows is kept pictures, each once.

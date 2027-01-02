@@ -675,6 +675,29 @@ COATS = {'hen': dict(FEATHERS, o=C('amber', 3), O=C('amber', 2)), 'goose': dict(
          'piglet': {'2': C('petal', 1), '3': C('petal', 2), '4': C('petal', 3), 'P': C('petal', 0), 'k': INK}}
 
 
+def cart():
+    """What the day's three stand on, on the square: the carrier's own, low, its shaft in the grass, a pane of the harness left over the end."""
+    c = Cel(92, 34)
+    yy, xx = np.mgrid[0:c.h, 0:c.w]
+    x0, x1, g = 18, 80, 28
+    c.line(x0 + 2, g - 6, x0 - 11, g - 1, C(O, 3)); c.line(x0 + 2, g - 5, x0 - 11, g, C(O, 1))      # the shaft
+    c.rect(x0 - 13, g - 2, x0 - 11, g, C('boot', 2))
+    c.rect(x0, g - 14, x1, g - 8, C(O, 3))                                                               # its boards, across
+    for i, x in enumerate(range(x0, x1, 7)):
+        c.rect(x, g - 14, x, g - 8, C(O, 1)); c.rect(x + 1, g - 14, x + 6, g - 14, C(O, 5 if i % 3 else 4))
+        c.fill((xx > x) & (xx < x + 7) & (yy > g - 14) & (yy <= g - 8), O, 4 if i % 3 == 1 else 3)
+        c.rect(x + 3, g - 9, x + 3, g - 9, C(IRON, 2))
+    for x, y, n in ((x0 + 9, g - 11, 3), (x0 + 30, g - 12, 4), (x0 + 47, g - 10, 3)):
+        c.rect(x, y, x + n, y, C(O, 2))
+    c.rect(x0 - 1, g - 7, x1 + 1, g - 5, C(O, 2)); c.rect(x0 - 1, g - 7, x1 + 1, g - 7, C(O, 5)); c.rect(x0 - 1, g - 5, x1 + 1, g - 5, C(O, 1))
+    for x in (x0 - 1, x0 + 30, x1):                                                                           # straps of iron
+        c.rect(x, g - 7, x + 1, g - 5, C(IRON, 3)); c.dot(x, g - 7, C(IRON, 5))
+    for x in (x0 + 11, x1 - 11):
+        wheel(c, x, g - 4, 4.6, 4)
+    ink(c)
+    return done(c, (x0 + x1) / 2)
+
+
 def on_foot(name, rows):
     c = Cel(24, 24)
     c.map(4, 22 - len(rows), rows, COATS[name])
@@ -694,6 +717,7 @@ def pieces():
     for c in cels:
         if not c.a.any():
             c.dot(1, 1, INK)
+    out['cart'] = cart()
     out['straps'] = cels, dict(facts, ways=list(WAYS), over=list(OVER), bob=bob())
     return out
 

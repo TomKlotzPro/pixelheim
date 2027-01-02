@@ -142,6 +142,28 @@ func test_storage_moves_stacks_between_pack_and_home() -> void:
 	assert_eq(state.settlement.house["storage"], {"potion_hp": 1})
 
 
+## Every bench in the country has the use of what is put away at home (Tom: "I find that
+## simpler").
+func test_what_is_put_away_serves_every_bench() -> void:
+	state.new_game("Robin", "warrior")
+	state.world.map_id = "town_alchemist"
+	state.roll = func() -> float: return 0.99
+	state.pack.items.clear()
+	state.pack.add_item("forest_herb")
+	state.settlement.house["storage"] = {"forest_herb": 2, "marsh_reed": 1, "wolf_pelt": 2}
+	assert_eq(int(state.household.stock()["forest_herb"]), 1, "no house of theirs, no barrel")
+	assert_false(state.trade.craft("brew_potion_hp", Afternoons.GOOD).get("made", false))
+	_own_house()
+	assert_eq(int(state.household.stock()["forest_herb"]), 3)
+	assert_true(state.trade.craft("brew_potion_hp", Afternoons.GOOD)["made"], "the reed was at home")
+	assert_false(state.pack.items.has("forest_herb"), "the pack's own goes first")
+	assert_eq(state.settlement.house["storage"], {"forest_herb": 2, "wolf_pelt": 2}, "then the barrel's")
+	state.pack.add_item("wolf_pelt")
+	state.household.use_up("wolf_pelt", 2)
+	assert_false(state.pack.items.has("wolf_pelt"))
+	assert_eq(int(state.settlement.house["storage"]["wolf_pelt"]), 1, "one of each")
+
+
 func test_trophies_buff_while_displayed_and_give_it_back() -> void:
 	_own_house()
 	var defense: int = state.hero.stats["defense"]

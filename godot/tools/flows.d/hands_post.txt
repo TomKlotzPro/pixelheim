@@ -2,7 +2,7 @@
 # square, E on it asks, and each letter goes to whoever it is true of. The bot knows everybody:
 # superb. One posted wrong comes back and nothing is lost by it; left with Esc, nothing is kept
 # and it can be begun again.
-hands-post-ready | --map town --at 44,22 --town-tier 2 --day 3 --hour 11:00 --keys a,e,wait --wait 0.5 | hand=post.waits@43,22.flock.waits@55,33 speaker=hand | town quest screen
+hands-post-ready | --map town --at 44,22 --town-tier 2 --day 3 --hour 11:00 --keys a,e,wait --wait 0.5 | hand=post.waits@43,22.flock.waits@55,32 speaker=hand | town quest screen
 hands-post-sorted | --map town --at 44,24 --town-tier 2 --day 3 --hour 11:00 --hand post:bot | hand=post.superb.\+80 gold=110 speaker=hand | town quest screen
 hands-post-wrong | --map town --at 44,24 --town-tier 2 --day 3 --hour 11:00 --hand post:play --keys wait,wait,e,wait,wait,wait,wait | open=sorting_screen hand=post.played | town quest screen
-hands-post-left | --map town --at 44,24 --town-tier 2 --day 3 --hour 11:00 --hand post:play --keys wait,wait,esc --wait 1 | hand=post.waits@43,22.flock.waits@55,33 gold=30 open=none | town quest screen
+hands-post-left | --map town --at 44,24 --town-tier 2 --day 3 --hour 11:00 --hand post:play --keys wait,wait,esc --wait 1 | hand=post.waits@43,22.flock.waits@55,32 gold=30 open=none | town quest screen

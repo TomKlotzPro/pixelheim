@@ -89,7 +89,7 @@ func _word_on_choice() -> String:
 		return ""
 	var cost: Variant = _chosen_project().get("cost", {})
 	# A commission's cost is gold alone.
-	return " ".join(Economy.growing_lines((cost as Dictionary).get("items", {}), GameState.pack.items)) if cost is Dictionary else ""
+	return " ".join(Economy.growing_lines((cost as Dictionary).get("items", {}), GameState.household.stock())) if cost is Dictionary else ""
 
 
 ## Who has come to live here, and what each brings (PIX-148).
@@ -187,7 +187,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 			continue
 		if entry.has("gate") and Gates.is_open(Gates.by_id(String(entry["gate"])), GameState.progression, GameState.settlement, GameState.world.discovered):
 			continue
-		var blocker := Town.work_blocker(work_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items, GameState.post)
+		var blocker := Town.work_blocker(work_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.household.stock(), GameState.post)
 		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({
 			"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "cost": entry["cost"],
@@ -227,7 +227,7 @@ func _age_rows() -> Array[Dictionary]:
 		var project_id: String = entry["id"]
 		var built: bool = project_id in done
 		var blocker := Town.project_blocker(
-			project_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items
+			project_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.household.stock()
 		)
 		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({

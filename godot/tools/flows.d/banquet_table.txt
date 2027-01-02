@@ -1,10 +1,10 @@
 # The banquets signed for at the council table (features/banquet_table, Banquet): their flows, as in tools/flows.txt.
 # The season's three menus under the table's ribbon, in large type and long words: nothing over anything.
-banquet-page | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --season winter --seen standing:4,crowned,crown:king,guard:captain --purse 9500 --keys s,e,wait,a,wait,s,wait --wait 0.4 overflow --pseudo large | open=council_screen gold=9500 overflow=0 | rooms town
+banquet-page | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --season winter --seen standing:4,crowned,crown:king,guard:captain --purse 9500 --keys s,e,wait,a,wait,s,wait --wait 0.4 overflow --pseudo large | open=council_screen gold=9500 overflow=0 | rooms town
 # Signed for before five: that evening, paid, and only one at a time.
-banquet-signed | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4 --purse 900 --keys s,e,wait,a,wait,e,e,wait,s,e,e,wait --wait 0.4 | open=council_screen gold=700 banquet=coming.supper.day.3;.held.0;.good.none | rooms town
+banquet-signed | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --seen standing:4 --purse 900 --keys s,e,wait,a,wait,e,e,wait,s,e,e,wait --wait 0.4 | open=council_screen gold=700 banquet=coming.supper.day.3;.held.0;.good.none | rooms town
 # After five it is for the next free evening: the fourth is Seed Day.
-banquet-late | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 18:00 --season spring --seen standing:4 --purse 900 --keys s,e,wait,a,wait,s,e,wait --wait 0.4 | open=council_screen gold=100 banquet=coming.spring.day.5;.held.0;.good.none | rooms town
+banquet-late | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 18:00 --season spring --seen standing:4 --purse 900 --keys s,e,wait,a,wait,s,e,wait --wait 0.4 | open=council_screen gold=100 banquet=coming.spring.day.5;.held.0;.good.none | rooms town
 # The castle's kitchen from the signing until seven: whoever has a hand in it, and the dishes one by one.
 kitchen-cooking | --map castle_kitchen --house-tier 4 --town-tier 4 --at 14,8 --day 3 --hour 13:00 --seen standing:4 --banquet supper --keys w --wait 0.6 | kitchen=cooking;.dishes.pot.bread;.hands.kitchen_kid_pip.kitchen_perrine.kitchen_villager_bram | rooms town
 # Seven o'clock while the hero is in there: they go out by the door, to the table.

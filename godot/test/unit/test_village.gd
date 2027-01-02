@@ -86,7 +86,7 @@ func test_the_river_is_crossed_only_by_the_bridge() -> void:
 	assert_eq(crossings, 2, "the bridge is two cells wide, one crossing")
 	for x in range(3, 66):
 		var south: String = map.tile_at(Vector2i(x, 37))
-		assert_eq(south, "water", "the bend at (%d, 37) keeps the far bank out of reach" % x)
+		assert_eq(south, "bridge" if x in [53, 54] else "water", "the bend at (%d, 37) is crossed by the far meadow's bridge alone" % x)
 
 
 func test_the_squares_boards_and_lanterns_stand_on_it() -> void:

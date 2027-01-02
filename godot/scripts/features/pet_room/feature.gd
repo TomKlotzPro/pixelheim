@@ -1,8 +1,8 @@
 extends Feature
 ## areas: rooms +town_house*
 ## The castle's room for the hero's animals (PetHome has its rules, Lodger who
-## lives there): E strokes whoever they have turned to and asks it along, or
-## reads the slates. Its flow is in tools/flows.d/pet_room.txt.
+## lives there): E strokes whoever they have turned to and asks it along, or their
+## own whether it would rather stay, or reads the slates. Its flow is in tools/flows.d/pet_room.txt.
 
 const SLATES := "slates"
 
@@ -18,7 +18,10 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 func interact(world: World, cell: Vector2i) -> bool:
 	if prompt_at(world, cell) == null:
-		return false
+		if world.map.id != PetHome.ROOM or not world.interaction.for_pet():
+			return false
+		Lodger.may_stay(world)
+		return true
 	var one := Lodger.before(world)
 	if one != null:
 		one.stroked()

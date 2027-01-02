@@ -34,6 +34,8 @@ var data: Dictionary
 var home := Vector2i.ZERO
 ## The tile the villager occupies (or is stepping onto).
 var cell := Vector2i.ZERO
+## The one they come in by (WorldFolk.walk_in), made there; NOWHERE for who is at home.
+var comes_by := NOWHERE
 var offsets: Array[Vector2i] = []
 var sprite: AnimatedSprite2D
 ## Their walk (PIX-243): frames by the ground the step covers, two steps a
@@ -81,7 +83,7 @@ func _ready() -> void:
 	home = Vector2i(data["x"], data["y"])
 	offsets = Npcs.offsets_for(data, world.map, keep_off)
 	rest_face = String(data.get("face", rest_face))
-	cell = home + Npcs.pace_offset(data, offsets, _beat())
+	cell = comes_by if comes_by != NOWHERE else home + Npcs.pace_offset(data, offsets, _beat())
 	position = place_of(cell)
 	reset_physics_interpolation()
 
@@ -653,7 +655,9 @@ func walked(to: Vector2) -> void:
 	position = to
 	reset_physics_interpolation()
 	if by.length() > 0.01:
-		gait.walk(Gait.dir_of(by), by.length(), get_process_delta_time())
+		# Steered: on a slant their side and their back took turns (Pip, with the crown).
+		_step_dir = Gait.steer(_step_dir, by)
+		gait.walk(_step_dir, by.length(), get_process_delta_time())
 
 
 ## The walk on physics ticks, beside the step's tween (PIX-243): frames by

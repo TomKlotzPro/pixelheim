@@ -3,7 +3,7 @@
 # gate for Clover to follow, comes out and shuts it. At the city's age there is more in the way,
 # the dog's last hole with it, and the dog, his tale told, rounds them up. Gone off from, nothing
 # is kept and it can be begun again.
-hands-flock-ready | --map town --at 54,33 --town-tier 2 --day 3 --hour 18:00 --keys d,e,wait --wait 0.5 | hand=post.waits@43,22.flock.waits@55,33 speaker=hand | town quest
+hands-flock-ready | --map town --at 54,32 --town-tier 2 --day 3 --hour 18:00 --keys d,e,wait --wait 0.5 | hand=post.waits@43,22.flock.waits@55,32 speaker=hand | town quest
 hands-flock-in | --map town --at 55,32 --town-tier 2 --day 3 --hour 18:00 --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest
 hands-flock-city | --map town --at 55,32 --town-tier 4 --day 3 --hour 18:00 --tale dog:told --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest
 hands-flock-dog | --map town --at 55,32 --town-tier 1 --day 4 --hour 18:00 --hand flock:bot | hand=flock.[gs][a-z]*.\+[0-9]+ speaker=hand | town quest

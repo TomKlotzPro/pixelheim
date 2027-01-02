@@ -13,12 +13,12 @@ const OURS := {
 	"town_house@4": ["town_house", 4],
 	"observatory": ["observatory", 1], "keep": ["keep", 1], "morvax_forge": ["morvax_forge", 1],
 	"pet_room": ["pet_room", 1], "castle_chamber": ["castle_chamber", 4], "castle_kitchen": ["castle_kitchen", 4], "castle_garden": ["castle_garden", 4],
-	"castle_library": ["castle_library", 4], "castle_armoury": ["castle_armoury", 4],
+	"castle_library": ["castle_library", 4], "castle_armoury": ["castle_armoury", 4], "castle_war": ["castle_war", 4],
 }
 ## The house at each of its sizes: the castle is its hall and the rooms off it.
 const HOUSES := {
 	1: ["town_house"], 2: ["town_house@2"], 3: ["town_house@3"],
-	4: ["town_house@4", "castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury"],
+	4: ["town_house@4", "castle_chamber", "castle_kitchen", "castle_garden", "castle_library", "castle_armoury", "castle_war"],
 }
 ## What a fixture of the grid may be drawn as, by how its pieces' names begin.
 const LOOKS := {

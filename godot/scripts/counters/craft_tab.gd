@@ -77,10 +77,10 @@ func rows() -> Array[Dictionary]:
 			"key": entry["id"], "recipe": entry,
 			"label": Catalog.item_name(entry["itemId"]), "icon": entry["itemId"], "tag": tag,
 			"note": "" if tag != "" or BenchWall.knows(entry, GameState.hero) else Trades.step_name(BenchWall.step_of(entry)), "verb": verb(),
-			"enabled": Economy.can_craft(entry, GameState.pack.items, GameState.hero.jobs),
+			"enabled": Economy.can_craft(entry, GameState.household.stock(), GameState.hero.jobs),
 			# What it still lacks, said when E is pressed on it. Its card names
 			# whose seal it takes: the keeper said it of themselves, by their name.
-			"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs).replace(BenchWall.brought_by(entry), Text.t("That one waits for a seal you haven't got.")),
+			"why_of": func() -> String: return Economy.craft_refusal(entry, GameState.household.stock(), GameState.hero.jobs).replace(BenchWall.brought_by(entry), Text.t("That one waits for a seal you haven't got.")),
 			"action": _craft.bind(entry),
 		})
 	return out
@@ -107,7 +107,7 @@ func open_awaited() -> bool:
 			key = _asked_by(quest)
 	if key == "":
 		return false
-	counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key, true)
+	counter.resting = Economy.can_craft(Economy.recipe(key), GameState.household.stock(), GameState.hero.jobs) and not to_bench(key, true)
 	return true
 
 
@@ -133,11 +133,14 @@ func card(row: Dictionary, item: Dictionary, piece: Dictionary) -> Dictionary:
 	out["line"] = InventoryScreen.stat_line(item, 0)
 	var entry: Dictionary = row["recipe"]
 	for need: String in entry["needs"]:
-		if Catalog.held(GameState.pack.items, need) < int(entry["needs"][need]):
+		if Catalog.held(GameState.household.stock(), need) < int(entry["needs"][need]):
 			var lead := Economy.where_to_find(need, GameState.town_tier(), GameState.trade.stock_stage())
 			out["words"].append((lead if lead != "" else Catalog.item_name(need)) + ".")
 	if not BenchWall.knows(entry, GameState.hero):
 		out["words"].append(BenchWall.brought_by(entry))
+	var short: Array = entry["needs"].keys().filter(func(need: String) -> bool: return Catalog.held(GameState.pack.items, need) < int(entry["needs"][need]))
+	if not short.is_empty() and short.all(func(need: String) -> bool: return Catalog.held(GameState.household.stock(), need) >= int(entry["needs"][need])):
+		out["words"].append(Text.t("What your pack lacks comes from your barrel at home."))
 	return out
 
 
@@ -145,12 +148,12 @@ func bench() -> String:
 	return "shop/cauldron" if job() == "alchemy" else super()
 
 
-## The recipe's makings, each with how many the pack holds.
+## The recipe's makings, each with how many the pack and the house hold.
 func takes(row: Dictionary) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var needs: Dictionary = row["recipe"]["needs"]
 	for need: String in needs:
-		var have := Catalog.held(GameState.pack.items, need)
+		var have := Catalog.held(GameState.household.stock(), need)
 		out.append({"icon": need, "label": Catalog.item_name(need), "words": "%d/%d" % [have, needs[need]], "kind": "lack" if have < int(needs[need]) else ""})
 	return out
 
@@ -166,7 +169,7 @@ func _craft(entry: Dictionary) -> void:
 		return
 	var result := GameState.trade.craft(entry["id"])
 	if not result["made"]:
-		var why := Economy.craft_refusal(entry, GameState.pack.items, GameState.hero.jobs, GameState.trade.at_station(entry["job"]["id"]), Town.done_projects(GameState.settlement))
+		var why := Economy.craft_refusal(entry, GameState.household.stock(), GameState.hero.jobs, GameState.trade.at_station(entry["job"]["id"]), Town.done_projects(GameState.settlement))
 		counter.status.text = why if why != "" else "Not possible right now."
 		return
 	Sound.play("craft")

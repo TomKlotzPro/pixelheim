@@ -15,7 +15,8 @@ func _pieces(map_id: String, gone := {}) -> Dictionary:
 
 func test_a_rope_down_each_side_its_posts_at_the_ends() -> void:
 	assert_eq(_pieces("overworld"), {"bridge_rope_y_n": 2, "bridge_rope_y": 4, "bridge_rope_y_s": 2}, "the river's, north to south")
-	assert_eq(_pieces("town"), {"bridge_rope_x_w": 4, "bridge_rope_x_e": 4}, "the town's, west to east, a post half way")
+	assert_eq(_pieces("town"), {"bridge_rope_x_w": 4, "bridge_rope_x_e": 4, "bridge_rope_y_n": 2, "bridge_rope_y": 2, "bridge_rope_y_s": 2},
+		"the town's, west to east, a post half way, and the far meadow's, north to south")
 
 
 ## However long the way, its rope goes from post to post: never more than REACH

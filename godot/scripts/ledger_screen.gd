@@ -315,7 +315,7 @@ func _takes(row: Control, cost: Dictionary) -> void:
 	for id: String in items:
 		var picture := ItemIcons.texture(id)
 		var drawn := Book.drawn(picture, at - picture.get_size() / Book.PX, 2) if picture != null else Book.drawn(null, at)
-		parts.append([drawn, "%d" % int(items[id]), Catalog.held(GameState.pack.items, id) >= int(items[id]), m["thing"]])
+		parts.append([drawn, "%d" % int(items[id]), Catalog.held(GameState.household.stock(), id) >= int(items[id]), m["thing"]])
 	var by := 0.0
 	for part in parts:
 		var picture := part[0] as Control

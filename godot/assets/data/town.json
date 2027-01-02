@@ -1121,7 +1121,7 @@
     "late": "Late. The nails for it went into your second purse, and everybody knows it."
   },
   "takings": {
-    "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one; `nothing`: her first round, if no till had anything in it yet. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",
+    "about": "Prudence's round of the hero's businesses (Takings), once they have paid for her satchel (the work `clerk_round`): every morning before `hour` she empties `from`, in that order, the caravan's gold at the bank first, and brings it to them, or leaves it on their doormat, and then `left` tells them so wherever they are. `lines`: what she says as she hands over %d, one a morning; `found`: the same once she has found THE coin; `later`: after a week of it, most mornings; `short` and `found_short`: a sum one short of a round one; `nothing`: her first round, if no till had anything in it yet. `labels`: what is written on the purse she leaves, `both` with the hero's share of the village in it.",
     "from": ["bank", "town_smith", "town_shop", "town_alchemist"],
     "hour": 12,
     "lines": [
@@ -1140,6 +1140,7 @@
     "short": "%d. One short of a round number. I've looked everywhere.",
     "found_short": "%d. One short of a round number. I find I can live with it.",
     "nothing": "Nothing yet. I looked in every till twice.",
+    "left": "Prudence has been round: %d gold on your doormat.",
     "labels": [
       "On the label: \"Your tills: %d. You were out. I knocked eleven times.\"",
       "On the label: \"%d, from your tills. I waited four minutes. Then it was five.\"",
@@ -1148,7 +1149,7 @@
     "both": "On the label: \"Your share and your tills, %d in all. I tied the string twice.\""
   },
   "guard": {
-    "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
+    "about": "The guard (Guard), signed for at the council table, in the town's hall until there is a castle (features/guard, CouncilScreen): each stands at a post of their own from then on (npcs.json, `when` guard:<id>; Fenwick's `hired`), `village` the one before the castle; `needs`, the power they wait for when it isn't the guard's own (Standing.may). `after`, the crown's work that has to stand first (Royal). The captain comes first, and each morning tells and hands over what the night's round found: `each` gold for everyone who serves, and one of `finds`.",
     "each": 40,
     "report": "The night's round, Majesty: %d gold, and %s",
     "hires": [
@@ -1202,6 +1203,41 @@
         "cost": 900,
         "words": "Never once on time of a morning, like his grandfather. So he gets the night, and a lantern.",
         "line": "Young Wick starts tonight. He's already late."
+      },
+      {
+        "id": "spears",
+        "who": ["squad_ida", "squad_cob", "squad_wat"],
+        "name": "The bridge's spears",
+        "needs": "company",
+        "after": "muster_yard",
+        "post": "Either side of the south bridge",
+        "cost": 2400,
+        "words": "Three of the forty recruits. Nobody crosses their bridge without a good morning.",
+        "line": "Ida, Cob and Wat have the south bridge. You may cross it. Say good morning."
+      },
+      {
+        "id": "bows",
+        "who": ["squad_moss", "squad_lark", "squad_fen"],
+        "name": "The avenue's bows",
+        "needs": "company",
+        "after": "muster_yard",
+        "post": "Along the avenue",
+        "cost": 3000,
+        "words": "They never miss. The weathercock has asked to be moved.",
+        "line": "Moss, Lark and Fen have the avenue. You'll see two of them.",
+        "village": "Over the river, at the drill"
+      },
+      {
+        "id": "shields",
+        "who": ["squad_hild", "squad_brun", "squad_tuck"],
+        "name": "The wall of shields",
+        "needs": "company",
+        "after": "muster_yard",
+        "post": "Before the castle",
+        "cost": 3600,
+        "words": "They were asked to be a wall. They practised against a cow, and the cow went round.",
+        "line": "Hild, Brun and Tuck are the wall now. Please don't lean on them.",
+        "village": "Over the river, at the drill"
       }
     ],
     "finds": [
@@ -1256,9 +1292,9 @@
       {
         "id": "muster_yard",
         "name": "The Muster Yard",
-        "where": "By the kitchen garden",
+        "where": "Across the river",
         "cost": 5000,
-        "words": "Forty recruits, nine helmets. They take turns. The lawn by the kitchen garden is theirs by day, and the cabbages have been told.",
+        "words": "Forty recruits, nine helmets. They take turns. The far meadow is theirs by day, and the sheep have been told.",
         "line": "The call went out. Within the hour there was a queue. Within two it was a straight one.",
         "leans": ["stern"]
       },
@@ -1517,7 +1553,7 @@
         "blurb": "\"Your tills fill up, and nobody goes. I'd go: every morning, every door, and then to you, to the coin.\"",
         "cost": {"gold": 600, "items": {}},
         "line": "You have no till for anybody to empty yet",
-        "built": "Prudence has her satchel. She tried the clasp eleven times, and wrote down eleven."
+        "built": "Prudence has her satchel. Every morning she'll bring you what your tills hold, or leave it on your doormat. She tried the clasp eleven times."
       },
       {
         "id": "wish_bram_fence",

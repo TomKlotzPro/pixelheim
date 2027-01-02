@@ -730,6 +730,7 @@ func on_enemy_noticed(enemy: Node) -> void:
 	var now := GameClock.played()
 	if fights_like_boss(enemy):
 		boss_noticed_at = now
+		_met_alone()
 	# Held while a boss makes its entrance (PIX-341: Hud.hint).
 	world.hud.hint("dodge")
 	# Then the weapon's rhythm and the last-instant roll, a fight apart (PIX-693).
@@ -746,6 +747,15 @@ func on_enemy_noticed(enemy: Node) -> void:
 		world.messages.log_fight(Hunts.named(enemy.fighter["named"])["seen"])
 		if BossEntrance.due(enemy as Enemy):
 			_enters = enemy.get_instance_id()
+
+
+## Before a boss, whatever pack was at the hero's heels turns back: one run
+## past in the Captain's hall made his fight theirs too. Whoever he calls
+## himself is of no pack, and one the hero has just struck stays in it.
+func _met_alone() -> void:
+	for mob: Enemy in get_tree().get_nodes_in_group("mobs"):
+		if mob.spawn_id != "" and mob.hunting and not mob.dying and not mob.boss_like and not mob.route.bound():
+			mob.enter(EnemyState.HOMEWARD)
 
 
 ## A monster far below the hero has seen them and runs (PIX-251): a yelp,

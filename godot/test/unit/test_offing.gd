@@ -192,6 +192,11 @@ func test_the_haze_hands_her_back() -> void:
 	assert_eq(Offing.back_in(Vector2i(1, size.y / 2)), Vector2.RIGHT)
 	assert_eq(Offing.back_in(Vector2i(size.x / 2, size.y - 1)), Vector2.UP)
 	assert_eq(Offing.back_in(Vector2i(20, 1)), Vector2.DOWN)
+	# And the water lets go of her as it takes her: it mirrored the haze, in a pale square.
+	assert_eq(Offing.mirrored(size / 2), 1.0)
+	assert_eq(Offing.mirrored(Vector2(size.x / 2.0, 2)), 1.0, "no haze in the bay's mouth")
+	assert_between(Offing.mirrored(Vector2(20, 5)), 0.3, 0.7)
+	assert_eq(Offing.mirrored(Vector2(20, 2)), 0.0)
 	assert_eq(Offing.back_in(Vector2i(86, 0)), Vector2.ZERO, "home")
 	assert_ne(Offing.back_in(Vector2i(7, 60), 3), Vector2.ZERO, "until she is well out of it")
 

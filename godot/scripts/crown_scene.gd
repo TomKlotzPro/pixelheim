@@ -20,7 +20,8 @@ const MAYOR := Vector2i(129, 19)
 const BEARER := "kid_pip"
 const BRINGS := Vector2i(131, 20)
 const SHORT := Vector2(0, 10)
-const COMES_BY: Array[Vector2i] = [Vector2i(126, 25), Vector2i(129, 24), Vector2i(131, 22)]
+## Square to the street: on a slant his side and his back took turns (Tom).
+const COMES_BY: Array[Vector2i] = [Vector2i(126, 25), Vector2i(129, 25), Vector2i(129, 23), Vector2i(131, 23)]
 ## Those who put something in it, along the carpet in the order it passes them.
 const CALLED := {
 	BEARER: Vector2i(126, 25), "smith": Vector2i(128, 22), "innkeeper": Vector2i(134, 22), "alchemist_vex": Vector2i(129, 21), "villager_bram": Vector2i(133, 21),
@@ -124,9 +125,14 @@ func bring_up(takes := UP_S) -> void:
 	for cell in COMES_BY:
 		up.add_point(MapView.center(cell))
 	up.add_point(MapView.center(BRINGS) + SHORT)
+	# He and the cushion on one step: a body synced to physics comes a tick behind what
+	# is told to go with it, and both were eased between two ticks on top of that.
+	if bearer != null:
+		bearer.sync_to_physics = false
 	_now.tween_method(func(way: float) -> void:
 		var at := up.sample_baked(way * up.get_baked_length())
 		position = at + Vector2(0, 1)
+		reset_physics_interpolation()
 		if bearer != null:
 			bearer.walked(at)
 		for id: String in CALLED:
@@ -137,7 +143,8 @@ func bring_up(takes := UP_S) -> void:
 	_now.tween_callback(func() -> void:
 		if bearer != null:
 			bearer.gait.halt()
-			bearer.look_to(Vector2i.UP))
+			bearer.look_to(Vector2i.UP)
+			bearer.sync_to_physics = true)
 
 
 ## Up there at a run when nobody waited for it to come.

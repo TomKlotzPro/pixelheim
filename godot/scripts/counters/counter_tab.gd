@@ -112,7 +112,7 @@ func makes(row: Dictionary) -> Array[Dictionary]:
 ## The gem a work of `rule` takes (Economy.forge_rules).
 static func gem_taken(rule: String) -> Dictionary:
 	var gem := String(Economy.forge_rules(rule)["gem"])
-	var have := mini(1, int(GameState.pack.items.get(gem, 0)))
+	var have := mini(1, int(GameState.household.stock().get(gem, 0)))
 	return {"icon": gem, "label": Catalog.item_name(gem), "words": "%d/1" % have, "kind": "" if have > 0 else "lack"}
 
 

@@ -43,6 +43,11 @@ const TRAILS := {
 		[Vector2i(16, 55), Vector2i(26, 55), Vector2i(32, 59), Vector2i(41, 60)],
 		[Vector2i(16, 50), Vector2i(8, 51), Vector2i(3, 59)],
 	],
+	# Off the bridge, to the sheep and to the recruits.
+	"town": [
+		[Vector2i(53, 40), Vector2i(50, 43), Vector2i(45, 43), Vector2i(39, 44), Vector2i(30, 43), Vector2i(21, 44)],
+		[Vector2i(54, 40), Vector2i(57, 43), Vector2i(62, 43), Vector2i(67, 43)],
+	],
 	"saltmere": [
 		[Vector2i(17, 9), Vector2i(27, 7), Vector2i(38, 9), Vector2i(48, 7)],
 		[Vector2i(16, 7), Vector2i(8, 7), Vector2i(6, 13)],

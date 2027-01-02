@@ -12,7 +12,7 @@ OUTDOORS = ('houses_town', 'houses_grown', 'houses_homes', 'houses_quarter', 'ho
 SNOW = RAMP['snow']
 # Left as they are: what hangs in the wind or lies flat, what burns, what is picked up.
 CLEAR = ('garland', 'find_', 'egg', 'leg', 'letter', 'hopscotch', 'garden_gravel', 'mother_carpet', 'washing', 'bridge_rope', 'nets', 'wall_net', 'coins', 'doorstep', 'cheese', 'camp', 'cook_', 'fire_bowl',
-         'brazier', 'wheel_', 'rope', 'pouch', 'bottle_line', 'window_box')
+         'brazier', 'wheel_', 'rope', 'pouch', 'oak_bottles', 'window_box')
 # Where whatever is green grows: under snow in winter, over in autumn but for the EVERGREEN ones.
 GROWN = ('castle_ruin', 'raised_castle', 'ruin_', 'burnt_mill', 'gate_town', 'quarter_cherry', 'tower', 'wreck_cart')
 EVERGREEN = ('flowerbed', 'garden_', 'kitchen_garden', 'planter', 'pot_', 'bed_', 'quarter_flowers', 'cave_', 'lantern_tree', 'kite_tree', 'yew', 'orange', 'urn', 'spring', 'standing', 'shrine_road', 'statue_fallen')

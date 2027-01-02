@@ -13,6 +13,10 @@
 # ran out from the green, two planks into a river four wide, and read as a
 # bridge left half built, from the green and from the Reach: PIX-287.)
 # The ages build on the lots south of Hearth Lane and across the bridge.
+# Across the river, by the bridge below the green, lies the far meadow
+# (2027-01-02): the bank had sheep, recruits, a kennel, a slate and a line of
+# washing on its one row of grass, and no room for any of them. It is south of
+# everything, so nothing else had to move: eight rows, a wood, then the wall.
 # The farmyard across it is a sty (PIX-387): fenced against the wall, the
 # east field a row shorter for it, its gate on the road and its barrel and
 # crate beside it by the wall.
@@ -104,12 +108,20 @@ map
 .#....................FFF*FFF...==================................~~~~~FFFFFFFFFFF#FFFFFFFFFFF....FFFFFFFFFFFFFFFF........................................#.
 .#....========================================================..~~~~~~~FFFFFFFFFFF#FFFFFF...FF....FFFFFFFFF.FFF...........................................#.
 .#....========================================================..~~~~~~~FFFFFFFFFFF#FFFF..............FFFFF...FF...........................................#.
-.#..............................................................~~~~~~~FFFFFFFFFFF#FF.................FFFF...FF..............~~~~~~~~~~~~~~...............#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#FFF...............FFFFF...FF........~~~~~~~~~~~~~~~~~~~~~~~............#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF.............FFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
-.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF............FFFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.FFF............FFFFFF..................~~~~~~~~~~~~~~~~~~~~~..........#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#...............FFFFFFFF......FFFFFFF..........................FFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFF..........FFFFFF........FFFFFFFFFFF...FFFFFF........FFFFFFFFFFFFFF#.
-.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFF..........FFFF.....FFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFF..FFFFFFF#.
+.#...................................................==.........~~~~~~~FFFFFFFFFFF#FF.................FFFF...FF..............~~~~~~~~~~~~~~...............#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~FFFFFFFFFFF#FFF...............FFFFF...FF........~~~~~~~~~~~~~~~~~~~~~~~............#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF.............FFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
+.#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HH~~~~~~~~~~~~~~~~FFFFFFFFFFF#.FFF............FFFFF...FF..........~~~~~~~~~~~~~~~~~~~~~~~~~..........#.
+.#FFFF...............................................==..............FFFFFFFFFFFFF#.FFF............FFFFFF..................~~~~~~~~~~~~~~~~~~~~~..........#.
+.#FFF....................*..........**...............==................FFFFFFFFFFF#...............FFFFFFFF......FFFFFFF..........................FFFFFFFFF#.
+.#FF........**..............................*..........................FFFFFFFFFFF#FFFFF..........FFFFFF........FFFFFFFFFFF...FFFFFF........FFFFFFFFFFFFFF#.
+.#FF..........*.........................................................FFFFFFFFFF#FFFFF..........FFFF.....FFFFFFFFFFFFFFFFFFFFFFFFFFF.....FFFFFF..FFFFFFF#.
+.#FFF....*........................................................**...FFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFF...........**...............................*...................FFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFF.............FF.......**................**...................FFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFFFFF........FFFFF..............FFFF...........FFF..........FFFFFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
+.#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF#.
 .##########################################################################################################################################################.

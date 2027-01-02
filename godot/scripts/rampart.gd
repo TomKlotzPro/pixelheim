@@ -45,7 +45,7 @@ const SEWN_WRONG := {"town": Vector2i(28, 2)}
 ## one of the town's corners, the cat asleep on its old east wall, and the way
 ## onto its west one, where Upper Street ends: the steps by the cell their foot
 ## is on, the parapet open where they come up.
-const ONCE := {"town": {Vector2i(82, 43): "tower_storks", Vector2i(82, 15): "rampart_5_cat", Vector2i(1, 10): "rampart_5_landing"}}
+const ONCE := {"town": {Vector2i(82, 51): "tower_storks", Vector2i(82, 15): "rampart_5_cat", Vector2i(1, 10): "rampart_5_landing"}}
 const CLIMBS := {"town": {Vector2i(2, 12): "wall_steps"}}
 const STEPS := {1: Vector2i.UP, 2: Vector2i.RIGHT, 4: Vector2i.DOWN, 8: Vector2i.LEFT}
 ## A run across, a run down, and the corners, with where one wall meets another, by `mask`.

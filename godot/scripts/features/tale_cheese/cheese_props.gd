@@ -3,12 +3,14 @@ extends MapLayer
 ## areas: town story quest
 ## What the tale of the cheese leaves in the village: the stone at the corner of
 ## Upper Street, whole, then dented, then with its plate; the cradle by the
-## shrine, with a new wheel in it for the Cheese Roll, and the slate beside it with
+## shrine, with a new wheel in it for the Cheese Roll, and the slate facing it with
 ## the hands laid on it in chalk.
 
 const STONE := Vector2i(50, 13)
 const CRADLE := Vector2i(14, 13)
-const SLATE := Vector2i(16, 14)
+## Across the street from the cradle, before the shrine's wood: beside it stood a gate, a
+## lamp and Mira's washing, and one read none of them.
+const SLATE := Vector2i(14, 10)
 const GROUP := "cheese_props"
 ## The day of each season the whole village races, the sixth.
 const ROLL := 6
@@ -29,7 +31,10 @@ func plan(view: MapView, slices: Slicer) -> void:
 	if view.data.id == "town":
 		slices.add("plan_cheese", func() -> void:
 			for cell in cells():
-				view.data.covered[cell] = true)
+				view.data.covered[cell] = true
+				if cell == SLATE:
+					for x in range(-1, 2):
+						view.bare[cell + Vector2i(x, 0)] = true)
 
 
 func build(view: MapView, slices: Slicer) -> void:

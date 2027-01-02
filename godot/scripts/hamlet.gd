@@ -81,9 +81,9 @@ const DRESSING := {
 		{"art": "anchor", "cell": Vector2i(39, 25)},
 	],
 	"greyhold": [
-		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "flat": true},
-		{"art": "kitchen_garden_2", "cell": Vector2i(13, 24), "flat": true},
-		{"art": "kitchen_garden_3", "cell": Vector2i(14, 24), "flat": true},
+		{"art": "kitchen_garden_1", "cell": Vector2i(17, 22), "hedge": true},
+		{"art": "kitchen_garden_2", "cell": Vector2i(13, 24)},
+		{"art": "kitchen_garden_3", "cell": Vector2i(14, 24)},
 		# The fort lived in (PIX-399): hay by the stable, stores
 		# by the barracks and armour on its stand, racks along the walls, the
 		# smithy's anvil and grindstone, a dummy in the drill yard, a

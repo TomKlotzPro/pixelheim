@@ -365,6 +365,38 @@ func have_seen_row(id: String) -> void:
 	owner.settlement.house["jewel_rows"] = owner.settlement.house.get("jewel_rows", []) + [id]
 
 
+## What a bench, the pan or the council's table has to work with: what the hero carries, and
+## what is put away at home besides (Tom: "when it's all put away one should still craft with it").
+func stock() -> Dictionary:
+	return with_stores(owner.pack.items, owner.settlement)
+
+
+static func with_stores(items: Dictionary, town: SettlementState) -> Dictionary:
+	var out := items.duplicate()
+	var stored: Dictionary = town.house["storage"] if town.house.get("owned", false) else {}
+	for id: String in stored:
+		out[id] = int(out.get(id, 0)) + int(stored[id])
+	return out
+
+
+## `count` of `item_id` used there: the pack's first, then the house's; what stands in for it
+## (Catalog.held) only once neither has any more.
+func use_up(item_id: String, count := 1) -> void:
+	var left := count
+	for id: String in [item_id] + stock().keys().filter(func(other: String) -> bool: return Catalog.item(other).get("standsFor", "") == item_id):
+		var carried := mini(left, int(owner.pack.items.get(id, 0)))
+		if carried > 0:
+			owner.pack.remove_item(id, carried)
+			left -= carried
+		var kept := mini(left, int(stock().get(id, 0)))
+		if kept > 0:
+			var stored: Dictionary = owner.settlement.house["storage"]
+			stored[id] = int(stored[id]) - kept
+			if stored[id] <= 0:
+				stored.erase(id)
+			left -= kept
+
+
 ## What "Put it all away" takes out of the pack: materials and odd things.
 ## What one eats or drinks stays with the hero, and so do the lantern that
 ## lights their way, the trade's goods and what a quest or the story waits
@@ -437,8 +469,8 @@ func _shift_stats(delta: Dictionary, direction: int) -> void:
 ## COMBINE_POTIONS at the manor's nook: two of a brew become one better.
 func combine_potions(item_id: String) -> String:
 	for combine: Dictionary in Town.nook_combines():
-		if combine["from"] == item_id and owner.pack.items.get(item_id, 0) >= 2:
-			owner.pack.remove_item(item_id, 2)
+		if combine["from"] == item_id and stock().get(item_id, 0) >= 2:
+			use_up(item_id, 2)
 			owner.pack.add_item(combine["to"])
 			owner.pack_changed()
 			return Text.t("The nook bubbles: %s became %s.") % [Text.count(2, Catalog.item_name(item_id)), Catalog.item_name(combine["to"])]

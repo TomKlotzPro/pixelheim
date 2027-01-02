@@ -85,7 +85,7 @@ func test_what_an_answer_leaves_stands_on_nobodys_cell() -> void:
 				marks.append(option["mark"])
 	assert_gt(marks.size(), 1)
 	for town in _towns():
-		var taken := {Keepsakes.BY_INN: "Tam's pot", Keepsakes.BY_TENT: "Tam's pot"}
+		var taken := {Keepsakes.BY_RIVER: "Tam's pot", Keepsakes.BY_TENT: "Tam's pot"}
 		for piece: Dictionary in town["planned"]["pieces"]:
 			for cell: Vector2i in piece["cells"] if piece["kind"] not in ["flat", "hung"] else []:
 				taken[cell] = piece.get("art", piece.get("grows", "a lamp"))
@@ -151,7 +151,7 @@ func test_each_age_is_richer_and_keeps_the_last() -> void:
 			assert_true(cells.has(cell), "age %d keeps %s" % [age, cell])
 		before = cells
 		count = cells.size()
-	assert_eq(_town(0)["planned"]["pieces"].map(func(piece: Dictionary) -> String: return piece.get("grows", piece.get("art", ""))), ["dead_3", "charred_heap", "saved"], "the Ashes have what the fire left, and the old oak bare")
+	assert_eq(_town(0)["planned"]["pieces"].map(func(piece: Dictionary) -> String: return piece.get("grows", piece.get("art", ""))), ["dead_3", "charred_heap", "saved", "apple_fruit", "apple"], "the Ashes have what the fire left, and the old oak bare")
 
 
 func test_nothing_stands_in_anyone_s_way() -> void:

@@ -165,8 +165,11 @@ func _rows() -> Array[Dictionary]:
 		for nth in ORDERS.size():
 			out.append(_order(nth))
 	var others := _others()
+	var seats := others.size() + int(id != "")
 	for nth in others.size():
-		out.append(_other(others[nth], nth, others.size()))
+		out.append(_other(others[nth], nth, seats))
+	if id != "":
+		out.append(_its_seat(others.size(), seats))
 	return out
 
 
@@ -242,7 +245,7 @@ func _order(nth: int) -> Dictionary:
 	return _row("order", what, [at["at"][0] + 30, at["at"][1] + at["step"] * nth], Vector2(40, at["step"] / 2.0), {
 		"nth": nth, "asked": asked, "name": Text.t(["As it likes", "Stay close", "Keep back"][nth]),
 		"words": Pets.kind(id).get("does", "") if what == "" else Text.t("It fights only whoever comes near you, and stands in between.") if what == Pets.CLOSE else Text.t("It never fights, and nobody touches it. It watches, and it has opinions."),
-		"does": Text.t("ask it"), "rests": Text.t("it knows"), "act": Callable() if asked else _ask.bind(what),
+		"does": Text.t("tell it"), "rests": Text.t("it knows"), "act": Callable() if asked else _ask.bind(what),
 	})
 
 
@@ -250,14 +253,29 @@ func _others() -> Array:
 	return GameState.settlement.pets.get("own", {}).keys().filter(func(one: String) -> bool: return one != id)
 
 
+## The middle of a seat among `many`, along the foot.
+func _seat(nth: int, many: int) -> Array:
+	var at: Dictionary = marks["others"]
+	return [at["middle"] + roundi((nth - (many - 1) / 2.0) * minf(at["step"], at["wide"] / maxf(1.0, many - 1.0))), at["y"]]
+
+
 func _other(of: String, nth: int, many: int) -> Dictionary:
 	var town := GameState.settlement
-	var at: Dictionary = marks["others"]
 	var home := Text.t("At home, by the good fire. It learns half as fast there.") if PetHome.open(town) else Text.t("At Hortense's. It learns half as fast there.")
 	var fighting := _fighting()
-	return _row("other", of, [at["middle"] + roundi((nth - (many - 1) / 2.0) * minf(at["step"], at["wide"] / maxf(1.0, many - 1.0))), at["y"]], Vector2(11, 12), {
+	return _row("other", of, _seat(nth, many), Vector2(11, 12), {
 		"name": Pets.kept(town, of)["name"], "words": "%s. %s" % [Text.t("%s, level %d") % [Text.t(Pets.kind(of)["ages"][Pets.age(town, of)]), Pets.level(town, of)], Pets.kind(of).get("does", "")],
 		"foot": home, "does": Text.t("take it along"), "rests": Text.t("not in a fight"), "act": Callable() if fighting else _take.bind(of),
+	})
+
+
+## And the empty one of whoever is beside the hero: home it goes, from wherever they are
+## (Tom: "I'd like to leave my animal at the kennel or the castle whenever I want").
+func _its_seat(nth: int, many: int) -> Dictionary:
+	var way := Text.t("%s knows the way: up to the castle, and the room off your hall.") if PetHome.open(GameState.settlement) else Text.t("%s knows the way to Hortense's, and which drawer the biscuits are in.")
+	return _row("home", id, _seat(nth, many), Vector2(11, 12), {
+		"name": Text.t("Its place at home"), "words": way % _mine()["name"], "foot": Text.t("One word from this page brings it back."),
+		"does": Text.t("send it home"), "rests": Text.t("not in a fight"), "act": Callable() if _fighting() else _goes_home,
 	})
 
 
@@ -336,7 +354,7 @@ func _treat_at(nth: int) -> Array:
 func _ages(now: int) -> void:
 	var coat: String = _mine()["coat"]
 	var at: Dictionary = marks["ages"]
-	var foot: float = at["foot"] if not _others().is_empty() else at["alone"]
+	var foot: float = at["foot"]
 	var pictures: Array[Texture2D] = []
 	var wide := 0.0
 	var tall := 0.0
@@ -455,14 +473,22 @@ func _lists() -> void:
 			_say(row["name"], [at["words"][0], y - 4, at["words"][1], 8], "left", READ, _ink(chosen, UiStyle.INK if row["asked"] else UiStyle.FADED), row["asked"]).set_meta("chosen", chosen)
 
 
-## Those who stay home, small, along the foot, each with its level.
+## Those who stay home, small, along the foot, each with its level; and the basket that
+## waits for the one who doesn't.
 func _at_home() -> void:
 	var town := GameState.settlement
 	for row in rows:
-		if row["part"] != "other":
+		if row["part"] not in ["other", "home"]:
 			continue
 		var at := [row["at"].x, row["at"].y]
 		page.add_child(Book.stamp("animal/home_seat", at))
+		if row["part"] == "home":
+			var basket := Book.drawn(WorldArt.texture("furniture", "basket_small"), Vector2.ZERO, SMALL)
+			basket.position = (Book.at(at) - basket.size / 2.0).round()
+			page.add_child(basket)
+			if row == rows[selected]:
+				page.add_child(Book.stamp("stat_chosen_4", at))
+			continue
 		var head := face(row["of"], Pets.age(town, row["of"]), Pets.kept(town, row["of"])["coat"], SEAT_FACE)
 		var face := Book.drawn(head, Vector2.ZERO, SMALL)
 		face.position = (Book.at(at) - face.size / 2.0).round()
@@ -745,6 +771,22 @@ func _take(of: String) -> void:
 	_bring_up()
 	selected = 0
 	status = Text.t("%s comes with you.") % _mine()["name"]
+	_draw()
+
+
+## Home by itself, and nobody beside the hero till they call one.
+func _goes_home() -> void:
+	var world := get_parent() as World
+	if world != null and world.pet != null and world.map.id == PetHome.ROOM:
+		Lodger.stays(world)
+	else:
+		Pets.take(GameState.settlement, "")
+		if world != null:
+			Pet.keep(world)
+	GameState.mark_dirty()
+	Sound.play("ui_page")
+	_bring_up()
+	selected = 0
 	_draw()
 
 

@@ -45,12 +45,12 @@ func commission_buff(kind: String) -> float:
 ## built (the town redraws as the hero next sees it), and the last of an age
 ## raises the town to that age. Returns the ledger's line, "" if it can't.
 func fund_project(project_id: String) -> String:
-	if Share.late(owner) != "" or Town.project_blocker(project_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items) != "":
+	if Share.late(owner) != "" or Town.project_blocker(project_id, owner.progression, owner.settlement, owner.pack.gold, owner.household.stock()) != "":
 		return ""
 	var entry := Town.project(project_id)
 	owner.pack.gold -= int(entry["cost"]["gold"])
 	for item_id: String in entry["cost"]["items"]:
-		owner.pack.remove_item(item_id, int(entry["cost"]["items"][item_id]))
+		owner.household.use_up(item_id, int(entry["cost"]["items"][item_id]))
 	return _raise(project_id)
 
 
@@ -98,12 +98,12 @@ func _raise(project_id: String, there := false) -> String:
 ## (PIX-322), or a townsfolk's wish stands the next morning (PIX-642).
 ## Returns the ledger's line, "" if it can't.
 func fund_work(work_id: String) -> String:
-	if Share.late(owner) != "" or Town.work_blocker(work_id, owner.progression, owner.settlement, owner.pack.gold, owner.pack.items, owner.post) != "":
+	if Share.late(owner) != "" or Town.work_blocker(work_id, owner.progression, owner.settlement, owner.pack.gold, owner.household.stock(), owner.post) != "":
 		return ""
 	var entry := Town.work(work_id)
 	owner.pack.gold -= int(entry["cost"]["gold"])
 	for item_id: String in entry["cost"]["items"]:
-		owner.pack.remove_item(item_id, int(entry["cost"]["items"][item_id]))
+		owner.household.use_up(item_id, int(entry["cost"]["items"][item_id]))
 	if entry.has("wish"):
 		# A townsfolk's wish (PIX-642) is built overnight: kept by the day
 		# it was funded, it stands from the next morning.

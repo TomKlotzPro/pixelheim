@@ -133,7 +133,7 @@ func test_a_few_of_the_village_speak_of_it_and_only_then() -> void:
 
 func test_the_journal_leads_to_it_and_to_the_plate() -> void:
 	var row: Dictionary = CrownDay.waiting(state).back()
-	assert_eq([row["row"], row["step"], row["map_id"], row["due"]], ["banquet", "Sign for a banquet at the council table", RoomArt.HOME, false], "until the first")
+	assert_eq([row["row"], row["step"], row["map_id"], row["due"]], ["banquet", "Sign for a banquet at the council table", RoomArt.WAR_ROOM, false], "until the first")
 	Banquet.order("supper", state)
 	assert_eq(_who_rows().count("banquet"), 1)
 	row = CrownDay.waiting(state)[0]

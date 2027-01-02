@@ -233,8 +233,9 @@ func test_no_street_runs_into_the_water() -> void:
 				assert_eq(Streets.on_water(grid, Streets.plan(map_id, grid, tier)), [] as Array[Vector2i], "%s at age %d, %d built" % [map_id, tier, done.size()])
 	var town := MapData.load_by_id("town")
 	for x in range(2, 64):
-		assert_eq(town.tile_at(Vector2i(x, 35)), "grass", "the bank below the south street at (%d, 35)" % x)
-		assert_eq(town.tile_at(Vector2i(x, 36)), "water", "the river at its foot at (%d, 36)" % x)
+		var bridged := x in [53, 54]
+		assert_eq(town.tile_at(Vector2i(x, 35)), "path" if bridged else "grass", "the bank below the south street at (%d, 35)" % x)
+		assert_eq(town.tile_at(Vector2i(x, 36)), "bridge" if bridged else "water", "the river at its foot at (%d, 36), but for the far meadow's bridge" % x)
 
 
 ## What counts as running into the water: a road or a paved cell with water

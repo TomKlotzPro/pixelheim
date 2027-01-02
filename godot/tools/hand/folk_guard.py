@@ -136,5 +136,6 @@ GUARD['recruit_bow'] = recruit(skin='fair', H=('hair', 2), X=('ember', 3), drop=
                              held={0: [('bow', 'r', 0)], 1: [('bow', 'r', 0)], 2: [('bow', 'l', 0)]}, give='l', salute=(TO_BROW['l'], TO_BROW['side'], TO_BROW['r']),
                              task=[{'r': [(29, 29), (34, 28), (38, 27)]}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)]},
                                    {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (20, 30), (25, 27)], 'front': 'l', 'things': [('drawn', 'r', 0)], 'face': 'shut'}, {'r': [(29, 29), (34, 28), (38, 27)], 'l': [(17, 29), (18, 30), (22, 27)], 'front': 'l'}])
+import folk_squads  # the three squads are of the guard too, and put themselves in it
 # And in the country's cloth, whichever it has chosen (Realm.flag).
 GUARD.update({'%s_%s' % (name, cloth): dict(GUARD[name], dye=cloth) for name in tuple(GUARD) for cloth in DYES})

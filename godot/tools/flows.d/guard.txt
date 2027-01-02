@@ -1,18 +1,20 @@
 # The crown's guard (features/guard): its flows, as in tools/flows.txt.
 # E at the council table opens it, the captain first: too poor to sign for anybody, and nothing written over anything.
-guard-table | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | open=council_screen overflow=0 | rooms town
+guard-table | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --keys s,e,wait --wait 0.4 overflow --lang fr | open=council_screen overflow=0 | rooms town
 # A ribbon turned, its first work is chosen: one E orders it.
-council-ribbon | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --purse 9500 --keys s,e,wait,d,wait,e,wait --wait 0.4 overflow --lang fr large | open=council_screen gold=500 overflow=0 | rooms town
+council-ribbon | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --seen standing:4,crowned,crown:king --purse 9500 --keys s,e,wait,d,wait,e,wait --wait 0.4 overflow --lang fr large | open=council_screen gold=500 overflow=0 | rooms town
 # Without the crown it is the boss's own all the same: the guard, the works and, in a castle, banquets; a purse too light signs nothing.
-guard-table-uncrowned | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 14:00 --seen standing:4 --keys s,e,wait,d,e,e,wait --wait 0.4 | open=council_screen gold=30 | rooms town
+guard-table-uncrowned | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 14:00 --seen standing:4 --keys s,e,wait,d,e,e,wait --wait 0.4 | open=council_screen gold=30 | rooms town
 # Hired, each at a post of their own by day; the watchman sleeps.
 guard-posts | --map town --town-tier 4 --house-tier 4 --at 131,18 --day 3 --hour 11:00 --seen standing:4,crowned,crown:king,guard:captain,guard:twins,guard:nan,guard:john,guard:wick | guard=captain.twins.nan.john.wick;.here.fenwick@128,20.odd@128,18.even@134,18.nan@34,32.john@38,5;.report.waits | town story
+# The three squads, drilled in the yard over the river: each of the nine at their post in the village, off its streets.
+guard-squads | --map town --town-tier 4 --house-tier 4 --at 131,24 --day 3 --hour 11:00 --built muster_yard --seen standing:4,crowned,crown:king,guard:captain,guard:spears,guard:bows,guard:shields | guard=captain.spears.bows.shields;.here.fenwick@128,20.ida@51,35.cob@56,35.wat@52,39.moss@84,19.lark@84,23.fen@104,19.hild@137,22.brun@139,22.tuck@141,22;.* | town story
 # By night the watchman walks his round, past where he set out from.
 guard-round | --map town --town-tier 4 --house-tier 4 --at 33,24 --day 3 --hour 22:00 --wait 6 --seen standing:4,crowned,crown:king,guard:captain,guard:wick | guard=captain.wick;.here.fenwick@128,20.wick@(?!33,27)\d+,\d+;.report.waits | town night
 # The captain's report, handed over once: E on him, and it is told.
 guard-report | --map town --town-tier 4 --house-tier 4 --at 128,21 --day 3 --hour 08:00 --keys w,e,wait --wait 0.4 --seen standing:4,crowned,crown:king,guard:captain | open=dialogue_box guard=captain;.here.fenwick@128,20;.report.told | town story
 # Two names signed one after the other, and the table left: whoever is in the hall that morning has heard the seals.
-guard-sealed | --map town_house --house-tier 4 --town-tier 4 --at 32,7 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --purse 30000 --keys s,e,wait,e,e,s,e,wait,esc --wait 0.3 | open=none gold=28200 guard=captain.twins.* | rooms town
+guard-sealed | --map castle_war --house-tier 4 --town-tier 4 --at 13,5 --day 3 --hour 08:00 --seen standing:4,crowned,crown:king --purse 30000 --keys s,e,wait,e,e,s,e,wait,esc --wait 0.3 | open=none gold=28200 guard=captain.twins.* | rooms town
 # The head of the council signs for the captain at the table in the town's hall: no crown, no castle, 600 gold.
 guard-hired-hall | --map town_hall --at 11,9 --town-tier 3 --house-tier 2 --day 3 --hour 11:00 --seen standing:1,standing:2,standing:3 --purse 1000 --keys w,e,wait,e,e,wait,esc --wait 0.3 | open=none gold=400 guard=captain;.* | town story
 # The guard of a Town goes in at night, to the guardhouse by the river: each in the bed with their boots at its foot.

@@ -1905,7 +1905,7 @@
               "id": "realm_map",
               "when": [{"kind": "guards", "count": 2}],
               "until": {"kind": "seen", "sceneId": "realm_map"},
-              "line": "I've put pins in the great map, Majesty. It's in the hall, by the council table. Every pin is somebody who ought to be elsewhere."
+              "line": "I've put pins in the great map, Majesty. It's in the war room, behind the council table. Every pin is somebody who ought to be elsewhere."
             }
           ],
           "linesWhen": [
@@ -2446,10 +2446,142 @@
       "deedLines": {"freed": "They say there's nothing left out there to be afraid of. I've made a list, to be sure."}
     },
     {
-      "id": "recruit_spear",
+      "id": "squad_ida",
+      "mapId": "town",
+      "x": 51,
+      "y": 35,
+      "sprite": "squad_ida",
+      "name": "Ida",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:spears"},
+      "minTownTier": 4,
+      "lines": ["Good morning. (She waits.) ...There. Now you may cross.", "A goose came over at dawn without a word. We've written it down."],
+      "deedLines": {"freed": "We held the line. Cob held my sleeve. We don't talk about it."}
+    },
+    {
+      "id": "squad_cob",
+      "mapId": "town",
+      "x": 56,
+      "y": 35,
+      "sprite": "squad_cob",
+      "name": "Cob",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:spears"},
+      "minTownTier": 4,
+      "lines": [
+        "Did I tell you about the pike? I caught a pike with this pike. (He has clearly been waiting all day.)",
+        "They offered me a shorter spear. I said I'd grow into this one."
+      ],
+      "deedLines": {"freed": "I told them the story of the pike. Two of them surrendered."}
+    },
+    {
+      "id": "squad_wat",
       "mapId": "town",
       "x": 52,
-      "y": 35,
+      "y": 39,
+      "sprite": "squad_wat",
+      "name": "Wat",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:spears"},
+      "minTownTier": 4,
+      "lines": [
+        "I've got the far side. It's the same bridge. It's just quieter.",
+        "I came third. Out of forty! Don't ask how many could see out of their helmet."
+      ],
+      "deedLines": {"freed": "I was brave twice. The second time on purpose."}
+    },
+    {
+      "id": "squad_moss",
+      "mapId": "town",
+      "x": 84,
+      "y": 19,
+      "sprite": "squad_moss",
+      "name": "Old Moss",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:bows"},
+      "minTownTier": 4,
+      "lines": ["I shot an apple off a fence once. They still talk about the fence.", "My eyes aren't what they were. The arrows haven't noticed."],
+      "deedLines": {"freed": "One arrow, one rope, one tent down on six goblins. I'd like that on my stone, please. Not yet."},
+      "village": {"x": 61, "y": 43}
+    },
+    {
+      "id": "squad_lark",
+      "mapId": "town",
+      "x": 84,
+      "y": 23,
+      "sprite": "squad_lark",
+      "name": "Lark",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:bows"},
+      "minTownTier": 4,
+      "lines": ["I hit what I look at. So I try to look at nice things.", "That weathercock? It was like that."],
+      "deedLines": {"freed": "They had a very fine flag. Had."},
+      "village": {"x": 56, "y": 44}
+    },
+    {
+      "id": "squad_fen",
+      "mapId": "town",
+      "x": 104,
+      "y": 19,
+      "sprite": "squad_fen",
+      "name": "Fen",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:bows"},
+      "minTownTier": 4,
+      "lines": ["(He was there the whole time.)", "You walked past me twice yesterday. You were humming."],
+      "deedLines": {"freed": "Nobody saw me there. I've put in a claim anyway."},
+      "village": {"x": 67, "y": 43}
+    },
+    {
+      "id": "squad_hild",
+      "mapId": "town",
+      "x": 137,
+      "y": 22,
+      "sprite": "squad_hild",
+      "name": "Hild",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:shields"},
+      "minTownTier": 4,
+      "lines": [
+        "I came for the soup. Then they handed me a shield, and it seemed rude to put it down.",
+        "Nothing gets past us. A cat did. It was going our way."
+      ],
+      "deedLines": {"freed": "They ran at us. Then they ran the other way. We hadn't moved."},
+      "village": {"x": 46, "y": 44}
+    },
+    {
+      "id": "squad_brun",
+      "mapId": "town",
+      "x": 139,
+      "y": 22,
+      "sprite": "squad_brun",
+      "name": "Brun",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:shields"},
+      "minTownTier": 4,
+      "lines": ["(He nods. The ground seems to nod as well.)", "Somebody tied a horse to me. I let it. It was a nice horse."],
+      "deedLines": {"freed": "One of them hit my shield. I said 'come in'."},
+      "village": {"x": 48, "y": 45}
+    },
+    {
+      "id": "squad_tuck",
+      "mapId": "town",
+      "x": 141,
+      "y": 22,
+      "sprite": "squad_tuck",
+      "name": "Tuck",
+      "wander": false,
+      "when": {"kind": "seen", "sceneId": "guard:shields"},
+      "minTownTier": 4,
+      "lines": ["I'm the small one. You always need a small one, for the gap.", "Brun holds the sky up. I hold Brun up."],
+      "deedLines": {"freed": "I bit one. It isn't in the drill. It will be."},
+      "village": {"x": 50, "y": 44}
+    },
+    {
+      "id": "recruit_spear",
+      "mapId": "town",
+      "x": 63,
+      "y": 45,
       "sprite": "recruit_spear",
       "name": "Ned",
       "wander": false,
@@ -2475,8 +2607,8 @@
     {
       "id": "recruit_shield",
       "mapId": "town",
-      "x": 48,
-      "y": 35,
+      "x": 58,
+      "y": 45,
       "sprite": "recruit_shield",
       "name": "Bess",
       "wander": false,
@@ -2493,8 +2625,8 @@
     {
       "id": "recruit_bow",
       "mapId": "town",
-      "x": 56,
-      "y": 35,
+      "x": 59,
+      "y": 41,
       "sprite": "recruit_bow",
       "name": "Jem",
       "wander": false,
@@ -2924,7 +3056,7 @@
           "id": "guard_ulla",
           "when": [{"kind": "seen", "sceneId": "crowned"}],
           "until": {"kind": "seen", "sceneId": "guard:captain"},
-          "line": "A crown wants a guard. There's a council table in your castle: sit down, sign things. Start with a captain. ...Not me. I've got a gate."
+          "line": "A crown wants a guard. There's a council table in your castle, by the arch to the right of the throne: sit down, sign things. Start with a captain. ...Not me. I've got a gate."
         },
         {
           "id": "lamp_ulla",

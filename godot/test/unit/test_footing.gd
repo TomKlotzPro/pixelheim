@@ -19,6 +19,11 @@ const GROWS := "nature/"
 ## What one has to see to read it, open it or pick it up, and how much of it may be hidden.
 const TOLD := "/(chest|slate|stand$|notice|signpost|pouch|letter|find_|board)"
 const HALF := 0.5
+## Where things may stand on the village's stones: the square, the shrine's court, the
+## bank's and the king's. Anywhere else a stone is for walking on, but for what is set
+## against a wall, its foot no further from it than this.
+const COURTS: Array[Rect2i] = [Rect2i(31, 20, 20, 14), Rect2i(6, 3, 11, 8), Rect2i(50, 26, 12, 2), Rect2i(111, 18, 41, 13)]
+const AGAINST := 11.0
 ## Lengths of one run, each drawn to meet the next, and what is hung along them.
 const RUN := "fence|hedge|garden|rope|rail|wall|red_wool"
 
@@ -140,11 +145,26 @@ func _alone(id: String, when: String) -> void:
 			if share > LEANS and both.size.y >= DEEP and not _of_one(down[i], down[j]):
 				on.append("%s on %s at %s (%d%%)" % [down[i]["name"], down[j]["name"], Vector2i(both.get_center() / MapView.TILE), roundi(share * 100)])
 	assert_true(on.is_empty(), "%s %s: %s" % [id, when, "; ".join(on)])
+	if id == "town":
+		var in_the_way := down.filter(func(thing: Dictionary) -> bool: return _in_the_street(view.data, thing, houses))
+		assert_eq(in_the_way.map(func(thing: Dictionary) -> String: return "%s at %s" % [thing["name"], Vector2i((thing["foot"] as Rect2).get_center() / MapView.TILE)]), [], "%s: in the middle of a street" % when)
 	var still := all.filter(func(thing: Dictionary) -> bool: return not WALKS.any(func(kind: String) -> bool: return _piece(thing).begins_with(kind)))
 	for thing in still:
 		if _told.search(_piece(thing)) != null:
 			var lost := Footing.hidden(thing, still)
 			assert_lt(lost[0], HALF, "%s %s: %s at %s lost behind %s" % [id, when, thing["name"], Vector2i((thing["box"] as Rect2).get_center() / MapView.TILE), lost[1]])
+
+
+## A black tree grew in the middle of Upper Street, a slate stood in Hearth Lane, three
+## parcels at the crossroads (Tom, 2027-01-02: "y'a un arbre au milieu de la route").
+func _in_the_street(map: MapData, thing: Dictionary, houses: Array) -> bool:
+	var foot: Rect2 = thing["foot"]
+	var cell := Vector2i(foot.get_center() / MapView.TILE)
+	if map.tile_at(cell) != "path" or COURTS.any(func(court: Rect2i) -> bool: return court.has_point(cell)) or _piece(thing).begins_with("places/gate"):
+		return false
+	return not houses.any(func(house: Dictionary) -> bool:
+		var wall: Rect2 = house["foot"]
+		return foot.position.x < wall.end.x and foot.end.x > wall.position.x and absf(foot.position.y - wall.end.y) < AGAINST)
 
 
 ## Whether `one` was drawn to stand against `other`: pieces of one family (a
