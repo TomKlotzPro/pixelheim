@@ -1,0 +1,3 @@
+# The Kings' Vault, a king a floor (features/reigns): its flows, as in tools/flows.txt.
+# The last king's: the day falls where he had it fall, and under the colossus one line is told, once.
+reign-noon | --map vault_1 --at 18,13 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=noon 9 log=.*not to scale\..* dressed=noon:.*hung\d+.* | dungeon lang

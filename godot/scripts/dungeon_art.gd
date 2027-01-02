@@ -50,7 +50,7 @@ static func family(look: String) -> String:
 
 
 ## Where `look` has `piece`: [its WorldArt family, its name there]: on its own
-## sheet, or in MORE, alike for all five or cut in each one's stone.
+## sheet, or in MORE, alike for all of them or cut in each one's stone.
 static func find(look: String, piece: String) -> PackedStringArray:
 	var own := family(look)
 	if WorldArt.has(own, piece):

@@ -42,7 +42,15 @@ func test_each_dungeon_has_a_look_of_its_own() -> void:
 		assert_true(ResourceLoader.exists(WorldArt.SHEET % DungeonArt.family(look)), "%s is drawn on a sheet of its own" % look)
 		assert_true(DungeonLayer.STAIR_HUE.has(look), "its stairs shine in a hue of their own: %s" % look)
 		for entry: Dictionary in Depths.floors(dungeon_id):
-			assert_eq(DungeonLook.of(entry["mapId"]), look, "%s is dressed as its dungeon" % entry["mapId"])
+			if not entry.has("reign"):
+				assert_eq(DungeonLook.of(entry["mapId"]), look, "%s is dressed as its dungeon" % entry["mapId"])
+				continue
+			var reign := DungeonLook.of(entry["mapId"])
+			assert_eq(reign, entry["reign"], "%s is dressed as its king's" % entry["mapId"])
+			assert_false(looks.has(reign) and reign != look, "no two floors are one king's: %s" % reign)
+			looks[reign] = true
+			assert_true(ResourceLoader.exists(WorldArt.SHEET % DungeonArt.family(reign)), "%s is drawn on a sheet of its own" % reign)
+			assert_true(DungeonLayer.STAIR_HUE.has(reign), "its stairs shine in a hue of their own: %s" % reign)
 	for map_id: String in ["town", "overworld", "saltmere", "town_inn", "mountain_road"]:
 		assert_eq(DungeonLook.of(map_id), "", "%s is no dungeon" % map_id)
 
@@ -60,8 +68,8 @@ func test_each_look_draws_what_its_place_has() -> void:
 	assert_gt(int(crypt.get("webs", 0)), 5, "and cobwebs in their corners")
 	assert_gt(int(crypt.get("bones", 0)), 5, "and bones by their walls")
 	var vault := _counts("vault")
-	assert_gt(int(vault.get("rugs", 0)), 15, "the Vault has a rug in its rooms")
-	assert_gt(int(vault.get("banners", 0)), 15, "and the kings' banners on its walls")
+	assert_gt(int(vault.get("rugs", 0)), 5, "the Vault has a rug in its rooms, where its king had any")
+	assert_gt(int(vault.get("hung", 0)), 30, "and what each king had hung on his walls")
 	assert_gt(int(vault.get("urns", 0)), 10, "and their urns in its rooms (PIX-582)")
 	assert_gt(int(vault.get("armour", 0)), 3, "and their suits of armour")
 	assert_gt(int(mine.get("carts", 0)), 1, "and ore carts, on the floor where none runs")
@@ -139,7 +147,7 @@ func test_the_seas_pools_keep_to_the_rooms_and_off_the_torches() -> void:
 func test_the_vaults_rugs_leave_a_margin_of_floor() -> void:
 	var rugs := 0
 	for map: MapData in _floors():
-		if DungeonLook.of(map.id) != "vault":
+		if Depths.floor_of(map.id)["dungeon"] != "vault":
 			continue
 		var flats: Dictionary = DungeonLook.plan(map)["flats"]
 		for cell: Vector2i in flats:
@@ -150,7 +158,7 @@ func test_the_vaults_rugs_leave_a_margin_of_floor() -> void:
 			for y in range(-1, 2):
 				for x in range(-1, 2):
 					assert_false(DungeonLook.solid(map.grid, cell + Vector2i(x, y)), "%s: the rug at %s off the wall" % [map.id, cell])
-	assert_gt(rugs, 100, "the Vault's rugs were looked at")
+	assert_gt(rugs, 50, "the Vault's rugs were looked at")
 
 
 func test_what_lies_flat_lies_on_open_floor_off_the_ways() -> void:
@@ -292,8 +300,9 @@ func test_the_rock_holds_what_nobody_dug_out() -> void:
 					var cell := Vector2i(x, y) / DungeonArt.TILE - Vector2i.ONE * DungeonArt.EDGE
 					assert_true(DungeonLook.solid(map.grid, cell), "%s: rock at %s" % [map.id, cell])
 		if held[0].size.x > 64:
-			great[plan["look"]] = int(great.get(plan["look"], 0)) + 1
-	assert_eq(great, {"sea": 1, "mine": 1, "crypt": 1, "ice": 1, "vault": 1})
+			var dungeon: String = Depths.floor_of(map.id)["dungeon"]
+			great[dungeon] = int(great.get(dungeon, 0)) + 1
+	assert_eq(great, {"seacave": 1, "shafts": 1, "cellars": 1, "icecave": 1, "vault": 1})
 
 
 ## Nothing of the rock is seen twice on one screen, the dark leaves something

@@ -36,6 +36,7 @@ const STANDS := {
 	"crypt": {"barrel": ["barrel", "candles", "crate"], "crate": ["crate", "boulder", "candles"], "rock": ["boulder"], "statue": ["statue"], "grille": ["bars"]},
 	"ice": {"barrel": ["barrel", "crystal_small", "boulder"], "crate": ["crate", "crystal", "boulder"], "rock": ["boulder"]},
 	"vault": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
+	"noon": {"barrel": ["urn"], "crate": ["armour", "armour_gone", "armour"], "rock": ["boulder"], "statue": ["king"], "grille": ["bars_gilt"]},
 }
 ## What of that is counted, and as what (the harness's `dressed`).
 const COUNTED := {
@@ -58,6 +59,7 @@ const LITTER := {
 	"crypt": [[0.07, true, ["bones_1", "bones_2"]], [0.018, false, ["drain"]], [0.01, false, ["puddle_1"]]],
 	"ice": [[0.012, false, ["plate_2"]]],
 	"vault": [[0.05, true, ["dust_1", "dust_2"]]],
+	"noon": [[0.03, true, ["dust_1", "dust_2"]]],
 }
 ## A floor is strewn by a hash of its cell, one cell in so many, never within
 ## APART cells of its like: read as chance, never as a pattern.
@@ -74,11 +76,12 @@ const STANDARD_SHARE := 0.14
 ## The least of a wall that has a net hung on it, a tool left, or something
 ## caught in its ice, in cells.
 const LONG_WALL := 6
-## Where the Vault's walls have a pilaster, a king's niche or neither, by a
-## cell's place in the eight its stones run over: its lamps and pilasters on
-## the even ones, the kings' banners on BANNERS, and nothing over a niche.
-const BANNERS := [3, 7]
-const PILASTER_EVERY := 4
+## What the Kings' Vault's walls are hung with, by its floors' looks: every
+## how many cells, from which, and the pieces, each in its turn along a wall.
+const HANGS := {
+	"vault": [[4, 0, ["pilaster"]], [4, 3, ["banner"]]],
+	"noon": [[2, 1, ["him_bridge", "mirror", "him_sheaf", "him_weather", "mirror", "him_fish"]]],
+}
 ## How many of a sea cave's open cells lie under water (a share of its
 ## value noise, over this), the noise's scale in cells, and how many
 ## faces have weed on them.
@@ -114,8 +117,11 @@ const SEA_WAYS := [Tide.FORD, Tide.RAFT, Tide.DEEP]
 
 
 ## The look of the dungeon `map_id` is a floor of, or a cave's own ("" for any other map).
+## One of a dungeon whose floors differ says its own (depths.json's `reign`).
 static func of(map_id: String) -> String:
 	var entry := Depths.floor_of(map_id)
+	if entry.has("reign"):
+		return entry["reign"]
 	return String(LOOKS.get(String(entry.get("dungeon", "")), "")) if not entry.is_empty() else CAVES.get(map_id, "")
 
 
@@ -138,7 +144,7 @@ static func plan(map: MapData) -> Dictionary:
 			_crypt(map, out)
 		"ice":
 			_ice(map, out)
-		"vault":
+		_ when HANGS.has(look):
 			_vault(map, out)
 	if look != "mine":
 		# Round the pools, straight over the ice and what the tide floods.
@@ -572,10 +578,13 @@ static func _corner(map: MapData, cell: Vector2i) -> bool:
 
 ## The Kings' Vault: a carpet over each room (its nine parts by where each cell
 ## stands in it, under where a hero comes in, a chest and the hoard too, never
-## a way), and along its walls, as its stones run, the kings' banners between
-## the pilasters.
+## a way) but one with something let into its floor, and along its walls what its
+## king hung there (HANGS).
 static func _vault(map: MapData, out: Dictionary) -> void:
+	var let_in := (Depths.floor_of(map.id).get("sights", []) as Array).filter(func(sight: Dictionary) -> bool: return sight.get("on") == "floor")
 	for room: Rect2i in rooms(map):
+		if let_in.any(func(sight: Dictionary) -> bool: return room.grow(1).has_point(Vector2i(int(sight["x"]), int(sight["y"])))):
+			continue
 		var rug := room.grow(-RUG_MARGIN)
 		# Between the pillars that stand in its corners.
 		if is_pillar(map.grid, rug.position):
@@ -598,10 +607,9 @@ static func _vault(map: MapData, out: Dictionary) -> void:
 		if run.size() < 3:
 			continue
 		for cell: Vector2i in run:
-			if posmod(cell.x, 8) in BANNERS:
-				_hang(out, cell, "banner", "banners")
-			elif posmod(cell.x, PILASTER_EVERY) == 0:
-				_hang(out, cell, "pilaster")
+			for hangs: Array in HANGS[out["look"]]:
+				if posmod(cell.x, hangs[0]) == hangs[1]:
+					_hang(out, cell, hangs[2][cell.x / int(hangs[0]) % hangs[2].size()], "hung")
 
 
 ## A planned floor's rooms (DungeonFloor's), [] for a handcrafted one.

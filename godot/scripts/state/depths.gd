@@ -145,8 +145,9 @@ static func _deep_floor(map_id: String) -> Dictionary:
 		"forged": int(bottom.get("forged", 0)) + down, "find": like["find"],
 		"plan": {"seed": dice.randi(), "packs": packs, "setPiece": like["plan"]["setPiece"]},
 	}
-	if like.has("light"):
-		entry["light"] = like["light"]
+	for told: String in ["light", "lamps", "reign"]:
+		if like.has(told):
+			entry[told] = like[told]
 	return entry
 
 

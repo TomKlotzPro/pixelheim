@@ -403,7 +403,36 @@
           "lift": 4,
           "forged": 1,
           "find": "vault_bow",
-          "light": [0.36, 0.3, 0.24],
+          "reign": "noon",
+          "light": [0.42, 0.43, 0.56],
+          "lamps": [1.0, 0.86, 0.52],
+          "unlit": [{"x": 15, "y": 10}, {"x": 21, "y": 10}],
+          "sights": [
+            {"piece": "lawn", "x": 5, "y": 10.9, "on": "floor"},
+            {
+              "art": "nature",
+              "piece": "birch_1",
+              "x": 5.3,
+              "y": 8.9,
+              "on": "stand",
+              "instead": [{"x": 4, "y": 8}, {"x": 5, "y": 8}],
+              "note": "The last king had the day brought down through the mountain, so that it would fall on him. A birch has it now."
+            },
+            {"piece": "tree_bed", "x": 5, "y": 9, "on": "stand"},
+            {"x": 5.1, "y": 9.5, "shaft": {"wide": 34, "sweeps": 3}},
+            {"piece": "colossus", "x": 18.5, "y": 11, "on": "wall", "near": 4.5, "note": "He sat nine years for this. The dragon at his feet is not to scale."},
+            {"x": 18.5, "y": 11.9, "shaft": {"wide": 40, "sweeps": 3, "over": 76}},
+            {
+              "piece": "noon_line",
+              "x": 43,
+              "y": 13,
+              "on": "floor",
+              "near": 5,
+              "note": "At noon the sun crossed this line, and the court applauded. He thought it was for him."
+            },
+            {"x": 43, "y": 9.5, "shaft": {"wide": 24, "sweeps": 9}},
+            {"x": 56.5, "y": 10.6, "shaft": {"wide": 34, "sweeps": 3}}
+          ],
           "plan": {
             "seed": 2571,
             "packs": [

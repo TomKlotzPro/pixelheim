@@ -1,0 +1,4 @@
+# The Kings' Vault, a king a floor: `field | says`, as the core's
+# (scripts/harness_fields/), which they join after its head, by name; their
+# function is in feature.gd.
+reign | whose floor of the Kings' Vault this is (depths.json's `reign`), and how many large things are set out on it (ReignsLayer)

@@ -160,6 +160,9 @@ PAINTBOX = {
     'underwood': ['16292a', '1f3a2c', '2b5239', '3f7446', '639b4f', 'a3c55f'],  # what grows in the dark between the trunks; its second tone is Woods.DEPTHS
     'russet':  ['3b2238', '5c2f3c', '86483c', 'ab6641', 'cb8c56', 'e6bd86'],  # the deer's summer coat (deer.py)
     'midnight': ['17173c', '222a5e', '323f86', '4e63ae', '8199d6', 'c3d3f2'],  # the sky a mage has cut a robe from (hero.py)
+    # the Kings' Vault, a king a floor (dungeon_reigns.py): each one's stone, and the rock behind it
+    'noon':    ['2d2b4c', '5a5a80', '938ba4', 'c6b8ac', 'ead9b8', 'fcf4d8'],
+    'chalk':   ['2c2238', '4b4259', '6c6279', '8f8594', 'b9ada9', 'e4d7c0'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there
