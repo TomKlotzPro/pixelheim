@@ -65,7 +65,7 @@ def ropes(age):
         m = poly((hx - 2, hy), (hx + 3, hy), (x + 3, g), (x - 2, g)); timber(l, m)
         if age == 1 and i == 1: l.put(box(hx - 2, hy + 9, 5, 1) | box(hx - 2, hy + 11, 5, 1), ROPE[1])   # mended
         if age >= 3: c = oval(hx + .5, hy - 1, 3, 2.6); l.ink(c, AMBER[2], LINE); l.put({q for q in c if q[1] < hy - 1 and q[0] < hx + 1}, AMBER[1]); l.put(box(hx - 2, hy + 3, 5, 3), RED[1]); l.put(box(hx - 2, hy + 3, 2, 3), RED[0])
-        tuft(l, x - 5, g + 1); 
+        tuft(l, x - 5, g + 1);
         if i != 1: tuft(l, x + 3, g)
     if age == 1:                                                           # somebody's red scarf, so that nobody walks into it
         m = poly((20, 21), (24, 21), (25, 29), (21, 27)); l.ink(m, RED[1], LINE); l.put(edge(m, -1, 0), RED[0])

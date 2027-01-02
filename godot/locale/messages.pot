@@ -5701,6 +5701,10 @@ msgid "A burnt stead's door now shows a steady pale star while something waits i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A business you enlarge is really enlarged: a second awning and a loft at Odo's, a second forge at Hilda's, a glasshouse at Vex's, seen going up from the street and to be walked into"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A camp won for the crown changes at once, the guard wears your flag's colours, what a great foe leaves suits your class, and a great battle lost costs no gold"
 msgstr ""
 
@@ -6065,6 +6069,10 @@ msgid "A press or a click on a typing caption shows it whole and lets you read i
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A purse lies by the road with a name on it, the last of a band puts its hands up, and a counter can be leaned on: nobody tells you what to do about it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A quest accepted names the quest and its whole pay, without its story: the journal keeps that"
 msgstr ""
 
@@ -6402,6 +6410,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "An old whale goes by far out off Saltmere, at dawn, at dusk or under the moon. One day, perhaps, she'll bring her calf past the end of the jetty."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "And your animal learns in Hortense's meadow, outside the south-west corner of the wall: a stick to catch, a straw man to duck, a rope to pull against a mule"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -7425,6 +7437,10 @@ msgid "Each morning the captain tells you what the night's round found, and hand
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Each name the village gives you opens something, and sooner than before: a house, the small quarrels, a captain and the first camps, then the court, the crown and a flag"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Each of them takes a post in the village and keeps it: your door, the gate, the well. By night, a lantern goes round the streets"
 msgstr ""
 
@@ -7790,6 +7806,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Every track loops without a gap, and a place's music picks up where it left off when you come back"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Every village chalks on a slate what it lacks. Bring it there from where there is plenty: the first few of the day are paid dear"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8258,6 +8278,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "From the courier's hill you see it cross the sky itself, and the title's evening has one too, for whoever stays to watch the lamps come on"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From the day you are the mayor's right hand, the village gives you your part of its purse: it lies on your doormat in the morning"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -8929,6 +8953,10 @@ msgid "Kills That Count"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Kind or hard: a jar stands on Sela's counter, and every choice of yours that people talk about puts a pebble in it, white or black. What they say of you changes the prices, the greetings, your doorstep and who runs from you on the road; each side has things the other never sees, and what was done can be put right"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Know Thyself"
 msgstr ""
 
@@ -9054,6 +9082,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Learn new skills, upgrade old ones, or take passives: crits, resists, +DEF..."
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Learn without a fight: by the river, candles, straw men or painted lids, by what you carry, three times a day"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -10109,6 +10141,10 @@ msgid "One Step Back"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "One Thank-You at a Time"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "One Voice"
 msgstr ""
 
@@ -10514,6 +10550,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Property That Pays"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Prudence can be given a satchel: every morning she goes round your tills and brings you the takings. And the deed says at last what a business pays, and where the money waits"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11018,6 +11058,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Seven new waypoints reach every region: Saltmere Hamlet, the Sea Cave, the Miners' Camp, Gunnar's Camp, Liane's Observatory, the Old Guard's Camp and the Keep Yard"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Seven people could do with a hand, a minute or so each: Hilda's hammer, Sela's tables, Pip's post, Bram's sheep, Brin's crates, Perrine's ovens and Osmund's hat. Done beautifully, it pays beautifully"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -12885,6 +12929,10 @@ msgid "The inventory grew a mirror: a paper doll of your hero with every worn pi
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The journal has two pages more: People, who needs what and where, and the Ladder, what each name asks and what it gives"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The journal now shows what each quest pays, and so does the message when you take one"
 msgstr ""
 
@@ -12950,6 +12998,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "The letters wait for you. Their chapters can be told in any order, and the last night comes only once you have carried the fifth one where it goes"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13797,6 +13849,10 @@ msgid "Three chiptune tracks: the title theme, the overworld, and battle"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Three loads wait by the post box each morning, to be carried on your back and by the road: a cake, a clock, a cello, a hen that does not want to go"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
 msgstr ""
 
@@ -14606,6 +14662,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You rise in Pixelheim by what you do for people, and the letters are only one way of it: a load carried, a quarrel settled, a hand lent and a wish granted are thanks, and the village counts them"
 msgstr ""
 
 #: assets/data/changelog.json

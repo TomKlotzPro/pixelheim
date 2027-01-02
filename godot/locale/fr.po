@@ -5701,6 +5701,10 @@ msgid "A burnt stead's door now shows a steady pale star while something waits i
 msgstr "La porte d'une ferme brûlée montre désormais une petite étoile pâle et fixe tant qu'un objet attend dans sa cendre"
 
 #: assets/data/changelog.json
+msgid "A business you enlarge is really enlarged: a second awning and a loft at Odo's, a second forge at Hilda's, a glasshouse at Vex's, seen going up from the street and to be walked into"
+msgstr "Un commerce que vous agrandissez s'agrandit pour de vrai : un deuxième auvent et un grenier chez Odo, une deuxième forge chez Hilda, une serre chez Vex, qu'on voit monter depuis la rue et où l'on entre"
+
+#: assets/data/changelog.json
 msgid "A camp won for the crown changes at once, the guard wears your flag's colours, what a great foe leaves suits your class, and a great battle lost costs no gold"
 msgstr "Un camp gagné pour la couronne change aussitôt, la garde porte les couleurs de votre drapeau, ce que laisse un grand ennemi va à votre classe, et une grande bataille perdue ne coûte pas d'or"
 
@@ -6065,6 +6069,10 @@ msgid "A press or a click on a typing caption shows it whole and lets you read i
 msgstr "Appuyer ou cliquer sur une légende en train de s'écrire l'affiche en entier et vous laisse la lire, sur toutes les légendes"
 
 #: assets/data/changelog.json
+msgid "A purse lies by the road with a name on it, the last of a band puts its hands up, and a counter can be leaned on: nobody tells you what to do about it"
+msgstr "Une bourse traîne au bord de la route avec un nom dessus, le dernier d'une bande lève les mains, et l'on peut faire pression sur un comptoir : personne ne vous dit quoi en faire"
+
+#: assets/data/changelog.json
 msgid "A quest accepted names the quest and its whole pay, without its story: the journal keeps that"
 msgstr "Une quête acceptée s'annonce par son nom et toute sa paie, sans son histoire : le journal la garde"
 
@@ -6403,6 +6411,10 @@ msgstr "Un lit d'auberge annonce son prix avant de prendre votre or : « Une
 #: assets/data/changelog.json
 msgid "An old whale goes by far out off Saltmere, at dawn, at dusk or under the moon. One day, perhaps, she'll bring her calf past the end of the jetty."
 msgstr "Une vieille baleine passe au large de Saltmere, à l'aube, au crépuscule ou sous la lune. Un jour, peut-être, elle mènera son petit jusqu'au bout de la jetée."
+
+#: assets/data/changelog.json
+msgid "And your animal learns in Hortense's meadow, outside the south-west corner of the wall: a stick to catch, a straw man to duck, a rope to pull against a mule"
+msgstr "Et votre animal apprend dans le pré d'Hortense, hors du rempart au sud-ouest : un bâton à rattraper, un homme de paille à esquiver, une corde à tirer contre une mule"
 
 #: assets/data/changelog.json
 msgid "Animals live round Pixelheim now, more with each age: hens and chicks pecking in the yards, sheep on the east meadow, pigs in their sty by the field, and cows and a bull along the river; they amble about by day and sleep where they stand at night"
@@ -7425,6 +7437,10 @@ msgid "Each morning the captain tells you what the night's round found, and hand
 msgstr "Chaque matin, le capitaine vous dit ce que la ronde de nuit a trouvé, et vous le remet. C'est surtout de l'or"
 
 #: assets/data/changelog.json
+msgid "Each name the village gives you opens something, and sooner than before: a house, the small quarrels, a captain and the first camps, then the court, the crown and a flag"
+msgstr "Chaque nom que le village vous donne ouvre quelque chose, et plus tôt qu'avant : une maison, les petites disputes, un capitaine et les premiers camps, puis la cour, la couronne et un drapeau"
+
+#: assets/data/changelog.json
 msgid "Each of them takes a post in the village and keeps it: your door, the gate, the well. By night, a lantern goes round the streets"
 msgstr "Chacun prend son poste dans le village et le garde : votre porte, l'entrée, le puits. La nuit, une lanterne fait le tour des rues"
 
@@ -7791,6 +7807,10 @@ msgstr "Tout ce que vous pouvez porter a une nouvelle image, dessinée pour ce j
 #: assets/data/changelog.json
 msgid "Every track loops without a gap, and a place's music picks up where it left off when you come back"
 msgstr "Chaque morceau boucle sans coupure, et la musique d'un lieu reprend là où elle s'était arrêtée quand on y revient"
+
+#: assets/data/changelog.json
+msgid "Every village chalks on a slate what it lacks. Bring it there from where there is plenty: the first few of the day are paid dear"
+msgstr "Chaque village écrit à la craie ce qui lui manque. Apportez-le de là où il abonde : les premiers de la journée se paient cher"
 
 #: assets/data/changelog.json
 msgid "Every way out of a map reads as a way on: the road runs right to it, through an opening wide enough to look walkable, and a signpost names where it leads"
@@ -8259,6 +8279,10 @@ msgstr "Dès la Ville, la place est dallée, avec de l'herbe dans les joints, da
 #: assets/data/changelog.json
 msgid "From the courier's hill you see it cross the sky itself, and the title's evening has one too, for whoever stays to watch the lamps come on"
 msgstr "Depuis la colline du courrier, on la voit traverser le ciel, et le soir de l'écran-titre a la sienne, pour qui reste regarder les lampes s'allumer"
+
+#: assets/data/changelog.json
+msgid "From the day you are the mayor's right hand, the village gives you your part of its purse: it lies on your doormat in the morning"
+msgstr "Du jour où vous êtes bras droit du maire, le village vous donne votre part de sa bourse : elle est sur votre paillasson le matin"
 
 #: assets/data/changelog.json
 msgid "From the next day the hall is whole again, lit at night, its feast laid"
@@ -8929,6 +8953,10 @@ msgid "Kills That Count"
 msgstr "Des victoires qui comptent"
 
 #: assets/data/changelog.json
+msgid "Kind or hard: a jar stands on Sela's counter, and every choice of yours that people talk about puts a pebble in it, white or black. What they say of you changes the prices, the greetings, your doorstep and who runs from you on the road; each side has things the other never sees, and what was done can be put right"
+msgstr "Bon ou dur : un bocal est posé sur le comptoir de Sela, et chacun de vos choix dont on parle y met un caillou, blanc ou noir. Ce qu'on dit de vous change les prix, les saluts, votre pas de porte et qui vous fuit sur la route ; chaque côté a des choses que l'autre ne verra jamais, et ce qui est fait peut se réparer"
+
+#: assets/data/changelog.json
 msgid "Know Thyself"
 msgstr "Connais-toi toi-même"
 
@@ -9055,6 +9083,10 @@ msgstr "Les couches s'empilent dans le bon ordre : l'apparence, puis le rang, 
 #: assets/data/changelog.json
 msgid "Learn new skills, upgrade old ones, or take passives: crits, resists, +DEF..."
 msgstr "Apprenez de nouvelles compétences, améliorez les anciennes ou prenez des passifs : critiques, résistances, +DEF…"
+
+#: assets/data/changelog.json
+msgid "Learn without a fight: by the river, candles, straw men or painted lids, by what you carry, three times a day"
+msgstr "Apprendre sans se battre : au bord de la rivière, des bougies, des hommes de paille ou des couvercles peints, selon ce que vous portez, trois fois par jour"
 
 #: assets/data/changelog.json
 msgid "Leaves and Light"
@@ -10109,6 +10141,10 @@ msgid "One Step Back"
 msgstr "Un pas en arrière"
 
 #: assets/data/changelog.json
+msgid "One Thank-You at a Time"
+msgstr "De merci en merci"
+
+#: assets/data/changelog.json
 msgid "One Voice"
 msgstr "D'une seule voix"
 
@@ -10515,6 +10551,10 @@ msgstr "Promesses et toits"
 #: assets/data/changelog.json
 msgid "Property That Pays"
 msgstr "Des biens qui rapportent"
+
+#: assets/data/changelog.json
+msgid "Prudence can be given a satchel: every morning she goes round your tills and brings you the takings. And the deed says at last what a business pays, and where the money waits"
+msgstr "On peut offrir une sacoche à Prudence : chaque matin, elle fait le tour de vos caisses et vous apporte la recette. Et l'acte de propriété dit enfin ce que rapporte un commerce, et où l'argent attend"
 
 #: assets/data/changelog.json
 msgid "Puddles gather on the paths and mirror the lamps, and the ground dries over the next hour"
@@ -11019,6 +11059,10 @@ msgstr "De nouveaux habitants s'installent à mesure que la ville s'élève : 
 #: assets/data/changelog.json
 msgid "Seven new waypoints reach every region: Saltmere Hamlet, the Sea Cave, the Miners' Camp, Gunnar's Camp, Liane's Observatory, the Old Guard's Camp and the Keep Yard"
 msgstr "Sept nouveaux relais desservent chaque région : le hameau de Saltmere, la Grotte marine, le camp des mineurs, le camp de Gunnar, l'observatoire de Liane, le camp de la vieille garde et la cour du donjon"
+
+#: assets/data/changelog.json
+msgid "Seven people could do with a hand, a minute or so each: Hilda's hammer, Sela's tables, Pip's post, Bram's sheep, Brin's crates, Perrine's ovens and Osmund's hat. Done beautifully, it pays beautifully"
+msgstr "Sept personnes ont besoin d'un coup de main, une minute chacune environ : le marteau d'Hilda, les tables de Sela, le courrier de Pip, les moutons de Bram, les caisses de Brin, les fours de Perrine et le chapeau d'Osmund. Bien fait, c'est bien payé"
 
 #: assets/data/changelog.json
 msgid "Seven silent chests in the wilds now say who left them"
@@ -12885,6 +12929,10 @@ msgid "The inventory grew a mirror: a paper doll of your hero with every worn pi
 msgstr "L'inventaire a gagné un miroir : un mannequin de votre héros, chaque pièce portée posée sur le corps - cliquez sur une pièce pour l'enlever"
 
 #: assets/data/changelog.json
+msgid "The journal has two pages more: People, who needs what and where, and the Ladder, what each name asks and what it gives"
+msgstr "Le journal gagne deux pages : Gens, qui a besoin de quoi et où, et l'Échelle, ce que chaque nom demande et ce qu'il donne"
+
+#: assets/data/changelog.json
 msgid "The journal now shows what each quest pays, and so does the message when you take one"
 msgstr "Le journal indique désormais ce que rapporte chaque quête, tout comme le message quand vous en acceptez une"
 
@@ -12951,6 +12999,10 @@ msgstr "Les cinq dernières maisons sont meublées : le théâtre rond et sa s
 #: assets/data/changelog.json
 msgid "The ledger keeps its text inside its frame and is named for the age: Village projects, Town works, City commissions"
 msgstr "Le registre garde son texte dans son cadre et porte le nom de l'époque : Chantiers du village, Travaux du bourg, Commandes de la cité"
+
+#: assets/data/changelog.json
+msgid "The letters wait for you. Their chapters can be told in any order, and the last night comes only once you have carried the fifth one where it goes"
+msgstr "Les lettres vous attendent. Leurs chapitres se racontent dans l'ordre que vous voulez, et la dernière nuit ne vient qu'une fois la cinquième portée à qui elle est due"
 
 #: assets/data/changelog.json
 msgid "The level over a foe that sits or sleeps comes down to it, and in the journal a chapter's name no longer runs under the letter beside it."
@@ -13797,6 +13849,10 @@ msgid "Three chiptune tracks: the title theme, the overworld, and battle"
 msgstr "Trois morceaux chiptune : le thème de l'écran titre, la carte du monde et le combat"
 
 #: assets/data/changelog.json
+msgid "Three loads wait by the post box each morning, to be carried on your back and by the road: a cake, a clock, a cello, a hen that does not want to go"
+msgstr "Trois charges attendent chaque matin près de la boîte aux lettres, à porter sur le dos et par la route : un gâteau, une horloge, un violoncelle, une poule qui ne veut pas partir"
+
+#: assets/data/changelog.json
 msgid "Three new classes! The RANGER (death at a distance, poison arrows, unmatched escapes), the PALADIN (armour outside, faith inside - hits, heals and never flinches), and the NECROMANCER (everything they touch keeps dying)"
 msgstr "Trois nouvelles classes ! Le RÔDEUR (la mort à distance, des flèches empoisonnées, des fuites sans égales), le PALADIN (l'armure dehors, la foi dedans - il frappe, soigne et ne bronche jamais) et le NÉCROMANCIEN (tout ce qu'il touche n'en finit pas de mourir)"
 
@@ -14607,6 +14663,10 @@ msgstr "Vous pouvez posséder une MAISON. La porte close au sud du village annon
 #: assets/data/changelog.json
 msgid "You hear planks under your feet on the jetty and the boardwalks, the sea at the piles and the boats creaking by night, cloth in the wind and a burnt stead's embers"
 msgstr "On entend les planches sous ses pieds sur la jetée et les pontons, la mer contre les pieux et les barques qui grincent la nuit, le linge au vent et les braises d'une ferme brûlée"
+
+#: assets/data/changelog.json
+msgid "You rise in Pixelheim by what you do for people, and the letters are only one way of it: a load carried, a quarrel settled, a hand lent and a wish granted are thanks, and the village counts them"
+msgstr "On s'élève à Pixelheim par ce qu'on fait pour les gens, et les lettres n'en sont plus qu'une façon : une charge portée, une dispute réglée, un coup de main, un souhait exaucé sont des mercis, et le village les compte"
 
 #: assets/data/changelog.json
 msgid "You run now instead of skating, and a roll is a real roll, head over heels"
