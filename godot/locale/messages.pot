@@ -23913,6 +23913,14 @@ msgid "Open your journal from the Menu."
 msgstr ""
 
 #: assets/data/hints.json
+msgid "Out of doors, tap the horseshoe to whistle for Tomorrow. He comes."
+msgstr ""
+
+#: assets/data/hints.json
+msgid "Out of doors, {key:whistle} whistles for Tomorrow. He comes."
+msgstr ""
+
+#: assets/data/hints.json
 msgid "Press {key:dodge} to roll out of the way."
 msgstr ""
 
@@ -25978,6 +25986,34 @@ msgstr ""
 
 #: assets/data/homes_wilds.json
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "And this is yours to ride. Well. Mine. Yours to ride."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "He answers, from outside. He'll be there when you come out."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "He answers, from the gate. He doesn't do streets."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "He's Wren's until she says so. She's in the village now."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "He's Wren's. He looks you over like a letter with no stamp."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "He's called Tomorrow. Ask him for anything and you'll see why."
+msgstr ""
+
+#: assets/data/horse.json
+msgid "There's a horse at the gate who has done nothing all day. He's yours to ride. Well. Mine. Yours to ride."
 msgstr ""
 
 #: assets/data/isle_far.json
@@ -29569,6 +29605,10 @@ msgid "Ana"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "And I'd lend you the grey one. He needs somebody new to ignore."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea."
 msgstr ""
 
@@ -30213,6 +30253,10 @@ msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "He comes when you whistle? ...He never came when I called."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "He mended the rail. Then he sat down to look at it. That was Tuesday."
 msgstr ""
 
@@ -30393,6 +30437,10 @@ msgid "I forget what I came out for. It can't have been heavy."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I gave a speech to the north road. Ribbon, scissors, my good hat. Your horse enjoyed the hat."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought."
 msgstr ""
 
@@ -30466,6 +30514,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I put a nap to the vote. It passed. Nobody was awake to vote against."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I put my hat down on a stump and your horse came by. I still have the stump."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -30810,6 +30862,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Is that your horse? He ate my hat! Can he do it again?"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -31989,6 +32045,10 @@ msgid "That green glass held a love potion once. I've rinsed it. Mostly."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "That grey of yours ate my good hat. He waited till I'd warmed it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "That hall of yours seats the whole village. Sign at the table by your throne before five, and they'll all be fed by seven."
 msgstr ""
 
@@ -32589,6 +32649,10 @@ msgid "Their captain counts what isn't his all day. Someone ought to send him on
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There was a notice on my jetty, NO HORSES. Your horse read it. Then he ate it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "There was always a hook over that gate. In my day we thought it was for hats."
 msgstr ""
 
@@ -33162,6 +33226,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Your horse put his head in at my window. I had four straw hats. I have three, and a brim."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -58142,6 +58210,10 @@ msgstr ""
 
 #: scripts/controls.gd
 msgid "World map"
+msgstr ""
+
+#: scripts/controls.gd
+msgid "Your horse"
 msgstr ""
 
 #: scripts/controls.gd

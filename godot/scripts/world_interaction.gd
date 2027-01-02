@@ -30,6 +30,9 @@ func _init() -> void:
 
 func interact() -> void:
 	prompt.look_again()
+	# From the saddle they are down first, then whatever E was for.
+	var rode := world.player.mount
+	world.player.get_down()
 	var faced := facing_cell()
 	if world.player.chasing != null:
 		world.player.chasing.use()
@@ -57,6 +60,12 @@ func interact() -> void:
 		for feature in Features.all():
 			if feature.interact(world, by):
 				return
+	# Nothing but the ground: that is what it was for.
+	if rode != null and beside.is_empty():
+		return
+	if beside.is_empty() and HorseFeature.at_hand(world):
+		HorseFeature.met(world)
+		return
 	# Nobody and nothing at hand but their own animal.
 	if beside.is_empty() and for_pet():
 		world.pet.stroke()

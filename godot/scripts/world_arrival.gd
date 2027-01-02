@@ -456,6 +456,7 @@ func _wake(next: MapData, how: int, changing: bool, leaving: bool) -> void:
 		world.hud.hint("dodge")
 	Companion.keep(world, Passage.does(how, Passage.PLACED))
 	Pet.keep(world, Passage.does(how, Passage.PLACED))
+	Tomorrow.keep(world, Passage.does(how, Passage.PLACED))
 	Lodger.house(world)
 	Summoned.keep(world, Passage.does(how, Passage.PLACED))
 	# The packs looked at again at once, but where they are on their way.

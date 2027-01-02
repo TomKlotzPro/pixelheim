@@ -23913,6 +23913,14 @@ msgid "Open your journal from the Menu."
 msgstr "Ouvrez votre journal depuis le Menu."
 
 #: assets/data/hints.json
+msgid "Out of doors, tap the horseshoe to whistle for Tomorrow. He comes."
+msgstr "Dehors, touchez le fer à cheval pour siffler Demain. Il vient."
+
+#: assets/data/hints.json
+msgid "Out of doors, {key:whistle} whistles for Tomorrow. He comes."
+msgstr "Dehors, {key:whistle} siffle Demain. Il vient."
+
+#: assets/data/hints.json
 msgid "Press {key:dodge} to roll out of the way."
 msgstr "Appuyez sur {key:dodge} pour rouler hors de portée."
 
@@ -25979,6 +25987,34 @@ msgstr "Vous aviez une heure d'avance sur moi. J'ai pris une soupe en route, et 
 #: assets/data/homes_wilds.json
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr "C'est vous, la poste ? Je marche dans vos pas depuis ce matin. Vous prenez les flaques bien droit."
+
+#: assets/data/horse.json
+msgid "And this is yours to ride. Well. Mine. Yours to ride."
+msgstr "Et celui-ci est à vous. Enfin. À moi. À vous pour le monter."
+
+#: assets/data/horse.json
+msgid "He answers, from outside. He'll be there when you come out."
+msgstr "Il répond, de dehors. Il sera là quand vous sortirez."
+
+#: assets/data/horse.json
+msgid "He answers, from the gate. He doesn't do streets."
+msgstr "Il répond, de la porte. Les rues, il ne fait pas."
+
+#: assets/data/horse.json
+msgid "He's Wren's until she says so. She's in the village now."
+msgstr "Il est encore à Wren, tant qu'elle n'a rien dit. Elle est au village, maintenant."
+
+#: assets/data/horse.json
+msgid "He's Wren's. He looks you over like a letter with no stamp."
+msgstr "Il est à Wren. Il vous regarde comme une lettre sans timbre."
+
+#: assets/data/horse.json
+msgid "He's called Tomorrow. Ask him for anything and you'll see why."
+msgstr "Il s'appelle Demain. Demandez-lui quelque chose, vous verrez pourquoi."
+
+#: assets/data/horse.json
+msgid "There's a horse at the gate who has done nothing all day. He's yours to ride. Well. Mine. Yours to ride."
+msgstr "Il y a un cheval à la porte qui n'a rien fait de la journée. Il est à vous. Enfin. À moi. À vous pour le monter."
 
 #: assets/data/isle_far.json
 msgid "\"'Good morning', it said. I read it to the donkey. The donkey would like it read again.\""
@@ -29569,6 +29605,10 @@ msgid "Ana"
 msgstr "Ana"
 
 #: assets/data/npcs.json
+msgid "And I'd lend you the grey one. He needs somebody new to ignore."
+msgstr "Et je vous prêterais le gris. Il lui faut quelqu'un de nouveau à ignorer."
+
+#: assets/data/npcs.json
 msgid "Another lamp lit, and things growing round it already. Mind your feet, child. Some of that is tea."
 msgstr "Encore une lampe allumée, et ça repousse déjà autour. Attention où vous marchez, mon enfant. C'est peut-être de la tisane."
 
@@ -30213,6 +30253,10 @@ msgid "Have you seen {wish}? Up overnight. I heard hammering and thought it was 
 msgstr "Vous avez vu {wish} ? En une nuit. J'ai entendu marteler, j'ai cru que c'était l'oie."
 
 #: assets/data/npcs.json
+msgid "He comes when you whistle? ...He never came when I called."
+msgstr "Il vient quand vous sifflez ? … Moi, il n'est jamais venu quand je l'appelais."
+
+#: assets/data/npcs.json
 msgid "He mended the rail. Then he sat down to look at it. That was Tuesday."
 msgstr "Il a réparé la rambarde. Puis il s'est assis pour la regarder. C'était mardi."
 
@@ -30393,6 +30437,10 @@ msgid "I forget what I came out for. It can't have been heavy."
 msgstr "J'ai oublié ce que je venais faire dehors. Ça ne devait pas être bien lourd."
 
 #: assets/data/npcs.json
+msgid "I gave a speech to the north road. Ribbon, scissors, my good hat. Your horse enjoyed the hat."
+msgstr "J'ai fait un discours à la route du nord. Ruban, ciseaux, mon beau chapeau. Votre cheval a aimé le chapeau."
+
+#: assets/data/npcs.json
 msgid "I gave the crown my smallest cheese. It's the thought that counts. It was a small thought."
 msgstr "J'ai donné mon plus petit fromage à la couronne. C'est l'intention qui compte. C'était une petite intention."
 
@@ -30467,6 +30515,10 @@ msgstr "Je faisais toi, et Pip faisait {beast}. Il voulait pas tomber, alors je 
 #: assets/data/npcs.json
 msgid "I put a nap to the vote. It passed. Nobody was awake to vote against."
 msgstr "J'ai mis la sieste au vote. C'est passé. Personne n'était réveillé pour voter contre."
+
+#: assets/data/npcs.json
+msgid "I put my hat down on a stump and your horse came by. I still have the stump."
+msgstr "J'ai posé mon chapeau sur une souche et votre cheval est passé. J'ai encore la souche."
 
 #: assets/data/npcs.json
 msgid "I quench at dawn. By noon the bucket's soup."
@@ -30811,6 +30863,10 @@ msgstr "Au printemps, ce sont les gonds. Les portes gonflent, et les gens avec. 
 #: assets/data/npcs.json
 msgid "Is it warm? Is it heavy? Can I hide under it? Can the GOOSE hide under it?"
 msgstr "C'est chaud ? C'est lourd ? Je peux me cacher dessous ? Et L'OIE, elle peut se cacher dessous ?"
+
+#: assets/data/npcs.json
+msgid "Is that your horse? He ate my hat! Can he do it again?"
+msgstr "C'est ton cheval ? Il a mangé mon chapeau ! Il peut le refaire ?"
 
 #: assets/data/npcs.json
 msgid "It balances. I open the book just to look at it. I told Perrine. She said, \"Carry one.\""
@@ -31989,6 +32045,10 @@ msgid "That green glass held a love potion once. I've rinsed it. Mostly."
 msgstr "Ce verre vert, c'était une fiole de philtre d'amour. Je l'ai rincée. Enfin, presque."
 
 #: assets/data/npcs.json
+msgid "That grey of yours ate my good hat. He waited till I'd warmed it."
+msgstr "Votre gris a mangé mon beau chapeau. Il a attendu que je l'aie réchauffé."
+
+#: assets/data/npcs.json
 msgid "That hall of yours seats the whole village. Sign at the table by your throne before five, and they'll all be fed by seven."
 msgstr "Votre grande salle tient tout le village. Signez à la table près du trône avant cinq heures : à sept heures, tout le monde mange."
 
@@ -32589,6 +32649,10 @@ msgid "Their captain counts what isn't his all day. Someone ought to send him on
 msgstr "Leur capitaine passe ses journées à compter ce qui n'est pas à lui. Quelqu'un devrait lui montrer la sortie."
 
 #: assets/data/npcs.json
+msgid "There was a notice on my jetty, NO HORSES. Your horse read it. Then he ate it."
+msgstr "Il y avait un écriteau sur ma jetée, PAS DE CHEVAUX. Votre cheval l'a lu. Puis il l'a mangé."
+
+#: assets/data/npcs.json
 msgid "There was always a hook over that gate. In my day we thought it was for hats."
 msgstr "Il y a toujours eu un crochet au-dessus de cette porte. De mon temps, on croyait que c'était pour les chapeaux."
 
@@ -33163,6 +33227,10 @@ msgstr "Ta couronne est sur tous les drapeaux, maintenant ! Comme ça, si tu l
 #: assets/data/npcs.json
 msgid "Your first brew looked like a ditch, my child. Then you freed a dragon. I say it was the brew."
 msgstr "Une première potion couleur fossé, et après, un dragon libéré. Tout vient de la potion, mon enfant."
+
+#: assets/data/npcs.json
+msgid "Your horse put his head in at my window. I had four straw hats. I have three, and a brim."
+msgstr "Votre cheval a passé la tête par ma fenêtre. J'avais quatre chapeaux de paille. J'en ai trois, et un bord."
 
 #: assets/data/npcs.json
 msgid "Your ingot's in the fire. It burns blue, and it sulks at bad steel. The first temper on any piece is free. I'm enjoying myself."
@@ -58143,6 +58211,10 @@ msgstr "Sur la carte postale, écrire passe sur %s."
 #: scripts/controls.gd
 msgid "World map"
 msgstr "Carte du monde"
+
+#: scripts/controls.gd
+msgid "Your horse"
+msgstr "Votre cheval"
 
 #: scripts/controls.gd
 msgid "skill %d"

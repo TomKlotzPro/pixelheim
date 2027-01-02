@@ -89,10 +89,10 @@ const REACH := [
 ]
 ## Each map's herd.
 const HERDS := {"town": HERD, "overworld": REACH}
-## Wren's horse, at every age: beside Wren on the Reach until they move in
-## (npcs.json), then by their post in the town.
+## The post's own horse, by it once Wren has moved in; the one beside Wren till then is
+## Tomorrow (features/horse).
 const WREN := "settler_wren"
-const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(42, 8, 2, 2)}
+const WRENS_HORSE := Rect2i(42, 8, 2, 2)
 
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
@@ -104,8 +104,8 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 	if not HERDS.has(map.id):
 		return out
 	var herd: Array = HERDS[map.id]
-	if map.id == ("town" if WREN in settlers else "overworld"):
-		herd = herd + [{"sheet": "horse", "pen": WRENS_HORSE[map.id], "age": 0}]
+	if map.id == "town" and WREN in settlers:
+		herd = herd + [{"sheet": "horse", "pen": WRENS_HORSE, "age": 0}]
 	var taken := {}
 	for index in herd.size():
 		var entry: Dictionary = herd[index]
@@ -221,9 +221,7 @@ func build(view: MapView, slices: Slicer) -> void:
 			return
 		var node := Herd.new(herd, view.actors)
 		view.actors.add_child(node)
-		view.set_meta("herd", node)
-		if view.data.id == "overworld":
-			GameState.settlers_changed.connect(node.see_off_horse.bind(view.data)))
+		view.set_meta("herd", node))
 
 
 ## Asleep where they stand from dusk's end to dawn, the sparrows gone to

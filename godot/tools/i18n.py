@@ -38,7 +38,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LOCALE = os.path.join(ROOT, "locale")
 POT = os.path.join(LOCALE, "messages.pot")
-DATA = ["march", "last_night", "sit", "trades", "mining", "felling", "joinery", "brewing", "herbs", "tailoring", "fields", "great_fish", "cooking", "catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening", "play_evening", "afternoons", "thanks", "army", "hands", "loads", "wants", "desk", "jewels", "pebbles", "mercy", "purses", "renown", "leaning", "one_side", "practice", "leash", "courier_post", "retell"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith(("homes_", "isle_", "tale_")))
+DATA = ["march", "last_night", "sit", "trades", "mining", "felling", "joinery", "brewing", "herbs", "tailoring", "fields", "great_fish", "cooking", "catalog", "progression", "npcs", "combat", "economy", "town", "story", "changelog", "hints", "gates", "depths", "post", "camp_stashes", "wayside", "companion", "crowd", "realm", "battles", "roads", "pets", "garrison", "almanac", "postcards", "banquet", "banquet_evening", "play_evening", "afternoons", "thanks", "army", "hands", "loads", "wants", "desk", "jewels", "pebbles", "mercy", "purses", "renown", "leaning", "one_side", "practice", "leash", "courier_post", "retell", "horse"] + sorted(name[:-5] for name in os.listdir(os.path.join(ROOT, "assets", "data")) if name.startswith(("homes_", "isle_", "tale_")))
 MAPS_DATA = ["interactables"]
 LANGUAGES = ["fr"]
 ## English's own catalogue: only the strings a line's rules change (`set_line`).
@@ -139,7 +139,7 @@ def from_scripts(out):
         # its boot and its steps (PIX-357), play.py's bridge (PIX-423) and the missing
         # packs' error (PIX-558) speak to developers only; the hero doll's
         # are the names of its drawings.
-        if name.endswith(("harness.gd", "harness_flags.gd", "harness_report.gd", "harness_boot.gd", "play_bridge.gd", "paid_art.gd", "hero_doll.gd")) or "harness_steps" in name or "harness_fields" in name:
+        if name.endswith(("harness.gd", "harness_flags.gd", "harness_report.gd", "harness_boot.gd", "play_bridge.gd", "paid_art.gd", "hero_doll.gd", "monkey_watch.gd", "monkey.gd")) or "harness_steps" in name or "harness_fields" in name:
             continue
         # The file, not the line: see the top.
         where = name

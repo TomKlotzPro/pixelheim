@@ -146,6 +146,11 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 			_fresh_key()
 			_show_at(spot_over(it, prompt_label.size, _hero_drawn()))
 		return
+	# At a trot the whole country goes by: what E is for shows once they draw rein.
+	if world.player.mount != null and world.player.mount.speed > PlayerMoves.SPEED:
+		_prompt_on(null)
+		prompt_label.visible = false
+		return
 	var water := interaction.water_beside()
 	# The well with the bucket full has no more to give (its prompt stayed).
 	if not water.is_empty() and not (water["ruin"] < 0 and interaction.bucket_full()):
@@ -176,6 +181,9 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 		# A feature's within reach beside the faced cell (the King's things):
 		# the cap over it, not over the cell.
 		_show_prompt(target, cell if kind != &"" or target.intersects(pixels(Rect2i(cell, Vector2i.ONE))) else Packs.cell_of(target.get_center()))
+	elif HorseFeature.at_hand(world):
+		_fresh_key(" " + Text.t("Ride") if Horseback.lent(GameState) else "")
+		_show_at(spot_over(Tomorrow.of(world).figure(), prompt_label.size, _hero_drawn()))
 	elif world.pet != null and world.pet.faced() and world.pet.in_reach():
 		_fresh_key(" " + Text.t("Ride") if Ride.carries(world.pet) else "")
 		_show_at(spot_over(world.pet.figure(), prompt_label.size, _hero_drawn()))
@@ -185,6 +193,8 @@ func update_prompt(beat := 1.0 / 60.0) -> void:
 
 ## The hero as drawn, a villager's width (their figure's).
 func _hero_drawn() -> Rect2:
+	if world.player.mount != null:
+		return world.player.mount.figure().grow_side(SIDE_TOP, Tomorrow.HIPS + HAT)
 	return Rect2(world.player.global_position + Vector2(-Npc.FIGURE_WIDE / 2.0, Hud.HERO_BODY.position.y), Vector2(Npc.FIGURE_WIDE, Hud.HERO_BODY.size.y))
 
 

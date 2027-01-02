@@ -57,7 +57,8 @@ class Pad extends Control:
 		var planned := Touch.pad_plan(Touch.view_size(self), Touch.css(self, 1.0))
 		stick_center = planned["stick_center"]
 		stick_radius = planned["stick_radius"]
-		buttons.assign(planned["buttons"])
+		# Nobody to whistle for till he is lent.
+		buttons.assign(planned["buttons"].filter(func(button: Dictionary) -> bool: return button["action"] != "whistle" or Horseback.lent(GameState)))
 		for button: Dictionary in buttons:
 			button["finger"] = -1
 		for child in get_children():
@@ -165,7 +166,7 @@ class Pad extends Control:
 			_glyph(button["glyph"], button["center"], float(button["radius"]) * 0.5)
 
 	## A button's mark drawn, not written (PIX-214: "Frapper" and "Roulade"
-	## spilled out of their circles): a sword, a rolling arrow, an open hand.
+	## spilled out of their circles): a sword, a rolling arrow, an open hand, a horseshoe.
 	func _glyph(glyph: String, at: Vector2, reach: float) -> void:
 		var ink := Color(UiStyle.CREAM, 0.9)
 		var width := maxf(2.0, reach * 0.16)
@@ -181,6 +182,10 @@ class Pad extends Control:
 				var end := at + Vector2.RIGHT.rotated(deg_to_rad(60)) * reach * 0.8
 				draw_line(end, end + Vector2(-reach * 0.5, -reach * 0.05), ink, width)
 				draw_line(end, end + Vector2(reach * 0.05, -reach * 0.5), ink, width)
+			"horseshoe":
+				draw_arc(at + Vector2(0, -reach * 0.12), reach * 0.7, deg_to_rad(-215), deg_to_rad(35), 24, ink, width * 1.6)
+				for side: float in [-1.0, 1.0]:
+					draw_line(at + Vector2(side * reach * 0.57, reach * 0.28), at + Vector2(side * reach * 0.4, reach * 0.75), ink, width * 1.6)
 			"use":
 				# An open hand: a palm and four fingers.
 				draw_circle(at + Vector2(0, reach * 0.25), reach * 0.45, ink)

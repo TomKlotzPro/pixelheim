@@ -46,7 +46,7 @@ static func over(progression: ProgressionState, map_id := "") -> bool:
 ## What sending one to his rest by name teaches: what felling him would have.
 ## Seven passed without a blow left the hero a level short of their captain.
 static func taught(level: int) -> int:
-	return Bestiary.xp_for(Bestiary._data()["monsters"][GUARD], level)
+	return Bestiary.xp_for(Bestiary.monster(GUARD), level)
 
 
 ## Whether the captain `named` calls a watch that has nobody left in it.

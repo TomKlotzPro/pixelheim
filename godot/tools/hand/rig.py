@@ -27,7 +27,7 @@ TABLE, COLUMNS = {}, 0
 for _name, _n, _fps, _loop in (('idle', 4, 4, True), ('walk', 6, 10, True), ('give', 2, 6, False), ('sword', 5, 14, False),
                                ('bow', 4, 10, False), ('staff', 4, 10, False), ('drink', 2, 5, False),
                                ('hurt', 2, 10, False), ('death', 4, 7, False), ('slam', 5, 14, False), ('roll', 4, 20, False), ('reach', 2, 6, False),
-                               ('throw', 4, 10, False)):
+                               ('throw', 4, 10, False), ('ride', 7, 8, True)):
     TABLE[_name] = {'at': COLUMNS, 'frames': _n, 'fps': _fps, 'loop': _loop}
     COLUMNS += _n
 
@@ -99,6 +99,9 @@ FRONT = {
         _p(main=(2, -5), off=(-6, -4), drop=1, angle=270, over='mo', feet=((-1, 0), (1, 0))),
         _p(main=(5, -3), off=(-5, -3), drop=1, angle=270, over='mo', feet=((-2, 0), (2, 0))),
         _p(main=(4, -1), off=(-2, -2), drop=1, angle=270, over='m', feet=((-1, 0), (1, 0)))],
+    # astride, both hands on the reins: sat there, breathing; rising with a trot, by one and by two; bent over his neck as he canters
+    'ride': [_p(main=(4, -3), off=(-4, -3), over='mo', astride=True, **k) for k in (
+        {}, dict(head=(0, 1)), dict(drop=-1), dict(drop=-2), dict(drop=-1, head=(0, 1)), dict(drop=-2, head=(0, 1)), dict(drop=-1, head=(0, 2)))],
 }
 SIDE = {
     'idle': [_p(), _p(drop=1), _p(drop=1), _p(shut=True)],
@@ -148,6 +151,8 @@ SIDE = {
         _p(main=(5, -1), off=(4, -2), drop=2, lean=1, angle=-40, feet=((-4, 0), (4, 0))),
         _p(main=(11, -8), off=(9, -7), lean=3, angle=15, feet=((-5, 0), (5, 0))),
         _p(main=(9, -4), off=(3, -2), lean=2, angle=-20, feet=((-3, 0), (4, 0)))],
+    'ride': [_p(main=(7, -3), off=(7, -3), astride=True, **k) for k in (
+        {}, dict(head=(0, 1)), dict(drop=-1, lean=1), dict(drop=-2, lean=1), dict(drop=-1, lean=2, head=(0, 1)), dict(drop=-2, lean=3), dict(drop=-1, lean=3, head=(1, 1)))],
 }
 
 # Between the front and the side, and between the side and the back: half seen from there, the far arm behind the chest. The foot
@@ -161,6 +166,8 @@ QUARTER = {
         _p(feet=((-8, 3), (3, -1)), main=(5, -3), off=(-4, -3), lean=1, over='m'),
         _p(feet=((0, 3), (-1, 0)), main=(3, -1), off=(-3, -2), lean=1, drop=1, over='m'),
         _p(feet=((4, 2), (-5, 2)), main=(-1, -1), off=(1, -2), lean=1, drop=-1)],
+    'ride': [_p(main=(6, -2), off=(0, -3), over='m', astride=True, **k) for k in (
+        {}, dict(head=(0, 1)), dict(drop=-1), dict(drop=-2, lean=1), dict(drop=-1, lean=1, head=(0, 1)), dict(drop=-2, lean=2, head=(0, 1)), dict(drop=-1, lean=2, head=(0, 1)))],
 }
 AWAY = {
     'idle': [_p(feet=((1, 0), (-1, 0))), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), drop=1), _p(feet=((1, 0), (-1, 0)), shut=True)],
@@ -171,6 +178,8 @@ AWAY = {
         _p(feet=((-6, 3), (3, 1)), main=(3, -5), off=(-4, -2), lean=1),
         _p(feet=((0, 3), (-1, 0)), main=(2, -3), off=(-3, -1), lean=1, drop=1),
         _p(feet=((4, 4), (-5, 0)), main=(0, -1), off=(1, -2), lean=1, drop=-1)],
+    'ride': [_p(main=(3, -4), off=(4, -4), astride=True, **k) for k in (
+        {}, dict(head=(0, 1)), dict(drop=-1), dict(drop=-2, lean=1), dict(drop=-1, lean=1, head=(0, 1)), dict(drop=-2, lean=2), dict(drop=-1, lean=2, head=(0, 1)))],
 }
 
 # From behind, everything is the front turned round, but a blow goes away from us: up the picture. (Written as the front
@@ -223,7 +232,7 @@ def pose(facing, column, build='medium'):
     b = BUILDS[build]
     name, frame = action(column)
     m = dict(dict(drop=0, lean=0, head=(0, 0), main=(0, 0), off=(0, 0), feet=((0, 0), (0, 0)), over='', under='',
-                  angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False), **{'side': SIDE, 'back': BACK, 'front': FRONT, 'quarter': QUARTER, 'away': AWAY}[facing][name][frame])
+                  angle=-80, shut=False, lie=0, kneel=False, turn=0, tuck=False, astride=False), **{'side': SIDE, 'back': BACK, 'front': FRONT, 'quarter': QUARTER, 'away': AWAY}[facing][name][frame])
     if name not in ('idle', 'walk', 'give'):
         m['drop'] += b.get('bend', 0)
     if m['turn'] and facing != 'side':  # over their head: the other side of them is towards us
@@ -328,6 +337,28 @@ def arm(c, p, which, clothes, skin):
     paint(c, hand, (glove[0], glove[1] - dim) if glove else bare, edge=False)
 
 
+# A leg over a horse's back, by what one sees of it: hip, knee, ankle (the upper left of the brush), and where its boot points. The far one is
+# behind the horse, all but from before and from behind.
+ASTRIDE = {'front': (((20, 32), (17, 35), (17, 38)), 0), 'back': (((20, 32), (17, 34), (16, 37)), 0), 'side': (((21, 32), (25, 35), (23, 38)), 1),
+           'quarter': (((20, 32), (22, 36), (19, 39)), 1), 'away': (((25, 32), (29, 34), (27, 38)), 1)}
+
+
+def astride(c, p, i, legs, boots):
+    (hip, knee, ankle), toe = ASTRIDE[p['facing']]
+    if p['facing'] in ASIDE and i:
+        return
+    flip = lambda q: (44 - q[0], q[1]) if p['facing'] not in ASIDE and p['feet'][i][0] > 23 else q  # his other flank
+    pts = [(hip[0] + p['lean'] // 2, hip[1] + p['drop']), (knee[0], knee[1] + p['drop'] // 2), ankle]
+    paint(c, limb([flip(q) for q in pts], 3) | limb([flip(q) for q in pts[:2]], 4 if p['facing'] in ASIDE else 3), legs)
+    x, y = flip(ankle)
+    s = np.zeros((CELL, CELL), bool)
+    s[y:y + 3, x:x + 3] = True
+    if toe:
+        s[y + 1 + (p['facing'] != 'away'):y + 3, x + 3] = True
+    paint(c, s, boots)
+    c.shade(s & ~move(s, 0, 1), 1)
+
+
 def leg(c, p, i, clothes):
     """A leg and its boot. i: 0 the main side's, 1 the other."""
     side, b = p['facing'] in ASIDE, p['build']
@@ -335,6 +366,8 @@ def leg(c, p, i, clothes):
     legs, boots = clothes.get('legs', ('timber', 2)), clothes.get('boots', BOOTS)
     far = 1 if (side and i == 1) or (not side and up > 1) else 0
     hips, w = b.get('waist', b['half']), legw(b)
+    if p['astride']:
+        return astride(c, p, i, legs, boots)
     if p['tuck'] and side:  # the knee drawn up before the chest
         paint(c, limb([(x - 7, GROUND - 4), (x + 1, GROUND - 9), (x, GROUND - 4)], 3), (legs[0], legs[1] - i))
     if p['kneel']:
@@ -401,6 +434,8 @@ def gown(p, clothes):
     extra, flare = SKIRTS[clothes.get('skirt')]
     if p['kneel'] and extra:
         extra = 3
+    if p['astride'] and extra:  # drawn up over their knees, as wide as the horse
+        extra, flare = min(extra, 4), flare + (p['facing'] != 'side') + .6
     sway = 0
     if p['action'] == 'walk' and extra:
         if p['facing'] not in ASIDE:

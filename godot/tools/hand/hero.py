@@ -36,7 +36,12 @@ def wave(p):
 
 def streams(p):
     """Whether they move fast enough for cloth to fly."""
-    return p['action'] in ('walk', 'sword', 'slam', 'hurt')
+    return p['action'] in ('walk', 'sword', 'slam', 'hurt') or (p['astride'] and p['frame'] > 1)
+
+
+def falls(p, over):
+    """How low a cloak hangs: `over` the ground by that much, or spread on the back of the horse under them."""
+    return p['hip'] + 4 if p['astride'] else min(p['hip'] + p['build']['leg'] + 1 - over, rig.GROUND - over)
 
 
 def scarf(c, p, when):
@@ -191,7 +196,7 @@ def cloak(ramp, tone, ragged=False, lining=None, cape=False, short=0, own=True):
 
     def draw(c, p, when):
         f, t, l, s = p['facing'], p['top'], p['lean'], wave(p)
-        base = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2) - short
+        base = falls(p, 2) - short * (not p['astride'])
         n = rig.CELL
         if f == 'front' and when == 'under':
             a = s(0, 1.4)
@@ -330,7 +335,7 @@ def mantle(c, p, when):
     """The crown's own: red cloth to the heels, a gold hem, open before them, and flying when they run. All it leaves to be
     seen from behind is the bag, which goes over it: they still have letters to bring."""
     f, t, l, s, n = p['facing'], p['top'], p['lean'], wave(p), rig.CELL
-    base, runs = min(p['hip'] + p['build']['leg'] - 1, rig.GROUND - 2), streams(p)
+    base, runs = falls(p, 2), streams(p)
     a, b = s(0, 1.4), s(1, 1.5)
 
     def cloth(pts, folds=(), edge=0):
@@ -378,7 +383,7 @@ def mantle(c, p, when):
 def half_cape(c, p, when):
     """The crown's red, off the shoulder the bag leaves free; a line of gold at its foot."""
     f, t, l, s, n = p['facing'], p['top'], p['lean'], wave(p), rig.CELL
-    base, runs = min(p['hip'] + p['build']['leg'] - 2, rig.GROUND - 3), streams(p)
+    base, runs = falls(p, 3), streams(p)
     a, b = s(0, 1.4), s(1, 1.5)
 
     def cloth(pts, folds=()):
@@ -2067,7 +2072,7 @@ def stretched(clothes, hands):
 
 def blown(p, rows):
     """Their hair as they run, seen from their side or half from it: its ends fly back a pixel, all but as a foot lands."""
-    if p['facing'] not in rig.ASIDE or p['action'] != 'walk' or p['frame'] % 3 == 0:
+    if p['facing'] not in rig.ASIDE or not (p['action'] == 'walk' and p['frame'] % 3 or p['astride'] and p['frame'] > 3):
         return rows
     long = lambda r: r.replace('.' + r.lstrip('.')[0], r.lstrip('.')[0] * 2, 1)
     return [long(r) if j >= len(rows) - 2 - p['frame'] % 3 and r[0] == '.' else r for j, r in enumerate(rows)]
@@ -2172,7 +2177,7 @@ def facts():
     every = lambda f, told: [told(rig.pose(f, i)) if rig.drawn(f, i) else None for i in range(rig.COLUMNS)]
     out = {
         'cell': rig.CELL, 'ground': rig.GROUND, 'facings': list(rig.EIGHT), 'table': rig.TABLE,
-        'drawn': {f: sum(rig.drawn(f, i) for i in range(rig.COLUMNS)) for f in rig.EIGHT},  # how many of a row's cells are: the first ones
+        'drawn': {f: [i for i in range(rig.COLUMNS) if rig.drawn(f, i)] for f in rig.EIGHT},  # which of a row's cells are
         'order': order,
         'weapon_first': {k: {f: arms.behind(k, f) for f in rig.EIGHT} for k in arms.BLOWS},
         'blow': arms.BLOWS,
