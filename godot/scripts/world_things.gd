@@ -552,7 +552,7 @@ func _ledgers() -> Dictionary:
 ## Which ledger E meets facing `cell`, "" for none: over the counter from Mirelle it is
 ## her they speak to, and she opens it herself when she has no other word for them (Talks.meet).
 func _ledger_at(cell: Vector2i) -> String:
-	if get_tree().get_nodes_in_group("npcs").any(func(who: Npc) -> bool: return not who.away and cell in Crowd.reached_on(who.data)):
+	if _served_over(cell):
 		return ""
 	var ledgers := _ledgers()
 	for kind: String in ledgers:
