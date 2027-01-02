@@ -1051,6 +1051,10 @@
    134,
    66
   ],
+  "shield/reed_mark": [
+   133,
+   65
+  ],
   "shield/kite": [
    132,
    64
@@ -1170,6 +1174,10 @@
   "armour": {
    "buckler": [
     167,
+    84
+   ],
+   "reed": [
+    168,
     84
    ],
    "kite": [
@@ -2040,6 +2048,10 @@
    "shield/buckler_mark": [
     144,
     118
+   ],
+   "shield/reed_mark": [
+    143,
+    116
    ],
    "shield/kite": [
     142,

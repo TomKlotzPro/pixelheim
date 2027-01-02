@@ -667,6 +667,32 @@
       {"kind": "fade", "to": "black", "seconds": 1.0, "t": 45.25},
       {"kind": "card", "text": "Forty-two lamps", "sub": "And one courier.", "t": 46.2}
     ],
+    "hearthstone": [
+      {"kind": "stage", "stage": "world", "map": "town", "folk": false, "hero": false, "zoom": 5, "camera": [22.2, 7.9]},
+      {"kind": "prop", "name": "hole", "family": "story", "piece": "hearth_hole", "cell": [22.3, 7.7], "over": true},
+      {"kind": "prop", "name": "stone", "family": "story", "piece": "hearthstone", "cell": [22.3, 7.75], "over": true},
+      {"kind": "actor", "name": "hero", "hero": true, "anim": "idle", "dir": "right", "cell": [20.8, 8.1], "over": true},
+      {"kind": "actor", "name": "maren", "villager": "maren", "anim": "idle", "dir": "left", "cell": [23.7, 8.1], "over": true},
+      {"kind": "fade", "to": "clear", "seconds": 0.5},
+      {"kind": "caption", "text": "Maren: \"You came. Good. Mind that beam, it's still warm.\"", "hold": 3.0},
+      {"kind": "caption", "text": "Maren: \"That's my hearthstone. I'm too old to lift it alone.\"", "hold": 3.0},
+      {"kind": "actor", "name": "hero", "anim": "give", "dir": "right"},
+      {"kind": "actor", "name": "maren", "anim": "give", "dir": "left"},
+      {"kind": "sound", "event": "shortcut_open"},
+      {"kind": "prop", "name": "stone", "from": [22.3, 7.75], "to": [22.3, 9.0], "seconds": 1.1},
+      {"kind": "strip", "strip": "smoke", "cell": [22.3, 8.0]},
+      {"kind": "wait", "seconds": 1.2},
+      {"kind": "actor", "name": "hero", "anim": "idle", "dir": "right"},
+      {"kind": "actor", "name": "maren", "anim": "idle", "dir": "left"},
+      {
+        "kind": "caption",
+        "text": "Under it, a tin box. In the tin, five letters, addressed in a young woman's hand. The fifth says only \"Morvax\".",
+        "hold": 5.0
+      },
+      {"kind": "caption", "text": "Maren: \"Leave those. They were never meant to be sent.\"", "hold": 3.0},
+      {"kind": "caption", "text": "\"Letters that aren't delivered are just paper,\" you say.", "hold": 3.4},
+      {"kind": "fade", "to": "black", "seconds": 0.5}
+    ],
     "hessa_bucket": [
       {"kind": "stage", "stage": "world", "map": "town", "folk": false, "hero": false, "zoom": 5, "camera": [9.8, 6.1]},
       {"kind": "actor", "name": "hero", "hero": true, "anim": "idle", "dir": "left", "cell": [11.8, 7.1]},

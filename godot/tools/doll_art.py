@@ -65,6 +65,7 @@ PAGE = ramp("fffaea f6e8c4 d8bd8c b99a6c")
 WOOD = ramp("d8a670 9c6c46 6e4838 452e30")
 IRON = ramp("eceaf0 b4b3c0 7f7d92 4c4862")
 SLATE = ramp("98a0b6 626a84 464a62 30304a")
+WOVEN, BOUND = ramp("e8de98 c9c270 a39c54 7b7643 555039"), ramp("dfac7b bd8356 97603f 6d3c40")
 TEAL = ramp("86c4c4 3f8389 2b5a66 1f3a48")
 COPPER = ramp("e0a070 a8623e 74402f 4a2a2a")
 GREEN = ramp("a2b878 66814e 47603e 2f4032")
@@ -2102,6 +2103,21 @@ def buckler(p):
     p.put({q for q in stroke([(148, 83), (151.6, 87), (155.6, 82)])}, RED[3], b)
 
 
+def reed(p):
+    """Marsh reeds over and under on a hoop, lashed to it at four points: the hero's own, as
+    tools/hand/icons_shields.py has it in the pack."""
+    hoop, m = cel(p, oval(151, 85, 17, 19), BOUND, turn=2), oval(151, 85, 13.4, 15.4)
+    p.put(near(m), INK, hoop)
+    for x, y in m:
+        across = ((x - 137) // 5 + (y - 69) // 5) % 2
+        along, end = ((y - 69) % 5, (x - 137) % 5) if across else ((x - 137) % 5, (y - 69) % 5)
+        p.put({(x, y)}, WOVEN[min((0, 1, 1, 2, 4)[along] + (end == 4) + ((x - 6, y + 4) not in m), 4)])
+    for a in (45, 135, 225, 315):
+        lash = oval(151 + 15.4 * math.cos(math.radians(a)), 85 + 17.2 * math.sin(math.radians(a)), 2.4, 2.4) & hoop
+        p.put(near(lash) & hoop, INK)
+        p.put(lash, WOVEN[0 if a > 180 else 1])
+
+
 def round_shield(p):
     """Planks in an iron hoop, and a boss over the fist."""
     outer = oval(151, 86, 20, 21)
@@ -2247,7 +2263,7 @@ def door(p):
 
 WEAPONS = {"sword": sword, "axe": axe, "hammer": hammer, "dagger": dagger, "bow": bow, "staff": staff, "wand": wand,
            "greatsword": greatsword, "spear": spear, "mace": mace, "rapier": rapier, "scythe": scythe, "crossbow": crossbow}
-SHIELDS = {"buckler": buckler, "kite": kite, "tower": tower, "round": round_shield, "heater": heater, "tome": tome, "door": door, "mantle": mantle}
+SHIELDS = {"buckler": buckler, "reed": reed, "kite": kite, "tower": tower, "round": round_shield, "heater": heater, "tome": tome, "door": door, "mantle": mantle}
 JADE, BLACK = ramp("b4dcb4 639c78 3f6c5e 284450"), ramp("9096aa 575c6e 3c3e50 272638")
 STEEL, NIGHT = ramp("dfe8f2 9db0c8 6c7f9c 455270"), ramp("8f9fd0 4a5d98 344070 22294e")
 FROST, SILK = ramp("fbfdff d6e3ee a8bdd4 7a90b0"), ramp("f0ecf8 c2b8de 958abc 645a8c")
@@ -2474,7 +2490,9 @@ def layers():
     for name, paint in WEAPONS.items():
         out["weapon/%s_metal" % name], out["weapon/%s_rest" % name] = split(held(paint, sparks if name == "wand" else None))
     for name, paint in SHIELDS.items():
-        out["shield/" + name], out["shield/%s_mark" % name] = split(held(paint))
+        dyed, kept = split(held(paint))
+        out.update({"shield/" + name: dyed} if dyed.getbbox() else {})  # the reeds keep their own colour
+        out["shield/%s_mark" % name] = kept
     return out
 
 

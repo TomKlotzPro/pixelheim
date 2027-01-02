@@ -198,7 +198,13 @@ func _story_talk(npc: Dictionary, box: DialogueBox) -> bool:
 	# hero who comes to her later, and her ask for the relics with them.
 	# Closing it gives the letters (Questing).
 	if npc["id"] == "elder" and Letters.tin_waits(GameState.progression):
-		npc = _saying(npc, Letters.tin_lines(Town.done_projects(GameState.settlement)))
+		var done := Town.done_projects(GameState.settlement)
+		# The stone lifted first, seen; her words after it.
+		if Letters.dig_spot(done).x >= 0 and not GameState.has_seen("hearthstone"):
+			box.free()
+			world.stage.play_story("hearthstone", talk.bind(npc))
+			return true
+		npc = _saying(npc, Letters.tin_lines(done))
 		# Her own ask comes with the letters: she says it.
 		if GameState.questing.tin_gives_relics():
 			npc["lines"] = npc["lines"] + [Quests.by_id(Relics.quest_id())["accepted"]]

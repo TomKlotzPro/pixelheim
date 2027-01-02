@@ -457,8 +457,7 @@
       "description": "Marsh reeds woven tight enough to turn a blade. Crafted, never sold.",
       "armor": 2,
       "slot": "offhand",
-      "tint": [0.7, 0.64, 0.36],
-      "shape": "buckler"
+      "shape": "reed"
     },
     "beast_cleaver": {
       "name": "Beast Cleaver",
