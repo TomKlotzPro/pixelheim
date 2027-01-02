@@ -30,7 +30,7 @@ const SUBJECTS := [
 ## The fields that open every run's line, in this order; the rest go by name.
 const HEAD := ["map", "cell", "hp", "gold", "save", "draws", "paused", "open", "night", "mobs"]
 ## The fields a run says while the title is up and no world is built.
-const UNDER_TITLE := ["cpu", "draws", "frames", "free", "gold", "mobs", "open", "overflow", "paced", "paused", "save", "tab", "titlebeat", "titleline", "titlescene", "top"]
+const UNDER_TITLE := ["cpu", "draws", "frames", "free", "gold", "mobs", "monkey", "open", "overflow", "paced", "paused", "save", "tab", "titlebeat", "titleline", "titlescene", "top"]
 
 ## The subjects' and the features' rows, read once (`table()`).
 static var _table: Array[Dictionary] = []

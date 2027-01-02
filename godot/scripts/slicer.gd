@@ -28,8 +28,13 @@ var _longest := {}
 ## kind -> all its units have taken so far, ms (what a drawing cost, part by
 ## part).
 var totals := {}
-## The clock, in ms: Time's by default, a test's own.
-var clock: Callable = func() -> float: return Time.get_ticks_usec() / 1000.0
+## The clock, in ms: Time's by default, a test's own; or so many at `each_look`,
+## for a run that must be the same each time and is no harness's (Monkey).
+var clock: Callable = func() -> float:
+	_looked += each_look
+	return _looked if each_look > 0.0 else Time.get_ticks_usec() / 1000.0
+static var each_look := 0.0
+static var _looked := 0.0
 ## What the last run spent, in ms (in units when `counted`), and how many
 ## units it ran.
 var spent := 0.0

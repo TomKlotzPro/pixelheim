@@ -61,6 +61,10 @@ func field_free() -> String:
 	return str(GameState.free_slot()) if flags.has("launch") else ""
 
 
+func field_monkey() -> String:
+	return Monkey.said
+
+
 func field_music() -> String:
 	return str(Sound.track) if world.foes.fled > 0 or HarnessFlags.given().has("music") else ""
 

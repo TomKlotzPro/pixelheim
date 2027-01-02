@@ -193,6 +193,7 @@ film |  | with lookbook: each shot filmed for a moment too
 --looks | <a,b> | with lookbook: each shot in each of the app's looks named, a folder each (PIX-227)
 --out | <dir> | with lookbook: where it saves (res://lookbook)
 --wait | <s> | hold the shot s seconds (an entrance still playing) | wait | 760
+--monkey | <seed:seconds> | somebody who presses everything for so many seconds of play, from where the other flags set the hero down, by dice of their own (Monkey): a MONKEY line for each thing that must never be (MonkeyWatch), with its second, what was open, the last twenty presses and the line that plays it again; tools/monkey.py plays many; the report adds monkey= | monkey | 761
 overflow |  | every piece of an open screen past the canvas, and the HUD's Next line and message plate (PIX-683), as OVERFLOW lines; the report adds overflow= (works headless) | overflow | 770
 footing |  | the report adds footing=: everything that stands on this map, its foot, its box and how much of it another one hides, as one JSON word (Footing; tools/footing.py lists what stands on what)
 music |  | the report adds music=, the track playing: ashnight while the Night of Ash runs, the place's after it (PIX-498)
