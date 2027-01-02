@@ -212,7 +212,9 @@
         ["basket_wool", 2, 5, 2],
         ["wheel_spinning", 4, 5],
         ["stool", 6, 5, 4],
-        ["table_wax", 2, 8]
+        ["table_wax", 2, 8],
+        ["table_tailor", 13, 7],
+        ["stand_tailor", 17, 7]
       ],
       "folk": [
         {

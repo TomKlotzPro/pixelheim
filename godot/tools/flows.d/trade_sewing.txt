@@ -1,0 +1,16 @@
+# Sewing (features/trade_sewing): Mira's table in her house, the scissors, the needle and the fitting, her three pieces and what each leaves in the village.
+# E at her table, with Bram's jacket asked for: it is under the hand as the bench opens.
+sewing-table | --map town_bees --at 14,8 --town-tier 4 --day 3 --hour 11:00 --tale sewing_1:make --keys w,e,wait | open=bench_screen bench=craft_bram_jacket.can.* | trade rooms screen
+# A coat cut along its chalk and sewn at one pace.
+sewing-coat | --map town_bees --at 14,8 --town-tier 4 --day 3 --hour 11:00 --seen tale:sewing_1 --bench sewing:3:oilskin_coat:bot | bench=held.oilskin_coat.epic.* | trade rooms screen
+sewing-still | --map town_bees --at 14,8 --town-tier 4 --day 3 --hour 11:00 --seen tale:sewing_1 --bench sewing:3:oilskin_coat:bot still | bench=held.oilskin_coat.epic.* | trade rooms screen
+# The elbow, leant on: then Mira asks after the lining, and the seal comes down.
+sewing-elbow | --map town --town-tier 4 --day 3 --hour 11:00 --goods bram_jacket:1 --tale sewing_1:make --talk-to villager_bram --keys e,wait,e,wait,e,wait | tale=sewing_1:judged.* | trade town story
+sewing-lining | --map town --town-tier 4 --day 3 --hour 11:00 --tale sewing_1:judged --talk-to settler_mira --keys e,wait,e,wait,e,wait,wait --wait 2.5 | open=trades_screen notebook=sewing.1.*Apprenticeship | trade town story screen
+# The stand beside the table: nothing on it before, one's own cloak after, in the keys' colours.
+sewing-stand-before | --map town_bees --at 17,8 --town-tier 4 --day 3 --hour 11:00 --walk u --keys e --wait 0.6 --lang en | plate=.*no.opinion.* | trade rooms
+sewing-stand | --map town_bees --at 17,8 --town-tier 4 --day 3 --hour 11:00 --seen tale:sewing_1 --cloak red,blue,letter --keys w,e,wait,wait,d,s,d,wait,e,wait,wait,e,wait | open=none cloak=blue.green.letter | trade rooms screen
+sewing-cloak | --map town_bees --at 17,8 --town-tier 4 --day 3 --hour 11:00 --seen tale:sewing_1 --own-cloak cut:bot --wait 30 | open=none cloak=red.blue.letter | trade rooms screen
+# Pip, in the same cloth; and Maren's quilt, in the grove.
+sewing-cape | --map town --town-tier 4 --day 3 --hour 11:00 --goods pip_cape:1 --seen tale:sewing_1 --tale sewing_2:make --talk-to kid_pip --keys e,wait,e,wait,e,wait | tale=.*sewing_2:judged.* | trade town story
+sewing-seen | --map town --at 13,8 --town-tier 4 --day 3 --hour 11:00 --seen tale:sewing_1,tale:sewing_2,tale:sewing_3 | traded=.*quilt.* | trade town

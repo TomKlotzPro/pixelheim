@@ -389,6 +389,12 @@ def draw(who, facing, pose):
         thing('r', 1)
     for x, y, rows in pose.get('more', ()):
         c.map(x, row(y + len(rows) - 1) - len(rows) + 1, rows, k)
+    mend = who.get('mend', {}).get(facing)
+    if mend:  # a patch: what they wear (`A`) is another cloth there, tone for tone, whatever the arm does
+        x, y, w, h, ramp = mend
+        was, yy, xx = C(who['A'][0], 0), *np.mgrid[0:c.h, 0:c.w]
+        m = (xx >= MID + x) & (xx < MID + x + w) & (yy >= neck + y + down) & (yy < neck + y + down + h) & (c.c // 8 == was // 8)
+        c.c = np.where(m, c.c - was + C(ramp, 0), c.c)
     c.c[FOOT + 1:] = -1
     c.softly()
     for x, y, rows in pose.get('air', ()):  # steam, a word, a note: no line round it

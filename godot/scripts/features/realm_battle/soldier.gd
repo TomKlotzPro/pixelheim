@@ -92,7 +92,7 @@ func _ready() -> void:
 ## Ours at a glance: over any heap, in the cloth the country flies, and down
 ## while they sit it out.
 func _raise_pennon() -> void:
-	var cloth := Realm.flag(GameState.settlement).get_slice("_", 0)
+	var cloth := Realm.cloth(GameState.settlement)
 	_pennon = AnimatedSprite2D.new()
 	_pennon.sprite_frames = WorldArt.frames("pennon", cloth, PENNON_FPS)
 	_pennon.centered = false

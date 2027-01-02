@@ -209,7 +209,7 @@ func _dress() -> void:
 		var part := HudArt.piece("hero/" + name, Vector2(spots[name][0], spots[name][1]))
 		part.texture = HeroDoll.own(part.texture, name, worn)
 		part.modulate = layer["tint"]
-		(_body if name.begins_with("body/") else _head).add_child(part)
+		(_body if name.begins_with("body/") or name.begins_with("cloak/") else _head).add_child(part)
 	_lids = _head.get_child(-1)
 	_lids.visible = false
 

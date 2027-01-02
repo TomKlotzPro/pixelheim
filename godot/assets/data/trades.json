@@ -207,8 +207,79 @@
         {"id": "own_weather", "name": "A Weather of One's Own", "line": "Showers, clearing later. Mostly over you.", "art": ["brew_things", "small_weather"]}
       ]
     },
-    {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
-    {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
+    {
+      "id": "farming",
+      "name": "Fields",
+      "teacher": "villager_bram",
+      "feeds": ["cooking", "sewing"],
+      "from": ["foraging"],
+      "tool": ["Bram's father's scythe", "A scythe set to your height", "A scythe, and Bram's good hat"],
+      "open": true,
+      "says": [
+        "You left the corner. My father left the corner.",
+        "You waited till she looked away. That's the trade. The rest is wool.",
+        "I've shown you all of it. The field does the rest, and takes the credit."
+      ],
+      "pieces": [
+        {"id": "wheat", "name": "Wheat", "art": ["wood_things", "trade_sheaf"]},
+        {"id": "wool", "name": "Wool", "art": ["field_things", "end_wool"]},
+        {"id": "flowers", "name": "Cornflowers", "art": ["field_things", "strip_2_1"]}
+      ],
+      "finds": [
+        {
+          "id": "quail",
+          "name": "The quail's tuft",
+          "line": "One tuft of the field, left standing. Six tenants. They pay in noise.",
+          "art": ["field_things", "quail"]
+        },
+        {
+          "id": "hare",
+          "name": "The hare's short cut",
+          "line": "Under the third rail. It's been there longer than the fence.",
+          "art": ["field_things", "hare_sit"]
+        },
+        {
+          "id": "burr",
+          "name": "What was in the fleece",
+          "line": "Three burrs, a button of Bram's, and a small snail who was asleep.",
+          "art": ["field_things", "find_fleece"]
+        }
+      ]
+    },
+    {
+      "id": "sewing",
+      "name": "Sewing",
+      "teacher": "settler_mira",
+      "feeds": [],
+      "from": ["smithing", "alchemy"],
+      "tool": ["Mira's second-best needle", "A thimble that fits", "Mira's scissors. Cloth only"],
+      "open": true,
+      "gesture": "res://scripts/features/trade_sewing/sewing_screen.gd",
+      "only_there": true,
+      "spoilt": "That one stays here. I'll say it was the cat. Again?",
+      "baths": [
+        {"id": "keen", "name": "Nettle"},
+        {"id": "fleet", "name": "Birch leaf"},
+        {"id": "leech", "name": "Madder"},
+        {"id": "packmule", "name": "Lanolin"},
+        {"id": "finisher", "name": "Oak gall"}
+      ],
+      "says": [
+        "He's leaned on it all week. It hasn't given. Neither has the fence.",
+        "He's asked me whether yours flies as well. I said only when nobody's looking.",
+        "Every house in the village, and I can't find where you joined them. That's all I had to teach."
+      ],
+      "finds": [
+        {
+          "id": "lining",
+          "name": "What was in Bram's lining",
+          "line": "A bit of paper with \"Ana\" on it, and nothing else. You sewed it back in.",
+          "art": ["sewing", "find_lining"]
+        },
+        {"id": "tooth", "name": "A wolf's tooth", "line": "It was still in the fur. It's on your side now.", "art": ["sewing", "find_tooth"]},
+        {"id": "hook", "name": "A fish hook", "line": "In the oilskin, where a thumb goes. It found yours.", "art": ["sewing", "find_hook"]}
+      ]
+    },
     {
       "id": "fishing",
       "name": "Fishing",

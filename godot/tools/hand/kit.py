@@ -161,6 +161,10 @@ PAINTBOX = {
     'russet':  ['3b2238', '5c2f3c', '86483c', 'ab6641', 'cb8c56', 'e6bd86'],  # the deer's summer coat (deer.py)
     'midnight': ['17173c', '222a5e', '323f86', '4e63ae', '8199d6', 'c3d3f2'],  # the sky a mage has cut a robe from (hero.py)
 }
+# the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
+# game to put one's own cloth and one's own thread there
+for _n in ('red', 'blue', 'lilac', 'umber', 'amber', 'tile', 'water', 'moss', 'midnight', 'thatch', 'jet'):
+    PAINTBOX[_n + '_cloak'] = PAINTBOX[_n + '_hem'] = PAINTBOX[_n]
 NAMES = list(PAINTBOX)
 RAMP = {n: i for i, n in enumerate(NAMES)}
 SIZE = np.array([len(PAINTBOX[n]) for n in NAMES])

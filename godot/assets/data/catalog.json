@@ -1241,6 +1241,33 @@
       "set": "oilskin",
       "grants": {"dexterity": 1}
     },
+    "bram_jacket": {
+      "name": "Bram's Jacket",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "With an elbow in it again. It smells of cheese, and of every fence in the village."
+    },
+    "pip_cape": {
+      "name": "A Small Cape",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "The same as yours, half the size. Tested for walls. Not for roofs."
+    },
+    "maren_quilt": {
+      "name": "A Piece from Every House",
+      "category": "quest",
+      "sprite": "ingot",
+      "weight": 0,
+      "value": 0,
+      "quest": true,
+      "description": "Every house in the village, and one square off a scarf. It's heavier than it looks."
+    },
     "oilskin_gloves": {
       "name": "Oilskin Gloves",
       "category": "apparel",

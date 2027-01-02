@@ -1,8 +1,17 @@
 {
- "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends. A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair. `stand`: the `order` and the `at` of the same clothes on an armour stand, nobody in them (tools/doll_stand.py).",
+ "about": "The hero of the Stats page (tools/doll_art.py). `order`: the layers from back to front, one that isn't in `at` isn't drawn; {head} and {body} are the names of the helmets' and armours' looks, {weapon} the item's sprite, {shield} its shape, 'none' with nothing worn, {hands} bare or glove, {feet} plain or boot. `tint`: the slot whose item's tint, lightened by `lighten`, is the layer's modulate. `at`: a layer's top left corner on the 427x240 page. `leads`: where the lines of the page's notes end, by what is worn. Not in the order: 'blink', both eyes shut, for a moment over any head. The body's '_wind' layer is all that moves in the wind: cloak and scarf's ends; {cloak}, {emblem} and {cape}: one's own cloak, in its place, what is sewn on it, and its shoulders but for who has plates there ('plated'). A head has a drawing more, '_braid', '_curls' or '_bun', for each haircut that shows under it. `dyes`: what each tone of the heads, the bare hands and the blink turns to in another skin or hair, and of the bodies and the bag in another cloth. `stand`: the `order` and the `at` of the same clothes on an armour stand, nobody in them (tools/doll_stand.py).",
  "order": [
   {
    "layer": "body/{body}_wind"
+  },
+  {
+   "layer": "cloak/{cloak}_wind"
+  },
+  {
+   "layer": "cloak/{cloak}_trim_wind"
+  },
+  {
+   "layer": "cloak/{emblem}_wind"
   },
   {
    "layer": "body/{body}_back"
@@ -14,6 +23,9 @@
   },
   {
    "layer": "body/{body}"
+  },
+  {
+   "layer": "cloak/{cape}_cape"
   },
   {
    "layer": "satchel"
@@ -28,6 +40,9 @@
   },
   {
    "layer": "body/{body}_arm"
+  },
+  {
+   "layer": "cloak/{cape}_cape_arm"
   },
   {
    "layer": "shield/{shield}_held",
@@ -303,46 +318,6 @@
   "satchel": [
    87,
    50
-  ],
-  "shield/none_held": [
-   146,
-   59
-  ],
-  "shield/orb_held": [
-   140,
-   49
-  ],
-  "shield/orb_mark": [
-   135,
-   43
-  ],
-  "shield/lamp_held": [
-   139,
-   78
-  ],
-  "shield/lamp_mark": [
-   145,
-   96
-  ],
-  "shield/jar_held": [
-   136,
-   77
-  ],
-  "shield/jar_mark": [
-   141,
-   101
-  ],
-  "hands/glove": [
-   81,
-   70
-  ],
-  "feet/plain": [
-   97,
-   141
-  ],
-  "feet/boot": [
-   96,
-   121
   ],
   "body/Human-Worker-Red_wind": [
    54,
@@ -888,6 +863,82 @@
    81,
    48
   ],
+  "cloak/own_wind": [
+   48,
+   30
+  ],
+  "cloak/own_trim_wind": [
+   49,
+   125
+  ],
+  "cloak/own_cape": [
+   98,
+   48
+  ],
+  "cloak/own_cape_arm": [
+   82,
+   48
+  ],
+  "cloak/letter_wind": [
+   71,
+   111
+  ],
+  "cloak/crown_wind": [
+   72,
+   111
+  ],
+  "cloak/flame_wind": [
+   72,
+   111
+  ],
+  "cloak/tower_wind": [
+   70,
+   111
+  ],
+  "cloak/feather_wind": [
+   70,
+   111
+  ],
+  "shield/none_held": [
+   146,
+   59
+  ],
+  "shield/orb_held": [
+   140,
+   49
+  ],
+  "shield/orb_mark": [
+   135,
+   43
+  ],
+  "shield/lamp_held": [
+   139,
+   78
+  ],
+  "shield/lamp_mark": [
+   145,
+   96
+  ],
+  "shield/jar_held": [
+   136,
+   77
+  ],
+  "shield/jar_mark": [
+   141,
+   101
+  ],
+  "hands/glove": [
+   81,
+   70
+  ],
+  "feet/plain": [
+   97,
+   141
+  ],
+  "feet/boot": [
+   96,
+   121
+  ],
   "weapon/sword_metal": [
    82,
    104
@@ -1389,8 +1440,188 @@
     "ae8862": "bea286",
     "523b38": "564343"
    }
+  },
+  "cloth": {
+   "blue": {
+    "f6a269": "c2c6b5",
+    "df8e80": "9bbee3",
+    "ee6a46": "86b4de",
+    "7a5a72": "58648e",
+    "521a30": "1e2a5c",
+    "c16e71": "6f94c5",
+    "c0392f": "4273b0",
+    "8a2636": "2d4c8a",
+    "9e6276": "627aac",
+    "67433a": "584e51",
+    "e0895e": "a0a69e",
+    "a87a5e": "8e8274",
+    "503737": "48393d",
+    "e8705a": "8ab4dc",
+    "f4a473": "c4c6b4",
+    "bc3640": "4270ae",
+    "67433d": "584e51",
+    "84263a": "2d4c8a",
+    "785a72": "58648e",
+    "9a6278": "627aac",
+    "501a30": "1e2a5c",
+    "db928d": "9ebee2",
+    "de8866": "a0a49d",
+    "603b39": "4d434a",
+    "c28063": "96928b",
+    "583938": "4a3e44",
+    "d8877c": "94b6de",
+    "e4603f": "7aa8d6",
+    "f29c66": "bcc0b1",
+    "b42f30": "3a68a6",
+    "7e2236": "28447e",
+    "664139": "564c50",
+    "965f76": "5e75a4",
+    "745872": "556088",
+    "4a1830": "1a2452",
+    "a4785e": "8c7e6f",
+    "4f3637": "47383c",
+    "da845e": "9ca099",
+    "5f3a37": "4c4248",
+    "dc6a6c": "8fb2da",
+    "eea27c": "c7c6b3",
+    "a03040": "4a70a6",
+    "654340": "594e50",
+    "722238": "28447e",
+    "735872": "556088",
+    "8e5f77": "5e75a4",
+    "481830": "1a2452",
+    "d38e99": "a1bce0",
+    "d08466": "a4a499",
+    "5c3a39": "4f4348",
+    "b87e62": "948e85",
+    "553838": "4a3d42",
+    "be7e61": "948e85",
+    "563838": "4a3d42"
+   },
+   "green": {
+    "f6a269": "c9c874",
+    "df8e80": "a4bf8e",
+    "ee6a46": "93b65c",
+    "7a5a72": "566e7c",
+    "521a30": "1b3a40",
+    "c16e71": "769d81",
+    "c0392f": "4c8247",
+    "8a2636": "2c5d48",
+    "9e6276": "618581",
+    "67433a": "5a4e3d",
+    "e0895e": "a6ae6a",
+    "a87a5e": "8d8a66",
+    "503737": "483c39",
+    "e8705a": "94b460",
+    "f4a473": "cac676",
+    "bc3640": "4c7e48",
+    "67433d": "5a4e3e",
+    "84263a": "2c5d48",
+    "785a72": "566e7c",
+    "9a6278": "618581",
+    "501a30": "1b3a40",
+    "db928d": "a4be91",
+    "de8866": "a6ac6a",
+    "603b39": "4f463a",
+    "c28063": "969b6a",
+    "583938": "4a413a",
+    "d8877c": "9bb789",
+    "e4603f": "86aa54",
+    "f29c66": "c2c270",
+    "b42f30": "437640",
+    "7e2236": "275440",
+    "664139": "584c3c",
+    "965f76": "5e7f7c",
+    "745872": "536b77",
+    "4a1830": "173438",
+    "a4785e": "8b8662",
+    "4f3637": "473a38",
+    "da845e": "a1a866",
+    "5f3a37": "4e4539",
+    "dc6a6c": "9ab468",
+    "eea27c": "ccc67a",
+    "a03040": "547e4c",
+    "654340": "5b4e3f",
+    "722238": "275440",
+    "735872": "536b77",
+    "8e5f77": "5e7f7c",
+    "481830": "173438",
+    "d38e99": "a8be96",
+    "d08466": "aaac6c",
+    "5c3a39": "50463b",
+    "b87e62": "939666",
+    "553838": "4a3f39",
+    "be7e61": "939666",
+    "563838": "4a3f39"
+   },
+   "plum": {
+    "f6a269": "dcb2a6",
+    "df8e80": "bca4cf",
+    "ee6a46": "b88cc0",
+    "7a5a72": "65597c",
+    "521a30": "33193f",
+    "c16e71": "947aa8",
+    "c0392f": "7a4c84",
+    "8a2636": "532c62",
+    "9e6276": "7a6592",
+    "67433a": "5f484c",
+    "e0895e": "bc9288",
+    "a87a5e": "997966",
+    "503737": "4b3639",
+    "e8705a": "b88ebe",
+    "f4a473": "dcb4a5",
+    "bc3640": "7a4e82",
+    "67433d": "5f484c",
+    "84263a": "532c62",
+    "785a72": "65597c",
+    "9a6278": "7a6592",
+    "501a30": "33193f",
+    "db928d": "bca5ce",
+    "de8866": "bc9487",
+    "603b39": "563f43",
+    "c28063": "a98277",
+    "583938": "50393e",
+    "d8877c": "b49cc9",
+    "e4603f": "ac80b6",
+    "f29c66": "d6aca1",
+    "b42f30": "6e4278",
+    "7e2236": "482656",
+    "664139": "5e464b",
+    "965f76": "73628a",
+    "745872": "615777",
+    "4a1830": "2c1638",
+    "a4785e": "967862",
+    "4f3637": "4a3638",
+    "da845e": "b68e82",
+    "5f3a37": "543d42",
+    "dc6a6c": "b690ba",
+    "eea27c": "dab4a3",
+    "a03040": "7c5484",
+    "654340": "5f484c",
+    "722238": "482656",
+    "735872": "615777",
+    "8e5f77": "73628a",
+    "481830": "2c1638",
+    "d38e99": "bba6cc",
+    "d08466": "be9688",
+    "5c3a39": "563f43",
+    "b87e62": "a48071",
+    "553838": "4f393c",
+    "be7e61": "a48071",
+    "563838": "4f393c"
+   }
   }
  },
+ "plated": [
+  "Warrior-Scaled",
+  "Warrior-Gilded",
+  "Guard-Dawn",
+  "Guard-Crown",
+  "Warrior-Blackiron",
+  "Guard-Runic",
+  "Guard-Warden",
+  "Guard-Knight"
+ ],
  "stand": {
   "order": [
    {

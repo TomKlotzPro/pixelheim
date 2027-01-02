@@ -767,6 +767,33 @@ def table_wax(frame):
     return c, at
 
 
+def table_tailor():
+    """Where one learns to sew (features/trade_sewing/): half a cloak in chalk on it, her scissors, and everything else pushed to one end."""
+    c, yy, xx, cx, y1 = piece(3, 1, 16)
+    for x in (4, 42): leg(c, x, 20, y1, 4, 'timber', 2)
+    c.rect(6, y1 - 5, 44, y1 - 4, C('timber', 2)); c.rect(6, y1 - 5, 44, y1 - 5, C('timber', 3)); c.rect(5, 21, 45, 22, C('timber', 0))
+    top(c, 2, 9, 47, 17, 43, 3, 'timber', 3, (14, 22)); worn(c, 2, 47, 17, 9)
+    c.rect(5, 10, 31, 16, C('ivory', 4)); c.rect(5, 10, 31, 10, C('ivory', 5)); c.rect(5, 16, 31, 20, C('ivory', 3)); c.rect(5, 20, 31, 20, C('ivory', 1)); c.rect(31, 11, 31, 20, C('ivory', 2))
+    for x, y in ((8, 16), (9, 14), (11, 13), (13, 12), (16, 11), (18, 11), (20, 11), (23, 12), (25, 13), (27, 14), (28, 16)): c.dot(x, y, C('woad', 3))
+    lay(c, lambda n: n.map(14, 13, ['rr.....', 'r.r44..', 'rrr3444', 'r.r33..', 'rr.....'], {'r': C('madder', 3), '4': C(IRON, 5), '3': C(IRON, 3)}), line=('timber', 0))
+    lay(c, lambda n: n.map(34, 6, ['ttttt', 'bbbbb', 'bBBbb', 'bbbbb', 'ttttt'], {'t': C('hide', 4), 'b': C('woad', 3), 'B': C('woad', 4)}), line=('timber', 0))
+    lay(c, lambda n: n.map(40, 8, ['ttttt', 'bbbbb', 'bBBbb', 'bbbbb', 'ttttt'], {'t': C('hide', 4), 'b': C('straw', 3), 'B': C('straw', 4)}), line=('timber', 0))
+    lay(c, lambda n: n.map(37, 13, ['.w.w..', 'rrRrr.', 'rRrrrr', '.rrrr.'], {'w': C('ivory', 5), 'r': C('madder', 3), 'R': C('madder', 4)}), line=('timber', 0))
+    return stand(c, 3, 1)
+
+
+def stand_tailor():
+    """Somebody with no arms and no opinion: she tries everything on it first. The scarf on it is red, and waits."""
+    c, yy, xx, cx, y1 = piece(1, 1, 27)
+    c.rect(cx, 26, cx + 1, y1 - 2, C('timber', 3)); c.rect(cx + 1, 26, cx + 1, y1 - 2, C('timber', 1))
+    for x0, x2 in ((cx, cx - 6), (cx + 1, cx + 7)): c.line(x0, y1 - 4, x2, y1, C('timber', 3))
+    c.line(cx, y1 - 3, cx, y1, C('timber', 2)); c.map(cx - 1, 2, ['.44.', '4543', '.33.', '.32.', '.32.'], {q: C('timber', int(q)) for q in '2345'})
+    half = np.where(yy < 11, 4 + (yy - 7) * .8, np.where(yy < 18, 7.2 - (yy - 11) * .35, 4.8 + (yy - 18) * .36)); body = (yy >= 7) & (yy <= 27) & (np.abs(xx - cx - .5) <= half); f = (xx - cx - .5) / 7.5
+    c.fill(body, 'ivory', np.where(f < -.5, 5, np.where(f < .15, 4, np.where(f < .55, 3, 2)))); c.fill(body & (yy == 27), 'ivory', 1); c.fill(body & (xx == cx) & (yy % 3 > 0), 'ivory', 2); c.fill(body & (yy == 18), 'ivory', 2)
+    lay(c, lambda n: n.map(cx - 6, 7, ['.rRRRRRRrr..', 'rRRrrrrrRRr.', '.rrrrrrrrr..', '..rRr.......', '..rRr.......', '..rRr.......', '..rrr.......', '..r.r.......'], {'r': C('madder', 3), 'R': C('madder', 4)}), line=('madder', 0))
+    return stand(c, 1, 1)
+
+
 def bed_weaver():
     """Nothing is thrown away here: the blanket is the ends of every cloth she ever sold, in the order she sold them."""
     c, y1, x1 = bed_frame(10)
@@ -838,7 +865,7 @@ def miras():
     hive, facts = hang([hive_glass(i) for i in range(4)], 2, fps=3)
     return {'loom_great': stand([one[0] for one in looms], 5, 2, flame=looms[0][1], flame2=looms[0][2], reach=92), 'skeins': hang(skeins(), 4), 'hive_glass': (hive, dict(facts, panes=[8, 11, 22, 16])), 'window_mira': window_mira(), 'pheasant': pheasant(),
             'hearth_skep': stand([hearth_skep(i) for i in range(4)], 2, 1, flame=[17, 38], burns='hearth'), 'vats': stand([vats(i) for i in range(4)], 3, 1, flame=[13, 34], burns='fire', steam=[13, 17]), 'wheel_spinning': wheel_spinning(),
-            'table_wax': stand([c for c, _ in wax], 3, 1, flame=wax[0][1]), 'bed_weaver': bed_weaver(), 'covers_weaver': covers_weaver(), 'basket_wool': basket_wool(), 'banners': banners(), 'rug_rags': rug_rags()}
+            'table_wax': stand([c for c, _ in wax], 3, 1, flame=wax[0][1]), 'bed_weaver': bed_weaver(), 'covers_weaver': covers_weaver(), 'basket_wool': basket_wool(), 'banners': banners(), 'rug_rags': rug_rags(), 'table_tailor': table_tailor(), 'stand_tailor': stand_tailor()}
 
 
 # ---- Bram's: one tidy room, and a meadow for a ceiling
