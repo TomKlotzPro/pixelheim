@@ -144,6 +144,11 @@ window.pixelheimArgs = %s;
   timed(window.AudioBuffer && AudioBuffer.prototype, "getChannelData", "audioCopy");
   timed(window.AudioBuffer && AudioBuffer.prototype, "copyToChannel", "audioCopy");
   timed(window.IDBObjectStore && IDBObjectStore.prototype, "put", "save");
+  const grow = WebAssembly.Memory.prototype.grow;
+  WebAssembly.Memory.prototype.grow = function (pages) {
+    play.heap = this;
+    return grow.call(this, pages);
+  };
   timed(WebAssembly.Memory.prototype, "grow", "memoryGrown");
   // What the game copied last: a hero's code, a problem's note (`look` puts it in a file).
   if (navigator.clipboard) navigator.clipboard.writeText = (text) => Promise.resolve(void (play.copied = text));
@@ -494,6 +499,7 @@ class Session:
                 with open(os.path.join(folder, "copied.txt"), "w") as file:
                     file.write(copied)
             return {"shot": shot, **self.state(), "errors": [line if n == 1 else "%s (x%d)" % (line, n) for line, n in counted.items()],
+                    "heapMB": self.page.evaluate("window.pixelheimPlay.heap ? Math.round(window.pixelheimPlay.heap.buffer.byteLength / 1048576) : 0"),
                     "webgl": webgl, **({"copied": os.path.abspath(file.name)} if copied else {})}
         if command == "hello":  # `start`'s: whose session it is (the pid every answer carries)
             return {}

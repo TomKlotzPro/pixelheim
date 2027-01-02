@@ -157,3 +157,17 @@ func test_one_calls_its_pack() -> void:
 	pack[1].peace.wake()
 	assert_eq(pack.map(func(foe: Enemy) -> float: return foe.peace.comes_in), [EnemyPeace.BREATH, INF, 2 * EnemyPeace.BREATH], "a breath apart")
 	assert_eq(pack.map(func(foe: Enemy) -> String: return foe.peace.pose), ["idle", "idle", "idle"], "on their feet")
+
+
+## A boss is met alone: whoever of a pack was at the hero's heels turns back,
+## but for one they have just struck.
+func test_a_pack_turns_back_before_a_boss() -> void:
+	var world := _world(MapData.load_by_id("overworld"))
+	var pack: Array = _packs(world, false)[0][1]
+	for foe: Enemy in pack:
+		foe.enter(EnemyState.CHASE)
+		foe.hunting = true
+	pack[0].route.bound_until = INF
+	world.foes._met_alone()
+	for foe: Enemy in pack:
+		assert_eq(foe.state, EnemyState.CHASE if foe == pack[0] else EnemyState.HOMEWARD)
