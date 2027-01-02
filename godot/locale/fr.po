@@ -2974,7 +2974,7 @@ msgstr "Vos pieds aimeraient partir. Peu importe où."
 
 #: assets/data/brewing.json
 msgid "Your herb, then the reed. The bubbles ask for the third: they go the colour of what they'd like."
-msgstr "Votre herbe, puis le roseau. Les bulles réclament la troisième : elles prennent la couleur de ce qui leur ferait plaisir."
+msgstr "Votre herbe, puis le roseau. Les bulles réclament la troisième : elles prennent la couleur de leur envie."
 
 #: assets/data/brewing.json
 msgid "Your shadow's only just come round the corner."
@@ -29089,7 +29089,7 @@ msgid "Ask it. Start where the ore shows."
 msgstr "Interrogez-la. Commencez là où le minerai affleure."
 
 #: assets/data/mining.json
-msgid "Down!"
+msgid "Back!"
 msgstr "Reculez !"
 
 #: assets/data/mining.json
@@ -47161,6 +47161,10 @@ msgid "Dead again!"
 msgstr "Encore raté !"
 
 #: assets/data/tale_den.json
+msgid "Down!"
+msgstr "Reculez !"
+
+#: assets/data/tale_den.json
 msgid "Find the four of them"
 msgstr "Trouvez-les tous les quatre"
 
@@ -58357,6 +58361,10 @@ msgid "Not possible right now."
 msgstr "Impossible pour l'instant."
 
 #: scripts/counters/craft_tab.gd
+msgid "That one waits for a seal you haven't got."
+msgstr "Pour ça, il faut un sceau que vous n'avez pas encore."
+
+#: scripts/counters/craft_tab.gd
 msgid "craft it"
 msgstr "fabriquer"
 
@@ -63997,8 +64005,8 @@ msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr "Cela entame ce que demande « %s » (%s). Recommencez pour confirmer."
 
 #: scripts/state/questing.gd
-msgid "The story needs it: %s (%s). Do it again to spend it anyway."
-msgstr "L'histoire en a besoin : %s (%s). Recommencez pour dépenser quand même."
+msgid "The story needs it: %s (%s). Do it again to go ahead."
+msgstr "L'histoire en a besoin : %s (%s). Recommencez pour confirmer."
 
 #: scripts/state/quests.gd
 msgid "%s, from %s."
@@ -64658,7 +64666,7 @@ msgstr "Un vrai repos : XP en prime pendant %d combats."
 
 #: scripts/state/upkeep.gd
 msgid "That foe was level %d and you are level %d: win some smaller fights first."
-msgstr "Votre adversaire était niveau %d, et vous niveau %d : gagnez d'abord quelques combats plus petits."
+msgstr "Niveau %d contre niveau %d : gagnez d'abord quelques combats plus petits."
 
 #: scripts/state/upkeep.gd
 msgid "The bottle is full again."

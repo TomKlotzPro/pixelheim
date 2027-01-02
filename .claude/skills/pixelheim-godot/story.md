@@ -164,3 +164,4 @@ A harness run plays none of this unless asked (`verify.md` has the rest):
 | Bram on the road | `--companion with` |
 | what somebody says | `--talk-to <id>`, after `--deed`, `--chose`, `--delivered` or `--taken` |
 | the dragon's traces | `remembers` |
+- Foes still lying beaten count when somebody asks for them (`Questing._lying`). The relics, followed, lead as the story does (`Bearing.active`).

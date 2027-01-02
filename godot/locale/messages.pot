@@ -29089,7 +29089,7 @@ msgid "Ask it. Start where the ore shows."
 msgstr ""
 
 #: assets/data/mining.json
-msgid "Down!"
+msgid "Back!"
 msgstr ""
 
 #: assets/data/mining.json
@@ -47161,6 +47161,10 @@ msgid "Dead again!"
 msgstr ""
 
 #: assets/data/tale_den.json
+msgid "Down!"
+msgstr ""
+
+#: assets/data/tale_den.json
 msgid "Find the four of them"
 msgstr ""
 
@@ -58357,6 +58361,10 @@ msgid "Not possible right now."
 msgstr ""
 
 #: scripts/counters/craft_tab.gd
+msgid "That one waits for a seal you haven't got."
+msgstr ""
+
+#: scripts/counters/craft_tab.gd
 msgid "craft it"
 msgstr ""
 
@@ -63997,7 +64005,7 @@ msgid "That uses what %s needs (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/questing.gd
-msgid "The story needs it: %s (%s). Do it again to spend it anyway."
+msgid "The story needs it: %s (%s). Do it again to go ahead."
 msgstr ""
 
 #: scripts/state/quests.gd
