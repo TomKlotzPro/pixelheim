@@ -15,7 +15,7 @@ const HUSKY := Vector2i(30, 39)
 const POLE := Vector2i(24, 39)
 ## The foot of the crag at the head of the pass and of the fall frozen on it, and
 ## the hot water under it: its middle and its near side.
-const FALLS_FOOT := Vector2(624, 92)
+const FALLS_FOOT := Vector2(604, 92)
 const SPRING_FOOT := Vector2(624, 144)
 ## The hand of stone out of the lake's ice, and how much of the arm shows through it.
 const HAND := Vector2i(43, 23)
@@ -30,12 +30,11 @@ const MARKS_FPS := 2.5
 const MARKS := "gate_marks"
 ## What is left of the wall it stood in, on either hand: the foot of the post still
 ## up, and how far from it lies the length of lintel that came down.
-const RUINS := {"ruin_west": [Vector2(344, 254), -34.0], "ruin_east": [Vector2(600, 254), 40.0]}
-## The cells it all stands on: what one may look at first (box_at); the last is
-## the one between the eastern ruin and its firs, which nobody could leave.
-const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(41, 24, 1, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4), Rect2i(18, 15, 5, 1), Rect2i(36, 15, 6, 1), Rect2i(40, 14, 1, 1)]
+const RUINS := {"ruin_west": [Vector2(344, 254), -34.0], "ruin_east": [Vector2(584, 222), 40.0]}
+## The cells it all stands on: what one may look at first (box_at).
+const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(41, 24, 1, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 9, 4), Rect2i(18, 15, 5, 1), Rect2i(35, 13, 6, 1)]
 ## Where nothing grows: round them, behind them, and before the tent's door.
-const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(30, 34, 5, 2), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9), Rect2i(17, 14, 7, 2), Rect2i(35, 14, 8, 2)]
+const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(30, 34, 5, 2), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 10, 9), Rect2i(17, 14, 7, 2), Rect2i(34, 12, 8, 2)]
 const RIPPLE_FPS := 2.5
 ## The water's own glow by night, and where it smokes.
 const WARMTH := Color(0.3, 0.85, 0.75)

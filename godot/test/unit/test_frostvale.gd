@@ -17,6 +17,25 @@ func test_it_stands_on_open_ground_and_closes_no_way() -> void:
 		assert_true(still.has(cell) or cell in Frostvale.taken(), "%s is shut in" % cell)
 
 
+## The crown's company waits for its fight on this map, leaves a post there and
+## sends the pack back up: none of them in a crag or a ruin.
+func test_the_camp_keeps_its_ground() -> void:
+	var map := MapData.load_by_id(Frostvale.MAP)
+	for camp: Dictionary in Realm.camps():
+		if camp["mapId"] != map.id:
+			continue
+		var theirs := Packs.stands(map, camp["away"])
+		for spawn: Dictionary in Bestiary.spawns_on(map.id):
+			theirs.append_array(Packs.stands(map, spawn))
+		theirs.append(Battles.captains_cell(camp["id"]))
+		for who: Array in Battles.of(camp["id"])["who"]:
+			theirs.append(Battles.captains_cell(camp["id"]) + Vector2i(int(who[0]), int(who[1])))
+		for one: Dictionary in camp["post"] + camp["keepers"]:
+			theirs.append(Vector2i(one["x"], one["y"]))
+		for cell: Vector2i in theirs:
+			assert_does_not_have(Frostvale.taken(), cell)
+
+
 ## Every cell one may walk to from the map's spawn, the `shut` ones shut.
 func _walked(map: MapData, shut: Array[Vector2i]) -> Dictionary:
 	var seen := {map.spawn: true}
