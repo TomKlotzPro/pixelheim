@@ -6449,6 +6449,10 @@ msgid "Animals live round Pixelheim now, more with each age: hens and chicks pec
 msgstr "Des animaux vivent désormais autour de Pixelheim, plus nombreux à chaque époque : poules et poussins qui picorent dans les cours, moutons sur le pré de l'est, cochons dans leur enclos près du champ, vaches et taureau le long de la rivière ; ils flânent le jour et dorment là où ils se trouvent la nuit"
 
 #: assets/data/changelog.json
+msgid "Anselm has mapped this sea eleven hundred times, and his own isle is never where he put it. He has suspected the sea, his ruler and his wife. Borrow his oar, and scratch where the goats are looking"
+msgstr "Anselme a dessiné cette mer onze cents fois, et sa propre île n'est jamais là où il l'avait mise. Il a soupçonné la mer, sa règle et sa femme. Prenez sa rame, et grattez là où regardent les chèvres"
+
+#: assets/data/changelog.json
 msgid "Answer \"Come home.\" for the festival ending or \"Stay with them.\" for the lanterns ending, each with its own tour of the village and new credits"
 msgstr "Répondez « Rentrez à la maison. » pour la fin de la fête, ou « Restez avec eux. » pour celle des lanternes, chacune avec sa visite du village et un nouveau générique"
 
@@ -7529,6 +7533,10 @@ msgid "Edged in Light"
 msgstr "Bordés de lumière"
 
 #: assets/data/changelog.json
+msgid "Eight Isles, No Address"
+msgstr "Huit îles sans adresse"
+
+#: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
 msgstr "Huit nouveaux objets, dont cinq qui ne peuvent QUE se fabriquer, jamais s'acheter : de la Targe de roseaux à la Cotte d'écailles"
 
@@ -8295,6 +8303,10 @@ msgstr "Page blanche"
 #: assets/data/changelog.json
 msgid "Fresh Tools"
 msgstr "Outils neufs"
+
+#: assets/data/changelog.json
+msgid "From eight to midnight the boats of the night market tie up together at the Isle of Lanterns. Money is no use there: you pay with a story, and every one of them is something you did"
+msgstr "De huit heures à minuit, les bateaux du marché de nuit s'amarrent ensemble à l'île aux Lanternes. L'argent n'y sert à rien : on paie avec une histoire, et chacune est une chose que vous avez faite"
 
 #: assets/data/changelog.json
 msgid "From the Ashes"
@@ -9733,6 +9745,10 @@ msgid "Nobody bars your way in a crowd any more: keep walking, and you slip past
 msgstr "Dans la foule, plus personne ne vous barre la route : continuez d'avancer, et vous vous faufilez"
 
 #: assets/data/changelog.json
+msgid "Nobody lives on the Far Isle, but it has a post box, and somebody rows out of the haze every day to empty it. In nine years there has never been anything in it"
+msgstr "Personne n'habite l'île lointaine, mais elle a une boîte aux lettres, et quelqu'un vient la relever tous les jours, à la rame, de l'autre côté de la brume. En neuf ans, il n'y a jamais rien eu dedans"
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr "Les nœuds à votre portée brillent. Les apprendre semble toujours aussi définitif que ça l'est."
 
@@ -9869,6 +9885,10 @@ msgid "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk 
 msgstr "Odo, Hilda, Vex et Sela vous accueillent d'un mot sur ce que vous avez fait, et les gens ont leur avis sur la pluie et sur la nuit"
 
 #: assets/data/changelog.json
+msgid "Of an evening the young puffins of the Stacks leave home and walk towards the wrong light. Signe has a box that holds ten. At dawn you throw them off the cliff, which is all they wanted"
+msgstr "Le soir, les petits macareux des Rochers quittent la maison et marchent vers la mauvaise lumière. Signe a une caisse où il en tient dix. À l'aube, vous les jetez de la falaise, et c'est tout ce qu'ils demandaient"
+
+#: assets/data/changelog.json
 msgid "Oilskin"
 msgstr "Ciré"
 
@@ -9981,6 +10001,10 @@ msgid "On clear nights the Frostgate has its northern lights: green and violet c
 msgstr "Par nuit claire, la Porte-Givre a ses aurores boréales : de grands rideaux verts et violets glissent sur la neige et brillent plus encore dans le lac gelé."
 
 #: assets/data/changelog.json
+msgid "On the Isle of Lost Letters the sea gives back the post it took. Pick it up between two waves, have Constance weigh it, and carry it, fifty years late, to people who had stopped waiting"
+msgstr "Sur l'île des Lettres perdues, la mer rend le courrier qu'elle a pris. Ramassez-le entre deux vagues, faites-le peser par Constance, et portez-le, avec cinquante ans de retard, à des gens qui ne l'attendaient plus"
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr "Pendant la Nuit des Cendres, un message se place au-dessus de la ligne Objectif au lieu de la cacher : la touche à presser reste en vue ; ailleurs, les deux se relaient"
 
@@ -10019,6 +10043,10 @@ msgstr "Pendant la Nuit des Cloches, Sela apporte un bol de bouillon à qui tien
 #: assets/data/changelog.json
 msgid "On the Night of Bells, the well and the burning roofs now show E and answer from any cell beside them, as on the Night of Ash"
 msgstr "Pendant la Nuit des Cloches, le puits et les toits en feu affichent désormais E et répondent depuis n'importe quelle case voisine, comme pendant la Nuit des Cendres"
+
+#: assets/data/changelog.json
+msgid "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast"
+msgstr "Sur l'île qui fume, Vesna vous apprend le verre : le cueillir, le tourner, souffler, choisir sa couleur. Ce que vous faites s'accroche chez vous, au village ou en haut de votre mât"
 
 #: assets/data/changelog.json
 msgid "On the first night the fires eat what they stand on: flames come up through the roofs, and a roof you save keeps its holes"
@@ -11145,6 +11173,10 @@ msgid "Sharpened Steel"
 msgstr "Acier affûté"
 
 #: assets/data/changelog.json
+msgid "She sails with the keys you walk with, and with the wind: have it at your back and she flies. Run her in to any shore and step out; her sail is rolled up while you are gone. Your animal takes the bow, and nobody was asked"
+msgstr "Il se mène avec les touches de la marche, et avec le vent : prenez-le dans le dos et il file. Accostez où vous voulez et descendez ; la voile se roule en vous attendant. Votre animal prend la proue, et n'a demandé à personne"
+
+#: assets/data/changelog.json
 msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
 msgstr "Les trophées rangés s'accrochent au mur de la maison avec leur propre image et le mur suit l'étagère aussitôt, un héros qui monte contre une souche la contourne, et la plaisanterie de Sela sur la tente passe dans sa conversation au lieu de l'encart du réveil"
 
@@ -11203,6 +11235,10 @@ msgstr "Six nouveaux emplacements d'équipement : casque, gants, bottes, colli
 #: assets/data/changelog.json
 msgid "Six new sounds: the clink of equipping steel, a chest's creak and shine, the fast-travel rush, a skill settling into the mind, the anvil's answer, and the growl of something noticing you"
 msgstr "Six nouveaux sons : le tintement de l'acier qu'on équipe, le grincement et l'éclat d'un coffre, l'élan du voyage rapide, une compétence qui s'ancre dans l'esprit, la réponse de l'enclume et le grognement de quelque chose qui vous a repéré"
+
+#: assets/data/changelog.json
+msgid "Six pirates have retired to Port Slippers. They play bowls, the jack is a pig who is asleep, and they are one short"
+msgstr "Six pirates ont pris leur retraite à Port-Pantoufle. On y joue aux boules, le cochonnet est un cochon qui dort, et il manque quelqu'un"
 
 #: assets/data/changelog.json
 msgid "Six recipes, from a humble health potion to a full elixir"
@@ -11391,6 +11427,10 @@ msgstr "Le son revient"
 #: assets/data/changelog.json
 msgid "Sounds are never quite the same twice, a little higher or lower, louder or softer; a flurry of hits sounds as one, and footsteps are softer, left foot and right"
 msgstr "Les sons ne sont jamais tout à fait les mêmes, un peu plus aigus ou plus graves, plus forts ou plus doux ; une volée de coups sonne d'un seul bloc, et les pas sont plus discrets, pied gauche, pied droit"
+
+#: assets/data/changelog.json
+msgid "South of the bay lies the Offing: open water as far as the haze, eight isles that go on your chart as you find them, dolphins who race whoever keeps going, and reefs, which don't"
+msgstr "Au sud de la baie s'étend le Large : de l'eau jusqu'à la brume, huit îles qui rejoignent votre carte à mesure que vous les trouvez, des dauphins qui font la course avec qui ne s'arrête pas, et des récifs, qui ne la font pas"
 
 #: assets/data/changelog.json
 msgid "Space no longer swings your sword as you close a conversation, and I closes the pack for good"
@@ -13441,6 +13481,10 @@ msgid "The sea has a bottom now: sand, weed and stones in the shallows, a long s
 msgstr "La mer a un fond, désormais : sable, algues et pierres près du bord, longue houle au large. Les bateaux s'y reflètent, l'orage la blanchit, et de loin en loin, quelque chose de grand passe là‑bas"
 
 #: assets/data/changelog.json
+msgid "The sea has its weather, its swell and its nights, a lamp at the mast and a buoy that rings when you brush it. Close the game out there and you wake on the last shore, with the boat beside it"
+msgstr "La mer a son temps, sa houle et ses nuits, une lampe au mât et une bouée qui tinte quand on la frôle. Quittez le jeu au large, et vous vous réveillerez au dernier rivage, le bateau juste à côté"
+
+#: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr "La mer monte sur la plage vague après vague et se retire en dentelle d'écume, chaque bout de rivage un peu plus tôt ou plus tard que le suivant"
 
@@ -14165,6 +14209,10 @@ msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wid
 msgstr "Sous terre, la Lanterne en fer-blanc et la Lanterne de Liane éclairent environ deux fois plus large et plus fort, toujours moins qu'une torche"
 
 #: assets/data/changelog.json
+msgid "Undertow is a village at the bottom of the sea, and twice a day the sea goes out of it. Walk its streets, shut its windows, and be gone when the bell rings"
+msgstr "Sous-la-Vague est un village au fond de la mer, et deux fois par jour la mer en sort. Marchez dans ses rues, fermez ses fenêtres, et soyez ailleurs quand la cloche sonne"
+
+#: assets/data/changelog.json
 msgid "Unfrozen"
 msgstr "Dégelé"
 
@@ -14731,6 +14779,10 @@ msgstr "LIBRE À VOUS DE PASSER : E passe à la ligne suivante et Échap mène
 #: assets/data/changelog.json
 msgid "You Stayed"
 msgstr "Vous restez"
+
+#: assets/data/changelog.json
+msgid "You can have a boat of your own. Once the Tidecaller is beaten, ask Brin the harbourmaster at Saltmere about the one that has been sold four times and is back by breakfast: no mast, no sail, one oar, and the rest is yours to find"
+msgstr "Vous pouvez avoir un bateau à vous. Une fois l'Appelle-Marée battu, demandez à Brin le maître de port, à Saltmere, celui qu'on a vendu quatre fois et qui rentre toujours avant le petit déjeuner : ni mât ni voile, une seule rame, et le reste est à trouver"
 
 #: assets/data/changelog.json
 msgid "You can now fish by Pixelheim's bridge, on the Deepwood lake shore and at a Mirefen pool, and each has catches of its own"

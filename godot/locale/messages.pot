@@ -6449,6 +6449,10 @@ msgid "Animals live round Pixelheim now, more with each age: hens and chicks pec
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Anselm has mapped this sea eleven hundred times, and his own isle is never where he put it. He has suspected the sea, his ruler and his wife. Borrow his oar, and scratch where the goats are looking"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Answer \"Come home.\" for the festival ending or \"Stay with them.\" for the lanterns ending, each with its own tour of the village and new credits"
 msgstr ""
 
@@ -7529,6 +7533,10 @@ msgid "Edged in Light"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Eight Isles, No Address"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
 msgstr ""
 
@@ -8294,6 +8302,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Fresh Tools"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From eight to midnight the boats of the night market tie up together at the Isle of Lanterns. Money is no use there: you pay with a story, and every one of them is something you did"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9733,6 +9745,10 @@ msgid "Nobody bars your way in a crowd any more: keep walking, and you slip past
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nobody lives on the Far Isle, but it has a post box, and somebody rows out of the haze every day to empty it. In nine years there has never been anything in it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr ""
 
@@ -9869,6 +9885,10 @@ msgid "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Of an evening the young puffins of the Stacks leave home and walk towards the wrong light. Signe has a box that holds ten. At dawn you throw them off the cliff, which is all they wanted"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Oilskin"
 msgstr ""
 
@@ -9981,6 +10001,10 @@ msgid "On clear nights the Frostgate has its northern lights: green and violet c
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the Isle of Lost Letters the sea gives back the post it took. Pick it up between two waves, have Constance weigh it, and carry it, fifty years late, to people who had stopped waiting"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr ""
 
@@ -10018,6 +10042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the Night of Bells, the well and the burning roofs now show E and answer from any cell beside them, as on the Night of Ash"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11145,6 +11173,10 @@ msgid "Sharpened Steel"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "She sails with the keys you walk with, and with the wind: have it at your back and she flies. Run her in to any shore and step out; her sail is rolled up while you are gone. Your animal takes the bow, and nobody was asked"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
 msgstr ""
 
@@ -11202,6 +11234,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Six new sounds: the clink of equipping steel, a chest's creak and shine, the fast-travel rush, a skill settling into the mind, the anvil's answer, and the growl of something noticing you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Six pirates have retired to Port Slippers. They play bowls, the jack is a pig who is asleep, and they are one short"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11390,6 +11426,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Sounds are never quite the same twice, a little higher or lower, louder or softer; a flurry of hits sounds as one, and footsteps are softer, left foot and right"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "South of the bay lies the Offing: open water as far as the haze, eight isles that go on your chart as you find them, dolphins who race whoever keeps going, and reefs, which don't"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13441,6 +13481,10 @@ msgid "The sea has a bottom now: sand, weed and stones in the shallows, a long s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The sea has its weather, its swell and its nights, a lamp at the mast and a buoy that rings when you brush it. Close the game out there and you wake on the last shore, with the boat beside it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr ""
 
@@ -14165,6 +14209,10 @@ msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wid
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Undertow is a village at the bottom of the sea, and twice a day the sea goes out of it. Walk its streets, shut its windows, and be gone when the bell rings"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Unfrozen"
 msgstr ""
 
@@ -14730,6 +14778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You Stayed"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You can have a boat of your own. Once the Tidecaller is beaten, ask Brin the harbourmaster at Saltmere about the one that has been sold four times and is back by breakfast: no mast, no sail, one oar, and the rest is yours to find"
 msgstr ""
 
 #: assets/data/changelog.json
