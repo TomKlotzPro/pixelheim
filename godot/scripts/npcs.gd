@@ -321,6 +321,7 @@ static func as_npc(recruit: Dictionary, settled: bool, town_tier := 1, done: Var
 		"mapId": String(spot.get("mapId", "town")) if settled else spot["mapId"],
 		"x": spot["x"],
 		"y": spot["y"],
+		"settled": settled,
 		"sprite": recruit["sprite"],
 		"name": recruit["name"],
 		"lines": lines_for_tier(recruit.get("townLinesByTier", {}), town_tier, recruit["townLines"]) if settled else recruit["meetLines"],

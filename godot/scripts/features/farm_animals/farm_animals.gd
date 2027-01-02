@@ -222,7 +222,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.actors.add_child(node)
 		view.set_meta("herd", node)
 		if view.data.id == "overworld":
-			GameState.settlers_changed.connect(node.see_off_horse))
+			GameState.settlers_changed.connect(node.see_off_horse.bind(view.data)))
 
 
 ## Asleep where they stand from dusk's end to dawn, the sparrows gone to

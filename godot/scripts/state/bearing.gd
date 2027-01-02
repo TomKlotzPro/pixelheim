@@ -550,6 +550,16 @@ static func way_out(from_map: String, to_map: String) -> Vector2i:
 	return NOWHERE
 
 
+## The open cell before the door of `map` that starts the way to `to_map`: as far as
+## whoever leaves by it is seen to walk; or NOWHERE.
+static func before_way_out(map: MapData, to_map: String) -> Vector2i:
+	var door := way_out(map.id, to_map)
+	for off: Vector2i in [Vector2i.DOWN, Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT] if door != NOWHERE else []:
+		if map.is_walkable(door + off) and not map.portals.has(door + off):
+			return door + off
+	return NOWHERE
+
+
 ## How many doors away from `from_map` every other map is, {map: doors}: what is
 ## nearest stands first on the journal's page of who needs the hero.
 static func doors_from(from_map: String) -> Dictionary[String, int]:
