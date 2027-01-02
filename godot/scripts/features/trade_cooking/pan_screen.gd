@@ -64,8 +64,9 @@ var _lost := 0
 static func play(world: World, out: bool, by_itself := false, as_well := Afternoons.SUPERB) -> PanScreen:
 	var screen := PanScreen.new()
 	screen.name = NODE
-	# Hers are made at her own fire.
-	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if world.map.id == "town_inn" else ""
+	# Hers are made at her own fire, and Tam's ladle hangs over no other.
+	screen.set_meta("hers", world.map.id == "town_inn")
+	screen.lesson = Cooking.lesson(Cooking.COOK, GameState) if screen.get_meta("hers") else ""
 	screen.hers = Cooking.data()["by"].get(screen.lesson, {})
 	screen.knows = Trades.step(Cooking.ID, GameState.hero) > Trades.UNTAUGHT
 	screen.bot = by_itself
@@ -492,7 +493,7 @@ class Picture:
 	func _draw() -> void:
 		var now := 0.0 if of.still else GameClock.seconds()
 		var off := Vector2(0, -12.0) if of.doing in [TASTES, PLATED] else Vector2.ZERO
-		if of.lesson != "cooking_2" and not of.get_meta("out"):
+		if of.get_meta("hers") and of.lesson != "cooking_2":
 			_put("ladle_hung", 0, HOOK)
 		_put("bed", int(now * 5.0) % 4, FIRE)
 		_put("flames", int(now * 11.0) % 8, FIRE + Vector2(0, -1))
