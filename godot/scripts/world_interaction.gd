@@ -61,6 +61,14 @@ func interact() -> void:
 	if beside.is_empty() and for_pet():
 		world.pet.stroke()
 		return
+	# Nor but one of the farm's (Herd): Wren's horse is the first thing a newcomer
+	# walks up to, and it never answered.
+	if beside.is_empty() and world.view.has_meta("herd"):
+		var herd: Variant = world.view.get_meta("herd")
+		if is_instance_valid(herd) and herd.stroke(faced):
+			world.player.drawing.reach()
+			Sound.play("skill_docked", true, 1.0, Pet.VOICE_DB)
+			return
 	# The Sunken Marsh's own reeds are scenery, in a ghost's sight: what can be
 	# picked grows clear of the camps (Gathering.CLEAR_OF_CAMPS).
 	if beside.is_empty() and world.map.region_at(faced) == "marsh" and world.map.tile_at(faced) == "marsh":
