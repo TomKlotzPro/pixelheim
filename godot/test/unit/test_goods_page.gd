@@ -313,6 +313,20 @@ func test_the_mouse_reaches_the_shelves_and_the_pack() -> void:
 	assert_eq([counter.tabs[counter.tab], counter.selected], ["Sell", 1], "over the fold, on the row tapped")
 
 
+## Six sea glass sold to Odo hung « Verre de mer x6 » on two lines over his dried
+## meat, whose second piece stood on the second.
+func test_nothing_stands_two_deep_under_a_name_of_two_lines() -> void:
+	var counter := _counter("town_shop")
+	var loaves := func(over: String) -> int:
+		counter.shelves.wares.assign([over, "Bread", "Bread", "Bread", "Bread"].map(func(label: String) -> Dictionary:
+			return {"key": label, "icon": "bread", "label": label, "cost": 4, "enabled": true}))
+		counter.shelves.lay()
+		return counter.sheet("shelves").get_children().filter(func(node: Node) -> bool:
+			return node is TextureRect and node.texture == ItemIcons.texture("bread")).size()
+	assert_eq(loaves.call("Bread"), 10, "two deep, all five")
+	assert_eq(loaves.call("Sea glass from afar"), 9, "but one alone under two lines")
+
+
 ## Wren's pelt went for 20 gold with the first E: what a quest waits for is
 ## marked, and asked about once.
 func test_what_a_quest_waits_for_is_asked_about_before_it_sells() -> void:
