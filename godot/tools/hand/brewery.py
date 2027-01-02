@@ -186,12 +186,12 @@ def flame(high, n):
 
 
 def light(high):
-    """What it throws on the stones, laid on as light."""
-    im = Image.new('RGBA', (300, 170)); d = im.load(); k = (1, 1.35)[high]
+    """What it throws on the stones: the wall itself, as far as the fire reaches it. Its foot goes ten above the hearth's."""
+    im = Image.new('RGBA', (300, 170)); d = im.load(); lit = wall().convert('RGBA'); w = lit.load(); k = (1, 1.35)[high]
     for y in range(170):
         for x in range(300):
-            q = math.hypot((x - 150) / (110 * k), (y - 110) / (62 * k)); a = (1 - q) * (.34, .5)[high]
-            if a > 0: a = math.floor(a * 9) / 9; d[x, y] = (255, 168, 88, int(255 * a))
+            q = math.hypot((x - 150) / (110 * k), (y - 110) / (62 * k)); a = math.floor((1 - q) * (.34, .5)[high] * 9) / 9; u, v = x + 55, y + 51
+            if a > 0 and u < lit.width and v < lit.height: d[x, y] = tuple(round(c + (t - c) * a) for c, t in zip(w[u, v], (255, 168, 88))) + (255,)
     return im
 
 
@@ -390,7 +390,7 @@ def look(out):
         if tint: pic = Image.merge('RGBA', [c.point(lambda v, t=t: int(v * t / 255)) for c, t in zip(pic.split(), (*rgb(tint), 255))])
         x, y = x - foot[0], y - foot[1]; im.alpha_composite(pic.crop((max(0, -x), max(0, -y), pic.width, pic.height)), (max(0, x), max(0, y)))
     def scene(who, col, lite, high, held):
-        im = Image.new('RGBA', (W, H)); im.paste(wall(), (0, 0)); fl = 'high' if high else 'low'; put(im, 'vex', who, -6, 40); put(im, 'light_' + fl, 0, 205, 160); put(im, 'flame_' + fl, 0, 205, 171); put(im, 'pot', 0, *POT); put(im, 'brew', 0, *POT, col); put(im, 'swirl', 3, *POT, lite); put(im, 'rim_shade', 0, *POT, mix(col, LINE, .5))
+        im = Image.new('RGBA', (W, H)); im.paste(wall(), (0, 0)); fl = 'high' if high else 'low'; put(im, 'light_' + fl, 0, 205, 161); put(im, 'vex', who, -6, 40); put(im, 'flame_' + fl, 0, 205, 171); put(im, 'pot', 0, *POT); put(im, 'brew', 0, *POT, col); put(im, 'swirl', 3, *POT, lite); put(im, 'rim_shade', 0, *POT, mix(col, LINE, .5))
         for i, (x, y, c) in enumerate(((180, 100, 'f0b040'), (222, 106, 'f0b040'), (205, 98, 'f0b040'), (238, 101, col))): put(im, 'bubble', 1 + i % 3, x, y, c)
         if high: put(im, 'foam', 0, POT[0], POT[1] + 2, lite)
         else: put(im, 'spoon', held, 190, 106)

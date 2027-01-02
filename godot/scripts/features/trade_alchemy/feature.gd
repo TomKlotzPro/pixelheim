@@ -23,13 +23,14 @@ func needs(state: Node) -> Array[Dictionary]:
 	return HandOrders.needs("alchemy", state)
 
 
-func interact(world: World, _cell: Vector2i) -> bool:
-	return HandOrders.meets(world, "alchemy")
+func interact(world: World, cell: Vector2i) -> bool:
+	return HandOrders.meets(world, "alchemy", cell)
 
 
-## `--order alchemy:2`: the trade's third order is the one waited for.
+## `--hand-order alchemy:2`: the trade's third order is the one waited for, the hero an apprentice of it.
 func before_first_map(flags: HarnessFlags) -> void:
-	for said: String in flags.list("--order"):
+	for said: String in flags.list("--hand-order"):
+		Trades.lift(said.get_slice(":", 0), Trades.APPRENTICE, GameState.hero)
 		GameState.settlement.wants[HandOrders.BROUGHT + said.get_slice(":", 0)] = int(said.get_slice(":", 1))
 
 
@@ -64,13 +65,25 @@ func field_brew(report: HarnessReport) -> String:
 	return "" if open.is_empty() else (open[0] as BrewScreen).told()
 
 
-func field_oddly(report: HarnessReport) -> String:
-	return OddBrews.told(report.world)
+func field_brewed(report: HarnessReport) -> String:
+	if report.world.view == null or report.world.map.id != "town":
+		return ""
+	var out: PackedStringArray = []
+	for left: String in ["bubbles", "brewed_hedge_low", "brewed_hedge_mayor", "brewed_tree_black", "brewed_tree_flower"]:
+		if not report.world.find_children(left, "", true, false).is_empty():
+			out.append(left.trim_prefix("brewed_"))
+	return " ".join(out)
 
 
-func field_order(_report: HarnessReport) -> String:
+func field_handorder(report: HarnessReport) -> String:
+	if report.world.map == null:
+		return ""
 	var out: PackedStringArray = []
 	for trade: String in HandOrders.KEPT:
 		var row := HandOrders.now(trade, GameState)
 		out.append("%s:%s" % [trade, "none" if row.is_empty() else "%s %s%s" % [row["who"], row["itemId"], " heard" if HandOrders.is_heard(trade, GameState) else ""]])
 	return " ".join(out)
+
+
+func field_oddly(report: HarnessReport) -> String:
+	return OddBrews.told(report.world)

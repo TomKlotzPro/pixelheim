@@ -211,7 +211,8 @@ func _turn_flame(to: String) -> void:
 	if work.flame == to:
 		return
 	work.flame = to
-	Sound.play("lamp_lit" if to == "high" else "douse", true, 1.0, -8.0)
+	var up_it_goes := to == "high"
+	Sound.play("lamp_lit" if up_it_goes else "douse", true, 1.0, -8.0)
 
 
 ## One key, three bottles of what is known.
@@ -493,11 +494,11 @@ class Picture:
 
 
 	func _draw() -> void:
-		var beat := 0 if of.still else int(Time.get_ticks_msec() / 130.0)
+		var beat := 0 if of.still else int(GameClock.seconds() * 7.7)
 		draw_texture(WALL, Vector2.ZERO)
+		_put("light_" + of.work.flame, 0, HEARTH - Vector2(0, 10))
 		_bottles()
 		_put("vex", of.looks(), HER)
-		_put("light_" + of.work.flame, 0, HEARTH - Vector2(0, 10))
 		_put("flame_" + of.work.flame, beat % 4, HEARTH)
 		_put("pot", 0, POT)
 		_brew(beat)

@@ -10,6 +10,8 @@ const ART := HerbPlant.ART
 const HOME := "town"
 const WINDOW := Vector2i(62, 10)
 const WOOL := Vector2i(11, 19)
+## The glass the window fern comes up on: an old door in the snow by Linnea's.
+const PANE := Vector2i(6, 38)
 ## The bed's own cells, and the one its foot is in the middle of.
 const BED := Rect2i(13, 13, 4, 2)
 ## The garden is sown in so many rows; its day is kept by the tale.
@@ -51,6 +53,9 @@ func build(view: MapView, slices: Slicer) -> void:
 	slices.add("herbs", func() -> void:
 		for row: Dictionary in Herbs.growing(view.data.id, GameState.hero):
 			grow(view, row)
+		if view.data.id == "frostgate":
+			_stand(view, PANE, "sash", Vector2(8, 13))
+			block(view, PANE)
 		if view.data.id != HOME:
 			return
 		leave(view)

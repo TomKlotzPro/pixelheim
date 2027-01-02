@@ -120,6 +120,9 @@ static func _told(key: String) -> Dictionary:
 			return {} if row.is_empty() else _note(kind, row["to"], Text.doc("thanks")["loads"].get(row["thing"], ""))
 		"want":
 			row = Wants.place(id.get_slice(":", 0))
+			if row.is_empty() and not Npcs.by_id(id.get_slice(":", 0), []).is_empty():
+				# Nobody's counter: somebody who ordered it by name (HandOrders).
+				row = {"keeper": id.get_slice(":", 0)}
 			return {} if row.is_empty() else _note(kind, row["keeper"], Catalog.item_name(id.get_slice(":", 1)))
 		"purse":
 			row = Purses.one(id)

@@ -55,7 +55,7 @@ static func bring(trade: String, state: GameStateScript) -> int:
 	var gold := state.pack.earn(int(row["pays"]))
 	state.settlement.wants[BROUGHT + trade] = int(state.settlement.wants.get(BROUGHT + trade, 0)) + 1
 	state.settlement.wants[ON + trade] = Gathering.day_of(state.world.steps)
-	Thanks.give("want", state, 1, "order:" + String(row["itemId"]))
+	Thanks.give("want", state, 1, "%s:%s" % [row["who"], row["itemId"]])
 	state.pack_changed()
 	return gold
 
@@ -74,16 +74,16 @@ static func needs(trade: String, state: GameStateScript) -> Array[Dictionary]:
 
 # --- To their face ------------------------------------------------------------------
 
-## E on whoever ordered something of `trade`: why, the first time, and then what they say
-## of it in their hands. False when they have nothing to do with it, or a tale or a quest
-## of theirs to hear first.
-static func meets(world: World, trade: String) -> bool:
+## E on whoever ordered something of `trade`, facing `cell`: why, the first time, and then
+## what they say of it in their hands. False when they have nothing to do with it, when a
+## tale or a quest of theirs goes first, or when what E faces is a thing some feature put there.
+static func meets(world: World, trade: String, cell: Vector2i) -> bool:
 	var beside: Dictionary = world.folk.beside()
 	var row := now(trade, GameState) if not beside.is_empty() else {}
 	if row.is_empty() or beside["npc"]["id"] != row["who"] or Tales.word(row["who"], GameState).get("kind", "") == "beat" or not GameState.questing.quest_to_hand_in(row["who"]).is_empty():
 		return false
 	var had := is_had(row, GameState)
-	if is_heard(trade, GameState) and not had:
+	if is_heard(trade, GameState) and not had or Features.all().any(func(feature: Feature) -> bool: return feature.prompt_at(world, cell) != null):
 		return false
 	world.player.face(Vector2(beside["side"]))
 	var box := DialogueBox.new()

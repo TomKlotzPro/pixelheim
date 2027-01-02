@@ -269,15 +269,28 @@ def w_lily(k):
 
 
 def w_frost(k):
-    c = Cel(22, 26)
-    way = curve((11, 24), (12, 16), (9, 9), (11, 2)); far = [8, 18, 28, 40][k]
-    for i, (x, y) in enumerate(way[:far]):
-        c.dot(x, y, C('ice', 5))
-        if i % 5 == 2:
-            l = 8 * np.sin(np.pi * (.15 + .75 * i / 40))
-            for s in (-1, 1): c.line(x, y, x + s * l, y - l * .7, C('ice', 4)); c.line(x + s * l * .5, y - l * .35, x + s * l * .5, y - l * .35 - 2, C('ice', 5))
+    """Drawn by the cold on a pane, a quarter at a time; whole first."""
+    c = Cel(21, 23); far = [40, 10, 20, 30][k]
+    for way, l, arms in ((curve((1, 21), (5, 17), (10, 11), (17, 1)), 5.6, (104, -14)), (curve((8, 21), (12, 20), (16, 17), (19, 12)), 3.2, (96, -20))):
+        for i, (x, y) in enumerate(way[:far]):
+            if i % 5 == 3:
+                for a in arms:
+                    r = np.radians(a); q = l * np.sin(np.pi * (.22 + .7 * i / 40)); c.line(x, y, x + np.cos(r) * q, y - np.sin(r) * q, C('ice', 3)); c.dot(x + np.cos(r) * q, y - np.sin(r) * q, C('ice', 5))
+        for x, y in way[:far]: c.dot(x, y, C('ice', 5))
     c.glow = c.c.copy()
     return c
+
+
+def sash():
+    """An old glazed door somebody means to hang one day, up to its panel in the snow: the coldest glass in Frostgate."""
+    c = Cel(30, 50); yy, xx = np.mgrid[0:50, 0:30]
+    c.rect(2, 3, 27, 46, C('timber', 3)); c.rect(2, 3, 3, 46, C('timber', 4)); c.rect(2, 3, 27, 3, C('timber', 5)); c.rect(26, 4, 27, 46, C('timber', 2))
+    c.rect(5, 6, 24, 28, C('ice', 0)); g = (xx >= 5) & (xx <= 24) & (yy >= 6) & (yy <= 28); c.fill(g & ((xx + yy) % 23 < 4) & (xx + yy > 20), 'ice', 1); c.rect(5, 6, 24, 6, C('timber', 1)); c.rect(5, 6, 5, 28, C('timber', 1))
+    c.rect(5, 32, 24, 43, C('timber', 2)); c.rect(7, 34, 22, 41, C('timber', 3)); c.rect(7, 34, 22, 34, C('timber', 1)); c.rect(7, 34, 7, 41, C('timber', 1)); c.rect(23, 30, 24, 31, C('amber', 3))
+    c.fill((yy < 4) & (yy >= 3 - (np.sin(xx * .55) > -.2)) & (xx > 1) & (xx < 28), 'ice', 5)
+    ink(c)
+    c.fill(ellipse(50, 30, 14.5, 46.5, 13.5, 2.9) & (yy < 49), 'ice', 4); c.fill(ellipse(50, 30, 12, 45.6, 10, 1.7), 'ice', 5)
+    return c, dict(foot=[14, 47])
 
 
 def w_samphire():
@@ -299,21 +312,22 @@ def w_wave(k):
 TUFTS = ((5, 14, 4, 3), (11, 12, 4.6, 3.6), (18, 13, 4.6, 3.4), (24, 14.5, 3.6, 2.6), (8, 16, 4, 2.4), (15, 16.4, 5, 2.6), (21, 16.6, 4, 2.2))
 
 
-def tufts(c, all_, scale=1, ramp='cinder'):
+def tufts(c, all_, scale=1, ramp='cinder', tones=(4, 3, 2)):
     """Cushions of a moss that came back first: black as what it grows on, and lit from inside."""
     yy, xx = np.mgrid[0:c.h, 0:c.w]
     for x, y, rx, ry in all_:
         x, y, rx, ry = (v * scale for v in (x, y, rx, ry))
         m = ellipse(c.h, c.w, x, y, rx, ry); u = (xx - x) / rx + (yy - y) / ry
-        c.fill(m, ramp, np.select([u < -.6, u < .25], [4, 3], 2)); c.fill(m & (u > .95), 'rust', 2); c.fill(m & (u < .2) & ((xx * 3 + yy * 5) % 11 == 0), 'rust', 3)
+        c.fill(m, ramp, np.select([u < -.6, u < .25], tones[:2], tones[2])); c.fill(m & (u > .95), 'rust', 2); c.fill(m & (u < .2) & ((xx * 3 + yy * 5) % 11 == 0), 'rust', 3)
 
 
 def w_moss(k):
-    def d(c):
-        for i, (x, top) in enumerate(((4, 7), (8, 4), (11, 6), (14, 2), (18, 5), (21, 3), (25, 8))):
-            c.line(x, 13, x, top + 2, C('madder', 2)); c.rect(x, top, x, top + 1, C('flame', 1 + (i + k) % 3)); c.dot(x, top + 2, C('rust', 3))
-        tufts(c, TUFTS)
-    c = out(d, 29, 21); c.glow = np.where(c.c // 8 == RAMP['flame'], c.c, -1); return c
+    """Black as what it grows on, a green one sees at the second look, and a hundred small coals held up on threads."""
+    c = out(lambda c: tufts(c, TUFTS, ramp='mire', tones=(2, 1, 0)), 29, 21)
+    for i, (x, top) in enumerate(((3, 10), (5, 8), (7, 9), (9, 6), (10, 8), (12, 7), (14, 5), (15, 8), (17, 7), (19, 6), (20, 8), (22, 7), (24, 9), (26, 10))):
+        c.line(x, 13 - (i % 3), x, top + 1, C('rust', 2)); c.dot(x, top, C('flame', 1 + (i * 2 + k) % 3))
+        if i % 3 == 1: c.dot(x + 1, top, C('flame', 0))
+    c.glow = np.where(c.c // 8 == RAMP['flame'], c.c, -1); return c
 
 
 def w_forget():
@@ -331,7 +345,7 @@ def bunches():
     c = Cel(38, 24); c.line(2, 3, 35, 3, C('timber', 3)); c.line(2, 2, 35, 2, C('timber', 4))
     for x, ramp, t, tip in ((8, 'pine', (4, 3, 2), None), (18, 'leaf', (4, 3, 2), ('lilac', 3)), (28, 'mire', (4, 3, 2), ('petal', 2))):
         def one(n, x=x, ramp=ramp, t=t, tip=tip):
-            for a in (-122, -106, -90, -74, -58): leaf(n, x, 7, a, 12, 1.7, ramp, t, vein=False)
+            for j, a in enumerate((-116, -108, -99, -90, -82, -73, -64)): leaf(n, x, 6, a, (10, 13, 11, 14, 11, 13, 9)[j], 1.15, ramp, (t[j % 2], t[1 + j % 2], t[2]), vein=False)
             if tip: [n.rect(int(x + np.cos(np.radians(a)) * 11), int(7 + np.sin(np.radians(a)) * 11), int(x + np.cos(np.radians(a)) * 11) + 1, int(7 + np.sin(np.radians(a)) * 11) + 1, C(*tip)) for a in (62, 78, 92, 106, 120)]
         lay(c, one); c.rect(x - 1, 4, x + 1, 7, C('red', 2)); c.dot(x - 1, 5, C('red', 3))
     ink(c)
@@ -366,15 +380,19 @@ def garden(age, winter=False):
         def clump(n, kind=kind, x=x, y=y, k=k):
             if winter:
                 n.fill(ellipse(h, w, x, y, 5.6, 2.8), 'straw', 3); [n.line(x - 5 + j * 2, y + 1 - j % 2, x - 3 + j * 2, y - 2, C('straw', 4 if j % 2 else 5)) for j in range(5)]; return
-            if age == 0: [leaf(n, x, y, a, 3.4, 1, 'leaf', (5, 4, 3), vein=False) for a in (55, 125)]; return
+            if age == 0: n.rect(x, y - 2, x, y + 1, C('leaf', 3)); leaf(n, x, y - 1, 28 + k * 7 % 20, 4, 1, 'leaf', (5, 4, 3), vein=False); leaf(n, x, y, 152 - k * 5 % 20, 3, .9, 'leaf', (4, 4, 3), vein=False); return
             s = .62 if age == 1 else 1
             ramp = {'sage': 'mire', 'lavender': 'pine', 'thyme': 'pine', 'balm': 'grass'}.get(kind, 'leaf'); tall = {'foxglove': 7, 'lavender': 8, 'sage': 7, 'thyme': 5}.get(kind, 6) * s
             for a in range(15, 170, 22): leaf(n, x, y + 1, a, tall * (1.1 - abs(a - 90) / 400), 1.7 * s + .2, ramp, (4, 3, 2), vein=False)
             if age < 2: return
-            if kind == 'lavender': [n.rect(x + dx, y - 12 + abs(dx) // 2, x + dx, y - 7, C('lilac', 2 + (dx % 2))) for dx in (-5, -3, -1, 1, 3, 5)]; [n.dot(x + dx, y - 12 + abs(dx) // 2, C('lilac', 4)) for dx in (-5, -1, 3)]
+            if kind == 'lavender':
+                for j, (dx, top) in enumerate(((-6, 9), (-4, 12), (-2, 10), (0, 14), (2, 11), (4, 13), (6, 9))): n.line(x + dx * .5, y - 5, x + dx, y - top + 4, C('pine', 4)); [n.dot(x + dx, y - top + q, C('lilac', (3, 2, 3, 1)[(q + j) % 4])) for q in range(5)]; n.dot(x + dx - (j % 2), y - top + 2, C('lilac', 2))
             elif kind == 'marigold': [(n.fill(ellipse(h, w, x + dx, y + dy, 2.1, 1.8), 'amber', 3), n.fill(ellipse(h, w, x + dx - .4, y + dy - .4, 1.3, 1), 'amber', 4), n.dot(x + dx, y + dy, C('rust', 3))) for dx, dy in ((-4, -5), (0, -8), (4, -5))]
             elif kind == 'daisy': [(n.fill(ellipse(h, w, x + dx, y + dy, 1.9, 1.6), 'plaster', 5), n.dot(x + dx, y + dy, C('amber', 4))) for dx, dy in ((-4, -6), (1, -8), (5, -5), (-1, -4))]
-            elif kind == 'foxglove': [(n.rect(x + dx, y - t, x + dx + 1, y - 4, C('petal', 2)), n.rect(x + dx, y - t, x + dx, y - 5, C('petal', 3)), n.dot(x + dx, y - t - 1, C('leaf', 5))) for dx, t in ((-3, 13), (1, 16), (4, 12))]
+            elif kind == 'foxglove':
+                for dx, t in ((-4, 12), (1, 16), (5, 11)):
+                    n.line(x + dx, y - 4, x + dx, y - t, C('leaf', 4))
+                    for q in range(0, t - 4, 2): n.rect(x + dx - (q // 2 % 2), y - 5 - q, x + dx + 1 - (q // 2 % 2) * (q < t - 7), y - 5 - q, C('petal', 2 if q % 4 else 3)); n.dot(x + dx + (q // 2 % 2), y - 4 - q, C('petal', 1))
             elif kind == 'thyme': [n.dot(x + dx, y + dy, C('petal', 3)) for dx, dy in ((-4, -2), (-2, -4), (0, -5), (2, -4), (4, -2), (1, -2))]
             elif kind == 'sage': [n.dot(x + dx, y + dy, C('blue', 2)) for dx, dy in ((-3, -6), (0, -8), (3, -7), (-1, -5))]
         if age >= 0: lay(c, clump, line=('leaf', 0) if not winter else ('straw', 1))
@@ -400,7 +418,7 @@ if __name__ == '__main__':
     pack('herbs', roomy({
         'nettle': (f(w_nettle(0), w_nettle(1)), dict(foot=[14, 30])), 'lookaway': (f(w_lookaway(False), w_lookaway(True)), dict(foot=[11, 25])), 'clover': (f(w_clover(0), w_clover(1)), dict(foot=[10, 18])),
         'may_i': (f(w_mayi(0), w_mayi(1), w_mayi(2)), dict(foot=[12, 32])), 'grumbler': ([w_grumbler(k) for k in range(5)], dict(foot=[16, 31])), 'root_out': (root_out(), dict(foot=[10, 29])),
-        'eleven_lily': (f(w_lily(0), w_lily(1), w_lily(2)), dict(foot=[16, 23])), 'frost_fern': ([w_frost(k) for k in range(4)], dict(foot=[11, 24])), 'samphire': (w_samphire(), dict(foot=[12, 18])),
+        'eleven_lily': (f(w_lily(0), w_lily(1), w_lily(2)), dict(foot=[16, 23])), 'frost_fern': ([w_frost(k) for k in range(4)], dict(foot=[10, 21])), 'samphire': (w_samphire(), dict(foot=[12, 18])),
         'wave': ([w_wave(k) for k in range(4)], dict(foot=[19, 14])), 'ember_moss': ([w_moss(k) for k in range(3)], dict(foot=[14, 18])), 'forget_me_not': (w_forget(), dict(foot=[9, 15])),
-        'bunches': bunches(), 'red_wool': red_wool(), 'garden': ([garden(-1)[0], garden(0)[0], garden(1)[0], garden(2)[0], garden(2, True)[0]], dict(foot=[33, 45]))}), to)
+        'sash': sash(), 'bunches': bunches(), 'red_wool': red_wool(), 'garden': ([garden(-1)[0], garden(0)[0], garden(1)[0], garden(2)[0], garden(2, True)[0]], dict(foot=[33, 45]))}), to)
     pack('herbarium', {name: sheet(name) for name in PRESSED}, to)

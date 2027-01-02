@@ -1,5 +1,5 @@
 {
-  "about": "Herbs by the hand (Herbs, features/trade_herbs/): ten plants with manners, each in the one place that suits it. `manner` is how it lets itself be picked (HerbPlant), `hours` when it is there at all, `riddle` the half of it Old Hessa tells, `where` what she writes on its sheet of the herbarium (HerbSheet); its name and her word on it are the trade's finds (trades.json). `at`: its foot, pixels from its cell's own. `last`: there only once the nine others are pressed. `garden`: what Hessa says as each row goes in (tale_foraging_3). Drawn by tools/hand/herbs.py. `orders`: who orders what of it, why, and what they say of it in their hands (HandOrders).",
+  "about": "Herbs by the hand (Herbs, features/trade_herbs/): ten plants with manners, each in the one place that suits it. `manner` is how it lets itself be picked (HerbPlant), `hours` when it is there at all, `riddle` the half of it Old Hessa tells, `where` what she writes on its sheet of the herbarium (HerbSheet); its name and her word on it are the trade's finds (trades.json). `at`: its foot, pixels from its cell's own; `up`: how high over it, for what grows on a pane. `last`: there only once the nine others are pressed. `garden`: what Hessa says as each row goes in (tale_foraging_3). Drawn by tools/hand/herbs.py. `orders`: who orders what of it, why, and what they say of it in their hands (HandOrders). `grumbles`: what the root has to say of hands.",
   "plants": [
     {
       "id": "nettle",
@@ -77,12 +77,13 @@
     {
       "id": "frost_fern",
       "mapId": "frostgate",
-      "cell": [8, 38],
-      "at": [8, -8],
+      "cell": [6, 38],
+      "at": [0, 5],
       "manner": "frost",
       "hours": [5, 8],
       "riddle": "It grows on glass, up in Frostgate, before eight. Your own breath kills it. So does the sun. Bring paper.",
-      "where": "On a pane at Frostgate, before eight"
+      "where": "On a pane at Frostgate, before eight",
+      "up": 25
     },
     {
       "id": "forget_me_not",
@@ -100,7 +101,7 @@
     "Lavender, for those who don't sleep. Marigold, for those who do, on duty.",
     "And this one. I don't remember. We'll know when it's up. Or it will."
   ],
-  "none": "You've had all my riddles. Go and look with your own eyes. They're better than mine, and there are two of them.",
+  "none": "You've had all my riddles. Now go and look. Your eyes are newer than mine.",
   "orders": [
     {
       "who": "innkeeper",
@@ -108,7 +109,7 @@
       "count": 4,
       "pays": 64,
       "says": "Somebody from Saltmere says my stew tastes of stew. I'd like it to taste of something. Four herbs?",
-      "thanks": "(She throws in all four.) Now it tastes of wood. People will say I've travelled."
+      "thanks": "(She throws in all four.) Now it tastes of the woods. People will say I've travelled."
     },
     {
       "who": "villager_ana",
@@ -142,5 +143,6 @@
       "says": "I was told that nothing flowers in the snow. I've had words about it. I should like to have been right.",
       "thanks": "So it does. Good. I shall leave it on the table, and say nothing at all. For weeks."
     }
-  ]
+  ],
+  "grumbles": ["Hands.", "I was ASLEEP.", "Hrmf."]
 }

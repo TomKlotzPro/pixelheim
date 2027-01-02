@@ -508,7 +508,8 @@ func _station(cell: Vector2i) -> void:
 	if job == "hearth":
 		world.messages.flash(Text.t("Sela's stew simmers over the fire. Hunter's Stew is brewed at Vex's cauldron, behind the BREWS door."))
 	elif job == "alchemy":
-		world.screens.open_brew()
+		if not interaction.talks.shut(GameState.trade.active_shop()):
+			world.screens.open_brew()
 	else:
 		world.screens.open_bench([job])
 
