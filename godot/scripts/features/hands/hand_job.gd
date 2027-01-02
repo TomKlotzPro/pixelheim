@@ -31,6 +31,12 @@ func centre() -> Vector2:
 	return at(from.x, from.y)
 
 
+## Its own line while it is lent, and the way back to it: the story's arrow led out of
+## the meadow.
+func lead() -> Dictionary:
+	return Bearing.at_place(row["says"], row["says"], world.map.id, from).merged({"place": ""}, true)
+
+
 ## Paid, and over: gone with all it set out, unless its kind leaves some of it to be seen.
 func done() -> void:
 	queue_free()

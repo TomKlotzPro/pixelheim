@@ -7,9 +7,9 @@ extends Node2D
 ## (Player.carrying); E at any part of his hoard (`hoard`: the pile he sits
 ## on, a coffer, a heap, the throne) puts it back once he has been drawn off
 ## the pile: it flies there, and he is on it in one stride, stops and counts
-## it aloud. A blow that hurts the hero knocks it out of their hands where they
-## stand; one that hurts him makes him lose count, and the last one rolls
-## back out. At five he stands down (Foes.stood_down), and the pile slides
+## it aloud. A blow that hurts the hero knocks it out of their hands, one that
+## hurts him makes him lose count, and either way it rolls back to where it
+## lay. At five he stands down (Foes.stood_down), and the pile slides
 ## off his stair with him asleep on top, there on every later visit.
 ## Its numbers are depths.json's (the dungeon's `idea`).
 ##
@@ -53,7 +53,7 @@ var rolling: Array[int] = []
 ## The one over the hero's head, -1 for none; and those put back, in order.
 var carried := -1
 var counted: Array[int] = []
-## For the report: things put back and blows that cost him one, this visit.
+## For the report: things put back, and those a blow sent rolling back, this visit.
 var put := 0
 var lost := 0
 var _king: Enemy
@@ -309,11 +309,17 @@ func lift(index: int) -> void:
 		_say(String(_numbers()["back"]))
 
 
-## Out of their hands by a blow, and said so.
+## A blow has hurt the hero: what they carry rolls back to where it lay, and he
+## loses count as at one on him.
 func _knocked() -> void:
 	if carried >= 0:
 		world.fx.float_text(Text.t("Dropped!"), world.player.global_position + OVERHEAD, UiStyle.CREAM, false, world.player)
-	drop()
+		Sound.play("hit_blocked")
+		var index := carried
+		_empty_hands()
+		_roll_back(index, world.player.global_position)
+	if _open():
+		lose_count()
 
 
 ## Out of the hero's hands, on the ground where they stand.
@@ -384,15 +390,20 @@ func lose_count() -> void:
 	if counted.is_empty() or _king.dying:
 		return
 	var index: int = counted.pop_back()
-	lost += 1
 	_heap[index].visible = false
 	_say(String(_numbers()["loses"][counted.size()]))
 	Sound.play("coin_gain")
+	_roll_back(index, pile())
+
+
+## From `at` to where he had it lying.
+func _roll_back(index: int, at: Vector2) -> void:
+	lost += 1
 	var home: Vector2 = things[index]["home"]
 	if GameState.settings.reduce_motion:
 		_lay(index, home)
 		return
-	_lay(index, pile())
+	_lay(index, at)
 	rolling.append(index)
 	var roll := (things[index]["node"] as Node2D).create_tween()
 	roll.tween_property(things[index]["node"], "position", home, ROLL_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

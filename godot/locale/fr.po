@@ -3398,7 +3398,7 @@ msgstr "À l'est du feu, un soldat a plié toute sa carrière."
 
 #: assets/data/catalog.json
 msgid "Eleven times round the Reach, resoled nine. They still lean a little towards the next door."
-msgstr "Onze fois le tour des Marches, neuf ressemelages. Elles penchent encore un peu vers la porte suivante."
+msgstr "Onze fois le tour de la Marche, neuf ressemelages. Elles penchent encore un peu vers la porte suivante."
 
 #: assets/data/catalog.json
 msgid "Elixir"
@@ -4578,7 +4578,7 @@ msgstr "Fait repousser ce que vous croyiez perdu pour de bon."
 
 #: assets/data/catalog.json
 msgid "Regulation issue for couriers, if you read the regulations a certain way."
-msgstr "Réglementaire chez les coursiers, selon comment on lit le règlement."
+msgstr "Réglementaire chez les messagers, selon comment on lit le règlement."
 
 #: assets/data/catalog.json
 msgid "Resignation Mail"
@@ -27698,7 +27698,7 @@ msgstr "Une pâquerette a poussé en travers de ma marche. J'en fais le tour. El
 
 #: assets/data/npcs.json
 msgid "There's a form for crowns. Under 'trade' I put 'courier'. And in the mornings, people will bring you their troubles. Bram's first. It's about cheese."
-msgstr "Il y a un formulaire pour les couronnes. À « métier », j'ai mis « courrier ». Et le matin, les gens viendront vous confier leurs soucis. Bram est le premier. C'est à propos de fromage."
+msgstr "Il y a un formulaire pour les couronnes. À « métier », j'ai mis « messager ». Et le matin, les gens viendront vous confier leurs soucis. Bram est le premier. C'est à propos de fromage."
 
 #: assets/data/npcs.json
 msgid "There's a gate now. I said good morning through it. She said it back. I had to sit down."
@@ -29178,7 +29178,7 @@ msgstr "Cette charrette, je l'avais faite pour Dunstan. Il est passé ce matin �
 
 #: assets/data/pebbles.json
 msgid "I can do sums, you know. One purse, one road, one courier. I've done it three times. It's always you."
-msgstr "Je sais compter, vous savez. Une bourse, une route, un courrier. Je l'ai refait trois fois. C'est toujours vous."
+msgstr "Je sais compter, vous savez. Une bourse, une route, un messager. Je l'ai refait trois fois. C'est toujours vous."
 
 #: assets/data/pebbles.json
 msgid "I didn't buy a goose. I bought Nell a whistle. I'd like the money back, and the quiet."
@@ -29478,7 +29478,7 @@ msgstr "Regardez, c'est %s !"
 
 #: assets/data/pebbles.json
 msgid "Lost? I said it couldn't be. I said I'd given it to OUR courier. ...It was a very long silence."
-msgstr "Perdue ? J'ai dit que c'était impossible. Que je l'avais confiée à NOTRE courrier. …Il y a eu un très long silence."
+msgstr "Perdue ? J'ai dit que c'était impossible. Que je l'avais confiée à NOTRE messager. …Il y a eu un très long silence."
 
 #: assets/data/pebbles.json
 msgid "Mabel took me in. There's something missing from the stew. You know what it is. It's on the recipe."
@@ -31866,7 +31866,7 @@ msgstr "Le Tournant de %s"
 
 #: assets/data/post.json
 msgid "'Pixelheim has crowned its courier.' (She looks at the letter. She looks at the crown.) ...And you brought it yourself?"
-msgstr "« Pixelheim a couronné son courrier. » (Elle regarde la lettre. Elle regarde la couronne.) Et c'est vous qui l'apportez ?"
+msgstr "« Pixelheim a couronné son messager. » (Elle regarde la lettre. Elle regarde la couronne.) Et c'est vous qui l'apportez ?"
 
 #: assets/data/post.json
 msgid "(Another rumble on the roof, a long one. A letter flutters down, smoking a little.)"
@@ -33894,7 +33894,7 @@ msgstr "Au vieux Pell, qui avait le canari. Maren me fait dire que vous êtes to
 
 #: assets/data/post.json
 msgid "To the harbour of Saltmere. Pixelheim has crowned its courier. Kneeling is not required. There is mud. - Aldric, still mayor"
-msgstr "Au port de Saltmere. Pixelheim a couronné son courrier. Inutile de vous agenouiller : il y a de la boue. - Aldric, maire quand même"
+msgstr "Au port de Saltmere. Pixelheim a couronné son messager. Inutile de vous agenouiller : il y a de la boue. - Aldric, maire quand même"
 
 #: assets/data/post.json
 msgid "To the mines of Blackiron. The same news as the harbour, with less mud. - Aldric, still mayor"
@@ -39758,7 +39758,7 @@ msgstr "Il y a quatre cordes de violon avec la solde. Et un mot : « Rendues
 
 #: assets/data/tale_back_pay.json
 msgid "There's no address. Only what the quartermaster called them. ...You're a courier. These are letters."
-msgstr "Pas d'adresse. Juste les surnoms que leur donnait l'intendant. …Le courrier, c'est vous. Et ça, ce sont des lettres."
+msgstr "Pas d'adresse. Juste les surnoms que leur donnait l'intendant. …Le messager, c'est vous. Et ça, ce sont des lettres."
 
 #: assets/data/tale_back_pay.json
 msgid "They told Mother he'd run off. She didn't have it. She put his mug out every night. Then I did. My brother Ness."
@@ -42130,7 +42130,7 @@ msgstr "…Elle penche. J'ai mesuré. La nuit. Deux fois."
 
 #: assets/data/tale_duet.json
 msgid "...Thank you. (She slides it over the desk, without looking.) Out: one, to the courier. NOW it balances."
-msgstr "…Merci. (Elle la fait glisser sur le bureau, sans regarder.) Sortie : une, au courrier. LÀ, c'est juste."
+msgstr "…Merci. (Elle la fait glisser sur le bureau, sans regarder.) Sortie : une, au messager. LÀ, c'est juste."
 
 #: assets/data/tale_duet.json
 msgid "A boat? (He has already gone in to tell the actors.) ...I'd better measure it."
@@ -42150,7 +42150,7 @@ msgstr "Une cale, ça se surveille le vendredi. Et le samedi. Je n'y vais que po
 
 #: assets/data/tale_duet.json
 msgid "Across the avenue, by day. What they said, what they meant, or something better: the courier chooses."
-msgstr "D'un côté à l'autre de l'avenue, de jour. Ce qui fut dit, ce qui fut pensé, ou mieux : c'est au courrier de choisir."
+msgstr "D'un côté à l'autre de l'avenue, de jour. Ce qui fut dit, ce qui fut pensé, ou mieux : c'est au messager de choisir."
 
 #: assets/data/tale_duet.json
 msgid "Are they getting married or what?"
@@ -42206,23 +42206,23 @@ msgstr "Porter des mots entre Auberon et Gudrun"
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. Does the moon in act three squeak?"
-msgstr "Courrier ! Tranchez. La lune de l'acte trois, elle grince ?"
+msgstr "Messager ! Tranchez. La lune de l'acte trois, elle grince ?"
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. Is a play a building? He says it stands up, doesn't it."
-msgstr "Courrier ! Tranchez. Une pièce, c'est un bâtiment ? Il dit : ça tient debout, non ?"
+msgstr "Messager ! Tranchez. Une pièce, c'est un bâtiment ? Il dit : ça tient debout, non ?"
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. She says my death is four minutes too long."
-msgstr "Courrier ! Tranchez. Elle dit que ma mort dure quatre minutes de trop."
+msgstr "Messager ! Tranchez. Elle dit que ma mort dure quatre minutes de trop."
 
 #: assets/data/tale_duet.json
 msgid "Courier! Settle this. Who came in late on the last line? He says he came in with FEELING."
-msgstr "Courrier ! Tranchez. Qui est parti en retard, au dernier vers ? Il dit qu'il y a mis du CŒUR."
+msgstr "Messager ! Tranchez. Qui est parti en retard, au dernier vers ? Il dit qu'il y a mis du CŒUR."
 
 #: assets/data/tale_duet.json
 msgid "Courier, who writes your lines? I've four acts that need them."
-msgstr "Courrier, qui écrit vos répliques ? J'ai quatre actes qui en auraient besoin."
+msgstr "Messager, qui écrit vos répliques ? J'ai quatre actes qui en auraient besoin."
 
 #: assets/data/tale_duet.json
 msgid "Early? (She thinks.) ...I was. I'd been waiting a year."
@@ -42330,7 +42330,7 @@ msgstr "J'ai écrit un rôle de charpentière. Elle l'a lu, et me l'a rendu. Rab
 
 #: assets/data/tale_duet.json
 msgid "In what key? (He stops.) Courier. You've a remarkable ear for things nobody said."
-msgstr "Dans quel ton ? (Il s'arrête.) Courrier. Vous avez l'oreille fine pour ce que personne n'a dit."
+msgstr "Dans quel ton ? (Il s'arrête.) Messager. Vous avez l'oreille fine pour ce que personne n'a dit."
 
 #: assets/data/tale_duet.json
 msgid "It balances, and I know why. (She dusts the velvet box.) He's on leave from the theatre."
@@ -42398,7 +42398,7 @@ msgstr "Le jeudi. (Elle change son crayon d'oreille.) C'est lui qui a dit ça, o
 
 #: assets/data/tale_duet.json
 msgid "On the first day. To make it come right. (She looks at the door.) I've never told anybody. Out: one, to the courier."
-msgstr "Le premier jour. Pour que ça tombe juste. (Elle regarde la porte.) Je ne l'ai jamais dit. Sortie : une, au courrier."
+msgstr "Le premier jour. Pour que ça tombe juste. (Elle regarde la porte.) Je ne l'ai jamais dit. Sortie : une, au messager."
 
 #: assets/data/tale_duet.json
 msgid "One Coin Short"
@@ -46770,7 +46770,7 @@ msgstr "« Si perdue, chez le maire. » C'était au dos depuis le début. Pr
 
 #: assets/data/wayside.json
 msgid "\"The courier, ever the hurrier.\" It's dreadful. I love it. Here, the ballad's first coin."
-msgstr "« Le courrier par tous les sentiers. » C'est affreux. J'adore. Tenez, la première pièce de la ballade."
+msgstr "« Le messager au pied léger. » C'est affreux. J'adore. Tenez, la première pièce de la ballade."
 
 #: assets/data/wayside.json
 msgid "\"The postie\"... \"toasty\"... \"ghostly\"! A ghost story! Even better. Thank you!"
@@ -46886,7 +46886,7 @@ msgstr "Je marche. Tout le monde dit que c'est bon pour la santé. Aucun de ceux
 
 #: assets/data/wayside.json
 msgid "I'm writing a ballad about you! It's going well. What rhymes with \"courier\"?"
-msgstr "J'écris une ballade sur vous ! Ça avance bien. Qu'est-ce qui rime avec « courrier » ?"
+msgstr "J'écris une ballade sur vous ! Ça avance bien. Qu'est-ce qui rime avec « messager » ?"
 
 #: assets/data/wayside.json
 msgid "I've a letter for \"the big house by the well\". Every house here has a well!"

@@ -25,6 +25,8 @@ rooms: assets/world/wings*
 town story quest: assets/data/tale_*
 travel field: assets/puny/world/*
 town field travel: assets/world/tents*
+town story rooms: assets/data/afternoons.json
+town field travel night +town-age* +saltmere* +blackiron* +greyhold* +frostgate* +mountain_road*: assets/world/houses_*
 travel field: shaders/canopy_shade.*
 travel +frostgate* +overworld*: shaders/ridge_snow.*
 town travel field night +deepwood* +saltmere* +greyhold*: shaders/scenery_*

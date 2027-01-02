@@ -154,7 +154,7 @@ static func stop(step: int) -> Dictionary:
 static func _told(name: Dictionary) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
 	return {
-		"at": at("mayor"), "hero": at("hero"), "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
+		"at": at("mayor"), "hero": at("hero"), "stays": true, "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
 		"view": _view(),
 		"folk": [{"id": "mayor", "sprite": "mayor", "x": square["mayor"][0], "y": square["mayor"][1], "face": "down"}],
 		"line": String(name["said"]), "sound": "town_grows",

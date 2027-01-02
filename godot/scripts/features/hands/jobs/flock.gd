@@ -279,6 +279,14 @@ func _bolted(i: int) -> void:
 		cheer(1)
 
 
+## To the nearest still out, then to the gate.
+func lead() -> Dictionary:
+	var out := flock.loose()
+	out.sort_custom(func(one_: int, other: int) -> bool: return flock.at[one_].distance_to(hero()) < flock.at[other].distance_to(hero()))
+	var to := GATE if out.is_empty() else flock.at[out[0]]
+	return super().merged({"cell": Packs.cell_of(to), "progress": "%d/%d" % [_in, sheep.size()]}, true)
+
+
 # --- The dog ------------------------------------------------------------------
 
 ## Badly: through the middle of them, twice, and sits by the gate as if that had been it.

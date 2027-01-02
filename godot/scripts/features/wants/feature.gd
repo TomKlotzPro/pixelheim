@@ -41,14 +41,32 @@ func needs(state: Node) -> Array[Dictionary]:
 			continue
 		# One line a place: what the hero carries of it already, else the first.
 		var carried := rows.filter(func(row: Dictionary) -> bool: return Catalog.held(state.pack.items, row["itemId"]) > 0)
-		var item_id: String = (carried + rows)[0]["itemId"]
+		var row: Dictionary = (carried + rows)[0]
+		var item_id: String = row["itemId"]
+		var asks: bool = Post.reachable(row["who"], state.progression, state.settlement, state.world.discovered)
+		var says := Text.t("Bring %s to %s") % [Catalog.item_name(item_id), Text.mid(Catalog.place_name(place["of"]))]
 		out.append({
-			"id": "want:" + place["id"], "kind": "want", "who": place["keeper"],
-			"says": Text.t("Bring %s to %s") % [Catalog.item_name(item_id), Text.mid(Catalog.place_name(place["of"]))],
+			"id": "want:" + place["id"], "kind": "want", "who": row["who"] if asks else place["keeper"],
+			"says": says, "way": _way.bind(says, place, item_id, state),
 			"pays": Wants.pays(item_id) * Wants.left(place["id"], item_id, state), "worth": Needs.worth("want"), "taken": not carried.is_empty(),
 		})
 	out.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return one["pays"] > other["pays"])
 	return out.slice(0, MOST)
+
+
+## To whoever makes `item_id` or where it is found; with some in the pack, to the
+## counter that is short of it, whoever asked.
+func _way(says: String, place: Dictionary, item_id: String, state: Node) -> Dictionary:
+	if Catalog.held(state.pack.items, item_id) > 0:
+		return Bearing.at_person(says, says, place["keeper"], state.progression, state.settlement)
+	for maker: Dictionary in Wants.places():
+		if item_id in Wants.makes(maker["counter"], state):
+			var keeper := String(Npcs.by_id(maker["keeper"], state.settlement.settlers)["name"])
+			var step := Text.t("%s: %s has some") % [Catalog.item_name(item_id), Text.mid(keeper)]
+			if maker.has("stand"):
+				return Bearing.at_place(says, step, maker["of"], Slates.cell_of(maker["stand"]))
+			return Bearing.at_person(says, step, maker["keeper"], state.progression, state.settlement)
+	return Bearing.at_goods(says, says, item_id, 1, state.progression, state.settlement, state.pack.items)
 
 
 # ---- E on the slate, and on the honey --------------------------------------------------

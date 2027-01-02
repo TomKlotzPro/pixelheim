@@ -387,6 +387,10 @@ func _head() -> void:
 	var job := _open_tab().job()
 	if _paired():
 		word(on, head["pays"], Text.t("Pays"), UiStyle.FADED)
+		# Why a pelt fetches more than it did, here as at every counter.
+		var more := roundi((Economy.sell_multiplier(GameState.town_tier()) - 1.0) * 100.0)
+		if more > 0:
+			word(on, head["words"], Text.t("Pixelheim is a City: %d%% more") % more, UiStyle.FADED)
 	elif job != "":
 		word(on, head["words"], Text.t("You: %s") % Economy.job_line(GameState.hero.jobs, job), UiStyle.FADED)
 	if _open_tab().in_gold():

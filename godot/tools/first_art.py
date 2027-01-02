@@ -133,11 +133,11 @@ def desk() -> None:
 
 
 def quill() -> None:
-    """At work: still, then the two strokes of writing. The nib is the mark."""
+    """At work: still, then the two strokes of writing. The nib is the mark. It lies low: after a short name its feather is under the sentence's last words."""
     x, y, frames = 60, 60, []
     for lean, up in ((0.0, 0), (0.16, 1), (-0.14, 0)):
         def on(px, py, *r):
-            return (x + px, y - up - py * (1 - lean)) + r
+            return (x + px, y - up - py * (0.72 - lean)) + r
         img = sheet()
         spine = [on(0, 0), on(9, 4), on(24, 9), on(42, 13.5), on(62, 16)]
         vane = limb([on(13, 5.2, 0.7), on(20, 8.2, 2.4), on(32, 12, 4), on(46, 15, 4.4), on(58, 16.8, 2.8), on(66, 17, 0.7)])

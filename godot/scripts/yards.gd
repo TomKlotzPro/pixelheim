@@ -335,11 +335,11 @@ const RULINGS := [
 ## the butt four from the archer, who wants it nearer (npcs.json's recruits);
 ## the rack where the lane ends, its spears over nobody's cabbages. And the
 ## commission paid for before there was a crown, the Five in bronze (PIX-180's
-## was seen nowhere): between the well and the stalls, where the square opens
-## on the street south.
+## was seen nowhere): between the well and the fair's first tent, the way to
+## the street south passing on their right.
 const DUMMY := Vector2i(61, 28)
 const WORKS := [
-	{"art": "five_in_bronze", "cell": Vector2i(39, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
+	{"art": "five_in_bronze", "cell": Vector2i(38, 32), "paved": true, "lit": true, "work": "statue_of_the_five"},
 	{"art": "spear_rack", "cell": Vector2i(62, 35), "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": DUMMY, "work": Royal.YARD},
 	{"art": "straw_dummy", "cell": Vector2i(54, 35), "work": Royal.YARD},

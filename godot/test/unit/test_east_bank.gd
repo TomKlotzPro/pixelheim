@@ -72,6 +72,10 @@ func test_the_castle_stands_on_the_ruins_own_ground() -> void:
 		var castle: Dictionary = HouseArt.plan("town", _town(Town.MAX_TIER).grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.CASTLE)[0]
 		assert_eq(castle["rect"], CASTLE, "its footprint")
 		assert_eq(castle["piece"], "castle_great" if size == 4 else "castle_ruin", "size %d" % size)
+	# The village's letter on its cloths, the crown's once somebody wears it.
+	GameState.progression.story_seen.append(Crowning.CROWNED)
+	assert_eq(HouseArt.plan("town", _town(Town.MAX_TIER).grid).filter(func(house: Dictionary) -> bool: return house["door"] == Yards.CASTLE)[0]["piece"], "castle_crowned")
+	GameState.progression.story_seen.erase(Crowning.CROWNED)
 	GameState.settlement.house = was
 
 
