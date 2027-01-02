@@ -20,8 +20,15 @@ const SPRING_FOOT := Vector2(624, 144)
 ## The hand of stone out of the lake's ice, and how much of the arm shows through it.
 const HAND := Vector2i(43, 23)
 const UNDER := 0.45
+## Somebody's seat by the hole in the ice, and how far its light goes.
+const FISHER := Vector2i(41, 24)
+const FISHER_REACH := 64.0
+## The gate's foot (Landmarks' "gate"), and how fast its signs are read.
+const GATE := Vector2(400, 238)
+const MARKS_FPS := 2.5
+const MARKS := "gate_marks"
 ## The cells it all stands on: what one may look at first (box_at).
-const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4)]
+const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(41, 24, 1, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 13, 4)]
 ## Where nothing grows: round them, and before the tent's door.
 const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 13, 9)]
 const RIPPLE_FPS := 2.5
@@ -55,6 +62,9 @@ func build(view: MapView, slices: Slicer) -> void:
 		_rope(view)
 		_spring(view)
 		_hand(view)
+		_fisher(view)
+		_marks(view)
+		view.ground.add_child(FrostTrails.new())
 		var dog := WorldArt.sprite(FAMILY, "husky")
 		dog.name = DOG
 		stand_on(view, dog, HUSKY, Vector2(TILE, TILE - 3))
@@ -162,6 +172,49 @@ static func _hand(view: MapView) -> void:
 	stone.add_to_group("decor")
 	view.actors.add_child(stone)
 	cast(view, foot, 30, 66)
+
+
+## A seat, a line and a lantern by the hole in the ice.
+static func _fisher(view: MapView) -> void:
+	var seat := WorldArt.sprite(FAMILY, "fisher")
+	var root := stand_on(view, seat, FISHER, Vector2(TILE / 2.0, TILE - 2))
+	cast(view, root.position + seat.position, 22, 14)
+	var lit := WorldArt.sprite(FAMILY, "fisher", true)
+	lit.material = Lights.unshaded()
+	lit.position = seat.position
+	lit.visible = false
+	root.add_child(lit)
+	view.night_glows.append(lit)
+	var flame := point("fisher", "flame", root.position + seat.position)
+	LightsLayer.add_halo(view, flame, 18, 0.35)
+	view.props.add_child(Lights.make(flame, FISHER_REACH, Lights.LAMP, ENERGY, true))
+
+
+## The signs on the gate's lintel, which the lit sky wakes (answer).
+static func _marks(view: MapView) -> void:
+	var signs := AnimatedSprite2D.new()
+	signs.name = MARKS
+	signs.sprite_frames = WorldArt.frames(FAMILY, "marks", MARKS_FPS)
+	signs.centered = false
+	# A pixel nearer than the gate, for it to be drawn over it.
+	signs.offset = -WorldArt.foot(FAMILY, "marks") - point("marks", "gate", Vector2.DOWN)
+	signs.position = GATE + Vector2.DOWN
+	signs.material = Lights.unshaded()
+	signs.visible = false
+	signs.add_to_group("decor")
+	view.actors.add_child(signs)
+	view.set_meta(MARKS, signs)
+	answer(view, NorthernLights.now())
+	if not GameState.settings.reduce_motion:
+		signs.play()
+
+
+## The gate's signs as bright as the northern lights are `strong`.
+static func answer(view: MapView, strong: float) -> void:
+	var signs: AnimatedSprite2D = view.get_meta(MARKS) if view.has_meta(MARKS) else null
+	if is_instance_valid(signs):
+		signs.visible = strong > 0.0
+		signs.modulate.a = strong
 
 
 ## What stands on `cell`, its picture's box, or nothing.

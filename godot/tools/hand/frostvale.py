@@ -383,9 +383,49 @@ def under():
     return c
 
 
+BEATS = 12
+
+
+def marks(f):
+    """The signs on the gate's lintel, when the sky is lit: one after another, as if it were being read."""
+    c, yy, xx = canvas(150, 122)                                                                                     # places_sights.frost_gate's own canvas, its band and its lozenges
+    lintel = poly(c.h, c.w, [(8, 16), (74, 18), (80, 27), (72, 38), (10, 36)]) | poly(c.h, c.w, [(78, 19), (132, 14), (135, 33), (76, 39), (83, 28)])
+    sag = np.round((xx > 76) * (xx - 76) * .06)
+    d = np.abs(xx % 12 - 5.5) + np.abs(yy - 27 + sag)
+    late = (f - xx // 12) % BEATS
+    c.fill(lintel & (d < 2.6), 'water', np.select([late == 0, late == 1, late < 4], [5, 4, 3], 2))
+    c.fill(lintel & (d < 3.6) & (d >= 2.6) & (late == 0), 'water', 2)
+    return c
+
+
+def fisher():
+    """Somebody's seat, somebody's line, and a light so that the fish know where to come."""
+    c, yy, xx = canvas(54, 46)
+    g = 40
+    def box_(n):
+        n.rect(10, g - 10, 23, g - 1, C('umber', 3)); n.rect(10, g - 10, 23, g - 10, C('umber', 5)); n.rect(21, g - 9, 23, g - 1, C('umber', 2))
+        for y in (g - 7, g - 4):
+            n.rect(10, y, 23, y, C('umber', 1))
+        n.rect(11, g - 13, 22, g - 11, C('moult', 4)); n.rect(11, g - 13, 21, g - 13, C('moult', 5)); n.rect(13, g - 11, 23, g - 11, C('moult', 2))   # a fleece on it
+    lay(c, box_)
+    def light(n):
+        n.rect(29, g - 8, 35, g - 1, C('blackiron', 3)); n.rect(30, g - 7, 34, g - 2, C('gold', 3)); n.rect(31, g - 6, 33, g - 3, C('gold', 5)); n.dot(32, g - 4, C('canvas', 5))
+        n.rect(28, g, 36, g, C('blackiron', 2)); n.rect(29, g - 9, 35, g - 9, C('blackiron', 4)); n.rect(31, g - 11, 33, g - 10, C('blackiron', 3))
+        n.dot(30, g - 12, C('blackiron', 3)); n.dot(34, g - 12, C('blackiron', 3)); n.rect(31, g - 13, 33, g - 13, C('blackiron', 3))
+    lay(c, light)
+    c.glow = np.where((xx >= 30) & (xx <= 34) & (yy >= g - 7) & (yy <= g - 2), c.c, -1)
+    lay(c, lambda n: rod(n, [(17, g - 12), (10, 20), (3, 11)], 1.0, 'oak', 4))
+    for y in range(12, g - 3, 2):
+        c.dot(3, y, C('canvas', 4))
+    c.map(40, g - 4, ['.aab...c', 'abbbbacc', '.bbaa..c'], {'a': C('silver', 4), 'b': C('silver', 2), 'c': C('silver', 3)})    # the one that came
+    c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1
+    return c
+
+
 def pieces():
     flown = done([flags(i) for i in range(BLOWS)], 3, tie=[3, 51])
-    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58), 'hand': hand(), 'under': done([under()], 98)}
+    return {'kota': kota(), 'husky': done([husky(i) for i in range(3)], 21), 'flags': flown, 'pole': pole(), 'falls': falls(), 'spring': done([spring(i) for i in range(RIPPLES)], 58), 'hand': hand(), 'under': done([under()], 98),
+            'marks': done([marks(f) for f in range(BEATS)], 30, gate=[30, 94]), 'fisher': done([fisher()], 20, flame=[32, 35])}
 
 
 if __name__ == '__main__':

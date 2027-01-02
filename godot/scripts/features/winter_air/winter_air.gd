@@ -13,6 +13,8 @@ const SHADE := Color("8f9cc8")
 ## Seconds between two falls: a bough may go after the first, a roof after the
 ## second.
 const BETWEEN := Vector2i(60, 95)
+## And for a bough on the Frostgate, which is never rid of it.
+const LADEN := 15
 ## How often somebody breathes out, in seconds, and how many of three show it.
 const EVERY := 6
 const SHOW := 2
@@ -72,7 +74,7 @@ func second(world: World) -> void:
 		var one := absi(hash(who.name))
 		if who.visible and one / 7 % 3 < SHOW and (_seconds + one) % EVERY == 0 and near.has_point(who.position):
 			_breathe(who)
-	if waited < BETWEEN.x:
+	if waited < (LADEN if world.map.id == NorthernLights.MAP else BETWEEN.x):
 		return
 	var tree := _over(world.player.position)
 	if tree != null:

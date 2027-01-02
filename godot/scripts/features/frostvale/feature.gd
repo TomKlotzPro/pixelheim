@@ -17,6 +17,7 @@ func every_second(world: World) -> void:
 	var dog := Frostvale.dog(world.view)
 	if dog == null:
 		return
+	Frostvale.answer(world.view, NorthernLights.now())
 	# One eye, once, for whoever comes near; then she sleeps on.
 	var near := dog.global_position.distance_to(world.player.global_position) < NEAR
 	var frame := 2 if near and not _looked else Time.get_ticks_msec() / 1000 % 2
@@ -42,5 +43,5 @@ static func _said(cell: Vector2i) -> String:
 	if (Frostvale.STANDS[2] as Rect2i).has_point(cell):
 		return Text.t("They have seen you. They have decided that they haven't.")
 	if (Frostvale.STANDS[3] as Rect2i).has_point(cell):
-		return Text.t("Stone, and older than the gate. Nobody knows what the rest of it is doing. Every winter the drivers bring it a scarf.")
+		return Text.t("Older than the gate, and nobody knows what the rest of it is doing. Every winter the drivers bring it a scarf.")
 	return Text.t("Nine drivers, one candle, and somebody who snores in two voices.")
