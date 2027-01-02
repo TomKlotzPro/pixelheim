@@ -83,8 +83,9 @@ class SpyCards extends HudCards:
 class SpyDock extends HudDock:
 	var counted := 0
 
-	func bare() -> float:
-		return 0.0
+	func _init() -> void:
+		menu_button = Button.new()
+		add_child(menu_button)
 
 	func refresh() -> void:
 		counted += 1

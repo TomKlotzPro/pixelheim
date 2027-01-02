@@ -55,6 +55,22 @@ func test_each_dungeon_has_a_look_of_its_own() -> void:
 		assert_eq(DungeonLook.of(map_id), "", "%s is no dungeon" % map_id)
 
 
+## A heap is as wide as two cells: two side by side cut one another (Tom's lanterns),
+## so they are one, over both.
+func test_no_heap_is_cut_by_the_next() -> void:
+	var heaps := 0
+	for map in _floors():
+		var plan := DungeonLook.plan(map)
+		var stands: Dictionary = plan["stands"]
+		for cell: Vector2i in stands:
+			if stands[cell] == "" or not DungeonLook.is_heap(plan["look"], stands[cell]):
+				continue
+			heaps += 1
+			var next: String = stands.get(cell + Vector2i.RIGHT, "")
+			assert_false(next != "" and DungeonLook.is_heap(plan["look"], next), "%s: one heap at %s, not two" % [map.id, cell])
+	assert_gt(heaps, 20, "the Vault's kings still have their hoards")
+
+
 func test_each_look_draws_what_its_place_has() -> void:
 	var sea := _counts("seacave")
 	assert_gt(int(sea.get("water", 0)), 20, "the sea cave has pools of the sea")

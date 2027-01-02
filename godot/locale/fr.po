@@ -7093,6 +7093,10 @@ msgid "ASKED BEFORE BIG BUYS: the house deed and the workbench ask before they t
 msgstr "CONFIRMATION AVANT LES GROS ACHATS : le titre de propriété de la maison et l'établi demandent confirmation avant de prendre votre or - appuyez de nouveau pour acheter. Les meubles ne bloquent jamais l'entrée, une amélioration vous rend ce qui se trouvait sur son passage, et de nouvelles astuces expliquent la maison, les titres de propriété et la banque"
 
 #: assets/data/changelog.json
+msgid "After a fall, whoever owned the great bed of the castle woke under its covers and couldn't get out. They get up beside it now, whichever bed it is."
+msgstr "Après une chute, avec le grand lit du château, on se réveillait coincé sous les couvertures. On se relève maintenant à côté, quel que soit le lit."
+
+#: assets/data/changelog.json
 msgid "After the Kings' Vault, the four errands are one evening, with everybody there"
 msgstr "Après le Caveau des rois, les quatre courses ne font plus qu'une soirée, avec tout le monde"
 
@@ -9681,6 +9685,10 @@ msgid "In the Kings' Vault, the great door stands in full view, every guardian t
 msgstr "Au Caveau des rois, la grande porte se voit enfin, chaque gardien couvait un objet volé, et le Roi Creux a posé pour un nouveau portrait"
 
 #: assets/data/changelog.json
+msgid "In the Kings' Vault, two heaps of lanterns, gold, candles or swords side by side no longer cut one another: they are one."
+msgstr "Au Caveau des rois, deux tas de lanternes, d'or, de bougies ou d'épées côte à côte ne se coupent plus : ils n'en font qu'un."
+
+#: assets/data/changelog.json
 msgid "In the Mirefen, the narrow tips of four pools are now marsh you can walk on"
 msgstr "Dans les Marais de Fange, les pointes étroites de quatre mares sont désormais un marais où l'on peut marcher"
 
@@ -11195,6 +11203,10 @@ msgstr "Les orcs et les renégats se rallient : l'un rugit et sa bande mord pl
 #: assets/data/changelog.json
 msgid "Ore carts in the Blackiron Shafts: strike one or push it, see where it is going, and get off the rail - it runs down whoever stands there, goblin or not, and breaks through fallen rock to a chest"
 msgstr "Des wagonnets dans les puits de Fernoir : frappez-en un ou poussez-le, voyez où il va, et quittez les rails - il renverse quiconque s'y trouve, gobelin ou pas, et défonce les éboulis jusqu'à un coffre"
+
+#: assets/data/changelog.json
+msgid "Out of Bed"
+msgstr "Debout !"
 
 #: assets/data/changelog.json
 msgid "Out of Sight"
@@ -14023,6 +14035,10 @@ msgstr "Le conseil de la lanterne attend que les réverbères soient allumés"
 #: assets/data/changelog.json
 msgid "The lantern that says wait hangs clear of your skills and of your animal"
 msgstr "La lanterne qui fait patienter pend à l'écart de vos compétences et de votre animal"
+
+#: assets/data/changelog.json
+msgid "The lantern that says wait swings in its corner again, and the book of menus makes way for it."
+msgstr "La lanterne qui fait patienter se balance de nouveau dans son coin, et le livre du menu lui laisse la place."
 
 #: assets/data/changelog.json
 msgid "The last five homes are furnished: the round playhouse with its stage, the blue house and its geraniums, Dagny's house in Blackiron, and Greyhold's two watch rooms, where time stopped"
