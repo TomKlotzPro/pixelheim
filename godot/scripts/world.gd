@@ -422,9 +422,9 @@ func _build_hud() -> void:
 	GameState.leveled_up.connect(func(_level: int, ranked: bool) -> void:
 		Sound.play("level_up")
 		soundscape.heard_hp = GameState.hero.hp
-		# The ascension opens in the same tick and holds the world still: a
-		# burst begun now froze half-popped behind it (PIX-536).
-		if not ranked:
+		# The ascension opens in the same tick, unless a fight is on, and holds the
+		# world still: a burst begun now froze half-popped behind it (PIX-536).
+		if not ranked or foes.in_fight(Foes.CALM_S):
 			fx.level_up_burst()
 	)
 	GameState.gold_changed.connect(func(_gold: int) -> void: hud.dock.refresh())

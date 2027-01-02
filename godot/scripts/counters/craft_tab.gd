@@ -20,8 +20,8 @@ func job() -> String:
 ## An open trade is worked at its bench, its hand on `recipe_id`: over the counter, which Esc comes
 ## back to on this tab. Whether it is. Vex's stall has its cauldron on it; in the brewery that stands
 ## behind her, and the bench has what is known: a brew still to be found for somebody is the cauldron's
-## there too.
-func to_bench(recipe_id := "") -> bool:
+## there too. Come for that piece `alone` and it made, the same Esc leaves the counter as well.
+func to_bench(recipe_id := "", alone := false) -> bool:
 	if not Trades.is_open(job()):
 		return false
 	var work: Screen
@@ -38,7 +38,11 @@ func to_bench(recipe_id := "") -> bool:
 		work = bench
 	# What was made there, and what it took.
 	work.tree_exited.connect(func() -> void:
-		if counter.is_inside_tree():
+		if not counter.is_inside_tree():
+			return
+		if alone and GameState.pack.items.has(Economy.recipe(recipe_id)["itemId"]):
+			counter.close()
+		else:
 			counter.refresh())
 	counter.open_over(work)
 	return true
@@ -102,7 +106,7 @@ func open_awaited() -> bool:
 			key = _asked_by(quest)
 	if key == "":
 		return false
-	counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key)
+	counter.resting = Economy.can_craft(Economy.recipe(key), GameState.pack.items, GameState.hero.jobs) and not to_bench(key, true)
 	return true
 
 

@@ -410,7 +410,14 @@ func test_a_counter_opens_where_its_keepers_lesson_is_made() -> void:
 	var counter := _counter("", "town_smith")
 	var benches := counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen)
 	assert_eq(benches.map(func(bench: BenchScreen) -> String: return bench.recipe()["id"]), ["craft_ploughshare"])
+	benches[0].close()
+	await get_tree().process_frame
+	assert_false(counter.is_queued_for_deletion(), "nothing made: her shelves are still there to buy from")
+	(counter.counters["Craft"] as CraftTab).open_awaited()
 	GameState.pack.add_item("ploughshare")
+	(counter.get_children().filter(func(one: Node) -> bool: return one is BenchScreen)[0] as BenchScreen).close()
+	await get_tree().process_frame
+	assert_true(not is_instance_valid(counter) or counter.is_queued_for_deletion(), "made, and come for it alone: one Esc leaves them both")
 	assert_eq(_counter("", "town_smith").tab, 0, "made: the shelves again")
 
 

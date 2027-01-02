@@ -97,3 +97,29 @@ func test_crossing_a_rank_sends_the_ascension_once() -> void:
 	assert_eq(titles, ["Warrior"], "level 6 is no new rank")
 	# PIX-536: the world's LEVEL UP gives way to the ascension, at level 5 only.
 	assert_eq(ranked, [true, false] as Array[bool])
+
+
+class Fight extends Foes:
+	var on := true
+
+	func in_fight(_linger := 0.0) -> bool:
+		return on
+
+
+## Level 5 reached with two goblins still on the hero: the page asking for a path, for good,
+## opened between two blows.
+func test_the_ascension_waits_out_the_fight() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	world.foes = Fight.new()
+	world.stage = Stage.new()
+	world.stage.world = world
+	world.stage.cards = false
+	var scenes := func() -> Array: return world.get_children().map(func(one: Node) -> String: return one.title if "title" in one else "")
+	world.stage.ascend("Sellsword")
+	world.stage.watch_chapters(0.1)
+	assert_eq(scenes.call(), [], "not while they are hunted")
+	world.foes.on = false
+	world.stage.watch_chapters(0.1)
+	world.stage.watch_chapters(0.1)
+	assert_eq(scenes.call(), ["Sellsword"], "then once, as the field is calm")
+	get_tree().paused = false
