@@ -1,0 +1,14 @@
+{
+  "hat_cone": {"at": [0, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "hat_straw": {"at": [50, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "hat_top": {"at": [100, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "head_heron": {"at": [150, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "head_hound": {"at": [200, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "head_moon": {"at": [250, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "jar": {"at": [300, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "moon_tea": {"at": [350, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "moth_lantern": {"at": [400, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "rumour": {"at": [450, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "sail_amber": {"at": [500, 0, 50, 54], "frames": 1, "foot": [25, 53]},
+  "sail_lilac": {"at": [550, 0, 50, 54], "frames": 1, "foot": [25, 53]}
+}

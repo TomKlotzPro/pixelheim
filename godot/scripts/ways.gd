@@ -223,6 +223,9 @@ const NEARBY := 6
 ## slot through the double wall stands among them); else the map's spawn.
 ## The save's format is the same (web v4): only where it wakes moves.
 static func standing(map: MapData, cell: Vector2i) -> Vector2i:
+	# On the Offing no isle is walked to from another.
+	if map.id == Offing.MAP and open_ground(map, cell):
+		return cell
 	var reached := _walked_from(map, map.spawn)
 	if open_ground(map, cell) and reached.has(cell):
 		return cell

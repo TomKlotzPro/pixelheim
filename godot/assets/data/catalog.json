@@ -1887,6 +1887,24 @@
       "quest": true,
       "description": "A frost lily as wide as a plate, clear as the ice it came up through. Picked at some speed."
     },
+    "moon_tea": {
+      "name": "Moon Tea",
+      "category": "food",
+      "sprite": "potion_mp",
+      "weight": 0,
+      "value": 0,
+      "opens": "moon_tea",
+      "description": "From a kettle on the night market. Drunk by day, it's evening. Drunk by night, it's morning."
+    },
+    "weather_jar": {
+      "name": "Jar of Weather",
+      "category": "misc",
+      "sprite": "potion_green",
+      "weight": 0,
+      "value": 0,
+      "opens": "jar",
+      "description": "It has weather in it. The label came off. Open it under the sky, and stand back a little."
+    },
     "wisp_jar": {
       "name": "Wisp in a Jar",
       "category": "quest",
@@ -3329,6 +3347,7 @@
     "demo": "The Proving Grounds",
     "demo_hut": "The Ashenreach",
     "saltmere": "Saltmere",
+    "offing": "The Offing",
     "seacave": "The Sea Cave",
     "seacave_galleries": "The Drowned Galleries",
     "seacave_grotto": "The Tidecaller's Grotto",

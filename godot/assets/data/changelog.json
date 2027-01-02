@@ -1,6 +1,25 @@
 {
   "releases": [
     {
+      "version": "0.536.0",
+      "date": "2027-01-02",
+      "codename": "Eight Isles, No Address",
+      "notes": [
+        "You can have a boat of your own. Once the Tidecaller is beaten, ask Brin the harbourmaster at Saltmere about the one that has been sold four times and is back by breakfast: no mast, no sail, one oar, and the rest is yours to find",
+        "She sails with the keys you walk with, and with the wind: have it at your back and she flies. Run her in to any shore and step out; her sail is rolled up while you are gone. Your animal takes the bow, and nobody was asked",
+        "South of the bay lies the Offing: open water as far as the haze, eight isles that go on your chart as you find them, dolphins who race whoever keeps going, and reefs, which don't",
+        "On the Isle of Lost Letters the sea gives back the post it took. Pick it up between two waves, have Constance weigh it, and carry it, fifty years late, to people who had stopped waiting",
+        "Six pirates have retired to Port Slippers. They play bowls, the jack is a pig who is asleep, and they are one short",
+        "Undertow is a village at the bottom of the sea, and twice a day the sea goes out of it. Walk its streets, shut its windows, and be gone when the bell rings",
+        "Of an evening the young puffins of the Stacks leave home and walk towards the wrong light. Signe has a box that holds ten. At dawn you throw them off the cliff, which is all they wanted",
+        "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast",
+        "From eight to midnight the boats of the night market tie up together at the Isle of Lanterns. Money is no use there: you pay with a story, and every one of them is something you did",
+        "Anselm has mapped this sea eleven hundred times, and his own isle is never where he put it. He has suspected the sea, his ruler and his wife. Borrow his oar, and scratch where the goats are looking",
+        "Nobody lives on the Far Isle, but it has a post box, and somebody rows out of the haze every day to empty it. In nine years there has never been anything in it",
+        "The sea has its weather, its swell and its nights, a lamp at the mast and a buoy that rings when you brush it. Close the game out there and you wake on the last shore, with the boat beside it"
+      ]
+    },
+    {
       "version": "0.535.2",
       "date": "2027-01-02",
       "codename": "Cut Stone",

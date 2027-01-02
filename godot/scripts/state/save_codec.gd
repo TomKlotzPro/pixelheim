@@ -63,7 +63,8 @@ const SHAPE := {
 	"playSeconds": NUMBER, "gold": NUMBER, "inventory": COUNTS, "equipped": {"*": TYPE_STRING}, "quick": TEXTS,
 	"gear": PIECES,
 	"house": {"owned": TYPE_BOOL, "storage": TYPE_DICTIONARY, "gear": PIECES, "stands": [{"*": PIECES[0]}], "improvements": COUNTS, "unseen": TEXTS}, "properties": TEXTS, "townTier": NUMBER, "settlers": TEXTS, "projects": TEXTS,
-	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "thanks": COUNTS, "notes": TEXTS, "hands": COUNTS, "wants": COUNTS, "share": COUNTS, "takings": COUNTS, "practice": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER, "given": COUNTS, "asked": TYPE_STRING, "drilled": COUNTS}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}},
+	"festival": TYPE_DICTIONARY, "wishes": COUNTS, "thanks": COUNTS, "notes": TEXTS, "hands": COUNTS, "wants": COUNTS, "share": COUNTS, "takings": COUNTS, "practice": COUNTS, "realm": {"freed": COUNTS, "out": {"+camp": TYPE_STRING, "+since": NUMBER}, "joined": {"*": TYPE_DICTIONARY}, "country": {"+name": TYPE_STRING, "+cloth": TYPE_STRING, "+device": TYPE_STRING, "day": NUMBER}, "crowned": NUMBER, "court": NUMBER}, "pets": {"own": {"*": {"+name": TYPE_STRING, "+coat": TYPE_STRING, "+xp": NUMBER, "given": COUNTS, "asked": TYPE_STRING, "drilled": COUNTS}}, "with": TYPE_STRING}, "banquet": {"menu": TYPE_STRING, "day": NUMBER, "held": NUMBER, "last": {"+menu": TYPE_STRING, "+day": NUMBER, "plate": TYPE_BOOL}}, "boat": {"+x": NUMBER, "+y": NUMBER, "+way": NUMBER}, "turtle": {"x": NUMBER, "y": NUMBER, "way": NUMBER, "day": NUMBER, "sx": NUMBER, "sy": NUMBER, "itches": NUMBER, "free": TYPE_BOOL},
+	"glass": {"made": NUMBER, "read": NUMBER, "hat": NUMBER, "kept": TYPE_ARRAY, "at": {"*": {"+c": NUMBER, "+r": NUMBER, "+l": NUMBER, "+d": NUMBER, "+b": NUMBER, "hat": NUMBER}}},
 	"tales": {"*": {"beat": TYPE_STRING, "day": NUMBER, "begun": NUMBER, "asked": NUMBER, "answers": {"*": TYPE_STRING}, "kept": TYPE_DICTIONARY}}, "storySeen": TEXTS, "companion": TYPE_STRING, "prologue": NUMBER, "prologueDoused": [NUMBER],
 	"bells": {"beat": NUMBER, "lit": [NUMBER], "doused": [NUMBER], "embers": NUMBER}, "cairns": NUMBER,
 	"quests": {"*": {"done": TYPE_BOOL, "progress": NUMBER, "chosenOn": NUMBER}}, "tracked": TYPE_STRING, "deeds": TEXTS, "pebbles": {"*": {"+day": NUMBER, "righted": NUMBER}}, "firsts": TEXTS, "crafted": TYPE_DICTIONARY, "hunted": TEXTS,
@@ -169,6 +170,9 @@ static func to_file(state: Dictionary, saved_at := 0) -> Dictionary:
 	_put(town, "realm", state.get("realm"))
 	_put(town, "pets", state.get("pets"))
 	_put(town, "banquet", state.get("banquet"))
+	_put(town, "boat", state.get("boat"))
+	_put(town, "turtle", state.get("turtle"))
+	_put(town, "glass", state.get("glass"))
 	_put(town, "tales", state.get("tales"))
 	_put(town, "thanks", state.get("thanks"))
 	_put(town, "notes", state.get("notes"))
@@ -315,6 +319,9 @@ static func from_file(raw: Variant) -> Dictionary:
 	_put(state, "realm", town.get("realm"))
 	_put(state, "pets", town.get("pets"))
 	_put(state, "banquet", town.get("banquet"))
+	_put(state, "boat", town.get("boat"))
+	_put(state, "turtle", town.get("turtle"))
+	_put(state, "glass", town.get("glass"))
 	_put(state, "tales", town.get("tales"))
 	_put(state, "thanks", town.get("thanks"))
 	_put(state, "notes", town.get("notes"))

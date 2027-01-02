@@ -121,8 +121,14 @@ func look_again() -> void:
 ## hand on another side of them (Things.at_hand) with nobody there.
 func update_prompt(beat := 1.0 / 60.0) -> void:
 	_beat = beat
+	prompt_label.scale = Vector2.ONE * (world.camera_rig.grown() if world.player.aloft else 1.0)
 	if world.player.aloft:
-		prompt_label.visible = false
+		var shore := Boat.here.ashore() if Boat.under_way() else IsleTurtle.rests_at()
+		if shore.has_area():
+			_fresh_key(" " + (Text.t("Go ashore") if Boat.under_way() else IsleTurtle.here.word()))
+			_show_at(spot_over(shore, prompt_label.size * prompt_label.scale))
+		else:
+			prompt_label.visible = false
 		return
 	if world.player.chasing != null:
 		_prompt_on(null)
@@ -260,7 +266,7 @@ func _fresh_key(word := "") -> void:
 ## read "Sm[E] Pike").
 func _show_at(spot: Vector2) -> void:
 	# A pixel round it, so that a word stopping at its edge doesn't blink it.
-	var stands := Rect2(spot, prompt_label.size).grow(1.0)
+	var stands := Rect2(spot, prompt_label.size * prompt_label.scale).grow(1.0)
 	var shown := not world.fx.shown().any(func(word: Rect2) -> bool: return word.intersects(stands))
 	var from := prompt_label.position + _slide - spot
 	var slides := shown and prompt_label.visible and not GameState.settings.reduce_motion and from.length() < MapView.TILE * 3.0

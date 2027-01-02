@@ -233,7 +233,7 @@ func test_every_maps_masks_are_laid_whole_along_its_lines() -> void:
 				if laid.get_pixel(x, y) != want:
 					wrong.append(first + Vector2i(x, y))
 		assert_eq(wrong.slice(0, 5), [], "%s: its masks laid as each map has them (%d plane cells off)" % [map_id, wrong.size()])
-	assert_eq(lines, 20, "the Reach beside its six regions both ways, and the regions that lie near one another")
+	assert_eq(lines, 22, "the Reach beside its six regions both ways, the regions that lie near one another, and the bay beside the Offing")
 
 
 ## The pines run on over every line (PIX-587): the crowns lean in the wind

@@ -83,3 +83,15 @@ func test_a_sheep_on_the_bank_shows() -> void:
 	assert_true((mirror.shown[sheep] as Node2D).visible, "in the water under it")
 	get_tree().current_scene = kept
 	world.free()
+
+
+## The Offing floats more than the sea's pass can hold (reflections.gdshader): read past
+## its end, its array mirrored whatever lay there, from a green to the foot of the view.
+func test_the_sea_mirrors_what_floats_in_the_view_and_no_more_than_it_holds() -> void:
+	assert_string_contains(FileAccess.get_file_as_string("res://shaders/reflections.gdshader"), "afloat[%d]" % LightRig.HULLS)
+	var afloat := PackedVector4Array()
+	for i in 60:
+		afloat.append(Vector4(i * 100.0, 50.0, i * 100.0 + 20.0, 34.0))
+	assert_eq(LightRig.hulls_in(Rect2(95, 0, 120, 100), afloat), afloat.slice(1, 3))
+	assert_eq(LightRig.hulls_in(Rect2(0, 60, 120, 10), afloat).size(), 2, "its picture still reaches in")
+	assert_eq(LightRig.hulls_in(Rect2(0, 0, 9000, 100), afloat).size(), LightRig.HULLS)

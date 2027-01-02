@@ -90,5 +90,5 @@ func test_saltmere_s_edges_are_marked_and_its_grid_and_walking_untouched() -> vo
 	assert_eq(data.grid.hash(), before, "the grid is as it was")
 
 
-func test_only_saltmere_is_drawn_so() -> void:
-	assert_eq(SandShape.MAPS, ["saltmere"])
+func test_only_the_sea_is_drawn_so() -> void:
+	assert_eq(SandShape.MAPS, ["saltmere", "offing"])

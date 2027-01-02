@@ -231,7 +231,7 @@ func _process(delta: float) -> void:
 	hud.update_edge()
 	hud.update_companion()
 	stage.tend_escort()
-	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft else 1.0))
+	GameState.walk(player.position.distance_to(last_player_position) / TILE * (Ride.HOURS if player.aloft or NightMarket.lingers(map.id, player_cell) else 1.0))
 	last_player_position = player.position
 	# The dark is the world's own now (PIX-221: the LightRig), not a veil
 	# over it; the veil is left for the dawn's own fades.
@@ -319,6 +319,7 @@ func load_map(map_id: String) -> MapData:
 	if Depths.open_shortcut(loaded, GameState.progression.hunted):
 		Depths.open_way_out(loaded, Depths.way_out_cell(loaded, Hunts.lair(Hunts.named(Depths.shortcut_on(map_id)["boss"]))))
 	open_lower(loaded)
+	Turtle.lay(loaded, GameState)
 	return loaded
 
 

@@ -18,6 +18,9 @@ var covered := {}
 ## Open ground shut for now: a channel the tide has filled, a raft's place
 ## while it is away (Tide). Nobody walks there, but they see across it.
 var shut := {}
+## What is no ground of the map's and lies on it for now (Turtle, on the sea): true for a
+## cell to stand on, false for one something fills.
+var afoot := {}
 ## Cells a feature draws as shallow water over open ground (PIX-548: the
 ## strips beside the Mirefen's boardwalks): walked as before, their water
 ## drawn ankle-deep (PunyTerrain.WATER_SHALLOWS), and whoever crosses them
@@ -165,4 +168,4 @@ func region_at(cell: Vector2i) -> String:
 
 
 func is_walkable(cell: Vector2i) -> bool:
-	return WorldTiles.is_walkable(tile_at(cell)) and not covered.has(cell) and not shut.has(cell)
+	return (afoot[cell] if afoot.has(cell) else WorldTiles.is_walkable(tile_at(cell))) and not covered.has(cell) and not shut.has(cell)

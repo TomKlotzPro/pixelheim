@@ -1,0 +1,3 @@
+# The Far Isle's harness flag: `flag | takes | does | step | order`, as the core's
+# (scripts/harness_flags.txt), in its table after feature.gd's flags_after().
+--far | <n> | so many of the far courier's letters answered; the report adds far=

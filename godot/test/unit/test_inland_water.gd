@@ -222,9 +222,9 @@ func test_no_inland_water_meets_the_sea() -> void:
 		for cell: Vector2i in data.grid:
 			var tile: String = data.grid[cell]
 			var ground := PunyTerrain.ground_at(data.grid, cell)
-			if tile in ["water", "bridge"] or (tile == "dock" and ground == "river"):
+			if tile == "water" or (tile in PunyTerrain.SPANS and ground == "river"):
 				inland.append(cell)
-			elif tile in ["shore", "sea", "deep_sea", "dock"]:
+			elif tile in PunyTerrain.SPANS or tile in Offing.WATER:
 				seas.append(cell)
 		coasts += int(not seas.is_empty())
 		var nearest := 1 << 20
@@ -453,6 +453,13 @@ func test_the_bridges_planks_and_the_ground_read_the_water() -> void:
 	assert_eq(view.water_layer.get_index(), view.ground_layer.get_index() + 1)
 	assert_true(view.water_layer.get_used_cells().all(func(cell: Vector2i) -> bool: return view.water_layer.get_cell_atlas_coords(cell) == view.ground_layer.get_cell_atlas_coords(cell)))
 	assert_between(view.water_layer.get_used_cells().size(), 100, view.ground_layer.get_used_cells().size() / 2, "only round the water")
+	# Its ground given up to the next map, its water goes too (the Offing's lay over
+	# Saltmere's jetty), and comes back with it.
+	var wet: Vector2i = view.water_layer.get_used_cells()[0]
+	GroundLayer.set_corner(view, wet, [-1, -1, -1])
+	assert_eq(view.water_layer.get_cell_source_id(wet), -1)
+	GroundLayer.set_corner(view, wet, [])
+	assert_ne(view.water_layer.get_cell_source_id(wet), -1)
 	var planks := view.objects_layer.material as ShaderMaterial
 	assert_eq(planks.shader, preload("res://shaders/planks.gdshader"))
 	assert_eq(planks.get_shader_parameter("strength"), 0.0, "the planks keep their own wood")

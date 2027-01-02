@@ -67,7 +67,7 @@ func test_what_is_drawn_stands_on_its_own_ground() -> void:
 			# Its foot's middle, or the pixel beside it: it stands on whole ones.
 			fits = [-1, 0, 1].any(func(aside: int) -> bool: return _tile(sheets, foot + Vector2(aside, 0), page.px) in ["mountain", ""])
 		elif kind in ["ship", "serpent"]:
-			fits = under in PunyTerrain.WATERS or under == ""
+			fits = under in PunyTerrain.WATERS
 		elif kind == "house":
 			fits = _tile(sheets, Vector2(box.get_center()), page.px).begins_with("roof")
 		elif kind == "wall":

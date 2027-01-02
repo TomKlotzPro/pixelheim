@@ -3653,6 +3653,10 @@ msgid "Fresh Fish"
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "From a kettle on the night market. Drunk by day, it's evening. Drunk by night, it's morning."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "From over the sea. Marta sold them as yellow onions until somebody bit one."
 msgstr ""
 
@@ -3981,6 +3985,10 @@ msgid "It has sewn up curtains, sails and, twice, Bram. She says the trick is to
 msgstr ""
 
 #: assets/data/catalog.json
+msgid "It has weather in it. The label came off. Open it under the sky, and stand back a little."
+msgstr ""
+
+#: assets/data/catalog.json
 msgid "It only grows where something is buried. The Mirefen is full of it."
 msgstr ""
 
@@ -4002,6 +4010,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Its first owner breathes fire, and would like it back."
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Jar of Weather"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -4282,6 +4294,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "Moon Pendant"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "Moon Tea"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -5018,6 +5034,10 @@ msgstr ""
 
 #: assets/data/catalog.json
 msgid "The Mountain Road"
+msgstr ""
+
+#: assets/data/catalog.json
+msgid "The Offing"
 msgstr ""
 
 #: assets/data/catalog.json
@@ -6429,6 +6449,10 @@ msgid "Animals live round Pixelheim now, more with each age: hens and chicks pec
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Anselm has mapped this sea eleven hundred times, and his own isle is never where he put it. He has suspected the sea, his ruler and his wife. Borrow his oar, and scratch where the goats are looking"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Answer \"Come home.\" for the festival ending or \"Stay with them.\" for the lanterns ending, each with its own tour of the village and new credits"
 msgstr ""
 
@@ -7509,6 +7533,10 @@ msgid "Edged in Light"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Eight Isles, No Address"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
 msgstr ""
 
@@ -8274,6 +8302,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Fresh Tools"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "From eight to midnight the boats of the night market tie up together at the Isle of Lanterns. Money is no use there: you pay with a story, and every one of them is something you did"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -9713,6 +9745,10 @@ msgid "Nobody bars your way in a crowd any more: keep walking, and you slip past
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Nobody lives on the Far Isle, but it has a post box, and somebody rows out of the haze every day to empty it. In nine years there has never been anything in it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Nodes you can afford glow. Learning them still feels as permanent as it is."
 msgstr ""
 
@@ -9849,6 +9885,10 @@ msgid "Odo, Hilda, Vex and Sela greet you with a word on what you did, and folk 
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Of an evening the young puffins of the Stacks leave home and walk towards the wrong light. Signe has a box that holds ten. At dawn you throw them off the cliff, which is all they wanted"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Oilskin"
 msgstr ""
 
@@ -9961,6 +10001,10 @@ msgid "On clear nights the Frostgate has its northern lights: green and violet c
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "On the Isle of Lost Letters the sea gives back the post it took. Pick it up between two waves, have Constance weigh it, and carry it, fifty years late, to people who had stopped waiting"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr ""
 
@@ -9998,6 +10042,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "On the Night of Bells, the well and the burning roofs now show E and answer from any cell beside them, as on the Night of Ash"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "On the Smoking Isle Vesna teaches you to blow glass: gather it, turn it, breathe, choose its colour. What you make hangs at home, in the village or at your own mast"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11125,6 +11173,10 @@ msgid "Sharpened Steel"
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "She sails with the keys you walk with, and with the wind: have it at your back and she flies. Run her in to any shore and step out; her sail is rolled up while you are gone. Your animal takes the bow, and nobody was asked"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Shelved trophies hang on the house's wall as their own pictures and the wall follows the shelf at once, a hero walking up into a stump steps round it, and Sela's tent joke comes in her talk instead of on the wake plate"
 msgstr ""
 
@@ -11182,6 +11234,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Six new sounds: the clink of equipping steel, a chest's creak and shine, the fast-travel rush, a skill settling into the mind, the anvil's answer, and the growl of something noticing you"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "Six pirates have retired to Port Slippers. They play bowls, the jack is a pig who is asleep, and they are one short"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -11370,6 +11426,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "Sounds are never quite the same twice, a little higher or lower, louder or softer; a flurry of hits sounds as one, and footsteps are softer, left foot and right"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "South of the bay lies the Offing: open water as far as the haze, eight isles that go on your chart as you find them, dolphins who race whoever keeps going, and reefs, which don't"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -13421,6 +13481,10 @@ msgid "The sea has a bottom now: sand, weed and stones in the shallows, a long s
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "The sea has its weather, its swell and its nights, a lamp at the mast and a buoy that rings when you brush it. Close the game out there and you wake on the last shore, with the boat beside it"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "The sea rolls in to the beach a swell at a time and draws back as a lace of foam, each stretch of shore a little sooner or later than the next"
 msgstr ""
 
@@ -14145,6 +14209,10 @@ msgid "Underground, the Tin Lantern and Liane's Lantern light about twice as wid
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "Undertow is a village at the bottom of the sea, and twice a day the sea goes out of it. Walk its streets, shut its windows, and be gone when the bell rings"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "Unfrozen"
 msgstr ""
 
@@ -14710,6 +14778,10 @@ msgstr ""
 
 #: assets/data/changelog.json
 msgid "You Stayed"
+msgstr ""
+
+#: assets/data/changelog.json
+msgid "You can have a boat of your own. Once the Tidecaller is beaten, ask Brin the harbourmaster at Saltmere about the one that has been sold four times and is back by breakfast: no mast, no sail, one oar, and the rest is yours to find"
 msgstr ""
 
 #: assets/data/changelog.json
@@ -23432,6 +23504,1250 @@ msgstr ""
 msgid "You're the post? I've been walking in your footprints all day. You take the puddles very straight."
 msgstr ""
 
+#: assets/data/isle_far.json
+msgid "\"'Good morning', it said. I read it to the donkey. The donkey would like it read again.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"'Nearly home.' I told them so this morning, setting out. They fell for it.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"'Somebody is always up.' I have painted it over my door. My knees can read, it turns out.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"A bill for nothing! I paid it at once and hung it over the stove. It is the first post I ever had.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Bill enclosed. It comes to nothing.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Good morning, from one post to another.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I am waving now.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I don't listen to them.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I have stopped listening to mine as well. They have started writing.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I row out from the other side of the haze, I look in, I row home. If you are in the same trade, put something in. Anything. A bill would do.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I set out before it is light. My knees say nobody is up. What do you tell yours?\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"I think I have lost my way.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"In the middle of the road! Ours take turns at the gate. There is a list.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Lost your way! I rowed round the isle four times, calling. Then I thought: well, you found the box.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Nothing today. I only wanted there to be something in the box.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"One of them walks me home.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"One walked me home once. That was eleven years ago. It is asleep on your letter as I write.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Only the left boot.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Rain. You?\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Same time tomorrow.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Somebody is always up.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"Somebody posted a fish. If it was you: thank you. If it was the box, I am worried.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"That we are nearly home.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"The donkey says good morning. It took all day. Do write back slowly.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"The haze was thin yesterday. I saw a lighthouse, and a sail with a wax seal on it, and I waved with both arms. You were looking at the water. Quite right: there are rocks.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"The left one! Mine too. I have warned the right.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"There is a stamp in here for your answer. It is only glass, it is what we use. Do your dogs bite?\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"They sleep in the middle of the road.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"This stamp is not glass. I was keeping it for a letter worth sending. I did not know it would be this one.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"To whoever opens this box. I empty it every day. In nine years there has never been anything in it. I try not to take it personally.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "\"You mind the rocks too.\""
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "(Another stamp, a green one. You shut the box gently. It is a good box.)"
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "(One letter, quite dry, in a hand you don't know.)"
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "(You keep the stamp. It is a piece of glass the sea has licked smooth.)"
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "(You post it. The box gives a small clang. It has been practising that for nine years.)"
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "(You wave at the haze for a good while. It is hard to say who started.)"
+msgstr ""
+
+#: assets/data/isle_far.json
+msgid "Empty. \"Collected daily\", says the plate, and somebody means it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "\"...Thank you. That was a good one.\""
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "\"That's the moon going. Mind the gap, there's about to be a lot of it.\""
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "%s. You had to be there. I was."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(A hat comes off, is looked at, goes back on.) You still carry your own bag? Good."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(He puts a finger to his lips, and moves over to make room.)"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(He winces. You start again.)"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(Neither of you says anything. It's going very well.)"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(Nobody says anything for a while.) How long had they... No. Don't tell me."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "(She laughs until the kettle does.) On the house. On the boat."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A canary was lost under a mountain. I found her by the singing. She was cross."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A cat wouldn't eat. I stood in a river half a day for her opinion."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A deserter asked me for his wife's locket, and I had to decide what he was."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A flask for your pack. Drunk by day, it's evening. Drunk by night, it's morning. Don't drink two."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A heron for the bow"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A hill got up in the Deepwood and fought me. It had trees on."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A hound for the bow"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A jar with weather in it"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A lamp on the water. Then another one."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A lantern with moths in it"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A moon for the bow"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A pair! You see, that's skill. Anybody can catch one."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A proper storm tomorrow. Bring in the washing, and anybody you like."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A ring of old posts, worn smooth by ropes. A great many ropes. There's nothing tied here now."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A sail the colour of evening"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A sail the colour of lamps"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A straw hat, with ear room"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A tall hat, very small"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A wizard's hat, small"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "A wolf that old, he was counting on somebody asking."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "All that ice, for one small light. I'd have done the same. Slower."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "An old man"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And her opinion was? ...Yes. It would be."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And the post? ...Not even singed? Well, then. Well."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And then? ...Oh. Well, it's true. Half a carpet."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And there'll be strangers' stalls on your square. They're cousins of ours. They take gold, poor things."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And what size was its head? ...No, go on, go on."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And what was for breakfast? You can't leave that out."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And who answered? ...No, don't. I've to sleep on this boat."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And you didn't tell the cook. Quite right. The cook always knows."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "And you went back. That's the part. Most people stop at the fire."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Auberon's again. The moon tells it differently. It comes here too."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Aunt Nimbus"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Brim"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Changed your mind? So did it. There, it's on."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Cinderjaw breathed fire at me. I carry paper for a living."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Corm, who carves"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Don't stand in front of them, they think you're a cupboard."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Dry tomorrow. All day. I know, I was disappointed too."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Echoes. Fresh ones. ...Fresh ones. ...Ones."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Everybody has that one. I sold it to a gull. Half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Ferouz the Unroller"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Fifty years. And they let you have the second-class bag."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Five floors under the ground there's a king with nobody in his armour. I knocked."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It has started to walk differently."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It now expects to be asked things."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "For your animal. It pretends not to like it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "For your pack. Open it under the sky, and stand back a little."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Gold? What would I do with it, it sinks. We take stories here. True ones."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Good. Good. I'll tell it at home tonight."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Grandmother Gulp is a frog the size of a barn. I went and stood in front of her mouth."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "He has never caught a wave. He is not discouraged."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "He says nothing about it. It's the nicest thing anybody's said all night."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I beat the Tidecaller in its own cave, between two of its own tides."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I carried a letter that was fifty years late. She read it standing up."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I could feel my feet hurt. That's a road."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I had a cousin who bought a house on a hill like that. Cheap. He sees the country now."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I had to run a cheese across the Reach. By the end it was slightly ahead."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I heard that one. I was in the next country."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I know what tomorrow's like. I've had it from somebody who's been."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I like one with carpentry in it. You don't get many."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I once beat the moon at cards and it had to walk home."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I sailed out to see what's behind the haze. My own boat turned round and took me home."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I sat up for a mermaid. She had a beard, and somebody else's comb."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I sell him every night. He comes back. It's a good business."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I slew the kraken with a spoon. It was a soup spoon, mark you."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I took a letter up a burning mountain, to the one who lit it. He read it twice."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I was born at sea, in a storm, on a horse."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I went fishing for two days and caught two boots. They were a pair."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I'll tell nobody. That means everybody, by Thursday."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I've been ashore at %s, and come back."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "I've been over this very water on a dragon. All your lamps looked like spilt sugar."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "If you ever meet her, tell her nothing. But tell her I asked."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "In front. Of the mouth. And nobody had told you about the back?"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It comes out after dark and follows you. It has nowhere else to be."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It doesn't fly. Everybody asks. It lies down. It's better at it than you are."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It happened in one place, dear. That's half a yard."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It looks at you as if you were early."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It looks where you're going. Somebody should."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It tastes of a window at night. The sun remembers it had something to do."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It tastes of toast. The night makes its excuses and goes."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It's gone ahead to your great hall. If you've no great hall, it will wait. It's good at lying down."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It's never the sword that's heavy, is it. Here. Sit a minute."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "It's on your mast already. Nobody saw who did it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Last week he came back with a smaller crab. We're expanding."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Last week it was a goat. Tell Auberon we like the goat better."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Left gloves. My sister sells the right ones. We don't speak."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Look at them. They've come round to listen."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Lumen"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Moon tea"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Mother Selvedge"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "My village burnt in one night. We were still passing buckets at breakfast."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Nobody in it had ears worth speaking of. Half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Nobody was hit with anything, and I let my tea go cold. Tell your neighbours they're good."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Not for you. You've a head like anybody. Who's that with you?"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Not under a roof. You've met the roof."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Oh, HIM. He tried it here. We gave him a left glove and sent him home."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Old Greymaw had the road to himself. I asked for half, and then for the rest."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Ondine, who sells echoes"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One about somebody small, or with a tail."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One crab. Best crab. He's called Gerald."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One that ends well."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One they heard from far off."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One where you were a fool."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One with a light in it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "One with a long way in it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Pinch"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Quiet, isn't it? I like it. But it won't fill a jar. Half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Rain tomorrow. Everybody will say nobody told them."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Rimefang slept on a lantern that wasn't his. I brought it back to those who'd lit it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Sensible boat. Keep her. I'd have a word with the sailor."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "She's in another market, on another sea. Same night. Same gloves."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Sinister Pell-Mell"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Sit. There's no chair. Sit in spirit."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Snow tomorrow. It's been practising up north."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Snow, a rainbow, a bit of thunder. The labels came off. So did the roof."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "So it was you who shouted. We waved! You won't have seen. We waved."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "So that was the noise. My cups walked off the shelf."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody had to. We always dipped a lamp when we went over him."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody has cut a small moon in the wood, and under it, an eight."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Somebody very small stole a sausage every night. I followed the crumbs to a cart."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Something not many people know."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Something with teeth."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "That was you? We had to tie up for a week. The sea kept apologising."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "That's Auberon's. He paid with it last week."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "That's him that goes over on clear nights, isn't it? He sings flat. Don't change him."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "That's teeth. That's very good teeth."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The Man Who Was Told"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The Seam Warden held a mine shut for years. He's stopped."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The carpet with the market on it"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The last lamp goes off between two waves. Somebody has left you exactly where you were."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The last watch at Greyhold didn't know the war was over. I went down and said so."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The lid was the only thing holding it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "The moths went to sleep. It's true, though. Half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "There was a dragon on our square, crying. We took his collar off."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "There was a knight at the bottom of the water, still on duty. I relieved him."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "They are. It's what keeps the lamps lit down there, I've always said so."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "They put a crown on me. I'd come about the post."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "They'll know you from a long way off. So will the gulls."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "This one's from a well. This one's from a marriage."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Tomorrow's rumour"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "True, I grant you. But nobody was nearly eaten. That's half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Twice? Then it was a good letter. You don't read a bad one twice. I've had some."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "We freed a camp at dawn. Half of them asked whether they could stay for breakfast."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "We get that with the soft ones."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "We go by there. We put the lamps low so as not to wake it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "We had nine chimneys and no houses. We put houses under them, one at a time."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Wick, at the kettle"
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "You come out of it very well. That's the trouble with it. Half."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "You don't buy them. You say something nice and come back for it. ...Back for it."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "You've had all I make. I'd still like the story."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "You've told me everything you've ever done. Go and do something, and come back."
+msgstr ""
+
+#: assets/data/isle_lanterns.json
+msgid "Yours is a good plain sail. I say nothing. I only look at it."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "A cheese would have gone straight."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "A civic ball."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "A cough? I've been mid-sentence since Tuesday."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "A victory for everyone. Chiefly me."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "ALL HANDS ON DUCK!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "At my age a foot goes where it likes."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "BOOT! BOOT!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Beaten by the post. Again."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Best of three. Best of nine."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "COFFEE! COFFEE!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "DINNER! DINNER!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "DON'T WAKE THE FIG!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Did you see? Did ANYBODY see?"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Downhill. All my life."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Eighty-one. Write that down."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "GOOD MOANING!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Ha. Guessed."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I aimed at the noise."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I declare this match open. I also declare I'm winning."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I didn't like to insist."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I dispute that."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I have brought my ruler."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I have measured it nine times. You won."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I meant that. I regret it."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I shall appoint a committee."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I shan't say a word."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I was distracted by me."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I won? Oh no. Are you all right?"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I'll be brief about it. In nine parts."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I'll carry it gently."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I'll throw it gently. Stand back."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I'm very calm. I'm so calm."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I've nothing to add. But."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "I've one eye, and it's guessing."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It didn't want to go."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It is a perfectly good ruler. It is merely young."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It was nearer in my day."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It's always been there."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It's for the cheese, that string."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It's in no hurry. Nor am I."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It's only a game. I've been up since four."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "It's the OFFICIAL ruler. It was cheaper."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "LAND OH NO!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Let the record show it!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Lighter than a bucket."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Like rolling a cheese."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Mathematically, this was inevitable."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "My knees have asked to be left out of this."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "My knees voted."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Nobody saw that."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Note that."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Now, the wrist. The wrist is a story."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Oh, well done. Have my egg cup."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "PIECES OF CAKE! PIECES OF CAKE!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "SPRING! SPRING!"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Say nothing."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Sorry. Sorry, ball."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Strike that from the record."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Ten fingers, all useful."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "That reminds me of a whale."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "That string was there when I got here."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "That's the one."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "The ground is four degrees out."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "The office congratulates you. I don't."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "The sun. And the other sun."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "To the inch. My inch."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Two for you, the last for me."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "WHO WANTS SHOES?"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Was that too hard?"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Well. One of us had to."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "What foot? That's a shoe."
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Who moved the island?"
+msgstr ""
+
+#: assets/data/isle_pirates.json
+msgid "Words fail me. Briefly."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "A complaint to the Post, 4 pages"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "A drop. It wanted to fall and you didn't let it. That's the trade, that is."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "A float for Ola! She's lost nine. She says it's the fish."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "A hat. I've a friend who takes a hat."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "A love letter, not signed"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "By my front door"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Hang it on the right. Visitors look right. Nobody knows why."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "In a castle? Hang it low. They only ever light the ceilings."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "In my castle's hall"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "It's cold. It's yours. Where does it live?"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "It's going stiff. Back to the fire, or let it be what it is."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "It's leaning. Don't straighten it on my account."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Lean in. She won't bite. Take as much as you'd take honey."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Long as a Sunday. Lovely. Mind it in doorways."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Now a colour. It'll be wrong. It's always wrong, then you get fond of it."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Off Saltmere's jetty, for Ola"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Oh, it's crooked. Oh, that's a good one."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "On my boat's mast"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "On the crooked tree"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "One puff of smoke, in the shape of a yawn."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Round. Properly round. I shan't tell the others, they'd sulk."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She eats page three. It was the strongest page."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She goes quite pink. Then she asks for the bit about his hands again."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She hums at every rise. At the bad winter, she holds her breath."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She listens politely. You can hear her thinking about something else."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She snorts at page two. By page four the two of you are in complete agreement."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "She's in good heart. Come and read to her once it's dark."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "That was her, not you. She's out of sorts. Somebody might read to her."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "That's a hat."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "That's wide. That's getting to be a hat."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "The mountain coughs four times. Then four again. She's counting."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "The mountain grumbles. She wants an argument, and to win it."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "The mountain sighs, and looks at the sunset."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "The price of turnips, 11 years of it"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Then you'll sail home by your own light. Tell the cod I said hello."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Turn it. Never stop turning. That's all I know, and it took forty years."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "Warm again. She likes being asked."
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "What will you read her?"
+msgstr ""
+
+#: assets/data/isle_smoke.json
+msgid "With my favourites. Nothing straight has ever hung there."
+msgstr ""
+
 #: assets/data/jewels.json
 msgid "A cutthroat's taste. Ask whoever sells to soldiers."
 msgstr ""
@@ -24713,6 +26029,10 @@ msgid "A free road, Majesty! I've ordered a sign for it. It says \"Road\"."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "A glass float, off the jetty! It isn't for fishing, now. I just like knowing where it is."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "A goblin at Blackiron, with a job and a hat! Good. Everyone does better with a hat."
 msgstr ""
 
@@ -24957,6 +26277,10 @@ msgid "Bess"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Black Agatha"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Blackiron Plate, head to toe. That's our iron. Don't dent it. ...Dent it a bit. Shows it works."
 msgstr ""
 
@@ -25110,6 +26434,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Come in, come in, and shut the door. The cold never buys anything."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Constance"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -25377,6 +26705,10 @@ msgid "Forty summers I carried water up this street. I still flinch when it's ho
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Forty years I've read to her. She did that for a stranger with four pages and a wet coat."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Forty-one to light at dusk, and one that's always lit. I still go up and look at it. Professional interest."
 msgstr ""
 
@@ -25394,6 +26726,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Frost lilies only open in the snow. Vex in Pixelheim swears by them."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Gentle Hugh"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -25593,6 +26929,10 @@ msgid "I bake at night now. It's the only cool there is. (She's asleep before th
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I blow glass on her. She keeps better time than an oven, but she has moods."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I built half this village. (She holds up her string.) The other half leans. Don't touch that wall."
 msgstr ""
 
@@ -25649,11 +26989,23 @@ msgid "I declared the spring open. It had already started. That's in the minutes
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I did the boarding. I always knocked."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I did the moon in the play! It's a lamp. You only have to stand very still and not wave."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "I don't hold the sack any more. I just stand here. It's much lighter."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I don't like to go on. Anyway, where was I? The whale. The FIRST whale."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I don't read them. I weigh them. This one's an apology."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -25686,6 +27038,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I hid in the leaves for an hour. Nobody was looking for me. I won, though."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I keep the score. I keep it somewhere. It'll turn up."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -25853,6 +27209,10 @@ msgid "I was one coin short before you were crowned, Majesty. I've written it do
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I was the navigator. We were going to the Spice Islands. ...I don't wish to discuss it."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I watch the gulls. They're mostly a noise, from here."
 msgstr ""
 
@@ -25885,6 +27245,10 @@ msgid "I'd have gone with them. I had my coat on. Then somebody mentioned cheese
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "I'd play with you. I've nothing on until I die."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "I'd wished for a cheese. I've had a letter from the bank. I can have it in the spring, less three per cent."
 msgstr ""
 
@@ -25898,6 +27262,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I'm not cold. I'm stuck. Don't tell anyone, they'll want to help."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I'm not hurt. I'm blowing a very large, very jealous bowl."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -26309,6 +27677,10 @@ msgid "Marigolds! They came straight home. They didn't even finish their prayers
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Marin"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Marsh water in a cut is the worst kind. Sit. ...You'll live. You'll smell, but you'll live."
 msgstr ""
 
@@ -26593,6 +27965,10 @@ msgid "Odette the Baker"
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Odile the Exact"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Odile the Goose-girl"
 msgstr ""
 
@@ -26626,6 +28002,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Old Jory's ring! He told us the flask was bottomless. We told him he was. We owe him an apology."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Old Noll"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -26670,6 +28050,14 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "One coin short. Since the first day. (She looks at the one in your hand.) Not that one."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "One eye. And that one's guessing."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "One eye. And that one's guessing. It guessed your size."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -26829,6 +28217,10 @@ msgid "Rainwater, child, and it's free! I've every jar I own out in it. Mind the
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Read to her, off the flat stone. When she's pleased she smokes in rings, and the glass stays soft longer."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Rested on Tam's stew: more XP for %d fights."
 msgstr ""
 
@@ -26941,11 +28333,23 @@ msgid "Seven folds is the most any steel will take. After that it is the arm, no
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Seven paces by three. I did say roughly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Seven to... Hm? Who's winning? What year?"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "She brought me a cake. With my own eggs in it. ...It's a good cake."
 msgstr ""
 
 #: assets/data/npcs.json
 msgid "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "She only wants somebody to talk to. The pipe's by the fire. Mind your eyebrows."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -26970,6 +28374,14 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Ships ask me what's flying about up north. I say it's a dragon, he's all right, he's with the courier. They pay their dues faster now."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Signe"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Silent Bastien"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -27117,6 +28529,10 @@ msgid "Somebody took my comb off the south-west point. The seals miss me, I'll h
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Somebody's been trying on slippers. Did they fit? I'm asking for six people."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Something worse below, I said. It only wanted the door. It sleeps on the hill now, and nobody's asked for the picks back."
 msgstr ""
 
@@ -27186,6 +28602,18 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Ten gold for a bed and no questions. The bards say my stew brought a man back from the brink."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Ten of them. Count. \"Two fingers\" was what I ordered, at the bar. Names stick."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Ten thousand and six. ...Ten thousand and five. No. He's behind you."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Terror of the southern seas, retired. Mind the geraniums."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -27801,6 +29229,10 @@ msgid "There's a ballad about you going round. I'm weaving it into a banner. It 
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "There's a coloured light coming in off the sea at night. My book has no column for that. I've put \"festive\"."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "There's a daisy come up through my doorstep. I walk round it. It says it was here first."
 msgstr ""
 
@@ -27822,6 +29254,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "There's a hook by the door with nothing on it. That's yours now. For your coat."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "There's a market on the water! South-west, eight till midnight! They won't take gold! They take stories! (He has to sit down.) I've only got gold."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -27854,6 +29290,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They all say good morning to the scarecrow. Nobody says it to ME!"
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They call me Silent Bastien. I was asleep when they chose it. I've been explaining ever since. So, my uncle..."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -27934,6 +29374,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "They told me to watch the well. Nothing has happened to the well."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "They'll be back for the winter things."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28041,6 +29485,10 @@ msgid "Two wolf pelts for the saddles, and the stable is Pixelheim's."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Two-Fingers"
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Ulla let me stay. I fetch the water. It's a living."
 msgstr ""
 
@@ -28054,6 +29502,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Under the STAGE? (She writes.) \"One coin, holding up a theatre.\" There. (She breathes out.) To the last coin."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Vesna the Glassblower"
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28146,6 +29598,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Wood moves in spring. I've measured every door in this street twice. They've all moved."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "Would you like some soup? It's only loud when it boils."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -28306,6 +29762,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "You've got a HOUSE? Is there a secret room? There's always a secret room. I'll find it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "You've the hands for it. You had the eyebrows, too."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -40320,6 +41780,502 @@ msgstr ""
 msgid "You. (Her chin drops to her chest and stays there. Behind you, Odette says that's a yes.)"
 msgstr ""
 
+#: assets/data/tale_boat.json
+msgid "\"Sundries: none.\" I keep looking at it. ...It's a lovely clean line. I miss her."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. And you duck. You must have brothers."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d good mornings. That's a quiet day, for me. Was that your head, before? It had a nice sound."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. Was that your head, before? Sorry. I was looking behind me."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d people saw me. I'll have to move house. You duck well, though. That's half of my trade."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes, three times round. Nobody's ever been quicker. Nobody's ever been. Here's a penny. That's a fare."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. That's your best. I had to count with both hands. Here. A penny, for the fare."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "%d strokes. You've done it in %d. She was looking at the view. So was I."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He has been looking at it since four.) ...It's a lot of river."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He nods. So does the fish.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He writes it down instead.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(He'll miss it. All right.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(She salutes. Silently.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(She's back. I looked up, and she was back.) ...With you in her. That's new. That counts as sold."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "(You were never here.)"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "A SAIL? For her? ...Sorry. (Quietly.) A sail. I've a good one. It has a hole. Something went through it. We don't say who."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "A ferryman. On the sea. I've left him a line in the ledger. A short one, in pencil."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "And home. I'll count. In strokes, mind. It's all I know how to count in."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Ola for a sail. If you can't find her, stand still and listen."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Ask Old Pike, in the Mirefen, for a lesson"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Back already? I'd only just stopped holding on. ...Again, then. When you like."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Blue, off a Sunday shirt"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Brin will part with her for nothing, if she stays sold. Nobody has told her what that means."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Bring her home: to the jetty, and %s"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Bring her right round, a whole turn"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dad's spare mast is under my bed. Well, my feet are on it. When you've a sail, come and find me."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dawn, I said. I'm practising. (He is looking at a puddle.) They say it's like this, with less edge."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Dawn, then. I'll walk down. I'd offer to take the ferry, but it doesn't go."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Direct hit! Again!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "End of the jetty. She's the one that looks pleased to see you. Just sit. Don't make promises."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Everybody said good morning! Every one. What a lovely town. ...Why is everyone sitting down?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Everybody saw me. All of them. Twenty years of never being seen, gone in one walk. ...Why is everyone sitting down?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "For nothing, if she stays sold. Go and sit in her. See if she'll have you."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Forty years I thought I was going across it. (He looks back at the water.) I was only ever seeing it off."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Forty years a ferryman, by the bridge that took his trade. He has never seen the sea."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "GOOD MORNING!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Good morning. 9:14."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Good. Mind the gull. That's his side."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "He'll be on Saltmere's jetty from five till eleven in the morning. He'll have been there since four."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "He's stopped talking. He takes off a hat he isn't wearing. It's for the sea."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob carried a ladder through here once. We had to redraw the town."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob's away. I'll carry it. I've moved bigger things than this, and nobody ever saw me do it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hob's mother turned his father's boat over to live in it, and has a mast to spare. It goes through town by daylight."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Hold this end. I sew, you choose. What do we patch her with?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I can SEE you, Rook!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I can tell that patch from the point. I shout at it. It's good manners."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I come and sit by it. It does the same thing every evening. I've not seen it do it twice."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I go down and sit by it, evenings. I had a passenger. They only wanted to sit too. I charged them half."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I saw nothing."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I'll sit a while too"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "I'll take her"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It IS a fine mast."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It saw one Sunday. It rained. There. That'll hold longer than he did."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "It's all paid for!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Leave her wherever you like, mind. She'll be back at this jetty by breakfast. She always has been. ...I miss her already."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Let her run: hold %s as you sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "MORNING, OLA!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! Fine mast!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! It's Dad's!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning! Whose mast?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Captain!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Harbourmaster!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Hob!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Marta!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, Rook!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Morning, my love!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Mum's spare mast. Twelve foot. I don't feel it. Other people feel it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "My FISH!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "No mast, no sail, one oar. She rocks a little, as if you'd said something."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "No, you can't!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Not so LOUD, Ola!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Noted."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Now into the wind: sail west"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Off my own back. It's kept out rain, fish and Rook. There. She'll never be wet again. Well."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "On her stern, in chalk, in a harbourmaster's hand: \"Return to Sender\"."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Everyone hears Ola, and nobody listens. Twelve foot of mast, by daylight. You're wasted on the post."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only Ola. Nobody's ever got me through with only Ola. Mum'll want to know who you are."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Only, if somebody says good morning, I turn round and say it back. All of me. It's how I was raised."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Out west there's an isle of retired pirates. They play bowls round a pig. They cheat. I felt at home."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Out west they throw cannonballs at a pig. Not at it. NEAR it. They were very firm about that."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "People duck when they see me now. Even without the mast. It's nice to be noticed."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Put the wind behind her: sail east"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Red check, off the tablecloth"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Return to Sender"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Right round. Mine only ever\nwent there and back."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "See Hob's mast down to the jetty"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "See this? \"Sundries: one boat.\" I've sold her four times and given her away twice. Once I pushed her out to sea myself."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She has no mast and no sail. Ola mends nets, and can be heard from most places."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She looks grand. My patch is the best of her. I TOLD Brin so. They heard it in Blackiron."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She slips her rope and comes back. By breakfast, usually. I chalked \"Return to Sender\" on her. She thinks it's her name."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She was here at breakfast. I didn't wave. I may have nodded."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She was sold four times and given away twice. She's yours now, and back at the jetty by breakfast."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She'll be here. That's the trouble with her."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "She'll want a sail. Ask Ola. Don't ask her loudly. She'll think it's a contest."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Sit in the boat at the end of the jetty"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. I always duck."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "So run ahead and have a quiet word with them. Or duck. Most people learn to duck."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Sold, then. (A very straight line.) \"Sundries: none.\" First time in six years. Clean as a plate."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Straight south there's a tower made of letters. I shout good night to it. Nobody's written back YET."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Take Old Pike out for the first sail"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Teach you to SAIL? I pole. There's a bank, and then there's the other bank. ...How far is the other bank, on yours?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Tell Brin she's sold"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That bit's soup. Leave it, it's waterproof. There. Mother would be furious. Good."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That wasn't three. I do notice. Counting's most of ferrying."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's fast. ...\nDo that again when I've sat down."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's one."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "That's sailing. I've nothing to add. I'll come and sit by it, evenings, if nobody minds. Go and tell your harbourmaster."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "The mast? Through the TOWN? ...I'll get my good hat in."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "There are lights out south-west, eight till midnight. No papers at all. I went to object. I came home with a very small hat."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "There is a line to cross out in the harbour's ledger. Brin has sharpened a pencil for it."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell buoy, and home"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three times round the bell?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Three! Home!"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Trouble is, by day, people say good morning. And I turn round to see who's seen me. Mast and all."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Two. Mind the bell."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Up she goes. Ola's sail and all. You'll want somebody who knows water. Old Pike, in the Mirefen."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "What mast?"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Which side do they want picking up from? ...No. All right. You steer. I'll say when it's wrong."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Wind ahead. She leans on it\nand goes anyway. Like my mule."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Wind behind you, and no pole.\nI've been doing it wrong."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Yellow, off an old oilskin"
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "You can't see it? (He is quiet for a bit.) Every drop I ever crossed went down there. I never asked where it got to."
+msgstr ""
+
+#: assets/data/tale_boat.json
+msgid "Your ferryman comes at dawn. I've told the sea to behave."
+msgstr ""
+
 #: assets/data/tale_cheese.json
 msgid "...Bring your back. And the other one, if you've a spare."
 msgstr ""
@@ -43640,6 +45596,574 @@ msgstr ""
 msgid "You won't ask the goose? ...All right. (She feels better already.)"
 msgstr ""
 
+#: assets/data/tale_isle_gulls.json
+msgid "%d in the box. They'll bite. It's only opinion."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(At the end of the queue there is a puffin. He gives you a pearl, and calls the next.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(He has never once queued. It has kept him young.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(He looks at you. He looks at the queue. He looks at the sea.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(It is a herring today. You thank him. Behind you, somebody coughs.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "(You bow. He thinks it over.)"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "...Ten thousand and six. I had it right. He's behind you again."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "After dark, gather the lost pufflings on the Puffin Stacks"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "All gone. It's very quiet, after. I give the lesson anyway."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "And light them a lamp. They come to it like aunts to a wedding."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Feel the wind. When it lifts, let go. They all fall first."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Go and see Signe: she's chalking it up"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Good. They hide in anything with a hole in it. Bring me ten and I'll show you something."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "He'll say he meant that."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I had a speech for this. It was for the pupils."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I'll help"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I'll write when one of yours lands. There'll be a slate by your door. Keep it dry."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "I've taken them off the slate. In three mornings or so they start coming back. Not all at once. They queue."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Is it true you threw ten birds off a cliff? ...Can I come next time?"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Last one. He's been thinking about it all night."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Little black bird went over this morning, very low, very pleased with himself. One of yours?"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Look for the others"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Mind the queue, going out."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "No. He's been, he's seen it, he's come back. He's yours."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Not now"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "One in the wheelbarrow, I expect. There's always one in the wheelbarrow."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Signe. I keep the school. Two pupils, on the mainland at present. So I keep the count."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Sit. He's in your chair. Sit next to him."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Stay for supper"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten Thousand and Six"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten thousand and %d, this morning. I'd like that checked."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten went off the cliff with the sun. Every one of them fell first."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Ten. Up to the flat stone with you, and wait for the sun."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "That one's heavy. That one's found the herring."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "There. ...There."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They bow when you stop. It's only polite to bow back."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They go every night this season. They're not organised."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They take any lamp for the moon. Ten to a box, then the flat stone on the cliff, to wait for the sun."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "They'll go after dark. Stay for supper. It's herring. It was herring yesterday."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Thirty years I've counted them. I never get this part right."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Tonight the young ones leave home. They steer by the moon. I have lamps. You see the difficulty."
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Wait for the sun"
+msgstr ""
+
+#: assets/data/tale_isle_gulls.json
+msgid "Wait for the sun, with %d in the box?"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Not yet, you little fool. Nearly."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Did we do it?\" ...(She folds it very small.) Yes, you little fool. We did."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I delivered it. It said no help was coming. That's out of date now. I think I'll stay.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"I laughed until I was asked to leave.\" A review! All my life I have waited for a review!"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Left you some stew. Back by spring.\" ...(It goes into her sleeve, next to the wrist.) Spring, he says."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "\"Relief comes Tuesday. Hold till then.\" (He looks at the date. He stands a little straighter.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "%d today. The rules are getting old. So am I. Well, go on. Read me the fronts."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Duchess eats the signature.) She says they'd do it again."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It has your name on. Constance is looking at the sea, very hard.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It was never about the window.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(It's your own hand. The first night, by what was left of the light, and nowhere to post it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Pigeonholes, twelve storeys of them. Bottom row, last on the left: the only one with no dust.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She knows the hand before she has it.) That's Tam's. He never could wait for morning."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She reads it twice.) \"Heard you. Came home.\" ...That's all there is. No name."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She turns it the other way up, and hangs it over the door.) Try it now."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(She weighs all six, twice.) Two sorry, three in love, and a laundry list. That's a good day. Here, for the shoes."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(The cat sits down on the letter. The matter is closed.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Very quietly, for Ola.) All those nights, I thought I was shouting at weather."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "(Your pigeonhole. Empty now. No: there's a biscuit in it, and a slip of paper. \"Two ounces.\")"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "...It was a tragedy. The fish dies. Never mind. Never mind! Somebody laughed!"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "...There's a small heart drawn beside the interest. He's charged me for the ink."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill, with remarks."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill. Nothing else on earth is that sure of itself."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "A bill? (She puts it back on the scale, for its feelings.) No, dear."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "An apology. You can feel where the pen stopped to be brave."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "At last! Somebody has noti... It's a bill. From my own father. With fifty years' interest."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Better Late"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Deliver the lost letters"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Down there, where it's wet. It puts them down with one wave and takes them back with the next."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Every letter that was ever lost comes in on this beach. I'm Constance. I sort them. I've never opened one."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Fifty years. ...It doesn't say which Tuesday."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Folded once, dead straight. No scent, no smudge. There's another just like it a month behind."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Four stamps on it, where one would do."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Auberon: \"The fish play is a comedy now. I have changed nothing.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Bram: \"Found the fence. Leaned on it. Sorry, neighbour. It's a very good fence.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Fenwick: \"Tuesday. Nobody came. I'd made two cups, in case. Ulla had the other.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Hilda: \"It fell off the door and missed me. So it works.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Maren: \"I've written back to her. I know perfectly well where it'll end up.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odile: \"Duchess has kept the envelope. She bites it on Sundays.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Odo: \"I've paid it. Left pocket to right pocket. Father would have taken a fee for that.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Ola: \"Shouted last night. Somebody shouted back. It was Brin, telling me to go to bed. Still.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Old Tomas: \"I look up now. I've walked into two doors and the mayor. Worth it.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Pip: \"I let Nell smell it. Once. She says it smells of before.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "From Wenna: \"I wasn't asleep, you know. I heard him go. It's nice that he thought so.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Go back to Constance on the Isle of Lost Letters"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Heavy, for one page. And somebody has kissed the flap. Or eaten jam."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Hold this. Light as a feather. Written small, crossed out, and written smaller. What is it?"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "I don't read them. I weigh them. Fetch me six off the sand, before the sea changes its mind."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "I was looking at my feet. Forty years. Good feet. Wrong thing to look at."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It came in the week of your fire. No stamp. I weigh it every night, and it never weighs a thing."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a bill"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's a love letter"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "It's an apology"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. It was jam. It's still love."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. Nobody ever overpaid a bill."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love. They always think it's obvious."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Love? (She looks at you, then at it.) That's sweet of you. I'll move it when you've gone."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Mind your feet. That's somebody's birthday you're standing on."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Nine pages. I can hear nine. All in the same temper."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on the back. No name on the front. Only: \"You.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No name on this one. A paw print, and half a fish."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No, don't tell me. I only weigh them. (She stamps your bag. Then, while she's at it, your sail.) Better late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "No. Wait. It's old air. It's from before me. (The cork goes back in, very fast.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "One a day. Those are the rules. I wrote the rules. This one's only fifty years late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "One bag, one tide. Come back in the morning. The sea likes to sleep on things."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Posted, fished out of the box with a string, and posted again. You can see the tooth marks."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Six letters off the beach of the lost isle, for Constance's scale. Then a bag to deliver, fifty years late."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Somebody wrote to me. Three lines. I weighed it. Then I did a terrible thing. I read it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. It's always the second try that means it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry. So that's where the button went."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Sorry? So it ought to be. But it isn't."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be Duchess's grandmother. It runs in the family. (She reads it out. Duchess stands very straight.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That'll be me. (He reads it, leaning.) \"Kindly get off my fence. It was straight when I bought it.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's %s. The sea has better manners than that. Six, and we'll see what they weigh."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my dad, that is. He leaned as well. (He stands up straight. He thinks better of it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's for my gran. There's a horseshoe in it. \"Returned. It was not lucky.\""
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's my own hand. I was nineteen. We were leaving for the mountain in the morning. (She opens it.)"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "That's the last. There's one pigeonhole left, bottom row. I've dusted it. It has your name on."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The gulls have asked for uniforms. I've given them string."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The post's lighter since you came. The sea is sulking."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "The rest are for people you've yet to meet. So have I, come to that. Come back when you know more of them."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "There's a button in this one. Only the one. I can feel it."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "They are all delivered. There is one pigeonhole she hasn't mentioned."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "They won't deliver themselves. I gave them fifty years to try."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Third window. (A long look at where it was.) \"You never look up,\" it says."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To M., to be opened when you're old"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To my sister, who will be asleep"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To my wife's goose. You know what you did"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the author of the play about the fish"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the finest merchant in the Reach"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the first child who asks what's in the bottle"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man on the gate"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the man with the buckets, from the third window"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the one who leans"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To the smith. If it's another smith by now, never mind"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever has the window with the cat"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "To whoever shouts at the fog"
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "Twelve letters reached their doors, fifty years late. Nobody complained about the fifty years."
+msgstr ""
+
+#: assets/data/tale_isle_letters.json
+msgid "What's in the bottle? (Pop.) Nothing! It's empty!"
+msgstr ""
+
 #: assets/data/tale_lamp.json
 msgid "(She pats your arm.) Your wind smells of leeks. I know. (She looks up at the window.) Don't tell her I know."
 msgstr ""
@@ -43906,6 +46430,174 @@ msgstr ""
 
 #: assets/data/tale_last_bucket.json
 msgid "You've seen it, then. Well? I always thought it must be a great big thing, to come all this way down."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "(She looks at the sea for a while. It's the wind.) That's seven of us that know, then. Budge up, everyone."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Ask the other five pirates what they remember of the map"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Bowls. You throw it, and then somebody else bends down. I've waited all my life for this game."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "D'you know what was in it, under the gold? Our old boots. Thirty years guarding BOOTS. Hugh cried. They still pinch."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Dig it up, then put the ground back"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Don't wake it. Please. It was up all night being looked at."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Each of them knows one piece, and will tell you how wrong the others are. It goes up on the slate."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Flat ground. Dead flat. \"You could play bowls on that\", I said. Bastien said nothing. So I must have dreamt it."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Flat, shady, north of the cannon. Could be anywhere. Don't look at the pig."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Forty paces from the water. Noll will tell you about the moon. The moon is not a unit."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "HUGH! The soup spoons! (It takes an hour. The pig supervises.) Same ground. One bump. We'll say it was always there."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Here: a set of balls. Three-pounders. Lay a ground at home, by your pond, and come back and tell us who cheated."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "How's the ground at home? Who cheats? Somebody must. Otherwise it's only throwing."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "I dug the hole. I can't be expected to know where it was as well."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "I make it eleven places. Ten, if one doesn't count the pig. One doesn't."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "I've been practising. With cheeses. The village smells of it and I regret nothing."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "I've drafted rules for the bowls. Forty pages. Rule one: the mayor was nearest."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "If we dig it up, where do we play? ...But you found it, and a finder gets a say. Well?"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "In the shade. Agatha said \"mind your head\" to a tree. Odile will say forty paces. She was on my shoulders."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "It's been down there thirty years. It's learnt patience. I haven't."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Lay a ground at home, by your pond. Play badly. Come back and tell us who cheated."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Leave it where it is"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Let's find it"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Mind the pig. Mind the geraniums. That's the whole of the law here."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Nobody looks under the pig. It's a rule. It's the only rule we've never broken."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "North of the cannon, in the shade, under the moon, where nobody ever looks: under the pig."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Port Slippers, the morning after. Somebody has sewn the pig a cushion."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Port Slippers, the morning after. The chest stands open in the sun, and somebody has already sat in it."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "See Black Agatha, who has something for you"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "See what lies where the map says"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Somewhere with Sand"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Tell Black Agatha where her treasure is"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "The map? NORTH of the cannon. Hugh will say a tree. There was no tree. There was a whale. Let me start with the whale."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "The treasure of Port Slippers was under the pig. Everybody knew. Somebody had to ask."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "There is a cross under the pig, in the middle of the bowls ground. She may not be surprised."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "There was a map. Each of them learnt a piece by heart. They've each forgotten a different one. Ask."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Under the moon... all three of them. The night of the battle. It was ONE moon, and Fingers had the bottle... zzz."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Under the pig. Yes. We know, dear. We've known since the second summer. Why d'you think nobody moves the pig?"
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "We had a vote. Six for, and the parrot said \"plumage\". Here: your own balls. Three-pounders. They'd like a quiet life."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "Where? Ah. Somewhere with sand."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "You looked. Oh dear. Well. I'll put the soup on."
+msgstr ""
+
+#: assets/data/tale_pirates.json
+msgid "You throw like somebody who can keep a secret. I buried a treasure once. Ours. All of it."
 msgstr ""
 
 #: assets/data/tale_play.json
@@ -47748,6 +50440,10 @@ msgstr ""
 msgid "take it along"
 msgstr ""
 
+#: scripts/atlas.gd
+msgid "%s?"
+msgstr ""
+
 #: scripts/bank_screen.gd
 msgid "%dg deposited, %dg earned so far (at most %dg)."
 msgstr ""
@@ -49156,6 +51852,18 @@ msgstr ""
 msgid "They ate without you, and very well. There's a plate kept for you, on the castle's kitchen table."
 msgstr ""
 
+#: scripts/features/boat/boat.gd
+msgid "Ding."
+msgstr ""
+
+#: scripts/features/boat/boat.gd
+msgid "The boat comes about by itself. It has been out there before."
+msgstr ""
+
+#: scripts/features/boat/dolphins.gd
+msgid "They race you. They let you think it is close."
+msgstr ""
+
 #: scripts/features/castle_hall/feature.gd
 msgid "Chess, by post, with somebody at the Frostgate. A move a month. It has been your move since spring."
 msgstr ""
@@ -49292,10 +52000,6 @@ msgstr ""
 msgid "Lend a hand"
 msgstr ""
 
-#: scripts/features/hands/feature.gd
-msgid "Not now"
-msgstr ""
-
 #: scripts/features/hands/forge_screen.gd
 msgid "go on"
 msgstr ""
@@ -49338,6 +52042,418 @@ msgstr ""
 
 #: scripts/features/hill/hill_screen.gd
 msgid "Stay a while. The letters will keep."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "%d shut. I can count them from here. It's the going down I can't do."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "A bell, a long way out, and under something."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four again. The sea will have them open by morning. It's only being friendly."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four are shut. Marin will have counted."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "All four. My knees thank you, and they don't thank anybody."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "And the first night of winter, come back. They'll be wanting their winter things."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Four windows open down there. I do the clock. You do the windows, you've the legs."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "I told you. Winter things."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It came up a hand a year. People had time to pack. Some of them packed twice."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It'll be out again by and by. There's room on the bench."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "It's about to go out. It waits till there's somebody looking. It was always polite."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Take the baker's board. She'd want it out in the air. Hang it where there's boats."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "That's the Pruitts, over their own chimney. She'd know it anywhere."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "The baker's board will hang by Saltmere's jetty."
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "Wait with him"
+msgstr ""
+
+#: scripts/features/isle_drowned/feature.gd
+msgid "When the bell goes, mind your feet."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "One stroke: it is in the gutters."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea is going out."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "The sea puts you down by your boat, very wet, with a fish."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Three strokes: it wants its streets back."
+msgstr ""
+
+#: scripts/features/isle_drowned/undertow_tide.gd
+msgid "Two strokes: it is over your boots."
+msgstr ""
+
+#: scripts/features/isle_far/feature.gd
+msgid "The stamp is yours."
+msgstr ""
+
+#: scripts/features/isle_gulls/feature.gd
+msgid "(%s, and %d of yours among them.)"
+msgstr ""
+
+#: scripts/features/isle_gulls/feature.gd
+msgid "He follows you down to the boat. He has chosen the prow."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Five. They have begun to queue in there."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "In the box. It bites you, out of principle."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Nobody. Somebody has been sitting in it."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "Ten. The box grumbles. The flat stone on the cliff is for the morning."
+msgstr ""
+
+#: scripts/features/isle_gulls/puffling_hunt.gd
+msgid "peep"
+msgstr ""
+
+#: scripts/features/isle_lanterns/story_cards.gd
+msgid "\"%s\""
+msgstr ""
+
+#: scripts/features/isle_lanterns/story_cards.gd
+msgid "tell it"
+msgstr ""
+
+#: scripts/features/isle_letters/feature.gd
+msgid "(On the front:) \"%s.\""
+msgstr ""
+
+#: scripts/features/isle_letters/feature.gd
+msgid "+%d gold"
+msgstr ""
+
+#: scripts/features/isle_letters/feature.gd
+msgid "five"
+msgstr ""
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "The sea has one back"
+msgstr ""
+
+#: scripts/features/isle_letters/tideline.gd
+msgid "Your arms are full. Constance has a scale."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s wins, and has your doubloon."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s, beaten: %d gold, and their cup goes on the shelf."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "%s, beaten: %d gold."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "AHEM!"
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Ah... ah..."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Closer. I'll measure. Nobody look."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Coming! Coming!"
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Move the mark, hold {key:interact}, let go: early it rolls, late it drops."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_game.gd
+msgid "Once more to leave the game as it stands."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "A short one, to seven"
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The chest: %d gold for the finder, nine spoons, and seven pairs of very old boots."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The map is whole, on the slate. It doesn't point at the sea. It points at the pig."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The pig is the jack. Nobody moves the pig."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The pig's the jack. Nearest to it wins. And nobody wakes it."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "The proper length, to thirteen"
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "Under the pig, scratched in the shell: a cross. The pig opens one eye. It has always known."
+msgstr ""
+
+#: scripts/features/isle_pirates/bowls_ground.gd
+msgid "You there! We're one short!"
+msgstr ""
+
+#: scripts/features/isle_pirates/feature.gd
+msgid "Bowls"
+msgstr ""
+
+#: scripts/features/isle_pirates/feature.gd
+msgid "You %d, %s %d: first to %d"
+msgstr ""
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "A seventh pair, new, in their box. Exactly your size."
+msgstr ""
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "Black Agatha's. \"NO BOARDING. Wipe your feet.\""
+msgstr ""
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "Odile's. The door is four degrees out. There is a note to that effect."
+msgstr ""
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "She hasn't been fired since the wren moved in. They take it in turns to apologise for the noise."
+msgstr ""
+
+#: scripts/features/isle_pirates/port_slippers_layer.gd
+msgid "The boys'. Somebody inside is telling somebody about a whale."
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hang it up"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hold: breathe"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "hold: gather"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "into the fire"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "let it hang"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "roll it in"
+msgstr ""
+
+#: scripts/features/isle_smoke/glass_bench_screen.gd
+msgid "turn"
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "A ruler hangs from a nail, and a note: « Measure from the goats to the shore, dear. Every morning. Look UP. »"
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "And the ground shivers when I sharpen a pencil on it. Borrow my oar, give it a scratch. The goats always look at the same spot. I put it down to religion."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm"
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm's first true map. It will hang at home, and there is a jade scale on your boat's prow."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Anselm's oar. E scratches the ground before you."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Here. Number eleven hundred and one. It's the first that's true. Hang it somewhere that holds still."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I suspected the sea. Then my ruler. Then my wife. She left. She took the ruler."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've called her Patience. It was that or my wife's name, and it's the same name."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've stopped drawing where she is. I draw where she's been. It's called history, and it holds still."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "I've written to my wife: « It was the island. » She wrote back: « I know. I left you the ruler. »"
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It PURRED. I have written down « subsidence », with a question mark."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It chews, and looks at the rocks, and then at you."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "It leans when the ground leans. It has had practice."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Left a bit? I never look up when I draw. Ask the goats, they've been staring at it all morning."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Mind the draft! I've drawn this sea eleven hundred times. It's a good island. It won't hold still."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Number eleven hundred and one. In the corner, in pencil: « Not to scale. Nothing could be. »"
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "One bed, one stove, one thousand and ninety-nine maps. The last one is on the door, as a draught-stopper."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "She has eyes. Eleven hundred maps, and I was drawing her HAT."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "Stand on her brow and point. She likes being asked. I only ever complained."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "That old chain runs from the capstan to the rocks. Some ship's anchor. I never had the arms for it. Or the curiosity, my wife said."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "The goat knows something. It is not going to be the one to say it."
+msgstr ""
+
+#: scripts/features/isle_turtle/feature.gd
+msgid "The goats don't say « I told you so ». They say it every morning, at six."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "A long, happy groan. The rocks at the end lift a hand out of the water, and a chain pulls them down again."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "A shiver?"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Go ashore"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "It purrs. Islands do not purr. The goats look at you as if you were slow."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Let go"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Nothing."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Point, and she goes. She has been everywhere, and has missed most of it."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "Rest here"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "She goes round Undertow. She has never cared to look down people's chimneys."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "She has seen you. Behind you, a map-maker drops a pencil."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The ground shivers!"
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The haze moves aside for her. She has never noticed it."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "The whole island sighs. Something very big kicks the water, out at the back, like a dog's leg."
+msgstr ""
+
+#: scripts/features/isle_turtle/isle_turtle.gd
+msgid "There!"
 msgstr ""
 
 #: scripts/features/keepsakes/feature.gd
@@ -49858,6 +52974,22 @@ msgstr ""
 
 #: scripts/features/tale_bakery/oven_screen.gd
 msgid "the table"
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Bonk."
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Run ahead and hush them, or duck: %s"
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "See the mast to the jetty"
+msgstr ""
+
+#: scripts/features/tale_boat/mast_scene.gd
+msgid "Whoosh."
 msgstr ""
 
 #: scripts/features/tale_cheese/cheese_chase.gd
@@ -50882,10 +54014,6 @@ msgstr ""
 
 #: scripts/journal_letters.gd
 msgid "The mountain"
-msgstr ""
-
-#: scripts/journal_letters.gd
-msgid "turn"
 msgstr ""
 
 #: scripts/journal_list.gd
@@ -51973,10 +55101,6 @@ msgid "call home"
 msgstr ""
 
 #: scripts/register_screen.gd
-msgid "\"%s\""
-msgstr ""
-
-#: scripts/register_screen.gd
 msgid "All relieved."
 msgstr ""
 
@@ -52621,10 +55745,6 @@ msgid "You're down to your shirt. There's nothing to hang."
 msgstr ""
 
 #: scripts/stand_screen.gd
-msgid "hang it up"
-msgstr ""
-
-#: scripts/stand_screen.gd
 msgid "stand or pack"
 msgstr ""
 
@@ -53045,10 +56165,6 @@ msgid "+%d XP"
 msgstr ""
 
 #: scripts/state/gains.gd
-msgid "+%d gold"
-msgstr ""
-
-#: scripts/state/gains.gd
 msgid "+%d thanks"
 msgstr ""
 
@@ -53320,12 +56436,68 @@ msgstr ""
 msgid "an epic piece of gear with a quirk"
 msgstr ""
 
+#: scripts/state/lost_letters.gd
+msgid "\"%s.\""
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Bring Constance six letters off her beach"
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Constance has another bag in the morning"
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Delivered, fifty years late."
+msgstr ""
+
+#: scripts/state/lost_letters.gd
+msgid "Meet more of the Reach: the last letters are for them"
+msgstr ""
+
 #: scripts/state/main_quest.gd
 msgid "Next: %s"
 msgstr ""
 
 #: scripts/state/needs.gd
 msgid "Go and see %s"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Anselm's Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Patience"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Port Slippers"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Far Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lanterns"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Isle of Lost Letters"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Puffin Stacks"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "The Smoking Isle"
+msgstr ""
+
+#: scripts/state/offing.gd
+msgid "Undertow"
 msgstr ""
 
 #: scripts/state/pet_home.gd
@@ -53366,6 +56538,14 @@ msgstr ""
 
 #: scripts/state/posting.gd
 msgid "a recipe in your book: %s"
+msgstr ""
+
+#: scripts/state/pufflings.gd
+msgid "Gather the lost pufflings: %d of 10"
+msgstr ""
+
+#: scripts/state/pufflings.gd
+msgid "Wait for the sun on the flat stone, by the cliff"
 msgstr ""
 
 #: scripts/state/questing.gd
@@ -54006,6 +57186,38 @@ msgstr ""
 
 #: scripts/state/tricks.gd
 msgid "Small %s"
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"Built her in the attic. She doesn't fit the stairs.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"Dough's rising. So is everything. Back in the spring.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"I told it my troubles every evening. Say what you like, it came closer.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"The right ones are on the boats. Now we'll have to come back.\""
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "\"The sea can fetch her down.\" It did. She's in the canal."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "A loaf tin, and a note under it."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "Forty shoes on a shelf, every one a left."
+msgstr ""
+
+#: scripts/state/undertow.gd
+msgid "Two cups on the sill. One has been used."
 msgstr ""
 
 #: scripts/state/uniques.gd

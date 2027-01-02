@@ -50,6 +50,12 @@ func test_terrains_never_paired_settle_onto_grass() -> void:
 	)
 
 
+## The sea is laid over it: flooded, each bend of a green shore kept a square of sand.
+func test_a_green_shore_runs_on_under_the_sea() -> void:
+	assert_eq(PunyTerrain.settle(["seawater-light", "grass", "grass", "grass"]), ["grass", "grass", "grass", "grass"])
+	assert_eq(PunyTerrain.settle(["seawater-light", "sand", "grass", "sand"]), ["sand", "sand", "grass", "sand"])
+
+
 func test_the_dual_grid_puts_each_cell_in_four_corner_tiles() -> void:
 	var grid := _grid(["...", ".~.", "..."])
 	var tiles := PunyTerrain.ground_tiles(grid, Vector2i(3, 3))
