@@ -116,9 +116,20 @@ def shared(one, other):
     return max(0, min(one[0] + one[2], other[0] + other[2]) - max(one[0], other[0]))
 
 
+def piece(thing):
+    """Its picture's own name, without its node's."""
+    return thing["name"].split(":")[-1]
+
+
 def is_set(thing):
     """Whether somebody set it down there: no plant, nobody who walks."""
-    return not thing["name"].startswith(GROWS + WALKS)
+    return not piece(thing).startswith(GROWS + WALKS)
+
+
+def kin(one, other):
+    """Whether the two were drawn to stand against each other: a fire and its log, a ruin's wall and its pillar (`things` is everybody's)."""
+    family = piece(one).split("/")[0]
+    return family != "things" and family == piece(other).split("/")[0]
 
 
 def suspects(said):
@@ -131,8 +142,8 @@ def suspects(said):
     for i, one in enumerate(down):
         for other in down[i + 1 :]:
             much = shared(one["foot"], other["foot"])
-            # A wall's net, a door's board, one length of fence after another.
-            if much >= SHARED and not (RUNS.search(one["name"]) and RUNS.search(other["name"])):
+            # One length of fence goes after another.
+            if much >= SHARED and not kin(one, other) and not (RUNS.search(one["name"]) and RUNS.search(other["name"])):
                 out.append(("ground", one["name"], cell(one["foot"]), "%s@%d,%d" % ((other["name"],) + cell(other["foot"])), much))
     for thing in down:
         at = cell(thing["foot"] if thing["foot"][2] else thing["box"])
