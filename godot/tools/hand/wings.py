@@ -137,14 +137,12 @@ def post_oak(frame, ivy=False):
         c.dot(cx - 1, y, C(T, 0)); c.dot(cx, y, C(T, 4))
     c.rect(cx - 6, y1 - 4, cx + 5, y1, C(S, 2)); c.rect(cx - 6, y1 - 4, cx + 5, y1 - 4, C(S, 4)); c.rect(cx - 6, y1 - 3, cx - 5, y1 - 1, C(S, 3)); c.rect(cx + 4, y1 - 3, cx + 5, y1, C(S, 1)); c.rect(cx - 6, y1, cx + 5, y1, C(S, 0)); c.rect(cx - 4, y1 - 4, cx + 3, y1 - 4, C(S, 1))
     if ivy:
-        g = rng(7)
-        for k in range(30):
-            y = y1 - 5 - k
-            x = cx - 1 + 3.2 * np.sin(k / 4.2)
+        up = [(cx - 1 + 3.4 * np.sin(k / 4.6), y1 - 4 - k) for k in range(30)]
+        for x, y in up:
             c.dot(round(x), y, C('pine', 1))
-            if k % 3 != 2:
-                side = 1 if k % 2 else -1
-                lay(c, lambda n: n.map(round(x) + (1 if side > 0 else -3), y - 1, ['.43', '432', '.2.'] if g.random() < .6 else ['43.', '332'], {q: C('pine', int(q)) for q in '1234'}, side > 0), line=('pine', 0))
+        for n, k in enumerate(range(1, 30, 4)):                               # a leaf each side by turns, smaller as it goes up
+            (x, y), leaf = up[k], ['.43.', '4432', '3321', '.21.'] if k < 18 else ['43.', '432', '.21']
+            lay(c, lambda m: m.map(round(x) + (0 if n % 2 else -3), y - 2, leaf, {q: C('pine', int(q)) for q in '1234'}, n % 2 == 1), line=('pine', 0))
     c.rect(cx + 4, 18, cx + 9, 18, C(IRON, 4)); c.rect(cx + 4, 19, cx + 8, 19, C(IRON, 1)); c.dot(cx + 5, 20, C(IRON, 2)); c.dot(cx + 4, 21, C(IRON, 2))
     lay(c, lambda n: lantern(n, cx + 6, 19, frame))
     return c, [cx + 9, 25]
@@ -358,23 +356,24 @@ def rack_finished():
     lay(c, lambda n: n.map(32, 7, SHIELD, HIDES), line=('ink', 0))
     for x, y in ((8, 11), (15, 12), (29, 13), (41, 14)):                       # the slips
         c.map(x, y, ['sr', 'sr', 'rq'], K)
+    c.rect(5, 25, 44, 31, C('ink', 0))
     c.rect(4, 32, 45, 34, C(T, 2)); c.rect(4, 32, 45, 32, C(T, 4)); c.rect(4, 34, 45, 34, C(T, 0))
     for x in (6, 13, 20):                                                     # horseshoes, by the set
-        lay(c, lambda n: n.map(x, 26, ['.dccb.', 'dc..bb', 'd....b', 'd....b', 'dd..bb'], K), line=('ink', 0))
-    lay(c, lambda n: n.map(28, 26, ['ddddddc...', 'dckccckcb.', 'dcccccckcb', 'dcbbbbbb..', 'dc........'], K), line=('ink', 0))          # a gate's hinge
-    lay(c, lambda n: n.map(39, 25, ['.ddc.', 'dcccb', 'dccbb', 'dccbb', 'dcbbb', '.bbb.'], K), line=('ink', 0))
+        lay(c, lambda n: n.map(x, 26, ['.eddc.', 'ed..cc', 'e....c', 'e....c', 'ee..cc'], K), line=('ink', 0))
+    lay(c, lambda n: n.map(28, 26, ['eeeeeed...', 'edkdddkdc.', 'eddddddkdc', 'edcccccc..', 'ed........'], K), line=('ink', 0))          # a gate's hinge
+    lay(c, lambda n: n.map(39, 25, ['.eed.', 'edddc', 'eddcc', 'eddcc', 'edccc', '.ccc.'], K), line=('ink', 0))
     return stand(c, 3, 1)
 
 
 def bench_apprentice():
-    """The apprentice's own. On its board their first horseshoe, which fits no horse; their nails, each straighter than the last; what they mean to make one day. Supper is in the cloth."""
+    """The apprentice's own. On its board their first horseshoe, which fits no horse, and the plan it was made from; their nails, each straighter than the last. Supper is in the cloth."""
     c, yy, xx, cx, y1 = piece(2, 1, 25)
     x1 = 31
     c.rect(4, 2, 29, 19, C('hide', 3)); c.rect(4, 2, 29, 2, C('hide', 4)); c.rect(4, 2, 4, 19, C('hide', 4)); c.rect(29, 3, 29, 19, C('hide', 1)); c.rect(4, 10, 29, 10, C('hide', 2)); strokes(c, 5, 3, 28, 18, 41, 40, (5, 12), .2)
     lay(c, lambda n: n.map(6, 4, ['.dcc..', 'dc.bb.', 'd...bb', 'dd...b', '.d..bb', '.dc...'], K), line=('hide', 0))
     for i, bent in enumerate((['d.', 'cc', '.c', 'c.', 'b.'], ['d.', 'c.', '.c', '.b', '.b'], ['dd', 'c.', 'c.', 'b.', 'b.'])):
         c.map(14 + i * 3, 4, bent, K)
-    lay(c, lambda n: (n.rect(23, 4, 27, 12, C('ivory', 3)), n.rect(23, 4, 27, 4, C('ivory', 4)), n.rect(25, 5, 25, 10, C('soot', 1)), n.rect(24, 9, 26, 9, C('soot', 1))), line=('hide', 1))
+    lay(c, lambda n: n.map(22, 4, ['tttttts', 'sscccss', 'sccsccs', 'scssscs', 'scssscs', 'scssscs', 'sssssss', 'sVVVsss', 'sssssss'], {**K, 'c': C('soot', 1)}), line=('hide', 1))
     lay(c, lambda n: n.map(8, 11, ['dddcc', 'dcccb', '..3..', '..3..', '..2..', '..2..', '..2..'], K), line=('hide', 0))
     c.rect(5, 27, x1 - 3, y1 - 1, C(T, 0))
     for x in (3, x1 - 5):
@@ -384,7 +383,7 @@ def bench_apprentice():
         c.rect(x, y1 - 7 + (x - 9), x + n, y1 - 7 + (x - 9), C(IRON, 3 + (x > 9)))
     top(c, 2, 18, x1, 23, 91, 3, 'hide', 4)
     lay(c, lambda n: n.map(14, 15, ['yyyyyyx', '.dddcb.', '..cb...', '.dcbb..'], K), line=('hide', 1))    # an anvil the size of a hand
-    lay(c, lambda n: n.map(22, 14, ['..F.F..', '...G...', '.GHGHG.', 'GHsHsGF', 'HGHGHGF', 'GsGsGFF', '.GFGFF.'], K), line=('hide', 1))
+    lay(c, lambda n: n.map(21, 14, ['.H....G.', '..HG.GF.', '...GGF..', '.HHGHHG.', 'HIHHGHGF', 'HHHGHGGF', '.GGGGFF.'], K), line=('hide', 1))
     c.rect(5, 20, 9, 21, C('gilt', 1)); c.rect(5, 20, 8, 20, C('gilt', 3)); f = candle(c, 7, 19, 4)
     return stand(c, 2, 1, flame=f)
 
