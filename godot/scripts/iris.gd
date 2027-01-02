@@ -12,6 +12,10 @@ const DARK := Color("0e0f1f")
 ## From the feet up to the middle of the hero, in the world's pixels.
 const MIDDLE := 10.0
 
+## A harness run's shot of it half open (`--iris-at`): how far shut each stays;
+## -1 lets them run.
+static var held_at := -1.0
+
 var world: World
 
 
@@ -42,6 +46,9 @@ func closes(seconds: float) -> Tween:
 
 
 func opens(seconds: float) -> void:
+	if held_at >= 0.0:
+		color.a = held_at
+		return
 	var tween := create_tween()
 	tween.tween_property(self, "color:a", 0.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	tween.tween_callback(queue_free)

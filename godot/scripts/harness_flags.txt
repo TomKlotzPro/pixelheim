@@ -52,6 +52,7 @@ told |  | with title: its painting at dawn, as a hero whose story is over sees i
 fades |  | doors dissolve and the screen fades through the dark (harness runs cut at once); the report adds change= (dissolve, dark or cut: PIX-269) and dark= (PIX-238)
 ahead |  | a door's map is drawn ahead a few units a frame under its fade, as a player's is (PIX-616; harness runs draw it at once); the report adds ahead= (the frames it took)
 --dissolve-at | <s> | with fades: a door's dissolve held s seconds in (of its 0.25), for the shot (PIX-269)
+--iris-at | <0-1> | with fades: the circle of night between two places held this far shut as it opens, for the shot
 reentry |  | every outdoor map entered twice, first visit then back again: REENTRY lines with what each took (ms) and the memory kept, then BESIDE lines: each drawn beside the hero's map, its plan and build part by part (PIX-269) | reentry | 10
 --story | <id> | a story scene from assets/data/story.json over the world | story | 20
 credits |  | with --story: the scene begun at its credits' first page; the report adds credits= (PIX-253 step 10)
