@@ -185,3 +185,9 @@ func field_yards() -> String:
 	if world.map == null or world.map.id != "town" or world.view == null or world.view.hamlet["pieces"].is_empty():
 		return ""
 	return "%d:%s" % [GameState.town_tier(), _counted(world.view.hamlet["pieces"])]
+
+
+func field_wings() -> String:
+	if world.map == null or world.map.id != "town" or Town.grown(GameState.settlement).is_empty():
+		return ""
+	return ".".join(world.view.homes.map(func(home: Dictionary) -> String: return home["piece"]).filter(func(piece: String) -> bool: return piece.ends_with(HouseArt.GROWN)))

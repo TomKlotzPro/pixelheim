@@ -553,7 +553,7 @@ func play_reveals(redraws := false) -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
+	var staged := flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("--own") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		# No tour to change the town: it is drawn again all the same.
 		if redraws:

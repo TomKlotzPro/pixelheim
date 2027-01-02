@@ -229,6 +229,18 @@ func test_expansions_cost_once_on_owned_businesses() -> void:
 	assert_does_not_have(Town.done_projects(state.settlement), "town_shop", "and the board knows nothing of it")
 
 
+## A wing goes up before its owner's eyes once, whether it was paid for a minute
+## ago or in a game saved when it was only more rent: nothing says so but the
+## ledger of what has been seen.
+func test_a_wing_is_seen_going_up_once() -> void:
+	state.settlement.properties.append("town_smith")
+	state.settlement.investments = {"expansions": ["town_smith", "town_shop"]}
+	assert_eq(state.holdings.unseen_wings(), ["town_smith"], "of what is the hero's")
+	assert_eq(state.holdings.unseen_wings(true), ["town_smith"], "still to be seen till then")
+	assert_eq(state.holdings.unseen_wings(), [], "and never again")
+
+
+
 ## A business grown opens on its bigger room once that is drawn, and is still
 ## the same place to whoever asks where the hero is.
 func test_a_grown_business_opens_on_its_bigger_room() -> void:
