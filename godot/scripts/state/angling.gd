@@ -172,9 +172,9 @@ static func is_about(one: Dictionary, state: GameStateScript) -> bool:
 	return Crowd.about(one, DayNight.minute_of(state.world.steps)) and int(state.world.steps) >= int(_kept(state.hero).get(one["id"], 0))
 
 
-## Gone off: for the day once it was held, for an hour if it broke the line; a piece's own stays.
+## Gone off: for the day once it was held, for an hour if it broke the line, unless a piece waits for it.
 static func goes(one: Dictionary, held: bool, state: GameStateScript) -> void:
-	if lesson(one["id"], state) == "":
+	if held or lesson(one["id"], state) == "":
 		(state.hero.jobs.get_or_add(ID, {"level": 1, "xp": 0}) as Dictionary).get_or_add("away", {})[one["id"]] = int(state.world.steps) + 60 * (14 if held else SULKS)
 
 

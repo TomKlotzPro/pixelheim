@@ -106,6 +106,10 @@ func test_every_note_fits() -> void:
 	for place: Dictionary in Wants.places():
 		for lacked: Dictionary in place["lacks"].reduce(func(all: Array, of: Array) -> Array: return all + of, []):
 			notes.append("want:%s:%s" % [place["id"], lacked["itemId"]])
+	for order: Dictionary in Text.doc("great_fish")["orders"]:
+		notes.append("want:%s:%s" % [order["who"], order["item"]])
+	for eater: Dictionary in Text.doc("cooking")["eaters"]:
+		notes.append("want:%s:" % eater["id"])
 	for quest: Dictionary in Quests.all():
 		if quest.has("giver"):
 			notes.append("errand:" + quest["id"])

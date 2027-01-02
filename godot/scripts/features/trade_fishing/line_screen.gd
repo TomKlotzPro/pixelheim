@@ -29,6 +29,8 @@ const PLACE := 23.0
 const COMES_S := 2.6
 const ASKS_S := 1.0
 const BITES_S := 1.15
+## Seconds a hand lets go by without winding, before the word comes back.
+const SLACK_S := 7.0
 const CAST_S := 0.55
 ## When, held up for him, Pike's pliers have closed on his own hook.
 const UNHOOKS_S := 3.0
@@ -88,6 +90,7 @@ var bot_grade := Afternoons.SUPERB
 var _glints: Array[Vector3] = []
 var _reeled := 0.0
 var _said := {}
+var _slack := 0.0
 var _bot_waits := 0.6
 var _from := Vector2.ZERO
 
@@ -420,6 +423,11 @@ func _plays(delta: float) -> void:
 	var was := line.far
 	var came := line.step(winds, lean, delta)
 	_swims(fish_at(), delta)
+	# A hand that winds nothing while it could is told again, however much it knows.
+	_slack = 0.0 if winds else _slack + delta
+	if _slack > SLACK_S and line.doing in [Angling.RESTS, Angling.SPENT]:
+		_slack = 0.0
+		says("spent" if line.doing == Angling.SPENT else "rest")
 	spun += (line.far - was) * -2.2
 	_sings(line.far - was)
 	match came:

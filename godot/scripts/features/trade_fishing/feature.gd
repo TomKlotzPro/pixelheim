@@ -3,14 +3,14 @@ extends Feature
 ## The great fish (Angling) in the world: each goes round in its water at its hour (GreatSign), and E
 ## there, facing it, puts a line out for it (LineScreen), for whoever has Pike's rod; the small fry stay
 ## features/fishing's. Old Pike's three pieces are its tales (tale_fishing_1..3.json): Pip stands by for
-## the first and is there every morning after it, and behind the last one a hook hangs at the landing.
+## the first and is there every morning after it, and behind the last one a hook hangs on his stand.
 
 const PIP := "kid_pip"
-## Where Pip comes to look, by the river under the bridge; and the nail in the slate of Pike's fares,
-## so high over its foot.
+## Where Pip comes to look, by the river under the bridge; and the nail in the edge of Pike's stand (wants.json),
+## a hair before its foot (px), and so high over it.
 const BANK := Vector2i(66, 23)
-const NAIL := Vector2(24.2, 26.4) * MapView.TILE
-const HIGH := 21.0
+const NAIL := Vector2(413, 433)
+const HIGH := 10.0
 const HOOK := "great_hook"
 
 
