@@ -21629,7 +21629,7 @@ msgid "Tomas"
 msgstr ""
 
 #: assets/data/fields.json
-msgid "(She looks at the fleece. She looks at you. She'll remember the face.)"
+msgid "(She looks at the fleece. She looks at you. She'll remember.)"
 msgstr ""
 
 #: assets/data/fields.json
@@ -21649,7 +21649,15 @@ msgid "Bram's scythe. It's older than the fence, and it knows the way round the 
 msgstr ""
 
 #: assets/data/fields.json
+msgid "Cut the wheat by the river for Perrine"
+msgstr ""
+
+#: assets/data/fields.json
 msgid "Cut, and standing up to dry. There's nothing to do here. It's a good feeling."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "From the tail to the ear, and no talking."
 msgstr ""
 
 #: assets/data/fields.json
@@ -21658,6 +21666,10 @@ msgstr ""
 
 #: assets/data/fields.json
 msgid "Let it come all the way back first. You've only tickled it."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "Not in the dark. There's a quail in there, and there are your feet."
 msgstr ""
 
 #: assets/data/fields.json
@@ -21673,7 +21685,7 @@ msgid "She turns her back. It's a much smaller back."
 msgstr ""
 
 #: assets/data/fields.json
-msgid "She's holding her breath. Hold yours."
+msgid "She's on her last sack. She's counting it out loud, by the window."
 msgstr ""
 
 #: assets/data/fields.json
@@ -21682,6 +21694,10 @@ msgstr ""
 
 #: assets/data/fields.json
 msgid "That was her roof. They'll be living under my cart, then."
+msgstr ""
+
+#: assets/data/fields.json
+msgid "There's the ear. Let go. You're a tree."
 msgstr ""
 
 #: assets/data/fields.json
@@ -23441,11 +23457,11 @@ msgid "At Saltmere, between two waves"
 msgstr ""
 
 #: assets/data/herbs.json
-msgid "By the woodpile, between the two cottages"
+msgid "At the very end of the river path"
 msgstr ""
 
 #: assets/data/herbs.json
-msgid "By the woodpile, between the two cottages. It bites whoever dithers. Take hold, and don't let go to say sorry."
+msgid "At the very end of the river path. It bites whoever dithers. Take hold, and don't let go to say sorry."
 msgstr ""
 
 #: assets/data/herbs.json
@@ -29525,6 +29541,10 @@ msgid "Cliff road to Saltmere's clear, courier. Took the whole crew all morning.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Close. I say that to everybody, but close."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Clover's back in the pasture. She ate the gate again. I'm not telling anyone. I'm telling you."
 msgstr ""
 
@@ -29977,6 +29997,10 @@ msgid "Head of the council? Mind it still fits the helmet."
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "Hear that? Best sound of the festival."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Her sledge is still down there. The brakes were my idea. She took them off."
 msgstr ""
 
@@ -30306,6 +30330,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "I walked past {project} three times this morning."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "I was fond of those pies."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -30749,6 +30777,10 @@ msgid "Lost my stable to the fire. Been walking travellers' horses by the gate e
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "MY KITE! I checked every tree on that road, one by one. I ticked them all off. I never once looked up. ...Thank you. It's going back up there. On purpose, this time."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "Mabel gave me the carrots. All of them. They don't scream, you know. It's very restful."
 msgstr ""
 
@@ -31110,6 +31142,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "Old Wenna is packing for Pixelheim: Sela's inn has a room going, and somebody has to make Tam's stew properly."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "On the peg! I'd clap, but my arm's full."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -32157,6 +32193,10 @@ msgid "The old oak past the pond, by the trolls' camp. Beams in her for ten hous
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "The peg wins. It gets more practice."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "The pole was Old Tomas's. He says it used to be shorter."
 msgstr ""
 
@@ -32230,6 +32270,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "The swallows are back in my chimney. I've lit the fire a brick lower. You never heard it."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "The table thanks you."
 msgstr ""
 
 #: assets/data/npcs.json
@@ -48861,6 +48905,10 @@ msgid "(He holds it up.) In one piece. I've seen people cry in front of less woo
 msgstr ""
 
 #: assets/data/tale_farming_2.json
+msgid "(He lays the bits along the wall.) That's her back. That's her side. That one's her opinion."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
 msgid "Bring Bram the fleece"
 msgstr ""
 
@@ -48878,6 +48926,14 @@ msgstr ""
 
 #: assets/data/tale_farming_2.json
 msgid "I said good morning to her. She looked at where her wool was."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "In one piece"
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "In several"
 msgstr ""
 
 #: assets/data/tale_farming_2.json
@@ -48921,7 +48977,15 @@ msgid "The Ewe Who Won't"
 msgstr ""
 
 #: assets/data/tale_farming_2.json
+msgid "There's more than one bit of it. He has brought a bag."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
 msgid "White. Everybody brings me red. I've had it out there three days and I can't bring myself to dye it."
+msgstr ""
+
+#: assets/data/tale_farming_2.json
+msgid "Wool doesn't know how many pieces it came in. Mira's spun it already, it's on a rail by her corner."
 msgstr ""
 
 #: assets/data/tale_farming_3.json
@@ -49325,7 +49389,7 @@ msgid "Is that a nettle? Is it cross?"
 msgstr ""
 
 #: assets/data/tale_foraging_1.json
-msgid "Pick the bold nettle by the woodpile, between the two cottages"
+msgid "Pick the bold nettle at the end of the river path"
 msgstr ""
 
 #: assets/data/tale_foraging_1.json
@@ -49345,7 +49409,7 @@ msgid "Take hold of it and don't let go to say sorry. Then hang it at her window
 msgstr ""
 
 #: assets/data/tale_foraging_1.json
-msgid "There's a nettle for that, by the woodpile between the two cottages. It bites whoever dithers."
+msgid "There's a nettle for that, at the end of the river path. It bites whoever dithers."
 msgstr ""
 
 #: assets/data/tale_foraging_1.json
@@ -59336,6 +59400,10 @@ msgstr ""
 msgid "Dropped!"
 msgstr ""
 
+#: scripts/features/kite/feature.gd
+msgid "A red kite, mended once before. On its tail, in very careful letters: Nell."
+msgstr ""
+
 #: scripts/features/last_night/muster.gd
 msgid "Fafnyr: \"%s\""
 msgstr ""
@@ -60158,10 +60226,6 @@ msgstr ""
 
 #: scripts/features/trade_cooking/pan_screen.gd
 msgid "toss"
-msgstr ""
-
-#: scripts/features/trade_fields/feature.gd
-msgid ", hers stands"
 msgstr ""
 
 #: scripts/features/trade_fields/reaping_screen.gd
@@ -62298,10 +62362,6 @@ msgstr ""
 
 #: scripts/ring_toss_screen.gd
 msgid "On the peg: %d of %d"
-msgstr ""
-
-#: scripts/ring_toss_screen.gd
-msgid "Ring Toss"
 msgstr ""
 
 #: scripts/ring_toss_screen.gd
