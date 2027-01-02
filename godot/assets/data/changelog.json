@@ -1,6 +1,58 @@
 {
   "releases": [
     {
+      "version": "0.535.0",
+      "date": "2027-01-02",
+      "codename": "One Thank-You at a Time",
+      "notes": [
+        "You rise in Pixelheim by what you do for people, and the letters are only one way of it: a load carried, a quarrel settled, a hand lent and a wish granted are thanks, and the village counts them",
+        "Each name the village gives you opens something, and sooner than before: a house, the small quarrels, a captain and the first camps, then the court, the crown and a flag",
+        "The letters wait for you. Their chapters can be told in any order, and the last night comes only once you have carried the fifth one where it goes",
+        "Three loads wait by the post box each morning, to be carried on your back and by the road: a cake, a clock, a cello, a hen that does not want to go",
+        "Every village chalks on a slate what it lacks. Bring it there from where there is plenty: the first few of the day are paid dear",
+        "Seven people could do with a hand, a minute or so each: Hilda's hammer, Sela's tables, Pip's post, Bram's sheep, Brin's crates, Perrine's ovens and Osmund's hat. Done beautifully, it pays beautifully",
+        "From the day you are the mayor's right hand, the village gives you your part of its purse: it lies on your doormat in the morning",
+        "The journal has two pages more: People, who needs what and where, and the Ladder, what each name asks and what it gives",
+        "Kind or hard: a jar stands on Sela's counter, and every choice of yours that people talk about puts a pebble in it, white or black. What they say of you changes the prices, the greetings, your doorstep and who runs from you on the road; each side has things the other never sees, and what was done can be put right",
+        "A purse lies by the road with a name on it, the last of a band puts its hands up, and a counter can be leaned on: nobody tells you what to do about it",
+        "A business you enlarge is really enlarged: a second awning and a loft at Odo's, a second forge at Hilda's, a glasshouse at Vex's, seen going up from the street and to be walked into",
+        "Prudence can be given a satchel: every morning she goes round your tills and brings you the takings. And the deed says at last what a business pays, and where the money waits",
+        "Learn without a fight: by the river, candles, straw men or painted lids, by what you carry, three times a day",
+        "And your animal learns in Hortense's meadow, outside the south-west corner of the wall: a stick to catch, a straw man to duck, a rope to pull against a mule"
+      ]
+    },
+    {
+      "version": "0.534.2",
+      "date": "2027-01-02",
+      "codename": "Quiet Eyes",
+      "notes": [
+        "Everyone in Pixelheim has a new face, and you first: calm eyes, hair in fine locks, softer lines, and a smile when they are glad to see you",
+        "Between two places the dark closes round you like a lantern being carried off, and opens again on the other side: no more brown screen",
+        "What there is only one of in the world can no longer be sold, broken down or dropped by mistake",
+        "Nobody bars your way in a crowd any more: keep walking, and you slip past",
+        "On the lava stones you can hop aslant, and your animal waits for you on the bank",
+        "Two greetings took you for the mayor, who was standing right there: they know better now"
+      ]
+    },
+    {
+      "version": "0.534.1",
+      "date": "2027-01-02",
+      "codename": "Everything in Its Place",
+      "notes": [
+        "Your home makes sense, in every size: a corner to sleep and dress in, with the jewel case and the armour stands, the fire, the table, the larder, the workbench; and nothing by the door but the mat and your boots",
+        "The cooking pot hangs in the hearth, where it belongs: nobody will take it for a second armchair any more",
+        "In Skills, the number of the key a skill is on takes it off that key: press it again, and the key is free",
+        "When a new rank has only one way on, it waits in the middle of the page, under your new title",
+        "Your bed asks when to wake you: in the morning, at noon, in the evening or at nightfall. So do the inn's",
+        "The barrel has your pack's own tabs, and gives back as it takes: everything in one go, or one kind at a time",
+        "The « +1 » on the Menu is counted again as you leave a page, and a click on it takes you where something waits",
+        "Less to lug about: foes leave a third of the materials they used to, ore and furs weigh less, and what somebody has asked you for falls every time",
+        "Your trophy cabinet has four bays of the same size, and each trophy stands in the middle of its own",
+        "The lantern that says wait hangs clear of your skills and of your animal",
+        "The arrow through the Airy Hat reads as an arrow: on a snowy night it passed for a pair of ears"
+      ]
+    },
+    {
       "version": "0.534.0",
       "date": "2027-01-01",
       "codename": "At Your Side",

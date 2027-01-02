@@ -1,0 +1,16 @@
+# A business expanded at the bank is grown (Town.wing): its flows, as in tools/flows.txt.
+# Each with its wing by day, from under it and round it: nobody walks into its walls, and the ways about it stay open.
+grown-odo | --map town --town-tier 2 --day 3 --hour 11:00 --expanded town_shop --at 39,9 --walk l,l,l,l,l,l | map=town cell=\(38, 9\) wings=shop_grown | town
+grown-odo-behind | --map town --town-tier 4 --day 3 --hour 11:00 --expanded town_shop --at 39,3 --walk l,l,l,l,d,d,d,d | map=town cell=\(3[45], 4\) wings=shop_grown | town
+grown-hilda | --map town --town-tier 3 --day 3 --hour 11:00 --expanded town_smith --at 66,15 --walk l,l,l,l,l,l,l,l | map=town cell=\(64, 15\) wings=smith_grown | town
+grown-hilda-bank | --map town --town-tier 4 --day 3 --hour 11:00 --expanded town_smith --at 66,12 --walk d,d,d,d,d,d,d,d | map=town cell=\(66, [12]\d\) wings=smith_grown | town
+grown-vex | --map town --town-tier 4 --day 3 --hour 11:00 --expanded town_alchemist --at 28,21 --walk u,u,u,u,u,u | map=town cell=\(28, 20\) wings=alchemist_grown | town
+# The three by night, each lit.
+grown-night | --map town --town-tier 3 --day 3 --hour 23:30 --expanded town_shop,town_smith,town_alchemist --at 62,20 | map=town wings=shop_grown.smith_grown.alchemist_grown | town night
+# Paid for at Mirelle's, two at once: they go up as the book shuts, a stop each.
+grown-paid | --map town --at 46,17 --town-tier 2 --day 3 --hour 11:00 bank --own town_shop,town_smith --keys s,s,s,s,s,s,s,e,wait,s,e,wait,esc --wait 2.6 overflow --lang fr | open=reveal_screen gold=18000 overflow=0 wings=shop_grown.smith_grown | town trade screen story
+grown-rise | --map town --town-tier 3 --day 3 --hour 11:00 --at 46,16 --rise town_shop,town_alchemist --wait 1.6 overflow --lang en | open=reveal_screen overflow=0 rise=built wings=shop_grown.alchemist_grown | town story screen
+grown-rise-left | --map town --town-tier 3 --day 3 --hour 11:00 --at 46,16 --rise town_shop,town_alchemist --keys e,e --wait 0.8 | open=none wings=shop_grown.alchemist_grown | town story screen
+grown-rise-still | --map town --town-tier 2 --day 3 --hour 11:00 --at 46,16 --rise town_smith still --wait 0.8 | open=reveal_screen rise=built wings=smith_grown | town story screen
+# A game saved when an expansion was only more rent: the wing is on the map, and goes up once all the same.
+grown-old-save | --map town --town-tier 3 --day 3 --hour 11:00 --at 46,16 --expanded town_smith --rise town_smith --wait 1.6 | open=reveal_screen rise=built wings=smith_grown | town story screen saves

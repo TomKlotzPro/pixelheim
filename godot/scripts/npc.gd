@@ -89,7 +89,7 @@ func _ready() -> void:
 	var size: float = art.get("scale", 1.0)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = Figures.frames(art)
-	GameState.dialogue_closed.connect(_dress)
+	GameState.dialogue_closed.connect(dress)
 	sprite.scale = Vector2.ONE * size
 	sprite.position = Vector2(0, Figures.lift(art) * size)
 	sprite.material = rim_material()
@@ -389,9 +389,10 @@ func _process(delta: float) -> void:
 		_mark_left = MARK_SECONDS
 		_refresh_mark()
 	if gather_at != NOWHERE:
-		# On their way somewhere too; and one with something to ask as the hero comes
-		# up (Tilly lit her next lamp, and the one after, with them at her heels).
-		if not prompted and not (mark_rank == OFFERS and world.player != null and position.distance_to(world.player.position) < WAITS_PX):
+		# On their way somewhere too, but for one who has just been to them (ClerkRound
+		# `goes`); and one with something to ask as the hero comes up (Tilly lit her
+		# next lamp, and the one after, with them at her heels).
+		if (not prompted or data.get("goes", false)) and not (mark_rank == OFFERS and world.player != null and position.distance_to(world.player.position) < WAITS_PX):
 			_walk_to_square()
 		return
 	# Whoever has E over them waits for the hero (walked up to, Bram strolled
@@ -472,8 +473,9 @@ func _refresh_mark() -> void:
 		# Bram with a word on coming along: his chapter is the main story's.
 		if id == String(Company.data()["npc"]) and (Company.asks(GameState.progression, GameState.settlement) or Company.leaving(GameState.progression)):
 			kind = "letter"
-		# Someone by the road with a question (PIX-625), till it's answered.
-		if data.has("wayside") and not GameState.world.wayside.has(data["wayside"]) or data.get("waits", false) \
+		# Someone by the road with a question (PIX-625), till it's answered;
+		# whoever is with them leaves it to them.
+		if data.has("wayside") and not data.has("asks") and not GameState.world.wayside.has(data["wayside"]) or data.get("waits", false) \
 				or data.get("reports", false) and not Guard.report(GameState).is_empty():
 			kind = "offer"
 		# On the Night of Ash, the survivor its step waits on (PIX-426): where
@@ -585,7 +587,7 @@ func head_back() -> void:
 	place_at(Packs.cell_of(position))
 	if gather_at == NOWHERE:
 		gather_at = home
-	if world.folk.next_cell(cell, gather_at) == cell:
+	if cell != gather_at and world.folk.next_cell(cell, gather_at) == cell:
 		gather_at = Esplanade.GATE + Vector2i(0, -3)
 	_heads_back = true
 	# Whoever stays put all day (the crowd's) has no walk of their own.
@@ -742,6 +744,48 @@ func greet(side: Vector2, bows: bool) -> void:
 	_turn(to, rest_face)
 
 
+## How far they come to meet a hero people love, and draw back from one they fear, in
+## pixels; how long that takes, and how long they look at the ground.
+const MEETS := 5.0
+const SHRINKS := 6.0
+const OUT_S := 0.24
+const DOWN_S := 2.2
+
+
+## What people say of the hero who goes by, on `side` of them (Pebbles): a step towards
+## them, and the nod or the bow; or `afraid`, a step out of their way and their eyes on
+## the ground till the hero is past. Then back where they stood. With motion reduced they
+## stay where they are.
+func step_out(side: Vector2, bows: bool, afraid: bool) -> void:
+	var way := (Vector2(signf(side.x), 0) if absf(side.x) > absf(side.y) else Vector2(0, signf(side.y))) * (-1.0 if afraid else 1.0)
+	var here := func() -> void:
+		if afraid:
+			_look_down(Gait.dir_of(way))
+		else:
+			greet(side, bows)
+	if GameState.settings.reduce_motion or not world.is_walkable(cell + Vector2i(way)):
+		here.call()
+		return
+	var stood := position
+	_step_dir = Gait.dir_of(way)
+	if _step != null:
+		_step.kill()
+	_step = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_step.tween_property(self, "position", stood + way * (SHRINKS if afraid else MEETS), OUT_S)
+	_step.tween_interval(0.1)
+	_step.tween_callback(here)
+	_step.tween_interval((DOWN_S if afraid else (BOW_S if bows else NOD_S) + LOOK_SECONDS) + 0.2)
+	_step.tween_callback(func() -> void: _step_dir = Gait.dir_of(-way))
+	_step.tween_property(self, "position", stood, OUT_S)
+
+
+func _look_down(to: String) -> void:
+	_greets = create_tween()
+	_greets.tween_callback(sprite.play.bind("grave_" + to))
+	_greets.tween_interval(DOWN_S)
+	_greets.tween_callback(_idle.bind(to))
+
+
 func _turn(from: String, to: String) -> void:
 	var via := Gait.through(from, to)
 	if via != "":
@@ -760,7 +804,7 @@ func at_leisure() -> bool:
 
 ## Drawn as the talk leaves them: Old Pell has his canary with him from the
 ## moment she is given back, not from the next visit.
-func _dress(_who: String) -> void:
+func dress(_who: String) -> void:
 	var frames := Figures.frames(Figures.villager(Faces.drawn_as(data["sprite"])))
 	if frames != sprite.sprite_frames:
 		var shown := sprite.animation

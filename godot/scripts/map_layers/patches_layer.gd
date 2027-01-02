@@ -111,9 +111,10 @@ static func deal_patches(view: MapView, day: int) -> bool:
 		return false
 	view.patch_day = day
 	view.patches = Gathering.patches_on(view.patch_decks, day, view.data.id)
+	var hidden := _hidden(view)
 	for cell: Vector2i in view.patches.keys():
-		if not _open(view, cell):
-			_move_patch(view, cell)
+		if not _open(view, cell, hidden):
+			_move_patch(view, cell, hidden)
 	# A healed lamp's morning find, picked as a patch is (PIX-324).
 	view.patches.merge(Lamps.finds(Lamps.now(view.data.id), day), true)
 	return true
@@ -123,21 +124,44 @@ static func deal_patches(view: MapView, day: int) -> bool:
 ## the Post's routes put up (PIX-322), the Mirefen's dead trees and huts
 ## (PIX-401), a landmark's walls and bushes (Landmarks); nor on what a feature
 ## draws as something else, the Mirefen's planks and shallows
-## (MapView.drawn_as, PIX-519).
-static func _open(view: MapView, cell: Vector2i) -> bool:
-	return not (view.data.covered.has(cell) or view.drawn_as.has(cell) or view.bare.has(cell))
+## (MapView.drawn_as, PIX-519); nor where it would be `hidden`.
+static func _open(view: MapView, cell: Vector2i, hidden: Dictionary) -> bool:
+	return not (view.data.covered.has(cell) or view.drawn_as.has(cell) or view.bare.has(cell) or hidden.has(cell))
+
+
+## The cells behind what stands taller than its own: a landmark's tree, the
+## rampart's towers. On the first day of every game both patches of the first
+## errand's reeds grew there, and nobody saw a blade of them.
+static func _hidden(view: MapView) -> Dictionary:
+	var out := {}
+	var towers: Dictionary = view.rampart.get("towers", {})
+	for cell: Vector2i in towers:
+		_hide(out, Rampart.FAMILY, towers[cell], HouseArt.foot_of(Rect2i(cell, Vector2i.ONE)))
+	for one: Dictionary in view.get_meta("landmarks", {}).get("stand", []):
+		if one["piece"] != Landmarks.WELL:
+			var family := HouseArt.family_of(one["piece"])
+			_hide(out, family if family != "" else Woods.FAMILY, one["piece"], one["foot"])
+	return out
+
+
+static func _hide(cells: Dictionary, family: String, piece: String, foot: Vector2) -> void:
+	var drawn := Rect2(foot - WorldArt.foot(family, piece), WorldArt.size(family, piece))
+	for y in range(floori(drawn.position.y / TILE), floori((foot.y - 1) / TILE)):
+		for x in range(floori(drawn.position.x / TILE), ceili(drawn.end.x / TILE)):
+			if drawn.has_point(MapView.center(Vector2i(x, y))):
+				cells[Vector2i(x, y)] = true
 
 
 ## The patch dealt on `cell`, which isn't open, on the nearest ground of its
 ## deck that is: hidden, it was a herb the day never had.
-static func _move_patch(view: MapView, cell: Vector2i) -> void:
+static func _move_patch(view: MapView, cell: Vector2i, hidden: Dictionary) -> void:
 	var patch: Dictionary = view.patches[cell]
 	view.patches.erase(cell)
 	var region := view.data.region_at(cell)
 	var deck: Array = view.patch_decks[region]
 	if region in Gathering.CLEAR_OF_CAMPS:
 		deck = Gathering.clear_of_camps(deck, view.data.id)
-	var open := deck.filter(func(at: Vector2i) -> bool: return _open(view, at) and not view.patches.has(at))
+	var open := deck.filter(func(at: Vector2i) -> bool: return _open(view, at, hidden) and not view.patches.has(at))
 	if not open.is_empty():
 		view.patches[open.reduce(func(near: Vector2i, at: Vector2i) -> Vector2i: return at if at.distance_squared_to(cell) < near.distance_squared_to(cell) else near)] = patch
 

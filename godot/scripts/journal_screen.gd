@@ -11,21 +11,22 @@ extends BookPage
 ##   (JournalPost);
 ## - Postmarks: a page a place, stamped (JournalPostmarks);
 ## - Ladder: what Pixelheim calls the hero, name by name, and the thanks that carry
-##   them up (JournalLadder); over the page, once they wear the crown, their reign:
-##   what came of it, a stamp a line (JournalReign);
+##   them up (JournalLadder); over the page, from the first pebble on, the jar on Sela's
+##   counter and what each in it says of them (JournalJar), and once they wear the
+##   crown, their reign: what came of it, a stamp a line (JournalReign);
 ## - Finds: what there is only one of, drawn once found (JournalFinds);
 ## - Feats: every long goal, done or how far along, its medal (JournalFeats).
 ## A list down a page, the threads' or the post's, is JournalList. The words
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
-const TABS := ["quests", "people", "letters", "post", "book", "ladder", "reign", "finds", "feats"]
+const TABS := ["quests", "people", "letters", "post", "book", "ladder", "jar", "reign", "finds", "feats"]
 const TAB_NAMES := {"quests": "Quests", "people": "People", "letters": "Letters", "post": "Post", "book": "Postmarks", "ladder": "Ladder", "finds": "Finds", "feats": "Feats"}
 ## The pages with no ribbon of their own (the row is full: French has no room for a
 ## ninth), and the one whose ribbon they are under. E turns from each to the next.
-const OVER := {"reign": "ladder"}
+const OVER := {"jar": "ladder", "reign": "ladder"}
 ## What E says on the way to them, and back.
-const TURNS_TO := {"ladder": "{key:interact}  the ladder", "reign": "{key:interact}  your reign"}
+const TURNS_TO := {"ladder": "{key:interact}  the ladder", "jar": "{key:interact}  what they say of you", "reign": "{key:interact}  your reign"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
@@ -47,7 +48,7 @@ var ladder := JournalLadder.new(self)
 ## Every page, by its id.
 var made: Dictionary[String, JournalPage] = {
 	"quests": quests, "people": people, "letters": letters, "post": post, "book": postmarks, "ladder": ladder,
-	"reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
+	"jar": JournalJar.new(self), "reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
 }
 var list := JournalList.new(self)
 ## What the open page chooses among: threads, letters, pieces of post,
@@ -292,19 +293,26 @@ static func ends_at(x: float) -> float:
 
 ## The next page under the same ribbon, said at the foot of this one.
 func next_over() -> void:
-	if _next() != tab:
-		over_page(Text.t("%s, over the page") % Text.t(TURNS_TO[_next()].get_slice("  ", 1)), 1, switch_to.bind(_next()))
+	if _next() == tab:
+		return
+	var jar := _next() == "jar"
+	var at := over_page(Text.t("%s, over the page") % Text.t(TURNS_TO[_next()].get_slice("  ", 1)), 1, switch_to.bind(_next()), jar)
+	if jar:
+		# Before the words, the stone: nobody looked for a whole jar under a faint line.
+		JournalJar.sides_stone(listed, [at.x - JournalJar.STONE_BEFORE, at.y - 4.0])
 
 
 ## What lies over the page, said at its foot beside a chevron, and pressed there: on
-## the right one for the next (`by` 1), on the left for what came before (-1).
-func over_page(said: String, by: int, does: Callable) -> void:
+## the right one for the next (`by` 1), on the left for what came before (-1). `loud`,
+## in full ink. Where its words begin.
+func over_page(said: String, by: int, does: Callable, loud := false) -> Vector2:
 	var at: Array = art.marks["people"]["over" if by > 0 else "back"]
 	var px: int = sizes([18])[0]
 	art.stamp(listed, "journal/over_leaf" if by > 0 else "journal/back_leaf", at)
-	BookSheet.say(listed, said, Vector2(at[0] - 7.0 * by, at[1]), px, UiStyle.FADED, false, "right" if by > 0 else "left")
-	var wide := Book.wide(said, px) / Book.PX + 10.0
+	BookSheet.say(listed, said, Vector2(at[0] - 7.0 * by, at[1]), px, UiStyle.INK if loud else UiStyle.FADED, loud, "right" if by > 0 else "left")
+	var wide := Book.wide(said, px, loud) / Book.PX + 10.0
 	press_on(listed, [at[0] - wide if by > 0 else at[0], at[1] - 6.0, wide, 12], does)
+	return Vector2(at[0] + 3.0 - wide, at[1])
 
 
 ## Somebody's face on a stamp of `place` (Pixelheim's unless said), its corner on `at`.

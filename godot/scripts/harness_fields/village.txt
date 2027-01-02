@@ -16,4 +16,5 @@ morvax | Morvax on the hero's map: his cell, and bench when he keeps his place b
 realm | with --freed, --sent or --joined, or once there is any of it: the camps free, where the company is (there at a great one, back from a small one), the places joined, * for a promise still owed: goblins.bones;orcs.there;saltmere*
 rise | with --rise: how far the building on the tour has risen: ruin, rising, built (PIX-264)
 standing | with standing: what the village calls the courier now (its step), how many came to hear it said and the plate it is said on
+wings | on the town, once a business of the hero's is expanded: the shops standing with their wing, by their picture: shop_grown.smith_grown
 yards | on the town (with the paid pack): its age and its yards and square counted by how each piece stands: 4:flat15,line7,stand61,wall31 (PIX-382)

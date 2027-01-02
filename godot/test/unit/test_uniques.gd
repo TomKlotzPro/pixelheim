@@ -63,7 +63,13 @@ func test_nothing_happens_to_one_by_mistake() -> void:
 	assert_false(state.trade.junk_piece(cap), "never junk, whatever is worn")
 	state.pack.gold = 5000
 	state.hero.jobs["smithing"]["level"] = 9
+	state.world.map_id = "town_smith"
 	assert_eq(state.trade.reforge_gear(cap["uid"]), "", "nothing was rolled on it: nothing to roll again")
+	assert_eq(state.trade.sell_gear(cap["uid"]), 0, "no counter takes the only one there is")
+	assert_eq(state.trade.salvage_gear(cap["uid"]), "", "nor Hilda's hammer")
+	assert_ne(preload("res://scripts/inventory_screen.gd").keeps({"kind": "gear", "piece": cap}, state.pack, state.progression), "", "the pack says so")
+	assert_false(state.upkeep.drop_gear(cap["uid"]), "nor the road")
+	assert_eq(state.pack.gear_by_uid(cap["uid"]), cap, "the hero has it still")
 
 
 func test_the_card_says_who_a_weapon_is_for() -> void:

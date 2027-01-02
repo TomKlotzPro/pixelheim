@@ -100,8 +100,8 @@ func _townsfolk() -> Array[String]:
 	return ["", Text.t("Townsfolk")] + out if not out.is_empty() else out
 
 
-## Holdings (PIX-178): each property, what it has earned, what waits in
-## its till and what a day brings.
+## Holdings (PIX-178): who empties their tills, and each property, what it has
+## earned, what waits in its till and what a day brings.
 func _holdings() -> Array[String]:
 	var out: Array[String] = []
 	for map_id: String in GameState.settlement.properties:
@@ -110,7 +110,9 @@ func _holdings() -> Array[String]:
 		out.append(Text.t("- %s: %dg earned, %dg in the till (%dg a day)") % [
 			Town.deeds()[map_id]["name"], entry["earned"], entry["gold"], Town.daily_rent(map_id, expanded, GameState.town_tier()),
 		])
-	return ["", Text.t("Holdings")] + out if not out.is_empty() else out
+	if out.is_empty():
+		return out
+	return ["", Text.t("Holdings"), Text.t("Prudence collects them every morning.") if Takings.on(GameState) else Text.t("Yours when you open the shop.")] + out
 
 
 ## The chosen work's stamp, what it is, and what it brings for good
@@ -186,6 +188,7 @@ func _works(wishes: bool) -> Array[Dictionary]:
 		if entry.has("gate") and Gates.is_open(Gates.by_id(String(entry["gate"])), GameState.progression, GameState.settlement, GameState.world.discovered):
 			continue
 		var blocker := Town.work_blocker(work_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items, GameState.post)
+		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({
 			"project": work_id, "picture": picture_of(work_id), "label": entry["name"], "cost": entry["cost"],
 			"enabled": blocker == "", "why": blocker,
@@ -226,6 +229,7 @@ func _age_rows() -> Array[Dictionary]:
 		var blocker := Town.project_blocker(
 			project_id, GameState.progression, GameState.settlement, GameState.pack.gold, GameState.pack.items
 		)
+		blocker = blocker if blocker != "" else Share.late(GameState)
 		out.append({
 			"project": project_id,
 			"picture": picture_of(project_id),

@@ -102,20 +102,24 @@ func _put_on(bought: Dictionary, words: String) -> Dictionary:
 	}
 
 
-## The business's deed (BUY_PROPERTY): rent after every victory.
+## The business's deed (BUY_PROPERTY): what it pays a day, and that the till here
+## keeps it. Nobody had told a hero who had just paid for one when its gold would come.
 func _deed() -> Array[Dictionary]:
 	var map_id := GameState.world.map_id
 	var deed: Dictionary = Town.deeds().get(map_id, {})
 	if deed.is_empty():
 		return []
 	var owned := map_id in GameState.settlement.properties
+	var daily := Town.daily_rent(map_id, owned and map_id in GameState.holdings.investments()["expansions"], GameState.town_tier())
 	var row := {
 		"key": "deed:" + map_id,
 		"label": Text.t("Deed: %s") % deed["name"], "icon": "deed",
 		# The card's title names the business already.
-		"words": Text.t("Own this business: its till fills with %d gold a day, and you pay a tenth less here.") % Town.daily_rent(map_id, false, GameState.town_tier()),
-		"verb": Text.t("Buy the deed"), "enabled": not owned and GameState.pack.gold >= int(deed["cost"]),
-		"action": func() -> void: _after(GameState.holdings.buy_property(map_id), "The deed is yours.", "Not enough gold."),
+		"words": (Text.t("Own this business: %d gold a day, kept in its till until you open the shop. And you pay a tenth less here.") if not owned
+			else Text.t("It's yours: %d gold a day, and Prudence brings it every morning. You pay a tenth less here.") if Takings.on(GameState)
+			else Text.t("It's yours: %d gold a day, kept in its till until you open the shop. You pay a tenth less here.")) % daily,
+		"verb": "" if owned else Text.t("Buy the deed"), "enabled": not owned and GameState.pack.gold >= int(deed["cost"]),
+		"action": func() -> void: _after(GameState.holdings.buy_property(map_id), String(deed["sold"]) % daily, "Not enough gold."),
 	}
 	if owned:
 		row["price"] = Text.t("owned")

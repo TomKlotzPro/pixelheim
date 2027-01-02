@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 		goes = false
 		_look(off, delta)
 	elif not goes and off >= NEAR and GameClock.since(_called) > 6.0:
-		_called = GameClock.seconds()
+		_called = GameClock.played()
 		_say(_him, SniktDinner.words()["road"]["far"])
 	if goes:
 		var on := gone / _length()

@@ -32,12 +32,13 @@ func every_second(world: World) -> void:
 		var done := Thanks.done(GameState.progression, GameState.settlement)
 		if _of == GameState.settlement:
 			_came = true
-			world.fx.show_gains({"thanks": now - _had}, world.player.global_position + WorldFx.OVER_HERO)
+			world.fx.show_gains({"thanks": now - _had, "xp": GameState.spoils.thanked_xp}, world.player.global_position + WorldFx.OVER_HERO)
 			for kind: String in done:
 				for whose: String in done[kind]:
 					if whose not in _done[kind]:
 						Thanks.note(kind, whose, GameState)
 		_done = done.duplicate(true)
+		GameState.spoils.thanked_xp = 0
 	_had = now
 	_of = GameState.settlement
 

@@ -402,11 +402,12 @@ func after_board() -> void:
 	# the world has left already, and there is no town to draw.
 	if not world.is_inside_tree():
 		return
+	note_wings()
 	if GameState.reveals.is_empty() or world.map.id != "town":
 		return
 	# The tour opens over the town as it was, and changes it stop by stop.
 	var first := GameState.reveals[0].get_slice(":", 0)
-	if first in ["project", "house"] and world.crossing.walks_on():
+	if first in ["project", "house", "wing"] and world.crossing.walks_on():
 		world.arrival.begin_grown()
 		play_reveals(true)
 	elif await world.arrival.draw_grown():
@@ -461,10 +462,12 @@ func play_reveals(redraws := false, asked := false) -> void:
 	if not world.harness:
 		if _square_is_free():
 			GameState.holdings.note_age_open()
+		note_wings()
 		note_standing()
 		note_crowning()
 		note_country()
 		note_egg()
+		note_key()
 		if Country.supper_due(GameState):
 			_sit_down()
 			return
@@ -475,6 +478,7 @@ func play_reveals(redraws := false, asked := false) -> void:
 		return
 	var stops: Array[Dictionary] = []
 	var done := Callable()
+	var handed: NameScene
 	for entry: String in GameState.reveals:
 		var key := entry.get_slice(":", 1)
 		match entry.get_slice(":", 0):
@@ -502,6 +506,15 @@ func play_reveals(redraws := false, asked := false) -> void:
 					stop["at"].y = minf(seen.y, HouseArt.foot_of(own).y - WorldArt.size("houses_hero", HouseArt.OWN[int(key)]).y + TOWERS_SEEN)
 					stop["grown_from"] = HouseArt.OWN[int(String(deeds.front()).get_slice(":", 1)) - 1]
 				stops.append(stop)
+			"wing":
+				var ground := Town.footprint(key)[0]
+				var shop: Dictionary = world.view.homes.filter(func(home: Dictionary) -> bool: return ground.encloses(home["rect"]))[0]
+				stops.append({
+					"at": Vector2(ground.get_center() * MapView.TILE) + BUILDING_FRAMING,
+					"line": Text.t("%s: one wing bigger.") % Town.deeds()[key]["name"],
+					"detail": "%s\n%s" % [Town.deeds()[key]["wing"]["said"], Text.t("It brings in %d gold a day now.") % Town.daily_rent(key, true, GameState.town_tier())],
+					"project": key, "grown_from": String(shop["piece"]).trim_suffix(HouseArt.GROWN), "raises": ground,
+				})
 			"age":
 				var newcomers := Npcs.newcomers(int(key))
 				stops.append({
@@ -518,7 +531,17 @@ func play_reveals(redraws := false, asked := false) -> void:
 			"home":
 				stops.append({"at": MapView.center(Town.square()), "line": Town.homecoming(int(key))})
 			"standing":
-				stops.append_array(Standing.stops(int(key), NameScene.new(world, int(key))))
+				stops.append(Standing.stop(int(key)))
+			"late":
+				stops.append(Standing.late())
+			"given":
+				# In the mayor's hand since he came out to speak.
+				if handed == null:
+					handed = NameScene.new(world, String(Standing.all()[int(key)]["art"]))
+					stops[-1]["set"] = handed
+				stops.append(Standing.given(int(key), handed))
+			"key":
+				stops.append_array(Standing.handed(OneSide.data()["key"], NameScene.new(world, "key")))
 			"road":
 				stops.append(Standing.road(key))
 			"post":
@@ -568,7 +591,7 @@ func play_reveals(redraws := false, asked := false) -> void:
 					})
 	GameState.reveals.clear()
 	var flags := HarnessFlags.given()
-	var staged := asked or flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
+	var staged := asked or flags.has("reveal") or flags.has("rebuilt") or flags.has("--rise") or flags.has("--own") or flags.has("standing") or flags.has("crowning") or flags.has("country") or flags.has("brought") or flags.has("lookbook")
 	if stops.is_empty() or (world.harness and not staged):
 		# No tour to change the town: it is drawn again all the same.
 		if redraws:
@@ -593,18 +616,30 @@ func tell_age_open() -> void:
 		play_reveals(false, true)
 
 
+## A business's wing goes up as its owner first stands in the village to see it.
+func note_wings() -> void:
+	if world.map.id == "town" and GameState.progression.bells == Bells.NONE:
+		GameState.reveals.append_array(GameState.holdings.unseen_wings(true).map(func(map_id: String) -> String: return "wing:" + map_id))
+
+
 ## The village has a new name for the courier (Standing): told last on the
-## tour, by day, when there are people about to hear it; then each road it
+## tour, by day, when there are people about to hear it; then what comes with it
+## (and with any before it that came empty-handed: Standing.owed), each road it
 ## opens that the story hadn't (Gates), and the post box (Post).
 func note_standing() -> void:
 	var earned := Standing.earned(GameState.settlement)
-	if earned <= Standing.told(GameState.progression.story_seen) or not _square_is_free():
+	var told := Standing.told(GameState.progression.story_seen)
+	var owed := Standing.owed(maxi(earned, told), GameState.progression.story_seen)
+	if (earned <= told and owed.is_empty()) or not _square_is_free():
 		return
 	var shut := Gates.all().filter(_is_shut)
 	var posted := GameState.posting.is_open()
 	for step in range(1, earned + 1):
 		GameState.mark_seen(Standing.seen_id(step))
-	GameState.reveals.append("standing:%d" % earned)
+	GameState.reveals.append("standing:%d" % earned if earned > told else "late:")
+	for step: int in owed:
+		GameState.mark_seen(Standing.given_id(step))
+		GameState.reveals.append("given:%d" % step)
 	for gate: Dictionary in shut:
 		if not _is_shut(gate):
 			GameState.reveals.append("road:%s" % gate["id"])
@@ -636,6 +671,13 @@ func note_egg() -> void:
 		return
 	if world.player.position.distance_to(MapView.center(CrownScene.HERO)) < 3 * MapView.TILE:
 		GameState.reveals.append("egg:")
+
+
+## The key of the village, for whom it loves (OneSide), on a day with nothing else to tell.
+func note_key() -> void:
+	if GameState.reveals.is_empty() and OneSide.key_due(GameState) and _square_is_free():
+		GameState.mark_seen(OneSide.KEY)
+		GameState.reveals.append("key:")
 
 
 ## The country's flag chosen again, by the castle's council table.

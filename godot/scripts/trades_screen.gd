@@ -65,7 +65,7 @@ static func _step(one: Dictionary) -> int:
 ## Whether there is anything of `one` to write down yet.
 static func taught(one: Dictionary) -> bool:
 	return _step(one) > Trades.UNTAUGHT or not Trades.finds(one["id"], GameState.hero).is_empty() \
-		or pieces_of(one).any(func(piece: Dictionary) -> bool: return Trades.is_open(one["id"]) or piece["grade"] > Afternoons.MISSED)
+		or pieces_of(one).any(func(piece: Dictionary) -> bool: return (Trades.is_open(one["id"]) and piece["item"] != "") or piece["grade"] > Afternoons.MISSED)
 
 
 ## What one knows how to make of `one`, each with how well it was ever made: what its recipes give, or

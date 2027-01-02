@@ -130,4 +130,4 @@ func test_reduced_motion_cuts_to_the_title() -> void:
 
 
 func _veils(title: TitleScreen) -> int:
-	return title.get_children().filter(func(child: Node) -> bool: return child is ColorRect and (child as ColorRect).color == UiStyle.NIGHT).size()
+	return title.get_children().filter(func(child: Node) -> bool: return child is ColorRect and (child as ColorRect).color == Iris.DARK).size()

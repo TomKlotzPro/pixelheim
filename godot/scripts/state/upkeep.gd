@@ -345,11 +345,11 @@ func drop_item(item_id: String, count := 1) -> bool:
 	return true
 
 
-## Leaves a gear piece behind (DROP_GEAR); never one being worn, nor
-## Sela's cap on the Night of Ash (PIX-344).
+## Leaves a gear piece behind (DROP_GEAR); never one being worn, what there is
+## only one of, nor Sela's cap on the Night of Ash (PIX-344).
 func drop_gear(uid: String) -> bool:
 	var piece := owner.pack.gear_by_uid(uid)
-	if owner.pack.is_equipped(uid) or piece.is_empty() or Prologue.keeps(owner.progression.prologue, piece["itemId"]):
+	if owner.pack.is_equipped(uid) or piece.is_empty() or Catalog.is_unique(piece["itemId"]) or Prologue.keeps(owner.progression.prologue, piece["itemId"]):
 		return false
 	owner.pack.gear.assign(owner.pack.gear.filter(func(piece: Dictionary) -> bool: return piece["uid"] != uid))
 	owner.pack_changed()
@@ -405,16 +405,16 @@ func night_cost() -> int:
 ## in a town (restAtInn). Returns the night's line: one line on the plate
 ## (PIX-672: with Sela's word on the first night it was three, over the
 ## room; her word is her talk's now, Letters.room_line).
-func rest_at_inn() -> String:
+func rest_at_inn(until := 0) -> String:
 	var cost := night_cost()
 	if owner.pack.gold < cost:
 		return Text.t("No coin, no bed: a night costs %d gold.") % cost
 	owner.pack.gold -= cost
 	owner.make_whole()
 	owner.spoils.wake_the_wilds()
-	# A night in a bed is a night (PIX-246): the hero wakes at dawn, whole or
-	# not when they lay down - skipping the dark is reason enough.
-	sleep_till_morning()
+	# A night in a bed is a night (PIX-246): the hero wakes when they asked to,
+	# whole or not when they lay down - skipping the dark is reason enough.
+	sleep_till(until)
 	# While the inn is ash the bed is Sela's tent, as her offer says (PIX-595).
 	var inn := owner.holdings.project_built("the_inn")
 	var line := (Text.t("You wake at the inn, whole again. -%d gold.") if inn else Text.t("You wake in Sela's tent, whole again. -%d gold.")) % cost
@@ -454,12 +454,23 @@ func rest_in_gardens() -> String:
 	return Text.t("You sit among the roses, and nobody asks you for anything.") + " " + Text.t("Rested: more XP for %d fights.") % fights
 
 
-## A night's sleep (PIX-246): the clock runs on to the next morning. The
-## bed saves once the night has done all it does (`save_now(SLEPT)`: the
+## When a bed can be told to wake the hero, in steps from six in the morning:
+## the morning itself, noon, the evening the square fills, the night well fallen.
+const WAKES: Array[int] = [0, 360, 720, 960]
+
+
+## A sleep (PIX-246): the clock runs on to `until` (WAKES), the next morning if
+## nothing was asked. True when it went through a night, which is when what a
+## night brings comes: an empty Everflask fills itself again (PIX-376); a nap
+## brings none of it.
+## The bed saves once the night has done all it does (`save_now(SLEPT)`: the
 ## quill with "Saved" under it, PIX-302 step 4).
-## An empty Everflask fills itself again overnight (PIX-376).
-func sleep_till_morning() -> void:
-	owner.world.steps = DayNight.next_morning(owner.world.steps)
+func sleep_till(until := 0) -> bool:
+	var day := Gathering.day_of(owner.world.steps)
+	owner.world.steps = DayNight.next_at(owner.world.steps, until)
+	owner.mark_dirty()
+	if Gathering.day_of(owner.world.steps) == day:
+		return false
 	for item_id: String in owner.pack.items.keys():
 		var full := String(Catalog.item(item_id).get("fillsTo", ""))
 		if full != "":
@@ -467,7 +478,7 @@ func sleep_till_morning() -> void:
 			owner.pack.remove_item(item_id, count)
 			owner.pack.add_item(full, count)
 			owner.pack_changed()
-	owner.mark_dirty()
+	return true
 
 
 ## Defeat is forgiving (RETURN_TO_WORLD after a loss): wake healed, purse

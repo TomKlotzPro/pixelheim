@@ -168,7 +168,7 @@ func _errand(delta: float) -> bool:
 				or world.foes.in_fight(Foes.CALM_S) or not Gathering.is_ready(GameState.world, "honey"):
 			return false
 		_honey = {"to": _wood(), "left": HONEY_S}
-		world.fx.float_text(Text.t("%s smells honey") % called, global_position + Vector2(0, _top()), UiStyle.GOLD)
+		world.fx.float_text(Text.t("%s smells honey") % called, global_position + Vector2(0, head_y()), UiStyle.GOLD)
 	_quiet = 0.0
 	_honey["left"] -= delta
 	var has := _honey.has("comb")
@@ -182,7 +182,7 @@ func _errand(delta: float) -> bool:
 		glad()
 		if not GameState.settings.reduce_motion:
 			_bees = SkillFx.looping("wasps", null)
-			_bees.position = Vector2(0, _top())
+			_bees.position = Vector2(0, head_y())
 			add_child(_bees)
 	return true
 
@@ -283,10 +283,10 @@ func take_hit(damage: int) -> int:
 		return super(damage)
 	var took := super(ceili(damage * COAT))
 	if took > 0 and not down():
-		world.fx.dust(global_position + Vector2(0, _top() / 2.0))
+		world.fx.dust(global_position + Vector2(0, head_y() / 2.0))
 		if not _shrugged:
 			_shrugged = true
-			world.fx.float_text(Text.t("%s hardly felt it") % called, global_position + Vector2(0, _top()), BLOW)
+			world.fx.float_text(Text.t("%s hardly felt it") % called, global_position + Vector2(0, head_y()), BLOW)
 	return took
 
 

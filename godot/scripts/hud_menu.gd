@@ -136,6 +136,17 @@ func _show_focus() -> void:
 		row["word"].add_theme_color_override("font_color", UiStyle.LAMP if on or waiting else UiStyle.INK)
 
 
+## A click on the wax that counts what waits: the page it waits on, or the menu,
+## which says in red where, when it is on several.
+func open_waiting() -> void:
+	dock.refresh()
+	var on: Array = menu_lines.filter(func(row: Dictionary) -> bool: return row.get("waiting", false))
+	if on.size() == 1:
+		on[0]["run"].call()
+	else:
+		toggle_menu()
+
+
 func toggle_menu() -> void:
 	if not visible:
 		dock.refresh()

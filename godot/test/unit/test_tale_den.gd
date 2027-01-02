@@ -45,6 +45,13 @@ func test_the_lava_can_be_crossed() -> void:
 	fail_test("straight on is no trial")
 
 
+## The last stone of the upper lane and the next of the lower touch by a corner.
+func test_a_stone_aslant_is_hopped_to() -> void:
+	var to := NightGuard.hop(NightGuard.FROM + Vector2i(-4, 0), Vector2i(-1, 1))
+	assert_eq(to, NightGuard.FROM + Vector2i(-5, 1))
+	assert_true(NightGuard.safe(to))
+
+
 func test_a_sunk_stone_holds_nobody() -> void:
 	var stone := Vector2i(NightGuard.FROM.x - 12, NightGuard.FROM.y)
 	assert_eq(NightGuard.stone(stone), "O")
@@ -64,7 +71,7 @@ func test_the_town_has_room_for_it() -> void:
 		for place: String in NightGuard.PLACES:
 			var at: Vector2i = NightGuard.PLACES[place][0]
 			assert_true(STEPS.any(func(step: Vector2i) -> bool: return town.is_walkable(at + step)), "age %d: up to the %s" % [age, place])
-		for cell: Vector2i in [NightGuard.NEST, NightGuard.NEST + Vector2i.LEFT, NightGuardLayer.HATCH, NightGuardLayer.HATCH + Vector2i.DOWN, HideAndSeek.WELL_SIDE]:
+		for cell: Vector2i in [NightGuard.NEST, NightGuard.NEST + Vector2i.LEFT, NightGuardLayer.HATCH, NightGuardLayer.HATCH + Vector2i.DOWN, HideAndSeek.WELL_SIDE, LavaCourse.PET_WAITS]:
 			assert_true(town.is_walkable(cell), "age %d: %s" % [age, cell])
 
 

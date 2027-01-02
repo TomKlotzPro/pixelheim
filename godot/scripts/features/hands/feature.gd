@@ -92,6 +92,11 @@ static func _whose(row: Dictionary, line: String) -> Dictionary:
 
 
 func start(world: World, id: String, bot := false) -> HandJob:
+	# What another day's left standing makes room.
+	var before := world.get_node_or_null(^"hand_done")
+	if before != null:
+		before.name = "hand_gone"
+		before.queue_free()
 	var job: HandJob = load(Hands.JOBS % id).new()
 	job.name = NODE
 	job.world = world
@@ -112,7 +117,7 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 		return
 	if is_instance_valid(job):
 		job.name = "hand_done"
-		job.queue_free()
+		job.done()
 	if grade == Afternoons.MISSED:
 		return
 	var gold := Hands.lend(row["id"], grade, GameState)
@@ -122,11 +127,7 @@ func _ended(grade: int, world: World, job: HandJob) -> void:
 		await world.get_tree().process_frame
 	var box := DialogueBox.new()
 	box.npc = _whose(row, row["ends"][grade])
-	# The purse as it is paid: seen over the hero once the talk is over, unless the
-	# world goes with it.
-	box.tree_exited.connect(func() -> void:
-		if is_instance_valid(world) and world.is_inside_tree():
-			world.fx.show_gains({"gold": gold}, world.player.global_position + WorldFx.OVER_HERO, true, true))
+	world.interaction.talks.paid(box, row["who"], gold)
 	world.add_child(box)
 
 

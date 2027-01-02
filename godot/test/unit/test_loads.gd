@@ -67,6 +67,34 @@ func test_three_each_morning_and_none_again_before_all_have_gone() -> void:
 	assert_eq(next.size(), 3, "and round again")
 
 
+func test_what_the_hero_finds_at_noon_changes_only_tomorrows() -> void:
+	var state := _state(2)
+	var three := Loads.today(state)
+	var ready := func() -> int: return Loads.all().filter(func(each: Dictionary) -> bool: return Loads.ready(each, state)).size()
+	var near: int = ready.call()
+	for region: String in ["overworld", "saltmere", "blackiron", "mirefen"]:
+		state.world.discovered[region] = {Vector2i.ZERO: true}
+	assert_gt(ready.call(), near, "more could go now")
+	assert_eq(Loads.today(state), three, "the one they saw this morning still waits for them")
+	assert_eq(Loads.today(_again(state)), three, "and after a save")
+
+
+## Bram's aunt was to be taken "up to Morvax", a mountain's walk paid for, and he sat
+## on his bench by the fountain.
+func test_nothing_goes_up_the_mountain_to_somebody_who_has_come_down() -> void:
+	var state := _state()
+	state.world.discovered = {"morvax_forge": {"0,0": true}}
+	state.progression.story_seen.append(Letters.confession_id())
+	Loads.take("berthe", state)
+	Loads.bring("berthe", "saltmere", Vector2i(5, 5), state)
+	var aunt := Loads.row("berthe_up")
+	state.progression.story_seen.append("ending_stay")
+	assert_true(Loads.ready(aunt, state), "he stayed up there")
+	state.progression.story_seen.erase("ending_stay")
+	state.progression.story_seen.append("ending_home")
+	assert_false(Loads.ready(aunt, state), "he came home")
+
+
 func test_one_taken_waits_for_ever_and_comes_back_only_once_brought() -> void:
 	var state := _state()
 	Loads.take("cake", state)
@@ -122,9 +150,11 @@ func test_it_pays_more_as_the_village_grows_and_is_thanked_for() -> void:
 	var state := _state(4)
 	Loads.take("cake", state)
 	var had := state.pack.gold
+	watch_signals(state)
 	var gold := Loads.bring("cake", "town", Vector2i(30, 20), state)
 	assert_gt(gold, int(Loads.row("cake")["pays"]))
 	assert_eq(state.pack.gold, had + gold)
+	assert_signal_emitted_with_parameters(state, "gold_changed", [had + gold])  # the purse on the screen stayed as it was
 	assert_eq(state.settlement.thanks, {"load": 1})
 	assert_eq(state.progression.tracked, "")
 	assert_eq(Loads.on_map("town", state)[Vector2i(30, 20)]["what"], "brought")
@@ -190,3 +220,40 @@ func test_the_three_have_their_places_by_the_box() -> void:
 			assert_false(Npcs.SIDES.any(func(side: Vector2i) -> bool: return map.portals.has(at + side)), "age %d: %s is no doorstep" % [age, at])
 			# The post house opens with the post's own roads, whatever the age: out of it, one stands here.
 			assert_ne(at, Vector2i(45, 21), "%s is the post house's doorstep" % at)
+
+
+## One that says not to open it can be opened, kept, and sold to Rook for twice its carriage:
+## nobody is robbed twice of the same one, and it can be put right.
+func test_an_opened_one_can_be_kept_and_sold() -> void:
+	for each: Dictionary in Loads.all():
+		assert_eq(each.has("fence"), each.has("inside"), "%s: what Rook says of it" % each["id"])
+		assert_eq(Pebbles.deed(Loads.PARCEL + String(each["id"])).is_empty(), not each.has("inside"), "%s: what people say of it" % each["id"])
+	var state := _state()
+	var carriage := Loads.pays("bet", state)
+	Loads.take("bet", state)
+	Loads.mark("bet", state)
+	Loads.set_down("bet", "town", Vector2i(41, 24), state)
+	Loads.keep("bet", state)
+	assert_eq([Loads.on_back(state.post), Loads.pays("bet", state)], ["bet", carriage * Loads.FENCED])
+	var need: Dictionary = Loads.needs(state)[0]
+	assert_eq([need["who"], need["says"], need["taken"]], [Loads.FENCE, Loads.doc()["fenced"], true], "the book leads to Rook")
+	assert_true(Loads.kept("bet", _again(state).post), "and is saved so")
+	var gold: int = state.pack.gold
+	Loads.sell("bet", state)
+	assert_eq([state.pack.gold - gold, Loads.on_back(state.post), Pebbles.colour("parcel:bet", state)], [carriage * Loads.FENCED, "", Pebbles.BLACK])
+	assert_false(Loads.ready(Loads.row("bet"), state), "nobody trusts them with another")
+	state.pack.gold = 500
+	state.world.steps += DayNight.DAY_CYCLE_STEPS
+	Pebbles.right("parcel:bet", state)
+	assert_true(Loads.ready(Loads.row("bet"), state), "till it is paid for")
+
+
+## Kept, and brought all the same: an opened box, at an opened box's price.
+func test_kept_and_then_brought_is_only_opened() -> void:
+	var state := _state()
+	Loads.take("bet", state)
+	Loads.mark("bet", state)
+	var opened := Loads.pays("bet", state)
+	Loads.keep("bet", state)
+	assert_eq(Loads.bring("bet", "town_hall", Vector2i(3, 3), state), opened)
+	assert_false(state.progression.pebbles.has("parcel:bet"))

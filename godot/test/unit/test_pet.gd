@@ -150,18 +150,72 @@ func test_it_keeps_its_place_when_the_hero_leans_on_a_wall() -> void:
 func test_one_too_large_for_the_place_still_comes_to_a_stand() -> void:
 	var pet := _beside("dog", Pets.AGES - 1)
 	(_world.foes as SomeFoes).fighting = false
-	var map := MapData.load_by_id("overworld")
+	var map := MapData.load_by_id("seacave")
 	_world.map = map
 	for at in map.size.x * map.size.y:
 		var cell := Vector2i(at % map.size.x, at / map.size.x)
 		_hero.global_position = Packs.middle(cell)
 		if map.is_walkable(cell) and is_equal_approx(pet._place(_hero.global_position).distance_to(_hero.global_position), Pet.TOES):
 			break
+	assert_true(map.is_walkable(Packs.cell_of(_hero.global_position)), "such a place")
 	pet.global_position = _hero.global_position + Vector2(-Pet.TOES, 0)
 	for step in 120:
 		pet._follow(TICK)
 	assert_almost_eq(pet.global_position.distance_to(_hero.global_position), Pet.TOES, 2.5)
 	assert_string_starts_with(pet.sprite.animation, "idle")
+
+
+## Wherever they stop, out on the Reach or at Odo's, whichever way they came, the
+## largest of them never stand before the hero, wings and all; and where one does
+## pass before them in a fight, its body shows them, as a great foe's does.
+func test_the_largest_hide_the_hero_nowhere() -> void:
+	for kind: String in ["bear", "griffin", "fox"]:
+		var pet := _beside(kind, Pets.AGES - 1)
+		for place: String in ["overworld", "town_shop", "town_inn"]:
+			var map := MapData.load_by_id(place)
+			_world.map = map
+			for at in range(0, map.size.x * map.size.y, 97 if place == "overworld" else 1):
+				var cell := Vector2i(at % map.size.x, at / map.size.x)
+				if not map.is_walkable(cell):
+					continue
+				var hero := Packs.middle(cell)
+				pet.global_position = hero
+				pet._further_from = Pet.NO_CELL
+				pet._ahead = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT][at % 4]
+				var stands := pet._place(hero)
+				if stands.y > hero.y:
+					assert_false(pet._hides(stands, hero, hero), "%s in %s at %s" % [kind, place, cell])
+		assert_gt(pet.number, 0)
+		pet.sprite.position.y -= 6.0
+		pet._process(TICK)
+		assert_eq(float((pet.sprite.material as ShaderMaterial).get_shader_parameter("stands")) + pet.sprite.global_position.y, pet.global_position.y, "%s: from its feet, leaping too" % kind)
+	assert_eq(_beside("cat", 0).number, 0, "a little one hides nobody")
+
+
+## Nor at its work: its nose to a chest, close to them or well behind in a
+## fight, whichever way the chest or the foe lies.
+func test_the_largest_hide_the_hero_no_more_at_their_work() -> void:
+	for kind: String in ["bear", "griffin", "cat"]:
+		var pet := _beside(kind, Pets.AGES - 1)
+		(_world.foes as SomeFoes).fighting = false
+		_open_ground()
+		var hero := _hero.global_position
+		for way in 8:
+			var off := Vector2.from_angle(TAU * way / 8.0) * 6.0 * MapView.TILE
+			pet._points_at = Packs.cell_of(hero + off)
+			pet.global_position = pet._place(hero)
+			pet._quiet = 0.0
+			pet._stand(TICK)
+			assert_false(pet._hides(pet.global_position, hero, pet.global_position + (Vector2.LEFT if pet.facing == "left" else Vector2.RIGHT)), "%s, a chest at %s" % [kind, off])
+			pet._points_at = Pet.NO_CELL
+			var foe := _foe(off)
+			for order: String in [Pets.CLOSE, Pets.BACK]:
+				Pets.ask(GameState.settlement, kind, order)
+				var post := pet._asked_to(hero)
+				assert_ne(post, Vector2.INF, "%s, %s, a foe at %s" % [kind, order, off])
+				assert_false(pet._hides(post, hero, foe.global_position), "%s, %s, a foe at %s" % [kind, order, off])
+			Pets.ask(GameState.settlement, kind, "")
+			foe.free()
 
 
 ## A person a step off, or a board at hand, has E before a pat.

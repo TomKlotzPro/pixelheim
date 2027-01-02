@@ -13,7 +13,7 @@ motes | with rankup: the ascension's motes and sparks flying (PIX-244)
 page | the map's page, while the map is open (PIX-266)
 pauseline | the pause menu's line under its title while it's open: when the game last saved, Saved 12 s ago (PIX-302 step 4)
 reading | while a ledger's or a counter's card, or a page's description (the pack's, the journal's, the Skills page's: PIX-484), holds more words than it shows: how far it is paged of how far it goes, keyed when the footer names the keys that page it, and pad when those are the pad's caps: 172/236 keyed pad (PIX-477, PIX-483, PIX-487)
-status | while the town's ledger is open: the line under its card - where what the chosen row asks grows, or what its last act said: Marsh Reed: the Sunken Marsh. (PIX-560)
+status | while the town's ledger is open: the line under its card - where what the chosen row asks grows, or what its last act said: Marsh Reed: the Sunken Marsh. (PIX-560); over a counter, what its keeper says of the last deal
 story | the main story's hollow diamond on the map's page, while something else is followed (PIX-253)
 tab | with station: the tab the counter opened on (PIX-234); while Options are open: the tab they show, then the row chosen once the keys are down among its rows: display row Rim light (PIX-546)
 titlebeat | with --title-at: the beat the title's entrance is held at (rise, strike, menu), or settled once it is over or skipped (PIX-392)

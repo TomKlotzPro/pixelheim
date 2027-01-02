@@ -130,9 +130,10 @@ func _person(spot: Dictionary, mark: Dictionary) -> void:
 	# What it pays, from the page's edge: the notes of thanks, then the coins.
 	var ends := JournalScreen.ends_at(x)
 	var mid: float = y + mark["pays"]
-	var notes := clampi(need["worth"], 1, 3)
-	ends -= 11.0 + 5.0 * (notes - 1)
-	journal.art.stamp(listed, "journal/thanks", [ends + 1, mid], notes - 1)
+	var notes := mini(need["worth"], 3)
+	if notes > 0:
+		ends -= 11.0 + 5.0 * (notes - 1)
+		journal.art.stamp(listed, "journal/thanks", [ends + 1, mid], notes - 1)
 	if need["pays"] > 0:
 		var px: int = journal.sizes([18])[0]
 		var said := Text.thousands(need["pays"])

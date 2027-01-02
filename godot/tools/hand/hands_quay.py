@@ -131,7 +131,7 @@ def cart():
     l = Layer(140, 60, (246, 150))
     for x in (284, 346):                                                       # its wheels
         t = oval(x, 188, 12.5, 12.5); r = oval(x, 188, 9.6, 9.6); l.put(near(t), LINE); l.tone(t, OAK, lambda a, b: 1.4 + (a - x + b - 188 + 16) / 11, .4, (4, 3), x); l.put(r, '3b2538')
-        for k in range(6): a = k * math.pi / 3 + .3; l.put(stroke([(x + .5, 188.5), (x + .5 + math.cos(a) * 9.4, 188.5 + math.sin(a) * 9.4)]) & r, OAK[1]); 
+        for k in range(6): a = k * math.pi / 3 + .3; l.put(stroke([(x + .5, 188.5), (x + .5 + math.cos(a) * 9.4, 188.5 + math.sin(a) * 9.4)]) & r, OAK[1]);
         l.ink(oval(x, 188, 3, 3), STEEL[1], LINE); l.put({(x - 1, 187)}, STEEL[0])
     timber(l, [(262, BED), (368, BED), (368, BED + 6), (262, BED + 6)], PINE, 21)
     for x in (262, 364): timber(l, [(x, BED - 9), (x + 4, BED - 9), (x + 4, BED + 6), (x, BED + 6)], PINE, 22 + x)

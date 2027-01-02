@@ -117,6 +117,10 @@ static func sell_multiplier(town_tier: int) -> float:
 	return 1.2 if town_tier >= 4 else 1.0
 
 
+## The most any counter pays for what a shop sells, a share of its price.
+const MOST_PAID := 0.6
+
+
 ## Scrap sells at half; specialists pay their listed rate (sellPriceAt),
 ## but never so well for what a shop sells: Odo's lantern, 40 gold, was worth
 ## 48 to Vex in the City, over and over.
@@ -124,7 +128,7 @@ static func sell_price_at(shop_id: String, item_id: String, town_tier := 1) -> i
 	var item := Catalog.item(item_id)
 	var rate: float = shop(shop_id)["buyRates"].get(item["category"], 0.5)
 	if on_sale(item_id):
-		rate = minf(rate, 0.6)
+		rate = minf(rate, MOST_PAID)
 	return maxi(1, floori(item["value"] * rate * sell_multiplier(town_tier)))
 
 
@@ -423,7 +427,7 @@ static func _quest_stage(quest: Dictionary) -> float:
 ## (a monster's own) and loot (what a region's kills drop: the old
 ## mountain's floors, their patches and hoards left play with PIX-257). A
 ## shop counts only with it on its shelves at `stock_stage` and the town's
-## age `town_tier`.
+## age `town_tier`, and never one nobody is to hear of (`secret`, Rook's back room).
 static func material_sources(item_id: String, town_tier := 4, stock_stage := 99, with_quests := true) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var shop_maps := {}
@@ -433,7 +437,7 @@ static func material_sources(item_id: String, town_tier := 4, stock_stage := 99,
 		if npc.has("shop"):
 			shop_maps[npc["shop"]] = npc["mapId"]
 	for shop_id: String in _data()["shops"]:
-		if item_id in shop_stock(shop_id, stock_stage, town_tier):
+		if not shop(shop_id).get("secret", false) and item_id in shop_stock(shop_id, stock_stage, town_tier):
 			out.append(_lead("shop", Text.t("sold by %s") % Text.mid(String(shop(shop_id)["keeper"])), place_stage(shop_maps.get(shop_id, ""))))
 	# A region's own material grows in its patches and turns up after its fights.
 	var materials := Bestiary.region_materials()
@@ -522,11 +526,22 @@ static func _monster_stage(monster_id: String) -> float:
 ## each the pack is short of: "Marsh Reed: the Sunken Marsh." (PIX-560: the
 ## board named the reed and nowhere to find it). The place alone, by the
 ## map's name for it: the line under the board's card (TownHallScreen).
+## A pelt grows nowhere: who sells it.
 static func growing_lines(asked: Dictionary, items: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	for item_id: String in asked:
-		if Catalog.held(items, item_id) < int(asked[item_id]) and not grows_at(item_id).is_empty():
-			out.append(Text.t("%s: %s") % [Catalog.item_name(item_id), Lamps.said(grows_at(item_id)["region"])] + ".")
+		if Catalog.held(items, item_id) >= int(asked[item_id]):
+			continue
+		var home := grows_at(item_id)
+		# (Not where_to_find: it reads every map, and the board would stand still for it.)
+		var sellers: Array = _data()["shops"].keys().filter(func(id: String) -> bool: return item_id in shop(id)["stock"])
+		var where := ""
+		if not home.is_empty():
+			where = Lamps.said(home["region"])
+		elif not sellers.is_empty():
+			where = Text.t("sold by %s") % Text.mid(String(shop(sellers[0])["keeper"]))
+		if where != "":
+			out.append(Text.t("%s: %s") % [Catalog.item_name(item_id), where] + ".")
 	return out
 
 

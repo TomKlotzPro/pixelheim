@@ -313,10 +313,25 @@ func step_rise() -> void:
 	# `--rise house`: out of Odo's with the deed of `--house-tier`, the town
 	# drawn with it already; `--rise houses`: with every deed up to it, signed
 	# at once, the town still on the screen as it was.
+	# `--rise town_shop,town_smith`: the bank just shut on those wings; with
+	# `--expanded town_shop` too, a game saved when one was only more rent.
 	# The run waits for the camera to get there, so `--wait` counts from
 	# the rise (the fight step's 0.2 s comes first).
 	var project_id := flags.value("--rise")
-	if Town.built(project_id).is_empty() and project_id not in ["house", "houses"]:
+	if Town.deeds().has(project_id.get_slice(",", 0)):
+		var old := not GameState.holdings.unseen_wings().is_empty()
+		for map_id in project_id.split(","):
+			if map_id not in GameState.settlement.properties:
+				GameState.settlement.properties.append(map_id)
+			GameState.pack.gold = maxi(GameState.pack.gold, int(Town.bank("expansionCost")))
+			GameState.holdings.expand_property(map_id)
+		if old:
+			world.stage.note_wings()
+			world.stage.play_reveals()
+		else:
+			world.stage.after_board()
+		await _till_it_rises()
+	elif Town.built(project_id).is_empty() and project_id not in ["house", "houses"]:
 		push_error("--rise: no village project %s (assets/data/town.json)" % project_id)
 	else:
 		if project_id in ["house", "houses"]:
@@ -345,11 +360,15 @@ func step_rise() -> void:
 			world.stage.play_reveals()
 		else:
 			world.stage.after_board()
-		for frame in 300:
-			var rise: RebuildRise = h.rise()
-			if rise != null and rise.phase != "ruin":
-				break
-			await h.get_tree().process_frame
+		await _till_it_rises()
+
+
+func _till_it_rises() -> void:
+	for frame in 300:
+		var rise: RebuildRise = h.rise()
+		if rise != null and rise.phase != "ruin":
+			break
+		await h.get_tree().process_frame
 
 
 func step_ending() -> void:

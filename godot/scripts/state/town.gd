@@ -74,6 +74,21 @@ static func done_projects(settlement: SettlementState) -> Array[String]:
 	return out
 
 
+## The businesses that are the hero's and have had their wing built
+## (Holdings.expand_property), by their room's map.
+static func grown(settlement: SettlementState) -> Array:
+	var invested: Dictionary = settlement.investments if settlement.investments != null else {}
+	return settlement.properties.filter(func(map_id: String) -> bool: return map_id in invested.get("expansions", []))
+
+
+## All that has been raised in the village, as its map asks (MapData.load_tiered):
+## the projects done, then the businesses grown.
+static func raised(settlement: SettlementState) -> Array[String]:
+	var out := done_projects(settlement)
+	out.append_array(grown(settlement))
+	return out
+
+
 ## Every project of the ages up to `tier_number` (a town grown that far).
 static func projects_through(tier_number: int) -> Array[String]:
 	var out: Array[String] = []
@@ -168,7 +183,8 @@ static func built(id: String) -> Dictionary:
 ## post (`post`, the hero's; none: not yet), the work it comes `after`
 ## built (PIX-324: the Mirefen Pass's lamp, once the Saltmere road's
 ## waystation stands), and the post house's `stations` (PIX-325) built
-## along the roads; or a scene `seen` (Hortense met on the road).
+## along the roads; or a scene `seen` (Hortense met on the road); or a till of
+## the hero's to empty, in a town of the age `tills` (Takings).
 static func work_offered(work_id: String, progression: ProgressionState, settlement: SettlementState, post: PostState = null) -> bool:
 	var entry := work(work_id)
 	# A townsfolk's wish (PIX-642): once the town stands at its age.
@@ -178,6 +194,8 @@ static func work_offered(work_id: String, progression: ProgressionState, settlem
 		return false
 	if entry.has("seen") and String(entry["seen"]) not in progression.story_seen:
 		return false
+	if entry.has("tills"):
+		return settlement.town_tier >= int(entry["tills"]) and not settlement.properties.is_empty()
 	if entry.has("route"):
 		return post != null and Routes.station_offered(post, String(entry["route"]))
 	if entry.has("stations"):
@@ -479,8 +497,11 @@ static func project_center(project_id: String) -> Vector2i:
 
 
 ## The cells a project changes as it's built (PIX-264): its ruins, its plot
-## and each cell it sets. The tour shows the old town there giving way to it.
+## and each cell it sets; of a business, the house its wing makes. The tour
+## shows the old town there giving way to it.
 static func footprint(project_id: String) -> Array[Rect2i]:
+	if deeds().has(project_id):
+		return [rect_of(deeds()[project_id]["house"]).merge(wing(project_id))]
 	var entry := built(project_id)
 	var out: Array[Rect2i] = []
 	if entry.has("house"):
@@ -534,7 +555,22 @@ static func town_patches(done: Array) -> Dictionary:
 	for entry: Dictionary in works():
 		if entry.has("house") and entry["id"] in done:
 			out.merge(house_tiles(entry["house"]), true)
+	for map_id: String in deeds():
+		if map_id in done:
+			var ground := wing(map_id)
+			for y in range(ground.position.y, ground.end.y):
+				for x in range(ground.position.x, ground.end.x):
+					# The street's lamp steps aside for it.
+					if out.get(Vector2i(x, y)) == "lamp":
+						out[Vector2i(ground.end.x, y)] = "lamp"
+					out[Vector2i(x, y)] = deeds()[map_id]["wing"]["roof"]
 	return out
+
+
+## The ground the wing of the business in the room `map_id` takes, once it is
+## paid for (`raised`): against its east wall, as deep as the house.
+static func wing(map_id: String) -> Rect2i:
+	return rect_of(deeds()[map_id]["wing"]["rect"])
 
 
 ## The houses each finished age raises (PIX-382 step 3: the Village looked
@@ -667,7 +703,8 @@ static func rest_cost_for(current: int) -> int:
 	return ceili(cost / 2.0) if current >= 3 else cost
 
 
-## Business deeds: map id -> {name, cost}.
+## Business deeds: map id -> {name, cost, sold: what its keeper says as it changes
+## hands, with what it pays a day}.
 static func deeds() -> Dictionary:
 	return _data()["properties"]
 
@@ -882,6 +919,11 @@ static func guard() -> Dictionary:
 ## The hero's share of the village's purse (Share).
 static func share() -> Dictionary:
 	return _data()["share"]
+
+
+## Prudence's round of the hero's tills, and what she says of it (Takings).
+static func takings() -> Dictionary:
+	return _data()["takings"]
 
 
 ## The great works the crown can order (Royal).

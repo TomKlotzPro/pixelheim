@@ -133,7 +133,7 @@ func _greet(world: World) -> void:
 		if _greeters.has(said) or villager.position.distance_to(world.player.position) > NEAR or not villager.at_leisure() or villager.data["id"] in ["town_cat", "town_dog"]:
 			continue
 		var all: Array = Geraniums.data()["greets"]
-		var words: String = all[_greets % all.size()] % Text.bare(Geraniums.pot(pot)["name"])
+		var words := BanquetScene.in_lines(all[_greets % all.size()] % Text.bare(Geraniums.pot(pot)["name"]))
 		var at := Regards.over(world, villager, words)
 		if at == Vector2.INF:
 			continue

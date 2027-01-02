@@ -68,7 +68,10 @@ func price_of(item_id: String) -> int:
 	# Vex brews cheaper in a brewery of her own (PIX-206).
 	if active_shop() == "alchemist" and owner.holdings.project_built("vexs_brewery"):
 		price = roundi(price * (1.0 - Town.project_perk("vexs_brewery", "buy")))
-	return price
+	# What people say of the hero (Pebbles), and whether they've leant on the counter
+	# (Leaning), but never below what another counter would give for it.
+	var asked := Leaning.price(active_shop(), roundi(price * float(Pebbles.side_row(owner)["price"])), owner)
+	return asked if asked >= price else maxi(asked, mini(price, ceili(Economy.buy_price(item_id) * Economy.MOST_PAID * Economy.sell_multiplier(owner.town_tier()) * sale_multiplier("odo"))))
 
 
 ## What a shop sells now, with the owner's pick of the day in a shop you own. What its
@@ -210,12 +213,12 @@ func _shelve(sale: Dictionary) -> void:
 	sold_here.append(sale)
 
 
-## SELL_GEAR: never what the hero is wearing, nor Sela's cap on the Night
-## of Ash (PIX-344). Returns the gold earned (0 = refused).
+## SELL_GEAR: never what the hero is wearing, what there is only one of, nor
+## Sela's cap on the Night of Ash (PIX-344). Returns the gold earned (0 = refused).
 func sell_gear(uid: String) -> int:
 	var shop_id := active_shop()
 	var instance := owner.pack.gear_by_uid(uid)
-	if shop_id == "" or instance.is_empty() or owner.pack.is_equipped(uid) or Prologue.keeps(owner.progression.prologue, instance["itemId"]):
+	if shop_id == "" or instance.is_empty() or owner.pack.is_equipped(uid) or Catalog.is_unique(instance["itemId"]) or Prologue.keeps(owner.progression.prologue, instance["itemId"]):
 		return 0
 	var price := gear_pays(instance)
 	owner.pack.gold += price
@@ -448,11 +451,11 @@ func sell_junk() -> int:
 
 
 ## Breaks a piece down at Hilda's (PIX-182): half of what it's made of back,
-## a little forge practice. "" when it can't be done here.
+## a little forge practice. "" when it can't be done here, or there is only one of it.
 func salvage_gear(uid: String) -> String:
 	var instance := owner.pack.gear_by_uid(uid)
 	var shop_id := active_shop()
-	if instance.is_empty() or owner.pack.is_equipped(uid) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
+	if instance.is_empty() or owner.pack.is_equipped(uid) or Catalog.is_unique(instance["itemId"]) or shop_id == "" or not Economy.shop(shop_id).get("forge", false):
 		return ""
 	var back := Economy.salvage_yield(instance)
 	var parts: Array[String] = []

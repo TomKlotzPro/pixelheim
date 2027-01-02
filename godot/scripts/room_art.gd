@@ -13,7 +13,7 @@ const ROOMS := ["town_inn", "town_shop", "town_smith", "town_alchemist", "town_h
 ## Those with a floor of flags, for the feet on it (World.step_at).
 const STONE_ROOMS := ["town_smith", "keep", "morvax_forge", "castle_kitchen", "castle_garden"]
 ## Rooms with no window to the day: Morvax's forge is cut into the rock.
-const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den"]
+const WINDOWLESS := ["morvax_forge", "town_cellar", "town_den", "home_back_room"]
 ## The hero's house: its improvements are laid in it.
 const HOME := "town_house"
 const TOWN_HALL := "town_hall"
@@ -57,11 +57,16 @@ static func at_home(map_id: String) -> bool:
 ## tier): its `shell`, its `pieces` ([name, x, y, dx, dy]: the upper left of
 ## its cells and how many pixels it stands off them; a hung one's y is the
 ## wall's), and what each improvement of the house stands there (`improved`,
-## "<id>:<step>"). The folk's homes are laid out in their own rows (Homes), out
-## of pictures of their own besides (`sheet`).
+## "<id>:<step>"). A shop with its wing says the room it was (`grown_from`): all
+## that stood there stands there still, before its own pieces. The folk's homes
+## are laid out in their own rows (Homes), out of pictures of their own besides
+## (`sheet`).
 static func layouts() -> Dictionary:
 	if _layouts.is_empty():
 		_layouts = SaveCodec.parse_json(FileAccess.get_file_as_string("res://assets/data/interiors.json"))
+		for room: Dictionary in _layouts.values():
+			if room.has("grown_from"):
+				room["pieces"] = (_layouts[room["grown_from"]]["pieces"] as Array) + (room["pieces"] as Array)
 		_layouts.merge(Homes.all())
 	return _layouts
 

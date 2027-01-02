@@ -1,0 +1,4 @@
+# The hero's name's report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+stone | who threw a stone at the hero's foe, and what it came to: settler_tomas hit orc

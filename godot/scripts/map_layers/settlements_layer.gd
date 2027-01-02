@@ -77,7 +77,7 @@ static func plan_houses(view: MapView) -> void:
 ## units on `slices`, the view in the array handed back once the first has run.
 static func plan_town(slices: Slicer) -> Array[MapView]:
 	var town: Array[MapView] = []
-	slices.add("town_load", func() -> void: town.append(MapView.new(MapData.load_tiered("town", Town.done_projects(GameState.settlement), 1), null)))
+	slices.add("town_load", func() -> void: town.append(MapView.new(MapData.load_tiered("town", Town.raised(GameState.settlement), 1), null)))
 	for part: Callable in [plan_houses, PropsLayer._plan_props, _plan_hamlet, SignsLayer._read_doors]:
 		slices.add("town" + part.get_method(), func() -> void: part.call(town[0]))
 	return town
@@ -92,7 +92,7 @@ static func _plan_hamlet(view: MapView) -> void:
 	# is, with the townsfolk's wishes built.
 	var day := Gathering.day_of(GameState.world.steps)
 	var market := MarketDay.open(GameState.progression, GameState.settlement, day)
-	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.rulings(GameState.progression.story_seen) + Desk.rulings(GameState.progression.story_seen) + Guard.laid(GameState.progression.story_seen) + Keepsakes.home(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement) + Tales.ledger(GameState.progression.story_seen), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
+	var yards := Yards.plan(view.data, GameState.town_tier(), market, Town.wishes_standing(GameState.settlement, day) + Court.laid(GameState) + Desk.laid(GameState) + Share.laid(GameState) + OneSide.laid(GameState) + Guard.laid(GameState.progression.story_seen) + Keepsakes.home(GameState.progression.story_seen) + GameState.settlement.projects + Country.laid(GameState.settlement) + School.laid(GameState.settlement) + Tales.ledger(GameState.progression.story_seen), GameState.holdings.festival_on()) if view.data.id == "town" else ([] as Array[Dictionary])
 	# And the wood Fafnyr brings Maren.
 	if view.data.id == "town":
 		yards.append_array(Remembers.wood(GameState.progression))

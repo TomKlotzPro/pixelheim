@@ -1,0 +1,105 @@
+{
+  "about": "Those who give up (Mercy): the last of a band that can talk, struck `low` (a share of its health), may put its hands up. `folk`, each once, the first of its `kinds` not met yet: what it cries (`plea`), what it says when spoken to (`lines`), its answer let go (`go`) or robbed (`robbed`, `pockets` times its gold), and what it shouts coming back with two friends in one of the `wilds` (`back`), and running off from that (`off`). Let go, it is met again from the next day where npcs.json has it (`mercy_<id>`), or leaves something on the hero's step (`leaves`: its `note`, and an `item` and `count`, or `gold`). What each weighs is in pebbles.json (`mercy:<id>:go`, `mercy:<id>:robbed`).",
+  "low": 0.34,
+  "pockets": 3,
+  "wilds": ["overworld", "saltmere", "blackiron", "mirefen", "deepwood", "greyhold", "frostgate"],
+  "folk": [
+    {
+      "id": "crumb",
+      "kinds": ["goblin"],
+      "plea": "Wait! Wait. I've got a mother.",
+      "lines": ["I've only been a bandit since Tuesday. I hold the sack. I don't even know what's in the sack."],
+      "go": "Really? (He's already running.) You won't regret it! I might!",
+      "robbed": "That's my lunch. ...That's my lunch money. ...That was my lunch.",
+      "back": "That's the one! That's the one who ate my lunch!",
+      "off": "I'm telling my MOTHER!"
+    },
+    {
+      "id": "mog",
+      "kinds": ["goblin"],
+      "plea": "Not the ears! Mind the ears!",
+      "lines": ["All right. I give up. You look like somebody who owns a door. Have you got a door? I'll remember you've got a door."],
+      "go": "A door. Right. (He taps his head.) It's all in here.",
+      "robbed": "Ow. That button was from my gran. ...Fine. That button was from somebody's gran.",
+      "back": "Remember me? I've brought cousins!",
+      "off": "You'll hear from my gran!",
+      "leaves": {"item": "gem", "note": "(A note, and something in it.) « SORY. THIS IS NOT MINE. I THINK IT IS EVRYBODYS. I REMEMBERD THE DOOR. MOG »"}
+    },
+    {
+      "id": "dob",
+      "kinds": ["orc"],
+      "plea": "Stop. Stop. My back's gone.",
+      "lines": ["I'm forty-six. I've a bad knee, and they stand me in front because I'm wide. Do you know how far it is to the front?"],
+      "go": "Nobody's ever said « go on » to me. It's always « get to the front ».",
+      "robbed": "(He turns out one pocket, then the other. Then he takes a boot off.) That's my pension, that is.",
+      "back": "There! That's who's got my pension!",
+      "off": "There goes the other knee!"
+    },
+    {
+      "id": "bo",
+      "kinds": ["orc"],
+      "plea": "Enough! I never even liked this job!",
+      "lines": ["I wanted to be a cook. I've got the cleaver and everything. One wrong turn at the crossroads, and it's skulls."],
+      "go": "Skulls, or carrots. (He looks at the cleaver for a while.) ...Carrots.",
+      "robbed": "Eleven coins and a recipe. Take the coins. Take the coins! ...You took the recipe.",
+      "back": "I want my recipe back!",
+      "off": "You can't even COOK!"
+    },
+    {
+      "id": "nub",
+      "kinds": ["goblin_digger", "goblin_spear"],
+      "plea": "I surrender! How do you do it? Is it the hands?",
+      "lines": ["Is that high enough? I can go higher. I've never done this. The others just fall over."],
+      "go": "That's IT? You put your hands up, and that's it? I'm telling EVERYONE.",
+      "robbed": "I haven't got pockets. I've got a sock. ...You're taking the sock.",
+      "back": "Give me back my sock!",
+      "off": "I've still got one sock!"
+    },
+    {
+      "id": "len",
+      "kinds": ["pirate"],
+      "plea": "Parley! ...Is it parley? I always get it wrong.",
+      "lines": ["Nine years a pirate, and I've never once got away with anything. Look at me. I'm still wet."],
+      "go": "Much obliged. (He walks into the sea, stops, and comes back out.) ...I'll take the road.",
+      "robbed": "Fair's fair. (He empties a boot. It's mostly sea.)",
+      "back": "Lads! That's who had my boot money!",
+      "off": "Back to the sea! No! The road! The ROAD!"
+    },
+    {
+      "id": "squint",
+      "kinds": ["pirate_gunner"],
+      "plea": "Don't shoot! ...That's MY line. Don't shoot!",
+      "lines": ["I wasn't aiming at you. I was aiming at you a bit, to see better. There's a lens in it. I only like the looking."],
+      "go": "I'll look the other way, then. (It takes him a moment to find it.)",
+      "robbed": "Three coins and a lens. You can see a gull's knees with that lens. I'll miss the knees.",
+      "back": "It's them! At least, I think it's them!",
+      "off": "Which way's away?",
+      "leaves": {
+        "item": "pearl",
+        "count": 2,
+        "note": "(A note, and something in it.) « THIS IS NOT STOLLEN. » (That's crossed out.) « THIS WAS STOLLEN. IT HAS STOPT NOW. SQUINT »"
+      }
+    },
+    {
+      "id": "crump",
+      "kinds": ["turncoat", "turncoat_bowman"],
+      "plea": "I yield! I'm good at yielding! Ask anybody!",
+      "lines": ["I ran from one army straight into another. It's the same soup. I think it may be the same war."],
+      "go": "Which way's out? ...No, don't tell me. I'll only run into an army.",
+      "robbed": "Six months' pay. That's... that's two coins. You can see why we ran.",
+      "back": "That's the tax collector I told you about!",
+      "off": "Retreat! I'm good at this one!"
+    },
+    {
+      "id": "silk",
+      "kinds": ["cutthroat"],
+      "plea": "All right. You're good. I'm better. But you're good.",
+      "lines": ["Hands up, you see? Both of them. Count them. People always count the hands."],
+      "go": "Too kind. (A very low bow. You feel lighter, somehow.)",
+      "robbed": "(You turn out the pockets. One of them is yours.)",
+      "back": "Nobody robs ME. It's embarrassing.",
+      "off": "This never happened.",
+      "leaves": {"gold": 150, "note": "(Your own purse, and a note.) « I TOOK THIS WHILE MY HANDS WERE UP. SORY. HABBIT. IT IS HEAVYER NOW. SILK »"}
+    }
+  ]
+}

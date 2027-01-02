@@ -9,15 +9,15 @@ extends RefCounted
 const CELL := 16.0
 ## From the shrine's street along Upper Street, down by the forge, once round the
 ## fountain, because it can, west on Hearth Lane, back along the south street, up
-## the river's bank (Pip has views on that) and onto the bridge.
+## the river's bank past the guardhouse (Pip has views on that) and onto the bridge.
 const COURSE: Array[Vector2i] = [
 	Vector2i(15, 12), Vector2i(48, 12), Vector2i(48, 20), Vector2i(45, 22), Vector2i(36, 22), Vector2i(36, 27), Vector2i(44, 27), Vector2i(43, 20), Vector2i(33, 20),
-	Vector2i(31, 26), Vector2i(28, 27), Vector2i(4, 27), Vector2i(4, 33), Vector2i(8, 34), Vector2i(58, 34), Vector2i(63, 31), Vector2i(63, 20), Vector2i(67, 20),
+	Vector2i(31, 26), Vector2i(28, 27), Vector2i(4, 27), Vector2i(4, 33), Vector2i(8, 34), Vector2i(58, 34), Vector2i(62, 33), Vector2i(65, 31), Vector2i(65, 25), Vector2i(63, 20), Vector2i(67, 20),
 ]
 ## What it meets, where, in its order.
 const MEETS := {
 	"stone": Vector2i(48, 12), "goose": Vector2i(38, 22), "mayor": Vector2i(40, 27), "stall": Vector2i(20, 27), "line": Vector2i(4, 32),
-	"bare": Vector2i(14, 34), "uphill": Vector2i(63, 29), "bridge": Vector2i(65, 20),
+	"bare": Vector2i(14, 34), "uphill": Vector2i(65, 28), "bridge": Vector2i(65, 20),
 }
 ## Its pace, as a share of the hero's own: with them at its heels, and so many
 ## pixels ahead of them. Left to itself it settles within a dive of them.

@@ -97,6 +97,15 @@ func test_rebuilding_the_hamlet_opens_the_doors() -> void:
 	assert_eq(Npcs.on_map("town_smith", 1, [], Town.done_projects(state.settlement)).size(), 1, "Hilda is back at her anvil")
 
 
+## Hilda's forge asks for pelts, and a hero who never draws a sword had none to give.
+func test_what_an_age_asks_for_is_picked_or_bought_never_fought_for() -> void:
+	for age: Dictionary in Town.ages():
+		for project: Dictionary in age.get("projects", []):
+			for item_id: String in project["cost"].get("items", {}):
+				assert_true(not Economy.grows_at(item_id).is_empty() or item_id in Economy.shop_stock("odo", 1, 0), "%s: %s" % [project["id"], item_id])
+				assert_eq(Economy.growing_lines({item_id: 1}, {}).size(), 1, "the board says where")
+
+
 func test_a_hero_from_before_keeps_the_village() -> void:
 	var town := SettlementState.new()
 	town.town_tier = 1

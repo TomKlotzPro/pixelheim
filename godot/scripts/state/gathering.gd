@@ -290,6 +290,10 @@ static func _kept_clear(map: MapData) -> Dictionary:
 	for portal: Vector2i in map.portals:
 		_mark(out, portal, DOOR_REACH)
 	_mark(out, map.spawn, DOOR_REACH)
+	# Where Hortense's animals run.
+	if map.id == Drill.MAP:
+		for i in Drill.MEADOW.get_area():
+			out[Drill.MEADOW.position + Vector2i(i % Drill.MEADOW.size.x, i / Drill.MEADOW.size.x)] = true
 	# Where a hut or a lighthouse gone into may stand one day (Homes).
 	for id: String in Homes.all():
 		if Homes.of(id)["mapId"] == map.id and Homes.of(id).has("enter"):

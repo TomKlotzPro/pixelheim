@@ -17,7 +17,7 @@ class_name HouseArt
 ## "arms" are over the door.
 
 const TILE := MapView.TILE
-const FAMILIES := ["houses_town", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_pets", "houses_quarter", Rampart.FAMILY]
+const FAMILIES := ["houses_town", "houses_grown", "houses_homes", "houses_sites", "houses_hubs", "houses_hero", "houses_castle", "houses_pets", "houses_quarter", Rampart.FAMILY]
 ## Which picture stands at each door, by map.
 const STANDS := {
 	"town": {
@@ -45,12 +45,14 @@ const OWN := ["home_wide", "home_wide", "home_cottage", "home_manor", "home_scho
 ## The burnt houses that kept something of their own, by their door; the
 ## others are a ruin of their size.
 const BURNT := {Yards.VEX: "alchemist_burnt"}
+## What a shop's picture is called once it has its wing.
+const GROWN := "_grown"
 ## What the hubs raise as their roads fill (Hubs, Hamlet's dressing), and how
 ## many cells wide the ground each blocks is: Saltmere's lighthouse, Gunnar's
 ## lodge; and the guardhouse Pixelheim finds for its guard (Yards).
 const HUBS := {"lighthouse_dark": 2, "lighthouse_mended": 2, "lighthouse_lit": 2, "lodge_down": 3, "lodge_half": 3, "lodge_up": 3, "guard_town": 3}
 ## Those that smoke black, a forge's fire under them.
-const FORGES := ["smith", "iron_small", "morvax_forge"]
+const FORGES := ["smith", "smith_grown", "iron_small", "morvax_forge"]
 ## The forges whose fire shows at their door, and how far it lights the ground
 ## before it, by day too (PIX-312).
 const FIRES := {"morvax_forge": 96.0, "iron_small": 52.0}
@@ -108,6 +110,9 @@ static func plan(map_id: String, grid: Dictionary) -> Array[Dictionary]:
 	var out := MapHouses.houses(grid)
 	for house in out:
 		house["piece"] = STANDS.get(map_id, {}).get(house["door"], "")
+		# A business with its wing up (Town.wing).
+		if WorldArt.has("houses_grown", house["piece"] + GROWN) and (house["rect"] as Rect2i).size.x > int(about(house["piece"])["cells"][0]):
+			house["piece"] += GROWN
 		if map_id == "town" and house["door"] in [Yards.HOME, Yards.CASTLE]:
 			var size := Town.house_tier(GameState.household.owns_house(), int(GameState.settlement.house.get("tier", 1)))
 			house["piece"] = OWN[size] if house["door"] == Yards.HOME else "castle_great" if size == OWN.size() - 1 else "castle_ruin"

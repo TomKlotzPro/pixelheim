@@ -156,7 +156,7 @@ func _turn_up() -> void:
 		Gains.add_item(gains, herb)
 	else:
 		gains["gold"] = GameState.pack.earn(Pets.level(GameState.settlement, id))
-	world.fx.show_gains(gains, global_position + Vector2(0, _top()), true, true)
+	world.fx.show_gains(gains, global_position + Vector2(0, head_y()), true, true)
 
 
 ## Out under the sky and nobody after them, it takes the hero there itself

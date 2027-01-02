@@ -1,0 +1,64 @@
+{
+  "about": "Leaning on a counter (Leaning): its keeper's prices come down by `off` for the rest of the day, and the deed is laid (pebbles.json). Each of `counters`: the `shop` (economy.json), `who` keeps it, what they say (`says`) as the hero leans; the day after the counter is shut, a `note` on a crate where they stand, or a `cousin` of theirs has come to stand by them; `after`, what one finds there for as long as it isn't put right. One with no `deed` is none the worse for it.",
+  "off": 0.34,
+  "twice": "You have. It's still wobbling.",
+  "counters": [
+    {
+      "shop": "odo",
+      "who": "shopkeeper",
+      "deed": "lean:shopkeeper",
+      "says": "(He looks at your hands. He looks at the door.) ...A third off. Everything. Today. Mind the scales.",
+      "note": "“SHUT. My back. It came on yesterday, about your size.”",
+      "after": "There's a cactus on the counter now, just where your hands went."
+    },
+    {
+      "shop": "alchemist",
+      "who": "alchemist_vex",
+      "deed": "lean:alchemist_vex",
+      "says": "(Something falls off a shelf and starts to fizz.) ...A third off. Do choose quickly. Not that one.",
+      "note": "“OUT. Picking herbs. The sharp kind.”",
+      "after": "There's a flask on the counter now, where your hands were. It's smoking."
+    },
+    {
+      "shop": "chandler",
+      "who": "saltmere_marta",
+      "deed": "lean:saltmere_marta",
+      "says": "(She looks behind you. Nobody's coming.) ...A third off, then. The smell is still full price.",
+      "cousin": {"name": "Marta's Cousin", "side": [1, 0], "line": "(He says nothing. You can hear him doing it.)"},
+      "after": "(Her cousin looks at your hands. You put them away.) ...He's only visiting. What'll it be?"
+    },
+    {
+      "shop": "quartermaster",
+      "who": "mines_brann",
+      "deed": "lean:mines_brann",
+      "says": "(He's a quartermaster. He knows what a thing costs.) ...A third off. I'm writing it down. In ink.",
+      "note": "“STOCKTAKING. I am counting who my friends are.”",
+      "after": "There's a line painted on the ground now. Your boots fit exactly behind it."
+    },
+    {
+      "shop": "sutler",
+      "who": "greyhold_mabel",
+      "deed": "lean:greyhold_mabel",
+      "says": "(She's been leaned on by armies.) ...A third off. You'd have made a sergeant. That wasn't praise.",
+      "cousin": {"name": "Mabel's Cousin", "side": [1, 0], "line": "(He fell on a siege engine once. They buried the engine.)"},
+      "after": "(Her cousin moves one foot. The stall moves with it.) ...Full price today, love. What was it?"
+    },
+    {
+      "shop": "caravan",
+      "who": "frost_gunnar",
+      "deed": "lean:frost_gunnar",
+      "says": "(He looks at you the way he looks at the pass.) ...A third off. It took a wagon too, and it never said thank you.",
+      "note": "“SNOWED IN. Yes, just the stall.”",
+      "after": "There's ice all over the counter now. He waters it every morning."
+    },
+    {
+      "shop": "honey_stand",
+      "who": "mire_pike",
+      "deed": "lean:mire_pike",
+      "says": "(You lean. The table leans. The honey begins to slide.) ...A third off, before it gets to the edge!",
+      "note": "“GONE FISHING. The bees are minding the shop. They know what you look like.”",
+      "after": "There are four bees along the edge of the table. They weren't there before you leaned."
+    },
+    {"shop": "night_oven", "who": "perrine", "says": "(She's asleep on her feet. You lean on the counter. She leans on you.) ...Seven and six, thirteen."}
+  ]
+}

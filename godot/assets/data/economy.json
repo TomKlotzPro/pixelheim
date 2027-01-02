@@ -7,7 +7,7 @@
       "greeting": "General goods! Food, sundries, and I will buy nearly anything.",
       "sells": ["food", "misc"],
       "buyRates": {},
-      "stock": {"bread": 1, "cheese_wheel": 1, "apple": 1, "dried_meat": 1, "tin_lantern": 1},
+      "stock": {"bread": 1, "cheese_wheel": 1, "apple": 1, "dried_meat": 1, "tin_lantern": 1, "wolf_pelt": 1},
       "ageStock": {"lamplighters_supper": 2, "fountain_roast": 3, "city_banquet": 4, "kings_signet": 4}
     },
     "smith": {
@@ -242,6 +242,17 @@
       "sells": ["food", "potions"],
       "buyRates": {},
       "stock": {"dried_meat": 1, "spiced_sausage": 1, "troll_salve": 1},
+      "ageStock": {}
+    },
+    "back_room": {
+      "id": "back_room",
+      "secret": true,
+      "keeper": "Rook",
+      "sprite": "smuggler",
+      "greeting": "No questions. That goes for me too. ...What do you want it for? Sorry. Habit.",
+      "sells": ["misc", "potions"],
+      "buyRates": {},
+      "stock": {"pearl": 1, "imp_horn": 1, "gem": 1, "dragon_scale": 1, "dragon_tonic": 1, "lich_crown": 1},
       "ageStock": {}
     }
   },

@@ -56,7 +56,10 @@ func flags_after() -> String:
 
 ## `--spare iron_sword,steel_shield`: those pieces in the pack, worn by nobody.
 ## `--hung iron_helm,iron_armor/mage_robe`: an outfit a stand, the first first.
+## `--shelved gem,lich_crown`: those trophies in the cabinet.
 func before_first_map(flags: HarnessFlags) -> void:
+	if flags.value("--shelved") != "":
+		GameState.settlement.house["trophies"] = Array(flags.value("--shelved").split(","))
 	for id: String in flags.value("--spare").split(",", false):
 		GameState.pack.gear.append(InventoryState.create_gear(id))
 	var stands: Array = Array(flags.value("--hung").split("/", false)).map(func(ids: String) -> Dictionary:

@@ -128,6 +128,17 @@ static func seen_id(step: int) -> String:
 	return "standing:%d" % step
 
 
+static func given_id(step: int) -> String:
+	return "given:%d" % step
+
+
+## The names up to `top` whose thing was never handed over: two climbed in one go,
+## or named before there was anything to hand over. Nobody with a desk needs telling
+## they may have a house, nor a crowned head that they may hire a captain.
+static func owed(top: int, seen: Array[String]) -> Array:
+	return range(mini(top, 2), (2 if Crowning.CROWNED in seen else top) + 1).filter(func(step: int) -> bool: return step > 0 and given_id(step) not in seen)
+
+
 ## Where `who` stands on the square as it is told ("mayor", "hero"), in map pixels.
 static func at(who: String) -> Vector2:
 	var cell: Array = Town.standings()["square"][who]
@@ -137,8 +148,11 @@ static func at(who: String) -> Vector2:
 ## Its stop on the town's tour (RevealScreen): the mayor come out to say it,
 ## the hero before him, and whoever is about round them.
 static func stop(step: int) -> Dictionary:
+	return _told(all()[step])
+
+
+static func _told(name: Dictionary) -> Dictionary:
 	var square: Dictionary = Town.standings()["square"]
-	var name: Dictionary = all()[step]
 	return {
 		"at": at("mayor"), "hero": at("hero"), "crowd": square["crowd"].map(func(cell: Array) -> Vector2: return MapView.center(Vector2i(int(cell[0]), int(cell[1])))),
 		"view": _view(),
@@ -155,13 +169,28 @@ static func road(gate_id: String) -> Dictionary:
 	return {"at": there["at"], "view": there["view"], "line": String(named["line"]), "detail": String(named["detail"])}
 
 
-## And then what comes with the name, handed over in `scene`: both stops.
-static func stops(step: int, scene: NameScene) -> Array[Dictionary]:
-	var name: Dictionary = all()[step]
-	return [stop(step).merged({"set": scene}), {
-		"at": at("mayor"), "view": _view(), "play": scene.give, "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
+## What is owed to somebody named before there was anything to hand over: the mayor
+## comes out to say so, and hands it all over there.
+static func late() -> Dictionary:
+	var words: Dictionary = Town.standings()["late"]
+	return stop(1).merged({"line": String(words["said"]), "detail": String(words["word"])}, true)
+
+
+## And then what comes with the name, handed over in `scene`.
+static func given(step: int, scene: NameScene) -> Dictionary:
+	return _gives(all()[step], scene)
+
+
+## Anything else the village gives (OneSide's key), its row as a name's: both stops.
+static func handed(name: Dictionary, scene: NameScene) -> Array[Dictionary]:
+	return [_told(name).merged({"set": scene}), _gives(name, scene)]
+
+
+static func _gives(name: Dictionary, scene: NameScene) -> Dictionary:
+	return {
+		"at": at("mayor"), "view": _view(), "play": scene.give.bind(String(name["art"])), "seconds": NameScene.GIVEN_S, "hail": true, "sound": "quest_done",
 		"line": String(name["thing"]), "detail": String(name["lets"]),
-	}]
+	}
 
 
 ## Low enough that the plate stands under the last of them.

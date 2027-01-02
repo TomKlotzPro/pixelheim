@@ -45,7 +45,8 @@ func test_it_waits_for_its_cast_then_for_its_hour_and_comes_back_one_evening_in_
 	assert_false(PlayNight.on(state))
 	_at(3, 20)
 	assert_eq(PlayNight.played("goose", state), 0, "the tale pays the first")
-	assert_true(Tales.told("play", state) and PlayNight.on(state) and not PlayNight.waits(state))
+	assert_true(PlayNight.on(state) and not PlayNight.waits(state))
+	assert_eq(Tales.beat("play", state)["id"], "verdict", "he asks for the truth, whenever the hero likes: the play goes on")
 	assert_string_contains(PlayNight.bill(state), "GOOSE")
 	assert_eq([4, 5, 6, 7].filter(func(day: int) -> bool:
 		_at(day, 20)
@@ -54,6 +55,7 @@ func test_it_waits_for_its_cast_then_for_its_hour_and_comes_back_one_evening_in_
 	var gold := state.pack.gold
 	PlayNight.played("", state)
 	assert_eq(state.pack.gold, gold + PlayNight.SHARE)
+	assert_true(Tales.at("play", "verdict", state), "still asked")
 	assert_false(PlayNight.waits(state), "once an evening")
 
 

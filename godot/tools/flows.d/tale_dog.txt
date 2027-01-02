@@ -6,8 +6,10 @@ dog-put-off | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog --talk-to
 dog-nose | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:nose --at 43,35 --dog-nose last | tale=dog:home.due nose=dug.6;.home.;.still | town story
 # One of them back in its owner's hands.
 dog-carried | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:home --at 36,27 --keys wait,e,wait,e,wait | nose=dug.6;.home.whistle;.[a-z]+ open=none | town story
+# The mayor's boot: nothing is said of it, for nothing or for fifty gold.
+dog-boot-price | --map town_hall --at 10,5 --town-tier 4 --day 3 --hour 10:00 --tale dog:home --walk u --keys wait,e,wait,down,down,wait,e,wait,e,wait | nose=dug.6;.home.boot;.* gold=80 pebbles=0:-1/1.last.dog:boot:black open=none | town story rooms
 # The last hole: he stands over it, and E shows what is in it.
-dog-den | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:den --at 57,33 --walk u --keys wait,e,wait,wait,wait,esc,wait,wait,wait | tale=dog:tell.due open=none | town story
+dog-den | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:den --at 53,32 --walk u --keys wait,e,wait,wait,wait,esc,wait,wait,wait | tale=dog:tell.due open=none | town story
 # Told: E on the one who sleeps there, and the day's one thing.
 dog-told | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:tell --talk-to villager_ana --keys e,wait,e,wait,e,wait,e,wait | tale=dog:told open=none | town story
 dog-shows | --map town --town-tier 4 --day 3 --hour 10:00 --tale dog:told --at 64,27 --keys wait,wait,e,wait | tale=dog:told nose=dug.6;.home.;.shown | town story

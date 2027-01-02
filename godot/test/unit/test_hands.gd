@@ -33,7 +33,9 @@ func test_a_hand_is_lent_once_a_day_paid_and_thanked_for() -> void:
 	state.settlement.town_tier = 2
 	var had := state.pack.gold
 	assert_false(Hands.lent("forge", state))
+	watch_signals(state)
 	var gold := Hands.lend("forge", Afternoons.SUPERB, state)
+	assert_signal_emitted_with_parameters(state, "gold_changed", [state.pack.gold])  # the purse on the screen stayed as it was
 	assert_eq(gold, int(Hands.job("forge")["pays"][1][2]), "the Village's price for a superb one")
 	assert_eq(state.pack.gold, had + gold)
 	assert_eq(state.settlement.thanks, {"hand": 1})

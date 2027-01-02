@@ -90,6 +90,12 @@ func _open() -> void:
 	_show_iron()
 
 
+## A word of hers, by her side; over her slate while the iron is held before it.
+func say(text: String, seconds := SAID_S) -> void:
+	word.position.y = (18 if doing in [BREATH, DROWNING] else 125) * PX
+	super(text, seconds)
+
+
 func _says(what: String) -> void:
 	say(row["words"][what])
 

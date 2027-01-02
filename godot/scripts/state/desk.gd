@@ -37,6 +37,11 @@ static func rulings(seen: Array[String]) -> Array[String]:
 	return answers().filter(func(ruling: String) -> bool: return ruling in seen)
 
 
+## What they have laid out in the village now: one put right since is taken in again.
+static func laid(state: GameStateScript) -> Array[String]:
+	return Pebbles.still(rulings(state.progression.story_seen), state)
+
+
 ## Who waits at it now, their whole case; {} for nobody. The first is there the
 ## day the desk is, then every other morning.
 static func waiting(state: GameStateScript) -> Dictionary:
@@ -59,8 +64,12 @@ static func waiting(state: GameStateScript) -> Dictionary:
 ## Heard, and answered: kept, and the village's latest news.
 static func rule(state: GameStateScript, case_id: String, option: String) -> void:
 	state.mark_seen(key(case_id, option))
+	Thanks.teach("quarrel", state)
 	state.settlement.house[HEARD] = Gathering.day_of(state.world.steps)
 	state.last_deed = {"kind": "desk", "of": "%s:%s" % [case_id, option]}
+	Pebbles.did(key(case_id, option), state)
+	state.pack.earn(int(Catalog.one(Catalog.one(data()["cases"], case_id)["options"], option).get("gold", 0)))
+	state.pack_changed()
 	state.mark_dirty()
 
 

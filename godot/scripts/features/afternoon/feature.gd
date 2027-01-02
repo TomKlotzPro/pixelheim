@@ -57,7 +57,10 @@ func every_second(world: World) -> void:
 	var day := Gathering.day_of(GameState.world.steps)
 	if wanted != "" and _called != day and (world.map.id == "town" or RoomArt.at_home(world.map.id)):
 		_called = day
-		world.messages.flash(Text.t("This afternoon: %s") % Afternoons.about(wanted)["step"])
+		# What goes on there; what to do about it, where the Next line doesn't say it already.
+		world.hud.next.look_again()
+		var row := Afternoons.about(wanted)
+		world.messages.flash(Text.t("This afternoon: %s") % row["title" if world.hud.next.next_line().begins_with(row["step"]) else "step"])
 	if world.map.id == "town":
 		_gather(world)
 

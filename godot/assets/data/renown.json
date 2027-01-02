@@ -1,0 +1,37 @@
+{
+  "about": "What the hero's name does out on the roads (Renown), once people love or fear them (Pebbles.side). `fear`: a foe that can talk (mercy.json's kinds) and is `levels` or more under somebody feared runs at the sight of them, a share of `odds` of them, with one of the `cries`, and its purse runs with it. `stone`: one day in `days`, in a fight in sight of a road, one of the `throws` comes by and throws a stone at the foe: somebody the hero freed (`who`, a settler brought home or one of mercy.json's let go) or carried a load for (`load`, loads.json); what they call out is their `line`, what a foe that can talk says of it one of the `ows`.",
+  "fear": {
+    "levels": 3,
+    "odds": 0.5,
+    "cries": [
+      "Not YOU! Not YOU!",
+      "I resign!",
+      "Nobody said it'd be YOU!",
+      "I'm not even with them!",
+      "Take the other one!",
+      "I left the soup on!",
+      "My mother warned me!"
+    ]
+  },
+  "stone": {
+    "days": 3,
+    "throws": [
+      {"who": "settler_tomas", "line": "Still got the arm!"},
+      {"who": "settler_mira", "line": "I never drop a stitch, either!"},
+      {"who": "settler_fenn", "line": "No charge!"},
+      {"who": "settler_serra", "line": "I'd been saving that one!"},
+      {"who": "settler_loras", "line": "It doesn't rhyme, but it works!"},
+      {"who": "settler_iva", "line": "I only do healing, usually!"},
+      {"who": "settler_mirelle", "line": "I'll put it on your account!"},
+      {"who": "saltmere_ola", "load": "clock", "line": "That's for the clock!"},
+      {"who": "deep_bertil", "load": "cello", "line": "Thank you for the cello!"},
+      {"who": "mines_garrick", "load": "shift_pies", "line": "For the pies!"},
+      {"who": "frost_gunnar", "load": "sentry", "line": "Eleven years I've wanted to do that!"},
+      {"who": "mercy_mog", "line": "SORRY, COUSIN!"},
+      {"who": "mercy_crumb", "line": "I'm with YOU now! I think!"},
+      {"who": "mercy_nub", "line": "It hit back! ...No, that was me!"},
+      {"who": "mercy_dob", "line": "I was after mushrooms!"}
+    ],
+    "ows": ["Ow! Who threw that?", "Ow! There's TWO of them!", "Ow! That's cheating!"]
+  }
+}

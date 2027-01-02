@@ -2,13 +2,16 @@ class_name Loading
 extends Control
 ## areas: travel title
 ## The loading touch (PIX-616): the Tin Lantern swinging at the foot of the
-## screen while a map is drawn ahead and takes longer than a door's fade
-## (the Reach's first visit: `touch`), and the courier's table a world
+## screen, where the HUD leaves it bare, while a map is drawn ahead and takes
+## longer than a door's fade (the Reach's first visit: `touch`), and the
+## courier's table a world
 ## started over is built under (a hero begun, a slot played, a language
 ## chosen: `cover`): the page they were chosen on is gone, and the table it
 ## lay on stays till the world is there, dark but for a storm lantern swaying
 ## over the painting of the chapter the hero is in (ChapterScreen's plate),
-## its name under it. The frames go on meanwhile (a still picture before, a
+## its name under it. On the way to the title, in no story yet, no table lies
+## bare: the lantern alone in the dark the title's painting rises out of
+## (Tom: a brown screen between two places). The frames go on meanwhile (a still picture before, a
 ## third of a second at the gate and over half a second on Begin), so
 ## something has to say the game does too. By a door nothing shows for a wait
 ## shorter than `AFTER_S`: its own fade covers it. The Tin Lantern is the
@@ -21,9 +24,9 @@ const RISE_S := 0.15
 ## The swing: how far each way (radians) and how long there and back.
 const SWING := 0.28
 const SWING_S := 1.5
-## The icon's pixels on the canvas, and how far in from the corner it hangs.
+## The icon's pixels on the canvas, and how far over the HUD's foot its ring is.
 const SCALE := 3.0
-const INSET := Vector2(64, 96)
+const HIGH := 80.0
 ## Over the table: how far above the screen the storm lantern's cord is tied
 ## and how long it is, its sway and how long there and back; the middle of
 ## its flame under its ring, in its own pixels; how high the painting lies,
@@ -31,6 +34,10 @@ const INSET := Vector2(64, 96)
 const TIED := 190.0
 const CORD := 214.0
 const SWAY := 0.13
+## How much longer the cord is where nothing lies under it (on the way to the
+## title), and how far its light goes there.
+const LONE := 190.0
+const LONE_LIGHT := 260
 const SWAY_S := 2.6
 const FLAME := 40.0
 const PLATE_Y := 158.0
@@ -44,16 +51,19 @@ const COVER := "loading"
 
 var seconds := 0.0
 var _hanging: Node2D
+var _ring := Vector2.ZERO
 var _table: ColorRect
 var _light := ShaderMaterial.new()
 
 
 ## The lantern alone, over the world and under the HUD's widgets (where a
-## door's dark runs, Crossing._fade_rect); freed by whoever waited.
+## door's dark runs, Iris); freed by whoever waited.
 static func touch(world: World) -> Loading:
 	var loading := Loading.new()
 	loading.position = -world.hud.root.offset
 	loading.size = Touch.view_size(world)
+	# In the corner it swung over the book of menus (Tom).
+	loading._ring = world.hud.root.offset + Vector2(world.hud.dock.bare(), HudDock.FOOT - HIGH)
 	world.hud.root.add_child(loading)
 	return loading
 
@@ -79,9 +89,12 @@ static func cover(tree: SceneTree, rise: float) -> Loading:
 	loading._table.color = UiStyle.NIGHT
 	loading._table.size = loading.size
 	loading._table.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Where the screens' own table lies, so nothing shifts as one gives way
-	# to the other.
-	UiStyle.lay_table(loading._table, ((loading.size - TitleScreen.VIEW) / 2.0).round())
+	if GameState.title_seen:
+		# Where the screens' own table lies, so nothing shifts as one gives
+		# way to the other.
+		UiStyle.lay_table(loading._table, ((loading.size - TitleScreen.VIEW) / 2.0).round())
+	else:
+		loading._table.color = Iris.DARK
 	loading.add_child(loading._table)
 	layer.add_child(loading)
 	tree.root.add_child(layer)
@@ -104,7 +117,7 @@ func _ready() -> void:
 	if _table != null:
 		_light_table()
 		return
-	_hanging.position = size - INSET
+	_hanging.position = _ring
 	_hanging.modulate.a = 0.0
 	add_child(_hanging)
 	_hang(ItemIcons.large(Lights.HAND_LANTERN), Lights.glow_texture(40, Lights.LAMP, 0.4, 5), Vector2(0, 10) * SCALE)
@@ -131,8 +144,8 @@ func _hang(lantern: Texture2D, light: Texture2D, flame: Vector2) -> void:
 ## name.
 func _light_table() -> void:
 	_light.shader = preload("res://shaders/lamplight.gdshader")
-	_table.material = _light
 	if GameState.title_seen:
+		_table.material = _light
 		var number := MainQuest.chapter_at(GameState.progression, GameState.settlement)
 		var plate := Book.drawn(ChapterScreen.plate_of(mini(number, MainQuest.chapters().size())), Vector2.ZERO)
 		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), _top() + PLATE_Y)
@@ -145,7 +158,7 @@ func _light_table() -> void:
 		_table.add_child(words)
 	_table.add_child(_hanging)
 	_hanging.draw.connect(_draw_cord)
-	_hang(Book.texture("lantern"), Lights.glow_texture(110, Lights.LAMP, 0.34, 7), Vector2(0, FLAME) * SCALE)
+	_hang(Book.texture("lantern"), Lights.glow_texture(110 if _table.material != null else LONE_LIGHT, Lights.LAMP, 0.34, 7 if _table.material != null else 16), Vector2(0, FLAME) * SCALE)
 	_sway(0.0)
 
 
@@ -157,7 +170,7 @@ func _top() -> float:
 ## The storm lantern `lean` from straight down, in whole pixels, its light
 ## with it; on a tall screen its cord is longer and it swings no wider.
 func _sway(lean: float) -> void:
-	var cord := CORD + _top()
+	var cord := CORD + _top() + (0.0 if _table.material != null else LONE)
 	_hanging.position = (Vector2(size.x / 2.0, -TIED) + Vector2(0, cord).rotated(lean * CORD / cord)).snapped(Vector2.ONE * SCALE)
 	_hanging.queue_redraw()
 	_light.set_shader_parameter("lamp", _hanging.position + Vector2(0, FLAME) * SCALE)
@@ -181,6 +194,12 @@ func _process(delta: float) -> void:
 	_hanging.modulate.a = shown(seconds)
 	if not still:
 		_hanging.rotation = sin(seconds * TAU / SWING_S) * SWING
+
+
+## Where the lantern swings on the screen, its glow aside.
+func rect() -> Rect2:
+	var high := ItemIcons.large(Lights.HAND_LANTERN).get_height() * SCALE
+	return Rect2(_hanging.global_position - Vector2(high / 2.0, 0), Vector2(high, high))
 
 
 ## How much of the lantern shows `at` seconds into a wait.

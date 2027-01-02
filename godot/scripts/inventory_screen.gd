@@ -811,12 +811,12 @@ func _drop(whole_stack: bool) -> void:
 	_refresh()
 
 
-## Why a row can't be dropped, "" when it can: worn, a quest's, or Sela's
-## cap while the Night of Ash waits on it (PIX-344).
+## Why a row can't be dropped, "" when it can: worn, the only one there is, a
+## quest's, or Sela's cap while the Night of Ash waits on it (PIX-344).
 static func keeps(row: Dictionary, pack: InventoryState, progression: ProgressionState) -> String:
 	if row["kind"] == "gear" and pack.is_equipped(row["piece"]["uid"]):
 		return "Take it off before you drop it."
 	var item_id: String = row["piece"]["itemId"] if row["kind"] == "gear" else row["item_id"]
-	if Catalog.item(item_id).get("quest", false) or Prologue.keeps(progression.prologue, item_id):
+	if Catalog.item(item_id).get("quest", false) or Catalog.is_unique(item_id) or Prologue.keeps(progression.prologue, item_id):
 		return "You'd better hold on to that."
 	return ""

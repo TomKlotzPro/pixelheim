@@ -314,7 +314,7 @@ func hushes(at: Vector2) -> bool:
 			or at.distance_to(world.player.global_position) <= Packs.tiles("noticeTiles") * UNSEEN:
 		return false
 	if GameClock.played() >= _next_hush:
-		world.fx.float_text(Text.t("hush"), global_position + Vector2(0, _top()), HUSH)
+		world.fx.float_text(Text.t("hush"), global_position + Vector2(0, head_y()), HUSH)
 	_next_hush = GameClock.played() + HUSH_EVERY
 	return true
 
@@ -333,7 +333,7 @@ func sent_for(foe: Enemy) -> void:
 		return
 	var more := roundi(Bestiary.xp_for(foe.fighter, GameState.hero.level) * Pets.WISDOM)
 	if more > 0:
-		world.fx.float_text("+" + Text.t("%d XP") % more, global_position + Vector2(0, _top()), WorldFx.GAIN_TONES["xp"])
+		world.fx.float_text("+" + Text.t("%d XP") % more, global_position + Vector2(0, head_y()), WorldFx.GAIN_TONES["xp"])
 
 
 ## The beak over a foe it has pointed out, while the hero's blows count for more on

@@ -22,6 +22,11 @@ const HOT := 1.25
 const COLD := 0.75
 const STRAIGHT := 1.2
 const COOLED := 2.4
+## Who buys one that was opened and kept, and how many times the carriage he pays for it;
+## what its pebble's id begins with.
+const FENCE := "saltmere_rook"
+const FENCED := 2
+const PARCEL := "parcel:"
 
 ## The three a harness run asks for instead of the day's.
 static var asked: Array[String] = []
@@ -68,28 +73,43 @@ static func open(state: GameStateScript) -> bool:
 
 
 ## Whether `each` can go now: both of them where they live, somewhere the hero has
-## been, no gate between, and the one it comes after brought.
+## been, no gate between, the one it comes after brought, and nobody robbed of it still.
 static func ready(each: Dictionary, state: GameStateScript) -> bool:
+	var deed := PARCEL + String(each["id"])
+	if state.progression.pebbles.has(deed) and Pebbles.colour(deed, state) == Pebbles.BLACK:
+		return false
 	var before := String(each.get("after", ""))
 	if before != "" and (not state.post.loads.get("gone", {}).has(before) or out(state.post).has(before)):
 		return false
-	return [each["from"], each["to"]].all(func(who: String) -> bool: return Post.reachable(who, state.progression, state.settlement, state.world.discovered))
+	return [each["from"], each["to"]].all(func(who: String) -> bool: return Post.reachable(who, state.progression, state.settlement, state.world.discovered)) \
+		and (each["far"] == "near" or not _has_moved_in(each["to"], state))
 
 
-static var _drawn := {}
+## Whether `who` lives in the village by now, far from where a load's words send it:
+## Morvax come home, or Fenwick its captain.
+static func _has_moved_in(who: String, state: GameStateScript) -> bool:
+	return Catalog.place_name(String(Post.spot(who, state.progression, state.settlement)["mapId"])) == Catalog.place_name("town")
 
-## The day's three, those taken since the morning among them, so the others keep their
-## places: drawn once (who can be reached is asked of every gate) for the day, the
-## village's age, and what has gone.
+
+## The day's three: drawn at the morning's first look and kept (`today`, each with its
+## day), so that a region found or an aunt brought at noon changes tomorrow's alone. Those
+## taken since are among them, so the others keep their places.
 static func today(state: GameStateScript) -> Array[String]:
 	if not open(state):
 		return []
 	if not asked.is_empty():
 		return asked
-	var as_of := [state.get_instance_id(), Gathering.day_of(state.world.steps), state.settlement.town_tier, state.world.discovered.size(), state.post.loads.get("gone", {}).hash(), out(state.post).keys()]
-	if _drawn.get("as_of") != as_of:
-		_drawn = {"as_of": as_of, "three": _draw(state)}
-	return _drawn["three"]
+	var day := Gathering.day_of(state.world.steps)
+	var kept := _kept(state.post, "today")
+	if day not in kept.values():
+		kept.clear()
+		# A morning that brings none is drawn once as well.
+		kept[""] = day
+		for id in _draw(state):
+			kept[id] = day
+	var three: Array[String] = []
+	three.assign(all().map(func(each: Dictionary) -> String: return each["id"]).filter(func(id: String) -> bool: return kept.has(id)))
+	return three
 
 
 ## From what hasn't gone yet, then from what went the longest ago.
@@ -109,10 +129,7 @@ static func _draw(state: GameStateScript) -> Array[String]:
 	if fresh.size() < count:
 		again.sort_custom(func(a: String, b: String) -> bool: return int(gone[a]) < int(gone[b]) or (gone[a] == gone[b] and a < b))
 		fresh.append_array(again.slice(0, count - fresh.size()))
-	var three := Post.pick(fresh, day, count)
-	var placed: Array[String] = []
-	placed.assign(all().map(func(each: Dictionary) -> String: return each["id"]).filter(func(id: String) -> bool: return id in three))
-	return placed
+	return Post.pick(fresh, day, count)
 
 
 ## Those of them still standing there.
@@ -167,6 +184,34 @@ static func _worse(entry: Dictionary, state: GameStateScript) -> void:
 	state.mark_dirty()
 
 
+## Opened, and kept for the hero's own: Rook will have it now, if they don't think better
+## of it on the way, and whoever waits for it waits.
+static func keep(id: String, state: GameStateScript) -> void:
+	take_up(id, state)
+	out(state.post)[id]["kept"] = true
+
+
+static func kept(id: String, post: PostState) -> bool:
+	return out(post).get(id, {}).get("kept", false)
+
+
+## Sold to him: what he paid.
+static func sell(id: String, state: GameStateScript) -> int:
+	var gold := pays(id, state)
+	_off(id, state)
+	state.pack.gold += gold
+	Pebbles.did(PARCEL + id, state)
+	return gold
+
+
+## Out of the hero's hands, and off the Next line.
+static func _off(id: String, state: GameStateScript) -> void:
+	out(state.post).erase(id)
+	if state.progression.tracked == Needs.KEY + KEY + id:
+		state.progression.tracked = ""
+	state.mark_dirty()
+
+
 ## The cells walked since it was taken, in shortest walks there.
 static func _walks(id: String, state: GameStateScript) -> float:
 	return (state.world.steps - float(out(state.post)[id]["since"])) / float(row(id)["walk"])
@@ -187,6 +232,8 @@ static func hurt(id: String, state: GameStateScript) -> bool:
 ## What it pays as it is now, at this age of the village.
 static func pays(id: String, state: GameStateScript) -> int:
 	var whole := float(row(id)["pays"]) * (1.0 + float(doc()["grows"]) * (clampi(state.settlement.town_tier, OPENS, Town.MAX_TIER) - OPENS))
+	if kept(id, state.post):
+		return roundi(whole * FENCED)
 	if kind(id).has("cools"):
 		return roundi(whole * (lerpf(COLD, HOT, heat(id, state)) if out(state.post).has(id) else 1.0))
 	return roundi(whole * (1.0 - float(kind(id)["loses"]) * mini(int(out(state.post).get(id, {}).get("hurt", 0)), MOST)))
@@ -200,12 +247,12 @@ static func pace(post: PostState) -> float:
 
 ## Brought: paid, thanked for, and standing on `cell` of `map_id`. What it paid.
 static func bring(id: String, map_id: String, cell: Vector2i, state: GameStateScript) -> int:
+	out(state.post).get(id, {}).erase("kept")
 	var gold := pays(id, state)
 	_kept(state.post, "stands")[id] = {"day": Gathering.day_of(state.world.steps), "hurt": int(hurt(id, state)), "at": {"mapId": map_id, "x": cell.x, "y": cell.y}}
-	out(state.post).erase(id)
-	if state.progression.tracked == Needs.KEY + KEY + id:
-		state.progression.tracked = ""
+	_off(id, state)
 	state.pack.gold += gold
+	state.pack_changed()
 	Thanks.give("load", state, 1, id)
 	return gold
 
@@ -252,4 +299,5 @@ static func needs(state: GameStateScript) -> Array[Dictionary]:
 
 
 static func _need(id: String, whose: String, taken: bool, state: GameStateScript) -> Dictionary:
-	return {"id": KEY + id, "kind": "load", "who": row(id)[whose], "says": row(id)["says"], "pays": pays(id, state), "worth": Needs.worth("load"), "taken": taken}
+	var fenced := kept(id, state.post)
+	return {"id": KEY + id, "kind": "load", "who": FENCE if fenced else row(id)[whose], "says": doc()["fenced"] if fenced else row(id)["says"], "pays": pays(id, state), "worth": Needs.worth("load"), "taken": taken}

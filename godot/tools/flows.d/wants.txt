@@ -9,10 +9,10 @@ wants-hear | --map saltmere --town-tier 1 --day 3 --hour 11:00 --delivered ola_m
 wants-slate | --map frostgate --town-tier 3 --day 3 --hour 11:00 --at 37,45 --lang en | wants=frostgate\.trade_cider\.5,frostgate\.forest_herb\.5 | trade
 wants-slate-read | --map saltmere --town-tier 1 --day 3 --hour 11:00 --at 25,18 --keys w,e,wait --lang en | open=none plate=Chalked up: Bram's Cheese and Marsh Reed\. | trade
 # Bought at Odo's: two wheels fit on foot at the Hamlet, a third stays on the shelf.
-wants-buy | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 --keys w,e,wait,s,s,s,s,e,wait,e,wait,e,wait --lang en | open=shop_screen gold=84 | trade screen
+wants-buy | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 --keys w,e,wait,s,s,s,s,s,s,e,wait,e,wait,e,wait --lang en | open=shop_screen gold=84 | trade screen
 # And carried: two wheels bought at Odo's, the map opened, down to Saltmere by its
 # waypoint and along the quay to Marta's counter, where the next flow starts.
-wants-carry | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 charted --keys w,e,wait,s,s,s,s,e,wait,e,wait,esc,wait,m,wait,s,s,s,s,s,e,wait,wait,wait --then-walk d,d,d,l,l,l,u --lang en | map=saltmere cell=\(26, 18\) gold=84 wants=.*saltmere\.trade_cheese\.2.* | trade travel
+wants-carry | --map town_shop --town-tier 1 --day 3 --hour 11:00 --at 8,3 --purse 100 charted --keys w,e,wait,s,s,s,s,s,s,e,wait,e,wait,esc,wait,m,wait,s,s,s,s,s,e,wait,wait,wait --then-walk d,d,d,l,l,l,u --lang en | map=saltmere cell=\(26, 18\) gold=84 wants=.*saltmere\.trade_cheese\.2.* | trade travel
 # Carried to Marta and sold: the two at what they are missed for, the third as anywhere.
 wants-sell | --map saltmere --town-tier 1 --day 3 --hour 11:00 --at 26,20 --goods trade_cheese:3 --purse 0 --walk u,u --keys e,wait,d,wait,e,wait,e,wait,e,wait --lang en | open=shop_screen gold=48 wants=saltmere\.trade_cheese\.0,saltmere\.marsh_reed\.2 | trade screen
 # The honey stand in the Mirefen is a counter of its own, Old Pike's.

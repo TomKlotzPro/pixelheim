@@ -20,6 +20,8 @@
   "rankup/way_right.png": [1, 1],
   "rankup/way_right_lit.png": [4, 4],
   "rankup/tip_right.png": [-130, 0],
+  "rankup/way_alone_lit.png": [4, 4],
+  "rankup/tip_alone.png": [0, 0],
   "rankup/rim.png": [11, 11],
   "rankup/flag.png": [-1, 0],
   "rankup/flag_pale.png": [-1, 0],
@@ -94,7 +96,7 @@
   "ways": {
    "at": {
     "1": [
-     [14, 88]
+     [63, 169]
     ],
     "2": [
      [14, 88],
@@ -107,24 +109,36 @@
      [273, 82]
     ]
    },
-   "size": [139, 64],
+   "size": {
+    "left": [139, 64],
+    "right": [139, 64],
+    "alone": [300, 38]
+   },
    "flag": {
     "left": [26, 2],
-    "right": [289, 2]
+    "right": [289, 2],
+    "alone": [79, 3]
    },
    "name": {
     "left": [40, 3, 101, 12],
-    "right": [303, 3, 98, 12]
+    "right": [303, 3, 98, 12],
+    "alone": [95, 4, 153, 12]
    },
    "words": {
     "left": [27, 17, 114],
-    "right": [287, 17, 113]
+    "right": [287, 17, 113],
+    "alone": [80, 17, 168]
    },
    "skills": {
     "left": [46, 84, 122],
-    "right": [306, 344, 382]
+    "right": [306, 344, 382],
+    "alone": [265]
    },
-   "picture": 41,
+   "picture": {
+    "left": 41,
+    "right": 41,
+    "alone": 19
+   },
    "said": 57,
    "room": 37,
    "beside": 14,
@@ -138,6 +152,15 @@
    "word": 18,
    "gap": 11,
    "size": 20
+  },
+  "alone": {
+   "ribbon_up": 12,
+   "tag": [347, 99],
+   "gains": {
+    "left": 24,
+    "right": 290,
+    "rows": [120, 136]
+   }
   },
   "flying": {
    "post": [

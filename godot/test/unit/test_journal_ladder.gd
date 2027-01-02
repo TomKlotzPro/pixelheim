@@ -41,6 +41,16 @@ func _left(step: int) -> Array:
 	return Standing.asks(step, GameState).map(func(ask: Dictionary) -> String: return ask["left"])
 
 
+## A name earned at night showed two ticks and nothing of what it was waiting for.
+func test_a_name_nobody_has_said_yet_says_what_it_waits_for() -> void:
+	GameState.settlement.town_tier = 1
+	GameState.settlement.projects.assign(Town.projects_through(1))
+	var waits := func() -> bool: return _open().about.find_children("*", "Label", true, false).any(func(label: Label) -> bool: return "daylight" in label.text)
+	assert_true(waits.call(), "theirs, and not told")
+	GameState.mark_seen(Standing.seen_id(1))
+	assert_false(waits.call(), "the next one asks a village")
+
+
 ## Each name asks the village's age and a house, and the thanks are counted as the
 ## town hall counts them; what is there asks nothing more.
 func test_a_name_says_what_it_still_asks() -> void:

@@ -14,7 +14,9 @@ extends BookPage
 ## - named: the ribbon unrolls with the new rank's name, the stamp falls;
 ## - unlocks: what it brings, one after another, and at a fork in the Path
 ##   Graph the ways slide out from behind the hero: two, or a mage's four,
-##   for which the order, the stamp and the post in the air step aside;
+##   for which the order, the stamp and the post in the air step aside. Where
+##   the path has but one way on, it comes down from under the ribbon, across
+##   the middle of the page (Tom), and the gains stand down its two sides;
 ## - settled: the light stops moving.
 ## At a fork the ways hold the scene until one is walked (or put off to the
 ## skill tree); otherwise it passes a few seconds after it settles. E before
@@ -170,6 +172,9 @@ func _open() -> void:
 	stamp = sheet("stamp")
 	tag = sheet("tag")
 	gains = sheet("gains")
+	# It moves over the page; what lies on it is what must stay on the page.
+	ribbon.size = Vector2.ZERO
+	ribbon.position.y = _ribbon_up()
 	_flying()
 	_order()
 	_say_brings()
@@ -327,20 +332,28 @@ func _say_brings() -> void:
 	Layout.clear(tag)
 	var said := brings(GameState.hero)
 	var mark: Dictionary = _art.marks["gains"]
+	var alone: Dictionary = _art.marks["alone"]
+	var aside := choices.size() == 1
 	var small: int = _sizes([18])[0]
 	var room: float = roundf(Book.wide(said["tag"], small) / Book.PX) + 2.0 * _art.marks["tag"]["pad"]
-	_art.stretch(tag, "rankup/tag", Vector2(213.0 - floorf(room / 2.0), _art.marks["tag"]["box"][1]), room + 3.0)
-	BookSheet.say(tag, said["tag"], Vector2(213, _art.marks["tag"]["middle"]), small, UiStyle.INK, false, "center")
+	var hangs: Vector2 = Vector2(alone["tag"][0], alone["tag"][1]) if aside else Vector2(213, _art.marks["tag"]["middle"])
+	_art.stretch(tag, "rankup/tag", hangs + Vector2(-floorf(room / 2.0), _art.marks["tag"]["box"][1] - _art.marks["tag"]["middle"]), room + 3.0)
+	BookSheet.say(tag, said["tag"], hangs, small, UiStyle.INK, false, "center")
 	# Two on each page: those on the left end at the fold, those on the right
-	# start after it, in the biggest type that keeps them on the paper.
+	# start after it, in the biggest type that keeps them on the paper. With one
+	# way on in their place, each two stand one under the other.
 	var y: float = mark["middle"] - (3.0 if said["note"] != "" else 0.0)
 	var px: int = 24 if _large else 20
 	var wide := func(pair: Array, size: int) -> float: return pair.reduce(func(sum: float, name: String) -> float: return sum + mark["word"] + Book.wide(said[name], size, name == "acorn") / Book.PX, float(mark["gap"]))
-	while px > 16 and (wide.call(["acorn", "heart"], px) > mark["left_ends"] - 17.0 or wide.call(["bolt", "star"], px) > 409.0 - mark["right_starts"]):
+	while not aside and px > 16 and (wide.call(["acorn", "heart"], px) > mark["left_ends"] - 17.0 or wide.call(["bolt", "star"], px) > 409.0 - mark["right_starts"]):
 		px -= 1
 	for pair: Array in [["acorn", "heart"], ["bolt", "star"]]:
 		var x: float = mark["left_ends"] - wide.call(pair, px) if pair[0] == "acorn" else float(mark["right_starts"])
+		if aside:
+			x = alone["gains"]["left" if pair[0] == "acorn" else "right"]
 		for name: String in pair:
+			if aside:
+				y = alone["gains"]["rows"][pair.find(name)]
 			var gain := Control.new()
 			gain.name = name
 			gain.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -350,13 +363,15 @@ func _say_brings() -> void:
 			else:
 				_art.stamp(gain, "rankup/" + name, [roundf(x + mark["icon"]), y])
 			var label := BookSheet.say(gain, said[name], Vector2(x + mark["word"], y), px, UiStyle.LAMP if name == "acorn" else UiStyle.INK, name == "acorn")
-			x += mark["word"] + label.size.x / Book.PX + mark["gap"]
-	if said["note"] != "":
+			if not aside:
+				x += mark["word"] + label.size.x / Book.PX + mark["gap"]
+	if said["note"] != "" and not aside:
 		var note := BookSheet.say(gains, said["note"], Vector2(213, mark["middle"] + (8.0 if _large else 7.5)), Book.fitting(said["note"], 1130.0, [22] if _large else [18, 17, 16]), UiStyle.INK, false, "center")
 		note.name = "note"
 
 
-## The fork's ways, either side of the hero (a mage's four, two by two): each
+## The fork's ways, either side of the hero (a mage's four, two by two), or the
+## one way on across the middle: each
 ## its name, what it does and the skills it brings, its point in its path's
 ## colour, the chosen one lit, its flag up.
 func _fork() -> void:
@@ -370,7 +385,7 @@ func _fork() -> void:
 
 func _way(i: int) -> void:
 	var mark: Dictionary = _art.marks["ways"]
-	var side: String = SIDES[i % 2]
+	var side: String = "alone" if choices.size() == 1 else SIDES[i % 2]
 	var lit := i == selected
 	var at: Array = mark["at"][str(choices.size())][i]
 	var way := Control.new()
@@ -389,16 +404,20 @@ func _way(i: int) -> void:
 	var says := Text.t("For good. Once more to walk it.") if asks else String(choices[i]["blurb"])
 	var k := 1.35 if _large else 1.0
 	# In the biggest type that leaves the pictures their row; the smallest
-	# pushes them down.
-	var y: float = mark["picture"] + (4.0 if _large else 0.0)
+	# pushes them down. The one way's picture stands beside its words, which
+	# have the board to its foot.
+	var beside := side == "alone"
+	var y: float = mark["picture"][side] + (4.0 if _large and not beside else 0.0)
+	var most: float = mark["size"][side][1] + 8.0 if beside else y + 1.0
 	for size: int in [18, 17, 16]:
 		var px := roundi(size * k)
 		var lead: float = mark["line"] * k * size / 18.0
 		var lines := BookSheet.wrapped(says, words[2] * Book.PX, px, asks)
 		var foot: float = words[1] + lines.size() * lead + 10.0
-		if foot > y + 1.0 and size > 16:
+		if foot > most and size > 16:
 			continue
-		y = maxf(y, floorf(foot))
+		if not beside:
+			y = maxf(y, floorf(foot))
 		BookSheet.say(way, "\n".join(lines), Vector2(words[0], at[1] + words[1] + lead / 2.0 - 1.0), px, UiStyle.LAMP if asks else (UiStyle.INK if lit else PALE_INK), asks, "left", lead)
 		break
 	var opens := _opens(choices[i])
@@ -410,15 +429,15 @@ func _way(i: int) -> void:
 		if opens.size() == 1:
 			# Alone, its name has the row beside it.
 			var px := roundi(17 * k)
-			var lines := BookSheet.wrapped(Text.t("Signature: %s") % said, (words[0] + words[2] - x - mark["beside"]) * Book.PX, px)
+			var lines := BookSheet.wrapped(Text.t("Signature: %s") % said, (at[0] + mark["size"][side][0] - 12.0 - x - mark["beside"]) * Book.PX, px)
 			var lead: float = mark["line"] * k
 			BookSheet.say(way, "\n".join(lines), Vector2(x + mark["beside"], at[1] + y - (lines.size() - 1) * lead / 2.0), px, tone, false, "left", lead)
 		elif not _large:
 			# Large reading text lets the pictures speak for the skills.
-			BookSheet.say(way, said, Vector2(x, at[1] + y + mark["said"] - mark["picture"]), Book.fitting(said, mark["room"] * Book.PX, [16, 15, 14, 13]), tone, false, "center")
+			BookSheet.say(way, said, Vector2(x, at[1] + y + mark["said"] - mark["picture"][side]), Book.fitting(said, mark["room"] * Book.PX, [16, 15, 14, 13]), tone, false, "center")
 	var press := Control.new()
 	press.position = Vector2(at[0], at[1]) * Book.PX
-	press.size = Vector2(mark["size"][0], mark["size"][1]) * Book.PX
+	press.size = Vector2(mark["size"][side][0], mark["size"][side][1]) * Book.PX
 	press.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	press.gui_input.connect(_on_way.bind(i))
 	way.add_child(press)
@@ -451,9 +470,19 @@ func _tint(i: int, bough: int) -> Color:
 	return Color(String(Book.marks("skills")["tints"][gone[0] if not gone.is_empty() else choices[i]["id"]][bough]))
 
 
+## How far up the ribbon lies: a little, over one way on.
+func _ribbon_up() -> float:
+	return -_art.marks["alone"]["ribbon_up"] * Book.PX if choices.size() == 1 else 0.0
+
+
 ## Four ways fill the page: the order, the stamp and the post in the air step
-## aside for them, and come back once one is walked.
+## aside for them, and come back once one is walked; the ribbon goes up for one
+## alone.
 func _make_room() -> void:
+	if still:
+		ribbon.position.y = _ribbon_up()
+	elif ribbon.position.y != _ribbon_up():
+		ribbon.create_tween().tween_property(ribbon, "position:y", _ribbon_up(), SLIDE_S)
 	var to := 0.0 if choices.size() > 2 else 1.0
 	for part: Control in [post, stamp, order]:
 		if part == null or part.modulate.a == to:
@@ -652,8 +681,8 @@ func _unlocks() -> void:
 		gain.modulate.a = 0.0
 		gain.create_tween().tween_property(gain, "modulate:a", 1.0, GAIN_S).set_delay(index * GAIN_S)
 	for way: Control in ways.get_children():
-		way.position.x = SLIDE_FROM * Book.PX * (1.0 if String(way.name).begins_with("left") else -1.0)
-		way.create_tween().tween_property(way, "position:x", 0.0, SLIDE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		way.position = Vector2(0, -_art.marks["ways"]["size"]["alone"][1]) * Book.PX if way.name == &"alone" else Vector2(SLIDE_FROM * Book.PX * (1.0 if String(way.name).begins_with("left") else -1.0), 0)
+		way.create_tween().tween_property(way, "position", Vector2.ZERO, SLIDE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 ## Stops the moment at `beat` when it comes, its own motion playing on (the
@@ -758,8 +787,14 @@ func _walk() -> void:
 		Sound.play("path_chosen")
 		walked = taken["name"]
 	selected = 0
+	var aside := choices.size() == 1
 	_offer()
 	_say_brings()
+	if aside != (choices.size() == 1) and not still:
+		# The gains and the tag have changed places.
+		for part: Control in [gains, tag]:
+			part.modulate.a = 0.0
+			part.create_tween().tween_property(part, "modulate:a", 1.0, SLIDE_S)
 	if choices.is_empty() and phase == "settled":
 		_pass_after(HOLD_WALKED)
 

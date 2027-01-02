@@ -20,7 +20,8 @@ const PAST := 14.0
 ## step round by no more than this: a hair's catch, never a way out of a fight.
 const CATCH := 3
 ## Somebody walked into this long, in seconds, is stepped round as well, by up
-## to a cell, or brushed past where there is no room.
+## to a cell, or brushed past where there is no room; and whoever stands behind
+## them at once, or a crowd would hold the hero one after the other (Tom).
 const BRUSH_SECONDS := 0.35
 
 var hero: Player
@@ -38,7 +39,7 @@ var _legs: Array[Vector2] = []
 var _held := Vector2.ZERO
 ## How long they have walked into somebody, and whom they brush past till clear.
 var _pressed := 0.0
-var _brushed: Npc
+var _brushed: Array[Npc] = []
 ## How they slide on the ice cave's black ice.
 var ice := BlackIce.new()
 var dodge_ready := true
@@ -61,7 +62,7 @@ func walk(delta: float) -> void:
 	# Let go of, no way is held: ZERO's angle is RIGHT's.
 	var way := Vector2.from_angle(snappedf(input.angle(), PI / 4.0)).round() if input != Vector2.ZERO else Vector2.ZERO
 	if not _legs.is_empty() and way == _held:
-		_step_aside(pace * delta)
+		_passing(_brushing(), _step_aside.bind(pace * delta))
 	else:
 		_legs = []
 		_slide(_inside(input.normalized()) + _brushing())
@@ -118,15 +119,25 @@ func _round(way: Vector2, far: float) -> void:
 		return
 	_legs = _aside(way)
 	_held = way
+	# No way round somebody: past them, and round what stands beside them.
+	if _legs.is_empty() and _lets_by():
+		_brushed.append_array(_people(way))
+		_passing(hero.get_tree().get_nodes_in_group("npcs"), func() -> void:
+			if hero.test_move(hero.global_transform, way):
+				_legs = _aside(way))
 	if not _legs.is_empty():
-		_step_aside(far)
+		_passing(_brushing(), _step_aside.bind(far))
 
 
 ## `far` pixels at most of the step aside begun, and no more of it once
-## something stops that too.
+## something stops that too; somebody on its way lets them by as well.
 func _step_aside(far: float) -> void:
 	var step := _legs[0].limit_length(far)
-	if hero.move_and_collide(step) != null:
+	var hit := hero.move_and_collide(step)
+	if hit != null and hit.get_collider() is Npc and _lets_by():
+		_legs[0] -= hit.get_travel()
+		_brushed.append(hit.get_collider())
+	elif hit != null:
 		_legs = []
 	elif step == _legs[0]:
 		_legs.pop_front()
@@ -146,7 +157,7 @@ func _aside(way: Vector2) -> Array[Vector2]:
 	var straight := way.x == 0.0 or way.y == 0.0
 	var across := Vector2(absf(way.y), absf(way.x))
 	var reach := ASIDE if by is TileMapLayer else ROUND_IT
-	if by is Npc and _pressed >= BRUSH_SECONDS:
+	if by is Npc and _lets_by():
 		reach = MapView.TILE if straight else ROUND_IT
 	elif by is Npc or by != null and by.is_in_group("mobs"):
 		reach = CATCH
@@ -174,9 +185,27 @@ func _aside(way: Vector2) -> Array[Vector2]:
 	var middle := (MapView.center(Packs.cell_of(hero.position)) - hero.position) * across if straight else Vector2.ZERO
 	if middle != Vector2.ZERO and not hero.test_move(hero.global_transform, middle) and not hero.test_move(hero.global_transform.translated(middle), way):
 		return [middle]
-	if by is Npc and _pressed >= BRUSH_SECONDS:
-		_brushed = by
 	return []
+
+
+## Whether somebody walked into gives way: after a moment, or as one comes past
+## somebody else.
+func _lets_by() -> bool:
+	return _pressed >= BRUSH_SECONDS or not _brushed.is_empty()
+
+
+## The hero's feet on the ground.
+func _feet() -> Rect2:
+	return Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+
+
+## The villagers a step `way` walks into, but for those brushed past already.
+func _people(way: Vector2) -> Array[Npc]:
+	var out: Array[Npc] = []
+	var ahead := _feet()
+	ahead.position += way * 2.0
+	out.assign(hero.get_tree().get_nodes_in_group("npcs").filter(func(one: Npc) -> bool: return one not in _brushed and one.stands_on(ahead)))
+	return out
 
 
 ## Whether a `step` aside and the way `on` from there take the hero where they
@@ -250,19 +279,24 @@ func _sure_footed() -> bool:
 
 ## move_and_slide, passing through `foes`.
 func _slide(foes: Array) -> void:
-	var past := foes.filter(func(foe: Node) -> bool: return foe is PhysicsBody2D)
+	_passing(foes, hero.move_and_slide)
+
+
+## `what` done with none of `who` in the hero's way.
+func _passing(who: Array, what: Callable) -> void:
+	var past := who.filter(func(foe: Node) -> bool: return foe is PhysicsBody2D)
 	for foe: PhysicsBody2D in past:
 		hero.add_collision_exception_with(foe)
-	hero.move_and_slide()
+	what.call()
 	for foe: PhysicsBody2D in past:
 		hero.remove_collision_exception_with(foe)
 
 
 ## Whom they brush past, as long as their feet are on them.
 func _brushing() -> Array:
-	if _brushed != null and not (is_instance_valid(_brushed) and _brushed.stands_on(Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY).grow(1.0))):
-		_brushed = null
-	return [_brushed] if _brushed != null else []
+	var feet := _feet().grow(1.0)
+	_brushed.assign(_brushed.filter(func(one: Variant) -> bool: return is_instance_valid(one) and (one as Npc).stands_on(feet)))
+	return _brushed
 
 
 ## The foes whose feet the hero's overlap, but for those `heading` walks on
@@ -271,7 +305,7 @@ func _brushing() -> Array:
 ## hero against a wall would hold them there, walking and rolling, for a
 ## whole fight.
 func _inside(heading: Vector2) -> Array:
-	var feet := Rect2(hero.global_position + Player.BODY_AT - Player.BODY / 2.0, Player.BODY)
+	var feet := _feet()
 	return hero.get_tree().get_nodes_in_group("mobs").filter(func(foe: Node) -> bool:
 		var at: Vector2 = (foe as Node2D).global_position
 		return feet.intersects(Rect2(at - Enemy.FEET / 2.0, Enemy.FEET)) and heading.dot((at - feet.get_center()).normalized()) < 0.5)

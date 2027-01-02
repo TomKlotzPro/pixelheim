@@ -8,34 +8,32 @@ HOMES = {}
 HOMES['valet'] = dict(
     build='man', rows=(8, 9), skin='pale', H=('stone', 4), A=('jet', 2), C=('jet', 1), X=('jet', 0), sit='talk',
     props={'tray': (R('WWWWWWWWw vwwwwwwvV'), (4, 0)), 'cover': (R('...Y..... ..WWww... .WWwwwv.. .Wwwwvv.. .wwwvvv.. WWWWWWWWw vwwwwwwvV'), (4, 5))},
-    head=((0, R('''...HHHhhh....
-                   ..HHhhhhhhj..
-                   .HHhhHhhhhhj.
-                   .Hhffffffhhj.
-                   .hffffffffsj.
-                   .hf^fff^ffsj.
-                   .hfefffefssj.
-                   .HffffffpsHj.
-                   ..HhfmmfsHj..
-                   ...hffffsj...
-                   ....sffs.....''')),
-          (0, R('''...HHhhh.....
-                   ..HHhhhhhh...
-                   .HHhhhhhhfF..
-                   .HhhhjhhffF..
-                   .hhhjjhff^f..
-                   .hhjjHsffeff.
-                   .hjjHHhffffF.
-                   ..jjhHhsfmf..
-                   ...jshhsff...
-                   .....sfff....''')),
-          (0, R('''....HHhhh....
-                   ..HHHhhhhj...
-                   .HHHhhhhhhj..
-                   .HhhhjhhjhjJ.
-                   .HhhjhhhjhjJ.
-                   .hhjhhjhhjjJ.
-                   .hhhjhhjhjj..
+    head=((0, R('''....HHHhh....
+                   ..HH**Hhhhj..
+                   .HHH*Hjhhhhj.
+                   .HHhhhfjhhhj.
+                   .Hhfffffffhj.
+                   .Hsf^fff^fsj.
+                   .Hsfefffefsj.
+                   .HhpfffffpHj.
+                   ..hhsfffshj..
+                   ....sfffs....''')),
+          (0, R('''...HHHhhh....
+                   ..HH**Hhhhh..
+                   .HHH*Hhhhhhj.
+                   .HHhhhhhhhff.
+                   .Hhhhhhhjfff.
+                   .Hhhjhhjff^f.
+                   .hhjjHhssfeff
+                   .jjjHHHsfffp.
+                   ...jhHhssff..''')),
+          (0, R('''....HHHhh....
+                   ..HH**Hhhhj..
+                   .HHH*Hhhhhhj.
+                   .HHhhhhhhhhjJ
+                   .HhhhjhhhjhjJ
+                   .Hhhjhhhjhhj.
+                   .hhhjhhjhhjj.
                    ..hjhhjhjjj..
                    ...hjsssjj...
                    ....sssss....'''))),

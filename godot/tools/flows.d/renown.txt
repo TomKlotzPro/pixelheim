@@ -1,0 +1,5 @@
+# The hero's name out on the roads (features/renown): its flows, as in tools/flows.txt.
+# Goblins three levels under a hero people fear run at the sight of them.
+renown-feared | --map overworld --zoom play --level 5 --day 3 --hour 11:00 --at 81,39 --nerve 0 --pebbles fenwick_locket:turn_in,rook_captain:split,court:wishes:lend,court:goose:ban,court:tax:cheese --walk d --wait 2.5 --lang en | fled=[1-9]\d* pebbles=-2:.* | combat field
+# In a fight in sight of a road, whoever they brought home comes by with a stone.
+renown-stone | --map overworld --zoom play --level 6 --day 3 --hour 11:00 --at 30,34 fight alone --foe orc --stone settler_tomas --pebbles fenwick_locket:spare,rook_captain:return,brann_goblin:hire,court:mother:tea,court:tax:none --wait 7 --lang en | stone=settler_tomas hit orc pebbles=2:.* | combat field

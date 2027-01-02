@@ -281,12 +281,46 @@ func test_the_ways_hold_their_words() -> void:
 					if screen.choices.is_empty():
 						screen.close()
 						break
-					screen._process(RankupScreen.BREATH)
-					screen._take()
+					# Asked, then walked: the next rank has one way on.
+					assert_eq(screen.choices.size() == 1, level > 5)
+					for _press in 2:
+						screen._process(RankupScreen.BREATH)
+						screen._take()
 					screen.close()
 	GameState.settings.large_text = false
 	Text.apply("en")
 	assert_eq(wrong.size(), 0, "\n".join(wrong))
+
+
+## Tom: « vu que y'a qu'un choix, pourquoi pas le mettre au milieu ? » The one
+## way on lies across the middle of the page, under the ribbon, and nothing else
+## lies on it, on the hero or on each other; walked, the page is as it was.
+func test_one_way_on_lies_in_the_middle() -> void:
+	GameState.settings.reduce_motion = true
+	for large: bool in [false, true]:
+		GameState.settings.large_text = large
+		GameState.hero.path = ["juggernaut"]
+		_open(10)
+		screen.skip()
+		assert_eq(screen.ways.get_child_count(), 1)
+		var at := func(part: Control) -> Rect2: return part.get_global_rect()
+		var board: Rect2 = at.call(screen.ways.get_node("alone").get_child(-1))
+		assert_almost_eq(board.get_center().x, 213.0 * Book.PX, 3.0, "in the middle")
+		var parts := {"board": board, "ribbon": at.call(screen.ribbon.find_children("*", "Label", true, false)[0]), "tag": at.call(screen.tag.get_child(0)), "mark": at.call(screen.stamp.get_node("mark"))}
+		for gain: Control in screen.gains.get_children():
+			parts[gain.name] = at.call(gain.find_children("*", "Label", true, false)[0])
+		assert_eq(parts.size(), 8)
+		for one: String in parts:
+			for other: String in parts:
+				assert_false(one < other and parts[one].intersects(parts[other]), "large %s: the %s on the %s" % [large, one, other])
+		for _press in 2:
+			screen._process(RankupScreen.BREATH)
+			screen._take()
+		assert_eq(GameState.hero.path.size(), 2, "walked")
+		assert_eq(screen.ribbon.position.y, 0.0, "the ribbon back")
+		assert_almost_eq(at.call(screen.tag.get_child(0)).get_center().x, 213.0 * Book.PX, 6.0, "and the tag under it")
+		screen.close()
+	GameState.settings.large_text = false
 
 
 ## The screen's clock run on `seconds` at once: every tween it plays (its

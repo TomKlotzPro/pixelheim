@@ -1785,10 +1785,6 @@ msgstr "%s - %s"
 msgid "Not on the dock - press 1-6 to put it on that key."
 msgstr "Not on the dock - press 1-6 to put it on that key."
 
-#: scripts/skills_screen.gd
-msgid "On key %d - press 1-6 to move it."
-msgstr "On key %d - press 1-6 to move it."
-
 #: scripts/state/holdings.gd
 msgid "%s: built - and Pixelheim is a %s now."
 msgstr "%s: built - and Pixelheim is a %s now."

@@ -14,26 +14,38 @@ const GIVEN_S := 1.0
 const RISE := 12.0
 
 var _thing: Sprite2D
-var _art := ""
+var _art: String
 var _hand := HAND
 
 
-func _init(of: World, step: int) -> void:
+func _init(of: World, art: String) -> void:
 	super(of, Standing.at("hero"))
-	_art = "named_" + String(Standing.all()[step]["art"])
+	_art = art
 
 
 func _ready() -> void:
-	_thing = WorldArt.sprite("things", _art)
-	_hand.x += maxf(0.0, WorldArt.size("things", _art).x - WIDE)
+	_hold()
+
+
+## In the mayor's hand, the one before it pocketed.
+func _hold() -> void:
+	if _thing != null:
+		_thing.queue_free()
+	var art := "named_" + _art
+	_thing = WorldArt.sprite("things", art)
+	_hand = HAND + Vector2(maxf(0.0, WorldArt.size("things", art).x - WIDE), 0)
 	_thing.position = Standing.at("mayor") + _hand
 	# Before both of them, whichever way it goes.
 	_thing.z_index = 6
 	add_child(_thing)
 
 
-func give() -> void:
+## `art`: what he holds, or the next of several.
+func give(art: String) -> void:
 	_begin()
+	if art != _art:
+		_art = art
+		_hold()
 	_look(middle)
 	var from := _thing.position
 	_now.tween_method(func(way: float) -> void:

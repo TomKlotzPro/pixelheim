@@ -475,15 +475,15 @@ def smith():
     return c, p.facts(d, [smoke], lamp, sign, roof=[98, 88])  # the slates, where Fafnyr warms his belly
 
 
-def awning(c, x0, x1, y, h=11):
+def awning(c, x0, x1, y, h=11, ramp='madder'):
     """Striped canvas on two rods, its scalloped edge towards us."""
     for x in range(x0, x1 + 1):
         k = (x - x0) // 6
         lean = (x - (x0 + x1) / 2) / (x1 - x0)
         for j in range(h + (0, 1, 2, 2, 1, 0)[(x - x0) % 6]):
             t = 0 if j < 2 else -1 if j >= h - 2 else 0
-            c.dot(x, y + j, C('plaster', 5 + t - (lean > .2)) if k % 2 else C('madder', 3 + t - (lean > .2)))
-    c.rect(x0, y + h - 3, x1, y + h - 3, C('madder', 1)); c.rect(x0, y, x1, y, C('timber', 4))
+            c.dot(x, y + j, C('plaster', 5 + t - (lean > .2)) if k % 2 else C(ramp, 3 + t - (lean > .2)))
+    c.rect(x0, y + h - 3, x1, y + h - 3, C(ramp, 1)); c.rect(x0, y, x1, y, C('timber', 4))
 
 
 GOODS = '''
@@ -522,6 +522,17 @@ aabbbbkkkbbbbbcdmmmmemw
 aabbbbbkbbbbbccmmMmmmmw
 .abbbbbkbbbbccdMMMmMMm.
 ..cccccccccccdqqqMqqM..'''.split()
+
+
+def crate(o, ramp, tones):
+    """Nine round fruits in a slatted box, 24 x 15 with its line: for `stood`."""
+    for i in range(9):
+        x, y = 2 + (i % 5) * 4 + (i > 4) * 2, 3 - (i > 4) * 2
+        for a, b_, t in ((0, 1, 1), (1, 0, 0), (2, 0, 0), (0, 2, 1), (1, 1, 0), (2, 1, 1), (3, 1, 2), (1, 2, 1), (2, 2, 1), (3, 2, 2), (0, 1, 0)):
+            o.dot(x + a, y + b_, C(ramp, tones[t]))
+    o.rect(1, 6, 22, 13, C('timber', 3)); o.rect(1, 6, 22, 6, C('timber', 5)); o.rect(1, 9, 22, 9, C('timber', 1)); o.rect(1, 13, 22, 13, C('timber', 1))
+    for x in (1, 21):
+        o.rect(x, 6, x + 1, 13, C('timber', 4 if x < 9 else 2))
 
 
 def shop():
@@ -570,14 +581,6 @@ def shop():
     c.rect(d[0] + 9, d[1] + 6, d[0] + 9, d[1] + 12, C('timber', 3))
     lamp = lantern(c, cx + 13, 107)
     sign = bracket(c, 66, 104, left=True)
-    def crate(o, ramp, tones):
-        for i in range(9):
-            x, y = 2 + (i % 5) * 4 + (i > 4) * 2, 3 - (i > 4) * 2
-            for a, b_, t in ((0, 1, 1), (1, 0, 0), (2, 0, 0), (0, 2, 1), (1, 1, 0), (2, 1, 1), (3, 1, 2), (1, 2, 1), (2, 2, 1), (3, 2, 2), (0, 1, 0)):
-                o.dot(x + a, y + b_, C(ramp, tones[t]))
-        o.rect(1, 6, 22, 13, C('timber', 3)); o.rect(1, 6, 22, 6, C('timber', 5)); o.rect(1, 9, 22, 9, C('timber', 1)); o.rect(1, 13, 22, 13, C('timber', 1))
-        for x in (1, 21):
-            o.rect(x, 6, x + 1, 13, C('timber', 4 if x < 9 else 2))
     stood(c, 108, p.y - 13, lambda o: crate(o, 'red', (3, 2, 1)), 25, 15)
     stood(c, 132, p.y - 13, lambda o: crate(o, 'leaf', (5, 4, 3)), 25, 15)
     stood(c, 46, p.y - 16, lambda o: o.map(1, 1, SACK, {'w': C('plaster', 5), 'x': C('plaster', 3), 'a': C('earth', 5), 'b': C('earth', 4), 'c': C('earth', 3), 'd': C('earth', 2), 'k': C('timber', 3),

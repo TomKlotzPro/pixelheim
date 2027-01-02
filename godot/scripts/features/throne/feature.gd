@@ -74,7 +74,9 @@ func _hear(world: World, hearing: Dictionary) -> void:
 	box.choices = options.map(func(option: Dictionary) -> String: return option["says"])
 	box.replies = options.map(func(option: Dictionary) -> String: return option["line"])
 	box.on_choice = func(index: int) -> void:
+		var had := GameState.pack.gold
 		Court.rule(GameState, hearing["id"], options[index]["id"])
+		world.fx.earned(GameState.pack.gold - had, box)
 		_joined = Realm.place(hearing["id"])
 		if options[index].has("gives"):
 			Sound.play("equip")

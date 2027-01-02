@@ -145,6 +145,27 @@
       "hint": "It's the one on two crates. The bell will ring down the avenue.",
       "at": {"mapId": "town", "cell": [103, 20]},
       "hours": [19, 22.5]
+    },
+    {
+      "id": "verdict",
+      "do": "talk",
+      "with": "auberon",
+      "days": 1,
+      "text": "Tell Master Auberon what you thought of it",
+      "hint": "He is before the playhouse, in the morning, not waiting for you. He says he can take the truth.",
+      "lines": ["The truth, now. I can take the truth. I've brought something to hold on to. (It's the goose.) Was it GOOD?"],
+      "choices": [
+        {
+          "id": "great",
+          "label": "It was magnificent",
+          "line": "I KNEW it. (He kisses the goose.) Then I'll put the sighs back in! All of them! I'd cut forty sighs!"
+        },
+        {
+          "id": "long",
+          "label": "It was too long",
+          "line": "Too... (He sits down, a little at a time.) It's the sighs. Those were MY sighs. ...No, no. I asked."
+        }
+      ]
     }
   ],
   "talk": {

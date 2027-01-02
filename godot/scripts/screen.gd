@@ -154,7 +154,9 @@ func _reads_at_once() -> bool:
 func _closes_on(event: InputEvent) -> bool:
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu"):
 		return true
-	return closing_actions.any(func(action: StringName) -> bool: return event.is_action_pressed(action))
+	# A pad has the dock's button for most pages' own key, and their key lines say so.
+	return closing_actions.any(func(action: StringName) -> bool: return event.is_action_pressed(action) \
+			or event.is_action_pressed("dock_menu") and Controls.PAD_NAMES.get(action) == Controls.PAD_NAMES["dock_menu"])
 
 
 ## `screen` opened from this one: its child a layer over it, so the keys are

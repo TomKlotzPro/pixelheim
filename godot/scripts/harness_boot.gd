@@ -201,6 +201,12 @@ static func before_first_map(flags: HarnessFlags) -> void:
 			if project_id not in done:
 				done.append(project_id)
 		GameState.settlement.projects.assign(done)
+	# `--expanded town_shop`: those businesses the hero's, their wing built.
+	for map_id: String in flags.list("--expanded"):
+		if map_id not in GameState.settlement.properties:
+			GameState.settlement.properties.append(map_id)
+		if not GameState.holdings.grown(map_id):
+			GameState.holdings.investments()["expansions"].append(map_id)
 	# The crown's realm (Realm): camps free, the company sent out on the first day
 	# (`goblins:today`: just now), places joined (`saltmere:owed` for a promise
 	# not yet kept).
@@ -252,6 +258,12 @@ static func before_first_map(flags: HarnessFlags) -> void:
 		var minute := int(hour[0]) * 60 + int(hour[1])
 		GameState.world.steps = Gathering.day_of(GameState.world.steps) * DayNight.DAY_CYCLE_STEPS \
 			+ fposmod(float(minute - DayNight.MORNING_MINUTE), float(DayNight.DAY_CYCLE_STEPS))
+	# `--own town_shop,town_smith:1`: those deeds held, four days of rent in each
+	# till, or so many (PIX-178).
+	for deed: String in flags.list("--own"):
+		GameState.settlement.properties.append(deed.get_slice(":", 0))
+		var days := int(deed.get_slice(":", 1)) if ":" in deed else 4
+		(GameState.holdings.investments().get_or_add("tills", {}) as Dictionary)[deed.get_slice(":", 0)] = {"gold": 0, "earned": 900, "at": GameState.holdings.steps_now() - int(Town.bank("daySteps")) * days}
 	if flags.value("--sent").ends_with(":today"):
 		GameState.settlement.realm["out"]["since"] = int(GameState.world.steps)
 	# `--folk-at villager_ana@16,26` (PIX-692): that villager still on that

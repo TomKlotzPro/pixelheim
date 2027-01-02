@@ -21,8 +21,9 @@ func _stand_in(map_id: String) -> void:
 
 func test_stock_matches_the_web() -> void:
 	var expected := {
-		"odo@1": "bread,cheese_wheel,apple,dried_meat,tin_lantern",
-		"odo@3": "bread,cheese_wheel,apple,dried_meat,tin_lantern",
+		# The pelts a hero who never fights buys for Hilda's forge (v0.535).
+		"odo@1": "bread,cheese_wheel,apple,dried_meat,tin_lantern,wolf_pelt",
+		"odo@3": "bread,cheese_wheel,apple,dried_meat,tin_lantern,wolf_pelt",
 		"smith@1": "rusty_sword,hunting_bow,traveler_cloak,wool_gloves,worn_boots",
 		# Each class finds its first tier at the third stage (PIX-294): a
 		# weapon for its stat and a charm for its neck.
@@ -49,7 +50,7 @@ func test_every_shop_only_stocks_its_own_trade_and_never_shrinks() -> void:
 func test_sell_prices_match_the_web() -> void:
 	var expected := {
 		"forest_herb/odo/1": 3, "forest_herb/alchemist/1": 6, "forest_herb/alchemist/4": 7,
-		"potion_hp/odo/1": 12, "potion_hp/odo/4": 15, "wolf_pelt/alchemist/4": 48,
+		"potion_hp/odo/1": 12, "potion_hp/odo/4": 15, "wolf_pelt/alchemist/4": 28,
 		"bread/smith/4": 2, "iron_sword/smith/1": 36, "iron_sword/smith/4": 43, "iron_sword/odo/4": 36,
 	}
 	for key: String in expected:

@@ -1,9 +1,8 @@
 # One of a kind (Uniques): its flows, as in tools/flows.txt.
 # Out of its chest it rises as a keepsake, named, with what it does under its name.
 unique-chest | --map overworld --at 4,13 --day 3 --hour 11:00 --seen maren_tin --keys w,e --wait 1.6 --lang en | loot=.*kept supper_sword floats=Supper Sword.* | loot quest
-# At a counter it is sold on the second E alone.
-unique-sell-asks | --map town_smith --wear supper_sword,iron_sword shop --tab 1 --keys w,e overflow --lang fr | open=shop_screen gold=500 overflow=0 | rooms trade screen
-unique-sell | --map town_smith --wear supper_sword,iron_sword shop --tab 1 --keys w,e,e | open=shop_screen gold=728 | rooms trade screen
+# No counter takes it: E sells the sword the hero began with, and then there is nothing left to sell.
+unique-never-sold | --map town_smith --wear supper_sword,iron_sword shop --tab 1 --keys w,e,e overflow --lang fr | open=shop_screen gold=509 overflow=0 | rooms trade screen
 # One lying in the open is itself, not a pouch: a sword still in its stone.
 unique-stone | --map overworld --at 6,54 --day 3 --hour 11:00 --seen maren_tin --keys a,e --wait 1.6 --lang en | loot=.*kept pulled_stone floats=Pulled Stone.* | loot quest
 # Handed over for a quest, it rises over the hero as one out of a chest does.

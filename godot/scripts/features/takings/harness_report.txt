@@ -1,0 +1,4 @@
+# The takings' report fields: `field | says`, as the core's
+# (scripts/harness_fields/), by name; each field's function is
+# `field_<name>(report)` in feature.gd.
+takings | Prudence's round of the hero's tills (Takings): what she is at, in which look (unseen while she is in at a door), the doors she has called at, what is in her bag and on the doormat, how many purses she has brought and what she said last: gives town_shop as prudence_laden; called at bank town_shop; bag 286; mat 0; brought 2: 286. All there.

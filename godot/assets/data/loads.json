@@ -1,9 +1,9 @@
 {
-  "about": "What doesn't fit in the satchel, and is carried on the back for pay (Loads). `count` of them stand on the square each morning, on the cells of `spots`, left to right. A kind: how it is carried, said in a handful of words (`how`), what chips it (`breaks`: a roll, a blow, a fall in a fight, a swing into something) and the share of its pay a chip costs (`loses`), the pace it leaves the hero (`pace`), whether it cools by the step, what it gets down for (`likes`: kinds of ground). A load: what it is (`thing`: loads.png's), its kind, who sends it and whom it is for, what the book says of it (`says`), the word pinned to it (`line`), what it pays at the Hamlet (`pays`, and `grows` of that more an age, as what a fighter earns does: so walking pays about half of it, and more with something to sell on the same road; `far`: near 25 to 40, the next region 60 to 90, far 120 to 180, over the sea 250), what is said as it arrives whole or the worse for the road (`whole`, `hurt`), the noise it makes (`word`, `sound`), what is in it if it is opened (`inside`), what they say on the way (`talk`), the cells of the shortest walk there (`walk`, for what cools), the one it comes after (`after`), and where it stands for good (`stays`), not for the day.",
+  "about": "What doesn't fit in the satchel, and is carried on the back for pay (Loads). `count` of them stand on the square each morning, on the cells of `spots`, left to right. A kind: how it is carried, said in a handful of words (`how`), what chips it (`breaks`: a roll, a blow, a fall in a fight, a swing into something) and the share of its pay a chip costs (`loses`), the pace it leaves the hero (`pace`), whether it cools by the step, what it gets down for (`likes`: kinds of ground). A load: what it is (`thing`: loads.png's), its kind, who sends it and whom it is for, what the book says of it (`says`), the word pinned to it (`line`), what it pays at the Hamlet (`pays`, and `grows` of that more an age, as what a fighter earns does: so walking pays about half of it, and more with something to sell on the same road; `far`: near 25 to 40, the next region 60 to 90, far 120 to 180, over the sea 250), what is said as it arrives whole or the worse for the road (`whole`, `hurt`), the noise it makes (`word`, `sound`), what is in it if it is opened (`inside`) and what Rook says of it, who buys it if it is kept (`fence`; what that weighs is pebbles.json's `parcel:<id>`), what they say on the way (`talk`), the cells of the shortest walk there (`walk`, for what cools), the one it comes after (`after`), and where it stands for good (`stays`), not for the day.",
   "count": 3,
   "spots": [[48, 21], [50, 22], [52, 22]],
   "grows": 1.2,
-  "waits": "For %s, %s. %d gold and a thanks.",
+  "waits": "For %s, %s. %d gold and a thank-you.",
   "full": "Your back is taken. One at a time.",
   "road": "Not with this on your back. It goes by the road: that's what they pay for.",
   "lost": "It was heavier to leave than to carry. It's on your back again.",
@@ -125,7 +125,8 @@
       "whole": "Not opened! That's ten crowns I owe Vex. I had such hopes of you.",
       "hurt": "Opened. That's ten crowns Vex owes me. One can count on you.",
       "inside": "(A smaller box. On it, in the same hand: \"There. Now somebody has lost.\")",
-      "sound": "chest_open"
+      "sound": "chest_open",
+      "fence": "(He opens it. He opens the one inside it.) There's nobody in here but a joke. ...I'll take it. It's a good joke."
     },
     {
       "id": "bust",
@@ -303,6 +304,22 @@
       "sound": "crystal"
     },
     {
+      "id": "fares",
+      "thing": "locked",
+      "kind": "sealed",
+      "from": "innkeeper",
+      "to": "mire_pike",
+      "far": "next",
+      "pays": 70,
+      "says": "Carry Sela's box to Old Pike",
+      "line": "For Old Pike, and he's to open it himself. Nobody ever sends him anything. Tell him which way up.",
+      "whole": "Nobody's been in it. (He counts.) Eleven fares. Paid ahead. ...I'd better see to the oars.",
+      "hurt": "Somebody's had the lid up. It's all here. Eleven fares, paid ahead. ...You counted them as well, did you?",
+      "inside": "(A woollen hat, a lamp, and eleven fares for the ferry, paid ahead.)",
+      "sound": "chest_open",
+      "fence": "A hat, a lamp, a few coins. You can tell how much you're missed by how a box is packed. ...I said no questions. That wasn't one."
+    },
+    {
       "id": "truffler",
       "thing": "piglet",
       "kind": "alive",
@@ -360,7 +377,8 @@
       "whole": "Nobody opened it? On THIS road? I'm nearly hurt for them.",
       "hurt": "You opened it? Good. I'm not allowed to. What's in it?",
       "inside": "(Nineteen keys, and a note: \"One of these opens the box.\")",
-      "sound": "chest_open"
+      "sound": "chest_open",
+      "fence": "Nineteen keys. I don't ask what they open. I'll go round and find out."
     },
     {
       "id": "bed",
@@ -375,6 +393,22 @@
       "whole": "One mattress. I'll draw lots for it. I'll draw them myself.",
       "hurt": "It's been through a hedge. It's still softer than a Tuesday.",
       "sound": "cheese_thud"
+    },
+    {
+      "id": "boots",
+      "thing": "locked",
+      "kind": "sealed",
+      "from": "smith",
+      "to": "mines_garrick",
+      "far": "far",
+      "pays": 140,
+      "says": "Carry Hilda's box to Garrick",
+      "line": "It's for Garrick. It's locked because I don't wish to discuss it.",
+      "whole": "(He opens it. He shuts it. He opens it again.) ...Tell her they fit. I've not tried them on. Tell her.",
+      "hurt": "It's been opened. So you've seen. ...You'll say nothing. I'd say nothing, if I were you.",
+      "inside": "(A pair of boots, size eleven. A note: \"Yours let the water in. I noticed. H.\")",
+      "sound": "chest_open",
+      "fence": "Size eleven. I'm a nine. I'll stand further in. ...There's a note. I'm not reading the note. You read the note."
     },
     {
       "id": "frontdoor",
@@ -473,5 +507,7 @@
       "walk": 140,
       "sound": "cheese_thud"
     }
-  ]
+  ],
+  "kept": "Yours now, then. Rook, at Saltmere, buys a box and never asks.",
+  "fenced": "Sell the box to Rook, at Saltmere"
 }
