@@ -7,7 +7,7 @@
     {"tier": 4, "name": "City", "blurb": "A city, with full houses and flowers nobody asked for.", "brings": "flowers, and 20% more for all you sell"}
   ],
   "standings": {
-    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `late`: what he says to somebody named before there was anything to hand over. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it, in a `word` on the ladder and in a line beside it (`gives`); whoever has the power asks Standing.may.",
+    "about": "What Pixelheim calls the courier (Standing): a name the village gives, never taken, higher as it grows (`town`, its age) and as the hero's house does (`house`, its size, 0 for none), both. It is told on the square, before whoever is about: `said`, the plate; `word`, the mayor's, which says what the next one asks. Then he hands over the `thing` (`art`, things' named_...; it hangs at their home ever after, interiors.json), and one sentence says what it `lets` them do. `late`: what he says to somebody named before there was anything to hand over. `housed`, his to a hero whose castle already stands (the three deeds signed in one go): Odo's plan is no news to them. `name` is said mid-sentence, on the Stats page. `powers`: what each name gives, from the one it comes with (`rank`, the list's place; 5 the crown, 6 a country), and how the book says it, in a `word` on the ladder and in a line beside it (`gives`); whoever has the power asks Standing.may. `parting`: what a few of those who came to the square say as they go, after a name or anything else told there.",
     "square": {
       "mayor": [40, 26],
       "hero": [40, 28],
@@ -71,7 +71,13 @@
       {"id": "places", "rank": 5, "word": "Places", "gives": "Places that ask to join you."},
       {"id": "army", "rank": 6, "word": "Army", "gives": "A flag, a name, and everybody under it."}
     ],
-    "late": {"said": "You're owed something.", "word": "Mayor Aldric: \"I gave you a name and forgot what goes with it. It was in my other coat.\""}
+    "late": {"said": "You're owed something.", "word": "Mayor Aldric: \"I gave you a name and forgot what goes with it. It was in my other coat.\""},
+    "parting": [
+      "I'm not crying. It's the wind.",
+      "My mother will want to hear all of this.",
+      "Right. Back to work, then.",
+      "I'll tell whoever missed it. At length."
+    ]
   },
   "ages": [
     {
