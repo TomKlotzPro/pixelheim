@@ -31,8 +31,8 @@ func test_three_a_day_then_tomorrow() -> void:
 	var state := _village(1)
 	state.hero.level = 8
 	var had: int = state.hero.xp
-	assert_eq(Practice.finish(Afternoons.GOOD, state), Practice.xp(Afternoons.GOOD, 8))
-	assert_eq(state.hero.xp - had, Practice.xp(Afternoons.GOOD, 8))
+	assert_eq(Practice.finish(Afternoons.POOR, state), Practice.xp(Afternoons.POOR, 8))
+	assert_eq(state.hero.xp - had, Practice.xp(Afternoons.POOR, 8))
 	assert_gt(Practice.xp(Afternoons.SUPERB, 8), Practice.xp(Afternoons.POOR, 8))
 	for i in int(Practice.rules()["aDay"]) - 1:
 		assert_false(Practice.enough(state))
