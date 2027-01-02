@@ -6493,6 +6493,10 @@ msgid "A fallen ruler wakes in their own castle bed; the grown dragon lies by th
 msgstr ""
 
 #: assets/data/changelog.json
+msgid "A field you have mown stays mown when you come back to your game, and the trades sound as they were meant to, each stroke at its own pitch"
+msgstr ""
+
+#: assets/data/changelog.json
 msgid "A fight under the Deepwood's trees reads clearly, Old Greymaw and the Seam Warden look like themselves from behind, the Frostgate meets the Reach without a ruled line, and you can step along Sela's tent"
 msgstr ""
 
