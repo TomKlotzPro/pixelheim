@@ -147,11 +147,11 @@ def sea(seed, line=58):
 
 
 def by_night(im, *lit):
-    """`im` after dark: a cold tint over all of it, then what shines (family, piece, x, foot, its frame, flipped) as bright as it is, the tone round it warmed."""
+    """`im` after dark: a cold tint over all of it, then what shines: the ground round a lamp (x, y, how far), a piece's own lights (family, piece, x, foot)."""
     out = tinted(im, DARK)
     for x, y, r in [one for one in lit if len(one) == 3]:
         for k, by in ((1.0, (0.66, 0.6, 0.74)), (0.68, (0.9, 0.78, 0.74)), (0.4, (1.06, 0.94, 0.74))):
-            mask = Image.new('L', im.size, 0); ImageDraw.Draw(mask).ellipse([x - r * k, y - r * k * 0.72, x + r * k, y + r * k * 0.72], fill=255); out.paste(tinted(im, by), (0, 0), mask)
+            mask = Image.new('L', im.size, 0); ImageDraw.Draw(mask).ellipse([x - r * k, y - r * k * 0.72, x + r * k, y + r * k * 0.72], fill=255); mask.paste(0, (0, 0, W, 79)); out.paste(tinted(im, by), (0, 0), mask)
     for one in [one for one in lit if len(one) > 3]:
         what = cut(one[0], one[1], lit=True); laid(out, what, one[2] - what.width // 2, one[3] - what.height)
     return out
@@ -288,11 +288,11 @@ def garrick():
     put(im, 'headframe', 'heap', 118, 116); put(im, 'headframe', 'tub_full', 86, 118); who(im, 'garrick', 140, 116); put(im, 'things', 'lantern_3', 252, 114); return im
 
 
-def mirelle():
+def pike():
     im = Image.new('RGBA', (W, H)); bands(im, GREY, 0, 62, 88); ridge(im, hx('6d8f86'), hx('86a696'), 54, 7, 6, 66); w = [hx(c) for c in PAINTBOX['fen']]; rect(im, 0, 62, W, H - 62, w[3]); rnd = random.Random(4)
     for _ in range(60): rect(im, rnd.randrange(W), rnd.randrange(64, H), rnd.randrange(10, 44), 1, rnd.choice([w[2], w[4], w[2]]))
     put(im, 'houses_hubs', 'stilt_hut', 54, 104, shaded=False); put(im, 'houses_hubs', 'stilt_hut', 224, 86, shaded=False); [put(im, 'nature', n, x, y, shaded=False) for n, x, y in (('reed_3_wet', 104, 92), ('reed_4_wet', 116, 98), ('reed_3_wet', 186, 120), ('reed_4_wet', 252, 116), ('mire_2', 8, 88))]
-    figure(im, 'beasts', 'heron', 128, 90, shaded=False); put(im, 'things', 'boat', 158, 112, shaded=False); who(im, 'mirelle', 158, 106); figure(im, 'beasts', 'frog', 92, 116, shaded=False); return im
+    figure(im, 'beasts', 'heron', 128, 90, shaded=False); put(im, 'things', 'boat', 158, 112, shaded=False); who(im, 'pike', 158, 106); figure(im, 'beasts', 'frog', 92, 116, shaded=False); return im
 
 
 def keep():
@@ -306,10 +306,10 @@ def dance():
     stars(out, 24, 14, 5); return out
 
 
-def aske():
+def frost():
     im = painted('ui/opening/6a/0', 20, 62); s = [hx(c) for c in PAINTBOX['snow']]; ridge(im, s[1], s[2], 88, 4, 3); house = tinted(cut('houses_hubs', 'frost_house'), (0.62, 0.64, 0.9)); laid(im, house, 26, 14)
     laid(im, cut('houses_hubs', 'frost_house', lit=True), 26, 14)
-    laid(im, tinted(cut('year', 'year_snowman'), (0.8, 0.82, 0.98)), 146, 74); who(im, 'hermit', 196, 112); [laid(im, tinted(cut('nature', n), (0.55, 0.58, 0.85)), x, y) for n, x, y in (('snow_1', 222, 30), ('snow_2', 240, 36))]; return im
+    laid(im, tinted(cut('year', 'year_snowman'), (0.8, 0.82, 0.98)), 146, 74); who(im, 'linnea', 196, 112); [laid(im, tinted(cut('nature', n), (0.55, 0.58, 0.85)), x, y) for n, x, y in (('snow_1', 222, 30), ('snow_2', 240, 36))]; return im
 
 
 def fafnyr():
@@ -364,8 +364,8 @@ CARDS = {
     'vex': (vex, COLD, 'goose', 'blot', (232, 142)), 'nell': (nell, KRAFT, 'goose', 'blot', (232, 142)), 'hortense': (hortense, PAPER, 'goose', 'paw', (210, 148)), 'bakers': (bakers, PAPER, 'goose', 'flour', (200, 140)),
     'auberon': (auberon, WHITE, 'bell', 'feather', (218, 144)), 'gudrun': (gudrun, KRAFT, 'goose', 'thread', (64, 166)), 'tilly': (tilly, COLD, 'bell', 'soot', (238, 138)), 'osmund': (osmund, COLD, 'goose', 'drops', (200, 142)),
     'prudence': (prudence, WHITE, 'bell', 'coin', (246, 150)), 'bench': (bench, PAPER, 'goose', 'blot', (232, 142)), 'forge': (forge, KRAFT, 'far', 'soot', (238, 138)), 'brin': (brin, WHITE, 'fish', 'drops', (200, 142)),
-    'garrick': (garrick, KRAFT, 'pick', 'soot', (238, 138)), 'mirelle': (mirelle, PAPER, 'reed', 'drops', (200, 142)), 'keep': (keep, COLD, 'tower', 'wax', (246, 148)), 'dance': (dance, PAPER, 'bell', 'ring', (222, 138)),
-    'aske': (aske, COLD, 'flake', 'drops', (200, 142)), 'fafnyr': (fafnyr, PAPER, '', '', (0, 0)), 'snikt': (snikt, KRAFT, 'goose', 'cheese', (212, 142)), 'signe': (signe, WHITE, 'far', 'feather', (218, 144)),
+    'garrick': (garrick, KRAFT, 'pick', 'soot', (238, 138)), 'pike': (pike, PAPER, 'reed', 'drops', (200, 142)), 'keep': (keep, COLD, 'tower', 'wax', (246, 148)), 'dance': (dance, PAPER, 'bell', 'ring', (222, 138)),
+    'frost': (frost, COLD, 'flake', 'drops', (200, 142)), 'fafnyr': (fafnyr, PAPER, '', '', (0, 0)), 'snikt': (snikt, KRAFT, 'goose', 'cheese', (212, 142)), 'signe': (signe, WHITE, 'far', 'feather', (218, 144)),
     'constance': (constance, PAPER, 'far', 'wax', (246, 148)), 'agatha': (agatha, KRAFT, 'far', 'ring', (222, 138)), 'pip': (pip, PAPER, 'goose', 'goose', (196, 138)), 'maren': (maren, PAPER, 'bell', 'wax', (246, 148)),
 }
 
