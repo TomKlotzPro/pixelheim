@@ -142,9 +142,14 @@ static func hour(name: String, steps: float) -> float:
 	if name == LAMPS:
 		return Bells.night_start(steps)
 	if name == HOME:
-		return Bells.morning(steps)
+		return sunrise(steps)
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	return maxf(steps, (floorf(steps / day) + LATE) * day + HOURS[name])
+
+
+## The clock with the sun coming up over the Reach, the night of `steps` over.
+static func sunrise(steps: float) -> float:
+	return maxf(steps, (floorf(steps / DayNight.DAY_CYCLE_STEPS) + 0.965) * DayNight.DAY_CYCLE_STEPS)
 
 
 ## The next part begun, at its hour.

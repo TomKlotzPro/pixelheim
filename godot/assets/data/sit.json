@@ -1,5 +1,5 @@
 {
-  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `summit`: what little is said at the top. `rivets`: the collar's five in the order they were set, each with a line of its owner's own. `home`: the first words on the green. `next`: the Next line of each part.",
+  "about": "The evening nobody strikes a blow (Sit, features/sit/): asked of whoever has read all there is to read, on the evening the bells would ring. `asked`: Maren's words, the two answers and what she says to each. `doors`: each lamp of the evening, `who` stands by it, `at` their cell, `door` the cell its windows are nearest to, `way` how its light goes (`pinch`, `snuff`, `cover`, `blow`, `down`), and the one `line`. `clapper`: whoever holds the bell's, the first of `who` that lives in the village, and the `lamp` they have no hand for. `watch`: those who only stand in the dark, each with a word. `stars`: what is said under them. `given`: the lantern and the cheese. `passing`: words read along the way, each coming back at a cell of the mountain road. `road`: what is said as the road begins, and where it seems to end. `lastLamp`: Morvax at his door. `summit`: what little is said at the top. `rivets`: the collar's five in the order they were set, each with a line of its owner's own; `collar`: what is said over them, and as it comes off. `home`: the first words on the green. `next`: the Next line of each part.",
   "asked": {
     "lines": [
       "(Maren is standing under the bell with the rope in her hand. She isn't pulling it.)",
@@ -109,7 +109,8 @@
     "how": "(Put the lamp down, and the cheese. Then sit.)",
     "still": "(Don't move.)",
     "gone": "(Too quick. He's back by his stone, watching you sideways. Sit down again. He has all night.)",
-    "good": "(It was the good one.)"
+    "good": "(It was the good one.)",
+    "shoulder": "(He looks at you, and at the sky, and then he lowers a shoulder.)"
   },
   "rivets": [
     {"who": "Oskar", "line": "\"Keep it till I'm home.\""},
@@ -118,7 +119,11 @@
     {"who": "Morvax", "line": "\"Let her think I'm dead. It's kinder.\""},
     {"who": "Maren", "line": "\"Nobody's angry. I'm angry, but come home anyway.\""}
   ],
-  "collar": "It comes away. It takes both your arms, and then it takes your knees. He wore it for a hundred years.",
+  "collar": {
+    "how": "(Hold on, and feel for it. Let go when it gives.)",
+    "eye": "(He has opened his eye. You wait, the two of you, until he shuts it.)",
+    "off": "(It takes both your arms, and then it takes your knees. He wore it for a hundred years.)"
+  },
   "home": {
     "first": ["villager_bram", "...Well? Did he like it?"],
     "last": [

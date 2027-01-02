@@ -24,7 +24,11 @@ const COMES_CLOSER_S := 7.0
 ## How far off the ground he goes when somebody moves.
 const STARTLED := 58.0
 
+## How long the day takes to come, once he is free.
+const DAWN_S := 11.0
+
 var _beast: SitBeast
+var _collar: SitRivets
 var _load: SitLoad
 var _lamp: Node2D
 var _cheese: Sprite2D
@@ -296,7 +300,35 @@ func _to_the_collar() -> void:
 	busy = true
 	words.hush()
 	Sit.begin(GameState, Sit.RIVETS)
-	await wait(0.2)
+	_collar = SitRivets.new()
+	_collar.words = words
+	add_child(_collar)
+	await _collar.done
+	_collar.queue_free()
+	_collar = null
+	_free()
+
+
+## Nothing holds him, and it is getting light. He finds that out a little at a
+## time; then there is a shoulder, low enough to climb on.
+func _free() -> void:
+	_beast.freed()
+	_beast.rests("lain_free", true, 0.34)
+	var off := WorldArt.sprite("story", "collar_open")
+	off.position = _beast.position + Vector2(-52, 15)
+	world.view.actors.add_child(off)
+	off.add_to_group("decor")
+	var day := create_tween()
+	day.tween_property(GameState.world, "steps", Sit.sunrise(GameState.world.steps), 0.5 if still() else DAWN_S)
+	await wait(3.2)
+	await _beast.plays_out("wakes_free", true, 0.2)
+	await wait(1.4)
+	_look(WIDE, world.camera_rig.far(), 7.0)
+	await _beast.plays_out("rises_free", true, 0.17)
+	_beast.rests("stretch_free", true, 0.34)
+	await wait(5.4)
+	await words.say(Sit.doc()["summit"]["shoulder"], true)
+	SitFeature.go(world, Sit.HOME)
 
 
 func lead() -> Dictionary:
@@ -304,4 +336,6 @@ func lead() -> Dictionary:
 
 
 func says() -> String:
+	if _collar != null:
+		return "rivets:" + _collar.says()
 	return "summit:%s,%s,%s%s" % ["lamp" if _lamp != null else "dark", "cheese" if _cheese != null else "whole", "sits" if _seat != null else "stands", "," + _he + ":" + _beast.play]
