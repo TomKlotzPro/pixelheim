@@ -357,12 +357,16 @@
    4
   ],
   "shop/pip.png": [
-   1,
-   1
+   2,
+   2
   ],
   "shop/pip_on.png": [
-   3,
-   3
+   2,
+   2
+  ],
+  "shop/more.png": [
+   2,
+   1
   ],
   "shop/plus.png": [
    2,

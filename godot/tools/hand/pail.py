@@ -1,5 +1,6 @@
 """The pail the courier carries water in on the nights the village burns: a strip of the ways it hangs and swings, and where
 each of the rig's columns has it (hero.json's `pail`: the fist's place and the frame, with water in it or without).
+Scrubbed pale, as a pail is: it is seen on those nights alone, on brown earth under a red sky.
 
 The fist's four pixels are left clear, as in arms.py. It is drawn over the hero; from behind, it goes over their head and away.
 """
@@ -7,7 +8,7 @@ import rig
 from kit import *
 
 W, H, FIST = 16, 16, (7, 2)  # a frame, and where the fist's upper left pixel lies in it
-KEY = {'b': C('iron', 3), 'l': C('timber', 5), 'L': C('timber', 4), 'o': C('timber', 3), 'd': C('timber', 2), 'D': C('timber', 1), 'x': C('timber', 0),
+KEY = {'b': C('iron', 3), 'l': C('pale', 5), 'L': C('pale', 4), 'o': C('pale', 3), 'd': C('pale', 2), 'D': C('pale', 1), 'x': C('timber', 0),
        'i': C('iron', 2), 'I': C('iron', 3), 'j': C('iron', 1), 'w': C('water', 3), 'W': C('water', 5), 'v': C('water', 2)}
 HUNG = ['.....bwWwwb.....', '....LwWwwwwd....', '....lLLLoood....', '....LloLoodD....', '....iIiiijjj....', '.....LooodD.....', '.....oooddD.....']
 DRY = ['.....bxxxxb.....', '....LxxxDDDd....', '....lLLLoood....', '....LloLoodD....', '....iIiiijjj....', '.....LooodD.....', '.....oooddD.....']
