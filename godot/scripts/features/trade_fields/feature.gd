@@ -224,5 +224,5 @@ func field_mown(report: HarnessReport) -> String:
 		return ""
 	for screen: Node in report.world.get_children():
 		if screen is ReapingScreen and not screen.is_queued_for_deletion():
-			return "%d of %d down, %d lost, beat %.1f%s" % [mini(screen.cut, Reaping.ROW), Reaping.ROW, screen.lost, screen.beat, ", hers stands" if screen.nest_stands else ""]
+			return "%d of %d down, %d lost, beat %.1f, nest %s" % [mini(screen.cut, Reaping.ROW), Reaping.ROW, screen.lost, screen.beat, screen.nest_stands]
 	return _went if _went != "" else Reaping.look(Reaping.on_map(report.world.map.id)[0]["id"], GameState.world.mown, _today())

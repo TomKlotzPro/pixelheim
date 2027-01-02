@@ -96,7 +96,7 @@ static func beat_after(beat: float, phase: float) -> float:
 ## Which swing of the row the quail lives under that day: never the first ones, nor the last,
 ## which have the village behind them.
 static func tuft(today: int) -> int:
-	return 3 + absi(hash("quail %d" % today)) % 4
+	return 3 + absi(hash("quail" + str(today))) % 4
 
 
 static func grade(lost: int, nest_stands: bool) -> int:

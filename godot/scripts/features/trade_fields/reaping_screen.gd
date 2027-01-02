@@ -76,12 +76,17 @@ func _open() -> void:
 	_put_on(_scene)
 	var shade := ShaderMaterial.new()
 	shade.shader = WORN
-	shade.set_shader_parameter("drawn", PackedColorArray(DRAWN.map(func(tone: String) -> Color: return Color(tone))))
-	shade.set_shader_parameter("worn", HeroArt.arm(GameState.upkeep.hero_clad()))
+	shade.set_shader_parameter("drawn", _tones(DRAWN))
+	shade.set_shader_parameter("worn", _tones(HeroArt.arm(GameState.upkeep.hero_clad())))
 	_ours.material = shade
 	_ours.draw.connect(_draw_scythe)
 	_put_on(_ours)
 	say(_says("pace"), 4.0)
+
+
+## As the screen shows them, whatever canvas they are drawn on (linear.gdshaderinc).
+static func _tones(of: Variant) -> PackedVector3Array:
+	return PackedVector3Array(Array(of).map(func(tone: Variant) -> Vector3: return Vector3(Color(tone).r, Color(tone).g, Color(tone).b)))
 
 
 static func _says(which: String) -> String:
