@@ -9,7 +9,9 @@ extends Control
 ## chosen: `cover`): the page they were chosen on is gone, and the table it
 ## lay on stays till the world is there, dark but for a storm lantern swaying
 ## over the painting of the chapter the hero is in (ChapterScreen's plate),
-## its name under it. The frames go on meanwhile (a still picture before, a
+## its name under it. On the way to the title, in no story yet, no table lies
+## bare: the lantern alone in the dark the title's painting rises out of
+## (Tom: a brown screen between two places). The frames go on meanwhile (a still picture before, a
 ## third of a second at the gate and over half a second on Begin), so
 ## something has to say the game does too. By a door nothing shows for a wait
 ## shorter than `AFTER_S`: its own fade covers it. The Tin Lantern is the
@@ -32,6 +34,10 @@ const HIGH := 80.0
 const TIED := 190.0
 const CORD := 214.0
 const SWAY := 0.13
+## How much longer the cord is where nothing lies under it (on the way to the
+## title), and how far its light goes there.
+const LONE := 190.0
+const LONE_LIGHT := 260
 const SWAY_S := 2.6
 const FLAME := 40.0
 const PLATE_Y := 158.0
@@ -83,9 +89,12 @@ static func cover(tree: SceneTree, rise: float) -> Loading:
 	loading._table.color = UiStyle.NIGHT
 	loading._table.size = loading.size
 	loading._table.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Where the screens' own table lies, so nothing shifts as one gives way
-	# to the other.
-	UiStyle.lay_table(loading._table, ((loading.size - TitleScreen.VIEW) / 2.0).round())
+	if GameState.title_seen:
+		# Where the screens' own table lies, so nothing shifts as one gives
+		# way to the other.
+		UiStyle.lay_table(loading._table, ((loading.size - TitleScreen.VIEW) / 2.0).round())
+	else:
+		loading._table.color = Iris.DARK
 	loading.add_child(loading._table)
 	layer.add_child(loading)
 	tree.root.add_child(layer)
@@ -135,8 +144,8 @@ func _hang(lantern: Texture2D, light: Texture2D, flame: Vector2) -> void:
 ## name.
 func _light_table() -> void:
 	_light.shader = preload("res://shaders/lamplight.gdshader")
-	_table.material = _light
 	if GameState.title_seen:
+		_table.material = _light
 		var number := MainQuest.chapter_at(GameState.progression, GameState.settlement)
 		var plate := Book.drawn(ChapterScreen.plate_of(mini(number, MainQuest.chapters().size())), Vector2.ZERO)
 		plate.position = Vector2(roundf((size.x - plate.size.x) / 2.0), _top() + PLATE_Y)
@@ -149,7 +158,7 @@ func _light_table() -> void:
 		_table.add_child(words)
 	_table.add_child(_hanging)
 	_hanging.draw.connect(_draw_cord)
-	_hang(Book.texture("lantern"), Lights.glow_texture(110, Lights.LAMP, 0.34, 7), Vector2(0, FLAME) * SCALE)
+	_hang(Book.texture("lantern"), Lights.glow_texture(110 if _table.material != null else LONE_LIGHT, Lights.LAMP, 0.34, 7 if _table.material != null else 16), Vector2(0, FLAME) * SCALE)
 	_sway(0.0)
 
 
@@ -161,7 +170,7 @@ func _top() -> float:
 ## The storm lantern `lean` from straight down, in whole pixels, its light
 ## with it; on a tall screen its cord is longer and it swings no wider.
 func _sway(lean: float) -> void:
-	var cord := CORD + _top()
+	var cord := CORD + _top() + (0.0 if _table.material != null else LONE)
 	_hanging.position = (Vector2(size.x / 2.0, -TIED) + Vector2(0, cord).rotated(lean * CORD / cord)).snapped(Vector2.ONE * SCALE)
 	_hanging.queue_redraw()
 	_light.set_shader_parameter("lamp", _hanging.position + Vector2(0, FLAME) * SCALE)
