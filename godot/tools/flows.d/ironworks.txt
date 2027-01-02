@@ -2,9 +2,12 @@
 # after tools/flows.txt as its own, a line each as in flows.txt. The furnace lets
 # its iron out once the hero is near, it cools, and far from there it waits; with
 # Reduce motion it lies half cooled; its founder takes the slag to the heap, and
-# stops for whoever stands on his rails; the road before it all is still walked.
+# stops for whoever stands on his rails; the road before it all is still walked,
+# and the fire is heard from it, never from across the valley.
 iron-runs | --map blackiron --at 45,20 --day 3 --hour 21:00 alone --wait 2 | map=blackiron casting=runs slag=stirs | travel night +blackiron*
 iron-cools | --map blackiron --at 45,20 --day 3 --hour 12:00 alone --tapped 20 --wait 1 | map=blackiron casting=cools | travel field +blackiron*
 iron-waits | --map blackiron --at 8,20 --day 3 --hour 12:00 alone --wait 2 | map=blackiron casting=cold slag=stirs | travel field +blackiron*
 iron-still | --map blackiron --at 45,20 --day 3 --hour 12:00 alone still --wait 2 | map=blackiron casting=cools slag=stirs | travel field +blackiron*
+iron-heard | --map blackiron --at 45,20 | map=blackiron heard=furnace 0\.0 | travel field +blackiron*
+iron-far | --map blackiron --at 33,20 | map=blackiron heard=((?!furnace).)* | travel field +blackiron*
 slag-goes | --map blackiron --at 46,21 --day 3 --hour 21:00 alone --wait 13 | map=blackiron slag=[dt][a-z]+ | travel night +blackiron*

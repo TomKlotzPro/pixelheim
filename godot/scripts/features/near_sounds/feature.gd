@@ -5,8 +5,8 @@ extends Feature
 ## the sea against the jetty's piles and the moored boats' creak, cloth
 ## flapping in the wind, louder as it rises, the faint crackle of a stead's
 ## ember close by, the birds or the crickets of a cave's garden, and at
-## Blackiron the great wheel, that groans as it turns, and the ore cart on its
-## rails. Each is its event's loop from the packs
+## Blackiron the great wheel, that groans as it turns, the ore cart on its
+## rails and the furnace, day and night. Each is its event's loop from the packs
 ## (Sound.near: audio.json's "near", its reach in cells) on a positional
 ## player at the nearest such piece within reach, panned and fading with
 ## the distance from the hero (the Player's AudioListener2D, PIX-593), in
@@ -17,7 +17,7 @@ extends Feature
 ## flows in tools/flows.d/near_sounds.txt.
 
 ## What is heard, in audio.json's "near"'s order.
-const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders", "garden_day", "garden_night", "wheel", "cart"]
+const KINDS: Array[String] = ["piles", "boats", "cloth", "cinders", "garden_day", "garden_night", "wheel", "cart", "furnace"]
 ## Cloth in the everyday wind, under its level in a gale's (wind 1 +
 ## Weather.STORM_WIND, its family's level): a flutter, never a loop that
 ## covers the place.
@@ -93,6 +93,8 @@ static func level_of(world: World, kind: String) -> Variant:
 		"cart":
 			var cart := PitShift.of(world.view, PitShift.CART) as PitCart
 			return 0.0 if cart != null and cart.rolls else null
+		"furnace":
+			return 0.0
 	return null
 
 
@@ -100,7 +102,8 @@ static func level_of(world: World, kind: String) -> Variant:
 ## piles (Jetty), its moored boats' hulls, every cloth hung in the wind
 ## (MapLayer.sway's "hung": a line's wash, a net, a banner, a tent's flap)
 ## each burnt stead's ember under its beam (AshRuins), a cave's garden
-## (RoofGarden: the birds come down to it) and the great wheel's winding house.
+## (RoofGarden: the birds come down to it), the great wheel's winding house and
+## the furnace's mouth (Ironworks).
 ## Found once a view, as it was built; the ore cart, wherever it has got to.
 static func spots(view: MapView, kind: String) -> Array[Vector2]:
 	if kind == "cart":
@@ -134,6 +137,9 @@ static func spots(view: MapView, kind: String) -> Array[Vector2]:
 				out.append(Vector2(falls.x, falls.y))
 		"wheel":
 			out.append(PitShift.FOOT)
+		"furnace":
+			if Ironworks.of(view) != null:
+				out.append(Ironworks.point("flame"))
 	found[kind] = out
 	view.set_meta("near_spots", found)
 	return out
