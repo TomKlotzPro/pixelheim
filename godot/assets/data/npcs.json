@@ -853,7 +853,7 @@
       "id": "settler_mira",
       "mapId": "town",
       "x": 10,
-      "y": 19,
+      "y": 18,
       "sprite": "mira",
       "name": "Mira the Weaver",
       "once": [
@@ -2160,7 +2160,7 @@
       "id": "guard_john",
       "mapId": "town",
       "x": 38,
-      "y": 8,
+      "y": 5,
       "sprite": "guard_john",
       "name": "Little John",
       "once": [
