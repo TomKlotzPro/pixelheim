@@ -58,6 +58,12 @@ static func left(progression: ProgressionState) -> Array[String]:
 	return out
 
 
+## How many of them the roads still hold, once her five letters are in the satchel
+## (the journal's count); 0 before, when a letter would pass for one.
+static func on_the_roads(progression: ProgressionState) -> int:
+	return left(progression).size() if Letters.satchel(progression).size() > Letters.all().size() else 0
+
+
 ## How many there are in all.
 static func all() -> int:
 	return Letters.all().size() + 1 + Letters.readings().size() + Remembers.traces().size()

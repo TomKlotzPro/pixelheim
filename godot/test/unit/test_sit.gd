@@ -28,6 +28,20 @@ func test_asked_only_of_whoever_has_read_it_all() -> void:
 	assert_eq(Sit.left(progression), ["letter_morvax"] as Array[String])
 
 
+func test_the_journal_counts_the_roads_and_never_a_letter() -> void:
+	var progression := ProgressionState.new()
+	_read(progression)
+	progression.story_seen.append(Letters.scene_id())
+	assert_eq(Sit.on_the_roads(progression), 0, "all read, nothing to count")
+	progression.story_seen.erase(Remembers.trace_id(Remembers.traces()[0]))
+	assert_eq(Sit.on_the_roads(progression), 1)
+	for letter: Dictionary in Letters.all() + [Letters.fifth_quest()]:
+		var kept: Dictionary = progression.quests[letter["id"]]
+		progression.quests.erase(letter["id"])
+		assert_eq(Sit.on_the_roads(progression), 0, "no count while %s is still to come" % letter["id"])
+		progression.quests[letter["id"]] = kept
+
+
 func test_told_to_ring_them_she_rings_them() -> void:
 	var progression := ProgressionState.new()
 	_read(progression)
