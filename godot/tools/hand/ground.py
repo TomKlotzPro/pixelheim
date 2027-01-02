@@ -39,7 +39,7 @@ CODES = {**PLAN, 'cliff': PLAN['grass'], 'trees': PLAN['grass'], **{w: PLAN['wat
 PAIRS = [('grass', 'dirt', 5.5), ('grass', 'sand', 4.5), ('grass', 'cliff', 0), ('grass', 'river', 4), ('sand', 'seawater-light', 4),
          ('seawater-light', 'seawater-medium', 0), ('seawater-medium', 'seawater-deep', 0), ('air', 'trees', 0)]
 
-LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool', 'minefield', 'underwood']
+LANDS = ['dry', 'dryish', 'grass', 'deepish', 'deep', 'peat', 'snowfield', 'ashfield', 'earth', 'rime', 'cinders', 'soil', 'pool', 'minefield', 'underwood', 'orefield', 'coalfield', 'ochrefield']
 MARKS = [C('plaster', 5), C('thatch', 5), C('thatch', 3), C('red', 2), C('lilac', 2), C('lilac', 1), C('flame', 0), C('flame', 2)]
 WHITE, GOLD, OCHRE, RED, LILAC, VIOLET, EMBER, FLARE = range(8, 16)
 STONES = [C('stone', t) for t in (1, 2, 3, 4, 5)] + [C('grass', 2), C('grass', 3), C('grass', 4)]

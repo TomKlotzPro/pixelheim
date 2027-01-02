@@ -1796,7 +1796,8 @@
       "wander": false,
       "lines": [
         "Blackiron's the best iron in the Reach and the worst place to dig it. Goblins in the upper shafts, something worse below.",
-        "Fifty years back five strangers came up this road for a cartload of black iron. Said it was for a seal. Paid in gold, too."
+        "Fifty years back five strangers came up this road for a cartload of black iron. Said it was for a seal. Paid in gold, too.",
+        "That furnace was burning before my grandfather was born. It has never gone out. Nobody wants to be the one on shift."
       ],
       "deedLines": {
         "outfit:blackiron": "Blackiron Plate, head to toe. That's our iron. Don't dent it. ...Dent it a bit. Shows it works.",
@@ -1832,7 +1833,8 @@
       "wander": true,
       "lines": [
         "Hilda in Pixelheim would kill for this ore. Bring her some and see her smile. Once a year, she smiles.",
-        "The stone golems have taken to the cart hall. Rails don't run themselves."
+        "The stone golems have taken to the cart hall. Rails don't run themselves.",
+        "That's our tree. There's a rota for watering it. There's a rota because we drowned the first one."
       ],
       "deedLines": {
         "choice:brann_goblin:hire": "Snikt borrowed my good pick and brought it back sharper. I don't know how I feel about that.",

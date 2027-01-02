@@ -158,7 +158,7 @@
           {
             "news": "A trestle at the miners' camp, ore laid out on it.",
             "line": "Brann calls it a shop. Dagny calls it a table.",
-            "pieces": [{"art": "ore_heap", "cell": [45, 23]}, {"art": "bench_ore", "cell": [38, 22]}]
+            "pieces": [{"art": "ore_heap", "cell": [36, 22]}, {"art": "bench_ore", "cell": [38, 22]}]
           },
           {
             "news": "A stall at the miners' camp, under an awning of its own.",

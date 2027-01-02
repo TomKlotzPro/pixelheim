@@ -160,6 +160,10 @@ PAINTBOX = {
     'underwood': ['16292a', '1f3a2c', '2b5239', '3f7446', '639b4f', 'a3c55f'],  # what grows in the dark between the trunks; its second tone is Woods.DEPTHS
     'russet':  ['3b2238', '5c2f3c', '86483c', 'ab6641', 'cb8c56', 'e6bd86'],  # the deer's summer coat (deer.py)
     'midnight': ['17173c', '222a5e', '323f86', '4e63ae', '8199d6', 'c3d3f2'],  # the sky a mage has cut a robe from (hero.py)
+    # what Blackiron's ground is stained with (ground.py): the red of the ore, the black of the coal, the ochre its pool leaves
+    'orefield': ['35203a', '572e3f', '784343', '99594b', 'b8775f', 'd5a181'],
+    'coalfield': ['1e1b30', '2c293d', '3d394b', '524e5e', '6f6b78', '96929a'],
+    'ochrefield': ['49323f', '735149', '9a7450', 'bb9661', 'd6b77f', 'eedbad'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there

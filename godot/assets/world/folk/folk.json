@@ -159,5 +159,6 @@
   "child_cape_plum": {"build": "child", "task": 4, "fps": 4, "stride": 4},
   "captain_sword_blue": {"build": "man", "task": 4, "fps": 4, "stride": 4},
   "captain_sword_green": {"build": "man", "task": 4, "fps": 4, "stride": 4},
-  "captain_sword_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4}
+  "captain_sword_plum": {"build": "man", "task": 4, "fps": 4, "stride": 4},
+  "pit_founder": {"build": "stout", "task": 4, "fps": 4, "stride": 4, "sit": 4, "chat": true}
 }

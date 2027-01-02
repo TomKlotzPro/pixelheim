@@ -23,6 +23,8 @@ const SMOKE := {
 	"camp": {"swell": 0.4, "soot": 0.0, "climb": 36},
 	"ruin": {"swell": 0.7, "soot": -0.5, "climb": 72},
 	"steam": {"swell": 0.6, "soot": -0.6, "climb": 24},
+	"kiln": {"swell": 1.2, "soot": 0.7, "climb": 64, "under": 0.7},
+	"furnace": {"swell": 2.2, "soot": 0.7, "climb": 104, "under": 1.0},
 }
 ## A waystation's ember lamp at night (PIX-322): the halo round its shard
 ## and its warmth pooled on the ground about its foot (from its cell's top
@@ -150,11 +152,13 @@ static func _plan_routes(view: MapView) -> void:
 ## under the moon. Held still with the clock under Reduce motion.
 static func add_smoke_thread(view: MapView, at: Vector2, look := "cottage") -> Sprite2D:
 	var own: Dictionary = SMOKE[look]
-	var climb := float(own["climb"]) + SMOKE_HEAD
-	var rect := Rect2(at - Vector2(SMOKE_LEFT, climb), Vector2(SMOKE_LEFT + SMOKE_RIGHT, climb + 2))
+	# (A furnace's goes as far out as it swells.)
+	var room := maxf(1.0, floorf(own["swell"]))
+	var climb := float(own["climb"]) + SMOKE_HEAD * room
+	var rect := Rect2(at - Vector2(SMOKE_LEFT * room, climb), Vector2((SMOKE_LEFT + SMOKE_RIGHT) * room, climb + 2))
 	return CampsLayer._fire_air(view, "", rect, preload("res://shaders/fire_smoke.gdshader"), 6, {
-		"source": Vector2(SMOKE_LEFT, climb), "head": SMOKE_HEAD, "seed": fposmod(at.x * 0.37 + at.y * 0.11, 9.7),
-		"swell": own["swell"], "soot": own["soot"],
+		"source": Vector2(SMOKE_LEFT * room, climb), "head": SMOKE_HEAD * room, "seed": fposmod(at.x * 0.37 + at.y * 0.11, 9.7),
+		"swell": own["swell"], "soot": own["soot"], "under": own.get("under", 0.0),
 	})
 
 
@@ -216,7 +220,8 @@ static func _decor_hamlet(view: MapView) -> void:
 				if piece.get("lamp", false):
 					# A wayside lamp (PIX-397): the town's street lamp, its foot,
 					# body and light, lit with them at night.
-					PropsLayer.add_puny_prop(view, MapProps.plan({cell: "lamp"})["props"][0])
+					var lamp: Dictionary = MapProps.plan({cell: "lamp"})["props"][0]
+					PropsLayer.add_puny_prop(view, lamp.merged({"look": piece["look"]}) if piece.has("look") else lamp)
 					continue
 				if not TentArt.about(art).is_empty():
 					# Mabel's at Greyhold (TentArt), hung and lit as the camps' are.

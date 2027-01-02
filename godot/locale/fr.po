@@ -31861,6 +31861,10 @@ msgid "That collar made two hinges. They're on the henhouse. (She nearly smiles.
 msgstr "Ce collier a donné deux gonds. Ils sont au poulailler. (Elle sourit presque.) Ils ne grincent pas."
 
 #: assets/data/npcs.json
+msgid "That furnace was burning before my grandfather was born. It has never gone out. Nobody wants to be the one on shift."
+msgstr "Ce fourneau brûlait avant la naissance de mon grand-père. Il ne s'est jamais éteint. Personne ne veut être de service ce jour-là."
+
+#: assets/data/npcs.json
 msgid "That green glass held a love potion once. I've rinsed it. Mostly."
 msgstr "Ce verre vert, c'était une fiole de philtre d'amour. Je l'ai rincée. Enfin, presque."
 
@@ -31903,6 +31907,10 @@ msgstr "Ça, c'est du marais. (Il tend une serviette, les yeux fermés.) C'est b
 #: assets/data/npcs.json
 msgid "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move."
 msgstr "C'est un matelas à moi, sous l'enclume. Il n'a jamais eu meilleur client. Ça ne ronfle pas, ça ne bouge pas."
+
+#: assets/data/npcs.json
+msgid "That's our tree. There's a rota for watering it. There's a rota because we drowned the first one."
+msgstr "C'est notre arbre. Il y a un tour d'arrosage. Il y a un tour parce qu'on a noyé le premier."
 
 #: assets/data/npcs.json
 msgid "The Frostgate's ours! Does that mean the snow's ours? Can we have some down here?"

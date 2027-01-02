@@ -31861,6 +31861,10 @@ msgid "That collar made two hinges. They're on the henhouse. (She nearly smiles.
 msgstr ""
 
 #: assets/data/npcs.json
+msgid "That furnace was burning before my grandfather was born. It has never gone out. Nobody wants to be the one on shift."
+msgstr ""
+
+#: assets/data/npcs.json
 msgid "That green glass held a love potion once. I've rinsed it. Mostly."
 msgstr ""
 
@@ -31902,6 +31906,10 @@ msgstr ""
 
 #: assets/data/npcs.json
 msgid "That's one of my mattresses under the anvil. Best guest it's ever had. Doesn't snore, doesn't move."
+msgstr ""
+
+#: assets/data/npcs.json
+msgid "That's our tree. There's a rota for watering it. There's a rota because we drowned the first one."
 msgstr ""
 
 #: assets/data/npcs.json

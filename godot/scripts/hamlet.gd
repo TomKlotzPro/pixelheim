@@ -135,6 +135,24 @@ const DRESSING := {
 		{"art": "forge_stack", "cell": Vector2i(2, 18)},
 		{"art": "slag", "cell": Vector2i(10, 17)},
 		{"art": "ore_cart", "cell": Vector2i(28, 15)},
+		# A lamp every few yards from the gate to the furnace, the doors and the
+		# mine: the shift walks it in the dark.
+		{"lamp": true, "cell": Vector2i(51, 29), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(46, 28), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(46, 23), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(37, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(29, 18), "look": "beam_left"},
+		{"lamp": true, "cell": Vector2i(14, 18), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(25, 13), "look": "beam"},
+		{"lamp": true, "cell": Vector2i(28, 10), "look": "beam_left"},
+		{"lamp": true, "cell": Vector2i(21, 25), "look": "beam_left"},
+		# What is the miners' own: their washing, their boots, and the one tree
+		# that took, watered by rota, which has a lamp to itself.
+		{"art": "pit_washing", "line": 3, "cell": Vector2i(9, 20)},
+		{"art": "pit_boots", "wall": true, "cell": Vector2i(20, 15)},
+		{"art": "pit_ring", "flat": true, "cell": Vector2i(24, 28)},
+		{"grows": "orchard_apple", "cell": Vector2i(25, 27)},
+		{"art": "pit_lamp", "lit": true, "cell": Vector2i(27, 27)},
 	],
 }
 ## Who holds a settlement, by map (PIX-399): `by` until the quest `until`
