@@ -16,3 +16,5 @@ brew-maren | --map town --town-tier 4 --day 3 --hour 11:00 --goods second_spring
 brew-master | --map town --town-tier 4 --day 4 --hour 08:00 --tale alchemy_3:judged --talk-to alchemist_vex --keys e,wait,e,wait,e,wait --wait 1 | tale=.*alchemy_3:told.* | trade town story
 brewed-before | --map town --at 40,27 --town-tier 4 --day 3 --hour 11:00 --wait 0.3 | brewed=hedge_low tree_black | trade town
 brewed-after | --map town --at 40,27 --town-tier 4 --day 3 --hour 11:00 --seen tale:alchemy_1,tale:alchemy_2,tale:alchemy_3 --wait 0.3 | brewed=bubbles hedge_mayor tree_flower | trade town
+brew-night | --map town --at 36,26 --town-tier 4 --day 5 --hour 14:00 --level 5 --potions night_in_a_bottle:2 --keys i,d,d,d,e,esc --wait 2 | day=6 open=none | trade town
+brew-swallowed | --map town --at 36,26 --town-tier 4 --day 5 --hour 14:00 --level 5 --potions borrowed_beard:2 --keys i,d,d,d,e,esc --wait 1 | open=none oddly=beard seen.* | trade town

@@ -136,10 +136,22 @@ def p_samphire(c):
 
 
 def p_moss(c):
-    for k in range(17):
-        x = 10 + k * 4.5; base = 88 + 6 * np.cos((x - 46) / 16); top = base - 24 - (k * 7) % 19
-        stem(c, curve((x, base), (x + 1.5, (base + top) / 2), (x + np.sin(k) * 4, top)), .6, .5, 'madder', (3, 3, 2)); c.fill(ellipse(c.h, c.w, x + np.sin(k) * 4, top - 1, 1.6, 2.6), 'flame', 1 + k % 3); c.dot(round(x + np.sin(k) * 4), round(top + 2), C('rust', 3))
-    tufts(c, ((16, 92, 13, 9), (34, 86, 14, 11), (54, 85, 15, 11), (74, 91, 13, 9), (25, 101, 14, 8), (46, 102, 16, 9), (66, 102, 14, 8)))
+    """Cushions nearly black, and the small coals it holds up, each nodding on its thread: too fine for a line round them."""
+    g = rng(11); back, front = ((22, 88, 15, 11), (44, 82, 18, 13), (68, 87, 16, 11)), ((14, 97, 11, 8), (33, 98, 15, 10), (56, 98, 16, 10), (77, 97, 12, 8))
+    def threads(n, low, high):
+        for k in range(n):
+            x = 9 + (k + .5) * 74 / n + g.integers(-2, 3); base = 92 - 9 * np.cos((x - 46) / 24); top = base - g.integers(low, high); way = 1 if k % 3 else -1
+            path = curve((x, base), (x - way, (base + top) / 2), (x + way, top - 3), (x + 4 * way, top)); [c.dot(round(px), round(py), C('rust', 2 + (i < 22))) for i, (px, py) in enumerate(path)]
+            tx, ty = round(x + 4 * way), round(top); t = 1 + k % 2; c.dot(tx, ty, C('flame', t)); c.dot(tx + way, ty + 1, C('flame', t)); c.dot(tx, ty + 1, C('flame', t + 1)); c.dot(tx + way, ty + 2, C('flame', 0)); c.dot(tx, ty + 2, C('flame', t))
+    def cushions(all_):
+        yy, xx = np.mgrid[0:c.h, 0:c.w]; part = Cel(c.w, c.h)
+        for x, y, rx, ry in all_:
+            m = ellipse(c.h, c.w, x, y, rx, ry); u = (xx - x) / rx * .6 + (yy - y) / ry; part.fill(m, 'mire', np.select([u < -.35, u < .35], (2, 1), 0))
+            for _ in range(int(rx * 2.6)):
+                a, r = g.uniform(0, 2 * np.pi), g.uniform(.1, .95); px, py = x + np.cos(a) * r * rx, y + np.sin(a) * r * ry; t = 3 if np.cos(a) * r * .6 + np.sin(a) * r < -.3 else 2 if np.sin(a) * r < .4 else 1
+                part.line(px, py, px - 1.6, py - 2.4, C('mire', t)); part.line(px, py, px + 1.6, py - 2.4, C('mire', t))
+        c.put(rim(part, 'mire', 0), 0, 0)
+    threads(9, 26, 40); cushions(back); threads(11, 15, 30); cushions(front); threads(8, 8, 15)
 
 
 def p_forget(c):
@@ -166,8 +178,8 @@ def sheet(name):
     c.fill(page & ~(move(page, 0, -2) & move(page, -2, 0)), 'plaster', 3); c.fill(page & (np.abs(yy - h * .5) < .6) & (xx % 7 < 5), 'plaster', 3)
     for k in range(5): x, y = int(g.integers(8, w - 8)), int(g.integers(8, h - 8)); c.fill(np.hypot(xx - x, yy - y) < 1.2 + k % 2, 'pale', 3)
     plant = Cel(92, 118); draw(plant)
-    line = {'grumbler': ('madder', 0), 'ember_moss': ('rust', 0), 'frost_fern': ('ice', 1), 'eleven_lily': ('ice', 0), 'samphire': ('grass', 0)}.get(name, ('leaf', 1))
-    plant = rim(plant, *line)
+    line = {'grumbler': ('madder', 0), 'ember_moss': None, 'frost_fern': ('ice', 1), 'eleven_lily': ('ice', 0), 'samphire': ('grass', 0)}.get(name, ('leaf', 1))
+    plant = rim(plant, *line) if line else plant
     big_ = Cel(w, h); big_.put(plant, 20, 10)
     c.fill(move(big_.a, 2, 2) & ~big_.a & page, 'plaster', 3); c.fill(move(big_.a, 1, 1) & ~big_.a & page, 'plaster', 2)
     c.put(big_, 0, 0)
