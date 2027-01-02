@@ -27,7 +27,7 @@ homecoming | --map town --hunted tidecaller reveal | open=reveal_screen home=wen
 mouth-shafts | --map blackiron --at 26,6 | map=blackiron entrance=mine | travel
 mouth-seacave | --map saltmere --at 6,25 | map=saltmere entrance=sea_cave | travel
 mouth-gate | --map overworld --at 48,9 | map=overworld entrance=mountain_gate | travel story
-mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door | travel story
+mouth-road | --map mountain_road --at 13,5 | map=mountain_road entrance=mountain_gate,vault_door,kings_steps | travel story
 # The Blackiron shafts in three floors (PIX-255, PIX-253 step 5): down the
 # upper shafts' stair (going down keeps the dark) to the west
 # gallery, down past Pell's canary to the Black Seam, and back up (it
