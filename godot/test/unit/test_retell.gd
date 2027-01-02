@@ -23,8 +23,9 @@ func _wipe() -> void:
 
 
 ## A hero past the story, in slot 1 of a throwaway folder: as the alpha saved one, or,
-## `grown`, with all that can be had since (a castle, a crown, the five places, a guard, an
-## animal, money in the bank).
+## `grown`, with all that can be had since: a castle, a crown, the five places, a guard, an
+## animal; a boat left out at sea, isles found, glass blown; the trades' steps, a piece with
+## a name, trees felled and planted; the bank's savings and its walls, orders on their way.
 func _told_hero(grown: bool) -> Node:
 	var state: Node = autofree(GameStateScript.new())
 	state.slots = SaveSlots.new(DIR)
@@ -44,8 +45,27 @@ func _told_hero(grown: bool) -> Node:
 			town.realm["joined"][place] = {"day": 1, "kept": true}
 		town.pets = {"own": {"hound": {"name": "Moss", "coat": "", "xp": 12, "given": {"bread": 2}}}, "with": "hound"}
 		town.festival = {"until": 400, "age": 4, "won": true}
-		town.investments = {"savings": {"gold": 900, "day": 2}, "tills": {"town_shop": {"gold": 40}}, "expansions": ["town_shop"]}
-		town.takings = {"day": 2, "bag": 10}
+		town.investments = {"savings": {"principal": 900, "earned": 12, "at": 400}, "tills": {"town_shop": {"gold": 40, "earned": 60, "at": 500}}, "expansions": ["town_shop"]}
+		town.projects.append(Town.BANK)
+		town.takings = {"day": 2, "bag": 110, "mat": 286, "brought": 4}
+		town.share = {"day": 2, "thanks": 30, "waits": 2}
+		town.wants = {"day": 2, "heard:saltmere:trade_cheese": 1, "had:saltmere:trade_cheese": 2, "thanked:saltmere": 2}
+		town.practice = {"day": 2, "times": 2}
+		town.banquet = {"menu": "supper", "day": 3, "held": 2, "last": {"menu": "spring", "day": 1}}
+		town.boat = {"x": 89, "y": 18, "way": 4}
+		town.turtle = {"x": 49, "y": 86, "way": 6, "day": 2, "sx": 37, "sy": 26, "itches": 3, "free": true}
+		town.glass = {"made": 2, "kept": [{"c": 1, "r": 12, "l": 30, "d": 0, "b": 14}], "at": {"mast": {"c": 0, "r": 20, "l": 34, "d": 10, "b": 2}}, "read": 3}
+		town.tales = {"isle_letters": {"beat": "round", "day": 2, "begun": 1, "answers": {"ask": "yes"}, "kept": {"seen": 2}}}
+		for trade: Dictionary in Trades.all():
+			state.hero.jobs[trade["id"]] = {"level": 7, "xp": 0, "best": {"iron_sword": 3}, "finds": ["fern"], "faces": {"blackiron": 2, "day": 2}, "grip": "strength", "bath": "quick"}
+		var named := InventoryState.create_gear("iron_sword", "fine")
+		named["made"] = {"grade": 3, "name": "The Long Way Round"}
+		state.pack.gear.append(named)
+		state.pack.equipped["weapon"] = named["uid"]
+		state.world.timber = {"deep_islet": {"way": "n", "at": 300, "grade": 2, "planted": 1, "over": "n"}, "north_oak": {"way": "e", "at": 900, "grade": 1}}
+		for isle: String in Offing.ISLES:
+			state.mark_seen(Offing.landed_mark(isle))
+		state.world.discovered[Offing.MAP] = {Vector2i.ZERO: true, Vector2i(90, 20): true}
 		state.progression.met = {"wolf": 4}
 		state.progression.felled = {"wolf": 9}
 		state.post.loads = {"today": {"": 3}, "out": {"cake": {"hurt": 1, "since": 3}}}
@@ -92,6 +112,10 @@ func _play(state: Node, way: String, left: String) -> void:
 	state.pack.add_item("bread", 4)
 	state.hero.hp = 1
 	state.hero.xp += 40
+	state.hero.jobs.get_or_add("mining", {"level": 1, "xp": 0})["level"] = 9
+	state.world.timber["deep_islet"] = {"way": "s", "at": 1, "grade": 0}
+	state.settlement.investments = {}
+	state.settlement.boat = {"x": 1, "y": 1, "way": 0}
 	state.play_seconds += 600.0
 	state.world.cell = Vector2i(40, 26)
 	state.pack_changed()
@@ -120,6 +144,11 @@ func _spoil(value: Variant) -> void:
 
 func _bytes() -> String:
 	return FileAccess.get_file_as_string(DIR + "/slot_1.save")
+
+
+## A save's text, whenever it was written.
+func _whenever(text: String) -> String:
+	return RegEx.create_from_string('"savedAt":\\d+').sub(text, '"savedAt":0')
 
 
 func _put(text: String) -> void:
@@ -152,6 +181,11 @@ func test_a_night_told_leaves_the_game_as_it_was() -> void:
 				Retell.close(state, left == "end")
 				assert_eq(state.told, "", said)
 				var after: Dictionary = state.to_dict()
+				state.dirty = true
+				state.save_now()
+				var picture := ',"%s"' % (Retell.TOLD + way)
+				assert_eq(_bytes().count(picture), 1 if left == "end" else 0, said + ": its picture")
+				assert_eq(_whenever(_bytes().replace(picture, "")), _whenever(written), said + ": the file, letter for letter")
 				if left == "end":
 					assert_eq(after["storySeen"].pop_back(), Retell.TOLD + way, said + ": its picture")
 				assert_eq(after, before, said + ": back as it was")
