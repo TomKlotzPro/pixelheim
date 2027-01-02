@@ -16,6 +16,8 @@ class_name DungeonArt
 ## Every look's own things besides its sheet (tools/hand/dungeon_more.py).
 const MORE := "dungeon_more"
 const ROCK := "res://assets/world/%s_rock.png"
+## And what burns in it, where anything does.
+const ROCK_LIT := "res://assets/world/%s_rock_lit.png"
 const TILE := MapView.TILE
 ## How many cells of rock are painted past the map's edges: a room beside one
 ## has its coping too.
@@ -50,7 +52,7 @@ static func family(look: String) -> String:
 
 
 ## Where `look` has `piece`: [its WorldArt family, its name there]: on its own
-## sheet, or in MORE, alike for all five or cut in each one's stone.
+## sheet, or in MORE, alike for all of them or cut in each one's stone.
 static func find(look: String, piece: String) -> PackedStringArray:
 	var own := family(look)
 	if WorldArt.has(own, piece):

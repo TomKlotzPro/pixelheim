@@ -164,6 +164,18 @@ PAINTBOX = {
     'orefield': ['35203a', '572e3f', '784343', '99594b', 'b8775f', 'd5a181'],
     'coalfield': ['1e1b30', '2c293d', '3d394b', '524e5e', '6f6b78', '96929a'],
     'ochrefield': ['49323f', '735149', '9a7450', 'bb9661', 'd6b77f', 'eedbad'],
+    # the Kings' Vault, a king a floor (dungeon_reigns.py): each one's stone, and the rock behind it
+    'noon':    ['2d2b4c', '5a5a80', '938ba4', 'c6b8ac', 'ead9b8', 'fcf4d8'],
+    'chalk':   ['2c2238', '4b4259', '6c6279', '8f8594', 'b9ada9', 'e4d7c0'],
+    'malachite': ['0f2a2e', '1a4643', '256055', '3a7d63', '74b083', 'c3e6b0'],
+    'serpent': ['10262b', '1b3f3d', '28574c', '417457', '79a470', 'c0d79c'],
+    'mourning': ['281a3c', '432c55', '63456f', '86658b', 'b08fa8', 'e2cbcb'],
+    'grave':   ['231636', '3d2848', '553a59', '75566f', '9f7f8c', 'd0b2ae'],
+    'porphyry': ['24131f', '46242d', '6c3735', '95523f', 'bf7f58', 'ecc498'],
+    'onyx':    ['090b17', '161a2b', '252c44', '3b4767', '5d6e95', 'a5b6d6'],
+    'nightfall': ['05060e', '0c1020', '161d34', '26324f', '40527a', '7f95bd'],
+    'lapis':   ['121a40', '1c2b61', '2b438a', '466ab6', '86a8dc'],
+    'undertow': ['0b1e29', '17333d', '254b50', '3c6c6a', '719b8d', 'bcd4b7'],
 }
 # the matters a cloak of the hero's is cut from, over again, and its hem's: hero.py tells them from the rest by a hair, for the
 # game to put one's own cloth and one's own thread there

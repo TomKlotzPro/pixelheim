@@ -403,7 +403,36 @@
           "lift": 4,
           "forged": 1,
           "find": "vault_bow",
-          "light": [0.36, 0.3, 0.24],
+          "reign": "noon",
+          "light": [0.42, 0.43, 0.56],
+          "lamps": [1.0, 0.86, 0.52],
+          "unlit": [{"x": 15, "y": 10}, {"x": 21, "y": 10}],
+          "sights": [
+            {"piece": "lawn", "x": 5, "y": 10.9, "on": "floor"},
+            {
+              "art": "nature",
+              "piece": "birch_1",
+              "x": 5.3,
+              "y": 8.9,
+              "on": "stand",
+              "instead": [{"x": 4, "y": 8}, {"x": 5, "y": 8}],
+              "note": "The last king had the day brought down through the mountain, so that it would fall on him. A birch has it now."
+            },
+            {"piece": "tree_bed", "x": 5, "y": 9, "on": "stand"},
+            {"x": 5.1, "y": 9.5, "shaft": {"wide": 34, "sweeps": 3}},
+            {"piece": "colossus", "x": 18.5, "y": 11, "on": "wall", "near": 4.5, "note": "He sat nine years for this. The dragon at his feet is not to scale."},
+            {"x": 18.5, "y": 11.9, "shaft": {"wide": 40, "sweeps": 3, "over": 76}},
+            {
+              "piece": "noon_line",
+              "x": 43,
+              "y": 13,
+              "on": "floor",
+              "near": 5,
+              "note": "At noon the sun crossed this line, and the court applauded. He thought it was for him."
+            },
+            {"x": 43, "y": 9.5, "shaft": {"wide": 24, "sweeps": 9}},
+            {"x": 56.5, "y": 10.6, "shaft": {"wide": 34, "sweeps": 3}}
+          ],
           "plan": {
             "seed": 2571,
             "packs": [
@@ -420,7 +449,38 @@
           "lift": 5,
           "forged": 1,
           "find": "vault_blade",
-          "light": [0.36, 0.29, 0.22],
+          "reign": "coin",
+          "light": [0.42, 0.5, 0.46],
+          "lamps": [1.0, 0.8, 0.4],
+          "unlit": [{"x": 30, "y": 9}, {"x": 35, "y": 9}, {"x": 43, "y": 8}, {"x": 47, "y": 8}],
+          "sights": [
+            {
+              "piece": "tithe",
+              "x": 5.45,
+              "y": 10.2,
+              "on": "floor",
+              "note": "The king before him counted everything, and kept a tenth. No rugs: he wanted to hear the thieves coming."
+            },
+            {
+              "piece": "great_door",
+              "x": 33,
+              "y": 10,
+              "on": "wall",
+              "near": 4.5,
+              "gives": {"y": -34, "r": 132},
+              "note": "It takes four people to open. He never found four he trusted."
+            },
+            {
+              "piece": "balance",
+              "x": 45.5,
+              "y": 9,
+              "on": "wall",
+              "near": 4.5,
+              "gives": {"y": -34, "r": 132},
+              "note": "The king's own scales. They lean his way with nothing in them."
+            },
+            {"piece": "ingots", "x": 63.5, "y": 4, "on": "wall", "gives": {"y": -8, "r": 110}}
+          ],
           "plan": {
             "seed": 2572,
             "packs": [
@@ -437,7 +497,32 @@
           "lift": 6,
           "forged": 2,
           "find": "vault_armour",
-          "light": [0.3, 0.27, 0.26],
+          "reign": "wax",
+          "light": [0.46, 0.4, 0.55],
+          "lamps": [1.0, 0.82, 0.46],
+          "unlit": [{"x": 15, "y": 11}, {"x": 23, "y": 11}, {"x": 30, "y": 7}, {"x": 35, "y": 7}],
+          "sights": [
+            {"x": 4, "y": 9, "note": "The king before that was afraid to die, and had candles lit against it, day and night. Somebody still lights them."},
+            {
+              "piece": "wax_fall",
+              "x": 19.5,
+              "y": 12,
+              "on": "wall",
+              "near": 4.5,
+              "note": "All the wax in the country came down here. For thirty years everybody else went to bed at dusk."
+            },
+            {
+              "piece": "rose",
+              "x": 34,
+              "y": 8,
+              "on": "wall",
+              "near": 4.5,
+              "throws": true,
+              "note": "She had asked for a window. There's only mountain behind it, so somebody keeps candles lit there."
+            },
+            {"piece": "hearse", "x": 47, "y": 4, "on": "wall"},
+            {"piece": "two", "x": 61.5, "y": 5, "on": "wall"}
+          ],
           "plan": {
             "seed": 2573,
             "packs": [
@@ -454,7 +539,30 @@
           "lift": 5,
           "forged": 2,
           "find": "vault_staff",
-          "light": [0.42, 0.27, 0.2],
+          "reign": "blade",
+          "light": [0.56, 0.53, 0.57],
+          "lamps": [1.0, 0.64, 0.34],
+          "unlit": [{"x": 25, "y": 7}, {"x": 29, "y": 7}],
+          "sights": [
+            {"x": 4, "y": 9, "note": "The fourth king down was afraid of swords, so he had everybody's drowned here. Then he stopped going near the water."},
+            {"piece": "conduit", "x": 18, "y": 11.3, "on": "wall"},
+            {
+              "piece": "iron_bed",
+              "x": 28.5,
+              "y": 8,
+              "on": "wall",
+              "near": 4.5,
+              "note": "He slept in his armour, in an iron bed, in a locked room. He died of a cold."
+            },
+            {
+              "piece": "great_sword",
+              "x": 44,
+              "y": 3.9,
+              "on": "wall",
+              "near": 5,
+              "note": "He kept one. It takes six people to lift, so he felt quite safe with it."
+            }
+          ],
           "plan": {
             "seed": 2574,
             "packs": [{"monsterId": "imp", "size": 2}, {"monsterId": "mimic", "size": 2}, {"monsterId": "imp", "size": 3}, {"monsterId": "mimic", "size": 2}],
@@ -467,7 +575,31 @@
           "forged": 3,
           "find": "vault_hoard",
           "boss": "hollow_king",
-          "light": [0.44, 0.33, 0.2],
+          "reign": "night",
+          "light": [0.5, 0.56, 0.84],
+          "lamps": [1.0, 0.78, 0.46],
+          "unlit": [{"x": 26, "y": 4}, {"x": 30, "y": 4}],
+          "sights": [
+            {"x": 4, "y": 9, "note": "The first king was afraid of the dark, so he took everybody's lamps. Then nobody could see to come and light them."},
+            {"piece": "heap", "x": 3, "y": 12, "on": "stand", "instead": [{"x": 2, "y": 11}, {"x": 3, "y": 11}]},
+            {"piece": "ladder", "x": 15.6, "y": 4.1, "on": "wall"},
+            {
+              "piece": "sky",
+              "x": 15.5,
+              "y": 11.9,
+              "on": "floor",
+              "near": 5.5,
+              "note": "He had the sky put in the floor, with a nail through every star, so that none of them could go out."
+            },
+            {
+              "piece": "collar",
+              "x": 28.5,
+              "y": 5,
+              "on": "wall",
+              "near": 5,
+              "note": "The first collar they made. Nobody had wanted to do the measuring, so it came out too small. He had lamps put on it."
+            }
+          ],
           "plan": {
             "seed": 2575,
             "packs": [{"monsterId": "imp", "size": 2}, {"monsterId": "boneknight", "size": 3}, {"monsterId": "boneknight", "size": 2}],

@@ -16,7 +16,9 @@ const TORCH_FPS := 8.0
 ## of it back (Lights.TORCH_ENERGY on the others' pale stone), how far it
 ## reaches, and how far below its cell's top it lies: before the wall's foot,
 ## on the floor (PIX-221).
-const TORCH_ENERGY := {"sea": 0.95, "mine": 0.85}
+const TORCH_ENERGY := {"sea": 0.95, "mine": 0.85, "coin": 0.9, "blade": 0.95, "night": 0.95}
+## How much of a red floor's hue the water over it takes, by look.
+const TAKES_HUE := {"blade": 0.9}
 const TORCH_REACH := 92.0
 const TORCH_BEFORE := 20.0
 ## The pool of a wall lamp's light its dust drifts in (PIX-310), in pixels,
@@ -41,7 +43,7 @@ const WAY_OUT_PLATE := 4.0
 ## pixels: a way on was the darkest thing in the room.
 const STAIR_HUE := {
 	"sea": Color(0.45, 0.95, 0.85), "mine": Color(1.0, 0.72, 0.36), "crypt": Color(0.72, 0.9, 0.5),
-	"ice": Color(0.55, 0.82, 1.0), "vault": Color(1.0, 0.84, 0.42),
+	"ice": Color(0.55, 0.82, 1.0), "noon": Color(1.0, 0.94, 0.72), "coin": Color(1.0, 0.84, 0.42), "wax": Color(1.0, 0.7, 0.42), "blade": Color(1.0, 0.56, 0.28), "night": Color(0.7, 0.82, 1.0),
 }
 const STAIR_REACH := 56.0
 const STAIR_ENERGY := 0.5
@@ -72,20 +74,24 @@ static func _build_dungeon(view: MapView, data: MapData, painted: Dictionary) ->
 	var root := Node2D.new()
 	var plan: Dictionary = painted["plan"]
 	view.dressing = plan
-	# The sea cave's pools are waded, as the Mirefen's shallows (PIX-614:
+	# A dungeon's pools are waded, as the Mirefen's shallows (PIX-614:
 	# heroes, the Tidecaller and slimes stood in them as on the floor).
-	if plan["look"] == "sea":
+	if DungeonLook.WATER_ABOVE.has(plan["look"]):
 		data.shallows = {}
 		for cell: Vector2i in plan["water"]:
 			data.shallows[cell] = true
 		data.shallows_lip = Wading.SEA_LIP
 	view.stone = _stone(data, plan["water"])
+	view.stone.set_shader_parameter("takes_hue", TAKES_HUE.get(plan["look"], 0.0))
 	var ground := _laid(painted["ground"], view.stone)
 	var cut := _stone(data, {})
 	cut.set_shader_parameter("rock", DungeonArt.deep(plan["look"]))
 	cut.set_shader_parameter("rock_from", DungeonArt.ROCK_FROM.get(data.id, Vector2(hash([data.id, 1]) % 512, hash([data.id, 2]) % 384)))
 	cut.set_shader_parameter("rock_ink", Vector3(painted["dark"].r, painted["dark"].g, painted["dark"].b))
 	cut.set_shader_parameter("buried", ImageTexture.create_from_image(painted["buried"]))
+	if ResourceLoader.exists(DungeonArt.ROCK_LIT % plan["look"]):
+		cut.set_shader_parameter("burning", load(DungeonArt.ROCK_LIT % plan["look"]))
+	view.rock = cut
 	var rock := _laid(painted["rock"], cut)
 	# The rock runs on past the map's edge, lit as the picture's is.
 	var dark := MapView.dark_beyond(data)
@@ -279,8 +285,11 @@ static func light_lamps(view: MapView, root: Node2D, lamps: Array[Vector2i]) -> 
 
 
 ## From the amber a lamp's flame is drawn in to what `map_id`'s lamps burn
-## (Depths.lamps), no brighter than it is drawn.
+## (Depths.lamps), no brighter than it is drawn; a king's own are drawn as they
+## burn (the Kings' Vault's reigns).
 static func lamp_tone(map_id: String) -> Color:
+	if Depths.floor_of(map_id).has("reign"):
+		return Color.WHITE
 	var burns := Depths.lamps(map_id)
 	var tone := Vector3(burns.r / Lights.FIRE.r, burns.g / Lights.FIRE.g, burns.b / Lights.FIRE.b)
 	tone /= maxf(tone.y, 1.0)

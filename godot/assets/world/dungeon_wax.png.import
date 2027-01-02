@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://j7smnx87yrr3"
-path="res://.godot/imported/dungeon_vault.png-a2a7a1e6e7259a66e93f1bd9c88248d6.ctex"
+uid="uid://bfnaictn5d0g7"
+path="res://.godot/imported/dungeon_wax.png-2467948e014b5859ec7d3dfb4a10d1d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/world/dungeon_vault.png"
-dest_files=["res://.godot/imported/dungeon_vault.png-a2a7a1e6e7259a66e93f1bd9c88248d6.ctex"]
+source_file="res://assets/world/dungeon_wax.png"
+dest_files=["res://.godot/imported/dungeon_wax.png-2467948e014b5859ec7d3dfb4a10d1d7.ctex"]
 
 [params]
 

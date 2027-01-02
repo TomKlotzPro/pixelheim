@@ -13,7 +13,7 @@ func _work() -> Dictionary:
 	return {
 		"rock": Image.create(96, 160, false, Image.FORMAT_RGBA8),
 		"runs": [[0, 32, 0, 60, 80, false], [32, 32, 0, 60, 160, false], [64, 32, 52, 60, 160, false]],
-		"plan": {"look": "vault", "flats": {Vector2i(3, 5): "carpet_5", Vector2i(0, 5): "crack"}},
+		"plan": {"look": "coin", "flats": {Vector2i(3, 5): "carpet_5", Vector2i(0, 5): "crack"}},
 	}
 
 
@@ -21,7 +21,7 @@ func test_each_row_knows_how_far_out_it_lies() -> void:
 	var feet := PolishedFloor._feet(_work())
 	var out_from := func(x: int, y: int) -> int:
 		return roundi(feet.get_pixel(x, y).r * 255.0)
-	var high: int = PolishedFloor.HIGH["vault"]
+	var high: int = PolishedFloor.HIGH["coin"]
 	assert_eq([out_from.call(4, 59), out_from.call(4, 60), out_from.call(4, 79)], [0, 1, 20], "from the first row under the wall")
 	assert_eq(out_from.call(4, 80), 0, "never past the ground's end")
 	assert_eq([out_from.call(40, 60 + high - 1), out_from.call(40, 60 + high)], [high, 0], "no further than HIGH")

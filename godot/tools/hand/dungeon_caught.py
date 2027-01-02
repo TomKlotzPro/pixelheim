@@ -407,7 +407,7 @@ def framed(cel):
 
 
 # the great thing first
-CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, blade), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, goose), 'vault': (king, hoard, crown, mallet)}
+CAUGHT = {'sea': (whale, ammonite, anchor, fish, jar), 'crypt': (grave, urn, bones, blade), 'mine': (wyrm, geode, fern, pick), 'ice': (ship, shoal, bubbles, tusk, goose)}
 
 
 def caught(look):

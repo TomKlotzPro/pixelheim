@@ -20757,6 +20757,14 @@ msgid "All present. The bars go up, fifty years late."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "All the wax in the country came down here. For thirty years everybody else went to bed at dusk."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "At noon the sun crossed this line, and the court applauded. He thought it was for him."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air."
 msgstr ""
 
@@ -20821,7 +20829,23 @@ msgid "Hands OFF my hoard!"
 msgstr ""
 
 #: assets/data/depths.json
+msgid "He had the sky put in the floor, with a nail through every star, so that none of them could go out."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "He has counted the same hoard for a hundred years, and it's always five short. Get him off his gold, and put them BACK on it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He kept one. It takes six people to lift, so he felt quite safe with it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He sat nine years for this. The dragon at his feet is not to scale."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "He slept in his armour, in an iron bed, in a locked room. He died of a cold."
 msgstr ""
 
 #: assets/data/depths.json
@@ -20846,6 +20870,10 @@ msgstr ""
 
 #: assets/data/depths.json
 msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "It takes four people to open. He never found four he trusted."
 msgstr ""
 
 #: assets/data/depths.json
@@ -20909,6 +20937,10 @@ msgid "Seven notes, and the whole gallery hums. The miners came here to eat thei
 msgstr ""
 
 #: assets/data/depths.json
+msgid "She had asked for a window. There's only mountain behind it, so somebody keeps candles lit there."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr ""
 
@@ -20937,6 +20969,18 @@ msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The first collar they made. Nobody had wanted to do the measuring, so it came out too small. He had lamps put on it."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The first king was afraid of the dark, so he took everybody's lamps. Then nobody could see to come and light them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The fourth king down was afraid of swords, so he had everybody's drowned here. Then he stopped going near the water."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
 msgstr ""
 
@@ -20945,7 +20989,23 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr ""
 
 #: assets/data/depths.json
+msgid "The king before him counted everything, and kept a tenth. No rugs: he wanted to hear the thieves coming."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The king before that was afraid to die, and had candles lit against it, day and night. Somebody still lights them."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The king's own scales. They lean his way with nothing in them."
+msgstr ""
+
+#: assets/data/depths.json
 msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
+msgstr ""
+
+#: assets/data/depths.json
+msgid "The last king had the day brought down through the mountain, so that it would fall on him. A birch has it now."
 msgstr ""
 
 #: assets/data/depths.json

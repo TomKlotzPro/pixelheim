@@ -1,0 +1,11 @@
+# The Kings' Vault, a king a floor (features/reigns): its flows, as in tools/flows.txt.
+# The last king's: the day falls where he had it fall, and under the colossus one line is told, once.
+reign-noon | --map vault_1 --at 18,13 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=noon 9 log=.*not to scale\..* dressed=noon:.*hung\d+.* | dungeon lang
+# The one who counted: bare floor, and the door that wants four.
+reign-coin | --map vault_2 --at 32,11 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=coin 4 log=.*four he trusted\..* dressed=coin:.*hung\d+.* | dungeon lang
+# The one who was afraid to die: candles on the walls and on the floor, and the queen's window.
+reign-wax | --map vault_3 --at 33,10 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=wax 5 log=.*keeps candles lit there\..* dressed=wax:.*hung\d+.* | dungeon lang
+# The one who was afraid of swords: water over the paving, everybody's blades under it, and where he slept.
+reign-blade | --map vault_4 --at 28,9 alone --day 3 --hour 12:00 --wait 1.5 --lang en | reign=blade 4 log=.*died of a cold\..* dressed=blade:.*drowned\d+,hung\d+.*water\d+.* | dungeon lang
+# The first of them, who took everybody's lamps: they catch as one comes by.
+reign-night | --map vault_5 --at 5,8 alone --day 3 --hour 12:00 --wait 2 --lang en | reign=night 5 lit=\d\d log=.*nobody could see to come and light them\..* dressed=night:.*hung\d+.* | dungeon lang

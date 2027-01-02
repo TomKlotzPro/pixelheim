@@ -46,6 +46,14 @@ uniform sampler2D rock : filter_nearest, repeat_enable, hint_default_black;
 uniform sampler2D buried : filter_linear, repeat_disable, hint_default_black;
 uniform vec3 rock_ink = vec3(-1.0);
 uniform vec2 rock_from;
+// Where it is no rock but a drop (LampsAgain): how far it has been left behind
+// by whoever walks over it, in pixels; and what hangs burning in it, added to
+// it, the alpha how many of the others burn before that one does.
+uniform vec2 behind;
+uniform sampler2D burning : filter_nearest, repeat_enable, hint_default_transparent;
+uniform float burn : hint_range(0.0, 1.0) = 0.0;
+// What the floor's own dark takes of a colour, given back to it.
+uniform vec3 over = vec3(1.0);
 // It is whole behind the coping, and goes under by steps, their edges
 // wandering, in this many cells, until the dark has this much of it.
 const float SEEN_TO = 2.0;
@@ -63,6 +71,9 @@ const vec3 DROWNED = vec3(0.62, 0.92, 0.9);
 // What of the water's own ink lies over their bed, by its tone: which, and how much.
 const int VEIL[4] = int[4](2, 2, 3, 4);
 const float VEILS[4] = float[4](0.4, 0.5, 0.36, 0.3);
+// How much of its bed's own hue the water takes from it: over red stone the sea
+// cave's own would run brown.
+uniform float takes_hue : hint_range(0.0, 1.0) = 0.0;
 
 // The foam along the banks of what bars the way, `edge` pixels out from them:
 // its ink, 0 where there is none. It drifts along them, thick and thin.
@@ -86,7 +97,8 @@ vec3 sea_over(vec3 c, vec2 px, float far, float above, bool deep) {
 	}
 	vec2 w = floor(px);
 	int ink = water_tone(w - vec2(floor(world_time * 2.0), 0.0), above, deep ? 1.0 : 0.0);
-	vec3 water = deep ? (ink == 1 ? INK_FEN[0] : INK_WATER[ink - 2]) : mix(c * DROWNED, INK_WATER[VEIL[ink]], VEILS[ink]);
+	vec3 bed = mix(c, vec3(dot(c, vec3(0.45, 0.35, 0.2))), takes_hue) * DROWNED;
+	vec3 water = deep ? (ink == 1 ? INK_FEN[0] : INK_WATER[ink - 2]) : mix(bed, INK_WATER[VEIL[ink]], VEILS[ink]);
 	int stroke = above > 3.0 ? water_stroke(w - vec2(floor(world_time * 3.0), 0.0)) : 0;
 	if (stroke > 0) {
 		water = INK_WATER[(deep ? 0 : 2) + stroke];
@@ -184,12 +196,19 @@ void fragment() {
 		vec3 c = to_display(COLOR.rgb);
 		// What lies caught in the rock is seen a little further in than it is.
 		float takes = 0.7;
+		vec3 more = vec3(0.0);
 		if (distance(c, rock_ink) < 0.002) {
-			vec4 deep = texture(rock, (px + rock_from) / vec2(textureSize(rock, 0)));
+			vec2 into = (px + rock_from - behind) / vec2(textureSize(rock, 0));
+			vec4 deep = texture(rock, into);
 			c = deep.rgb;
 			takes = deep.a;
+			if (burn > 0.0) {
+				vec4 flame = texture(burning, into);
+				float low = step(0.5, hash(vec2(flame.a * 91.0, floor(world_time * 5.0))));
+				more = flame.rgb * over * step(0.01, flame.a) * step(flame.a, burn) * (1.0 - 0.14 * low);
+			}
 		}
-		COLOR.rgb = to_canvas(mix(c, rock_ink, takes * buried_at(px)));
+		COLOR.rgb = to_canvas(mix(c, rock_ink, takes * buried_at(px)) + more);
 	}
 	NORMAL_MAP = relief > 0.0 && !under ? RELIEF_SHAPE(RELIEF_CARVED, true) : RELIEF_FLAT;
 }

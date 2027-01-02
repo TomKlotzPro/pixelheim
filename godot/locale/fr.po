@@ -20757,6 +20757,14 @@ msgid "All present. The bars go up, fifty years late."
 msgstr "Tout le monde est là. La grille se lève, avec cinquante ans de retard."
 
 #: assets/data/depths.json
+msgid "All the wax in the country came down here. For thirty years everybody else went to bed at dusk."
+msgstr "Toute la cire du pays descendait ici. Pendant trente ans, les autres se sont couchés avec le soleil."
+
+#: assets/data/depths.json
+msgid "At noon the sun crossed this line, and the court applauded. He thought it was for him."
+msgstr "À midi, le soleil passait sur cette ligne et la cour applaudissait. Il croyait que c'était pour lui."
+
+#: assets/data/depths.json
 msgid "Behind the Hollow King's throne the bars on the old kings' own stair swing open: a straight way up, out of the door under the summit and into the mountain air."
 msgstr "Derrière le trône du Roi Creux, la grille de l'escalier des anciens rois s'ouvre : un chemin tout droit vers le haut, par la porte sous le sommet, jusqu'à l'air de la montagne."
 
@@ -20821,8 +20829,24 @@ msgid "Hands OFF my hoard!"
 msgstr "Pas TOUCHE à mon or !"
 
 #: assets/data/depths.json
+msgid "He had the sky put in the floor, with a nail through every star, so that none of them could go out."
+msgstr "Il a fait poser le ciel par terre, un clou dans chaque étoile, pour qu'aucune ne puisse s'éteindre."
+
+#: assets/data/depths.json
 msgid "He has counted the same hoard for a hundred years, and it's always five short. Get him off his gold, and put them BACK on it."
 msgstr "Cent ans qu'il compte le même trésor, et il lui en manque toujours cinq. Éloignez-le de son or, et REMETTEZ-les dessus."
+
+#: assets/data/depths.json
+msgid "He kept one. It takes six people to lift, so he felt quite safe with it."
+msgstr "Il en a gardé une. Il faut être six pour la soulever : avec elle, il se sentait tranquille."
+
+#: assets/data/depths.json
+msgid "He sat nine years for this. The dragon at his feet is not to scale."
+msgstr "Il a posé neuf ans. Le dragon à ses pieds n'est pas à l'échelle."
+
+#: assets/data/depths.json
+msgid "He slept in his armour, in an iron bed, in a locked room. He died of a cold."
+msgstr "Il dormait en armure, dans un lit de fer, dans une chambre fermée à clé. Il est mort d'un rhume."
 
 #: assets/data/depths.json
 msgid "I've only just sat down!"
@@ -20847,6 +20871,10 @@ msgstr "Il vibre, tout bas. Vos dents aussi."
 #: assets/data/depths.json
 msgid "It pulls a leek, shakes off the earth and holds it out. You eat it there and then: it would be rude not to."
 msgstr "Il arrache un poireau, secoue la terre et vous le tend. Vous le mangez sur place : ce serait impoli de refuser."
+
+#: assets/data/depths.json
+msgid "It takes four people to open. He never found four he trusted."
+msgstr "Il faut être quatre pour l'ouvrir. Il n'en a jamais trouvé quatre à qui se fier."
 
 #: assets/data/depths.json
 msgid "It's raining in. The skeleton has the day off."
@@ -20909,6 +20937,10 @@ msgid "Seven notes, and the whole gallery hums. The miners came here to eat thei
 msgstr "Sept notes, et toute la galerie fredonne. Les mineurs venaient manger leur pain ici."
 
 #: assets/data/depths.json
+msgid "She had asked for a window. There's only mountain behind it, so somebody keeps candles lit there."
+msgstr "Elle avait demandé une fenêtre. Derrière, il n'y a que la montagne : alors quelqu'un y garde des bougies allumées."
+
+#: assets/data/depths.json
 msgid "Somebody got this far with it, running, and let go."
 msgstr "Quelqu'un est arrivé jusqu'ici avec, en courant, puis a tout lâché."
 
@@ -20937,6 +20969,18 @@ msgid "The crystal rings as you pass, and stays lit. It isn't the only one."
 msgstr "Le cristal tinte à votre passage et reste allumé. Il n'est pas le seul."
 
 #: assets/data/depths.json
+msgid "The first collar they made. Nobody had wanted to do the measuring, so it came out too small. He had lamps put on it."
+msgstr "Le premier collier qu'ils ont fait. Personne n'avait voulu prendre les mesures : il est trop petit. Il y a fait mettre des lampes."
+
+#: assets/data/depths.json
+msgid "The first king was afraid of the dark, so he took everybody's lamps. Then nobody could see to come and light them."
+msgstr "Le premier roi avait peur du noir : il a pris les lampes de tout le monde. Après, plus personne n'y voyait assez pour venir les allumer."
+
+#: assets/data/depths.json
+msgid "The fourth king down was afraid of swords, so he had everybody's drowned here. Then he stopped going near the water."
+msgstr "Le quatrième en descendant avait peur des épées : il a fait noyer ici celles de tout le monde. Après, il n'a plus osé s'approcher de l'eau."
+
+#: assets/data/depths.json
 msgid "The hoard: a hundred years of the old kings' gold, pressed flat in the shape of a very large dragon. He was right. It's all corners."
 msgstr "Le trésor : cent ans d'or des anciens rois, aplati en forme de très grand dragon. Il avait raison. Ce ne sont que des coins."
 
@@ -20945,8 +20989,24 @@ msgid "The iron bars on the north stair swing open behind him: a straight way up
 msgstr "La grille de l'escalier nord s'ouvre derrière lui : un chemin tout droit vers le haut, jusqu'au pied de l'escalier du donjon."
 
 #: assets/data/depths.json
+msgid "The king before him counted everything, and kept a tenth. No rugs: he wanted to hear the thieves coming."
+msgstr "Le roi d'avant comptait tout, et gardait un dixième. Pas de tapis : il voulait entendre venir les voleurs."
+
+#: assets/data/depths.json
+msgid "The king before that was afraid to die, and had candles lit against it, day and night. Somebody still lights them."
+msgstr "Celui d'avant avait peur de mourir, et faisait brûler des bougies contre ça, jour et nuit. Quelqu'un les rallume encore."
+
+#: assets/data/depths.json
+msgid "The king's own scales. They lean his way with nothing in them."
+msgstr "La balance du roi. Même vide, elle penche de son côté."
+
+#: assets/data/depths.json
 msgid "The kings' armoury: gilt racks, and not one sword left on them. The fire imps like it down here. It's warm."
 msgstr "L'arsenal des rois : des râteliers dorés, et plus une seule épée dessus. Les diablotins de feu s'y plaisent. Il fait chaud."
+
+#: assets/data/depths.json
+msgid "The last king had the day brought down through the mountain, so that it would fall on him. A birch has it now."
+msgstr "Le dernier roi avait fait descendre le jour à travers la montagne, pour qu'il tombe sur lui. C'est un bouleau qui en profite."
 
 #: assets/data/depths.json
 msgid "The north wall's ice cracks: a slide UP to Liane's stair. Don't ask."

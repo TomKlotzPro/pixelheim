@@ -149,8 +149,10 @@ var ice_lights: Array[PointLight2D] = []
 ## its machines).
 var dungeon_ground: Node2D
 var dungeon_objects: Node2D
-## Its ground: the tide raises its water.
+## Its ground: the tide raises its water. And the rock round its rooms, under
+## the Vault's last floor a drop with lamps in it (LampsAgain).
 var stone: ShaderMaterial
+var rock: ShaderMaterial
 ## The light through a hole in its roof (RoofGarden), for the air's pass:
 ## {light, way, at, rain}; empty without one.
 var well := {}
