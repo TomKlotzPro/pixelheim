@@ -177,9 +177,9 @@ func test_french_reaches_signs_the_vault_and_the_cutscenes() -> void:
 
 ## PIX-590: the 2026-12-01 playtest's French. One word for one thing (the
 ## HUD's « Objectif », Vex's « distillerie »); a name the sentence can't
-## give its article stands after a colon; whoever carries letters is a
-## « courrier », which has no feminine to choose (said so in the changelog's
-## old pages alone); a verb keeps its pronoun on its line.
+## give its article stands after a colon; whoever carries letters is the
+## « messager », and « courrier » the mail alone (« coursier » is left to the
+## changelog's old pages); a verb keeps its pronoun on its line.
 func test_french_keeps_one_word_and_no_bare_names() -> void:
 	Text.apply("fr")
 	assert_eq(Text.t("Next"), "Objectif")
@@ -188,8 +188,9 @@ func test_french_keeps_one_word_and_no_bare_names() -> void:
 	assert_false("officine" in catalogue, "Vex's is the distillerie on every line")
 	assert_eq(Text.t("Expand %s") % Text.t("Odo's Emporium"), "Agrandir : Bazar d'Odo")
 	assert_eq(Ailments.seen("burn") % Text.t("Orc Raider"), "Pillard orc\u202f: en feu\u202f!")
+	assert_eq([Text.t("Courier"), Text.t("Post")], ["Messager", "Courrier"], "who carries it, and what is carried")
 	for entry: String in catalogue.split("\n\n"):
-		assert_false(not "assets/data/changelog.json" in entry and ("messager" in entry.to_lower() or "coursier" in entry.to_lower()), entry)
+		assert_false(not "assets/data/changelog.json" in entry and "coursier" in entry.to_lower(), entry)
 	assert_true("voulez‑vous" in Text.t("A door of your own in Pixelheim. That house stood empty for years. Put a light in the window, would you?"), "a no-break hyphen")
 
 
