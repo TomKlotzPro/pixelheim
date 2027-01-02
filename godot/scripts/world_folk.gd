@@ -74,9 +74,14 @@ func _living(map_id: String) -> Array:
 
 ## Whether folk of map `map_id` are home for the night: after dark, but a festival
 ## goes on: nobody goes home before one. A season's feast is one from its table's
-## hour to midnight. Nor do they on the quiet evening (Sit), each at their lamp.
+## hour to midnight. Nor do they on the Night of Bells, each at their job, nor on the
+## quiet evening in its place (Sit), each at their lamp.
 static func bedtime(map_id: String) -> bool:
-	return not Sit.on(GameState.progression) and DayNight.is_night(GameState.world.steps) and not (feasting(map_id) and Crowd.up_late(DayNight.minute_of(GameState.world.steps)))
+	return not up_tonight() and DayNight.is_night(GameState.world.steps) and not (feasting(map_id) and Crowd.up_late(DayNight.minute_of(GameState.world.steps)))
+
+
+static func up_tonight() -> bool:
+	return GameState.progression.bells not in [Bells.NONE, Bells.MARCH] or Sit.on(GameState.progression)
 
 
 static func feasting(map_id: String) -> bool:

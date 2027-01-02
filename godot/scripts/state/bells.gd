@@ -116,6 +116,7 @@ static func folk(settlers: Array, town_tier: int) -> Array[Dictionary]:
 		var at: Array = entry["at"]
 		npc.merge({"mapId": "town", "x": int(at[0]), "y": int(at[1]), "wander": false, "lines": entry["lines"]}, true)
 		npc.erase("stall")
+		npc.erase("hours")
 		out.append(npc)
 	return out
 
