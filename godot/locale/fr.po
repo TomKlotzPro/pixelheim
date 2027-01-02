@@ -5921,6 +5921,10 @@ msgid "A leaping beast now lands beside you instead of on you"
 msgstr "Une bête qui bondit atterrit désormais à côté de vous plutôt que sur vous"
 
 #: assets/data/changelog.json
+msgid "A lent hand is better paid in the Hamlet and the Village: a superb job brings in fifty gold, then eighty"
+msgstr "Un coup de main est mieux payé au Hameau et au Village : un travail superbe rapporte cinquante pièces d'or, puis quatre-vingts"
+
+#: assets/data/changelog.json
 msgid "A level gained bursts in gold on the hero with LEVEL UP over their head, the experience line flashes, and the news goes on the message plate instead of slipping into the battle log"
 msgstr "Un niveau gagné éclate en or sur le héros avec NIVEAU SUPÉRIEUR au-dessus de sa tête, la ligne d'expérience s'illumine, et la nouvelle s'affiche sur le bandeau des messages au lieu de se perdre dans le journal de combat"
 
@@ -7127,6 +7131,10 @@ msgstr "L'artisanat ! Un nouvel onglet Artisanat dans l'inventaire transforme 
 #: assets/data/changelog.json
 msgid "Crossing a threshold announces itself in the battle log: 'Beasts Slayer II'"
 msgstr "Franchir un palier s'annonce dans le journal de combat : « Tueur de Bêtes II »"
+
+#: assets/data/changelog.json
+msgid "Cut Stone"
+msgstr "Pierre de taille"
 
 #: assets/data/changelog.json
 msgid "Cutscenes now take the whole screen: signs, the dock and the rest of the HUD step aside while one plays and come back after, so nothing is cut in half by the black bars"
@@ -9345,6 +9353,10 @@ msgid "Maren no longer skips a story: if you went far before visiting her, she t
 msgstr "Maren ne saute plus d'histoire : si vous avez exploré loin avant de lui rendre visite, elle les raconte chacune à leur tour, la plus ancienne d'abord, et l'étape de la quête principale qui l'attend est validée"
 
 #: assets/data/changelog.json
+msgid "Maren says it herself from your first name on: her letter has waited fifty years, and can wait until you've had supper"
+msgstr "Dès votre premier nom, Maren le dit elle-même : sa lettre attend depuis cinquante ans, elle peut attendre que vous ayez dîné"
+
+#: assets/data/changelog.json
 msgid "Maren tells her relic story again if you leave it on its first line, and a click on a conversation turns the page"
 msgstr "Maren raconte de nouveau l'histoire de sa relique si vous la quittez à la première ligne, et un clic sur une conversation tourne la page"
 
@@ -9403,6 +9415,10 @@ msgstr "Gare aux poules"
 #: assets/data/changelog.json
 msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it everywhere"
 msgstr "Mira coud un manteau à la couronne, dans la coupe que vous choisissez, et vous le portez partout"
+
+#: assets/data/changelog.json
+msgid "Mirelle has walls at last: a stone house by the river, and behind its door a strongroom whose chests fill with what you put in"
+msgstr "Mirelle a enfin des murs : une maison de pierre près de la rivière et, derrière la porte, une salle des coffres qui se remplit de ce que vous déposez"
 
 #: assets/data/changelog.json
 msgid "Mirror Mirror"
@@ -10567,6 +10583,10 @@ msgstr "On peut offrir une sacoche à Prudence : chaque matin, elle fait le to
 #: assets/data/changelog.json
 msgid "Puddles gather on the paths and mirror the lamps, and the ground dries over the next hour"
 msgstr "Des flaques se forment sur les chemins et reflètent les lampes, et le sol sèche dans l'heure qui suit"
+
+#: assets/data/changelog.json
+msgid "Put in or take out the sum you like: slide the coin along its line, and the page says what stays in your purse"
+msgstr "Déposez ou retirez la somme que vous voulez : faites glisser la pièce sur sa ligne, et la page dit ce qui reste dans votre bourse"
 
 #: assets/data/changelog.json
 msgid "QUESTS on the coast: the smugglers' story and the Tidecaller for Wenna, crabs on the jetty and the lighthouse lens for Brin, your first catch for Ola, the smugglers' captain for Rook - and in Pixelheim, Pip's cat wants fresh fish"
@@ -12889,6 +12909,10 @@ msgid "The ground healed around a lamp now frays where it meets the ash instead 
 msgstr "La terre guérie autour d'une lanterne s'effiloche désormais au contact de la cendre, au lieu de s'arrêter en un disque net"
 
 #: assets/data/changelog.json
+msgid "The ground under your feet is drawn by our own hand, to the last tile: cliffs cut in steps, banks of earth and stone, and the snow that lies over them in winter"
+msgstr "Le sol sous vos pieds est dessiné de notre main, jusqu'à la dernière tuile : des falaises taillées en gradins, des berges de terre et de pierre, et la neige qui les couvre en hiver"
+
+#: assets/data/changelog.json
 msgid "The grudge's lair has its own red frame on the map and a row of its own in the map's key, under the name of the one that got away, apart from the hunts' lairs and the week's legend's gold"
 msgstr "Le repaire de la rancune a son propre cadre rouge sur la carte et sa propre ligne dans la légende de la carte, au nom de celui qui s'est échappé, à part des repaires des chasses et de l'or de la légende de la semaine"
 
@@ -14315,6 +14339,10 @@ msgstr "Ce qu'on vous a demandé tombe à coup sûr jusqu'à ce que vous en ayez
 #: assets/data/changelog.json
 msgid "What the Depths Keep"
 msgstr "Ce que gardent les profondeurs"
+
+#: assets/data/changelog.json
+msgid "What the village buys with the share you leave it is always in sight: a bench before the bank, a house for the doves by the farm"
+msgstr "Ce que le village achète avec la part que vous lui laissez se voit toujours : un banc devant la banque, une maison pour les colombes près de la ferme"
 
 #: assets/data/changelog.json
 msgid "What there is only one of in the world can no longer be sold, broken down or dropped by mistake"
