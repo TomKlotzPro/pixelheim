@@ -386,14 +386,14 @@ def pip():
 # a card: its paper, its stamp, what its sender left on it and where (the mark's own corner, on the card)
 CARDS = {
     'hilda': (hilda, KRAFT, 'pick', 'soot', (238, 138)), 'odo': (odo, PAPER, 'goose', 'coin', (246, 150)), 'sela': (sela, PAPER, 'bell', 'ring', (222, 138)), 'aldric': (aldric, WHITE, 'bell', 'wax', (246, 148)),
-    'bram': (bram, PAPER, 'goose', 'cheese', (212, 142)), 'ana': (ana, WHITE, 'goose', 'thread', (64, 166)), 'tomas': (tomas, PAPER, 'bell', 'petal', (226, 146)), 'hessa': (hessa, WHITE, 'bell', 'petal', (226, 146)),
-    'vex': (vex, COLD, 'goose', 'blot', (232, 142)), 'nell': (nell, KRAFT, 'goose', 'blot', (232, 142)), 'hortense': (hortense, PAPER, 'goose', 'paw', (210, 148)), 'bakers': (bakers, PAPER, 'goose', 'flour', (200, 140)),
+    'bram': (bram, PAPER, 'goose', 'cheese', (212, 142)), 'ana': (ana, WHITE, 'goose', 'thread', (64, 166)), 'tomas': (tomas, PAPER, 'bell', 'petal', (232, 146)), 'hessa': (hessa, WHITE, 'bell', 'petal', (232, 146)),
+    'vex': (vex, COLD, 'goose', 'blot', (232, 142)), 'nell': (nell, KRAFT, 'goose', 'blot', (232, 142)), 'hortense': (hortense, PAPER, 'goose', 'paw', (240, 148)), 'bakers': (bakers, PAPER, 'goose', 'flour', (200, 140)),
     'auberon': (auberon, WHITE, 'bell', 'feather', (218, 144)), 'gudrun': (gudrun, KRAFT, 'goose', 'thread', (64, 166)), 'tilly': (tilly, COLD, 'bell', 'soot', (238, 138)), 'osmund': (osmund, COLD, 'goose', 'drops', (200, 142)),
     'prudence': (prudence, WHITE, 'bell', 'coin', (246, 150)), 'bench': (bench, PAPER, 'goose', 'blot', (232, 142)), 'forge': (forge, KRAFT, 'far', 'soot', (238, 138)), 'brin': (brin, WHITE, 'fish', 'drops', (200, 142)),
     'garrick': (garrick, KRAFT, 'pick', 'soot', (238, 138)), 'pike': (pike, PAPER, 'reed', 'drops', (200, 142)), 'keep': (keep, COLD, 'tower', 'wax', (246, 148)), 'dance': (dance, PAPER, 'bell', 'ring', (222, 138)),
     'frost': (frost, COLD, 'flake', 'drops', (200, 142)), 'fafnyr': (fafnyr, PAPER, '', '', (0, 0)), 'snikt': (snikt, KRAFT, 'goose', 'cheese', (212, 142)), 'signe': (signe, WHITE, 'far', 'feather', (218, 144)),
     'constance': (constance, PAPER, 'far', 'wax', (246, 148)), 'agatha': (agatha, KRAFT, 'far', 'ring', (222, 138)), 'vesna': (vesna, KRAFT, 'far', 'soot', (238, 138)), 'anselm': (anselm, PAPER, 'far', 'blot', (232, 142)),
-    'bertil': (bertil, KRAFT, 'goose', 'petal', (226, 146)), 'mirelle': (mirelle, WHITE, 'bell', 'coin', (246, 150)), 'pip': (pip, PAPER, 'goose', 'goose', (196, 138)), 'maren': (maren, PAPER, 'bell', 'wax', (246, 148)),
+    'bertil': (bertil, KRAFT, 'goose', 'petal', (232, 146)), 'mirelle': (mirelle, WHITE, 'bell', 'coin', (246, 150)), 'pip': (pip, PAPER, 'goose', 'goose', (196, 138)), 'maren': (maren, PAPER, 'bell', 'wax', (246, 148)),
 }
 
 

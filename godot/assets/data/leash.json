@@ -10,8 +10,8 @@
     "asks": {
       "name": "The old kings' collar",
       "lines": ["There isn't a rivet left in it, and it would still close. Nobody on the square says a word."],
-      "choices": ["Throw it away. He goes where he likes.", "Keep it on him. He lies by the castle."],
-      "no_castle": "Keep it on him. He lies by the old tower."
+      "choices": ["Throw it away. He goes where he likes.", "Put it back on him. He lies by the castle."],
+      "no_castle": "Put it back on him. He lies by the old tower."
     },
     "thrown": "(You throw it as far as you can. It isn't far.)",
     "taken": "(He has it up off the stones as he goes, between two claws, like somebody else's sock.)",

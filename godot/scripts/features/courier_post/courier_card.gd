@@ -9,8 +9,8 @@ const SIZE := Vector2(852, 564)
 const ART := "res://assets/courier_post/%s.png"
 ## The picture alone in its rim, on its own pixels.
 const PICTURE := Rect2(9, 9, 266, 124)
-## Under the picture, clear of most of what its sender left in the corner.
-const WORDS := Rect2(44, 404, 664, 148)
+## Under the picture, clear of a petal or a seal its sender left in the corner.
+const WORDS := Rect2(44, 404, 646, 148)
 const SIZES: Array[int] = [40, 37, 34, 31, 28, 25]
 const INK := Color("35305e")
 

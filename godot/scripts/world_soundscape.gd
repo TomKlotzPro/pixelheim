@@ -145,8 +145,10 @@ func _soundscape() -> Array[String]:
 	var burning: bool = world.map.id == "town" and (GameState.progression.prologue != Prologue.DONE or bells == Bells.EMBERS)
 	var outdoors: bool = world.map.id == "town" or (PunyTerrain.is_outdoor(world.map.grid) and not world.map.id.begins_with("town_"))
 	# The square's own bed with them, and before anyone is back (PIX-413); and the
-	# talk stops while somebody the village fears goes by (Pebbles).
-	hushed = world.map.id == "town" and (burning or bells != Bells.NONE or GameState.town_tier() < 1 or Pebbles.side(GameState) == -2)
+	# talk stops while somebody the village fears goes by (Pebbles), or there is a dragon
+	# on a chain at the end of the road (Finale).
+	hushed = world.map.id == "town" and (burning or bells != Bells.NONE or GameState.town_tier() < 1 or Pebbles.side(GameState) == -2 \
+			or Finale.leashed(GameState.progression))
 	# The birds keep quiet in the rain.
 	if outdoors and not burning and bells == Bells.NONE and Sound.place not in SONGLESS and not raining():
 		out.append_array(_singers())

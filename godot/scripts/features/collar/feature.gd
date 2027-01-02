@@ -143,4 +143,5 @@ func field_collar(report: HarnessReport) -> String:
 		else "hand" if Finale.in_hand(progression) else ""
 	var on := stage(report.world)
 	var him := CollarLayer.dragon_of(report.world.view)
-	return " ".join([state] + ([on.says()] if on != null else []) + ([him.play] if him != null else []))
+	var quiet := state == "leashed" and report.world.soundscape.hushed
+	return " ".join([state] + ([on.says()] if on != null else []) + ([him.play] if him != null else []) + (["talk:stops"] if quiet else []))
