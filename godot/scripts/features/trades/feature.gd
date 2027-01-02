@@ -43,6 +43,8 @@ func step_bench(h: Harness) -> void:
 	for entry: Dictionary in Economy.recipes().filter(func(one: Dictionary) -> bool: return one["itemId"] == item):
 		for need: String in entry["needs"]:
 			GameState.pack.items[need] = maxi(int(entry["needs"][need]), int(GameState.pack.items.get(need, 0)))
+	# In the Ashes it is at her stall.
+	GameState.trade.stall_shop = Economy.station_shop(said[0])
 	var bench := h.world.screens.open_bench([said[0]], item)
 	if said.size() < 4:
 		return

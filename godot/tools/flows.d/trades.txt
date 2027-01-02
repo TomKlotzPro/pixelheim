@@ -1,6 +1,9 @@
 # The trades (features/trades): the bench one works at, the lessons and the trades' pages of the book.
 # Hilda's anvil, an iron worked to its end, the piece held up and put on: a sword on the hip.
 trades-sword | --map town_smith --at 9,5 --level 14 --bench smithing:6:warden_longsword:bot --keys enter,wait,e,wait,esc --wait 0.5 | open=none hero=warrior:14:.*warden_longsword | rooms trade screen
+# In the Ashes there is no smithy: the last ribbon of her stall is her bench all the same, and the fire is lit among the fallen stones.
+trades-stall | --map town --town-tier 0 --at 45,24 --day 1 --hour 11:00 --tale smithing_1:make --keys d,e,wait,a,wait | open=shop_screen bench=craft_ploughshare.can.* | trade town screen
+trades-ruin | --map town --town-tier 0 --at 45,24 --day 1 --hour 11:00 --tale smithing_1:make --bench smithing:1:ploughshare:bot | bench=held.ploughshare.* | trade town screen
 # The first lesson, from the asking to the anvil: the hand is on the ploughshare as the bench opens.
 trades-lesson | --map town_smith --tale smithing_1:make station | open=bench_screen bench=craft_ploughshare.can.* | trade screen story
 # A ploughshare in hand, shown to Hilda: judged, and the seal comes down in the book.

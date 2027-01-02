@@ -1,7 +1,7 @@
 """A hand lent at the forge (features/hands/forge_screen.gd): one iron from the fire to the trough, seen from the near side of the
 anvil, with Hilda on the far side of it.
 
-python -B hands_forge.py [folder]: draws it all again from nothing, in assets/world/: hands_forge_room.png (the smithy),
+python -B hands_forge.py [folder]: draws it all again from nothing, in assets/world/: hands_forge_room.png (the smithy), hands_forge_ruin.png (what stands of it before it is built up again),
 hands_forge.png and .json (Hilda, the anvil, the hammers, the fire, what was made, its chalk), hands_irons.png and .json (each iron
 after each blow: no colour, but in red how light each pixel is and in green how soon it cools), hands_heats.png (what colour a tone
 has at each heat, a row a heat: iron.gdshader reads one through the other)."""
@@ -36,35 +36,84 @@ def glow(x, y, k=1.0):
 
 # ---- the smithy ------------------------------------------------------------------
 
-def courses(l, m, y0, y1, f, seed, high=(13, 18), wide=(20, 40)):
-    """Laid stone over `m`: no two of one size, each lit on the side it has to the fire."""
-    y, j = y0, 0
+def courses(l, m, y0, y1, f, seed, high=(13, 18), wide=(20, 40), top=None):
+    """Laid stone over `m`: no two of one size, each lit on the side it has to the fire. `top`, how high it still stands at an x: the stones
+    over it have fallen. What stands is given back."""
+    y, j, stands = y0, 0, set()
     while y < y1:
         h = high[0] + int(rnd(j, 1, seed) * (high[1] - high[0] + 1)); x = -int(rnd(j, 2, seed) * wide[1])
         while x < W:
             w = wide[0] + int(rnd(x, j, seed) * (wide[1] - wide[0])); own = (rnd(x, j, seed + 5) - .5) * 1.5
+            if top:
+                if y + h / 2 < top(x + w / 2): x += w; continue
+                stands |= l.put(box(x, y, w, h) & m, WALL[7])
             stone = (box(x + 1, y + 1, w - 1, h - 1) - {(x + 1, y + 1), (x + w - 1, y + 1), (x + 1, y + h - 1), (x + w - 1, y + h - 1)}) & m
             l.tone(stone, WALL, lambda a, b: f(a, b) + own, .9, (9, 3), seed + j)
             l.tone(edge(stone, -1 if x > 66 else 1, 0) | (edge(stone, 0, 1) if y < 100 else edge(stone, 0, -1)), WALL, lambda a, b: f(a, b) + own - 1)
             x += w
         y += h; j += 1
+    return stands
 
 
 def room():
     l = Layer(W, H)
     m = box(0, 0, W, H); l.put(m, WALL[7])
     courses(l, m, 12, 212, lambda x, y: .9 + glow(x, y) * 3.1, 3); l.tidy(m)
-    for y0, y1 in ((208, 224), (225, 240)):                                # the floor, what shows of it
-        for i in range(-1, 9): k = i * 52 + (y0 % 2) * 24 + 11; s = box(k, y0, 50, y1 - y0) & m; l.tone(s, WALL, lambda x, y: 1.8 + glow(x, y + 30) * 2.3 + (rnd(i, y0, 8) - .5), .8, (11, 3), 9)
-    # the beam the made things hang from
-    b = box(0, 0, W, 13); l.ink(b, OAK[4]); l.tone(b, OAK, lambda x, y: 2.6 + glow(x, 40) * 1.3 + (y > 9) * .9, 1.6, (26, 2), 5); l.runs(b, 5); l.put(edge(b, 0, 1), OAK[6]); l.put({q for q in b if q[1] == 12 and q[0] < 250}, OAK[2])
-    hearth(l); colours(l); slate(l)
+    floor(l, m); beam(l); hearth(l); colours(l); slate(l)
     return l
 
 
-def hearth(l):
-    hood = poly((14, 0), (112, 0), (134, 66), (-6, 66)); l.ink(hood, WALL[5])
-    courses(l, hood, 0, 66, lambda x, y: 5.4 - y / 24 + abs(x - 52) / 70, 11, (14, 17), (22, 38)); l.put(edge(hood, 1, 0), WALL[6])
+# What the fire left in the air, from overhead down to the hills.
+HAZE = '5b5f86 737098 9083a4 ae98a8 ccafa6 e5c8a5 f5deb2'.split()
+
+
+SHOOT = '''
+.ll...
+.gll.l
+..g.lg
+..Ggg.
+...G..
+...G..
+...G..
+...G..'''
+
+
+def ruin():
+    """The same corner before it is built up again: a fire between what stands of the hearth, half a wall, the one beam that held, and the morning."""
+    l = Layer(W, H); m = box(0, 0, W, H)
+    l.tone(m, HAZE, lambda x, y: (y - 12) / 13 + (x - 150) / 190, 1.3, (44, 3), 71); l.runs(m, 9)
+    sun = oval(262, 41, 9, 9); l.put(sun, 'fff4d2'); l.put({q for q in sun if q[1] in (43, 46, 47)}, HAZE[6])
+    hills = {(x, y) for x in range(W) for y in range(60, 130) if y > 78 - 9 * math.sin(x / 31 + 1) - 5 * math.sin(x / 11)}; l.put(hills, '8b7f9e'); l.put(edge(hills, 0, -1), 'a595a8')
+    near_by = {(x, y) for x in range(W) for y in range(60, 130) if y > 92 - 5 * math.sin(x / 17 + 2) - 3 * math.sin(x / 5)}; l.put(near_by, '62597f')
+    for a, b in (((316, 62), (316, 30)), ((404, 62), (404, 34)), ((310, 38), (360, 13)), ((360, 13), (412, 40)), ((338, 25), (338, 58)), ((382, 26), (382, 44))):   # a neighbour's roof, what held
+        l.put(brush([a, b], 3), '4b4366')
+    wall = [(0, 52), (132, 52), (150, 44), (206, 48), (216, 66), (244, 88), (270, 106), (306, 112), (340, 98), (372, 110), (430, 100)]
+    def top(x): return next(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]) for a, b in zip(wall, wall[1:]) if x < b[0] or b is wall[-1])
+    stands = courses(l, m, 12, 212, lambda x, y: .9 + glow(x, y) * 3.1, 3, top=top); l.tidy(stands); l.put(near(stands), LINE)
+    l.put(edge(stands, 0, -1), mix(WALL[2], HAZE[5], .4))
+    l.stamp(196, 38, SHOOT, {'g': '6f9a52', 'G': '456f45', 'l': 'b4cc6e'})
+    l.put(box(0, 206, W, 34), WALL[7]); floor(l, m)
+    post = box(417, 12, 9, 200); l.ink(post, OAK[4], LINE); l.tone(post, OAK, lambda x, y: 3 + (x - 417) / 4, 1.3, (2, 17), 31); l.runs(post, 4, True)
+    beam(l); l.tint({q for q in box(120, 0, W, 13) if noise(q[0] / 30, q[1] / 5, 7) > .5}, LINE, .4)
+    hearth(l, lambda x: 12 if 34 < x < 94 else 40); colours(l); slate(l)
+    return l
+
+
+def floor(l, m):
+    for y0, y1 in ((208, 224), (225, 240)):                                # what shows of it
+        for i in range(-1, 9): k = i * 52 + (y0 % 2) * 24 + 11; s = box(k, y0, 50, y1 - y0) & m; l.tone(s, WALL, lambda x, y: 1.8 + glow(x, y + 30) * 2.3 + (rnd(i, y0, 8) - .5), .8, (11, 3), 9)
+
+
+def beam(l):
+    """What the made things hang from."""
+    b = box(0, 0, W, 13); l.ink(b, OAK[4]); l.tone(b, OAK, lambda x, y: 2.6 + glow(x, 40) * 1.3 + (y > 9) * .9, 1.6, (26, 2), 5); l.runs(b, 5); l.put(edge(b, 0, 1), OAK[6]); l.put({q for q in b if q[1] == 12 and q[0] < 250}, OAK[2])
+
+
+def hearth(l, top=None):
+    hood = poly((14, 0), (112, 0), (134, 66), (-6, 66))
+    if not top: l.ink(hood, WALL[5])
+    hood = courses(l, hood, 0, 66, lambda x, y: 5.4 - y / 24 + abs(x - 52) / 70, 11, (14, 17), (22, 38), top) or hood; l.put(edge(hood, 1, 0), WALL[6])
+    if top: l.put(near(hood), LINE); l.put(edge(hood, 0, -1), mix(WALL[2], HAZE[4], .3))
     mantel = box(-2, 62, 140, 12); l.ink(mantel, OAK[3]); l.tone(mantel, OAK, lambda x, y: 2.1 + (y - 62) / 5 + abs(x - 60) / 60, 1.5, (20, 2), 6); l.put({q for q in mantel if q[1] == 73}, EMBER[3]); l.put({q for q in mantel if q[1] == 62 and 20 < q[0] < 128}, OAK[1])
     mouth = fill([(4, 74, 1), (128, 74, 1), (128, 128, 1), (4, 128, 1)]); l.ink(mouth, EMBER[6])
     l.tone(mouth, EMBER, lambda x, y: 3.1 + math.hypot((x - 66) / 62, (y - 122) / 42) * 3.1, .8, (8, 3), 4); l.runs(mouth, 3); l.tidy(mouth)
@@ -632,7 +681,7 @@ def pieces():
 
 if __name__ == '__main__':
     folder = sys.argv[1] if len(sys.argv) > 1 else WORLD
-    l = room(); im = l.image().convert('RGB'); im.save(os.path.join(folder, 'hands_forge_room.png'), optimize=True)
+    l = room(); im = l.image().convert('RGB'); im.save(os.path.join(folder, 'hands_forge_room.png'), optimize=True); ruin().image().convert('RGB').save(os.path.join(folder, 'hands_forge_ruin.png'), optimize=True)
     both = pieces(); both['front'] = ([front().image().crop((100, 140, W, H))], (0, 0))
     pack('hands_forge', both, folder)
     irons = {n: ([iron(n, i) for i in range(len(IRONS[n]['blows']) + 1)], (LONG // 2, DEEP // 2)) for n in IRONS}

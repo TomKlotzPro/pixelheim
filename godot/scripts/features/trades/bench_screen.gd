@@ -611,7 +611,7 @@ static func twice(icon: Texture2D) -> Texture2D:
 	return _twice[icon]
 
 
-## The wall itself, its stones or its boards.
+## The wall itself: the forge's stones, or boards at home, at Gudrun's and at Hilda's stall.
 class Stones:
 	extends Control
 
@@ -619,7 +619,7 @@ class Stones:
 
 
 	func _draw() -> void:
-		var wall: Texture2D = STONE if of.trades[0] == "smithing" and not of.at_home else PLANKS
+		var wall: Texture2D = STONE if of.trades[0] == "smithing" and not of.at_home and ForgeScreen.stands() else PLANKS
 		for x in range(int(-of.far) % wall.get_width(), int(SIZE.x), wall.get_width()):
 			draw_texture(wall, Vector2(x, 0))
 

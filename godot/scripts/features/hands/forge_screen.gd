@@ -10,6 +10,8 @@ extends GestureScreen
 ## drowned in the bath that was chosen for it.
 
 const ROOM := preload("res://assets/world/hands_forge_room.png")
+## What stands of it until it is built up again.
+const RUIN := preload("res://assets/world/hands_forge_ruin.png")
 const HEATS := preload("res://assets/world/hands_heats.png")
 const ART := "hands_forge"
 const IRONS := "hands_irons"
@@ -88,6 +90,10 @@ func _open() -> void:
 		_put_on(part)
 	say(row["how"], 4.0)
 	_show_iron()
+
+
+static func stands() -> bool:
+	return GameState.holdings.project_built("hildas_forge")
 
 
 ## A word of hers, by her side; over her slate while the iron is held before it.
@@ -386,12 +392,15 @@ class Under:
 
 
 	func _draw() -> void:
-		draw_texture(ForgeScreen.ROOM, Vector2.ZERO)
+		draw_texture(ForgeScreen.ROOM if ForgeScreen.stands() else ForgeScreen.RUIN, Vector2.ZERO)
 		for i in of.shelf.size():
 			var name: String = Forging.PIECES[i]
 			var made: int = of.shelf[name]
 			if name == of.piece and of.doing == ForgeScreen.DROWNED and of.since < ForgeScreen.SHOWN[3]:
 				made = -1
+			# Chalk wants a wall behind it.
+			if made < 0 and not ForgeScreen.stands():
+				continue
 			ForgeScreen.put(self, name + ("_hung" if made >= 0 else "_want"), maxi(made, 0), ForgeScreen.NAILS + Vector2(i * ForgeScreen.NAIL_STEP, 0), Color.WHITE if made >= 0 else Color(1, 1, 1, 0.45))
 		ForgeScreen.put(self, of.piece + "_chalk", 0, ForgeScreen.SLATE)
 		ForgeScreen.put(self, "ring", 0, ForgeScreen.TAGS + Vector2(of.tag() * ForgeScreen.TAG_STEP, 0))
