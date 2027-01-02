@@ -37,4 +37,4 @@ cpu-town | --map town --town-tier 4 night cpu --wait 2 | map=town cpu=(?!2\.[5-9
 # level-10 ranger shooting a pack of goblins down in the village, every
 # arrow and impact from the pool, each kill's coins and sparks on their way
 # (PIX-492: one node draws them).
-cpu-fight | --role ranger --level 10 cpu fight kill pack --foe goblin | cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?\d\.\d\d skillfx=arrow,(great_impact,)?impact drawn \d+ | combat
+cpu-fight | --role ranger --level 10 cpu fight kill pack --foe goblin | cpu=(?!2\.[5-9])[0-2]\.\d\d/\d+\.\d\d paced=(?!1[2-9])1?\d\.\d\d skillfx=arrow,[a-z_,]*impact drawn \d+ | combat

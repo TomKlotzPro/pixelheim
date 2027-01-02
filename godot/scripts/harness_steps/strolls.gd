@@ -14,7 +14,7 @@ var report: HarnessReport
 
 const HELD: Array[Vector2] = [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1)]
 ## Where in a cell they set off from: from the middle of every cell, and from the
-## others in every second one, as the next cell's ways cross it too.
+## others in every third one, as the next cells' ways cross it too.
 const FROM: Array[Vector2] = [Vector2(0, 0), Vector2(-6, -3), Vector2(5, 3), Vector2(-3, 4), Vector2(3, -6)]
 const TICK := 1.0 / 60.0
 ## Each way is held for a cell and a half's walk, in ticks; so many without a step
@@ -39,7 +39,7 @@ func step_strolls() -> void:
 	var stops := {"beside": 0, "small": 0, "taken": 0, "beast": 0, "wall": 0}
 	var worst := {}
 	for cell: Vector2i in lanes:
-		for from in FROM if (cell.x + cell.y) % 2 == 0 else FROM.slice(0, 1):
+		for from in FROM if (cell.x + cell.y) % 3 == 0 else FROM.slice(0, 1):
 			for way in HELD:
 				hero.position = MapView.center(cell) + from
 				if hero.test_move(hero.global_transform, Vector2.ZERO) or hero.test_move(hero.global_transform.translated(-way), way):

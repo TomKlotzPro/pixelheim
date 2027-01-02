@@ -13,5 +13,5 @@ takings-hand | --map town_house --at 8,8 --town-tier 4 --house-tier 2 --day 9 --
 # Paid for the day both tills were emptied: she comes all the same, once, to say there is nothing yet.
 takings-first | --map town_house --at 8,8 --town-tier 4 --house-tier 2 --day 9 --hour 6:10 --purse 100 --own town_shop:0,town_smith:0 --takings 0 --walk d,d --wait 12 --lang en | gold=100 takings=.*brought.0:.Nothing.yet..I.looked.in.every.till.twice. | town story
 # In Saltmere that morning: it is on their own doormat, and E takes it up, once.
-takings-away | --map saltmere --town-tier 4 --house-tier 2 --day 9 --hour 7:00 --purse 100 --own town_shop:1,town_smith:1 --takings 0 --wait 2 | gold=100 takings=at.home;.*bag.0;.mat.286;.brought.0 | town story
+takings-away | --map saltmere --town-tier 4 --house-tier 2 --day 9 --hour 7:00 --purse 100 --own town_shop:1,town_smith:1 --takings 0 --wait 2 | gold=100 takings=in;.*bag.0;.mat.286;.brought.0 | town story
 takings-mat | --map town --at 15,26 --town-tier 4 --house-tier 2 --day 9 --hour 15:00 --purse 100 --takings 0:286 --share 2 --seen standing:1,standing:2,standing:3 --keys e --wait 0.4 | gold=506 takings=.*mat.0;.* share=.*waits.0;.took.406 | town story

@@ -105,7 +105,7 @@ onepage | --map saltmere charted worldmap | open=map_screen dest=saltmere_hamlet
 led-sea-cave | --map saltmere --town-tier 1 --seen maren_tin --at 16,3 led --zoom play --level 5 --taken wenna_tidecaller --follow wenna_tidecaller | led=6,23 hp74/74 hunted 0 | travel quest hud combat
 # And to the reeds for Sela's inn, the second past a corner of the skeletons'
 # ground: in sight or not, the arrow leads round it (all three came).
-led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=31,40 30,48 25,51 48,42 hp50/50 hunted 0 | travel quest hud combat
+led-reeds | --map overworld --town-tier 0 --seen maren_tin --delivered slime_trouble --day 2 --level 2 --at 48,40 led --zoom play | led=31,42 31,50 48,42 hp50/50 hunted 0 | travel quest hud combat
 # From inside a dungeon no waypoint can be chosen, and the page says why; nor does the pack's guide take anyone to the gate.
 travel-dungeon | --map cellars --at 4,25 waypoints --keys m,s,e,wait overflow --lang fr | map=cellars open=map_screen overflow=0 dest=none | travel screen dungeon lang
 travel-dungeon-large | --map vault_3 waypoints --keys m,s,e,wait large overflow --lang fr | map=vault_3 open=map_screen overflow=0 dest=none | travel screen dungeon lang

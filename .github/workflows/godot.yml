@@ -224,6 +224,8 @@ jobs:
         timeout-minutes: 30
         env:
           SHARE: ${{ matrix.share }}/${{ strategy.job-total }}
+          # The longest (strolls-city) takes near a minute on the slowest runners.
+          FLOWS_WATCHDOG: "150"
         run: |
           # Which machine (PIX-445): CI's runners differ in speed, and cpu= with them.
           grep -m1 "model name" /proc/cpuinfo
