@@ -389,7 +389,12 @@ def under():
     m &= noise(c.h, c.w, 13, 3, 2) > (t - .3) * 1.25
     m = tidy(np.where(m, 1, 0), np.ones(m.shape, bool), 2) > 0
     m[:2] = m[-2:] = m[:, :2] = m[:, -2:] = False
-    c.fill(m, 'midnight', np.where(off < -wide * .35, 2, 1))
+    side = off / wide
+    c.fill(m, 'midnight', np.select([side < -.5, side < .3], [3, 2], 1))
+    for at in (.13, .5, .55):                                                                                       # cut round it, as its fingers are
+        c.fill(m & (np.abs(t - at - .03 * (1 - side ** 2)) < .009), 'midnight', 0)
+    for at in (.26, .345, .43):                                                                                          # and the gate's own signs
+        sign(c, round(98 - 104 * at * .82), round(7 + 104 * at * .57))
     return c
 
 
@@ -489,7 +494,7 @@ def fisher():
     lay(c, lambda n: lamp(n, 32, g))
     c.glow = np.where(panes(xx, yy, 32, g), c.c, -1)
     lay(c, lambda n: rod(n, [(17, g - 12), (10, 20), (3, 11)], 1.0, 'oak', 4))
-    for y in range(12, g - 3, 2):
+    for y in range(12, 22, 2):                                                                                      # down into the hole, which is behind it
         c.dot(3, y, C('canvas', 4))
     c.map(40, g - 4, ['.aab...c', 'abbbbacc', '.bbaa..c'], {'a': C('silver', 4), 'b': C('silver', 2), 'c': C('silver', 3)})    # the one that came
     c.c[0] = c.c[-1] = c.c[:, 0] = c.c[:, -1] = -1

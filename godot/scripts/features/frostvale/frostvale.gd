@@ -19,7 +19,7 @@ const FALLS_FOOT := Vector2(624, 92)
 const SPRING_FOOT := Vector2(624, 144)
 ## The hand of stone out of the lake's ice, and how much of the arm shows through it.
 const HAND := Vector2i(43, 23)
-const UNDER := 0.45
+const UNDER := 0.55
 ## Somebody's seat by the hole in the ice.
 const FISHER := Vector2i(41, 24)
 ## How far a lantern set down lights the snow (_lantern).
@@ -172,6 +172,8 @@ static func _hand(view: MapView) -> void:
 	arm.light_mask |= Lights.FLOOR
 	arm.add_to_group("decor")
 	view.ground.add_child(arm)
+	# Over what the ice gives back of the sky, which is drawn on the ground.
+	_wakes(view, view.under, "under", arm.position)
 	var stone := WorldArt.sprite(FAMILY, "hand")
 	see_through(stone)
 	stone.position = foot
@@ -200,8 +202,7 @@ static func _lantern(view: MapView, flame: Vector2) -> void:
 	view.props.add_child(Lights.make(flame, LANTERN_REACH, Lights.LAMP, ENERGY, true))
 
 
-## The signs on the gate's lintel, and on what fell on either hand of it, which
-## the lit sky wakes (answer).
+## The signs on the gate's lintel, and on what fell on either hand of it.
 static func _gate(view: MapView) -> void:
 	var lit := AnimatedSprite2D.new()
 	lit.sprite_frames = WorldArt.frames(FAMILY, "marks", MARKS_FPS)
@@ -214,7 +215,7 @@ static func _gate(view: MapView) -> void:
 	view.actors.add_child(lit)
 	if not GameState.settings.reduce_motion:
 		lit.play()
-	var wakes: Array[CanvasItem] = [lit]
+	view.set_meta(MARKS, signs(view) + [lit])
 	for piece: String in RUINS:
 		var foot: Vector2 = RUINS[piece][0]
 		var root := Node2D.new()
@@ -223,15 +224,22 @@ static func _gate(view: MapView) -> void:
 		var stones := WorldArt.sprite(FAMILY, piece)
 		see_through(stones)
 		root.add_child(stones)
-		var woken := WorldArt.sprite(FAMILY, piece, true)
-		woken.material = Lights.unshaded()
-		root.add_child(woken)
-		wakes.append(woken)
+		_wakes(view, root, piece)
 		view.actors.add_child(root)
 		cast(view, foot, 28, 40)
 		cast(view, foot + Vector2(RUINS[piece][1], 0), 44, 20)
-	view.set_meta(MARKS, wakes)
 	answer(view, NorthernLights.now())
+
+
+## The signs cut in `piece`, its foot at `at` on `root`: the lit sky wakes them
+## (answer).
+static func _wakes(view: MapView, root: Node2D, piece: String, at := Vector2.ZERO) -> void:
+	var lit := WorldArt.sprite(FAMILY, piece, true)
+	lit.material = Lights.unshaded()
+	lit.position = at
+	lit.add_to_group("decor")
+	root.add_child(lit)
+	view.set_meta(MARKS, signs(view) + [lit])
 
 
 ## The gate's signs as bright as the northern lights are `strong`.
@@ -241,7 +249,7 @@ static func answer(view: MapView, strong: float) -> void:
 		lit.modulate.a = strong
 
 
-## What the lit sky wakes on `view`, the gate's own signs first.
+## What the lit sky wakes on `view`.
 static func signs(view: MapView) -> Array:
 	return view.get_meta(MARKS, []).filter(is_instance_valid) if view != null else []
 
