@@ -64,6 +64,7 @@ func _write(wrote: int, world: World, stamp: String) -> void:
 		world.interaction.talks.once_heard(func() -> void:
 			world.messages.flash(GameState.questing.pay({"item": stamp}, Text.t("The stamp is yours.")))
 			if FarBox.friends(GameState):
+				world.player.face(FarBoxLayer.SEEN_AT - world.player.position)
 				FarBoxLayer.come_by(world.view))
 	else:
 		GameState.save_now()
