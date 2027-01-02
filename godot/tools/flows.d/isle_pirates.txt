@@ -1,6 +1,6 @@
 # Port Slippers (features/isle_pirates): its flows, as in tools/flows.txt.
 # The balls taken up, the rules heard, a short game chosen, and the hero left alone to leave it: free again, nothing kept.
-pirates-plays | --map offing --at 13,67 --day 4 --hour 11:00 --keys e,wait,e,wait,down,wait,e,wait,wait | bowls=pirate_\w+.0/0.cups.0 | travel
+pirates-plays | --map offing --at 13,67 --day 4 --hour 11:00 --keys e,wait,e,wait,e,wait,down,wait,e,wait,wait | bowls=pirate_\w+.0/0.cups.0 | travel
 pirates-leaves | --map offing --at 13,67 --day 4 --hour 11:00 --bowls start:7,throw:200:40:0.5,leave | bowls=pirate_\w+.-.cups.0 open=none | travel
 # They cheat, E sees it, and it costs them a ball: the end goes on without it.
 pirates-caught | --map offing --at 13,67 --day 4 --hour 11:00 --bowls start:7,catch | bowls=pirate_\w+.\d/\d.fined.cups.0 | travel
