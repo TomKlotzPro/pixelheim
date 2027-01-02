@@ -32,7 +32,7 @@ const MARKS := "gate_marks"
 ## What is left of the wall it stood in, on either hand: the foot of the post still
 ## up, and how far from it lies the length of lintel that came down.
 const RUINS := {"ruin_west": [Vector2(344, 254), -34.0], "ruin_east": [Vector2(552, 222), 32.0]}
-## The cells it all stands on: what one may look at first (box_at).
+## The cells it all stands on; E says something of the second, third and fourth (box_at).
 const STANDS := [Rect2i(30, 37, 5, 2), Rect2i(30, 39, 2, 1), Rect2i(36, 6, 7, 3), Rect2i(42, 23, 3, 1), Rect2i(42, 24, 1, 1), Rect2i(24, 39, 1, 1), Rect2i(33, 2, 9, 4), Rect2i(18, 15, 5, 1), Rect2i(33, 13, 5, 1)]
 ## Where nothing grows: round them, behind them, and before the tent's door.
 const CLEAR := [Rect2i(28, 36, 9, 4), Rect2i(30, 34, 5, 2), Rect2i(23, 38, 3, 2), Rect2i(33, 1, 10, 9), Rect2i(17, 14, 7, 2), Rect2i(32, 12, 7, 2)]
