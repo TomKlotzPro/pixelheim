@@ -6465,6 +6465,10 @@ msgid "A delivery says how it stands as its goods come in, and when it's ready; 
 msgstr "Une livraison indique où elle en est à mesure que les marchandises arrivent, et quand elle est prête ; le tableau des chantiers et les établis demandent avant d'utiliser ce dont une livraison acceptée a encore besoin"
 
 #: assets/data/changelog.json
+msgid "A dish is cooked in the pan, carried to somebody, and judged on their face"
+msgstr "Un plat se cuisine à la poêle, se porte à quelqu'un, et se juge à sa tête"
+
+#: assets/data/changelog.json
 msgid "A dozen new items: bows, war hammers, wands, cloaks, tower shields..."
 msgstr "Une douzaine de nouveaux objets : arcs, marteaux de guerre, baguettes, capes, pavois…"
 
@@ -6969,6 +6973,10 @@ msgid "A sword asks before it drops, the journal's Done line is in reach with la
 msgstr "Une épée demande avant de tomber, la ligne des quêtes accomplies du journal reste accessible en grand texte, et deux douzaines de petits détails du test de jeu sont corrigés"
 
 #: assets/data/changelog.json
+msgid "A talk no longer hides what it is about, and a page that opens by itself waits until you have read it"
+msgstr "Une conversation ne cache plus ce dont elle parle, et une page qui s'ouvre toute seule attend que vous l'ayez lue"
+
+#: assets/data/changelog.json
 msgid "A third dream under Sela's roof, the first night after Aske comes home"
 msgstr "Un troisième rêve sous le toit de Sela, la première nuit après le retour d'Aske"
 
@@ -7105,6 +7113,10 @@ msgid "All Together Now"
 msgstr "Tous en scène"
 
 #: assets/data/changelog.json
+msgid "All ten trades are done by hand now. Old Hessa's herbs, Vex's cauldron, Bram's fields, Mira's needle, Old Pike's line and Sela's pan join the forge, the mine, the woods and the workbench. Each has somebody who teaches it, three pieces to make for somebody, and no gauge to fill"
+msgstr "Les dix métiers se font maintenant de vos mains. Les herbes de la vieille Hessa, le chaudron de Vex, les champs de Bram, l'aiguille de Mira, la ligne du vieux Pike et la poêle de Sela rejoignent la forge, la mine, les bois et l'établi. Chacun a quelqu'un qui l'enseigne, trois ouvrages à faire pour quelqu'un, et aucune jauge à remplir"
+
+#: assets/data/changelog.json
 msgid "Also: the town gate moved to the north wall - no more door ping-pong when holding a key"
 msgstr "Et aussi : la porte de la ville a déménagé sur le mur nord - fini le ping-pong aux portes en gardant une touche enfoncée"
 
@@ -7203,6 +7215,10 @@ msgstr "Aske rentre comme allumeur de réverbères de Pixelheim, et votre lanter
 #: assets/data/changelog.json
 msgid "Aske waits by Liane's door at the observatory; deliver Maren's letter and he opens it, and Liane's sums lie on her desk"
 msgstr "Aske attend près de la porte de Liane, à l'observatoire ; remettez-lui la lettre de Maren et il l'ouvre, et les calculs de Liane vous attendent sur son bureau"
+
+#: assets/data/changelog.json
+msgid "At Mira's table the scissors follow the chalk and the needle finds its pace: an elbow, a child's cape, a quilt with a bit of every house in it. And a cloak of your own, in your own colours"
+msgstr "À la table de Mira, les ciseaux suivent la craie et l'aiguille trouve son allure : un coude, une cape d'enfant, une couverture avec un bout de chaque maison dedans. Et une cape rien qu'à vous, à vos couleurs"
 
 #: assets/data/changelog.json
 msgid "At Your Side"
@@ -7523,6 +7539,10 @@ msgstr "Bram ne fait plus les cent pas derrière le toit du puits, la tête seul
 #: assets/data/changelog.json
 msgid "Bram takes your hand from under his beam as soon as you reach his, and a pail of water is thrown from two steps off"
 msgstr "Bram, sous sa poutre, vous prend la main dès que vous touchez la sienne, et un seau d'eau se lance à deux pas"
+
+#: assets/data/changelog.json
+msgid "Bram's wheat is cut with a scythe, at your own pace, at the end of the afternoon, and the sheaves stay standing in the village's field. A quail has a favour to ask. A ewe has none, and will be shorn when she says so"
+msgstr "Le blé de Bram se fauche à votre rythme, en fin d'après-midi, et les gerbes restent debout dans le champ du village. Une caille a un service à demander. Une brebis n'en a aucun, et on la tondra quand elle voudra"
 
 #: assets/data/changelog.json
 msgid "Branches of Power"
@@ -8235,6 +8255,10 @@ msgstr "Bordés de lumière"
 #: assets/data/changelog.json
 msgid "Eight Isles, No Address"
 msgstr "Huit îles sans adresse"
+
+#: assets/data/changelog.json
+msgid "Eight great fish have a name, each in its own water. One measures them, tells everybody, and lets them go"
+msgstr "Huit grands poissons ont un nom, chacun dans son eau. On les mesure, on le raconte à tout le monde, et on les relâche"
 
 #: assets/data/changelog.json
 msgid "Eight new items, and five of them can ONLY be made, never bought: from the Reedwoven Buckler to Scaled Mail"
@@ -9553,6 +9577,10 @@ msgid "In every class half the skills strike several foes at once, and one at le
 msgstr "Dans chaque classe, la moitié des compétences frappent plusieurs ennemis à la fois, et une au moins soigne"
 
 #: assets/data/changelog.json
+msgid "In every trade, the hands at work are yours, in the sleeves and the gloves you have on"
+msgstr "Dans tous les métiers, les mains qui travaillent sont les vôtres, avec les manches et les gants que vous portez"
+
+#: assets/data/changelog.json
 msgid "In hero creation, the name field keeps taking letters after Enter on an empty name, and Esc goes back to the title"
 msgstr "Dans la création du héros, le champ du nom accepte toujours les lettres après Entrée sur un nom vide, et Échap revient au titre"
 
@@ -10173,6 +10201,10 @@ msgid "Mira sews the crown a mantle, in the cut you choose, and you wear it ever
 msgstr "Mira coud un manteau à la couronne, dans la coupe que vous choisissez, et vous le portez partout"
 
 #: assets/data/changelog.json
+msgid "Mirelle has the bank she wanted, on the green east of the square: four columns, a dome of green copper, two bronze cats. Fenn sold her the ground, and lives by the pond now. It wasn't his ground"
+msgstr "Mirelle a la banque qu'elle voulait, sur le pré à l'est de la place : quatre colonnes, un dôme de cuivre vert, deux chats de bronze. Fenn lui a vendu le terrain, et habite maintenant près de l'étang. Ce n'était pas son terrain"
+
+#: assets/data/changelog.json
 msgid "Mirelle has walls at last: a stone house by the river, and behind its door a strongroom whose chests fill with what you put in"
 msgstr "Mirelle a enfin des murs : une maison de pierre près de la rivière et, derrière la porte, une salle des coffres qui se remplit de ce que vous déposez"
 
@@ -10307,6 +10339,10 @@ msgstr "Près d'une route qui sort, la terre au-delà apparaît derrière les fa
 #: assets/data/changelog.json
 msgid "Neighbours"
 msgstr "Voisins"
+
+#: assets/data/changelog.json
+msgid "Nell's kite flies again, the woven shield is the one on your arm, the marked trees are bare in winter, and Loras's verse is no longer pinned up in the fire under the soup"
+msgstr "Le cerf-volant de Nell revole, le bouclier tressé est bien celui que vous avez au bras, les arbres marqués sont nus en hiver, et le poème de Loras n'est plus affiché dans le feu sous la soupe"
 
 #: assets/data/changelog.json
 msgid "New Blood"
@@ -10737,6 +10773,10 @@ msgid "On the Isle of Lost Letters the sea gives back the post it took. Pick it 
 msgstr "Sur l'île des Lettres perdues, la mer rend le courrier qu'elle a pris. Ramassez-le entre deux vagues, faites-le peser par Constance, et portez-le, avec cinquante ans de retard, à des gens qui ne l'attendaient plus"
 
 #: assets/data/changelog.json
+msgid "On the Night Guard's stones, a key held a moment too long no longer sends you into the lava. And if they really won't have you, Nell calls the way"
+msgstr "Sur les pierres de la Garde de nuit, une touche tenue un instant de trop ne vous envoie plus dans la lave. Et si elles ne veulent vraiment pas de vous, Nell vous souffle le chemin"
+
+#: assets/data/changelog.json
 msgid "On the Night of Ash a message stands above the Next line instead of hiding it, so the key to press stays in sight; elsewhere the two take turns"
 msgstr "Pendant la Nuit des Cendres, un message se place au-dessus de la ligne Objectif au lieu de la cacher : la touche à presser reste en vue ; ailleurs, les deux se relaient"
 
@@ -10807,6 +10847,10 @@ msgstr "Sur la carte, un clic choisit, le suivant fait voyager. Ce qui ne se rat
 #: assets/data/changelog.json
 msgid "On the mountain road the burnt woods thin into living pines above the gate. In the glass hall, Rimefang sleeps white beside your candle, and when a stair rises after a boss, daylight comes down it"
 msgstr "Sur la route de la montagne, les bois brûlés laissent place aux pins vivants au-dessus de la porte. Dans la Salle de verre, Crocgivre dort tout blanc près de votre bougie, et quand un escalier s'élève après un boss, le jour en descend"
+
+#: assets/data/changelog.json
+msgid "On the mountain road, the old kings' gate stands alone on its road. The wyverns who camped under it have moved upstairs"
+msgstr "Sur la route de la montagne, la porte des vieux rois est seule sur son chemin. Les vouivres qui campaient dessous se sont installées à l'étage"
 
 #: assets/data/changelog.json
 msgid "On the real New Year's Eve and New Year's Day, small fireworks rise over the title's village and over your own every evening, and five villagers have a wish for you"
@@ -11221,6 +11265,10 @@ msgid "Paved Ways"
 msgstr "Rues pavées"
 
 #: assets/data/changelog.json
+msgid "People ask you for things by name, one at a time, and know whose hands they came from"
+msgstr "On vous commande des choses par leur nom, une à la fois, et on sait de quelles mains elles viennent"
+
+#: assets/data/changelog.json
 msgid "People bow, say good morning, and end up finding you a nickname"
 msgstr "On s'incline, on vous dit bonjour, et on finit par vous trouver un surnom"
 
@@ -11315,6 +11363,10 @@ msgstr "Bien en vue"
 #: assets/data/changelog.json
 msgid "Plain Words"
 msgstr "Mots simples"
+
+#: assets/data/changelog.json
+msgid "Plenty on Your Plate"
+msgstr "Du pain sur la planche"
 
 #: assets/data/changelog.json
 msgid "Plugged In"
@@ -12727,6 +12779,10 @@ msgstr "Dix d'un coup"
 #: assets/data/changelog.json
 msgid "Ten floors of monsters, from cellar slimes to Fafnyr the Ashen"
 msgstr "Dix étages de monstres, des gelées de la cave à Fafnyr des Cendres"
+
+#: assets/data/changelog.json
+msgid "Ten plants have manners. One has to be grasped, one only opens when nobody is looking, one gets up at eleven at night. Hessa speaks of them one riddle at a time, and each has its page in your herbarium"
+msgstr "Dix plantes ont leurs manières. L'une s'empoigne, l'autre ne s'ouvre que si personne ne regarde, une autre encore se lève à onze heures du soir. Hessa vous en parle une devinette à la fois, et chacune a sa page dans votre herbier"
 
 #: assets/data/changelog.json
 msgid "The Aegis rings when it turns a blow, treasure picked off the ground clinks, and the saves, bank, shelves and bounty board answer your choices"
@@ -15003,6 +15059,10 @@ msgstr "Les vétérans reçoivent rétroactivement leurs points en réserve. Dé
 #: assets/data/changelog.json
 msgid "Vex pays FULL price for reagents and trophies; Hilda pays 60% for steel"
 msgstr "Vex rachète réactifs et trophées au PLEIN prix ; Hilda rachète l'acier à 60 %"
+
+#: assets/data/changelog.json
+msgid "Vex's cauldron takes three things, a spoon and a flame, and then one sees. There are twenty-six brews to find. Six are no use at all, and show on you for a while"
+msgstr "Le chaudron de Vex prend trois choses, une cuillère et une flamme, et après on voit. Il y a vingt-six breuvages à trouver. Six ne servent à rien du tout, et se voient sur vous un moment"
 
 #: assets/data/changelog.json
 msgid "Vex's quest can finally be taken: he talks before he trades while Greens for the Cauldron waits, in both editions"
