@@ -98,6 +98,7 @@ func look() -> void:
 	if hand.tick % 900 == 0:
 		save_and_load()
 	_lasts("no world and no page", world == null and screen == null, 1200, "since the last press")
+	_lasts("a page that takes no key", screen != null and not screen.can_process(), 2400, name_of(screen) if screen != null else "")
 	if world == null:
 		_moved_at = hand.tick
 		return

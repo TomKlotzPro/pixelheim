@@ -151,6 +151,10 @@ func _next_leave() -> int:
 # ---- On a screen ------------------------------------------------------------------
 
 func _at(screen: Screen) -> void:
+	# The title while the world is built for its opening: it takes no key.
+	if not screen.can_process():
+		_wait(30)
+		return
 	if watch.newly(screen):
 		on_it = 0
 		_patience = dice.randi_range(3, 50)

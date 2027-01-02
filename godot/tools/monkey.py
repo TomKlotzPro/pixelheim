@@ -7,6 +7,7 @@
     python3 tools/monkey.py OUT --flows night --seconds 20     # from where each flow with that tag ends (all: every flow)
     python3 tools/monkey.py OUT --flows all --every 10         # every tenth of them, others with another seed
     python3 tools/monkey.py OUT letter.save --seeds 1-9        # from a save: a file, such as a player's letter carries
+    python3 tools/monkey.py OUT --fps 8                        # a machine that stutters: several keys and ticks in one frame
     python3 tools/monkey.py --list
 
 A run is one Godot, unseen and unheard, in a home folder of its own (OUT/home), so no save of the player's is read or
@@ -67,18 +68,18 @@ def words(start, extra, seed, seconds):
     return shlex.split("%s %s %s --monkey %d:%d" % (STARTS[start], ALWAYS, extra, seed, seconds))
 
 
-def command(given):
-    return ["godot", "--headless", "--fixed-fps", "60", "--audio-driver", "Dummy", "--path", GODOT, "--", "--screenshot", *given]
+def command(given, fps=60):
+    return ["godot", "--headless", "--fixed-fps", str(fps), "--audio-driver", "Dummy", "--path", GODOT, "--", "--screenshot", *given]
 
 
-def run(out, start, extra, seed, seconds):
+def run(out, start, extra, seed, seconds, fps):
     given = words(start, extra, seed, seconds)
     home = os.path.join(out, "home")
     os.makedirs(home, exist_ok=True)
     name = "%s-%d" % (start, seed)
     began = time.time()
     try:
-        done = subprocess.run(command(given), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, "HOME": home}, timeout=120 + seconds)
+        done = subprocess.run(command(given, fps), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env={**os.environ, "HOME": home}, timeout=120 + seconds)
         said, ended = done.stdout.decode(errors="replace"), done.returncode
     except subprocess.TimeoutExpired as late:
         said, ended = (late.stdout or b"").decode(errors="replace"), "never"
@@ -114,6 +115,7 @@ def main():
     ask.add_argument("--with", dest="extra", default="")
     ask.add_argument("--flows", default="")
     ask.add_argument("--every", type=int, default=1)
+    ask.add_argument("--fps", type=int, default=60)
     ask.add_argument("-j", type=int, default=3)
     ask.add_argument("--list", action="store_true")
     given = ask.parse_args()
@@ -136,7 +138,7 @@ def main():
         raise SystemExit("no start called %s (--list)" % ", ".join(unknown))
     told, when = collections.defaultdict(list), {}
     with concurrent.futures.ThreadPoolExecutor(given.j) as several:
-        runs = [several.submit(run, out, start, given.extra, seed, given.seconds) for seed in given.seeds for start in given.starts or STARTS]
+        runs = [several.submit(run, out, start, given.extra, seed, given.seconds, given.fps) for seed in given.seeds for start in given.starts or STARTS]
         for one in concurrent.futures.as_completed(runs):
             name, line, causes, took, said = one.result()
             report = re.search(r" monkey=(.*?)(?= [a-z_]+=|$)", said, re.M)
@@ -147,7 +149,7 @@ def main():
     print("\n%d runs, %.1f hours of play, %d causes" % (len(runs), len(runs) * given.seconds / 3600, len(told)))
     for cause in sorted(told, key=lambda one: -len(told[one])):
         line, rest = when[cause]
-        print("\n%3dx %s\n     in %s\n     %s\n     %s" % (len(told[cause]), cause, " ".join(told[cause][:8]), rest, "HOME=%s/home %s" % (out, shlex.join(command(line)))))
+        print("\n%3dx %s\n     in %s\n     %s\n     %s" % (len(told[cause]), cause, " ".join(told[cause][:8]), rest, "HOME=%s/home %s" % (out, shlex.join(command(line, given.fps)))))
     return 1 if told else 0
 
 
