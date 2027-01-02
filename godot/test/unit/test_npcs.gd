@@ -30,6 +30,39 @@ func test_recruits_wait_in_the_wilds_until_they_settle() -> void:
 	assert_has(_ids(Npcs.on_map("town", 1, ["settler_loras"])), "settler_loras")
 
 
+class SeeingCamera extends CameraRig:
+	var sees := true
+
+	func in_view(_at: Vector2, _margin := 0.0) -> bool:
+		return sees
+
+
+class ReachWorld extends "res://test/bare_world.gd":
+	func _init() -> void:
+		map = MapData.load_by_id("overworld")
+		camera_rig = SeeingCamera.new()
+		player = preload("res://test/bare_hero.gd").new()
+		actors = Node2D.new()
+		add_child(actors)
+		folk = Folk.new()
+		folk.world = self
+		folk.set_process(false)
+		add_child(folk)
+
+
+## Wren was gone, horse and all, as the thanks closed.
+func test_who_moves_in_leaves_on_foot_while_seen() -> void:
+	var world: ReachWorld = add_child_autofree(ReachWorld.new())
+	var wren: Npc = world.folk.stand_one(Npcs.by_id("settler_wren", []))
+	assert_false(world.folk._moves_out(wren), "not before they have said yes")
+	GameState.settlement.settlers.append("settler_wren")
+	assert_true(world.folk._moves_out(wren), "then on foot")
+	assert_eq([wren.gather_at, wren.leaving(), wren.is_in_group("npcs")], [Bearing.before_way_out(world.map, "town"), true, false], "to the village's gate, and nobody to talk to on the way")
+	(world.camera_rig as SeeingCamera).sees = false
+	assert_false(world.folk._moves_out(world.folk.stand_one(Npcs.by_id("settler_wren", []))), "out of sight, they are simply home")
+	GameState.settlement.settlers.erase("settler_wren")
+
+
 ## The town's age is Pixelheim's alone (PIX-328): the other villages never
 ## burned, so their people (the four hubs', the mountain's) and the
 ## recruits waiting in the wilds stand on their maps at every age, the
@@ -253,6 +286,9 @@ func test_every_beat_is_real_and_every_line_short() -> void:
 					assert_false(Town.recruit(String(when["settlerId"])).is_empty(), "%s: %s" % [npc["id"], when["settlerId"]])
 				"joined", "kept", "owed":
 					assert_eq(Realm.place(String(when["placeId"])).get("mapId", ""), npc["mapId"], "%s: their own place, the crown's" % npc["id"])
+				"choice":
+					var options: Array = Quests.by_id(String(when["questId"]))["choice"]["options"]
+					assert_true(options.any(func(option: Dictionary) -> bool: return option["id"] == when["option"]), "%s: an answer one can give" % npc["id"])
 				"chosen":
 					pass
 				"righted":
@@ -353,11 +389,11 @@ func test_the_town_talks_about_the_last_deed() -> void:
 ## voice: their line for that one deed, else for its kind, wherever they
 ## stand; the town's gossip only for those with none.
 func test_a_villager_says_their_own_line_for_the_deed() -> void:
-	var bram := Npcs.by_id("villager_bram", [])
-	var own: Dictionary = bram["deedLines"]
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:tell"}), own["choice:odile_letters:tell"])
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "odile_letters:keep"}), own["choice:odile_letters:keep"], "the other answer, the other line")
-	assert_eq(Npcs.reaction(bram, {"kind": "choice", "of": "rook_captain:split"}), "", "Saltmere's business isn't his")
+	var ana := Npcs.by_id("villager_ana", [])
+	var own: Dictionary = ana["deedLines"]
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "odile_letters:tell"}), own["choice:odile_letters:tell"])
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "odile_letters:keep"}), own["choice:odile_letters:keep"], "the other answer, the other line")
+	assert_eq(Npcs.reaction(ana, {"kind": "choice", "of": "rook_captain:split"}), "", "Saltmere's business isn't the village's")
 	var hessa := Npcs.by_id("shrine_keeper", [])
 	assert_eq(Npcs.reaction(hessa, {"kind": "fall", "of": "marsh"}), hessa["deedLines"]["fall"], "no line for the marsh: her line for a fall")
 	var brin := Npcs.by_id("saltmere_brin", [])

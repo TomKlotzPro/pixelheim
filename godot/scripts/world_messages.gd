@@ -303,8 +303,10 @@ func log_lines(lines: Array, later := false, here := false) -> void:
 		if here:
 			entry["map"] = world.map.id
 		# What can be handed in goes before a mastery or a pack scattered.
-		if not counted.is_empty() and not entry.has("chip") and Quests.is_ready(counted, GameState.progression.quests, GameState.pack.items):
-			_ahead(entry, "fight")
+		if not counted.is_empty() and Quests.is_ready(counted, GameState.progression.quests, GameState.pack.items):
+			entry["ready"] = counted
+			if not entry.has("chip"):
+				_ahead(entry, "fight")
 		if not later:
 			_roll_hint_after(entry)
 		# Folded into one already up: its new words, and its time again.
@@ -703,7 +705,8 @@ func withdraw(text: String) -> void:
 ## Night of Bells wakes them on the square it was fought on. A line of the
 ## moment (PIX-476, log_now): once what it is about is gone (its foe dead),
 ## or still waiting past its wait (NOW_S, or the line it landed behind:
-## log_now) after it landed.
+## log_now) after it landed. A line that an errand is ready: once it isn't
+## (Wren's hides spent on a roof at the board it waited behind).
 func _drop_past() -> void:
 	for entry: Dictionary in _log.showing + _log.waiting:
 		var past := false
@@ -716,6 +719,8 @@ func _drop_past() -> void:
 		elif entry.has("at"):
 			past = not _holds(entry) \
 				or (not entry.has("chip") and GameClock.seconds() - float(entry["at"]) > float(entry["wait"]))
+		elif entry.has("ready"):
+			past = not Quests.is_ready(entry["ready"], GameState.progression.quests, GameState.pack.items)
 		if past:
 			_drop(entry)
 

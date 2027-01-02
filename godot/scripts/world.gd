@@ -196,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		command = interaction.interact
 	else:
-		for screen: String in ["journal", "stats", "skills", "animal", "codex", "inventory", "map", "photo"]:
+		for screen: String in WorldScreens.PAGES + ["photo"]:
 			if event.is_action_pressed(screen):
 				command = screens.open_screen.bind(screen)
 				break
@@ -349,8 +349,11 @@ func friends() -> Array[Companion]:
 
 
 ## One way to change place: the hero comes to `place` at `at` the way `how`
-## says (Crossing.go).
+## says (Crossing.go). After a night that was only told there is no morning to come to:
+## they are where they told it.
 func go(place: MapData, at: Vector2i, how: int, turning := Callable()) -> bool:
+	if Retell.is_over(GameState):
+		return await RetellFeature.back(self)
 	return await crossing.go(place, at, how, turning)
 
 

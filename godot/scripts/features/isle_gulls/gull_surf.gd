@@ -14,9 +14,12 @@ var _frame := -1
 
 func _ready() -> void:
 	light_mask = 0
+	# Before the rock and behind whoever sails along it: sorted at its lowest, it ran over
+	# the boat and the hero's head.
+	position.y = feet[0][0].y
 	for run in feet:
 		for point in run:
-			position.y = maxf(position.y, point.y + 12.0)
+			position.y = minf(position.y, point.y)
 
 
 func _process(_delta: float) -> void:

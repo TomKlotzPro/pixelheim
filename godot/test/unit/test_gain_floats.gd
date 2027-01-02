@@ -302,6 +302,20 @@ func test_the_numbers_go_at_once_when_dropped() -> void:
 	assert_eq(fx.shown().size(), 0, "gone")
 
 
+## A night that was only told is over: nothing it won is left over the shrine
+## (RetellFeature.back; its thanks rose there, beside the hero's own purse).
+func test_numbers_and_wins_go_at_once_when_all_are_dropped() -> void:
+	var fx: WorldFx = add_child_autofree(WorldFx.new())
+	fx.float_number(19, Vector2(100, 50), Color.WHITE, false, add_child_autofree(Node2D.new()))
+	var win := Gains.none()
+	win["thanks"] = 15
+	fx.show_gains(win, Vector2(200, 50))
+	assert_eq(fx.shown().size(), 2, "a blow's number and a win")
+	fx.drop_all()
+	await wait_process_frames(1)
+	assert_eq([fx.shown().size(), fx.rising_now(), fx.get_child_count()], [0, 0, 0], "gone")
+
+
 ## XP first, then gold beside it: the XP's line gives way to the purse's.
 func test_xp_then_gold_comes_together_on_one_line() -> void:
 	var fx: WorldFx = add_child_autofree(WorldFx.new())

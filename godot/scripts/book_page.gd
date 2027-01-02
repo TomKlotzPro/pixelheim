@@ -58,7 +58,10 @@ func lay_book() -> void:
 	book.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(book)
 	Sound.play("ui_open")
-	tree_exiting.connect(Sound.play.bind("ui_close"), CONNECT_ONE_SHOT)
+	tree_exiting.connect(func() -> void:
+		if not _leafed:
+			Sound.play("ui_close")
+	, CONNECT_ONE_SHOT)
 	if not GameState.settings.reduce_motion:
 		_rise()
 

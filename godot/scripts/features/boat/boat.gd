@@ -723,7 +723,7 @@ func _pose() -> void:
 			laid.offset = part.offset
 	_swell.position.y = 0.0 if calm else roundf(sin(time * 1.6) * 1.2)
 	# Whoever stands behind her shows through her sail.
-	_hull.material = MapLayer.see_through_material() if phase == MOORED else Npc.rim_material()
+	_hull.material = moored_material() if phase == MOORED else Npc.rim_material()
 	_crew.visible = phase != MOORED
 	_swell.move_child(_crew, 2 if int(said["near"][i]) == 1 else 1)
 	_glass.visible = _rigged and Weather.lamps_lit(world.map, GameState.world.steps)
@@ -744,6 +744,17 @@ func _pose() -> void:
 	if phase != MOORED:
 		_seat(Vector2(said["seats"][i][0], said["seats"][i][1]) - foot)
 	_show_mark()
+
+
+static var _moors: ShaderMaterial
+
+## Her sheets are as wide as a year's: read as one, she lay the wrong way round in autumn,
+## and every other second not at all.
+static func moored_material() -> ShaderMaterial:
+	if _moors == null:
+		_moors = MapLayer.see_through_material().duplicate() as ShaderMaterial
+		_moors.set_shader_parameter("yearless", true)
+	return _moors
 
 
 ## Her pictures out of FURLED or out of DRAWN.

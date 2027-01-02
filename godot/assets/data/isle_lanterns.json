@@ -250,7 +250,7 @@
     {
       "id": "dragon",
       "icon": "dragon_scale",
-      "when": [{"kind": "chosen"}],
+      "when": [{"kind": "chosen"}, {"kind": "leashed", "not": true}],
       "tags": ["well", "loud", "beast"],
       "card": "There was a dragon on our square, crying. We took his collar off.",
       "said": "That's him that goes over on clear nights, isn't it? He sings flat. Don't change him.",

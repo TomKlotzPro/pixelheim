@@ -1,0 +1,2 @@
+# The told night's report field: `field | says`, as the core's.
+told | the way the last night is being told, the ways with a picture in the journal, and what of the hero's own game is no longer as it was before the telling (its save's keys, `storySeen` alone once it is told to its end): hold;hold;

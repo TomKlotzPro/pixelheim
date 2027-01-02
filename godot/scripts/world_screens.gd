@@ -6,6 +6,10 @@ extends Node
 ## what lies over them all, the CRT scanlines, with the window's shape. Who
 ## takes a key, and in what order, is World._unhandled_input's and Screen's.
 
+## The hero's pages, each by its own key: from the world, and from one another
+## (Screen._page_for).
+const PAGES := ["journal", "stats", "skills", "animal", "codex", "inventory", "map"]
+
 var world: World
 ## The CRT scanlines' layer, while they are on.
 var crt: CanvasLayer
@@ -47,6 +51,11 @@ func _light_now() -> void:
 func open_screen(screen: String) -> void:
 	if world.player.dead or get_tree().paused:
 		return
+	turn_to(screen)
+
+
+## The same over a page already open, which holds the world meanwhile.
+func turn_to(screen: String) -> void:
 	if screen == "journal":
 		world.hud.hints.hint_learnt("journal")
 	match screen:

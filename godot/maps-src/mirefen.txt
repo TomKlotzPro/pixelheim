@@ -17,9 +17,9 @@ key s shrine mire
 key H bridge mire
 map
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmmmmm^^
-^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmmmmm^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^~~~~~
+^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmm~~~~~
+^^..mmmmmmmmmmmmmm~~~~mmmmmmmmmmmmmmmmmmmmmm..mmmmmmmmm~~~~~
 ^^mmmm..mmmmmmmm~~~~~~~~mmmmmm....mmmmmmmmmmmm..mmmmmmmmmmgg
 ^^mmmm..mmmmmmmm~~~~~~~~mmmmmm....mmmmmmmmmmmm..mm::::::::pp
 ^^mmmmmm..mmmmmm~~~~~~~~mmmmmm..mm..mmmmmmmmmm..mm::::::::pp

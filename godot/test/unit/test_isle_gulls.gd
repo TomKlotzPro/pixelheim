@@ -53,6 +53,27 @@ func test_the_cliffs_are_rock_to_a_boat() -> void:
 	assert_eq(GullRockLayer.rock(map).filter(func(cell: Vector2i) -> bool: return Offing.floats(map, cell)), [])
 
 
+## On the hat or on the hair, and never on the face, where the last of them sat.
+func test_the_one_who_comes_back_sits_on_the_hero_s_head() -> void:
+	for head: String in ["", "iron_helm", "starweave_hat", "fenlight_hat"]:
+		var feet := PufflingDawn.perch(HeroArt.texture({} if head == "" else {"head": head})).y + 6.0
+		assert_between(feet, PufflingDawn.HERO.y - 41.0, PufflingDawn.HERO.y - 41.0 + HeroArt.CHIN - 8.0, "under '%s'" % head)
+
+
+## She sails along the cliffs in front of their surf: it ran over the hero's head.
+func test_the_surf_lies_behind_her() -> void:
+	var map := MapData.load_by_id(Offing.MAP)
+	var surf := GullSurf.new()
+	surf.feet = GullRockLayer.feet(map)
+	add_child_autofree(surf)
+	for run in surf.feet:
+		for point in run:
+			assert_lte(surf.position.y, point.y)
+	for piece: String in ["cliff", "cliff_far"]:
+		var row := int(WorldArt.about(GullRockLayer.ART, piece)["row"])
+		assert_gt(surf.position.y, (GullRockLayer.at(Vector2i(0, row)).y + 1.0) * MapView.TILE, "before the %s" % piece)
+
+
 ## Asked for before daybreak, the night just over, it lasts until the next evening.
 func test_supper_ends_after_dark() -> void:
 	for at: float in [0.0, 700.0, 1335.0, 1430.0]:

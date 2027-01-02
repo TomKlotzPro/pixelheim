@@ -35,7 +35,8 @@ func stepped(world: World) -> void:
 		_said = -INF
 		_last = {}
 	var side := Pebbles.side(GameState)
-	if not in_the_village(world) or side == 0 and not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
+	var chained := Finale.leashed(GameState.progression)
+	if not in_the_village(world) or side == 0 and not chained and not Regard.due(GameState.progression.story_seen) or world.foes.in_fight():
 		return
 	var feet := world.player.position
 	var near: Npc = null
@@ -52,6 +53,12 @@ func stepped(world: World) -> void:
 	var afraid := Pebbles.afraid(id, GameState)
 	# Nobody gets up from Sela's tables for it: a word, over the stew.
 	var up := near.at_leisure()
+	if chained:
+		# With the dragon on a chain, lower than that, and not a word.
+		if up:
+			near.greet(feet - near.position, true, true)
+		_last = {"who": id, "how": "stoops" if up else "sits", "said": ""}
+		return
 	if up and absi(side) == 2:
 		near.step_out(feet - near.position, bows, afraid)
 	elif up:

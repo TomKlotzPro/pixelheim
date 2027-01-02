@@ -251,7 +251,7 @@ static func camps_begun(map: MapData) -> Dictionary:
 ## The camp of `spawn`'s pack laid into `plan` (camps_begun), the packs
 ## before it in the map's order laid already.
 static func camp_of(plan: Dictionary, spawn: Dictionary) -> void:
-	if Packs.of_the_night(spawn):
+	if Packs.of_the_night(spawn) or Sit.on(GameState.progression):
 		return
 	var map: MapData = plan["map"]
 	var out: Dictionary = plan["out"]

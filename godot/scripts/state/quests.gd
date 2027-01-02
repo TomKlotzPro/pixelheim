@@ -113,6 +113,19 @@ static func progress(quest: Dictionary, entries: Dictionary, items: Dictionary) 
 	return mini(int(objective["count"]), have)
 
 
+## What a quest in hand keeps for itself, item id -> count: the goods of a
+## delivery, or what its giver handed over for the piece they asked, until it
+## is made.
+static func kept_for(quest: Dictionary, entries: Dictionary) -> Dictionary:
+	var entry: Dictionary = entries.get(quest["id"], {})
+	if entry.is_empty() or entry["done"]:
+		return {}
+	var objective: Dictionary = quest["objective"]
+	if objective["kind"] == "deliver":
+		return {objective["itemId"]: int(objective["count"])}
+	return quest.get("gives", {}) if int(entry["progress"]) < int(objective["count"]) else {}
+
+
 ## Accepted, not yet turned in, and the goal met (questReady).
 static func is_ready(quest: Dictionary, entries: Dictionary, items: Dictionary) -> bool:
 	var entry: Dictionary = entries.get(quest["id"], {})

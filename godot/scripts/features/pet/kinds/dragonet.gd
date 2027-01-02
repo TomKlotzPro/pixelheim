@@ -49,6 +49,10 @@ func _flies() -> bool:
 	return _knows("wing")
 
 
+func kept_back() -> bool:
+	return super() or Kin.tonight() != ""
+
+
 ## Grown, and out of doors, it is there to be ridden (Ride): the hero's hand on it
 ## is for indoors.
 func stroke() -> void:

@@ -40,7 +40,7 @@ func test_a_press_moves_a_sum_by_a_round_tenth() -> void:
 
 
 ## The page opens on half the purse to put in and all the pot to take out; left
-## and right, or a hand on the line, choose another, E moves it, and it stays.
+## and right, or a hand on the line, choose another, and E moves it.
 func test_the_page_moves_the_sum_chosen() -> void:
 	GameState.pack.gold = 2000
 	var bank := BankScreen.new()
@@ -51,7 +51,7 @@ func test_the_page_moves_the_sum_chosen() -> void:
 	assert_eq(bank.rows[0]["sum"], 800, "the first press only chose the row")
 	_press(bank, &"interact")
 	assert_eq([GameState.pack.gold, GameState.holdings.banked()], [1200, 800])
-	assert_eq([bank.rows[0]["sum"], bank.rows[1]["sum"]], [800, 800], "the last sum stays, and all comes out")
+	assert_eq([bank.rows[0]["sum"], bank.rows[1]["sum"]], [600, 800], "half of what is left next, never the whole purse; and all comes out")
 	var out := bank.book.get_node("sum_withdraw") as SumSlider
 	assert_true(out.visible)
 	var click := InputEventMouseButton.new()
@@ -62,6 +62,9 @@ func test_the_page_moves_the_sum_chosen() -> void:
 	assert_eq([bank.selected, bank.rows[1]["sum"]], [1, 400], "a hand on the line chooses the row and the sum")
 	_press(bank, &"interact")
 	assert_eq([GameState.pack.gold, GameState.holdings.banked()], [1600, 400])
+	GameState.pack.gold = 700000
+	GameState.holdings.bank_deposit(700000)
+	assert_string_contains(bank._info(), "700,400g deposited", "the page's words part their thousands as its rows do")
 
 
 ## She starts at her table; her walls are up once the hero has been out on the roads,
@@ -188,7 +191,7 @@ func _pieces(map: MapData, age: int, day := [false, false]) -> Array:
 ## What the savings are is what stands behind the bars, and her pin is out with the caravan.
 func test_the_strongroom_fills_with_the_savings() -> void:
 	var inv := GameState.holdings.investments()
-	for held: int in [0, 400, 2500, 9000]:
+	for held: int in [0, 400, 2500, 9000, 30000, 150000, 700000]:
 		inv["savings"] = {"principal": held, "earned": 0, "at": 0}
 		var names := _room()
 		assert_eq(names.filter(func(name: String) -> bool: return name.begins_with("strongroom")), ["strongroom_%d" % BankScreen.pile()], "%d in it" % held)

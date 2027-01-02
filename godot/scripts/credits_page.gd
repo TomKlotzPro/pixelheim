@@ -115,7 +115,7 @@ func _rows(rows: Array, room: Rect2) -> void:
 
 ## A foe as the story leaves it: Fafnyr with his collar off.
 static func _as_left(id: String) -> Dictionary:
-	return Remembers.FREED if id == CodexScreen.FREED else Figures.monster(id)
+	return Remembers.FREED if id == CodexScreen.FREED and not Finale.leashed(GameState.progression) else Figures.monster(id)
 
 
 func _stand(one: Dictionary, x: float, ground: float, names: float) -> void:

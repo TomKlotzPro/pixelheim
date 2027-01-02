@@ -153,7 +153,7 @@ func talk(npc: Dictionary) -> void:
 		GameState.mark_seen(KEEPER_MET)
 		_ask_forgetting(_saying(npc, ([heard] if heard != "" else []) + own), box)
 		return
-	if not _ask_evening(npc, box) and not _ask_choice(npc, box):
+	if not _ask_evening(npc, box) and not _ask_choice(npc, box) and not RetellFeature.asks(world, npc, box):
 		_own_talk(npc, box)
 
 
@@ -534,9 +534,10 @@ func _todays(npc: Dictionary) -> Dictionary:
 ## crown has been given (Epithet), a tale of theirs that is told, a word on the
 ## hero's latest deed, the rain
 ## or the night, the season (Almanac). {"line", "heard"}: `heard` marks it said, called only once
-## it is; {} for none, nor on the two nights whose lines are the story's.
+## it is; {} for none, nor on the two nights whose lines are the story's, nor while the
+## dragon lies there on a chain (Leash): it keeps till he doesn't.
 func _word_of(npc: Dictionary) -> Dictionary:
-	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE:
+	if GameState.progression.prologue != Prologue.DONE or GameState.progression.bells != Bells.NONE or Finale.leashed(GameState.progression):
 		return {}
 	var id := String(npc["id"])
 	var wish := NewYear.word(npc, GameState.progression.story_seen, Time.get_date_dict_from_system()) if NewYear.now() else {}

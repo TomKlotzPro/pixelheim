@@ -105,7 +105,7 @@ func test_a_hub_grows_a_step_at_each_mark_a_later_piece_in_place_of_the_one_befo
 		var tower := Hubs.dressing("saltmere", GameState.post).filter(func(entry: Dictionary) -> bool: return String(entry["art"]).begins_with("lighthouse"))
 		assert_eq(tower.size(), 1, "one lighthouse at each step")
 		arts.append(String(tower[0]["art"]))
-	assert_eq(arts, ["lighthouse_dark", "lighthouse_mended", "lighthouse_lit"] as Array[String], "mended, glazed in sea glass, lit")
+	assert_eq(arts, ["lighthouse_dark", "lighthouse_mended", "lighthouse_lit"] as Array[String], "boarded up, its work begun; glazed in sea glass; lit")
 	assert_true(Hubs.dressing("saltmere", GameState.post).any(func(entry: Dictionary) -> bool: return entry["art"] == "lighthouse_lit" and entry.get("lit", false)), "lit, it burns at night")
 	_carried("greyhold", 7)
 	assert_eq(Hubs.dressing("greyhold", GameState.post).map(func(entry: Dictionary) -> String: return entry["art"]), ["mabel", "stall_bread", "stall_greens"],
@@ -128,7 +128,7 @@ func test_handing_the_post_over_says_what_grew() -> void:
 	assert_eq(Routes.ends(piece, state.progression, state.settlement), ["saltmere"] as Array[String], "Bram's parcel to Ola goes down the Saltmere road")
 	Routes.tally(state.post, "saltmere", "bram", int(Hubs.marks()[0]) - 1)
 	var notes := Routes.carry(state.post, piece, state.progression, state.settlement)
-	assert_has(notes, String(Hubs.steps("saltmere")[0]["news"]), "the log says the lighthouse is mended")
+	assert_has(notes, String(Hubs.steps("saltmere")[0]["news"]), "the log says they started on the lighthouse")
 	assert_eq(Hubs.grown_since(Hubs.now(state.post), state.post), [] as Array[String], "said once")
 
 

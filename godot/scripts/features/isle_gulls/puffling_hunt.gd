@@ -188,9 +188,14 @@ func _hold() -> void:
 	_carry()
 
 
+func carries() -> bool:
+	return not world.player.aloft and world.player.visible and Offing.box(GullRockLayer.ISLE).has_point(world.player_cell)
+
+
 func _carry() -> void:
 	var hero := world.player
-	_box.visible = not hero.aloft and hero.visible
+	# Hers, and it stays on her isle: it went with them to the night market, empty.
+	_box.visible = carries()
 	var side := signf(hero.facing.x) if absf(hero.facing.x) > absf(hero.facing.y) else 0.0
 	var behind := side == 0.0 and hero.facing.y < 0.0
 	# Sorted just before them or just behind, drawn at the height of their arms.

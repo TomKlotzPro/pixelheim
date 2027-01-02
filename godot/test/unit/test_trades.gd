@@ -77,6 +77,18 @@ func test_a_save_of_before_keeps_every_recipe_it_could_make() -> void:
 		assert_eq(hero.jobs, once, "settled once and for all")
 
 
+## The notebook said "Not made yet" of the hauberk they came in.
+func test_what_a_save_of_before_made_is_written_down_as_made() -> void:
+	state.hero.jobs = {"smithing": {"level": 5, "xp": 3}}
+	state.progression.crafted = {"warden_hauberk": 1}
+	var back := _again()
+	assert_eq(Trades.best("smithing", "craft_warden_hauberk", back.hero), Afternoons.GOOD)
+	assert_eq(Trades.best("smithing", "craft_beast_cleaver", back.hero), Afternoons.MISSED)
+	back.hero.jobs["smithing"]["best"]["craft_warden_hauberk"] = Afternoons.POOR
+	Trades.settle(back.hero, back.progression.crafted)
+	assert_eq(Trades.best("smithing", "craft_warden_hauberk", back.hero), Afternoons.POOR, "what the hand did since stands")
+
+
 func test_a_piece_is_as_good_as_the_hand_and_has_what_was_chosen() -> void:
 	_smith()
 	Trades.lift("smithing", Trades.MASTER, state.hero)

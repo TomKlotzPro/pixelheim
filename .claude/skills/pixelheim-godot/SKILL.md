@@ -113,13 +113,14 @@ Any change a player sees also needs:
 - `realm.md`: the crown, its court, guard and works, the camps, the places that join, the country.
 - `skills.md`: the hero's skills, their paths, how they look, how they are balanced.
 - `pets.md`: the hero's animals, their growth, Hortense's shop, the egg.
-- `story.md`: scenes, letters, the two story nights, the regions' chapters.
+- `story.md`: scenes, letters, the first night, the regions' chapters.
+- `endings.md`: the last night, its three ways, what follows.
 - `tales.md`: the villagers' tales, their beats, how one is written.
 - `rise.md`: thanks, names and their powers, what people need, money without fighting.
 - `deeds.md`: kind or hard, the jar.
 - `chapters.md`: the main quest's set pieces, from the Warden to the keepsakes.
 - `trades.md`: what the hero makes by hand, the bench, the notebook.
-- `year.md`: the four seasons, on what is drawn, what grows and what is held.
+- `year.md`: the four seasons.
 - `sea.md`: the sea, the boat, an isle.
 - `homes.md`: the homes one walks into, and who lives there.
 - `perf.md`: what a frame, a door, a save and a boot may cost, and how to measure it.

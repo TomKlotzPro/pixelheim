@@ -43,6 +43,10 @@ func use_portal(target: Dictionary) -> void:
 	if boss != null:
 		bar_the_way(boss)
 		return
+	# The crown's march goes one way.
+	if Ascent.running(GameState.progression):
+		March.take(world, target)
+		return
 	# Every way out of town is shut on the Night of Bells.
 	var barred := world.night.barred()
 	if barred != "":
@@ -68,7 +72,10 @@ func use_portal(target: Dictionary) -> void:
 	# The Vault's door opened the first time: Fafnyr shows the hoard he
 	# hated, then the hero goes in.
 	var first := Vault.first_word(target, GameState.progression)
-	if first != "":
+	if first != "" and Finale.leashed(GameState.progression):
+		# He isn't up there to say it, and the way is the same.
+		GameState.mark_seen(first)
+	elif first != "":
 		step_back()
 		world.stage.play_story(first, func() -> void: world.go(next, arrival, Passage.through(world.map, next), turn))
 		return
@@ -190,6 +197,12 @@ func on_player_died() -> void:
 	if not world.player.dead:
 		fall.open()
 		world.arrival.drop_ahead()
+		return
+	# One in a night that is only told ends the telling.
+	if GameState.told != "" and GameState.progression.bells != Bells.DAWN:
+		await fall.close()
+		await RetellFeature.back(world, "fell")
+		fall.open()
 		return
 	# A fall on the Night of Bells wakes in the inn's doorway, the beat set
 	# out again.

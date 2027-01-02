@@ -190,6 +190,8 @@ func end_turn(foe: Node, gap: float) -> void:
 ## sight (a map walked into across a line, PIX-269: it doesn't appear in
 ## view, and comes once the hero looks away).
 func spawn_lairs(unseen := false) -> void:
+	if Ascent.running(GameState.progression) or Sit.on(GameState.progression):
+		return
 	var out := []
 	for enemy in get_tree().get_nodes_in_group("mobs"):
 		if not enemy.is_queued_for_deletion():
@@ -234,6 +236,8 @@ var fought := ""
 ## when the map is new to the eye anyway. A cleared pack whose time is up
 ## comes back here too, at a home out of view, even on arriving (PIX-142).
 func keep_hours(arriving := false, at_most := -1) -> int:
+	if Sit.on(GameState.progression):
+		return 0
 	var made := 0
 	var minute := DayNight.minute_of(GameState.world.steps)
 	var night := DayNight.night_at(minute)
@@ -255,7 +259,8 @@ func keep_hours(arriving := false, at_most := -1) -> int:
 		# ring or not, and never long down.
 		var legend := GameState.spoils.legend_at(id)
 		var owed := not GameState.spoils.grudge_at(id).is_empty() or not legend.is_empty()
-		if not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement) \
+		# Nothing stays to see the crown's march go by (Ascent), a grudge included.
+		if Ascent.running(GameState.progression) or not owed and (not Packs.is_out(spawn, night) or Lamps.keeps_off(spawn, rings) or Realm.keeps_off(spawn, GameState.settlement) \
 				or Climb.keeps_off(spawn, GameState.progression) or SledgeFire.keeps_off(world.view, home) \
 				or BackPay.keeps_off(spawn, GameState)):
 			if not members.is_empty() and hidden:

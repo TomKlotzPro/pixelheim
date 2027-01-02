@@ -77,6 +77,15 @@ func test_a_piece_is_bound_and_bathed_as_it_was_chosen() -> void:
 	assert_has(piece["affixes"], "dexterity")
 	assert_eq(piece["quirk"], "leech")
 	assert_not_null(bench.field, "a superb one may have a name")
+	bench.field.text = "Old Faithful"
+	var key := InputEventKey.new()
+	key.keycode = KEY_ENTER
+	key.physical_keycode = KEY_ENTER
+	key.pressed = true
+	get_viewport().push_input(key)
+	assert_eq(piece["made"]["name"], "Old Faithful")
+	assert_eq(bench.row, BenchScreen.HELD, "shown with its name, and not put on unasked")
+	assert_false(GameState.pack.is_equipped(piece["uid"]))
 
 
 ## Two brews make one potion (PIX-572), and a level gained hangs the wall anew.

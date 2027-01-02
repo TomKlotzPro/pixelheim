@@ -1,0 +1,3 @@
+# The march's report field: `field | says`, as the core's (scripts/harness_fields/);
+# its function is `field_march(report)` in feature.gd.
+march | the crown's march on the mountain: how many are in the column and what of it is behind them (42 there; avenue, or on the road: 42 there; gate up.windy.read, or on the summit: 42 there; neck; chains 3 of 3; rivets 2 of 5)

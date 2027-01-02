@@ -32,6 +32,14 @@
           "until": {"kind": "seen", "sceneId": "crowned"}
         }
       ],
+      "evening": {
+        "mapId": "town",
+        "x": 12,
+        "y": 6,
+        "face": "down",
+        "when": {"kind": "chosen"},
+        "lines": ["I used to go in at dark. Then somebody saved my evenings, so I use them."]
+      },
       "wander": false,
       "lines": [
         "The gate's open. The old road goes up to his forge, and nowhere else now: the deep ways are shut, and good riddance.",
@@ -268,6 +276,17 @@
           "line": "Keep this to yourself. That night, while I was under the beam, the dragon moved my best cheese out of the fire. With one claw. Gently. Who does that?"
         },
         {
+          "id": "odile_told",
+          "when": [{"kind": "choice", "questId": "odile_letters", "option": "tell"}],
+          "until": {"kind": "righted", "deed": "odile_letters:tell"},
+          "line": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual."
+        },
+        {
+          "id": "odile_kept",
+          "when": [{"kind": "choice", "questId": "odile_letters", "option": "keep"}],
+          "line": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is."
+        },
+        {
           "id": "cliff_road_bram",
           "when": [{"kind": "seen", "sceneId": "maren_tin"}],
           "until": {"kind": "delivered", "questId": "letter_wenna"},
@@ -358,8 +377,6 @@
         "house": "You bought the house! We're neighbours. I'll lean on your fence now and then, to wear it in.",
         "rank": "{title}! I nearly had a title once. \"Bram of the Fence.\" It didn't take.",
         "house:improved": "{improvement}, is it? I've a wall. It does everything. Well, it stands there. I lean on it.",
-        "choice:odile_letters:tell": "She knows. You TOLD her. ...She says I have lovely hands. I need to lean on something. Harder than usual.",
-        "choice:odile_letters:keep": "There was an answer in the oak. Whoever he is, she says, he's hopeless, and she likes him. ...Him. Whoever he is.",
         "choice:brann_goblin:hire": "A goblin's got a job at Blackiron, they say. With a hat. Years I've leaned on walls here, and nobody's offered me a hat.",
         "hunt": "They say you felled {beast}. I'd have come along, but somebody has to hold this wall up.",
         "with": "We felled {beast}, you and me. I've told the wall twice. It wants to hear it from you.",
@@ -376,7 +393,7 @@
       },
       "linesWhen": [
         {
-          "when": {"kind": "questDone", "questId": "odile_letters"},
+          "when": {"kind": "choice", "questId": "odile_letters", "option": "keep"},
           "lines": [
             "I've taken up writing. Don't ask what, or who to. ...Would you call \"like a good crust\" a compliment? Asking for a friend.",
             "Me? Climb the mountain? Somebody has to lean on things round here."
@@ -537,6 +554,16 @@
           "id": "after_hilda",
           "when": [{"kind": "chosen"}],
           "line": "That Blackiron ingot has your thumbprint on it, in soot. I've left it. Good work gets signed."
+        },
+        {
+          "id": "hinges_hilda",
+          "when": [{"kind": "seen", "sceneId": "collar:off"}],
+          "line": "That collar made two hinges. They're on the henhouse. (She nearly smiles.) They don't squeak."
+        },
+        {
+          "id": "splash_hilda",
+          "when": [{"kind": "seen", "sceneId": "collar:thrown"}],
+          "line": "Two good hinges, at the bottom of the sea. ...No. Leave them where they are."
         },
         {
           "id": "standing_1_smith",
@@ -2012,10 +2039,10 @@
     },
     {
       "id": "reach_odile",
-      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields (clear of every age's farmland, its scarecrow and the packs' camps).",
+      "about": "PIX-584: the Reach's side story (odile_letters), by the river road above the village's fields, by the mouth of the gate's road (clear of every age's farmland and its scarecrow, the lamps, the packs' camps and the marked oak's crown).",
       "mapId": "overworld",
-      "x": 38,
-      "y": 34,
+      "x": 45,
+      "y": 33,
       "sprite": "odile",
       "name": "Odile the Goose-girl",
       "once": [

@@ -6,7 +6,8 @@ extends BookPage
 ## - Quests: the hero's map of the story and what to do next (JournalMap), the
 ##   open threads and the chosen one's card (JournalQuests);
 ## - People: who could use the hero today (JournalPeople);
-## - Letters: Maren's five (JournalLetters);
+## - Letters: Maren's five (JournalLetters); over the page, once the story is over, its
+##   last night and every way it was told (JournalNights);
 ## - Post: the box on the square and the pieces carried and delivered
 ##   (JournalPost);
 ## - Postmarks: a page a place, stamped (JournalPostmarks);
@@ -20,13 +21,13 @@ extends BookPage
 ## are the size the drawn pages leave them (assets/ui/book/journal.json,
 ## letters.json); Large reading text has marks of its own.
 
-const TABS := ["quests", "people", "letters", "post", "book", "ladder", "jar", "reign", "finds", "feats"]
+const TABS := ["quests", "people", "letters", "nights", "post", "book", "ladder", "jar", "reign", "finds", "feats"]
 const TAB_NAMES := {"quests": "Quests", "people": "People", "letters": "Letters", "post": "Post", "book": "Postmarks", "ladder": "Ladder", "finds": "Finds", "feats": "Feats"}
 ## The pages with no ribbon of their own (the row is full: French has no room for a
 ## ninth), and the one whose ribbon they are under. E turns from each to the next.
-const OVER := {"jar": "ladder", "reign": "ladder"}
+const OVER := {"nights": "letters", "jar": "ladder", "reign": "ladder"}
 ## What E says on the way to them, and back.
-const TURNS_TO := {"ladder": "{key:interact}  the ladder", "jar": "{key:interact}  what they say of you", "reign": "{key:interact}  your reign"}
+const TURNS_TO := {"letters": "{key:interact}  Maren's letters", "nights": "{key:interact}  the dragon's night", "ladder": "{key:interact}  the ladder", "jar": "{key:interact}  what they say of you", "reign": "{key:interact}  your reign"}
 ## The pages the journal had before, as the harness's --tab still names them.
 const OLD_TABS := {"main": "quests", "side": "quests", "bounties": "quests", "story": "letters", "pages": "letters", "deeds": "feats"}
 const CREAM := Color("fff6df")
@@ -47,7 +48,7 @@ var postmarks := JournalPostmarks.new(self)
 var ladder := JournalLadder.new(self)
 ## Every page, by its id.
 var made: Dictionary[String, JournalPage] = {
-	"quests": quests, "people": people, "letters": letters, "post": post, "book": postmarks, "ladder": ladder,
+	"quests": quests, "people": people, "letters": letters, "nights": JournalNights.new(self), "post": post, "book": postmarks, "ladder": ladder,
 	"jar": JournalJar.new(self), "reign": JournalReign.new(self), "finds": JournalFinds.new(self), "feats": JournalFeats.new(self),
 }
 var list := JournalList.new(self)
@@ -345,7 +346,7 @@ func count_line(said: String, mark: Array) -> void:
 	var line_sizes := [24, 22, 20, 18, 17, 16] if large else [18, 17, 16]
 	if Book.wide(said, line_sizes[-1]) > room[2] * Book.PX:
 		room[1] -= 3.0
-	BookSheet.write(content, said, room, line_sizes, UiStyle.FADED, false, "right")
+	BookSheet.write(content, said, room, line_sizes, UiStyle.FADED, false, "right", said.count("\n") + 1)
 
 
 ## A face in its frame, its corner on `mark`; nothing for one nobody drew.

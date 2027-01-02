@@ -40,6 +40,11 @@ const VISTA := Rect2i(115, 18, 33, 11)
 const VISTA_SECONDS := 1.3
 const VISTA_LOW := 48.0
 const VISTA_EDGE := 24.0
+## On the mountain's top it stands back for good, and hardly goes up or down
+## after the hero: this share of their way, about the row (world pixels) where
+## the sky, the floor and the clouds all stand in the picture.
+const SUMMIT_GOES := 0.3
+const SUMMIT_ROW := 222.0
 ## The UI's type drawn over the world (a foe's level and name, a sleeper's
 ## Z) at this scale: one pixel of the label per screen pixel at play zoom, so
 ## those words read at the UI's size and stay crisp whatever ZOOM is (a
@@ -62,6 +67,8 @@ var back := 0.0
 var _leans := 0.0
 ## Something small goes on before the castle, or in the air: the view stays down for it.
 var close := false
+## Whether it stands back for as long as the crown's march is on the road (MarchRoad).
+var stands_back := false
 ## How far from the hero it stands while they fly (Ride): up to where they are
 ## drawn, and on the way they go.
 var ahead := Vector2.ZERO
@@ -270,10 +277,16 @@ func before_castle() -> bool:
 	return not close and world.map != null and world.map.id == "town" and Rect2(VISTA.position * MapView.TILE, VISTA.size * MapView.TILE).grow(edge).has_point(world.player.position)
 
 
-## How far back it should stand: before the castle, and over the land from the
-## air, but with motion reduced.
+## How far back it should stand: before the castle, over a square where many hold
+## one (Muster), and over the land from the air, but with motion reduced.
 func _wanted() -> float:
-	return float(before_castle() or stands_off or (world.player != null and world.player.aloft and not close and not GameState.settings.reduce_motion))
+	var many := world.night != null and is_instance_valid(world.night.muster) and world.night.muster.wide()
+	var aloft := world.player != null and world.player.aloft and not GameState.settings.reduce_motion
+	return float(before_castle() or stands_off or many or (not close and (stands_back or on_summit() or aloft)))
+
+
+func on_summit() -> bool:
+	return world.map != null and world.map.style == MapView.SUMMIT
 
 
 func _stand_back(by: float) -> void:
@@ -295,6 +308,8 @@ func come_down() -> void:
 ## How much higher the view stands before the castle, its middle at `at` on the
 ## map without: up to the map's top, the hero clear of the dock.
 func _lean(at: float) -> float:
+	if on_summit():
+		return (at - SUMMIT_ROW) * (1.0 - SUMMIT_GOES) * smoothstep(0.0, 1.0, back)
 	var most := ((720.0 + dock_top()) / 2.0 - VISTA_LOW - 360.0) / camera.zoom.y
 	return clampf(at - 360.0 / camera.zoom.y, 0.0, most) * smoothstep(0.0, 1.0, minf(back, _leans))
 

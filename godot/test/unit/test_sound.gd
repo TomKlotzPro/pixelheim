@@ -977,6 +977,12 @@ func test_a_story_build_waits_out_a_change_of_place() -> void:
 	Sound.apply_volumes()
 
 
+## Its camera: it only says whose it is.
+class Rig extends CameraRig:
+	func take_back() -> void:
+		follows = true
+
+
 ## The world as the board's and the post's close and the morning after the
 ## Night of Bells find it (Stage.after_board, Stage.after_post, Night._day):
 ## its map, the hero's cell, the hushes asked (`must` or not), given or
@@ -990,7 +996,7 @@ class BoardWorld extends "res://test/bare_world.gd":
 	func _init() -> void:
 		map = MapData.new()
 		player_cell = Vector2i(43, 27)
-		camera_rig = CameraRig.new()
+		camera_rig = Rig.new()
 		camera_rig.follows = false
 		messages = Said.new()
 

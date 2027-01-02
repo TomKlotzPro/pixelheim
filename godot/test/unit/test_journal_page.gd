@@ -64,6 +64,8 @@ func _midway(letters: Array) -> void:
 			Post.hand_over(GameState.post, ids[at])
 			Post.stamp(GameState.post, ids[at], Post.book()[at % Post.book().size()]["place"], at)
 	_reigning()
+	for id: String in [Bells.dawn_id(), Bells.collar_id(), Story.ending_scene(Homecoming.HOME)]:
+		GameState.mark_seen(id)
 	for id: String in Pebbles.data()["deeds"]:
 		GameState.progression.pebbles[id] = {"day": 2}
 

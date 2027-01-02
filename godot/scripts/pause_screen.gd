@@ -69,6 +69,11 @@ func _open() -> void:
 		{"label": "Write to us", "action": _report},
 		{"label": "Quit to title", "action": _quit},
 	]
+	# A night that is only told can stop there, and says what it keeps.
+	if GameState.told != "":
+		var said: Dictionary = Retell.doc()["pause"]
+		options.insert(1, {"label": said["row"], "action": _enough})
+		footer.text = said["foot"]
 	# A language chosen in Options rebuilt the world in it (PIX-428):
 	# Options open again over the menu, on that row.
 	if Options.back_at >= 0:
@@ -118,6 +123,11 @@ func _take(index: int) -> void:
 
 func _resume() -> void:
 	close()
+
+
+func _enough() -> void:
+	close()
+	RetellFeature.stop(world)
 
 
 ## The saves over the pause menu, as Options (PIX-427: it closed the menu

@@ -86,10 +86,14 @@ static func from_dict(data: Dictionary) -> ProgressionState:
 	progress.post = PostState.from_dict(data.get("post", {}))
 	var night: Dictionary = data["bells"] if data.get("bells") is Dictionary else {}
 	if not night.is_empty() and not Bells.over(progress):
-		progress.bells = clampi(int(night.get("beat", Bells.NONE)), Bells.NONE, Bells.HOLD)
+		var beat := int(night.get("beat", Bells.NONE))
+		progress.bells = beat if beat == Bells.MARCH else clampi(beat, Bells.NONE, Bells.HOLD)
 		progress.bells_lit.assign(night.get("lit", []))
 		progress.bells_doused.assign(night.get("doused", []))
 		progress.bells_embers = int(night.get("embers", 0))
+	# The evening in its place is the ledger's (Sit).
+	if Sit.on(progress):
+		progress.bells = Bells.SIT
 	return progress
 
 
@@ -127,7 +131,7 @@ func write_into(state: Dictionary) -> void:
 		state["bells"] = {"beat": bells, "lit": bells_lit.duplicate(), "doused": bells_doused.duplicate(), "embers": bells_embers}
 
 
-## Whether the Night of Bells is under way, short of its dawn: what a save
+## Whether the Night of Bells, or the march, is under way, short of its dawn: what a save
 ## keeps of it.
 func night_running() -> bool:
-	return bells in [Bells.LANTERNS, Bells.EMBERS, Bells.HOLD] and not Bells.over(self)
+	return bells in [Bells.LANTERNS, Bells.EMBERS, Bells.HOLD, Bells.MARCH] and not Bells.over(self)

@@ -55,6 +55,8 @@ theme/custom_font="res://assets/fonts/Alegreya-Regular.ttf"
 ; ICU's line-break rules go in the export (PIX-471): without them an
 ; exported build breaks a line after any space, a no-break one too, and
 ; French parts « 70 » from « or » and a word from its « ! ».
+; res://icudt_godot.dat is taken for it: less the dictionaries of languages
+; the game doesn't speak (tools/icu_trim.py).
 locale/include_text_server_data=true
 locale/translations=PackedStringArray("res://locale/en.po", "res://locale/fr.po")
 

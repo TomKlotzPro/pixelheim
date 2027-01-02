@@ -39,6 +39,9 @@ const DRIFT := 2.4
 const LANTERN := Color(0.3, 0.14, 0.03)
 ## A lamp's three steps up, in minutes.
 const LIGHTS := 6.0
+## A light answering the bell of the last night (MusterScene), as a beacon's: its
+## rings from the widest, in the painting's pixels, each so strong.
+const ANSWER := [[26.0, 0.10], [17.0, 0.16], [9.0, 0.3], [4.0, 0.6]]
 ## The painting's own time it opens at: its smoke up, its wind blowing.
 const UNDER_WAY := 14.0
 ## What the painting shows the village at last (TitlePicture's own valley).
@@ -51,6 +54,8 @@ var beacon := true
 ## the title has him.
 var home := true
 var free := false
+## The lights that answer, [where in the painting, its colour, how far up it is, 0 to 1].
+var answers: Array[Array] = []
 var weather: HillWeather
 var _drops: Hand
 
@@ -66,6 +71,7 @@ func _ready() -> void:
 	_hand(layers["sky"], _draw_lights)
 	_hand(layers["clouds_near"], weather.draw_behind)
 	_hand(layers["lands"], weather.draw_curtains)
+	_hand(layers["valley"], _draw_answers, true)
 	_hand(layers["valley"], _draw_lanterns.bind(true), true)
 	_hand(layers["valley"], _draw_lanterns.bind(false))
 	_hand(layers["grass"], weather.draw_drops)
@@ -92,6 +98,8 @@ static func lighthouse_lit(post: PostState) -> bool:
 ## Whether the dragon is on his ledge: asleep until the fifth letter shakes
 ## the mountain, and home again once the story is told.
 static func dragon_home(progression: ProgressionState, settlement: SettlementState) -> bool:
+	if Finale.leashed(progression):
+		return false
 	if Bells.over(progression):
 		return MainQuest.next_step(progression, settlement).is_empty()
 	return progression.bells == Bells.NONE and not Bells.due(progression, settlement)
@@ -103,7 +111,11 @@ func minute() -> float:
 
 
 func between() -> Vector3:
-	var at := minute()
+	return turn_at(minute())
+
+
+## The same for any painting in the title's colours (SummitView).
+static func turn_at(at: float) -> Vector3:
 	for i in range(1, CLOCK.size()):
 		if at < CLOCK[i][0]:
 			return Vector3(CLOCK[i - 1][1], CLOCK[i][1], smoothstep(float(CLOCK[i - 1][0]), float(CLOCK[i][0]), at))
@@ -176,6 +188,18 @@ func _draw_lanterns(on: Node2D, glow: bool) -> void:
 			continue
 		on.draw_rect(Rect2(at, Vector2.ONE), PANE[1])
 		on.draw_rect(Rect2(at + Vector2.DOWN, Vector2.ONE), Color("c8622c"))
+
+
+## Each a fire lit on a height: it leaps, then burns with a breath of its own.
+func _draw_answers(on: Node2D) -> void:
+	for i in answers.size():
+		var at: Vector2 = answers[i][0]
+		var up: float = answers[i][2]
+		var breath := 1.0 + 0.1 * sin(seconds * 5.0 + i * 2.1)
+		for ring: Array in ANSWER:
+			on.draw_circle(at, ring[0] * up * breath, Color(answers[i][1], ring[1] * up))
+		if up > 0.0:
+			on.draw_rect(Rect2(at.round() - Vector2(1, 2.0 + roundf(2.0 * up)), Vector2(2, 3.0 + roundf(2.0 * up))), Color.WHITE)
 
 
 ## One far curtain, its hem in slow folds and its rays two pixels wide.

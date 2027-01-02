@@ -21,8 +21,14 @@ const EMBERS := 2
 const HOLD := 3
 ## Fafnyr has stood down: the dawn and the collar are playing.
 const DAWN := 4
+## Not this night but another: the crown's march up the mountain (Ascent), which
+## holds the clock, the folk and the doors as this one does, and none of its beats.
+const MARCH := 5
+## Not the night but the evening in its place, the bells left unrung (Sit): the
+## village as still as on the night, and nothing of the night's in it.
+const SIT := 6
 ## Each beat by name (the harness reports it).
-const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn"}
+const NAMES := {LANTERNS: "lanterns", EMBERS: "embers", HOLD: "hold", DAWN: "dawn", MARCH: "march"}
 
 
 static func data() -> Dictionary:
@@ -56,7 +62,7 @@ static func due(progression: ProgressionState, settlement: SettlementState) -> b
 ## A main quest step of the `bells` kind is met while the night runs past
 ## its beat, or once the night is over.
 static func step_met(when: Dictionary, progression: ProgressionState) -> bool:
-	return progression.bells >= int(when["beat"]) or over(progression)
+	return (progression.bells >= int(when["beat"]) and progression.bells not in [MARCH, SIT]) or over(progression)
 
 
 static func beat_name(beat: int) -> String:
@@ -110,6 +116,7 @@ static func folk(settlers: Array, town_tier: int) -> Array[Dictionary]:
 		var at: Array = entry["at"]
 		npc.merge({"mapId": "town", "x": int(at[0]), "y": int(at[1]), "wander": false, "lines": entry["lines"]}, true)
 		npc.erase("stall")
+		npc.erase("hours")
 		out.append(npc)
 	return out
 
@@ -231,13 +238,14 @@ static func _coming(steps: float, since: float, at: float) -> float:
 
 ## The clock as the square is held, `share` of the way to dawn: from where
 ## the night stood to the first grey of morning, the night's dark holding
-## most of the way and the sky turning at the end (Lights.DAY_LIGHT).
-static func sky_at(start: float, share: float) -> float:
+## most of the way and the sky turning at the end (Lights.DAY_LIGHT); `short` of it by
+## so many steps.
+static func sky_at(start: float, share: float, short := 0.0) -> float:
 	var day := float(DayNight.DAY_CYCLE_STEPS)
 	var dawn := floorf(start / day) * day + 0.91 * day
 	if dawn < start:
 		dawn += day
-	return lerpf(start, dawn, clampf(share, 0.0, 1.0))
+	return lerpf(start, maxf(start, dawn - short), clampf(share, 0.0, 1.0))
 
 
 ## The morning after: the clock at the dawn the Night of Ash ended on.

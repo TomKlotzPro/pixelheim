@@ -1,0 +1,65 @@
+{
+  "about": "The crown's march on the Ashen Mountain (Ascent, features/march): who walks in each group's file (`files`, folk.json's sheets; the guard's are whoever has signed, and `village` always comes), and what is said on the way. `ask`: whoever speaks for the army, at the great map, and the two answers; `gate`, `ledge`: what the group named says and does there, or, without it, what the others make of it; `letter`: Morvax at his door, after his letter's own answer; `calls`: what is heard in the fight; `rivets`: what each of the collar's five is for.",
+  "files": {
+    "recruits": ["recruit_spear", "recruit_shield", "recruit_bow", "recruit_spear", "recruit_shield"],
+    "saltmere": ["hob", "ola", "home_sailor", "marta", "home_saltmere_keeper"],
+    "blackiron": ["garrick", "pit_big", "pit_lass", "pit_tall", "pit_lad", "pit_fore"],
+    "mirefen": ["pike", "fenn", "crowd_fisher", "crowd_reader"],
+    "greyhold": ["guard", "ulla", "mabel", "guard", "crowd_grey"],
+    "frostgate": ["gunnar", "linnea", "home_frost_hermit", "home_frost_brother", "crowd_shawl"],
+    "village": ["bram", "smith", "crowd_baker", "tomas", "crowd_carrier", "crowd_draper"]
+  },
+  "pin": "There is one pin left by the great map, and one place it could go: the mountain.",
+  "row": {
+    "line": "Everybody, tonight, before he comes",
+    "words": "Fafnyr comes down for the lights. He needn't. All your banners can go up there and free him at home."
+  },
+  "ask": [
+    "The mountain. Tonight, with everybody. We leave at dusk, we go round by the back, and we free him where he's kept.",
+    "You should know what it means. Nobody here will ring a bell. Pixelheim will sleep right through it, and nobody will ever know how close it was. Are you sure?"
+  ],
+  "yes": "We march at dusk.",
+  "no": "Not yet.",
+  "later": "I'll leave my boots on.",
+  "barred": "Not tonight. They're all behind you, and the mountain is that way.",
+  "down": "Not without him.",
+  "doors": {
+    "elder": "Take the old goat his letter. And a scarf. It's cold up there, and he'll say it isn't.",
+    "innkeeper": "I've put bread in everybody's pockets. Don't tell them, they'll eat it now.",
+    "shopkeeper": "I never saw you. It's good for business, not seeing things.",
+    "villager_ana": "Shh. The little ones are asleep.",
+    "alchemist_vex": "If it glows, don't drink it. That's all I know about mountains.",
+    "settler_mira": "Go on. We'll leave the lamps lit till you're round the corner."
+  },
+  "pip": "Pip swore to stay up for this. Pip is asleep against the gate, boots on.",
+  "gate": {
+    "falls": "It lets couriers through, one at a time. It has never held with crowds.",
+    "blackiron": ["Chains!", "That's our grandfathers' iron. It knows us.", "Heave!", "And again!", "There. Mind your heads."],
+    "others": ["Shut. In our faces.", "Has anybody tried pushing?", "...It wasn't even locked."]
+  },
+  "ledge": {
+    "frostgate": ["The rope goes round everybody. Yes, round you too.", "Step where I step. If I vanish, step somewhere else.", "That was the breezy bit."],
+    "others": ["Hold hands! I don't care who with!", "My hat! It's going home without me.", "All here? Count the noses, not the hats."]
+  },
+  "letter": [
+    "You've brought... How many of you are there?",
+    "He isn't guarding this mountain, courier. He's tied to it. Three chains: their throne, their winch, and the stone in the middle of their floor. Break those, and he'll still wear the collar. It has five rivets. I put them in.",
+    "There's a stair behind my anvil. Fifty years I've kept the door shut on it. Mind the third step."
+  ],
+  "stair": "Mind the third step!",
+  "summit": "Nobody up here ever asked him. Torches high: let him look at us, and not at you.",
+  "shouts": ["Over here! Here, you great chimney!", "Look at the lights! Pretty lights!", "That's it. Look at me. Oh dear, he's looking at me."],
+  "broken": ["One! He felt that.", "Two! Keep his eyes on us!", "That's all three! Get back, let him breathe!"],
+  "winded": "Up you get. He didn't mean it. He doesn't know what he means.",
+  "chains_off": "The chains are off him. He has nowhere to go with that collar on. Now the quiet part: walk, don't run.",
+  "stirs": "He shivers. Wait for him.",
+  "rivets": [
+    "One for Tam, who fed whoever knocked.",
+    "One for Liane, who lit the way up.",
+    "One for Oskar, who held the door.",
+    "One for Maren, who kept her word too long.",
+    "And one for Morvax, who put them in."
+  ],
+  "slept": "Pixelheim slept through it: +%d XP.",
+  "pip_says": "I'm awake! I've been awake the whole... (He's asleep.)"
+}

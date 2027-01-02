@@ -39,8 +39,9 @@ func turn(by: int) -> void:
 	show_letter()
 
 
+## From the answer, on to what lies over the page.
 func use() -> Array:
-	return ["{key:interact}  turn", journal.turn.bind(1)] if leaves() > 1 else []
+	return ["{key:interact}  turn", journal.turn.bind(1)] if leaves() > 1 and (journal.leaf == 0 or not journal.has("nights")) else []
 
 
 func fill() -> void:
@@ -60,7 +61,11 @@ func fill() -> void:
 	if Letters.fifth_kept(GameState.progression):
 		pages.append({"quest": Letters.fifth_quest(), "delivered": false, "note": Letters.fifth()["note"]})
 	var delivered := pages.filter(func(letter: Dictionary) -> bool: return letter["delivered"]).size()
-	journal.count_line(Text.t("Maren's letters - %d of %d delivered") % [delivered, pages.size()], tin.marks["count"])
+	var told := Text.t("Maren's letters - %d of %d delivered") % [delivered, pages.size()]
+	var roads := Sit.on_the_roads(GameState.progression)
+	if roads > 0:
+		told += "\n" + Text.t("Still to read, on the road: %d") % roads
+	journal.count_line(told, tin.marks["count"])
 	for i in pages.size():
 		journal.press_on(journal.content, tin.marks["letters"][i]["touch"], journal.choose.bind(i))
 	# The first still to deliver, wherever it stands among them.
@@ -119,6 +124,11 @@ func show_tin() -> void:
 	tin.lay(journal.listed, "letters/tin")
 	var plate: Array = tin.marks["tin_plate"]
 	BookSheet.say(journal.listed, Text.t("Biscuits"), Vector2(plate[0] + plate[2] / 2.0, plate[1] + plate[3] / 2.0), 26, PLATE, true, "center")
+	# The last night's pictures, over the page: one leans against the tin, and is pressed to go there.
+	if journal.has("nights"):
+		var at: Array = journal.art.marks["nights"]["on_the_tin"]
+		JournalNights.stamp(journal, Finale.way(GameState.progression), at)
+		journal.press_on(journal.listed, [at[0] - 5, at[1] - 5, 42, 42], journal.switch_to.bind("nights"))
 	tin.lay(journal.over, "letters/thread_%d" % (journal.selected + 1))
 	journal.over.add_child(Book.stamp("pin", tin.marks["letters"][journal.selected]["pin"]))
 	journal.over.add_child(Book.stamp("pin", [222, 32]))

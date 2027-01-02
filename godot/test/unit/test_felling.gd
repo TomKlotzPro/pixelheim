@@ -44,6 +44,21 @@ func test_every_marked_tree_stands_in_the_open_and_falls_where_the_table_says() 
 				"water": assert_true(wet >= 3 and tiles[-1] in WET, what)
 
 
+## Odile stood behind the oak by the gate: a "!" on a tree, and a tree that spoke.
+func test_nobody_stands_lost_behind_one() -> void:
+	var everyone: Array = Npcs.townsfolk().duplicate()
+	for recruit: Dictionary in Npcs.recruits():
+		everyone.append_array([Npcs.as_npc(recruit, false), Npcs.as_npc(recruit, true)])
+	for row: Dictionary in Felling.all():
+		var art := WorldArt.sprite(FelledLayer.ART, row["kind"]) as Sprite2D
+		var drawn := Rect2(FelledLayer.foot(row) + art.offset, art.texture.get_size())
+		art.free()
+		for npc: Dictionary in everyone:
+			var stood := Rect2(Vector2(int(npc["x"]), int(npc["y"])) * MapView.TILE, Vector2.ONE * MapView.TILE)
+			if npc["mapId"] == row["mapId"] and stood.position.y < Felling.cell_of(row).y * MapView.TILE:
+				assert_lt(drawn.intersection(stood).size.x, MapView.TILE / 2.0, "%s behind %s" % [npc["id"], row["id"]])
+
+
 func test_nobody_is_ever_under_it() -> void:
 	for row: Dictionary in Felling.all():
 		for notch: String in row["lies"]:

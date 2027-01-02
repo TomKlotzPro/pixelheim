@@ -97,8 +97,9 @@ const WRENS_HORSE := {"overworld": Rect2i(52, 37, 2, 3), "town": Rect2i(42, 8, 2
 
 ## The town's animals at `age` (GameState.town_tier) on `map`, clear of
 ## `kept` (`kept_on`), with those who've moved in (`settlers`): {sheet, kind, cell (where it starts), area (the cells
-## it may stand on)}, each on a cell of its own.
-static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array = []) -> Array[Dictionary]:
+## it may stand on)}, each on a cell of its own. `wary`, with a dragon on a chain up by
+## the castle, every hen lives at the other end of the village, in Maren's yard.
+static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array = [], wary := false) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not HERDS.has(map.id):
 		return out
@@ -110,7 +111,7 @@ static func plan_herd(map: MapData, age: int, kept: Dictionary, settlers: Array 
 		var entry: Dictionary = herd[index]
 		if int(entry["age"]) > age:
 			continue
-		var pen: Rect2i = entry["pen"]
+		var pen: Rect2i = MARENS_YARD if wary and KINDS[entry["sheet"]] in ["hen", "chick"] else entry["pen"]
 		var area := _grazing(map, kept, pen)
 		if area.is_empty() and pen == MEADOW:
 			area = _grazing(map, kept, SOUTH_BANK)
@@ -212,7 +213,7 @@ func build(view: MapView, slices: Slicer) -> void:
 			var flocks := Sparrows.new(view.data, kept, view.actors)
 			view.actors.add_child(flocks)
 			view.set_meta("sparrows", flocks)
-		var herd := plan_herd(view.data, GameState.town_tier(), kept, GameState.settlement.settlers)
+		var herd := plan_herd(view.data, GameState.town_tier(), kept, GameState.settlement.settlers, Finale.leashed(GameState.progression))
 		# Put in by the hero today (the hand lent to Bram), they stay in.
 		if view.data.id == "town" and Hands.lent("flock", GameState):
 			herd = herd.filter(func(one: Dictionary) -> bool: return one["kind"] != "sheep")
@@ -222,7 +223,7 @@ func build(view: MapView, slices: Slicer) -> void:
 		view.actors.add_child(node)
 		view.set_meta("herd", node)
 		if view.data.id == "overworld":
-			GameState.settlers_changed.connect(node.see_off_horse))
+			GameState.settlers_changed.connect(node.see_off_horse.bind(view.data)))
 
 
 ## Asleep where they stand from dusk's end to dawn, the sparrows gone to

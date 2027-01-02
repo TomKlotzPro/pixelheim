@@ -203,3 +203,15 @@ func test_who_is_in_for_the_night() -> void:
 	assert_eq(abed[0]["name"], maren["name"], "herself")
 	assert_true(abed[0].has("lies_in"), "asleep")
 	GameState.world.steps = was
+
+
+## Nobody sleeps through the Night of Bells: each is at their job in the street.
+func test_the_whole_village_is_up_on_the_night_of_bells() -> void:
+	var was: float = GameState.world.steps
+	GameState.world.steps = 15 * 60.0
+	var out := Bells.folk(Npcs.recruits().map(func(one: Dictionary) -> String: return one["id"]), 4)
+	assert_eq(out.size(), Bells.all_jobs().size())
+	GameState.progression.bells = Bells.HOLD
+	assert_eq(out.filter(Folk.gone_in.bind("town")).map(func(npc: Dictionary) -> String: return npc["id"]), [], "nobody is in bed")
+	GameState.progression.bells = Bells.NONE
+	GameState.world.steps = was
