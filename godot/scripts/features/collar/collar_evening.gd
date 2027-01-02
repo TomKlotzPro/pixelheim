@@ -54,10 +54,7 @@ func _plays() -> void:
 	await him.plays_out("rises", 0.15)
 	him.rests("stretches")
 	await wait(3.4)
-	var beast := SitBeast.new()
-	beast.tied = false
-	beast.position = him.position
-	world.view.actors.add_child(beast)
+	var beast := await CollarFeature.loose(world, him.position)
 	beast.turned = him.left
 	him.hide()
 	Sound.play("dragon_roar", false, 1.3, -16.0)

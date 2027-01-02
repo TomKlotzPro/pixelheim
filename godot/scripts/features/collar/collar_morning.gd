@@ -7,12 +7,11 @@ extends SitStage
 
 const HIM := SitHome.HIM
 const FROM := SitHome.FROM
-const HERO := SitHome.HERO
 const SEES := SitHome.SEES
-## Where it is held, from the hero's middle; where it gets to when it is thrown, and
+## Where it is held, from the hero's middle; how far it gets when it is thrown, and
 ## where he has it as he goes, from his feet.
-const HELD := Vector2(9, 4)
-const FALLS := Vector2(650, 486)
+const HELD := Vector2(-4, 12)
+const FALLS := Vector2(-34, -24)
 const CLAWS := Vector2(-16, 6)
 const COMES_S := 3.0
 const GOES_S := 2.8
@@ -21,11 +20,12 @@ const GOES_UP := 330.0
 const TO_US := 7
 const WALK := 128.0
 
-var _beast := SitBeast.new()
+var _beast: SitBeast
 var _iron := WorldArt.sprite("story", "collar_open")
 var _close := 0.0
 var _asked := false
 var _chosen := -1
+var _held := true
 var _has_it := false
 var _over := false
 
@@ -35,16 +35,10 @@ func _ready() -> void:
 	hold_hero(true)
 	quiet_hud(true)
 	world.camera_rig.follows = false
-	var hero := world.player
-	hero.global_position = HERO
-	hero.face(Vector2.RIGHT)
-	_beast.tied = false
-	_beast.position = HIM
-	_beast.up = -FROM.y
-	_beast.hide()
-	world.view.actors.add_child(_beast)
-	_iron.position = HERO + HELD
+	world.player.face(Vector2.RIGHT)
 	world.view.actors.add_child(_iron)
+	_beast = await CollarFeature.loose(world, HIM)
+	_beast.hide()
 	words.strips(true)
 	words.skipped.connect(_ask, CONNECT_ONE_SHOT)
 	_arrives()
@@ -53,7 +47,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	world.camera_rig.camera.global_position = SEES
 	world.camera_rig.camera.zoom = world.camera_rig.far().lerp(world.camera_rig.near(), _close)
-	if _has_it and is_instance_valid(_iron):
+	if _held:
+		_iron.position = world.player.position + HELD
+	elif _has_it:
 		_iron.position = _beast.position + CLAWS
 		_iron.offset.y = -WorldArt.foot("story", "collar_open").y - _beast.up
 
@@ -127,11 +123,14 @@ func _goes_up() -> void:
 ## Not far, on the stones; and then a good deal further.
 func _throws() -> void:
 	var said: Dictionary = Leash.words()["morning"]
+	world.player.face(Vector2.LEFT)
 	world.player.drawing.hold_out()
 	Sound.play("whiff", false, 0.8, -6.0)
 	var flies := create_tween()
+	var from := _iron.position
+	_held = false
 	flies.tween_method(func(k: float) -> void:
-		_iron.position = (HERO + HELD).lerp(FALLS, k).round()
+		_iron.position = (from + FALLS * k).round()
 		_iron.offset.y = -WorldArt.foot("story", "collar_open").y - roundf(30.0 * sin(PI * k)), 0.0, 1.0, 0.0 if still() else 0.55)
 	await flies.finished
 	Sound.play("forge_ring", false, 0.72, -3.0)

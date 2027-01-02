@@ -46,7 +46,7 @@ func every_second(world: World) -> void:
 	_setting = true
 	_not_yet = Gathering.day_of(GameState.world.steps)
 	await world.hushed_build(true)
-	await world.go(world.load_map(Leash.TOWN), Vector2i(SitHome.HERO / MapView.TILE), Passage.CUT)
+	await world.go(world.load_map(Leash.TOWN), Town.square() + Vector2i(0, 4), Passage.CUT)
 	_setting = false
 	_stand(world, CollarMorning.new())
 
@@ -56,6 +56,18 @@ static func _stand(world: World, made: SitStage) -> void:
 	made.world = world
 	made.add_to_group("decor")
 	world.view.actors.add_child(made)
+
+
+## Fafnyr with nothing on him, stood `at` on the map. SummitBeast hands its chains over a
+## call late, and SitBeast drops them at once: in a tween's own turn they would be gone
+## before they are handed over, so he is made in a frame's.
+static func loose(world: World, at: Vector2) -> SitBeast:
+	await world.get_tree().process_frame
+	var beast := SitBeast.new()
+	beast.tied = false
+	beast.position = at
+	world.view.actors.add_child(beast)
+	return beast
 
 
 ## Either part over: the village drawn again as it is now and, the collar `kept`, a look
@@ -93,7 +105,9 @@ func interact(world: World, cell: Vector2i) -> bool:
 		world.messages.flash(Leash.by_day(Gathering.day_of(GameState.world.steps)))
 		return true
 	var him := CollarLayer.dragon_of(world.view)
-	him.plays_out("turns")
+	# The question holds the world, and he turns his head all the same.
+	him.process_mode = Node.PROCESS_MODE_ALWAYS
+	_turns(him)
 	var said: Dictionary = Leash.words()["evening"]
 	var box := DialogueBox.new()
 	box.npc = {"id": STAGE, "name": said["name"], "lines": said["lines"]}
@@ -104,12 +118,21 @@ func interact(world: World, cell: Vector2i) -> bool:
 	box.tree_exited.connect(func() -> void:
 		if not world.is_inside_tree() or not is_instance_valid(him):
 			return
+		him.process_mode = Node.PROCESS_MODE_INHERIT
 		if off[0]:
 			_stand(world, CollarEvening.new())
 		else:
-			him.plays_out("turns_back"), CONNECT_ONE_SHOT)
+			await him.plays_out("turns_back")
+			him.rests("looks_far"), CONNECT_ONE_SHOT)
 	world.add_child(box)
 	return true
+
+
+static func _turns(him: CollarDragon) -> void:
+	if him.play == "sleeps":
+		await him.plays_out("wakes", 0.1)
+	await him.plays_out("turns", 0.1)
+	him.rests("waits")
 
 
 # --- The report's fields, by name ---------------------------------------------
