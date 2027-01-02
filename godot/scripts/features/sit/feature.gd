@@ -98,6 +98,8 @@ static func go(world: World, part: String) -> void:
 static func day(world: World) -> void:
 	GameState.questing.bells_dawn()
 	var said := GameState.questing.bells_day()
+	var xp := int(Bells.fafnyr_spec()["xp"])
+	said[0] = said[0].replace(Text.t("Pixelheim held: +%d XP.") % xp, String(Sit.doc()["home"]["pays"]) % xp)
 	Sit.close(GameState)
 	GameState.save_now()
 	await world.hushed_build(true)
@@ -163,20 +165,40 @@ func lead(world: World) -> Dictionary:
 	return stage(world).lead() if stage(world) != null else {}
 
 
-## `--hands e:1.9,wait:2,w:0.4`: keys held for so many seconds, one after the other,
-## as hands do it (the harness's own only tap them).
+## `--hands e:1.9,go.31.11:12,wait:2`: keys held for so many seconds, one after the
+## other, as hands do it (the harness's own only tap them); `go.x.y` walks to that cell
+## by the open ground, for so many seconds at most. Each says where the evening is then.
 func step_hands(h: Harness) -> void:
 	for said in h.flags.list("--hands"):
-		var key := InputEventKey.new()
-		key.keycode = {"e": KEY_E, "w": KEY_W, "a": KEY_A, "s": KEY_S, "d": KEY_D, "wait": KEY_NONE}[said.get_slice(":", 0)]
-		key.physical_keycode = key.keycode
-		for pressed: bool in [true, false]:
+		var what := said.get_slice(":", 0)
+		var seconds := float(said.get_slice(":", 1))
+		if what.begins_with("go."):
+			await _walked_to(h, Vector2i(int(what.get_slice(".", 1)), int(what.get_slice(".", 2))), seconds)
+		else:
+			var key := InputEventKey.new()
+			key.keycode = {"e": KEY_E, "w": KEY_W, "a": KEY_A, "s": KEY_S, "d": KEY_D, "esc": KEY_ESCAPE, "wait": KEY_NONE}[what]
+			key.physical_keycode = key.keycode
+			key.pressed = true
 			if key.keycode != KEY_NONE:
-				key = key.duplicate()
-				key.pressed = pressed
 				Harness.land(h.get_viewport(), key)
-			if pressed:
-				await h.get_tree().create_timer(float(said.get_slice(":", 1))).timeout
+			await h.get_tree().create_timer(seconds).timeout
+			key = key.duplicate()
+			key.pressed = false
+			if key.keycode != KEY_NONE:
+				Harness.land(h.get_viewport(), key)
+		print("HAND %s %s at %s on %s" % [said, stage(h.world).says() if stage(h.world) != null else "-", h.world.player_cell, h.world.map.id])
+
+
+func _walked_to(h: Harness, to: Vector2i, seconds: float) -> void:
+	var hero := h.world.player
+	var ground := HudArrow.ground_of(h.world.map)
+	for _tick in int(seconds * Engine.physics_ticks_per_second):
+		var route := ground.get_id_path(Packs.cell_of(hero.position), to, true)
+		if route.is_empty() or (route.size() == 1 and hero.position.distance_to(MapView.center(to)) < 3.0):
+			break
+		hero.scripted_dir = (MapView.center(route[mini(1, route.size() - 1)]) - hero.position).normalized()
+		await h.get_tree().physics_frame
+	hero.scripted_dir = Vector2.ZERO
 
 
 func field_sit(report: HarnessReport) -> String:

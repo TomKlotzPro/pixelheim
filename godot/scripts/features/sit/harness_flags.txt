@@ -1,4 +1,4 @@
 # The quiet evening's harness flag: `flag | takes | does`, as the core's
 # (scripts/harness_flags.txt).
 --sit | <asked|lamps|last|given|climb|summit|rivets|flight|home> | the evening nobody strikes a blow: everything read, everybody home, and the evening at that part on its own map (town, mountain_road, summit, summit, town; `asked`: Maren about to ask; `last`: the seven doors dark and one lamp left; `given`: the lantern and the cheese in hand); the report adds sit=
---hands | <key:seconds,...> | with --sit: keys held for so many seconds each (e, w, a, s, d, or `wait`), a comma between, after --keys | hands | 711
+--hands | <key:seconds,...> | with --sit: keys held for so many seconds each (e, w, a, s, d, esc, or `wait`; `go.31.11:12` walks to that cell, for twelve seconds at most), a comma between, after --keys; a HAND line each in the log | hands | 711

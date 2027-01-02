@@ -1,0 +1,26 @@
+# The evening nobody strikes a blow (features/sit, by Sit's rules), a line each as in
+# flows.txt: `--sit <part>` has everything read and the evening at that part, and
+# `--hands` plays it as hands do, a key held so long or a walk to a cell.
+# Maren asks it, before the bell, of whoever has read it all; told to ring them, she rings them, and it is the night as ever.
+sit-rung | --sit asked --map town --at 40,24 --wait 1 --hands wait:1.5,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,s:0.1,wait:0.2,s:0.1,wait:0.4,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,wait:2 | map=town sit= bells=lanterns | night story town
+# Told not to: seven doors, each with its own way to put a lamp out, then the last one on the green, the stars, the lantern and the cheese, and out by the gate onto the road.
+sit-lamps | --sit asked --map town --at 40,24 --wait 1 --hands wait:1.5,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,s:0.1,wait:0.4,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,go.31.12:16,w:0.04,e:0.1,wait:5,go.25.21:14,w:0.04,e:0.1,wait:6,go.25.27:12,w:0.04,e:0.1,wait:5,go.41.21:16,w:0.04,e:0.1,wait:6,go.56.20:20,w:0.04,e:0.1,wait:5,go.51.12:18,w:0.04,e:0.1,wait:6,go.43.25:20,w:0.04,e:0.1,wait:5,go.41.26:8,s:0.04,e:0.1,wait:30,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,wait:2,go.40.4:22,wait:3 | map=mountain_road sit=climb:\d | night story town
+# The Next line counts the doors; E at one puts its lamp out.
+sit-count | --sit lamps --map town --at 31,12 --hands wait:1,w:0.04,e:0.1,wait:3,go.25.21:14,w:0.04,e:0.1,wait:4 | map=town sit=lamps:2/7 nextsays=Ask for the dark, door to door \(2 of 7\) | night story town
+# Up by the one lamp: the words read on the way, Morvax's lamp, and the top behind his forge.
+sit-climb | --sit climb --map mountain_road --at 17,28 --hands wait:2,go.17.23:10,go.12.20:16,go.19.17:20,go.25.13:22,go.22.9:22,go.21.7:10,wait:1,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,e:0.1,wait:0.7,wait:3,go.21.5:5,go.21.3:10,wait:2 | map=summit sit=summit:dark,whole,stands,alone:.* mobs=0 | night story travel
+# The lamp down, the cheese down, sitting still: he comes, and eats, and lies down. Whoever moves sees him back at his place, and nothing is lost.
+sit-summit | --sit summit --map summit --at 20,25 --hands wait:3,go.20.19:8,e:0.1,wait:1,e:0.1,wait:1,e:0.1,wait:80 | map=summit sit=summit:lamp,cheese,sits,lain:lain | night story travel
+sit-moves | --sit summit --map summit --at 20,25 --hands wait:3,go.20.19:8,e:0.1,wait:1,e:0.1,wait:1,e:0.1,wait:24,a:0.3,wait:3 | map=summit sit=summit:lamp,cheese,stands,alone:gone | night story travel
+# The five rivets, each held till it gives; one held on past it wakes him, and goes back. Then the collar, the shoulder, and up.
+sit-rivets | --sit rivets --map summit --at 20,20 --hands wait:1,e:0.1,wait:2.2,e:1.9,wait:4,e:2.5,wait:4,e:1.7,wait:4,e:3.4,wait:4,e:2.8,wait:36,d:0.5,e:0.1,wait:6 | map=overworld sit=flight:\d+ | night story travel
+sit-too-long | --sit rivets --map summit --at 20,20 --hands wait:1,e:0.1,wait:2.2,e:1.9,wait:4,e:4.4,wait:1 | map=summit sit=rivets:1/5 | night story travel
+# Home the long way round, and down by the fountain.
+sit-flight | --sit flight --map overworld --at 48,10 --wait 31 | map=town sit=home:.* | night story travel town
+# Somebody speaks, he answers, a lantern goes out and he goes up; and the story is where the other night leaves it.
+sit-home | --sit home --map town --at 38,27 --wait 66 | map=town sit= bells=done next=morvax_choice | night story town
+# A save made among the rivets comes back to them, and with motion reduced it is the same evening.
+sit-still | --sit summit --map summit --at 20,25 still --hands wait:3,go.20.19:8,e:0.1,wait:1,e:0.1,wait:1,e:0.1,wait:50 | map=summit sit=summit:lamp,cheese,sits,lain:lain | night story travel
+# Between the black strips Esc goes past what is played, as in any scene, and the evening goes on from there.
+sit-skip-rivets | --sit rivets --map summit --at 20,20 --hands wait:1,e:0.1,wait:2.4,esc:0.1,wait:4 | map=summit sit=summit:lamp,whole,sits,free:lain_free | night story travel
+sit-skip-home | --sit home --map town --at 38,27 --hands wait:2,esc:0.1,wait:3 | map=town sit= bells=done next=morvax_choice | night story town

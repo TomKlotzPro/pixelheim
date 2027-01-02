@@ -20,6 +20,7 @@ const GOES_UP := 330.0
 var _beast: SitBeast
 var _seen := SEES
 var _close := 0.0
+var _over := false
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _ready() -> void:
 	_beast.turned = true
 	_beast.takes(world.player)
 	_in_slippers()
+	words.strips(true)
+	words.skipped.connect(_day, CONNECT_ONE_SHOT)
 	_plays()
 
 
@@ -77,7 +80,14 @@ func _plays() -> void:
 	await _leaves()
 	await wait(2.4)
 	await _puts_it_down()
-	SitFeature.day(world)
+	_day()
+
+
+## Once, whether it is played out or Esc goes past it.
+func _day() -> void:
+	if not _over:
+		_over = true
+		SitFeature.day(world)
 
 
 ## Down from his shoulder, on their own feet, in front of everybody.

@@ -68,3 +68,26 @@ func test_a_lamp_at_every_age() -> void:
 		for npc in Sit.folk(settlers, tier):
 			assert_true(town.is_walkable(Vector2i(npc["x"], npc["y"])), "%s has room to stand at age %d" % [npc["id"], tier])
 	assert_eq(Sit.doc()["rivets"].size(), 5)
+
+
+func test_each_has_a_place_on_the_square_as_he_comes_home() -> void:
+	var settlers := ["saltmere_wenna", "mines_pell", "greyhold_ulla", "greyhold_teo", "frost_aske"]
+	for tier in range(1, Town.MAX_TIER + 1):
+		var town := MapData.load_tiered("town", Town.projects_through(tier), 1)
+		var taken := {}
+		for npc in Sit.folk(settlers, tier, false, true):
+			var at := Vector2i(npc["x"], npc["y"])
+			assert_true(town.is_walkable(at), "%s has room on the square at age %d" % [npc["id"], tier])
+			assert_false(taken.has(at), "%s stands alone at age %d" % [npc["id"], tier])
+			taken[at] = true
+		assert_true(Sit.doc()["home"]["down"].has(Sit.holder(settlers, tier)["who"]), "the clapper is put down by name")
+
+
+func test_the_clock_only_goes_on() -> void:
+	for evening: float in [0.0, 700.0, 1100.0, 5000.0]:
+		var steps := evening
+		for part in Sit.PARTS:
+			var next := Sit.hour(part, steps)
+			assert_gte(next, steps, "%s begins no sooner than the part before it" % part)
+			steps = next
+		assert_lt(steps - evening, float(DayNight.DAY_CYCLE_STEPS) * 1.5, "one night, no more")

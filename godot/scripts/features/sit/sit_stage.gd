@@ -11,11 +11,18 @@ var busy := false
 
 
 func _enter_tree() -> void:
+	_puts_back()
 	add_child(words)
 
 
-## Whatever it changed of the world goes back with it.
+## Whatever it changed of the world goes back with it, unless the next part is on
+## already (its map is drawn before this one is gone).
 func _exit_tree() -> void:
+	if SitFeature.stage(world) == null:
+		_puts_back()
+
+
+func _puts_back() -> void:
 	world.lights.hush = 0.0
 	if is_instance_valid(world.lights.lantern):
 		world.lights.lantern.set_meta("unlit", false)

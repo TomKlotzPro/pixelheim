@@ -54,6 +54,13 @@ func stepped(cell: Vector2i) -> void:
 		SitFeature.go(world, Sit.SUMMIT)
 
 
+func interact(_cell: Vector2i) -> bool:
+	if _heard and not busy and world.folk.beside().get("who") == person(Sit.doc()["lastLamp"]["who"]):
+		words.say(Sit.doc()["lastLamp"]["after"], true)
+		return true
+	return busy
+
+
 ## Morvax, by the one lamp left up here: how the rivets go, and then it is dark.
 func _hear(him: Npc) -> void:
 	_heard = true

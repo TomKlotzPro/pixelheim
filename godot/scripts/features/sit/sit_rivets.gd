@@ -29,6 +29,7 @@ var words: SitWords
 var out := 0
 var held := 0.0
 var _gave := false
+var _over := false
 var _busy := true
 var _about := {}
 var _seconds := 0.0
@@ -86,6 +87,8 @@ func _ready() -> void:
 	var comes := create_tween()
 	comes.tween_property(_view, "modulate:a", 1.0, 0.1 if SitStage.still() else 1.6)
 	await comes.finished
+	words.strips(false)
+	words.skipped.connect(_ends, CONNECT_ONE_SHOT)
 	words.say(Sit.doc()["collar"]["how"], true)
 	_next()
 
@@ -225,6 +228,19 @@ func _falls_open() -> void:
 	rests.tween_interval(1.6)
 	await rests.finished
 	await words.say(Sit.doc()["collar"]["off"], true)
+	_ends()
+
+
+## Away from his neck: the collar off, by hand, or by Esc for whoever has done it
+## before.
+func _ends() -> void:
+	if _over:
+		return
+	_over = true
+	_busy = true
+	_key.visible = false
+	words.hush()
+	words.strips_off()
 	var ends := create_tween()
 	ends.tween_property(_view, "modulate:a", 0.0, 0.1 if SitStage.still() else 1.8)
 	await ends.finished
