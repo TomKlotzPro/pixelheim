@@ -151,6 +151,8 @@ func _wait(world: World) -> void:
 
 
 static func _dawn(world: World) -> void:
+	# What was said before it is last night's, as with a sleep (Crossing.sleep_through).
+	world.messages.clear()
 	var dawn := PufflingDawn.new()
 	dawn.world = world
 	dawn.on_done = func(stays: bool) -> void:
