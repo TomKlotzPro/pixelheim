@@ -230,17 +230,21 @@ int mire_bubble(vec2 at) {
 	return 0;
 }
 
-// A bank by clear water on land the fire went over, in that land's inks: a
-// tone past the mask's own.
+// A bank on land the fire went over, or under the winter's snow, in that
+// land's inks: tones past the mask's own.
 const int TONE_BURNT = 6;
+const int TONE_SNOWED = 7;
 
 // The bank's earth, 0 its dark foot to 4 in the sun; the marsh's is peat.
 vec3 bank_earth(int tone, int ink) {
 	return tone == TONE_MIRE ? INK_FEN[ink] : (tone == TONE_BURNT ? land_ink(LAND_CINDER, ink) : INK_EARTH[ink]);
 }
 
-// What grows along it.
+// What grows along it, or lies on it.
 vec3 bank_turf(int tone, int ink) {
+	if (tone == TONE_SNOWED) {
+		return land_ink(LAND_SNOW, ink + 1);
+	}
 	return tone == TONE_MIRE ? INK_FEN[ink] : (tone == TONE_BURNT ? land_ink(LAND_ASH, ink) : INK_GRASS[ink]);
 }
 
@@ -291,9 +295,9 @@ const vec2 ICE_SHELF = vec2(1.5, 7.0);
 const vec2 LEAFLESS = vec2(0.86, 0.6);
 
 // Draws inland water and its bank over the ground's pixel at `at` (plane
-// pixels), `base` its colour as shown, `year` the season there, `burnt`
-// whether the fire went over the land; says what it made of it.
-int inland_water(vec2 at, int year, bool burnt, inout vec3 base) {
+// pixels), `base` its colour as shown, `year` the season there, `over` what
+// lies on the land (TONE_BURNT, TONE_SNOWED, 0); says what it made of it.
+int inland_water(vec2 at, int year, int over, inout vec3 base) {
 	vec2 px = floor(at) + 0.5;
 	// Where the pixel lies in the mask (a texel a cell), as the sea's reads.
 	vec2 local_px = px - map_origin - mask_origin;
@@ -311,7 +315,7 @@ int inland_water(vec2 at, int year, bool burnt, inout vec3 base) {
 	if (shallows) {
 		tone = TONE_MIRE;
 	}
-	int land = burnt && tone == TONE_CLEAR ? TONE_BURNT : tone;
+	int land = (over == TONE_BURNT && tone == TONE_CLEAR) || (over == TONE_SNOWED && tone != TONE_ICE) ? over : tone;
 	// Which way its bank faces, near one: how far into the water the pixel a
 	// face's height up lies, by the mask's own slope (the whole of
 	// bank_in_water asked again was 2 ms of a frame). Under the bank north of
