@@ -15,3 +15,5 @@ bank-no-table | --map town --settlers mirelle --built town_bank --at 47,15 --key
 # Over the counter from her, her own business first, then the bank; beside her, always the bank (bank-counter).
 bank-offer | --map town_bank --at 10,6 --town-tier 2 --settlers mirelle --built town_bank --delivered mirelle_vault --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | map=town_bank open=dialogue_box | homes rooms quest
 bank-her | --map town_bank --at 10,6 --town-tier 2 --settlers mirelle --built town_bank --delivered mirelle_vault,mirelle_ink,mirelle_caravan --day 3 --hour 11:00 --keys w,e,wait --wait 0.4 | map=town_bank open=bank_screen | homes rooms trade screen
+# Prudence, on her round, calls at its door: two roofs of one's own, and a caravan back.
+bank-called-at | --map town --at 57,33 --town-tier 4 --house-tier 2 --settlers mirelle --built town_bank --day 9 --hour 7:00 --own town_shop:1,town_smith:1 --caravan 800 --takings 1 --wait 3 | takings=.*called.at.bank.* | town story

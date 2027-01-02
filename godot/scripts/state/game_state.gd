@@ -480,8 +480,10 @@ func apply(state: Dictionary) -> void:
 	# A save that won a keepsake before its family could come home finds
 	# them home (PIX-255: Wenna at Sela's inn, with the ladle won).
 	holdings.come_home(true)
-	# Nor had Mirelle any walls until v0.537: out on the roads, they find them on the
-	# way home; in the village, the next time they have been out.
+	# Nor had Mirelle any walls in an older save: out on the roads, they find them on
+	# the way home; in the village, the next time they have been out.
+	# shortcut: one who meets her on the road and loads before going home finds the walls
+	# up already, never her table.
 	if world.map_id != "town" and not RoomArt.in_village(world.map_id):
 		holdings.raise_bank()
 	# A quest's things weigh nothing any more (v0.526): those a hero had put in
