@@ -32,11 +32,11 @@ static func menu(id: String) -> Dictionary:
 # --- Signing for one ------------------------------------------------------------
 
 ## Those the hero can sign for today: the season's of its evening, the
-## village's own, and the crown's for whoever wears it.
+## village's own, what a tale brought to the table, and the crown's for whoever wears it.
 static func menus(state: GameStateScript) -> Array:
 	var season := Almanac.season(evening(state))
 	return data()["menus"].filter(func(entry: Dictionary) -> bool:
-		return entry.get("season", season) == season and (not entry.has("crown") or state.has_seen(Crowning.CROWNED)))
+		return entry.get("season", season) == season and (not entry.has("crown") or state.has_seen(Crowning.CROWNED)) and (not entry.has("tale") or Tales.told(entry["tale"], state)))
 
 
 ## The day one signed for now is held on.

@@ -95,7 +95,7 @@ static func waiting(one: Dictionary) -> Array[Dictionary]:
 		var quest := Quests.by_id(need["id"])
 		var item: String = need.get("item", quest["objective"].get("itemId", "") if not quest.is_empty() and quest["objective"]["kind"] == "craft" else "")
 		if need.get("trade", "") == one["id"] or item in items:
-			out.append({"who": need["who"], "says": need["says"]})
+			out.append({"who": need["who"], "says": need.get("brief", need["says"])})
 	return out
 
 
@@ -219,7 +219,10 @@ func _right(one: Dictionary) -> void:
 		var picture := WorldArt.texture(find["art"][0], find["art"][1])
 		var middle := Vector2(RIGHT.position.x + FIND * (nth % FINDS + 0.5), y + FIND * (nth / FINDS + 0.5) - 1)
 		page.add_child(Book.drawn(picture if has else BenchScreen.chalked(picture, SkillsScreen.PENCIL["far"], SkillsScreen.PENCIL_PALE), (middle - picture.get_size() / 2.0).round()))
-		_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else _half_told(find["id"]))
+		if not has and Trades.has_heard(at, find["id"], GameState):
+			_row(middle, 17, find["name"], find["said"], Npcs.by_id(find["who"], GameState.settlement.settlers).get("name", ""))
+		else:
+			_row(middle, 17, find["name"] if has else Text.t("Not found yet"), find["line"] if has else _half_told(find["id"]))
 		if has and at == Herbs.TRADE:
 			rows[-1]["sheet"] = find["id"]
 	y = _under(y, FIND * ceilf(finds.size() / float(FINDS)))

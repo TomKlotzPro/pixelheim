@@ -80,7 +80,8 @@ static func cast(world: World, spot: Dictionary) -> FishingLine:
 	line.still = GameState.settings.reduce_motion
 	var bite := Gathering.bite(randf(), line.night, line.storm)
 	line.dip_at = GameClock.played() + float(bite["wait"])
-	line.window = float(bite["window"])
+	# A hand Pike has taught feels it a little longer.
+	line.window = float(bite["window"]) * (1.0 + 0.15 * Trades.step(Angling.ID, GameState.hero))
 	world.view.actors.add_child(line)
 	Sound.play("fish_cast")
 	return line

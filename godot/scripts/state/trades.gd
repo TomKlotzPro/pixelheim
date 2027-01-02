@@ -9,6 +9,7 @@ extends Object
 ## The hero's `jobs` keep it: `level`, which the recipes and the perks read and
 ## which a step raises, `best` how well each piece was ever made, `finds`.
 
+const GameStateScript := preload("res://scripts/state/game_state.gd")
 enum { UNTAUGHT, APPRENTICE, COMPANION, MASTER }
 ## The level each step stands for.
 const LEVELS: Array[int] = [1, 3, 6, 10]
@@ -113,3 +114,23 @@ static func find(id: String, what: String, hero: HeroState) -> bool:
 
 static func finds(id: String, hero: HeroState) -> Array:
 	return hero.jobs.get(id, {}).get("finds", [])
+
+
+# --- What people know of it ------------------------------------------------------
+
+## What the story ledger calls a thing somebody has told of.
+const HEARD := "heard:"
+
+
+## Whoever knows of something a trade may come upon says so, once, to somebody who is
+## learning it (Talks): {line, heard}, {} for nothing.
+static func word(npc_id: String, state: GameStateScript) -> Dictionary:
+	for trade: Dictionary in all():
+		for find_of: Dictionary in trade.get("finds", []):
+			if find_of.get("who", "") == npc_id and step(trade["id"], state.hero) > UNTAUGHT and not has_heard(trade["id"], find_of["id"], state) and find_of["id"] not in finds(trade["id"], state.hero):
+				return {"line": find_of["said"], "heard": state.mark_seen.bind(HEARD + trade["id"] + ":" + find_of["id"])}
+	return {}
+
+
+static func has_heard(id: String, what: String, state: GameStateScript) -> bool:
+	return state.has_seen(HEARD + id + ":" + what)

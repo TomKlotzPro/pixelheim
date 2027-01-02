@@ -549,6 +549,10 @@ func _word_of(npc: Dictionary) -> Dictionary:
 	var once := Npcs.once_line(npc, GameState.progression.story_seen, Folk.beats())
 	if not once.is_empty():
 		return {"line": once["line"], "heard": GameState.mark_seen.bind(Npcs.said_id(once["id"])), "alone": once.get("alone", false)}
+	# Of what a trade may come upon, to somebody learning it.
+	var known := Trades.word(id, GameState)
+	if not known.is_empty():
+		return known
 	# Of a deed kind or hard that wasn't done to them.
 	var seen := Pebbles.word(id, GameState)
 	if not seen.is_empty():

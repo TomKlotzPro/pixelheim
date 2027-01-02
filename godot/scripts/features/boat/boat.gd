@@ -690,6 +690,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
+		# What is beside her on open water (a great fish) before nothing at all.
+		if landing() == Offing.NOWHERE and Features.all().any(func(feature: Feature) -> bool: return feature.out_at_sea(world)):
+			return
 		land()
 
 

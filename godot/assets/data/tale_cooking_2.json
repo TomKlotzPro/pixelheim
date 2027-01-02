@@ -1,0 +1,64 @@
+{
+  "about": "Cooking's second piece: Tam's stew, for his sister Wenna, who makes it every night for everybody else, with the ladle the sea gave back (story chapter 2). Quietly.",
+  "id": "cooking_2",
+  "title": "Four Verses of Pepper",
+  "who": "innkeeper",
+  "trade": {"id": "cooking", "step": 2},
+  "when": [{"kind": "settler", "settlerId": "saltmere_wenna"}, {"kind": "project", "projectId": "the_inn"}],
+  "order": 1,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "innkeeper",
+      "lines": [
+        "Wenna makes her brother's stew every night. She puts it in front of everybody, and she doesn't sit down.",
+        "She says somebody has to stir. ...Nobody has ever made it for her."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "How did Tam make it?",
+          "line": "Too much pepper, and a song. (She takes the long ladle down. She holds on to it a moment.) Mind. It's heavy at the end.",
+          "to": "cook"
+        },
+        {"id": "later", "label": "Another day", "line": "There's no hurry. (She hangs the ladle up again. Crooked, the way he did.)", "to": ""}
+      ]
+    },
+    {
+      "id": "cook",
+      "do": "own",
+      "text": "Make Tam's stew at Sela's fire, with Tam's ladle",
+      "hint": "There's no recipe. Something that sticks to your ribs. And then the pepper.",
+      "at": {"mapId": "town_inn", "cell": [19, 3], "within": 2}
+    },
+    {
+      "id": "carry",
+      "do": "own",
+      "text": "Carry the bowl to Wenna, and don't say whose it is",
+      "hint": "She's in the inn, on her feet.",
+      "at": {"mapId": "town_inn", "cell": [15, 4], "within": 2}
+    },
+    {
+      "id": "told",
+      "do": "talk",
+      "with": "innkeeper",
+      "text": "Tell Sela that Wenna laughed",
+      "hint": "She heard. She'd like to hear it again.",
+      "lines": [
+        "She laughed? (She goes on wiping the same glass.) ...He'd want to know if you had the song right.",
+        "You didn't. I could hear you from here. You were near enough."
+      ]
+    }
+  ],
+  "talk": {
+    "cook": {"elder": ["Pepper. He put it in at the chorus. We were on a mountain, and he had us all joining in."]},
+    "carry": {"innkeeper": ["Go on. Don't say anything. She'll know."]}
+  },
+  "after": {
+    "saltmere_wenna": ["I sit down for mine, now. One bowl. Sela counts, to be sure."],
+    "elder": ["Wenna sat down last night. I moved over. We had the pepper between us. It was quite enough."]
+  },
+  "kept": "Somebody made Tam's stew for Wenna. There was too much pepper in it.",
+  "reward": {"xp": 260, "gold": 0, "item": ""}
+}

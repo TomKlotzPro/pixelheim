@@ -73,6 +73,16 @@ func interact(_world: World, _cell: Vector2i) -> bool:
 	return false
 
 
+## E out in the courier's own boat with no shore to land on: true when this feature took it
+## (Boat); and the box of what it is over, for the key's cap (Prompt), empty for nothing.
+func out_at_sea(_world: World) -> bool:
+	return false
+
+
+func beside_boat(_world: World) -> Rect2:
+	return Rect2()
+
+
 ## Who needs the hero for something of this feature's today (Needs' form), `state`
 ## the game's: a load to carry, a thing wanted, a hand to lend.
 func needs(_state: Node) -> Array[Dictionary]:

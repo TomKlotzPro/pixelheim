@@ -15,7 +15,7 @@ func flags_after() -> String:
 ## it here, after the core's, so its cap is here too); with a line out, only
 ## once it is bitten.
 func prompt_at(world: World, cell: Vector2i) -> Variant:
-	if not world.interaction.fishing_here():
+	if not _small_fry(world, cell):
 		return null
 	var line := FishingLine.of(world)
 	if line != null and line.state == FishingLine.SITTING:
@@ -25,8 +25,8 @@ func prompt_at(world: World, cell: Vector2i) -> Variant:
 
 ## E on a spot, facing its water: a line out is pulled, else one is cast
 ## (or the spot, fished out, says so).
-func interact(world: World, _cell: Vector2i) -> bool:
-	if not world.interaction.fishing_here():
+func interact(world: World, cell: Vector2i) -> bool:
+	if not _small_fry(world, cell):
 		return false
 	var line := FishingLine.of(world)
 	if line != null:
@@ -39,6 +39,11 @@ func interact(world: World, _cell: Vector2i) -> bool:
 		Sound.play("fish_nothing")
 		world.messages.flash(GameState.spoils.fish(spot["id"])["message"])
 	return true
+
+
+## A spot, and none of the great ones in reach of it (features/trade_fishing): those have the line first.
+static func _small_fry(world: World, cell: Vector2i) -> bool:
+	return world.interaction.fishing_here() and (FishingLine.of(world) != null or not Angling.taught(GameState) or GreatSign.in_reach(world, cell) == null)
 
 
 ## `--fish land|early|late|sit|dip`: a cast from where the hero stands, by E

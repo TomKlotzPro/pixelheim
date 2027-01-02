@@ -1,5 +1,5 @@
 {
-  "about": "The banquets of the castle's great hall (Banquet), signed for at the council table: `season` for whoever only comes to table then, `crown` for the one that wants a crowned head. `words` sell it, `line` is said as it is signed, `toast` is the mayor's. `dishes` are the pictures dish_<name> carried in. `gives` is the meal's good: `buff` as a home improvement's (town.json), one more, `speed`, its share of a walk; `line` as they rise from the table. `plate` is what is kept for whoever never came. `rest` days go by between two. In the castle's kitchen (BanquetDay): each menu's `hands` and the `taster` on its day (those `laying` the hall are out of there from five), those at the `washing` after it, each at a cell with a word. `talk` is the village's, a line each: from the signing, the day after, and the day after one the hero missed. `guests` come in this order, those who live in the village by then.",
+  "about": "The banquets of the castle's great hall (Banquet), signed for at the council table: `season` for whoever only comes to table then, `crown` for the one that wants a crowned head, `tale` for what a piece of somebody's brought to the table. `words` sell it, `line` is said as it is signed, `toast` is the mayor's. `dishes` are the pictures dish_<name> carried in. `gives` is the meal's good: `buff` as a home improvement's (town.json), one more, `speed`, its share of a walk; `line` as they rise from the table. `plate` is what is kept for whoever never came. `rest` days go by between two. In the castle's kitchen (BanquetDay): each menu's `hands` and the `taster` on its day (those `laying` the hall are out of there from five), those at the `washing` after it, each at a cell with a word. `talk` is the village's, a line each: from the signing, the day after, and the day after one the hero missed. `guests` come in this order, those who live in the village by then.",
   "rest": 3,
   "taster": {
     "who": "kid_pip",
@@ -126,6 +126,33 @@
       "line": "The stew is on. Nobody may lift the lid. Everybody has.",
       "gives": {"buff": {"crit": 0.05}, "words": "+5% chance of a critical blow", "line": "Spiced wine: warm to the toes, and very sure of yourself."},
       "toast": ["It's dark by five, and the road is under snow.", "I can't think of a better reason to stay here."]
+    },
+    {
+      "id": "seven",
+      "tale": "cooking_3",
+      "name": "Seven Ways",
+      "cost": 1200,
+      "dishes": ["seven", "bread", "seven", "cheese", "seven"],
+      "plate": "hunters_stew",
+      "words": "One pan down the middle, and seven little bowls round it. The cook adds nothing. It's the hardest thing she has ever done.",
+      "hands": [
+        {
+          "who": "perrine",
+          "x": 14,
+          "y": 5,
+          "face": "down",
+          "counter": [[14, 7]],
+          "says": "(Asleep.) Nobody salts it. Nobody salts it... (She slaps a hand. It was Bram's.)"
+        },
+        {"who": "villager_bram", "x": 24, "y": 3, "face": "down", "says": "I'm guarding the cheese. I asked to. It's going well. There's less of it to guard."}
+      ],
+      "line": "Sela has sent the big pan up, with a note tied to the handle: Hands off.",
+      "gives": {
+        "buff": {"regen": 3, "speed": 0.08},
+        "words": "Light on foot, and hard to tire",
+        "line": "You had it your way. So had everybody else. It may never happen again."
+      },
+      "toast": ["I had prepared a few words about unity.", "They're already passing the salt. Never mind."]
     },
     {
       "id": "crown",

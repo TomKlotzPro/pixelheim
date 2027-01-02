@@ -1,0 +1,63 @@
+{
+  "about": "Cooking's last piece: one pan for a table where seven places eat seven ways. It wants no pinch at all: they've all got hands. The castle serves it from then on (banquet.json, `seven`).",
+  "id": "cooking_3",
+  "title": "Seven at a Table",
+  "who": "innkeeper",
+  "trade": {"id": "cooking", "step": 3},
+  "when": [{"kind": "settler", "settlerId": "greyhold_ulla"}, {"kind": "project", "projectId": "the_inn"}],
+  "order": 2,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "innkeeper",
+      "lines": [
+        "I've asked seven people to supper, one from every place. They've never sat down together. I've the one table.",
+        "Ola won't have fish. Pike wants it sour. Gunnar wants it hot. Garrick wants grass. And none of them will SAY so."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "So what do we give them?",
+          "line": "If I knew that, I'd be asleep. Make the one pan. Then taste it, and think about it with the lid on.",
+          "to": "cook"
+        },
+        {"id": "later", "label": "Another day", "line": "They've waited since the war. They can wait till Thursday.", "to": ""}
+      ]
+    },
+    {
+      "id": "cook",
+      "do": "own",
+      "text": "Make one pan for seven places, at Sela's fire",
+      "hint": "Whatever you put in, somebody will look at it. And no fish.",
+      "at": {"mapId": "town_inn", "cell": [19, 3], "within": 2}
+    },
+    {
+      "id": "carry",
+      "do": "own",
+      "text": "Set the pan down in front of the seven, in Sela's inn",
+      "hint": "They're at the table. Nobody is talking. They're all looking at the door.",
+      "at": {"mapId": "town_inn", "cell": [14, 9], "within": 4}
+    },
+    {
+      "id": "told",
+      "do": "talk",
+      "with": "innkeeper",
+      "text": "Ask Sela if they're still talking",
+      "hint": "You can hear them from the street.",
+      "lines": [
+        "One pan, and seven little bowls round it. Thirty years I've been putting the salt in FOR people.",
+        "They've asked for next week. They asked each OTHER. Nobody's told Ola it was Pike who passed her the cheese.",
+        "Here. (It's a ladle. It's just the right length.) I had it made the day you told me about Perrine."
+      ]
+    }
+  ],
+  "talk": {"carry": {"innkeeper": ["They've been looking at the salt for ten minutes. Hurry up."]}},
+  "after": {
+    "innkeeper": ["They were back on Tuesday. All seven. Nobody had asked them."],
+    "frost_gunnar": ["I passed a miner the honey. He passed me the pepper. I don't know what that means, where he's from. I liked it."],
+    "mines_garrick": ["Fellow with ice in his beard gave me his honey. I've put some by. You don't finish a thing like that."]
+  },
+  "kept": "Seven places ate at one table, seven ways. Nobody had thought to ask them before.",
+  "reward": {"xp": 520, "gold": 0, "item": ""}
+}

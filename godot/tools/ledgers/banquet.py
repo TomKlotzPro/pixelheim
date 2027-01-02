@@ -4,6 +4,7 @@ The first guest is in already, by the hero's chair, with his chin on the cloth. 
 game, then `python facts.py`."""
 from council import *
 import works
+CROWN = ['.....l.....', 'l....g....g', 'gl..lgg..gg', 'glg.lgg.ggG', 'gllglgggggG', 'ggggggggggG', 'GGGGGGGGGGG', 'gggggggggGG']
 LINEN = ['fffaea', 'f4e6ca', 'dec8a8', 'b89a84', '8a6e6c']
 CLOTH = ['e8684c', 'c8443e', '9c2e38', '6c2234', '4a1a2c']
 CRUST = ['ffe09c', 'f0b460', 'cc8440', '985632', '64382a']
@@ -135,6 +136,17 @@ def oranges(p, x, y, s):
     for u, v, k in ((-11, 12, -1), (3, 20, 1), (12, 11, 1)): l = fill([(x + u * s, y - v * s), (x + (u + 3 * k) * s, y - (v + 2.6) * s), (x + (u + 5.4 * k) * s, y - (v + .6) * s), (x + (u + 2.6 * k) * s, y - (v - 1) * s)]); p.ink(l, LEAF, K, 1)
     b = fill([(x - 14 * s, y - 6.5 * s, 1), (x + 14 * s, y - 6.5 * s, 1), (x + 8.6 * s, y + 1.4 * s), (x, y + 2.8 * s), (x - 8.6 * s, y + 1.4 * s)]); p.swell(b, ['a8c4ec', '7894d0', '5068ac', '384880', '283058'], K); p.put({q for q in b if q[1] == round(y - 4.4 * s)}, 'f4dca0'); p.put(rim(b, 0, -1), 'dce8fc')
 
+def seven(p, x, y, s):
+    """One pan, and seven little bowls round it."""
+    def bowl(a, b, c): r = oval(a, b, 5.2 * s, 2.6 * s); low = shift(r, 0, 2); p.put(near(r | low), K); p.put(low, LINEN[2]); p.put(r, LINEN[0]); p.put(oval(a, b, 3.6 * s, 1.6 * s), c)
+    shade(p, x, y + 2, 24 * s, 9 * s)
+    for a, b, c in ((-19, -9, LEAF[1]), (0, -12, 'fbe468'), (19, -9, BRASS[1])): bowl(x + a * s, y + b * s, c)
+    a = oval(x, y, 19 * s, 7.4 * s); low = shift(a, 0, 3); h = box(round(x + 17 * s), round(y - 1), round(x + 31 * s), round(y + 1)); p.put(near(a | low | h), K); p.put(low, '3c3656'); p.put(a, '6c6688'); p.put(rim(a, 0, -1), 'a8a2c0'); p.put(h, '8a84a8')
+    w = oval(x, y, 16.4 * s, 5.6 * s); p.put(w, MEAT[2]); p.put(rim(w, 0, -1), MEAT[3])
+    for a, b, t in ((-11, -1, CRUST), (-5, -3, LEAF), (1, -3, CRUST), (8, -3, MEAT), (12, 0, LEAF), (-7, 2, MEAT), (-1, 1, LEAF), (5, 1, CRUST), (0, 4, MEAT), (-12, 2, LEAF)): r = oval(x + a * s, y + b * s, 2.9 * s, 1.5 * s) & w; p.put(r, t[2]); p.put(r - shift(r, 0, 1), t[1])
+    for a, b, c in ((-24, 3, 'ffffff'), (-14, 11, '5a4048'), (3, 13, BERRY[2]), (19, 10, ORANGE[2])): bowl(x + a * s, y + b * s, c)
+    steam(p, x, y - 7 * s, s)
+
 def swan(p, x, y, s):
     """All sugar. Nobody will dare."""
     tray(p, x, y, 21 * s, 5.8 * s); neck = brush([(x - 9 * s, y - 6 * s), (x - 15 * s, y - 13 * s), (x - 8.6 * s, y - 19 * s), (x - 10 * s, y - 26 * s), (x - 15 * s, y - 25 * s)], 4.6 * s, 3.2 * s, 3.4 * s); body = fill([(x - 15 * s, y - 6 * s), (x - 7 * s, y - 11 * s), (x + 4 * s, y - 10 * s), (x + 17 * s, y - 14 * s), (x + 14 * s, y - 4 * s), (x + 4 * s, y + 1 * s), (x - 9 * s, y)]); p.put(near(neck | body), K); p.cel(neck, SUGAR, 1); p.swell(body, SUGAR, None); p.put(near(body) & neck, SUGAR[2])
@@ -154,6 +166,7 @@ MENUS = {
     'summer': ((bread, 94, 79, .66), (melons, *LEFT), (COLD, 127, 97, .8), (fish, 94, 117, 1.15)),
     'autumn': ((wheel, 94, 79, .66), (roast, 61, 97, .8), (pies, 127, 97, .86), (pumpkins, 95, 119, 1.15)),
     'winter': ((WINE, 94, 80, .56), (oranges, *LEFT), (roast, 128, 97, .8), (pot, 94, 115, 1.15)),
+    'seven': ((bread, 94, 79, .66), (greens, *LEFT), (wheel, *RIGHT), (seven, 92, 112, 1.3)),
     'crown': ((wheel, 122, 78, .52), (roast, 60, 96, .74), (fish, 129, 97, .76), (swan, 97, 84, .9), (wheel_pie, 94, 118, .98)),
 }
 
@@ -242,6 +255,7 @@ def feast_summer(p): ground(p, ('6cb4d8', '98d0e0', 'cce8e0'), ('fff0c0', 'f0d89
 def feast_autumn(p): ground(p, ('f0b070', 'f8c888', 'fce0a8'), ('d89458', 'b87444', '8c5236')); gourd(p, 11, 11, 8.6, 6.8); gourd(p, 19, 14.4, 4, 3.2)
 def feast_winter(p):
     ground(p, ('34407c', '4a5894', '6878b0'), LINEN); p.put({(3, 3), (8, 6), (14, 2), (19, 5), (21, 9), (5, 9), (11, 4)}, 'ffffff'); oranges(p, 12, 16.4, .72)
+def feast_seven(p): ground(p, ('5c6c94', '7488a8', '94a8bc'), LINEN); seven(p, 11.5, 11.5, .42)
 def feast_crown(p): ground(p, ('8a2a38', 'a83a40', 'c04c44'), ('ffe49c', 'e0a850', 'a87038')); swan(p, 13, 16.8, .47)
 
 if __name__ == '__main__':

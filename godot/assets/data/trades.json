@@ -1,5 +1,5 @@
 {
-  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step, and `says` what its teacher thinks at each: the notebook's (TradesScreen), with `finds` (what may be come upon: id, name, line, art [family, piece]) and, for a trade without recipes, `pieces` (id, name, art). `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen); a trade's own, where it has some, are rubbed on. `gesture`, the GestureScreen a trade's pieces are made with, `only_there` where it needs its own place (the fire, the trestle) and is never played at home; `spoilt`, what is said of a lesson's piece that came out badly; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
+  "about": "The trades (Trades, scripts/state/trades.gd): `teacher` teaches it, `feeds` what it brings things to. `open`, true once its gestures are in the game: from then on it learns by pieces made for somebody, never by XP (its three steps are tales whose `trade` says which, Tales), and a piece is as good as the hand was. `from`, the trades a save of before knew its pieces by. `tool` one's own, at each step, and `says` what its teacher thinks at each: the notebook's (TradesScreen), with `finds` (what may be come upon: id, name, line, art [family, piece]; `who` knows of it, and what they `said`, once, to whoever learns the trade: it stays on the page until it's found) and, for a trade without recipes, `pieces` (id, name, art). `suits`, the stat each stuff lends to what is made of it. `grips`, what a piece may be bound in at the bench and the stat each lends; `baths`, what it may be drowned in and the quirk a superb one takes from it (BenchScreen); a trade's own, where it has some, are rubbed on. `gesture`, the GestureScreen a trade's pieces are made with, `only_there` where it needs its own place (the fire, the trestle) and is never played at home; `spoilt`, what is said of a lesson's piece that came out badly; `irons`, what a smith's piece begins with on the anvil (Forging.iron_of): by item, by set, else by slot.",
   "trades": [
     {
       "id": "mining",
@@ -209,8 +209,219 @@
     },
     {"id": "farming", "name": "Fields", "teacher": "villager_bram", "feeds": ["cooking", "sewing"]},
     {"id": "sewing", "name": "Sewing", "teacher": "settler_mira", "feeds": [], "from": ["smithing", "alchemy"]},
-    {"id": "fishing", "name": "Fishing", "teacher": "mire_pike", "feeds": ["cooking"]},
-    {"id": "cooking", "name": "Cooking", "teacher": "innkeeper", "feeds": [], "from": ["alchemy"]}
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "teacher": "mire_pike",
+      "feeds": ["cooking"],
+      "tool": ["Old Pike's second rod", "A rod with whalebone in it", "The reel that sings flat"],
+      "open": true,
+      "says": [
+        "You give when it pulls. You'd be surprised how few people do that, with anything.",
+        "You don't pull any more. You ask. I've told the heron.",
+        "I look round now. That's you. I'm not saying it twice."
+      ],
+      "finds": [
+        {
+          "id": "button",
+          "name": "Button",
+          "line": "Won at a fair, in a jar. It has outgrown the jar, the bucket and the trough.",
+          "art": ["great_fish", "small_button"],
+          "who": "kid_pip",
+          "said": "Button likes pie crust. He had a whole page of the mayor's speech once. He didn't like how it ended."
+        },
+        {
+          "id": "lodger",
+          "name": "The Lodger",
+          "line": "It sent Bertil's lunch pail back, clean. He calls that manners.",
+          "art": ["great_fish", "small_lodger"],
+          "who": "deep_bertil",
+          "said": "Something in the lake had my lunch. Cheese, pail and all, at noon sharp. Next day the pail was on the bank. Clean."
+        },
+        {
+          "id": "passenger",
+          "name": "The Passenger",
+          "line": "It followed the ferry for forty years. It only wanted to ask.",
+          "art": ["great_fish", "small_passenger"]
+        },
+        {
+          "id": "mitten",
+          "name": "Mitten",
+          "line": "It took Gunnar's mitten eleven winters ago, and has never been cold since.",
+          "art": ["great_fish", "small_mitten"],
+          "who": "frost_linnea",
+          "said": "It came up the hole when I was frying sausage, he says. I'll give it that. So does he."
+        },
+        {
+          "id": "pilot",
+          "name": "The Pilot",
+          "line": "The year the lighthouse was dark, she swam ahead of the boats. They all came home.",
+          "art": ["great_fish", "small_pilot"],
+          "who": "saltmere_marta",
+          "said": "There's one with lights, by the jetty, nights. She's never hungry. She likes a bit of sea glass. She holds it up and looks through it."
+        },
+        {
+          "id": "cobbler",
+          "name": "The Cobbler",
+          "line": "It hangs old boots on people's hooks. It isn't a joke. It's asking if they're yours.",
+          "art": ["great_fish", "small_cobbler"],
+          "who": "saltmere_ola",
+          "said": "Everybody gets a boot out of the lagoon, late in the day. Nobody thinks to offer one back, love. It's looking for somebody's foot."
+        },
+        {
+          "id": "needle",
+          "name": "The Needle",
+          "line": "It went through Brin's boat, in by one side and out by the other. He keeps an oar in the holes.",
+          "art": ["great_fish", "small_needle"],
+          "who": "saltmere_brin",
+          "said": "West of the smoke, mornings. It went clean through my boat, after a herring. In by one side, out by the other. It didn't stop for the herring."
+        },
+        {
+          "id": "sunday",
+          "name": "Sunday",
+          "line": "She lies on her side at noon and does nothing. The gulls hold their meetings on her.",
+          "art": ["great_fish", "small_sunday"],
+          "who": "saltmere_rook",
+          "said": "South of Port Slippers there's one that does nothing. Noon till tea. I had an apple, she had the core. Best partner I've had."
+        }
+      ]
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "teacher": "innkeeper",
+      "feeds": [],
+      "from": ["alchemy"],
+      "tool": ["Sela's spoon", "A spoon, and a knife of your own", "A ladle that is the right length"],
+      "open": true,
+      "says": [
+        "You listen, and then you don't say a word about it.",
+        "You had the song wrong. You had the pepper right.",
+        "You've stopped putting the salt in for people. I'm still trying."
+      ],
+      "finds": [
+        {
+          "id": "perrine",
+          "name": "Perrine the Baker",
+          "line": "(One eye. Then the other. BOTH of them.) ...Is it always this bright out?",
+          "art": ["tasters", "small_perrine"],
+          "who": "perrine",
+          "said": "Bread. Bread. Bread... (Asleep.) ...and something that bites back, with leaves on."
+        },
+        {
+          "id": "saltmere_wenna",
+          "name": "Old Wenna",
+          "line": "Too much pepper. (She laughs. She has to put the spoon down.) ...Yes. That's how much.",
+          "art": ["tasters", "small_wenna"],
+          "who": "saltmere_wenna",
+          "said": "Tam measured his pepper by how long the song was. He knew some very long songs."
+        },
+        {
+          "id": "innkeeper",
+          "name": "Innkeeper Sela",
+          "line": "(She sits down. Nobody in here has ever seen her sit down.)",
+          "art": ["tasters", "small_sela"],
+          "who": "innkeeper",
+          "said": "Me? I eat standing up. A cook who sits down gets asked for seconds."
+        },
+        {
+          "id": "elder",
+          "name": "Elder Maren",
+          "line": "(She folds her napkin in four.) You may tell him that it needed no salt.",
+          "art": ["tasters", "small_maren"],
+          "who": "elder",
+          "said": "Taste it first. Then salt it. I know a man who does it the other way round. I still mind."
+        },
+        {
+          "id": "mountain_morvax",
+          "name": "Morvax",
+          "line": "(He reaches for the salt. He looks at the plate. He puts the salt back.)",
+          "art": ["tasters", "small_morvax"],
+          "who": "mountain_morvax",
+          "said": "I salt before I taste. It saves time. I've had a great deal of time to save."
+        },
+        {
+          "id": "mayor",
+          "name": "Mayor Aldric",
+          "line": "I had a speech for this. (He looks down at the plate.) I've eaten it.",
+          "art": ["tasters", "small_mayor"],
+          "who": "mayor",
+          "said": "My doctor says nothing sweet. He said it very quietly. I may have misheard."
+        },
+        {
+          "id": "villager_bram",
+          "name": "Bram",
+          "line": "(He isn't leaning on anything.) Nobody say a word. It'll pass.",
+          "art": ["tasters", "small_bram"],
+          "who": "villager_bram",
+          "said": "A good cheese wants nothing with it. Salt, maybe. And something to lean on."
+        },
+        {
+          "id": "kid_pip",
+          "name": "Pip",
+          "line": "Can I have it again? Not another one. The SAME one.",
+          "art": ["tasters", "small_child"],
+          "who": "kid_pip",
+          "said": "I'm not allowed honey before supper. What if it's before BEFORE supper?"
+        },
+        {
+          "id": "smith",
+          "name": "Smith Hilda",
+          "line": "(Red to the ears.) THAT'S a fire. I could temper a hinge on that.",
+          "art": ["tasters", "small_smith"],
+          "who": "smith",
+          "said": "If I don't sweat, it's a drink."
+        },
+        {
+          "id": "settler_tomas",
+          "name": "Old Tomas",
+          "line": "(He looks for what's wrong with it. He finishes it, to be sure.)",
+          "art": ["tasters", "small_tomas"],
+          "who": "settler_tomas",
+          "said": "Everything's sweet, these days. The bread's sweet. People are sweet. Nobody pickles."
+        },
+        {
+          "id": "settler_loras",
+          "name": "Loras the Bard",
+          "line": "(He has stopped singing. All along the street, windows open.)",
+          "art": ["tasters", "small_loras"],
+          "who": "settler_loras",
+          "said": "One never eats before a song. I haven't stopped singing since Tuesday."
+        },
+        {
+          "id": "saltmere_ola",
+          "name": "Ola the Fisher",
+          "line": "It's never been in the sea. Not ONCE. (She kisses the plate.)",
+          "art": ["tasters", "small_ola"],
+          "who": "saltmere_ola",
+          "said": "Thirty years of fish. Know what I dream of? Grass. Cheese. Things that never swam."
+        },
+        {
+          "id": "mire_pike",
+          "name": "Old Pike the Ferryman",
+          "line": "(He has stopped complaining. You wait a bit. No, he has really stopped.)",
+          "art": ["tasters", "small_pike"],
+          "who": "mire_pike",
+          "said": "Nobody's brought vinegar over since the bridge. I'm not complaining. I'm mentioning it."
+        },
+        {
+          "id": "mines_garrick",
+          "name": "Foreman Garrick",
+          "line": "That's grass. That's rain, on grass. (He sits down on the rail.) ...I'd forgotten.",
+          "art": ["tasters", "small_garrick"],
+          "who": "mines_garrick",
+          "said": "Down there, it all tastes of iron. I'd give a day's ore for something that tastes of UP."
+        },
+        {
+          "id": "frost_gunnar",
+          "name": "Gunnar",
+          "line": "(Something falls out of his beard. It's ice. It had been there since autumn.)",
+          "art": ["tasters", "small_gunnar"],
+          "who": "frost_gunnar",
+          "said": "I'm never cold. (His beard creaks.)"
+        }
+      ]
+    }
   ],
   "suits": {
     "blackiron_ore": "defense",

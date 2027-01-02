@@ -1,0 +1,17 @@
+# Fishing (features/trade_fishing): its flows, as in tools/flows.txt. The great fish on the line, and Old Pike's three pieces.
+great-ask | --map mirefen --at 26,26 --day 3 --hour 12:00 --town-tier 2 --tale fishing_1 --talk-to mire_pike --keys e,wait,e,wait,down,wait,e,wait,e,wait | tale=fishing_1:line.* | trade story
+# Asked how it is, held up, let go: then there is somebody on the bank to tell.
+great-button | --map town --at 66,24 --day 3 --hour 08:00 --town-tier 2 --tale fishing_1:line --great button:bot | great=button.superb.* tale=fishing_1:tell.* | trade town story
+great-still | --map town --at 66,24 --day 3 --hour 08:00 --town-tier 2 --tale fishing_1:line --great button:bot still | great=button.superb.* tale=fishing_1:tell.* | trade town story
+great-pip | --map town --at 65,23 --day 3 --hour 15:00 --town-tier 2 --tale fishing_1:tell --talk-to kid_pip --keys e,wait,down,wait,e,wait,e,wait | tale=fishing_1:back.* | trade town story
+great-mitten | --map frostgate --at 39,24 --day 3 --hour 13:00 --tale fishing_2:line --great mitten:bot | great=mitten.superb.* tale=fishing_2:tell.* | trade story
+great-passenger | --map mirefen --at 24,26 --day 3 --hour 18:30 --tale fishing_3:line --great passenger:bot | great=passenger.superb.* tale=fishing_3:word.* | trade story
+# A hand that never gives: the line breaks, and it is off telling it.
+great-lost | --map saltmere --at 16,22 --day 3 --hour 16:00 --tale fishing_1:told --great cobbler:bot:lost | great=cobbler.missed.* | trade
+# E at the water by one, and from one's own boat.
+great-by-hand | --map saltmere --at 18,22 --day 3 --hour 16:00 --tale fishing_1:told --goods apple:2 --keys e,wait --wait 0.4 | open=line_screen great=cobbler.chooses.* | trade
+great-by-boat | --map offing --at 97,45 --day 3 --hour 08:00 --boat at:98,46 --tale fishing_1:told --goods fresh_fish:2 --keys e,wait --wait 0.4 | open=line_screen great=needle.chooses.* | trade travel
+# Nobody has lent the hero a rod: the small fry, as ever.
+great-untaught | --map saltmere --at 18,22 --day 3 --hour 16:00 --keys e,wait --wait 0.4 | open=none great=cobbler@.* | trade
+# One of the small fry for whoever asked for it, by E beside them, and paid over the shop's price.
+great-order | --map town_smith --at 8,3 --town-tier 4 --day 3 --hour 12:00 --tale fishing_1:told --goods icefin:1 --keys e,wait --wait 0.3 | open=none gold=80 plate=Smith Hilda: In you go.* | trade town

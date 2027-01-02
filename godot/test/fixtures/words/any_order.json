@@ -1,6 +1,7 @@
 {
   "about": "What test_any_order.gd listens for. `things`: what may not have happened yet when somebody speaks, each by the words that speak of it (a regex), the condition it needs (a main quest step's kind, MainQuest.holds), `fine`, pieces of the sentences that are true in any order all the same, and `where`, the paths it is listened for in when not everywhere. `parts`: the words of assets/data that are only ever reached once something has happened which the data itself doesn't say, by their path (file/key/id/...): `needs`, a list of conditions, `until`, one, or `never` for what nobody says, or the story says as it happens.",
   "parts": [
+    {"at": "^cooking/by/cooking_2/", "needs": [{"kind": "settler", "settlerId": "saltmere_wenna"}]},
     {"at": "^(changelog|combat|catalog|economy|hints|thanks)/", "never": true},
     {"at": "^(march|last_night|sit)/", "never": true},
     {"at": "^retell/", "needs": [{"kind": "chosen"}]},

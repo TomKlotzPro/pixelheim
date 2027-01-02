@@ -1,0 +1,57 @@
+{
+  "about": "Fishing's last piece, Old Pike's own: whoever has followed his ferry for forty years, with his hook in its lip. How to read a tale: tale_last_bucket.json.",
+  "id": "fishing_3",
+  "title": "The Passenger",
+  "who": "mire_pike",
+  "trade": {"id": "fishing", "step": 3},
+  "when": [],
+  "order": 2,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "mire_pike",
+      "lines": [
+        "(He has one hand in his pocket. He has had it there since you met.) Something follows my ferry. Forty years. Never paid.",
+        "It took my line, the first summer, and my best hook. I said things. It's behind me every evening since. I don't look round."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "I'll hold it for you",
+          "line": "I only want a word. ...From six in the evening, by the landing. Bread. It's all I ever gave it. It wasn't even a nice bit.",
+          "to": "line"
+        },
+        {"id": "later", "label": "Another day", "line": "It'll be there. That's what I've been telling you. It's always there.", "to": ""}
+      ]
+    },
+    {
+      "id": "line",
+      "do": "own",
+      "text": "Hold the Passenger for Old Pike, by his landing",
+      "hint": "From six in the evening until midnight. Bread. He'll be right behind you, not looking.",
+      "at": {"mapId": "mirefen", "cell": [24, 26], "within": 3}
+    },
+    {
+      "id": "word",
+      "do": "talk",
+      "with": "mire_pike",
+      "text": "Stay a moment with Old Pike",
+      "hint": "He's still looking at the water.",
+      "lines": [
+        "(He holds the hook up to the light. He puts it on a nail. He puts the pliers back, and takes his hand out of his pocket.)",
+        "Forty years with that in its lip. And it came back every evening, to ask. ...I'd have been cross. I was cross. It never was.",
+        "I've nothing left to teach you. Take my old reel. It sings a bit flat. So did I."
+      ]
+    }
+  ],
+  "talk": {"line": {"mire_pike": ["I'm not nervous. I've ironed my hat. That's for the damp."]}},
+  "after": {
+    "mire_pike": [
+      "Ferry's out again, evenings. One passenger. Never pays. Never gets off.",
+      "I look round now. It looks back. We've nothing to say. It's very restful."
+    ]
+  },
+  "kept": "Old Pike thought it was after him. It only wanted to ask. The hook hangs by his landing.",
+  "reward": {"xp": 520, "gold": 0, "item": ""}
+}

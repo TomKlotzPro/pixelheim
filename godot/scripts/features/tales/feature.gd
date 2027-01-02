@@ -37,6 +37,9 @@ func before_first_map(flags: HarnessFlags) -> void:
 		tale["beat"] = ""
 		GameState.mark_seen(Tales.KEY + id + ":begun")
 		GameState.mark_seen(Tales.KEY + id)
+		var lifts: Dictionary = Tales.by_id(id).get("trade", {})
+		if not lifts.is_empty():
+			Trades.lift(lifts["id"], int(lifts["step"]), GameState.hero)
 
 
 func every_second(world: World) -> void:

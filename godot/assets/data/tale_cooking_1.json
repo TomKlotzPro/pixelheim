@@ -1,0 +1,68 @@
+{
+  "about": "Cooking's first piece (Cooking, features/trade_cooking): something for Perrine, who feeds the whole village in her sleep, and whom nobody has ever fed. `cook` is done at Sela's fire (PanScreen), `carry` before whoever it is for (FaceScreen), who sends it back to `cook` if it isn't theirs.",
+  "id": "cooking_1",
+  "title": "Somebody Who Bakes",
+  "who": "innkeeper",
+  "trade": {"id": "cooking", "step": 1},
+  "when": [{"kind": "townTier", "tier": 3}, {"kind": "project", "projectId": "the_inn"}],
+  "order": 0,
+  "beats": [
+    {
+      "id": "ask",
+      "do": "talk",
+      "with": "innkeeper",
+      "lines": [
+        "Perrine has fed this village every morning for eleven years. Asleep, mostly.",
+        "Nobody has ever cooked for Perrine. I thought of that last night. I haven't slept since."
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "What does she like?",
+          "line": "She's told you. She tells everybody, she does it in her sleep. There's the fire, there's the pan. Three things and a pinch.",
+          "to": "cook"
+        },
+        {"id": "later", "label": "Another day", "line": "She'll still be asleep. That's the beauty of Perrine.", "to": ""}
+      ]
+    },
+    {
+      "id": "cook",
+      "do": "own",
+      "text": "Cook something for Perrine at Sela's fire",
+      "hint": "Not bread. She said so in her sleep: something that bites back, with leaves on.",
+      "at": {"mapId": "town_inn", "cell": [19, 3], "within": 2}
+    },
+    {
+      "id": "carry",
+      "do": "own",
+      "text": "Carry the plate to Perrine, at the bakery",
+      "hint": "She's at her table. She's asleep. Go on anyway.",
+      "at": {"mapId": "town", "cell": [86, 31], "within": 2}
+    },
+    {
+      "id": "told",
+      "do": "talk",
+      "with": "innkeeper",
+      "text": "Tell Sela about Perrine's eyes",
+      "hint": "She's wiping a table that's already clean.",
+      "lines": [
+        "BOTH of them? ...What colour are they?",
+        "Green. Well I never. Eleven years I've bought bread off that woman. (She chalks it up, next to the price of soup.)",
+        "That's all it is, cooking. You listen, and then you don't say a word about it. Keep my spoon."
+      ]
+    }
+  ],
+  "talk": {
+    "cook": {
+      "perrine": ["Bread. Bread. Bread... (Asleep.) ...and something that bites back, with leaves on."],
+      "odette": ["What does she like? She likes you to shut the door. ...No, wait. She eats lemons. She eats them like apples."]
+    },
+    "carry": {"villager_bram": ["Is that for somebody? It smells like it's for somebody. ...No, no. I'm only leaning."]}
+  },
+  "after": {
+    "perrine": ["(One eye is open.) I'm keeping this one open. In case you come by with a plate."],
+    "innkeeper": ["Eleven years, and I never asked. I've started asking everybody. It takes all day. I love it."]
+  },
+  "kept": "Somebody cooked for Perrine. Her eyes are green. Nobody knew.",
+  "reward": {"xp": 120, "gold": 0, "item": ""}
+}

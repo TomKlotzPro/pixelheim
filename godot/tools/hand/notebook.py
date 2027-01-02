@@ -276,6 +276,34 @@ def spoon(step):
     return l.image()
 
 
+def rod(step):
+    """Lying there, its tip off the page: mended with thread, then whalebone, then the reel that sings flat."""
+    l = Layer(66, 27); y = 17; c = OAK if step == 1 else 'f0d49a d2a662 a8743c 74492f 4a2f2c 2c1c20'.split()
+    for x0, x1, r in ((20, 42, 1.6), (40, 62, 1.0)): m = poly((x0, y - r - (x0 - 20) * .2), (x1, y - r - (x1 - 20) * .2), (x1, y + r - (x1 - 20) * .2), (x0, y + r - (x0 - 20) * .2)); l.ink(m, c[2], LINE); l.put(edge(m, 0, -1), c[1])
+    g = box(3, y - 2, 19, 5); l.ink(g, 'b98a62', LINE); l.put(edge(g, 0, -1), 'dcb890'); [l.put(box(a, y - 2, 1, 5), '94643f') for a in range(6, 21, 3)]
+    for a in (27, 38, 49): b = y - 1 - (a - 20) * .2; l.put(box(a, b, 2, 3), 'a8313f' if step == 1 else GOLD[1])
+    o = oval(18, y + 5, 5, 5); W_ = {1: OAK, 2: STEEL, 3: GOLD}[step]; l.ink(o, W_[2], LINE); l.put(edge(o, -1, 0) | edge(o, 0, -1), W_[0]); l.put(edge(o, 1, 0) | edge(o, 0, 1), W_[4]); l.put(oval(18, y + 5, 1.6, 1.6), W_[4]); l.put(box(22, y + 7, 5, 2), LINE); l.put(box(26, y + 6, 2, 3), OAK[1])
+    line = {(61 - int(i * .12), 9 + i) for i in range(11)}; l.put(line, PENCIL); l.put({(59, 20), (58, 21), (57, 20)}, STEEL[3]); return l.image()
+
+
+def ladle(step):
+    """Hers to lend, then one's own knife beside it, then a ladle that is the right length."""
+    l = Layer(66, 27)
+    if step == 3:
+        h = brush_line(l, [(6, 9), (30, 9), (46, 12)], 3, OAK); m = oval(53, 14, 8, 7); metal(l, m, .6); l.put(oval(53, 13, 5.4, 4), STEEL[4]); l.put(oval(52, 12, 3, 2), STEEL[3]); k = box(3, 6, 4, 6); l.ink(k, GOLD[1], LINE); l.put(edge(k, -1, 0), GOLD[0]); return l.image()
+    brush_line(l, [(5, 8), (26, 8), (42, 9)], 3, OAK); m = oval(50, 9, 8.6, 5.6); l.ink(m, OAK[2], LINE); l.tone(m, OAK, lambda a, b: 1 + (b - 4) / 4, .6, (6, 2), 3); l.put(oval(50, 9.6, 5.6, 3.2), OAK[3]); l.put(oval(49, 10.4, 3.6, 1.6), OAK[2])
+    if step == 1: l.put({(20, 7), (21, 8), (22, 8), (55, 6), (56, 7)}, OAK[5])
+    else: b = poly((26, 18), (56, 18), (60, 20), (54, 23), (26, 23)); metal(l, b, .3); h = box(8, 18, 18, 5); l.ink(h, OAK[3], LINE); l.put(edge(h, 0, -1), OAK[1]); l.put({(12, 20), (17, 20), (22, 20)}, GOLD[1])
+    return l.image()
+
+
+def brush_line(l, pts, w, cols):
+    m = set()
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for i in range(int(x1 - x0) + 1): u = i / (x1 - x0); m |= box(x0 + i, round(y0 + (y1 - y0) * u - w / 2 + .5), 1, w)
+    l.ink(m, cols[2], LINE); l.put(edge(m, 0, -1), cols[1]); l.put(edge(m, 0, 1), cols[3])
+
+
 def ribbon(chosen):
     """A page's mark, its tail hanging over the edge: longer and red, the one the book is open at."""
     c = 'd86a4c b63a2a 8c2720 5e1a1a'.split() if chosen else PAPER[1:]; h = 24 if chosen else 19; l = Layer(19, 27)
@@ -295,9 +323,7 @@ def pieces():
     for of in EMBLEMS:
         l = Layer(13, 13); l.put(emblem(of), INK); out['mark_' + of] = ([l.image()], (6, 6)); l = Layer(13, 13); l.put(emblem(of), PAPER[0]); out['lit_' + of] = ([l.image()], (6, 6)); l = Layer(13, 13); l.put(emblem(of), PENCIL); out['pale_' + of] = ([l.image()], (6, 6))
         for step in (1, 2, 3): out['seal_%s_%d' % (of, step)] = ([seal(of, step)], (18, 17))
-    for of, draw in (('smithing', hammer), ('mining', pick), ('woodcutting', axe), ('joinery', plane)):
-        for step in (1, 2, 3): out['tool_%s_%d' % (of, step)] = ([draw(step)], (33, 13))
-    for of, draw in (('foraging', basket), ('alchemy', spoon)):
+    for of, draw in (('smithing', hammer), ('mining', pick), ('woodcutting', axe), ('joinery', plane), ('fishing', rod), ('cooking', ladle), ('foraging', basket), ('alchemy', spoon)):
         for step in (1, 2, 3): out['tool_%s_%d' % (of, step)] = ([draw(step)], (33, 13))
     return out
 
