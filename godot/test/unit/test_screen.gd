@@ -14,6 +14,13 @@ class Probe:
 		return Callable()
 
 
+class SpyScreens extends WorldScreens:
+	var turned: Array = []
+
+	func turn_to(screen: String) -> void:
+		turned.append(screen)
+
+
 func after_each() -> void:
 	get_tree().paused = false
 
@@ -123,6 +130,25 @@ func test_another_screens_key_does_not_close_it() -> void:
 	screen._unhandled_input(_press(&"codex"))
 	assert_false(screen.is_queued_for_deletion())
 	screen.close()
+
+
+## Told « Key C: your 3 points. Key K: a new skill. », the newcomer pressed K on
+## C's page and nothing happened: one had to close it first.
+func test_one_of_the_heros_pages_turns_to_another_by_its_key() -> void:
+	var world: World = add_child_autofree(preload("res://test/bare_world.gd").new())
+	var spy := SpyScreens.new()
+	world.screens = spy
+	var before := Screen.holds()
+	for own: Array in [[&"stats", ["skills"]], [&"interact", []]]:
+		spy.turned = []
+		var page := Probe.new()
+		world.add_child(page)
+		page.closing_actions = [own[0]]
+		page._unhandled_input(_press(&"skills"))
+		assert_eq(spy.turned, own[1], "from a screen closed by %s" % own[0])
+		assert_eq(page.is_queued_for_deletion(), own[1] != [], "the page left goes")
+		page.free()
+	assert_eq(Screen.holds(), before)
 
 
 func test_a_key_the_screen_claims_does_not_close_it() -> void:

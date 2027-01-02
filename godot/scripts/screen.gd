@@ -14,7 +14,8 @@ extends CanvasLayer
 ##   that reloads the scene frees the screen, and a key must never reach a
 ##   second screen as well (PIX-131);
 ## - closes on Esc, the menu key and its own keys (`closing_actions`), when
-##   `_command` doesn't claim the event first.
+##   `_command` doesn't claim the event first; one of the hero's pages turns
+##   to another by that one's key.
 ## A screen builds itself in `_open` (not `_ready`).
 
 ## Screens holding the world still right now.
@@ -50,6 +51,8 @@ var _dimming := false
 var _pad := false
 ## What the mouse chose last (`clicked_again`), alone in an array; [] before.
 var _clicked := []
+## Left for another of the hero's pages (_leave_for).
+var _leafed := false
 
 
 func _ready() -> void:
@@ -123,9 +126,32 @@ func _unhandled_input(event: InputEvent) -> void:
 	var command := _command(event)
 	if not command.is_valid() and _closes_on(event):
 		command = close
+	if not command.is_valid():
+		command = _page_for(event)
 	if command.is_valid():
 		get_viewport().set_input_as_handled()
 		command.call()
+
+
+## Another of the hero's pages by its own key, from one of theirs: told « Key C:
+## your 3 points. Key K: a new skill. », a newcomer spends the points and presses
+## K there. Not while a name is being written.
+func _page_for(event: InputEvent) -> Callable:
+	var world := get_parent() as World
+	if world == null or get_viewport().gui_get_focus_owner() is LineEdit or not closing_actions.any(func(own: StringName) -> bool: return String(own) in WorldScreens.PAGES):
+		return Callable()
+	for page: String in WorldScreens.PAGES:
+		if event.is_action_pressed(page):
+			return _leave_for.bind(world, page)
+	return Callable()
+
+
+## The other page lies on the desk before this one goes, so the world neither
+## shows nor runs in between, and one sheet is heard, not two.
+func _leave_for(world: World, page: String) -> void:
+	_leafed = true
+	world.screens.turn_to(page)
+	close()
 
 
 ## E, and the keys that stand in for it, do nothing for SETTLE from now.

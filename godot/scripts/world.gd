@@ -196,7 +196,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		command = interaction.interact
 	else:
-		for screen: String in ["journal", "stats", "skills", "animal", "codex", "inventory", "map", "photo"]:
+		for screen: String in WorldScreens.PAGES + ["photo"]:
 			if event.is_action_pressed(screen):
 				command = screens.open_screen.bind(screen)
 				break

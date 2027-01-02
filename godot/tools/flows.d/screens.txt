@@ -27,6 +27,8 @@ fit-atlas | --map town charted --keys m,w overflow --lang fr | open=map_screen o
 fit-reach | --map saltmere charted worldmap overflow --lang fr | open=map_screen overflow=0 dest=saltmere_hamlet page=overworld maps=7 | screen lang travel
 fit-reach-large | --map overworld --routes all charted large worldmap overflow --lang fr | open=map_screen overflow=0 page=overworld | screen lang travel
 fit-pack | --map town --keys i overflow --lang fr | open=inventory_screen overflow=0 | screen lang
+# From the page C opens, K turns to the skills: no closing it first.
+page-to-page | --map town --keys c,k | open=skills_screen | screen
 fit-journal | --map town --keys q overflow --lang fr | open=journal_screen overflow=0 | screen lang quest
 # A hero mid-game (PIX-239): every group, a bounty followed at the bottom
 # of the list (a second relic posts it); its English twin; the feats.
