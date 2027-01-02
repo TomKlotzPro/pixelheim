@@ -16,6 +16,16 @@ func _state(age := 1) -> GameStateScript:
 	return state
 
 
+## Setting off slantwise from the last of nine breaths, the load asked where it
+## hangs at the walk's ninth picture, of six.
+func test_a_frame_past_an_actions_end_is_its_last() -> void:
+	for action: String in ["walk", "give", "hurt"]:
+		var row: Dictionary = FigureArt.table(FigureArt.RIG)[action]
+		assert_eq(FigureArt.drawn(action, 8), int(row["at"]) + int(row["frames"]) - 1, action)
+	for way in ["down_right", "up_left"]:
+		assert_not_null(HeroArt.ring("walk_" + way, 8), way)
+
+
 func _again(state: GameStateScript) -> GameStateScript:
 	var back: GameStateScript = autofree(GameStateScript.new())
 	back.apply(SaveCodec.from_file(SaveCodec.parse_json(SaveCodec.serialize(SaveCodec.to_file(state.to_dict())))))
