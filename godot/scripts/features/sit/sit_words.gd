@@ -13,7 +13,7 @@ const VIEW := Cutscene.VIEW
 ## the strips.
 const FOOT := 578.0
 const LOW := 664.0
-const ON_STRIP := 700.0
+const ON_STRIP := 704.0
 const STRIPS_S := 0.7
 ## The room over its foot it may fill, and the air its outline needs.
 const HIGH := 200.0
@@ -29,6 +29,8 @@ var label: Label
 var said := ""
 var _move: Tween
 var _frame: Control
+## The lower strip, which a tall line raises.
+var _lower: ColorRect
 ## Whether E takes the line away (it may be at something else: a rivet).
 var _next := false
 
@@ -69,6 +71,8 @@ func strips(next: bool) -> void:
 		bar.size = Vector2(VIEW.x, Cutscene.BAR)
 		bar.position.y = 0.0 if top else VIEW.y - Cutscene.BAR
 		_frame.add_child(bar)
+		if not top:
+			_lower = bar
 		if not SitStage.still():
 			bar.create_tween().tween_property(bar, "position:y", bar.position.y, STRIPS_S).from(-float(Cutscene.BAR) if top else VIEW.y).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	var keys := UiStyle.hints((["{key:interact}", "next"] if next else []) + ["Esc", "skip"], true)
@@ -109,6 +113,9 @@ func say(line: String, low := false) -> void:
 	label.size = Vector2(Layout.even_width(label, line, WIDE) + AIR * 2.0, HIGH)
 	var foot := ON_STRIP if _frame != null else LOW if low else FOOT
 	label.position = Vector2(roundf((VIEW.x - label.size.x) / 2.0), foot + AIR - HIGH)
+	if _frame != null:
+		_lower.size.y = maxf(Cutscene.BAR, label.get_line_count() * (label.get_line_height() + 6.0) + 2.0 * (VIEW.y - ON_STRIP))
+		_lower.position.y = VIEW.y - _lower.size.y
 	_move = create_tween()
 	_move.tween_property(label, "modulate:a", 1.0, 0.0 if SitStage.still() else COMES_S)
 	_move.tween_interval(UiStyle.reading_seconds(line))

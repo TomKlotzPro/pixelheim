@@ -14,7 +14,6 @@ var ink := INKS[0]
 static func on(who: Npc, which: int) -> void:
 	var pair := SitSlippers.new()
 	pair.ink = INKS[which % INKS.size()]
-	pair.z_index = 1
 	who.sprite.add_sibling(pair)
 	pair.position = Vector2(0, 7)
 

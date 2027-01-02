@@ -37,6 +37,7 @@ func _ready() -> void:
 	_beast.turned = true
 	_beast.takes(world.player)
 	_in_slippers()
+	clapper()
 	words.strips(true)
 	words.skipped.connect(_day, CONNECT_ONE_SHOT)
 	_plays()
@@ -140,6 +141,10 @@ func _puts_it_down() -> void:
 	var holder := person(who["who"])
 	if holder != null:
 		holder.look_to(Vector2i.DOWN)
+		var iron := clapper()
+		var falls := create_tween().set_parallel()
+		falls.tween_property(iron, "position", Vector2(13, 5), 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		falls.tween_property(iron, "rotation", 0.0, 0.5)
 	await wait(0.5)
 	Sound.play("forge_ring", false, 0.82, -3.0)
 	await wait(0.5)

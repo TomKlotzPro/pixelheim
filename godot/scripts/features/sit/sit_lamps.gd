@@ -31,6 +31,7 @@ var _bowed: Array[Npc] = []
 
 func _ready() -> void:
 	add_child(_music)
+	clapper.call_deferred()
 	if Sit.GIVEN in GameState.progression.story_seen:
 		_music.thin(1, 1)
 		_all_dark()
@@ -254,6 +255,7 @@ func _off() -> void:
 	Sound.play("lantern_lit", true, 1.0, -6.0)
 	world.folk.respawn()
 	world.folk.keep_hours(true)
+	clapper.call_deferred()
 	quiet_hud(false)
 	hold_hero(false)
 	busy = false

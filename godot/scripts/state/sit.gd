@@ -132,6 +132,8 @@ static func folk(settlers: Array, town_tier: int, given := false, home := false)
 			face = place[2]
 		npc.merge({"mapId": "town", "x": at.x, "y": at.y, "wander": false, "lines": [row["line"]], "face": face}, true)
 		npc.erase("stall")
+		# Nobody keeps their hours tonight (Tilly's end at half past eleven).
+		npc.erase("hours")
 		out.append(npc)
 	return out
 

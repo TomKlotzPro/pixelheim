@@ -4,6 +4,9 @@ extends Node2D
 ## One part of the quiet evening, on its own map: what it lays there, what E does,
 ## where it leads, and the few words it has (SitWords).
 
+## Where it is held, from the holder's middle.
+const IN_ARMS := Vector2(0, -7)
+
 var world: World
 var words := SitWords.new()
 ## Something is being played: E and the map's ways wait for it.
@@ -73,6 +76,22 @@ func person(who: String) -> Npc:
 		if villager.data["id"] == who and not villager.is_queued_for_deletion():
 			return villager
 	return null
+
+
+## The bell's clapper in the arms of whoever holds it tonight, for as long as they
+## stand there; null for nobody.
+func clapper() -> Sprite2D:
+	var holder := person(Sit.holder(GameState.settlement.settlers, GameState.town_tier()).get("who", ""))
+	if holder == null:
+		return null
+	var iron := holder.get_node_or_null("clapper") as Sprite2D
+	if iron == null:
+		iron = WorldArt.sprite("hands_forge", "clapper_small")
+		iron.name = "clapper"
+		iron.position = IN_ARMS
+		iron.rotation = -0.4
+		holder.add_child(iron)
+	return iron
 
 
 ## The HUD put away, or back.

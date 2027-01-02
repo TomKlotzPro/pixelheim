@@ -79,6 +79,7 @@ func test_each_has_a_place_on_the_square_as_he_comes_home() -> void:
 			var at := Vector2i(npc["x"], npc["y"])
 			assert_true(town.is_walkable(at), "%s has room on the square at age %d" % [npc["id"], tier])
 			assert_false(taken.has(at), "%s stands alone at age %d" % [npc["id"], tier])
+			assert_false(npc.has("hours"), "%s is out whatever the hour" % npc["id"])
 			taken[at] = true
 		assert_true(Sit.doc()["home"]["down"].has(Sit.holder(settlers, tier)["who"]), "the clapper is put down by name")
 
